@@ -98,4 +98,7 @@ O motor fica em `ui/art/PixelArt.kt` (item 01, feito). O Pet usa o mesmo motor.
 - **Podem andar juntos sem medo:** 06, 08, 09, 10, 11, 14 e 16 tocam arquivos diferentes (fora as listas comuns acima).
 - **Faça o 01 primeiro (é pequeno).** Depois dele, 02, 03, 04, 05, 12 e 13 podem andar em paralelo, um agente por jogo.
 - **O 07 (RPG) é grande:** um agente só, em 3 PRs sequenciais. Cada PR entra na `stag` antes do próximo começar; nunca empilhe.
+- **18 e 19 não andam em paralelo:** os dois mexem no relógio do `GameScreen`. Faça o 18 e só depois o 19.
+- **20 (Pinball)** é independente: só toca `games/pinball/`.
+- **Fazenda (21 a 29):** tocam os mesmos arquivos (`FarmEngine.kt`, `FarmGame.kt`, `FarmPixels.kt`), então são **quase todos sequenciais**. O 21 (versão do save) vem primeiro e é pré-requisito dos demais. Depois dele, 22, 23 e 25 são pequenos e independentes entre si, mas na Fazenda vale um PR por vez; o 26 vem depois do 22; 24, 27, 28 e 29 dependem do 26 (o 24 e o 28 também do 21 e do 22).
 - **Não mexa nos jogos com PR aberto** (#63 Trilha, #65 Batalha naval, #66 Estacionamento) até eles entrarem na `stag`.
