@@ -22,6 +22,9 @@ class WorldStore(context: Context) {
         runCatching { AppJson.decodeFromString(serializer, file.readText()) }.getOrNull()
     }
 
+    /** Whether any world was ever kept (a pet, a farm...). */
+    fun hasAny(): Boolean = synchronized(lock) { dir.listFiles()?.any { it.extension == "json" } == true }
+
     fun <T> save(key: String, serializer: KSerializer<T>, value: T) {
         val text = runCatching { AppJson.encodeToString(serializer, value) }.getOrNull() ?: return
         val myGeneration = synchronized(lock) { (generations[key] ?: 0L).plus(1).also { generations[key] = it } }

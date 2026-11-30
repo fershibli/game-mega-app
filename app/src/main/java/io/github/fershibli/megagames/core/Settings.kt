@@ -184,6 +184,24 @@ class SettingsStore(context: Context) {
         get() = prefs.getBoolean("setupDone", false)
         set(value) = prefs.edit().putBoolean("setupDone", value).apply()
 
+    /**
+     * Decides, once, whether the first-run setup is for this person: only for a fresh install.
+     * Someone who updates from a version that had no setup already knows the app, so on the first
+     * launch of this version any sign of earlier use marks the setup as done. The signals are data
+     * the app only writes by being used: a stored setting (the settings file only exists after a
+     * change), a game in progress in [saves], or a lasting world in [worlds]. The install and
+     * update times are left out on purpose: they can't tell someone who updates before ever
+     * answering the setup from someone who never opened the app.
+     * The check runs once ("setupChecked"): the answers of a person who leaves the setup halfway
+     * are saved as settings too, and must not count as earlier use on the next start.
+     */
+    fun skipSetupForExistingUser(saves: SaveStore, worlds: WorldStore) {
+        if (prefs.getBoolean("setupChecked", false)) return
+        val usedBefore = prefs.all.keys.any { it != "setupDone" && it != "setupChecked" } ||
+            saves.inProgress().isNotEmpty() || worlds.hasAny()
+        prefs.edit().putBoolean("setupChecked", true).apply { if (usedBefore) putBoolean("setupDone", true) }.apply()
+    }
+
     private inline fun <reified E : Enum<E>> enumOr(name: String?, fallback: E): E =
         name?.let { n -> enumValues<E>().firstOrNull { it.name == n } } ?: fallback
 }
