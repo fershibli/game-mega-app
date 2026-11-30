@@ -38,7 +38,7 @@ Requisitos: Android 6.0 o posterior, unos 5 MB libres. La aplicación nunca nece
 
 ## Cómo moverse por la aplicación
 
-La primera vez que se abre, la aplicación hace unas pocas preguntas rápidas, una por pantalla (tamaño del texto, qué mano usas, cómo se listan los juegos, fondo claro u oscuro, dificultad). Cada respuesta se aplica al momento, **Omitir** deja todo como está, y **Configuración inicial**, al final de los ajustes, vuelve a hacer las preguntas.
+La primera vez que se abre tras una instalación nueva (no tras una actualización), la aplicación hace unas pocas preguntas rápidas, una por pantalla (tamaño del texto, qué mano usas, cómo se listan los juegos, fondo claro u oscuro, dificultad). Cada respuesta se aplica al momento, **Omitir** deja todo como está, y **Configuración inicial**, al final de los ajustes, vuelve a hacer las preguntas.
 
 Después, la aplicación solo tiene tres tipos de pantalla.
 

@@ -38,7 +38,7 @@ Requisiti: Android 6.0 o più recente e circa 5 MB di spazio libero. L’app non
 
 ## Come muoversi nell’app
 
-La prima volta che si apre, l’app fa poche domande veloci, una per schermata (dimensione del testo, quale mano usi, come sono elencati i giochi, sfondo chiaro o scuro, difficoltà). Ogni risposta vale subito, **Salta** lascia tutto com’è, e **Impostazioni iniziali**, in fondo alle impostazioni, rifà le domande.
+La prima volta che si apre dopo una nuova installazione (non dopo un aggiornamento), l’app fa poche domande veloci, una per schermata (dimensione del testo, quale mano usi, come sono elencati i giochi, sfondo chiaro o scuro, difficoltà). Ogni risposta vale subito, **Salta** lascia tutto com’è, e **Impostazioni iniziali**, in fondo alle impostazioni, rifà le domande.
 
 Dopo, l’app ha solo tre tipi di schermata.
 

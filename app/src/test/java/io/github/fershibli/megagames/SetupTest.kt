@@ -18,11 +18,13 @@ import io.github.fershibli.megagames.core.SaveStore
 import io.github.fershibli.megagames.core.SavedGame
 import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.core.SettingsStore
+import io.github.fershibli.megagames.core.WorldStore
 import io.github.fershibli.megagames.games.reversi.Reversi
 import io.github.fershibli.megagames.games.reversi.ReversiState
 import io.github.fershibli.megagames.ui.MegaGamesApp
 import io.github.fershibli.megagames.ui.screens.SetupScreen
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
+import kotlinx.serialization.builtins.serializer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -87,14 +89,15 @@ class SetupTest {
     @Test
     fun theFirstStartAsksAndTheNextOneGoesStraightToTheGames() {
         SaveStore(app).clear()
-        val store = SettingsStore(app).apply { save(Settings(language = AppLanguage.ENGLISH)); setupDone = false }
+        // A fresh install: nothing stored yet (the language follows the system, English here).
+        val store = SettingsStore(app)
         rule.setContent { MegaGamesApp(store, SaveStore(app), offerResume = true, firstRun = true) }
         rule.onNodeWithText("Welcome to Mili Games!").assertIsDisplayed()
         // Skipping answers nothing and keeps the settings as they were.
         rule.onNodeWithText("Skip").performClick()
         rule.onNodeWithText("Choose your game").assertIsDisplayed()
         assertTrue(SettingsStore(app).setupDone)
-        assertEquals(Settings(language = AppLanguage.ENGLISH), SettingsStore(app).load())
+        assertEquals(Settings(), SettingsStore(app).load())
         // The settings open the questions again.
         rule.onNodeWithContentDescription("Settings").performClick()
         rule.onNodeWithText("Initial setup").performScrollTo().performClick()
@@ -111,15 +114,68 @@ class SetupTest {
     }
 
     @Test
-    fun aGameWaitingToBeContinuedComesBeforeTheQuestions() {
+    fun aGameWaitingToBeContinuedGoesFirstAndSkipsTheQuestionsForGood() {
         val saves = SaveStore(app)
-        val store = SettingsStore(app).apply { save(Settings(language = AppLanguage.ENGLISH, openLastGame = true)); setupDone = false }
+        val store = SettingsStore(app).apply { save(Settings(language = AppLanguage.ENGLISH, openLastGame = true)) }
         saves.save(SavedGame(GameId.REVERSI.key, Difficulty.EASY, AppJson.encodeToJsonElement(ReversiState.serializer(), ReversiState(Reversi.initial().toList()))))
         repeat(50) { if (saves.load() == null) Thread.sleep(20) }
         rule.setContent { MegaGamesApp(store, saves, offerResume = true, firstRun = true) }
         rule.onNodeWithText("Welcome back!").assertIsDisplayed()
         assertEquals(0, rule.onAllNodesWithText("Welcome to Mili Games!").fetchSemanticsNodes().size)
-        assertFalse(SettingsStore(app).setupDone)
+        assertTrue(SettingsStore(app).setupDone)
         saves.clear()
+    }
+
+    private fun launch(store: SettingsStore, saves: SaveStore = SaveStore(app)) {
+        rule.setContent { MegaGamesApp(store, saves, offerResume = false, firstRun = true) }
+    }
+
+    @Test
+    fun anExistingUserWithStoredSettingsNeverSeesTheSetup() {
+        SaveStore(app).clear()
+        val store = SettingsStore(app).apply { save(Settings(language = AppLanguage.ENGLISH, fontScale = 1.2f)) }
+        assertFalse(store.setupDone)
+        launch(store)
+        rule.onNodeWithText("Choose your game").assertIsDisplayed()
+        assertEquals(0, rule.onAllNodesWithText("Welcome to Mili Games!").fetchSemanticsNodes().size)
+        assertTrue(SettingsStore(app).setupDone)
+    }
+
+    @Test
+    fun anExistingUserWithAGameInProgressNeverSeesTheSetup() {
+        val saves = SaveStore(app)
+        saves.clear()
+        saves.save(SavedGame(GameId.REVERSI.key, Difficulty.EASY, AppJson.encodeToJsonElement(ReversiState.serializer(), ReversiState(Reversi.initial().toList()))))
+        saves.flush()
+        val store = SettingsStore(app)
+        launch(store, saves)
+        rule.onNodeWithText("Choose your game").assertIsDisplayed()
+        assertTrue(SettingsStore(app).setupDone)
+        saves.clear()
+    }
+
+    @Test
+    fun anExistingUserWithALastingWorldNeverSeesTheSetup() {
+        SaveStore(app).clear()
+        val worlds = WorldStore(app)
+        worlds.save("pet", Int.serializer(), 1)
+        worlds.flush()
+        val store = SettingsStore(app)
+        launch(store)
+        rule.onNodeWithText("Choose your game").assertIsDisplayed()
+        assertTrue(SettingsStore(app).setupDone)
+    }
+
+    @Test
+    fun aFreshInstallThatLeavesTheSetupHalfwayStillSeesItNextTime() {
+        SaveStore(app).clear()
+        val store = SettingsStore(app)
+        // The check ran at the first launch and found nothing; an answer is then saved as a setting.
+        store.skipSetupForExistingUser(SaveStore(app), WorldStore(app))
+        store.save(Settings(fontScale = 1.4f))
+        store.skipSetupForExistingUser(SaveStore(app), WorldStore(app))
+        assertFalse(store.setupDone)
+        launch(store)
+        rule.onNodeWithText("Welcome to Mili Games!").assertIsDisplayed()
     }
 }

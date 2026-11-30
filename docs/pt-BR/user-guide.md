@@ -38,7 +38,7 @@ Requisitos: Android 6.0 ou mais novo, cerca de 5 MB livres. O app nunca precisa 
 
 ## Como navegar
 
-Na primeira vez que abre, o app faz algumas perguntas rápidas, uma por tela (tamanho do texto, qual mão você usa, como os jogos aparecem na lista, fundo claro ou escuro, dificuldade). Cada resposta vale na hora, **Pular** deixa tudo como está, e **Configuração inicial**, no fim das configurações, faz as perguntas de novo.
+Na primeira vez que abre depois de instalado do zero (não depois de uma atualização), o app faz algumas perguntas rápidas, uma por tela (tamanho do texto, qual mão você usa, como os jogos aparecem na lista, fundo claro ou escuro, dificuldade). Cada resposta vale na hora, **Pular** deixa tudo como está, e **Configuração inicial**, no fim das configurações, faz as perguntas de novo.
 
 Depois disso, o app tem só três tipos de tela.
 

@@ -38,7 +38,7 @@ Configuration requise : Android 6.0 ou plus récent, environ 5 Mo libres. L’ap
 
 ## Se déplacer dans l’application
 
-À la première ouverture, l’application pose quelques questions rapides, une par écran (taille du texte, main utilisée, présentation de la liste des jeux, fond clair ou sombre, difficulté). Chaque réponse s’applique tout de suite, **Passer** laisse tout tel quel, et **Réglages de départ**, à la fin des réglages, repose les questions.
+À la première ouverture après une nouvelle installation (pas après une mise à jour), l’application pose quelques questions rapides, une par écran (taille du texte, main utilisée, présentation de la liste des jeux, fond clair ou sombre, difficulté). Chaque réponse s’applique tout de suite, **Passer** laisse tout tel quel, et **Réglages de départ**, à la fin des réglages, repose les questions.
 
 Ensuite, l’application n’a que trois sortes d’écrans.
 
