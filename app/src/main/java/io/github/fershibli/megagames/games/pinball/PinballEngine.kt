@@ -276,6 +276,26 @@ class Table(private val difficulty: Difficulty, private val random: Random = Ran
     var effects = true
     val sparks = FloatArray(SPARKS * 5)
 
+    /** Taps in the current tilt combo (0 when none, at most [TILT_MAX_TAPS]). */
+    var tiltTaps = 0
+        private set
+    /** Angle of the last nudge in degrees: 0 is right, 90 is straight up, 180 is left (always the upper half). */
+    var tiltDegrees = 0f
+        private set
+    /** Speed given to the ball by the last nudge, in table widths per second. */
+    var tiltPower = 0f
+        private set
+    private var lastTiltMs = Long.MIN_VALUE
+    /** Seconds the table keeps shaking after a tilt. */
+    var shaking = 0f
+        private set
+    private var shakeStrength = 0f
+    /** How far the table is shaken right now, in table widths (0 when [effects] is off). */
+    var shakeX = 0f
+        private set
+    var shakeY = 0f
+        private set
+
     /** Whether the ball is sitting in the launch lane, ready to go. */
     val onPlunger: Boolean get() = inPlay && !launched && ramp < 0f
 
@@ -302,6 +322,45 @@ class Table(private val difficulty: Difficulty, private val random: Random = Ran
         pulling = false
         launched = true
         age = 0f
+        return true
+    }
+
+    /**
+     * Shakes the table: the ball gets a small push in a random direction in the upper half (an angle
+     * from 0 to 180 degrees, see [tiltDegrees]). Up to [TILT_MAX_TAPS] taps within [TILT_COMBO_MS] of
+     * each other make the push a little stronger, the faster the stronger. [nowMs] is any steadily
+     * growing clock in milliseconds. Nothing is ever lost for tilting. Returns false when there is
+     * no ball to push (the table still shakes, if [effects] allows).
+     */
+    fun tilt(nowMs: Long): Boolean {
+        val gap = nowMs - lastTiltMs
+        tiltTaps = if (lastTiltMs != Long.MIN_VALUE && gap in 0 until TILT_COMBO_MS) (tiltTaps + 1).coerceAtMost(TILT_MAX_TAPS) else 1
+        lastTiltMs = nowMs
+        // 0 for the first tap, up to 1 on the third; scaled by how quick the last tap followed.
+        val combo = (tiltTaps - 1).toFloat() / (TILT_MAX_TAPS - 1)
+        val quick = if (tiltTaps > 1) 1f - gap.toFloat() / TILT_COMBO_MS else 0f
+        val level = combo * quick
+        tiltPower = TILT_POWER + (TILT_POWER_MAX - TILT_POWER) * level
+        tiltDegrees = random.nextFloat() * TILT_ARC
+        if (effects) {
+            shaking = TILT_SHAKE_SECONDS
+            shakeStrength = TILT_SHAKE + (TILT_SHAKE_MAX - TILT_SHAKE) * level
+        }
+        if (!inPlay || !launched || ramp >= 0f) return false
+        val a = tiltDegrees * (PI.toFloat() / 180f)
+        // y grows downwards on the table, so "up" is a negative vy.
+        val before = hypot(vx, vy)
+        var nvx = vx + cos(a) * tiltPower
+        var nvy = vy - sin(a) * tiltPower
+        // Gentle: a tilt never sends the ball faster than this (unless it already was).
+        val limit = maxOf(before, TILT_SPEED_CAP)
+        val after = hypot(nvx, nvy)
+        if (after > limit) {
+            nvx *= limit / after
+            nvy *= limit / after
+        }
+        vx = nvx
+        vy = nvy
         return true
     }
 
@@ -337,6 +396,16 @@ class Table(private val difficulty: Difficulty, private val random: Random = Ran
         val h = dt / sub
         for (i in glow.indices) glow[i] = (glow[i] - seconds).coerceAtLeast(0f)
         raising = (raising - seconds).coerceAtLeast(0f)
+        if (shaking > 0f) {
+            shaking = (shaking - seconds).coerceAtLeast(0f)
+            val fade = shakeStrength * shaking / TILT_SHAKE_SECONDS
+            val phase = shaking * TILT_SHAKE_RATE
+            shakeX = sin(phase) * fade
+            shakeY = cos(phase * 1.3f) * fade * 0.6f
+        } else {
+            shakeX = 0f
+            shakeY = 0f
+        }
         if (pulling && onPlunger) charge = (charge + seconds / CHARGE_SECONDS).coerceAtMost(1f)
         for (i in 0 until SPARKS) {
             val k = i * 5
@@ -480,6 +549,21 @@ class Table(private val difficulty: Difficulty, private val random: Random = Ran
         const val BLINK_SECONDS = 0.45f
         const val RAISE_SECONDS = 1.0f
         const val RAMP_ENTRY_SPEED = 0.3f
+        /** A tilt tap is part of the combo when it comes within this many milliseconds of the last one. */
+        const val TILT_COMBO_MS = 700L
+        const val TILT_MAX_TAPS = 3
+        /** The push is spread over the upper half: 0 to this many degrees. */
+        const val TILT_ARC = 180f
+        /** Gentle pushes (table widths per second): a single tap, and the strongest quick triple tap. */
+        const val TILT_POWER = 0.45f
+        const val TILT_POWER_MAX = 0.8f
+        /** Pushes add up, but not past this speed (a launch is faster than 2). */
+        const val TILT_SPEED_CAP = 1.2f
+        const val TILT_SHAKE_SECONDS = 0.45f
+        /** Shake distance (table widths) for a single tap and for the strongest combo. */
+        const val TILT_SHAKE = 0.008f
+        const val TILT_SHAKE_MAX = 0.016f
+        const val TILT_SHAKE_RATE = 70f
     }
 
     private class Contact(val nx: Float, val ny: Float, val depth: Float, val svx: Float, val svy: Float)

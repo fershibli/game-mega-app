@@ -13,11 +13,15 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,14 +36,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
@@ -48,6 +56,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.github.fershibli.megagames.R
 import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.GameOutcome
@@ -58,7 +67,6 @@ import io.github.fershibli.megagames.games.arcade.KeepBest
 import io.github.fershibli.megagames.games.arcade.Records
 import io.github.fershibli.megagames.games.arcade.rememberRunning
 import io.github.fershibli.megagames.ui.components.BigButton
-import io.github.fershibli.megagames.ui.components.ButtonStyle
 import io.github.fershibli.megagames.ui.components.GameLayout
 import io.github.fershibli.megagames.ui.components.LoadGame
 import io.github.fershibli.megagames.ui.theme.LocalPalette
@@ -67,15 +75,36 @@ import io.github.fershibli.megagames.ui.theme.currentMotion
 import io.github.fershibli.megagames.core.Motion
 import io.github.fershibli.megagames.ui.theme.currentPace
 import io.github.fershibli.megagames.ui.theme.wait
+import kotlin.random.Random
 
 /** Milliseconds between two frames of the table. */
 private const val FRAME_MS = 16L
+private const val NANOS_PER_MS = 1_000_000L
 
+private fun uptimeMs() = System.nanoTime() / NANOS_PER_MS
+
+/** Height of the band of flipper and tilt buttons at the bottom of the screen. */
+private val BAND_HEIGHT = 104.dp
+/** Width of the tilt button's own touch area; the flippers' areas stop where it starts. */
+private val TILT_ZONE = 88.dp
+/** The drawn tilt button is a square this big, centred in its touch area. */
+private val TILT_SIZE = 72.dp
+/** Visual margin between a flipper button and the screen edge, and between it and the tilt area. */
+private val PAD_EDGE = 12.dp
+private val PAD_INNER = 4.dp
+private val PAD_TOP = 8.dp
+private val PAD_BOTTOM = 12.dp
+private val LAUNCH_HEIGHT = 64.dp
+
+/**
+ * The pinball game. [random], [onTable] and [clock] exist for tests: they pick the tilt angles,
+ * hand out the table that is being played and tell the time (in milliseconds) of each tilt tap.
+ */
 @Composable
-fun PinballGame(host: GameHost) {
+fun PinballGame(host: GameHost, random: Random = Random.Default, onTable: ((Table) -> Unit)? = null, clock: () -> Long = ::uptimeMs) {
     val store = rememberWorldStore()
     LoadGame(host, PinballState.serializer(), { Pinball.newGame(host.difficulty, Records.best(store, host.game, host.difficulty)) }) { state ->
-        PinballScreen(state, host, store)
+        PinballScreen(state, host, store, random, onTable, clock)
     }
 }
 
@@ -83,13 +112,13 @@ fun PinballGame(host: GameHost) {
 private enum class Note { NONE, SAVED, LOST, STARS, LANES, TARGETS }
 
 @Composable
-private fun PinballScreen(state: MutableState<PinballState>, host: GameHost, store: WorldStore) {
+private fun PinballScreen(state: MutableState<PinballState>, host: GameHost, store: WorldStore, random: Random, onTable: ((Table) -> Unit)?, clock: () -> Long) {
     val s = state.value
     val p = LocalPalette.current
     val pace = currentPace
     val haptics = currentHaptics
     var running by rememberRunning()
-    val table = remember { Table(s.difficulty) }
+    val table = remember { Table(s.difficulty, random).also { onTable?.invoke(it) } }
     val backdrop = remember { PinballBackdrop() }
     table.effects = currentMotion != Motion.NONE
     var frame by remember { mutableIntStateOf(0) }
@@ -157,6 +186,11 @@ private fun PinballScreen(state: MutableState<PinballState>, host: GameHost, sto
         frame++
     }
 
+    fun tilt() {
+        if (table.tilt(clock())) haptics.button()
+        frame++
+    }
+
     GameLayout(
         status = {
             val lines = listOfNotNull(
@@ -166,23 +200,23 @@ private fun PinballScreen(state: MutableState<PinballState>, host: GameHost, sto
             )
             ScorePanel(lines.joinToString("\n"), Modifier.testTag("pinball-status"))
         },
+        controlsPadding = PaddingValues(0.dp),
         controls = {
-            // The flipper buttons keep their physical sides in every language.
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                FlipperButton(stringResource(R.string.pinball_left), Modifier.weight(1f).testTag("pinball-left"), !s.over) { table.pressed[0] = it; frame++ }
-                FlipperButton(stringResource(R.string.pinball_right), Modifier.weight(1f).testTag("pinball-right"), !s.over) { table.pressed[1] = it; frame++ }
-            }
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                @Suppress("UNUSED_EXPRESSION") frame
+            @Suppress("UNUSED_EXPRESSION") frame
+            // The ball waits on the plunger: its button sits just above the flippers.
+            Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 10.dp).height(LAUNCH_HEIGHT)) {
                 if (table.onPlunger) {
-                    LaunchButton(stringResource(R.string.pinball_launch), table.charge, Modifier.weight(1f).testTag("pinball-launch"), { table.pulling = it; frame++ }, ::launch)
-                } else {
-                    BigButton(
-                        stringResource(if (running) R.string.pinball_pause else R.string.pinball_continue), { running = !running },
-                        Modifier.weight(1f), style = ButtonStyle.SECONDARY, enabled = !s.over && table.inPlay, compact = true,
-                    )
+                    LaunchButton(stringResource(R.string.pinball_launch), table.charge, Modifier.fillMaxWidth().testTag("pinball-launch"), { table.pulling = it; frame++ }, ::launch)
+                }
+            }
+            // The band at the very bottom: each flipper owns its side, the tilt button the middle.
+            // The areas that react to touch fill the whole band, the drawn buttons keep a margin.
+            // Physical sides in every language, so the arrows keep pointing the right way.
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Row(Modifier.fillMaxWidth().height(BAND_HEIGHT)) {
+                    FlipperPad(stringResource(R.string.pinball_left), stringResource(R.string.pinball_left_description), true, Modifier.weight(1f).testTag("pinball-left"), !s.over) { table.pressed[0] = it; frame++ }
+                    TiltPad(stringResource(R.string.pinball_tilt), stringResource(R.string.pinball_tilt_description), Modifier.testTag("pinball-tilt"), !s.over && running && table.inPlay, ::tilt)
+                    FlipperPad(stringResource(R.string.pinball_right), stringResource(R.string.pinball_right_description), false, Modifier.weight(1f).testTag("pinball-right"), !s.over) { table.pressed[1] = it; frame++ }
                 }
             }
         },
@@ -194,6 +228,12 @@ private fun PinballScreen(state: MutableState<PinballState>, host: GameHost, sto
                 Canvas(
                     Modifier
                         .size(w, w * Pinball.HEIGHT)
+                        .graphicsLayer {
+                            // The tilt shakes the whole table (the offsets stay zero when movement is turned down).
+                            @Suppress("UNUSED_EXPRESSION") frame
+                            translationX = table.shakeX * size.width
+                            translationY = table.shakeY * size.width
+                        }
                         .semantics { contentDescription = description }
                         .testTag("pinball-table")
                         .pointerInput(Unit) {
@@ -287,26 +327,38 @@ private fun LaunchButton(label: String, charge: Float, modifier: Modifier, onHol
         contentAlignment = Alignment.Center,
     ) {
         Box(Modifier.align(Alignment.CenterStart).fillMaxHeight().fillMaxWidth(charge.coerceIn(0f, 1f)).background(Color.White.copy(alpha = 0.3f)))
-        // Black or white, whichever stands out more on the button.
-        val l = p.success.luminance()
-        val ink = if ((l + 0.05f) / 0.05f > 1.05f / (l + 0.05f)) Color.Black else Color.White
+        val ink = inkOn(p.success)
         Text("▲ $label", style = MaterialTheme.typography.titleLarge, color = ink, textAlign = TextAlign.Center)
     }
 }
 
-/** A big button that works a flipper while it is held down. */
+/** Black or white, whichever stands out more on [background]. */
+private fun inkOn(background: Color): Color {
+    val l = background.luminance()
+    return if ((l + 0.05f) / 0.05f > 1.05f / (l + 0.05f)) Color.Black else Color.White
+}
+
+/**
+ * A flipper's whole side of the bottom band: holding anywhere in it raises the flipper. The drawn
+ * button is shaped like a bullet: the end it points to (the screen edge) is a full half circle,
+ * the other end is straight. It is inset from the edges, but touching the margin still counts.
+ */
 @Composable
-private fun FlipperButton(label: String, modifier: Modifier, enabled: Boolean, onPress: (Boolean) -> Unit) {
+private fun FlipperPad(label: String, description: String, pointsLeft: Boolean, modifier: Modifier, enabled: Boolean, onPress: (Boolean) -> Unit) {
     val p = LocalPalette.current
     var down by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(18.dp)
+    val shape = if (pointsLeft) RoundedCornerShape(topStartPercent = 50, topEndPercent = 0, bottomEndPercent = 0, bottomStartPercent = 50)
+    else RoundedCornerShape(topStartPercent = 0, topEndPercent = 50, bottomEndPercent = 50, bottomStartPercent = 0)
+    val fill = if (down) p.primary.copy(alpha = 0.8f) else p.primary
     Box(
         modifier
-            .height(72.dp)
-            .clip(shape)
-            .background(if (down) p.primary.copy(alpha = 0.8f) else p.primary)
-            .border(if (p.strongOutlines) 2.dp else 0.dp, p.outline, shape)
-            .semantics { role = Role.Button }
+            .fillMaxHeight()
+            .semantics {
+                role = Role.Button
+                contentDescription = description
+                selected = down
+                if (!enabled) disabled()
+            }
             .pointerInput(enabled) {
                 if (!enabled) return@pointerInput
                 awaitEachGesture {
@@ -318,8 +370,74 @@ private fun FlipperButton(label: String, modifier: Modifier, enabled: Boolean, o
                     onPress(false)
                 }
             },
+    ) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .padding(start = if (pointsLeft) PAD_EDGE else PAD_INNER, end = if (pointsLeft) PAD_INNER else PAD_EDGE, top = PAD_TOP, bottom = PAD_BOTTOM)
+                .clip(shape)
+                .background(fill)
+                .border(if (p.strongOutlines) 2.dp else 0.dp, p.outline, shape),
+            contentAlignment = Alignment.Center,
+        ) {
+            // The words shrink to fit a narrow screen instead of breaking in the middle.
+            val style = MaterialTheme.typography.titleLarge
+            BasicText(
+                label, Modifier.clearAndSetSemantics { }.padding(horizontal = 6.dp),
+                style = style.copy(color = p.onPrimary.copy(alpha = if (enabled) 1f else 0.4f), textAlign = TextAlign.Center),
+                maxLines = 1, autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
+            )
+        }
+    }
+}
+
+/**
+ * The tilt button between the flippers: a square, with a touch area of its own (the flippers'
+ * areas end where it starts). Tapping it shakes the table and nudges a stuck ball loose.
+ */
+@Composable
+private fun TiltPad(label: String, description: String, modifier: Modifier, enabled: Boolean, onTilt: () -> Unit) {
+    val p = LocalPalette.current
+    var down by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(12.dp)
+    val fill = p.highlight.copy(alpha = if (enabled) 1f else 0.5f)
+    Box(
+        modifier
+            .width(TILT_ZONE)
+            .fillMaxHeight()
+            .semantics {
+                role = Role.Button
+                contentDescription = description
+                if (!enabled) disabled()
+                onClick { if (enabled) onTilt(); true }
+            }
+            .pointerInput(enabled) {
+                if (!enabled) return@pointerInput
+                awaitEachGesture {
+                    awaitFirstDown()
+                    down = true
+                    onTilt()
+                    waitForUpOrCancellation()
+                    down = false
+                }
+            },
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, style = MaterialTheme.typography.titleLarge, color = p.onPrimary.copy(alpha = if (enabled) 1f else 0.4f), textAlign = TextAlign.Center)
+        Box(
+            Modifier
+                .padding(top = PAD_TOP / 2, bottom = PAD_BOTTOM / 2)
+                .size(TILT_SIZE)
+                .clip(shape)
+                .background(if (down) fill.copy(alpha = fill.alpha * 0.8f) else fill)
+                .border(2.dp, p.outline, shape),
+            contentAlignment = Alignment.Center,
+        ) {
+            val style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+            BasicText(
+                label, Modifier.clearAndSetSemantics { }.padding(horizontal = 4.dp),
+                style = style.copy(color = inkOn(p.highlight).copy(alpha = if (enabled) 1f else 0.5f), textAlign = TextAlign.Center),
+                maxLines = 1, autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
+            )
+        }
     }
 }

@@ -10,6 +10,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.sin
 import kotlin.random.Random
 
@@ -261,5 +262,128 @@ class PinballTest {
         t.vy = 1f
         t.step(0.05f, PinballState(Difficulty.HARD))
         assertTrue((0 until Table.SPARKS).all { t.sparks[it * 5 + 4] <= 0f })
+    }
+
+    private fun flying(seed: Int = 1): Table {
+        val t = Table(Difficulty.HARD, Random(seed))
+        t.serve()
+        t.launch()
+        t.vx = 0f
+        t.vy = 0f
+        return t
+    }
+
+    @Test
+    fun aTiltPushesTheBallInTheUpperHalfWithAnyAngleFromZeroToOneEighty() {
+        // 0 degrees is to the right, 90 straight up, 180 to the left; y grows downwards.
+        var low = 180f
+        var high = 0f
+        repeat(300) { seed ->
+            val t = flying(seed)
+            assertTrue(t.tilt(0))
+            assertTrue("angle ${t.tiltDegrees}", t.tiltDegrees in 0f..Table.TILT_ARC)
+            assertEquals(cos(Math.toRadians(t.tiltDegrees.toDouble())).toFloat() * t.tiltPower, t.vx, 1e-4f)
+            assertEquals(-sin(Math.toRadians(t.tiltDegrees.toDouble())).toFloat() * t.tiltPower, t.vy, 1e-4f)
+            assertTrue("never pushes down", t.vy <= 1e-6f)
+            low = minOf(low, t.tiltDegrees)
+            high = maxOf(high, t.tiltDegrees)
+        }
+        assertTrue("angles are spread over the half: $low..$high", low < 20f && high > 160f)
+    }
+
+    @Test
+    fun quickRepeatedTapsPushHarderUpToTheThirdAndASlowTapStartsOver() {
+        val t = flying()
+        t.tilt(0)
+        val first = t.tiltPower
+        assertEquals(1, t.tiltTaps)
+        t.tilt(150)
+        val second = t.tiltPower
+        t.tilt(300)
+        val third = t.tiltPower
+        assertEquals(3, t.tiltTaps)
+        assertTrue("$first $second $third", first < second && second < third)
+        // A fourth quick tap stays at the cap.
+        t.tilt(450)
+        assertEquals(3, t.tiltTaps)
+        assertEquals(third, t.tiltPower, 1e-6f)
+        assertTrue(t.tiltPower <= Table.TILT_POWER_MAX + 1e-6f)
+        // After a pause the combo is gone.
+        t.tilt(450 + Table.TILT_COMBO_MS)
+        assertEquals(1, t.tiltTaps)
+        assertEquals(first, t.tiltPower, 1e-6f)
+    }
+
+    @Test
+    fun theFasterTheTapsTheStrongerTheTilt() {
+        fun third(gap: Long): Float {
+            val t = flying()
+            t.tilt(0)
+            t.tilt(gap)
+            t.tilt(gap * 2)
+            return t.tiltPower
+        }
+        assertTrue(third(80) > third(200))
+        assertTrue(third(200) > third(500))
+        assertTrue(third(500) >= Table.TILT_POWER)
+    }
+
+    @Test
+    fun aTiltIsGentleAndNeverEndsTheBall() {
+        repeat(20) { seed ->
+            val t = flying(seed)
+            var s = PinballState(Difficulty.HARD)
+            for (tap in 0 until 12) {
+                t.tilt(tap * 100L)
+                assertTrue(hypot(t.vx, t.vy) <= Table.TILT_SPEED_CAP + 1e-4f)
+            }
+            repeat(30) { s = t.step(frame, s).first }
+            assertEquals(Pinball.balls(Difficulty.HARD), s.balls)
+        }
+    }
+
+    @Test
+    fun withNoBallInFlightATiltMovesNothing() {
+        val t = Table(Difficulty.HARD, Random(1))
+        assertFalse(t.tilt(0))
+        t.serve()
+        // Still on the plunger: no push either.
+        assertFalse(t.tilt(10_000))
+        assertEquals(0f, t.vx, 0f)
+        assertEquals(0f, t.vy, 0f)
+    }
+
+    @Test
+    fun theTableShakesAfterATiltAndSettlesAgain() {
+        val t = flying()
+        t.tilt(0)
+        assertTrue(t.shaking > 0f)
+        var s = PinballState(Difficulty.HARD)
+        var moved = false
+        repeat(60) {
+            s = t.step(frame, s).first
+            if (t.shakeX != 0f || t.shakeY != 0f) moved = true
+            assertTrue(kotlin.math.abs(t.shakeX) < 0.05f)
+        }
+        assertTrue(moved)
+        assertEquals(0f, t.shaking, 0f)
+        assertEquals(0f, t.shakeX, 0f)
+        assertEquals(0f, t.shakeY, 0f)
+    }
+
+    @Test
+    fun withMovementOffTheTableStaysStillButTheBallStillGetsTheNudge() {
+        val t = flying()
+        t.effects = false
+        assertTrue(t.tilt(0))
+        assertEquals(0f, t.shaking, 0f)
+        var s = PinballState(Difficulty.HARD)
+        repeat(10) {
+            s = t.step(frame, s).first
+            assertEquals(0f, t.shakeX, 0f)
+            assertEquals(0f, t.shakeY, 0f)
+        }
+        assertTrue(t.tiltPower > 0f)
+        assertTrue(t.vy < 0.5f)
     }
 }
