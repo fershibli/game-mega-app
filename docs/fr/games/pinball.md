@@ -6,8 +6,9 @@ Une table de flipper tranquille : la bille roule lentement et on a le temps de l
 
 ## Comment jouer
 - Touchez **Placer la bille** : elle attend sur le ressort, en bas à droite. Appuyez ensuite sur **▲ Lancer** pour qu’elle monte dans son couloir et entre sur la table. En Moyen et Difficile, plus vous maintenez Lancer, plus elle part fort ; en Facile la force est choisie pour vous.
-- **Maintenez** les grands boutons **◀ Gauche** et **Droite ▶** (ou simplement la moitié gauche ou droite de la table) pour lever ce batteur ; relâchez pour le baisser. Rattrapez la bille quand elle descend et renvoyez-la en haut.
-- La bille est perdue si elle tombe entre les batteurs. **Pause** arrête la table à tout moment, tout comme quitter l’application.
+- **Maintenez** les grands boutons **◀ Gauche** et **Droite ▶**, en bas de l’écran (ou simplement la moitié gauche ou droite de la table) pour lever ce batteur ; relâchez pour le baisser. La zone de toucher de chaque bouton est grande et va jusqu’aux bords de l’écran : un doigt qui tombe un peu à côté compte aussi. Rattrapez la bille quand elle descend et renvoyez-la en haut.
+- Si la bille se coince, touchez **Secouer**, le bouton carré entre les deux : la table tremble et la bille reçoit une poussée douce dans une direction au hasard (quelque part dans la moitié haute). Touchez-le jusqu’à trois fois de suite, et vite, pour secouer plus fort. On ne perd jamais rien en l’utilisant.
+- La bille est perdue si elle tombe entre les batteurs. Ouvrir les **Réglages** (la roue dentée) arrête la table, tout comme quitter l’application ; en revenant, touchez **Continuer**.
 
 ## Points
 | Quoi | Points |

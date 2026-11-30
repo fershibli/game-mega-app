@@ -6,8 +6,9 @@ Uma mesa de pinball tranquila: a bola rola devagar e dá tempo de ver ela chegan
 
 ## Como jogar
 - Toque em **Colocar a bola**: ela espera na mola, embaixo à direita. Depois aperte **▲ Lançar** para mandá-la subir pela raia e entrar na mesa. No Médio e no Difícil, quanto mais tempo você segura Lançar, mais forte ela sai; no Fácil a força é escolhida para você.
-- **Segure** os botões grandes **◀ Esquerda** e **Direita ▶** (ou simplesmente segure a metade esquerda ou direita da mesa) para levantar aquela palheta; solte para baixar. Pegue a bola quando ela descer e mande de volta para cima.
-- A bola se perde quando cai entre as palhetas. **Pausar** para a mesa a qualquer momento, e sair do app também.
+- **Segure** os botões grandes **◀ Esquerda** e **Direita ▶**, na parte de baixo da tela (ou simplesmente segure a metade esquerda ou direita da mesa) para levantar aquela palheta; solte para baixar. A área de toque de cada botão é grande e vai até as bordas da tela, então um dedo que cai um pouco ao lado também vale. Pegue a bola quando ela descer e mande de volta para cima.
+- Se a bola prender, toque em **Tilt**, o botão quadrado entre os dois: a mesa treme e a bola ganha um empurrão leve numa direção sorteada (em algum ponto da metade de cima). Toque até três vezes seguidas, e rápido, para tremer mais forte. Nada se perde por usar.
+- A bola se perde quando cai entre as palhetas. Abrir as **Configurações** (a engrenagem) para a mesa, e sair do app também; ao voltar, toque em **Continuar**.
 
 ## Pontos
 | O quê | Pontos |
