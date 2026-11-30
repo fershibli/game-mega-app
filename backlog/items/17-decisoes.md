@@ -2,7 +2,7 @@
 
 Ninguém implementa nada daqui sem a resposta dela.
 
-1. **Tutorial:** quais jogos ganham lição em seguida (item 08).
+1. **Tutorial:** quais jogos ganham lição em seguida (item 08). **Decidido:** todos. Os jogos que já existem ganham a lição em lotes; todo jogo novo já vem com lição interativa (regra em `rules/07-pronto.md`).
 2. **Tempo nos jogos contra o relógio:** guardar o tempo restante ao continuar uma partida salva?
 3. **Configuração inicial:** mostrar só para quem instala o app do zero, ou também para quem já usa? (Hoje aparece uma vez para todos.)
 4. **Atalho:** botão "Jogar como da última vez" na tela de apresentação do jogo, para encurtar os toques.
