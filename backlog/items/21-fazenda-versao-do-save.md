@@ -25,7 +25,7 @@ As mudanças da #111 (conquistas novas, mais estrelas, receitas, melhorias, pedi
     - **não têm a opção "ignorar"**;
     - ficam **fora do limite** da lista de pedidos (são itens independentes);
     - usam **cor de cartão diferente** dos pedidos comuns.
-- Quando o pedido especial é entregue, o animal passa a contar como conquistado (a forma exata, e se algo é cobrado em estrelas, fica **a definir** com a dona do produto).
+- Quando o pedido especial é entregue, o animal passa a contar como conquistado (a forma exata fica **a definir** com a dona do produto; estrelas nunca são gastas, veja o item 22).
 - Saves já na versão nova não mudam.
 
 ## Regra de projeto proposta
