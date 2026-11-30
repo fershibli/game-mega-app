@@ -25,8 +25,8 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 15 | [Revisão dos dicionários](items/15-dicionarios.md) | conteúdo | — | aguardando decisão |
 | 16 | [Dívida técnica e CI](items/16-divida-tecnica.md) | engenharia | — | livre |
 | 17 | [Decisões que esperam a dona do produto](items/17-decisoes.md) | produto | — | aguardando decisão |
-| 18 | [Timer só começa depois que o jogo carrega](items/18-timer-so-apos-carregar.md) | bug (jogos com tempo) | — | livre |
-| 19 | [Recomeçar com confirmação nos jogos com tempo](items/19-recomecar-com-confirmacao.md) | jogos com tempo | 18 | livre |
+| 18 | [Timer só começa depois que o jogo carrega](items/18-timer-so-apos-carregar.md) | bug (jogos com tempo) | — | feito |
+| 19 | [Recomeçar com confirmação nos jogos com tempo](items/19-recomecar-com-confirmacao.md) | jogos com tempo | 18 | feito |
 | 20 | [Pinball: botões maiores, sem pausa e com Tilt](items/20-pinball-botoes-e-tilt.md) | jogo | — | em andamento (feat/pinball-buttons) |
 | 21 | [Fazenda: versão do save e migração](items/21-fazenda-versao-do-save.md) | jogo + salvamento | — | livre (prioridade alta) |
 | 22 | [Fazenda: progressão mais longa](items/22-fazenda-progressao-mais-longa.md) | jogo | 21 | livre (prioridade alta) |
