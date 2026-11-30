@@ -74,6 +74,7 @@ fun <T : Any> LoadGame(
         withContext(Dispatchers.Main) {
             val state = mutableStateOf(initial)
             loaded = state
+            host.markReady()
             snapshotFlow { state.value }.collect { host.save(serializer, it) }
         }
     }

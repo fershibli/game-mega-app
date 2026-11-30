@@ -51,6 +51,12 @@
     <string name="main_menu">Main menu</string>
     <string name="new_game_title">Start a new game?</string>
     <string name="new_game_message">The current game will be lost.</string>
+    <string name="restart_title">Start over?</string>
+    <string name="restart_message">Everything goes back to the way it started.</string>
+    <string name="restart_message_timed">Everything goes back to the way it started. You can also set the clock back to the full time.</string>
+    <string name="restart_positions_time">Restart positions and time</string>
+    <string name="restart_positions">Restart positions</string>
+    <string name="restart_confirm">Restart</string>
     <string name="resume_title">Welcome back!</string>
     <string name="resume_message">You have a game of %1$s in progress. Do you want to continue where you left off or go back to the main menu?</string>
     <string name="resume_continue">Continue playing</string>
