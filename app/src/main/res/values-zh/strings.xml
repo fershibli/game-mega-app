@@ -46,6 +46,12 @@
     <string name="main_menu">主菜单</string>
     <string name="new_game_title">开始新游戏吗？</string>
     <string name="new_game_message">当前这局游戏会丢失。</string>
+    <string name="restart_title">要重新开始吗？</string>
+    <string name="restart_message">一切都会回到开始时的样子。</string>
+    <string name="restart_message_timed">一切都会回到开始时的样子。也可以把计时恢复到完整时间。</string>
+    <string name="restart_positions_time">重置位置和时间</string>
+    <string name="restart_positions">仅重置位置</string>
+    <string name="restart_confirm">重新开始</string>
     <string name="resume_title">欢迎回来！</string>
     <string name="resume_message">你有一局“%1$s”还没玩完。要接着玩，还是回到主菜单？</string>
     <string name="resume_continue">继续游戏</string>

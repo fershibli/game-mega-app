@@ -11,7 +11,7 @@ Tocca una biglia, poi il buco vuoto **a due passi** in linea retta (su, giù, a 
 - **Resta una biglia nel buco segnato** (un piccolo anello dorato): il finale perfetto.
 - **Restano più biglie senza salti:** la partita finisce con calma e ti dice quante ne sono rimaste.
 
-**Annulla mossa** toglie un salto alla volta, tutte le volte che vuoi. **Ricomincia** rimette il tavoliere com’era all’inizio.
+**Annulla mossa** toglie un salto alla volta, tutte le volte che vuoi. **Ricomincia** rimette il tavoliere com’era all’inizio. **Ricomincia** chiede sempre conferma e, con un limite di tempo, puoi anche riportare l’orologio al tempo intero; l’orologio aspetta mentre decidi.
 
 ## I tavolieri
 - **Tavoliere inglese** — 33 buchi a croce. Tutti pieni tranne il centro. Il finale perfetto è l’ultima biglia al centro.

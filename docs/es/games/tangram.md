@@ -7,7 +7,7 @@ Siete piezas planas (dos triángulos grandes, uno mediano, dos pequeños, un cua
 ## Cómo jugar
 - Arrastra una pieza para moverla y tócala para girarla.
 - **Voltear** da la vuelta al paralelogramo.
-- Las piezas encajan solas cuando están cerca. **Pista** coloca una pieza; **Empezar de nuevo** las retira todas.
+- Las piezas encajan solas cuando están cerca. **Pista** coloca una pieza; **Empezar de nuevo** las retira todas. **Empezar de nuevo** siempre pregunta antes y, con límite de tiempo, también puedes volver el reloj al tiempo completo; el reloj espera mientras decides.
 
 ## Niveles
 - **Fácil:** el contorno de cada pieza aparece dentro de la figura.

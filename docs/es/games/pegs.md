@@ -11,7 +11,7 @@ Toca una canica y luego el agujero vacío **a dos pasos** en línea recta (arrib
 - **Queda una canica en el agujero marcado** (un pequeño anillo dorado): el final perfecto.
 - **Quedan varias canicas sin saltos:** el juego termina con calma y te dice cuántas quedaron.
 
-**Deshacer** quita un salto cada vez, tantas veces como quieras. **Reiniciar** deja el tablero como al principio.
+**Deshacer** quita un salto cada vez, tantas veces como quieras. **Reiniciar** deja el tablero como al principio. **Reiniciar** siempre pregunta antes y, con límite de tiempo, también puedes volver el reloj al tiempo completo; el reloj espera mientras decides.
 
 ## Los tableros
 - **Tablero inglés** — 33 agujeros en cruz. Todos llenos menos el centro. El final perfecto es la última canica en el centro.

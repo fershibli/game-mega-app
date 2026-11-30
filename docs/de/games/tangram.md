@@ -7,7 +7,7 @@ Sieben flache Teile (zwei große Dreiecke, ein mittleres, zwei kleine, ein Quadr
 ## So wird gespielt
 - Ziehe ein Teil, um es zu bewegen, und tippe es an, um es zu drehen.
 - **Wenden** dreht das Parallelogramm um.
-- Teile rasten von selbst ein, wenn sie nah genug sind. **Tipp** legt ein Teil; **Neu beginnen** nimmt alle zurück.
+- Teile rasten von selbst ein, wenn sie nah genug sind. **Tipp** legt ein Teil; **Neu beginnen** nimmt alle zurück. **Neu beginnen** fragt immer vorher nach, und bei einem Zeitlimit können Sie auch die Uhr auf die volle Zeit zurückstellen; die Uhr wartet, während Sie entscheiden.
 
 ## Stufen
 - **Leicht:** Der Umriss jedes Teils ist in der Form eingezeichnet.

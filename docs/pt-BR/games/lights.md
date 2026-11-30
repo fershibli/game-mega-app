@@ -7,7 +7,7 @@ Uma grade de lâmpadas, algumas acesas. Tocar numa lâmpada muda ela **e as vizi
 ## Como jogar
 - Toque numa lâmpada para mudar ela e as vizinhas.
 - **Desfazer** volta os últimos toques.
-- **Dica** marca com um anel uma lâmpada para tocar. **Recomeçar** volta as lâmpadas do início.
+- **Dica** marca com um anel uma lâmpada para tocar. **Recomeçar** volta as lâmpadas do início. **Recomeçar** sempre pergunta antes e, com limite de tempo, você também pode voltar o relógio ao tempo inteiro; o relógio espera enquanto você decide.
 - Todo desafio tem solução, e não há relógio.
 
 ## Níveis

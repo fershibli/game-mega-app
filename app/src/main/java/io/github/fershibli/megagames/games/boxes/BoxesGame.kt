@@ -48,6 +48,7 @@ import io.github.fershibli.megagames.games.arcade.ArrowPad
 import io.github.fershibli.megagames.games.arcade.swipes
 import io.github.fershibli.megagames.ui.art.darker
 import io.github.fershibli.megagames.ui.art.lighter
+import io.github.fershibli.megagames.ui.components.LocalAskRestart
 import io.github.fershibli.megagames.ui.components.AppIcon
 import io.github.fershibli.megagames.ui.components.BigButton
 import io.github.fershibli.megagames.ui.components.ButtonStyle
@@ -79,6 +80,7 @@ fun BoxesGame(host: GameHost) {
 
 @Composable
 private fun BoxesScreen(state: MutableState<BoxesState>, host: GameHost) {
+    val askRestart = LocalAskRestart.current
     val s = state.value
     val p = LocalPalette.current
     val pace = currentPace
@@ -172,9 +174,11 @@ private fun BoxesScreen(state: MutableState<BoxesState>, host: GameHost) {
                                 }
                             }, Modifier.fillMaxWidth(), icon = AppIcon.HINT, style = ButtonStyle.SECONDARY, enabled = playing, compact = true)
                             BigButton(stringResource(R.string.boxes_restart), {
-                                walk = null
-                                noWay = false
-                                state.value = Boxes.restart(state.value)
+                                askRestart {
+                                    walk = null
+                                    noWay = false
+                                    state.value = Boxes.restart(state.value)
+                                }
                             }, Modifier.fillMaxWidth(), icon = AppIcon.NEW_GAME, style = ButtonStyle.SECONDARY, enabled = playing && s.history.isNotEmpty(), compact = true)
                         }
                     }

@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import io.github.fershibli.megagames.R
 import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.GameOutcome
+import io.github.fershibli.megagames.ui.components.LocalAskRestart
 import io.github.fershibli.megagames.ui.components.ActionBar
 import io.github.fershibli.megagames.ui.components.AppIcon
 import io.github.fershibli.megagames.ui.components.BigButton
@@ -41,6 +42,7 @@ fun PegsGame(host: GameHost) {
 
 @Composable
 private fun PegsScreen(state: MutableState<PegsState>, host: GameHost) {
+    val askRestart = LocalAskRestart.current
     val pace = currentPace
     val s = state.value
     val resources = LocalResources.current
@@ -82,7 +84,7 @@ private fun PegsScreen(state: MutableState<PegsState>, host: GameHost) {
         controls = {
             ActionBar {
                 BigButton(stringResource(R.string.undo), { state.value = Pegs.undo(state.value) }, icon = AppIcon.UNDO, style = ButtonStyle.SECONDARY, enabled = s.history.isNotEmpty() && !host.finished)
-                BigButton(stringResource(R.string.pegs_restart), { state.value = Pegs.restart(state.value) }, icon = AppIcon.NEW_GAME, style = ButtonStyle.SECONDARY, enabled = s.history.isNotEmpty() && !host.finished)
+                BigButton(stringResource(R.string.pegs_restart), { askRestart { state.value = Pegs.restart(state.value) } }, icon = AppIcon.NEW_GAME, style = ButtonStyle.SECONDARY, enabled = s.history.isNotEmpty() && !host.finished)
             }
         },
     ) {

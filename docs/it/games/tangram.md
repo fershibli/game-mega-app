@@ -7,7 +7,7 @@ Sette pezzi piatti (due triangoli grandi, uno medio, due piccoli, un quadrato e 
 ## Come si gioca
 - Trascina un pezzo per spostarlo e toccalo per ruotarlo.
 - **Capovolgi** gira il parallelogramma.
-- I pezzi si incastrano da soli quando sono vicini. **Suggerimento** sistema un pezzo; **Ricomincia** li toglie tutti.
+- I pezzi si incastrano da soli quando sono vicini. **Suggerimento** sistema un pezzo; **Ricomincia** li toglie tutti. **Ricomincia** chiede sempre conferma e, con un limite di tempo, puoi anche riportare l’orologio al tempo intero; l’orologio aspetta mentre decidi.
 
 ## Livelli
 - **Facile:** il contorno di ogni pezzo è disegnato nella figura.

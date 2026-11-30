@@ -11,7 +11,7 @@ Touchez une bille, puis le trou vide **à deux pas** en ligne droite (en haut, e
 - **Il reste une bille dans le trou marqué** (un petit anneau doré) : le final parfait.
 - **Il reste plusieurs billes sans saut possible :** la partie se termine en douceur et indique combien il en reste.
 
-**Annuler** reprend un saut à la fois, autant de fois que vous voulez. **Recommencer** remet le plateau comme au départ.
+**Annuler** reprend un saut à la fois, autant de fois que vous voulez. **Recommencer** remet le plateau comme au départ. **Recommencer** demande toujours confirmation et, avec une limite de temps, vous pouvez aussi remettre l’horloge au temps complet ; l’horloge attend pendant que vous décidez.
 
 ## Les plateaux
 - **Plateau anglais** — 33 trous en croix. Tous sont pleins sauf le centre. Le final parfait : la dernière bille au centre.

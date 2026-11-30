@@ -11,7 +11,7 @@ Tippe auf eine Kugel und dann auf das leere Loch **zwei Schritte weiter** in ger
 - **Eine Kugel im markierten Loch** (ein kleiner goldener Ring): das perfekte Ende.
 - **Mehrere Kugeln übrig, kein Sprung mehr:** Das Spiel endet ganz ruhig und sagt, wie viele übrig sind.
 
-**Rückgängig** nimmt einen Sprung nach dem anderen zurück, so oft du willst. **Neu beginnen** stellt das Brett wieder wie am Anfang auf.
+**Rückgängig** nimmt einen Sprung nach dem anderen zurück, so oft du willst. **Neu beginnen** stellt das Brett wieder wie am Anfang auf. **Neu beginnen** fragt immer vorher nach, und bei einem Zeitlimit können Sie auch die Uhr auf die volle Zeit zurückstellen; die Uhr wartet, während Sie entscheiden.
 
 ## Die Bretter
 - **Englisches Brett** — 33 Löcher in Kreuzform. Alle sind besetzt außer der Mitte. Das perfekte Ende: die letzte Kugel in der Mitte.

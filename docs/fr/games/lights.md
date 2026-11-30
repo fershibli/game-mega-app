@@ -7,7 +7,7 @@ Une grille de lampes, dont certaines sont allumées. Toucher une lampe la change
 ## Comment jouer
 - Touche une lampe pour la changer avec ses voisines.
 - **Annuler** reprend les dernières touches.
-- **Indice** entoure une lampe à toucher. **Recommencer** remet les lampes du départ.
+- **Indice** entoure une lampe à toucher. **Recommencer** remet les lampes du départ. **Recommencer** demande toujours confirmation et, avec une limite de temps, vous pouvez aussi remettre l’horloge au temps complet ; l’horloge attend pendant que vous décidez.
 - Chaque défi a une solution, et il n’y a pas de chrono.
 
 ## Niveaux

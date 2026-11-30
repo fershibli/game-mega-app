@@ -49,6 +49,12 @@
     <string name="main_menu">القائمة الرئيسية</string>
     <string name="new_game_title">هل تبدأ لعبة جديدة؟</string>
     <string name="new_game_message">ستضيع اللعبة الحالية.</string>
+    <string name="restart_title">هل تبدأ من جديد؟</string>
+    <string name="restart_message">سيعود كل شيء إلى ما كان عليه في البداية.</string>
+    <string name="restart_message_timed">سيعود كل شيء إلى ما كان عليه في البداية. ويمكنك أيضًا إعادة الساعة إلى الوقت الكامل.</string>
+    <string name="restart_positions_time">إعادة المواضع والوقت</string>
+    <string name="restart_positions">إعادة المواضع فقط</string>
+    <string name="restart_confirm">إعادة البدء</string>
     <string name="resume_title">أهلًا بعودتك!</string>
     <string name="resume_message">لديك لعبة %1$s لم تنتهِ بعد. هل تريد المتابعة من حيث توقفت أم العودة إلى القائمة الرئيسية؟</string>
     <string name="resume_continue">متابعة اللعب</string>
