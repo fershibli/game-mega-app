@@ -194,7 +194,7 @@ private fun PinballScreen(state: MutableState<PinballState>, host: GameHost, sto
     GameLayout(
         status = {
             ScorePanel(
-                ScoreInfo(s.score, s.balls, newBest && s.recordToBeat > 0, s.multiplier > 1),
+                ScoreInfo(s.score, s.balls, newBest && s.recordToBeat > 0, s.multiplier > 1, Pinball.balls(s.difficulty), best),
                 Modifier.testTag("pinball-status"),
             )
         },

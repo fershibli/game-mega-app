@@ -3,6 +3,7 @@ package io.github.fershibli.megagames.games.pinball
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -47,6 +48,10 @@ data class ScoreInfo(
     /** The score is above the previous record: the trophy shows. */
     val newBest: Boolean,
     val double: Boolean,
+    /** Balls the game starts with, to draw the ones already used as dim. */
+    val totalBalls: Int = balls,
+    /** The best score so far (the previous record, or the score itself once passed). */
+    val record: Int = 0,
 )
 
 private val PANEL_BACK = Color(0xFF1A1030)
@@ -101,10 +106,19 @@ private fun PanelRows(info: ScoreInfo, line: Dp) {
         FitText(stringResource(R.string.pinball_points, groupDigits(info.score)), Modifier.weight(1f))
         TrophySlot(info.newBest, line)
     }
-    Row(Modifier.fillMaxWidth().height(line), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(line))
-        FitText(stringResource(R.string.pinball_balls, info.balls), Modifier.weight(1f))
-        DoubleSlot(info.double, line)
+    // The balls are drawn as balls (the used ones dim); the best score is small, at the other end.
+    val icon = line * 0.8f
+    val balls = stringResource(R.string.pinball_balls, info.balls)
+    val record = stringResource(R.string.pinball_record, groupDigits(info.record))
+    Row(Modifier.fillMaxWidth().height(line), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(Modifier.clearAndSetSemantics { contentDescription = balls }, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            repeat(info.totalBalls) { PixelIcon(BallArt, icon, alpha = if (it < info.balls) 1f else 0.25f) }
+        }
+        DoubleSlot(info.double, icon)
+        Box(Modifier.weight(1f))
+        val small = numberStyle.copy(fontSize = numberStyle.fontSize * 0.8f)
+        FitText(groupDigits(info.record), Modifier.weight(2f).semantics { contentDescription = record }, small, TextAlign.End)
+        PixelIcon(TrophyArt, icon, Modifier.clearAndSetSemantics { }, alpha = if (info.newBest) 1f else 0.4f)
     }
 }
 
@@ -160,4 +174,17 @@ private val TrophyArt = pixelArt(
     "....AAA....",
     "...AAAAA...",
     "...DDDDD...",
+)
+
+private val BallArt = pixelArt(
+    "s=D5DBE3 w=FFFFFF d=7B8794",
+    "..sssss..",
+    ".swwsssd.",
+    "swwsssssd",
+    "swsssssdd",
+    "sssssssdd",
+    "sssssssdd",
+    "sssssdddd",
+    ".sddddddd",
+    "..ddddd..",
 )

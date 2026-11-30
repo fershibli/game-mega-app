@@ -4,6 +4,7 @@
     <string name="howto_pinball">点“发球”，再点“发射”（在“中等”和“困难”难度下，按得越久打得越有力）。按住“左”“右”按钮（或桌面的左右两边）抬起挡板，别让球掉下去。撞到弹柱得分；点亮四颗星或上方的三条通道（得分 ×2）、打倒三个靶子、冲上左边的坡道，都能得到更多分。球滚得很慢，在“简单”难度下，刚开始就掉下的球会回来。球卡住时，点两个按钮中间的“晃动”来晃动桌子；连续点最多三次，晃得更有力。</string>
     <string name="pinball_points">得分：%1$s</string>
     <string name="pinball_trophy">新纪录</string>
+    <string name="pinball_record">最高：%1$s</string>
     <string name="pinball_balls">剩余球数：%1$d</string>
     <string name="pinball_left">◀ 左</string>
     <string name="pinball_right">右 ▶</string>

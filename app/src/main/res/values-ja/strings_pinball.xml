@@ -4,6 +4,7 @@
     <string name="howto_pinball">「ボールを出す」をタップしてから「発射」を押します（「ふつう」「むずかしい」では長く押すほど強く飛びます）。「左」「右」のボタン（または台の左右）を押している間、フリッパーが上がります。ボールを落とさないようにしましょう。バンパーに当たると点が入ります。4つの星や上の3つのレーンを光らせる（得点 ×2）、3つのターゲットをたおす、左のランプをのぼると、もっと点がもらえます。ボールはゆっくり動き、「かんたん」では最初のうちに落ちたボールがもどってきます。ボールが止まったら、2つのボタンの間の「ゆらす」で台をゆらします。続けて3回まで押すと、強くゆれます。</string>
     <string name="pinball_points">点数：%1$s</string>
     <string name="pinball_trophy">新記録</string>
+    <string name="pinball_record">最高：%1$s</string>
     <string name="pinball_balls">残りのボール：%1$d</string>
     <string name="pinball_left">◀ 左</string>
     <string name="pinball_right">右 ▶</string>

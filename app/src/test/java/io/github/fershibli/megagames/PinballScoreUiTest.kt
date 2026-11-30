@@ -38,7 +38,7 @@ import org.robolectric.annotation.Config
 
 /**
  * The score panel over the pinball table: its height is the same whatever the score is, so the
- * table never resizes while playing; the record is not in it, only a trophy once it is passed.
+ * table never resizes while playing; a trophy shows once the previous record is passed.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w400dp-h860dp-xhdpi")
@@ -105,8 +105,6 @@ class PinballScoreUiTest {
         host = host(101, 100)
         waitForPoints(101)
         rule.onNodeWithTag("pinball-trophy").assertContentDescriptionEquals("New best")
-        // The record itself is not on the panel.
-        assertEquals(0, rule.onAllNodes(hasText("Best", substring = true)).fetchSemanticsNodes().size)
     }
 
     @Test
