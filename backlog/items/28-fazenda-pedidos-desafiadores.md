@@ -14,7 +14,7 @@ Os pedidos ficam fáceis e repetitivos para quem já tem a fazenda grande. Hoje 
 
 ### Pontos em aberto
 - A curva exata de quantidade por dinheiro (**a definir**; sugestão: faixas de moedas, e não uma fórmula contínua, para os números ficarem fáceis de entender).
-- Pagamento (moedas e estrelas) dos novos tipos de pedido.
+- Recompensa (moedas e estrelas ganhas) dos novos tipos de pedido.
 
 ## Pronto quando
 - [ ] Surgem pedidos de animais com afeto específico, e só quando o jogador tem animais assim ou pode obtê-los.
