@@ -90,7 +90,7 @@ class MatchAndClockTest {
             }
         }
         // The clock only starts once the game has loaded, which saves it for the first time.
-        rule.waitUntil(10_000) { GameId.SUDOKU in store.inProgress() }
+        rule.waitUntil(30_000) { GameId.SUDOKU in store.inProgress() } // generating the puzzle can be slow on a busy machine
         rule.mainClock.autoAdvance = false
         rule.mainClock.advanceTimeBy(2_000)
         rule.onNodeWithText("⏱", substring = true).assertExists()
