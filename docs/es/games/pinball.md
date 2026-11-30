@@ -25,6 +25,8 @@ Una mesa de pinball tranquila: la bola rueda despacio y da tiempo de verla llega
 
 Se guarda la mejor puntuación de cada nivel.
 
+El panel sobre la mesa solo muestra tus puntos y las bolas que quedan, en dos líneas que nunca cambian de tamaño. Cuando superas la mejor puntuación guardada de ese nivel, aparece un pequeño trofeo junto a tus puntos.
+
 ## Niveles
 | Nivel | Bolas | Velocidad | Salvabolas |
 |---|---|---|---|

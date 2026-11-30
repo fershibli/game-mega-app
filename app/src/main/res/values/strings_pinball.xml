@@ -2,7 +2,8 @@
 <resources>
     <string name="game_pinball">Pinball</string>
     <string name="howto_pinball">Tap Serve the ball, then Launch (on Medium and Hard, hold it longer for a stronger shot). Hold the Left and Right buttons (or a side of the table) to raise the flippers and keep the ball in play. Bumpers give points; light the four stars or the three lanes at the top (points ×2), knock down the three targets and ride the ramp on the left for more. The ball moves slowly, and on Easy a ball lost early comes back. The Tilt button between them shakes the table if the ball gets stuck; tap it up to three times in a row for a stronger shake.</string>
-    <string name="pinball_score">Points: %1$d · Best: %2$d</string>
+    <string name="pinball_points">Points: %1$s</string>
+    <string name="pinball_trophy">New best</string>
     <string name="pinball_balls">Balls left: %1$d</string>
     <string name="pinball_left">◀ Left</string>
     <string name="pinball_right">Right ▶</string>

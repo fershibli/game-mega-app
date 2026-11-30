@@ -2,7 +2,8 @@
 <resources>
     <string name="game_pinball">Pinball</string>
     <string name="howto_pinball">Toque em Colocar a bola e depois em Lançar (no Médio e no Difícil, segure mais para um lançamento mais forte). Segure os botões Esquerda e Direita (ou um lado da mesa) para levantar as palhetas e manter a bola em jogo. Os pinos dão pontos; acenda as quatro estrelas ou as três raias do alto (pontos ×2), derrube os três alvos e suba a rampa da esquerda para ganhar mais. A bola anda devagar, e no Fácil uma bola perdida logo no começo volta. O botão Tilt, entre os dois, balança a mesa se a bola prender; toque até três vezes seguidas para balançar mais forte.</string>
-    <string name="pinball_score">Pontos: %1$d · Recorde: %2$d</string>
+    <string name="pinball_points">Pontos: %1$s</string>
+    <string name="pinball_trophy">Novo recorde</string>
     <string name="pinball_balls">Bolas: %1$d</string>
     <string name="pinball_left">◀ Esquerda</string>
     <string name="pinball_right">Direita ▶</string>

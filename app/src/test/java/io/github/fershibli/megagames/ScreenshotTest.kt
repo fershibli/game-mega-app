@@ -540,14 +540,20 @@ class ScreenshotTest {
     @Test fun pinball() = pinballShot("game_pinball", Settings())
     @Test fun pinballPt() = pinballShot("game_pinball_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun pinballDark() = pinballShot("game_pinball_dark", Settings(darkMode = true), launch = false)
+    /** A score in the millions with the trophy and the double points: the panel keeps its size. */
+    @Test fun pinballHighScorePt() = pinballShot(
+        "game_pinball_high_score_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), launch = false,
+        restored = io.github.fershibli.megagames.games.pinball.PinballState(Difficulty.EASY, score = 9_876_543, balls = 3, recordToBeat = 9_000_000, multiplier = 2, served = 1),
+    )
 
     /** The fair table with the ball launched and rolling (or waiting on the plunger). */
-    private fun pinballShot(name: String, settings: Settings, launch: Boolean = true) {
+    private fun pinballShot(name: String, settings: Settings, launch: Boolean = true, restored: io.github.fershibli.megagames.games.pinball.PinballState? = null) {
+        val json = restored?.let { io.github.fershibli.megagames.core.AppJson.encodeToJsonElement(io.github.fershibli.megagames.games.pinball.PinballState.serializer(), it) }
         rule.setContent {
             MegaGamesTheme(settings) {
                 Column(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
                     TopBar(stringResource(GameId.PINBALL.title), {})
-                    Box(Modifier.weight(1f)) { GameContent(GameId.PINBALL, GameHost(GameId.PINBALL, Difficulty.EASY, null, null) {}) }
+                    Box(Modifier.weight(1f)) { GameContent(GameId.PINBALL, GameHost(GameId.PINBALL, Difficulty.EASY, json, null) {}) }
                 }
             }
         }

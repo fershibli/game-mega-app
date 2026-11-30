@@ -2,7 +2,8 @@
 <resources>
     <string name="game_pinball">الكرة والدبابيس</string>
     <string name="howto_pinball">اضغط ضع الكرة ثم أطلق (في متوسط وصعب، اضغط مطولًا لتكون الرمية أقوى). اضغط مطولًا على زرّي يسار ويمين (أو على جانب الطاولة) لترفع المضارب وتُبقي الكرة في اللعب. الدبابيس تعطي نقاطًا؛ أضئ النجوم الأربع أو المسارات الثلاثة في الأعلى (النقاط ×2)، وأسقط الأهداف الثلاثة واصعد المنحدر على اليسار لتنال المزيد. الكرة تتحرك ببطء، وفي سهل تعود الكرة إذا سقطت في البداية. زر هز بين الزرين يهز الطاولة إذا علقت الكرة؛ اضغطه حتى ثلاث مرات متتالية لهزة أقوى.</string>
-    <string name="pinball_score">النقاط: %1$d · الأفضل: %2$d</string>
+    <string name="pinball_points">النقاط: %1$s</string>
+    <string name="pinball_trophy">رقم قياسي جديد</string>
     <string name="pinball_balls">الكرات الباقية: %1$d</string>
     <string name="pinball_left">◀ يسار</string>
     <string name="pinball_right">يمين ▶</string>

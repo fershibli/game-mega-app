@@ -193,12 +193,10 @@ private fun PinballScreen(state: MutableState<PinballState>, host: GameHost, sto
 
     GameLayout(
         status = {
-            val lines = listOfNotNull(
-                stringResource(R.string.pinball_score, s.score, best),
-                stringResource(R.string.pinball_balls, s.balls),
-                if (s.multiplier > 1) stringResource(R.string.pinball_double) else null,
+            ScorePanel(
+                ScoreInfo(s.score, s.balls, newBest && s.recordToBeat > 0, s.multiplier > 1),
+                Modifier.testTag("pinball-status"),
             )
-            ScorePanel(lines.joinToString("\n"), Modifier.testTag("pinball-status"))
         },
         controlsPadding = PaddingValues(0.dp),
         controls = {
@@ -278,22 +276,6 @@ private fun PinballScreen(state: MutableState<PinballState>, host: GameHost, sto
                 }
             }
         }
-    }
-}
-
-/** The score as a lit panel, like the board over a real table. */
-@Composable
-private fun ScorePanel(text: String, modifier: Modifier) {
-    val shape = RoundedCornerShape(14.dp)
-    Box(
-        modifier.fillMaxWidth().clip(shape).background(Color(0xFF1A1030))
-            .border(3.dp, Color(0xFFFFB300), shape).padding(horizontal = 14.dp, vertical = 8.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text, style = MaterialTheme.typography.titleLarge.copy(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold),
-            color = Color(0xFFFFD54F), textAlign = TextAlign.Center,
-        )
     }
 }
 
