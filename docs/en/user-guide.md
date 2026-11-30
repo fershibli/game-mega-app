@@ -38,7 +38,7 @@ Requirements: Android 6.0 or newer, about 5 MB of free space. The app never need
 
 ## Getting around
 
-The first time it opens, the app asks a few quick questions, one per screen (text size, which hand you use, how the games are listed, light or dark background, difficulty). Each answer takes effect at once, **Skip** leaves everything as it is, and **Initial setup** at the end of the settings asks them again.
+The first time it opens on a fresh install (not after an update), the app asks a few quick questions, one per screen (text size, which hand you use, how the games are listed, light or dark background, difficulty). Each answer takes effect at once, **Skip** leaves everything as it is, and **Initial setup** at the end of the settings asks them again.
 
 After that, the app has only three kinds of screens.
 

@@ -38,7 +38,7 @@ Voraussetzungen: Android 6.0 oder neuer, etwa 5 MB freier Speicher. Die App brau
 
 ## So findest du dich zurecht
 
-Beim ersten Öffnen stellt die App ein paar kurze Fragen, eine pro Bildschirm (Schriftgröße, welche Hand du benutzt, wie die Spiele aufgelistet werden, heller oder dunkler Hintergrund, Schwierigkeitsgrad). Jede Antwort gilt sofort, **Überspringen** lässt alles, wie es ist, und **Ersteinrichtung** am Ende der Einstellungen stellt die Fragen noch einmal.
+Beim ersten Öffnen nach einer Neuinstallation (nicht nach einem Update) stellt die App ein paar kurze Fragen, eine pro Bildschirm (Schriftgröße, welche Hand du benutzt, wie die Spiele aufgelistet werden, heller oder dunkler Hintergrund, Schwierigkeitsgrad). Jede Antwort gilt sofort, **Überspringen** lässt alles, wie es ist, und **Ersteinrichtung** am Ende der Einstellungen stellt die Fragen noch einmal.
 
 Danach hat die App nur drei Arten von Bildschirmen.
 
