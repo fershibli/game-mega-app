@@ -6,8 +6,9 @@ A gentle pinball table: the ball rolls slowly and there is time to see it coming
 
 ## How to play
 - Tap **Serve the ball**: it waits on the spring at the bottom right. Then press **▲ Launch** to send it up its lane and onto the table. On Medium and Hard, the longer you hold Launch, the harder it shoots; on Easy the strength is chosen for you.
-- **Hold** the big **◀ Left** and **Right ▶** buttons (or simply hold the left or right half of the table) to raise that flipper; let go to lower it. Catch the ball as it comes down and send it back up.
-- The ball is lost when it falls between the flippers. **Pause** stops the table at any time, and so does leaving the app.
+- **Hold** the big **◀ Left** and **Right ▶** buttons at the bottom of the screen (or simply hold the left or right half of the table) to raise that flipper; let go to lower it. Each button's touch area is big and reaches the edges of the screen, so a finger that lands a little off still counts. Catch the ball as it comes down and send it back up.
+- If the ball gets stuck, tap **Tilt**, the square button between the two: the table shakes and the ball gets a gentle push in a random direction (somewhere in the upper half). Tap it up to three times in a row, and quickly, for a stronger shake. Nothing is ever lost for using it.
+- The ball is lost when it falls between the flippers. Opening the **Settings** (the gear) stops the table, and so does leaving the app; when you come back, tap **Continue**.
 
 ## Points
 | Thing | Points |

@@ -6,8 +6,9 @@ Un tavolo da flipper tranquillo: la pallina rotola piano e c’è il tempo di ve
 
 ## Come si gioca
 - Tocca **Metti la pallina**: aspetta sulla molla, in basso a destra. Poi premi **▲ Lancia** per mandarla su per la sua corsia e sul tavolo. In Medio e Difficile, più a lungo tieni premuto Lancia, più forte parte; in Facile la forza la sceglie il gioco.
-- **Tieni premuti** i grandi pulsanti **◀ Sinistra** e **Destra ▶** (o semplicemente la metà sinistra o destra del tavolo) per alzare quella paletta; lascia per abbassarla. Prendi la pallina quando scende e rimandala su.
-- La pallina è persa se cade tra le palette. **Pausa** ferma il tavolo in qualsiasi momento, e così anche uscire dall’app.
+- **Tieni premuti** i grandi pulsanti **◀ Sinistra** e **Destra ▶**, in basso sullo schermo (o semplicemente la metà sinistra o destra del tavolo) per alzare quella paletta; lascia per abbassarla. L’area di tocco di ogni pulsante è grande e arriva ai bordi dello schermo, così anche un dito che cade un po’ di lato conta. Prendi la pallina quando scende e rimandala su.
+- Se la pallina si blocca, tocca **Scuoti**, il pulsante quadrato tra i due: il tavolo trema e la pallina riceve una spinta leggera in una direzione a caso (da qualche parte nella metà alta). Toccalo fino a tre volte di seguito, e in fretta, per scuotere più forte. Non si perde mai nulla usandolo.
+- La pallina è persa se cade tra le palette. Aprire le **Impostazioni** (l’ingranaggio) ferma il tavolo, e così anche uscire dall’app; quando torni, tocca **Continua**.
 
 ## Punti
 | Cosa | Punti |

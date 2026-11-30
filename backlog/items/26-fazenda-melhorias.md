@@ -6,7 +6,7 @@
 Depois das conquistas as moedas não têm uso prático. As melhorias dão um destino às moedas e alongam o jogo.
 
 ## Solução combinada
-Cada melhoria tem custo (moedas e/ou estrelas, **a definir**, com tabela como **sugestão** no PR). Elas devem formar **conjuntos de nível**, porque a evolução visual (item [27](27-fazenda-evolucao-visual.md)) usa os mesmos níveis.
+Cada melhoria custa **moedas** (valores **a definir**, com tabela como **sugestão** no PR). Estrelas nunca são gastas: no máximo uma melhoria pode exigir um número mínimo de estrelas para aparecer, como as conquistas (item 22). Elas devem formar **conjuntos de nível**, porque a evolução visual (item [27](27-fazenda-evolucao-visual.md)) usa os mesmos níveis.
 
 **Moinho**
 - Começa com **capacidade de 1 item** e sobe **1 a cada melhoria, até 5 itens por vez**.
@@ -21,8 +21,8 @@ Cada melhoria tem custo (moedas e/ou estrelas, **a definir**, com tabela como **
 - **Aumentar o pasto** permite ter mais animais (hoje `MAX_PENS = 6`).
 
 **Lago**
-- Muda a mecânica das iscas para **1 isca a cada X minutos, começando em 30 min**, e a cada melhoria **X diminui de 1 em 1 até 5 min**. Isso substitui o "máximo de iscas e velocidade de recuperação" de hoje (`BAITS`, `BAIT_MINUTES = 10`).
-- A melhoria também altera a **quantidade máxima de iscas**.
+- A recuperação das iscas passa a ser **1 isca a cada X minutos, começando em 30 min** (hoje `BAIT_MINUTES = 10`).
+- São **dois tipos de melhoria, intercalados** (como na rede): **velocidade**, em que X diminui **de 1 em 1 até 5 min**, e **quantidade**, que aumenta o **máximo de iscas** (hoje `BAITS`).
 - Eventualmente aumenta a **quantidade de pescas simultâneas, até 4**; com 4, a **visão da pesca vira o próprio botão de pescar** daquela visão.
 
 **Rede de pesca**
@@ -30,7 +30,7 @@ Cada melhoria tem custo (moedas e/ou estrelas, **a definir**, com tabela como **
 - A rede automática é uma melhoria separada das evoluções visuais do lago.
 
 ### Pontos em aberto
-- Custos de cada nível e como entram as estrelas (item 22).
+- Custos em moedas de cada nível, e se alguma melhoria exige um mínimo de estrelas para aparecer (item 22).
 - Onde se compram as melhorias (sugestão: no diálogo de cada construção: moinho, lago, e solo/pasto pela tela de melhorias).
 
 ## Pronto quando

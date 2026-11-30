@@ -27,7 +27,7 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 17 | [Decisões que esperam a dona do produto](items/17-decisoes.md) | produto | — | aguardando decisão |
 | 18 | [Timer só começa depois que o jogo carrega](items/18-timer-so-apos-carregar.md) | bug (jogos com tempo) | — | feito |
 | 19 | [Recomeçar com confirmação nos jogos com tempo](items/19-recomecar-com-confirmacao.md) | jogos com tempo | 18 | feito |
-| 20 | [Pinball: botões maiores, sem pausa e com Tilt](items/20-pinball-botoes-e-tilt.md) | jogo | — | em andamento (feat/pinball-buttons) |
+| 20 | [Pinball: botões maiores, sem pausa e com Tilt](items/20-pinball-botoes-e-tilt.md) | jogo | — | feito |
 | 21 | [Fazenda: versão do save e migração](items/21-fazenda-versao-do-save.md) | jogo + salvamento | — | livre (prioridade alta) |
 | 22 | [Fazenda: progressão mais longa](items/22-fazenda-progressao-mais-longa.md) | jogo | 21 | livre (prioridade alta) |
 | 23 | [Fazenda: "Coletar tudo" e "Regar tudo" pagos](items/23-fazenda-coletar-e-regar-pagos.md) | jogo | 21 | livre |

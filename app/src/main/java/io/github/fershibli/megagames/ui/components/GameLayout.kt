@@ -2,6 +2,7 @@ package io.github.fershibli.megagames.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -36,6 +37,7 @@ fun GameLayout(
     zoom: ZoomState = rememberZoomState(),
     status: (@Composable () -> Unit)? = null,
     controls: (@Composable ColumnScope.() -> Unit)? = null,
+    controlsPadding: PaddingValues = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
     board: @Composable BoxScope.() -> Unit,
 ) {
     val p = LocalPalette.current
@@ -46,7 +48,7 @@ fun GameLayout(
         ZoomableBoard(Modifier.weight(1f).fillMaxWidth(), zoom, content = board)
         if (controls != null) {
             Column(
-                Modifier.fillMaxWidth().background(p.surface).padding(horizontal = 12.dp, vertical = 10.dp),
+                Modifier.fillMaxWidth().background(p.surface).padding(controlsPadding),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 content = controls,
             )

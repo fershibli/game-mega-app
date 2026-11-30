@@ -6,8 +6,9 @@ Ein gemütlicher Flippertisch: Die Kugel rollt langsam, und man sieht sie rechtz
 
 ## So spielst du
 - Tippe auf **Kugel bereitlegen**: Sie wartet unten rechts auf der Feder. Drück dann **▲ Abschießen**, um sie ihre Bahn hinauf auf den Tisch zu schicken. Auf Mittel und Schwer gilt: Je länger du Abschießen hältst, desto kräftiger der Schuss; auf Leicht wird die Stärke für dich gewählt.
-- **Halte** die großen Knöpfe **◀ Links** und **Rechts ▶** gedrückt (oder einfach die linke oder rechte Hälfte des Tischs), um diesen Flipperarm zu heben; loslassen senkt ihn. Fang die Kugel, wenn sie herunterkommt, und schick sie wieder hinauf.
-- Die Kugel ist verloren, wenn sie zwischen den Flipperarmen hindurchfällt. **Pause** hält den Tisch jederzeit an, ebenso das Verlassen der App.
+- **Halte** die großen Knöpfe **◀ Links** und **Rechts ▶** unten auf dem Bildschirm gedrückt (oder einfach die linke oder rechte Hälfte des Tischs), um diesen Flipperarm zu heben; loslassen senkt ihn. Die Tippfläche jedes Knopfs ist groß und reicht bis an den Bildschirmrand, ein Finger, der etwas daneben landet, zählt also auch. Fang die Kugel, wenn sie herunterkommt, und schick sie wieder hinauf.
+- Wenn die Kugel hängen bleibt, tippe auf **Rütteln**, den quadratischen Knopf zwischen den beiden: Der Tisch wackelt, und die Kugel bekommt einen sanften Stoß in eine zufällige Richtung (irgendwo in der oberen Hälfte). Tippe bis zu dreimal hintereinander, und schnell, für ein stärkeres Rütteln. Dafür geht nie etwas verloren.
+- Die Kugel ist verloren, wenn sie zwischen den Flipperarmen hindurchfällt. Öffnest du die **Einstellungen** (das Zahnrad), hält der Tisch an, ebenso beim Verlassen der App; wenn du zurückkommst, tippe auf **Weiter**.
 
 ## Punkte
 | Was | Punkte |

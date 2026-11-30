@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_pinball">Flipper</string>
-    <string name="howto_pinball">Touchez Placer la bille, puis Lancer (en Moyen et Difficile, maintenez plus longtemps pour un tir plus fort). Maintenez les boutons Gauche et Droite (ou un côté de la table) pour lever les batteurs et garder la bille en jeu. Les bumpers rapportent des points ; allumez les quatre étoiles ou les trois couloirs du haut (points ×2), faites tomber les trois cibles et montez la rampe de gauche pour en gagner plus. La bille roule lentement, et en Facile une bille perdue tout de suite revient.</string>
+    <string name="howto_pinball">Touchez Placer la bille, puis Lancer (en Moyen et Difficile, maintenez plus longtemps pour un tir plus fort). Maintenez les boutons Gauche et Droite (ou un côté de la table) pour lever les batteurs et garder la bille en jeu. Les bumpers rapportent des points ; allumez les quatre étoiles ou les trois couloirs du haut (points ×2), faites tomber les trois cibles et montez la rampe de gauche pour en gagner plus. La bille roule lentement, et en Facile une bille perdue tout de suite revient. Le bouton Secouer, entre les deux, secoue la table si la bille se coince ; touchez-le jusqu\'à trois fois de suite pour secouer plus fort.</string>
     <string name="pinball_score">Points : %1$d · Record : %2$d</string>
     <string name="pinball_balls">Billes : %1$d</string>
     <string name="pinball_left">◀ Gauche</string>
     <string name="pinball_right">Droite ▶</string>
-    <string name="pinball_pause">Pause</string>
+    <string name="pinball_tilt">Secouer</string>
+    <string name="pinball_left_description">Batteur gauche : maintenez pour lever</string>
+    <string name="pinball_right_description">Batteur droit : maintenez pour lever</string>
+    <string name="pinball_tilt_description">Secouer la table pour libérer une bille bloquée</string>
     <string name="pinball_continue">Continuer</string>
     <string name="pinball_serve">Placer la bille</string>
     <string name="pinball_ready">Maintenez Gauche et Droite pour bouger les batteurs.</string>
