@@ -9,6 +9,7 @@
 ## Estado e salvamento
 - **O estado salvo é `@Serializable` e pequeno.** O `SaveSizeTest` vigia o tamanho. Não salve histórico infinito nem dados que dá para recalcular.
 - **As chaves salvas nunca mudam depois de publicadas:** `GameId.key`, os `key` dos enums salvos e as chaves do `WorldStore`. Ao mudar um formato, aceite o antigo (com valores padrão ou migração).
+- **Saves antigos são adaptados, nunca descartados.** Quando o código evoluir e o formato salvo divergir, reconheça o save antigo (por exemplo com um campo de versão, cuja ausência vale como v0) e migre-o priorizando a jogabilidade: mantenha o estado da pessoa (o que ela plantou, juntou, construiu, o progresso da partida) e ajuste só o necessário, sem parecer que houve uma cisão nem que ela foi prejudicada. Toda migração tem teste com um save no formato antigo. Exemplo: [item 21 do backlog](../backlog/items/21-fazenda-versao-do-save.md).
 - **Um salvamento por jogo** (`SaveStore`). Jogos com nível usam `LoadGame` (salvamento automático a cada mudança). Mundos duradouros usam `WorldStore`, com `hasDifficulty = false`.
 - **Não salve 60 vezes por segundo.** Em jogos com animação contínua, o movimento fica fora do estado salvo; só os resultados entram nele (pontos, bolas, estrelas). Veja o Pinball.
 - **Relógio injetável** (`LocalFarmClock`, `LocalPetClock`) em tudo que depende do tempo real, para os testes avançarem o tempo.
