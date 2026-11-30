@@ -11,7 +11,7 @@ Tap a marble, then tap the empty hole **two steps away** in a straight line (up,
 - **One marble left in the marked hole** (a small golden ring): the perfect finish.
 - **Several marbles left with no jump:** the game ends gently and tells you how many remained.
 
-**Undo** takes back one jump at a time, as many times as you like. **Restart** puts the board back the way it started.
+**Undo** takes back one jump at a time, as many times as you like. **Restart** puts the board back the way it started. **Restart** always asks first, and with a time limit you can also choose to set the clock back to the full time; the clock waits while you decide.
 
 ## The boards
 - **English board** — 33 holes in a cross. All holes are full except the center. The perfect finish is the last marble in the center.

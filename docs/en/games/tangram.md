@@ -7,7 +7,7 @@ Seven flat pieces (two big triangles, a medium one, two small ones, a square and
 ## How to play
 - Drag a piece to move it, and tap it to turn it.
 - **Flip** turns the parallelogram over.
-- Pieces snap into place when they are close. **Hint** places one piece; **Start over** takes them all back.
+- Pieces snap into place when they are close. **Hint** places one piece; **Start over** takes them all back. **Start over** always asks first, and with a time limit you can also choose to set the clock back to the full time; the clock waits while you decide.
 
 ## Levels
 - **Easy:** the outline of every piece is drawn inside the shape.

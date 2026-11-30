@@ -7,7 +7,7 @@ Sept pièces plates (deux grands triangles, un moyen, deux petits, un carré et 
 ## Comment jouer
 - Fais glisser une pièce pour la déplacer et touche-la pour la tourner.
 - **Retourner** retourne le parallélogramme.
-- Les pièces se placent toutes seules quand elles sont proches. **Indice** place une pièce ; **Recommencer** les retire toutes.
+- Les pièces se placent toutes seules quand elles sont proches. **Indice** place une pièce ; **Recommencer** les retire toutes. **Recommencer** demande toujours confirmation et, avec une limite de temps, vous pouvez aussi remettre l’horloge au temps complet ; l’horloge attend pendant que vous décidez.
 
 ## Niveaux
 - **Facile :** le contour de chaque pièce est dessiné dans la figure.

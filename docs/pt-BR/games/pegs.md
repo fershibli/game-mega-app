@@ -11,7 +11,7 @@ Toque numa bolinha e depois no buraco vazio **a dois passos** em linha reta (par
 - **Restou uma bolinha no buraco marcado** (um pequeno anel dourado): final perfeito.
 - **Restaram várias bolinhas sem pulos:** o jogo termina com calma e diz quantas sobraram.
 
-**Desfazer** volta um pulo de cada vez, quantas vezes quiser. **Recomeçar** deixa o tabuleiro como estava no início.
+**Desfazer** volta um pulo de cada vez, quantas vezes quiser. **Recomeçar** deixa o tabuleiro como estava no início. **Recomeçar** sempre pergunta antes e, com limite de tempo, você também pode voltar o relógio ao tempo inteiro; o relógio espera enquanto você decide.
 
 ## Os tabuleiros
 - **Tabuleiro inglês** — 33 buracos em forma de cruz. Todos cheios, menos o centro. O final perfeito é a última bolinha no centro.

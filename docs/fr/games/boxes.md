@@ -7,7 +7,7 @@ Promène le petit ami tout rond dans la pièce et pousse chaque caisse sur un ro
 ## Comment jouer
 - Glisse le doigt, utilise les flèches ou touche une case pour y aller.
 - Avance contre une caisse pour la pousser d’une case. Les caisses se poussent, jamais ne se tirent, et une à la fois.
-- **Annuler** autant que tu veux ; **Recommencer** remet la pièce au début ; **Indice** montre le pas suivant.
+- **Annuler** autant que tu veux ; **Recommencer** remet la pièce au début ; **Indice** montre le pas suivant. **Recommencer** demande toujours confirmation et, avec une limite de temps, vous pouvez aussi remettre l’horloge au temps complet ; l’horloge attend pendant que vous décidez.
 - Si une caisse est coincée là où elle ne peut plus atteindre un rond, le jeu le dit : touche Annuler pour la libérer.
 
 ## Niveaux

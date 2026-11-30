@@ -7,7 +7,7 @@ Sete peças planas (dois triângulos grandes, um médio, dois pequenos, um quadr
 ## Como jogar
 - Arraste uma peça para movê-la e toque nela para girar.
 - **Virar** vira o paralelogramo do avesso.
-- As peças se encaixam sozinhas quando chegam perto. **Dica** coloca uma peça; **Recomeçar** tira todas.
+- As peças se encaixam sozinhas quando chegam perto. **Dica** coloca uma peça; **Recomeçar** tira todas. **Recomeçar** sempre pergunta antes e, com limite de tempo, você também pode voltar o relógio ao tempo inteiro; o relógio espera enquanto você decide.
 
 ## Níveis
 - **Fácil:** o contorno de cada peça aparece dentro da figura.

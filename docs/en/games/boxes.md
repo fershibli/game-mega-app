@@ -7,7 +7,7 @@ Walk the round friend around the room and push every box onto a round spot.
 ## How to play
 - Swipe, use the arrows, or tap a square to walk there.
 - Walk into a box to push it one square. Boxes can only be pushed, never pulled, and only one at a time.
-- **Undo** as often as you like; **Restart** starts the room again; **Hint** shows the next step.
+- **Undo** as often as you like; **Restart** starts the room again; **Hint** shows the next step. **Restart** always asks first, and with a time limit you can also choose to set the clock back to the full time; the clock waits while you decide.
 - If a box gets stuck where it can no longer reach a spot, the game tells you: tap Undo to free it.
 
 ## Levels

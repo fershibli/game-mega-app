@@ -68,7 +68,7 @@ Games that can be played with different numbers of people ask **How many at the 
 
 On the level screen, games against the computer (backgammon, checkers, chess, buraco, truco...) show **Match: Single game / Best of 3 / Best of 5**. In a match the score is shown at the end of each game and **Next game** carries on; whoever wins most of the games takes the match. If the app is closed halfway, the score comes back with the saved game.
 
-Games played alone (sudoku, solitaire, crossword...) show **Time: No limit / 5 / 10 / 20 / 30 min**, at any level. With a limit a clock counts down at the top (red in the last minute) and stops while the settings are open or the app is in the background; when the time runs out the game is lost. The app remembers the last choice of each game.
+Games played alone (sudoku, solitaire, crossword...) show **Time: No limit / 5 / 10 / 20 / 30 min**, at any level. With a limit a clock counts down at the top (red in the last minute) and stops while the settings are open or the app is in the background; when the time runs out the game is lost. The app remembers the last choice of each game. The clock only starts once the game has finished loading. In games with a Restart button, Restart always asks first, with the clock paused: you can restart the positions and the time, restart only the positions, or go back.
 
 ## Automatic save and "continue?"
 

@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onRoot
@@ -737,6 +738,30 @@ class ScreenshotTest {
     @Test fun parking() = gameShot("game_parking", GameId.PARKING, Difficulty.MEDIUM)
     @Test fun parkingPt() = gameShot("game_parking_pt", GameId.PARKING, Difficulty.EASY, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun parkingDark() = gameShot("game_parking_dark", GameId.PARKING, Difficulty.HARD, Settings(darkMode = true))
+
+    /** "Restart" in a game against the clock (or without one): the question, with a car already moved. */
+    private fun restartShot(name: String, settings: Settings, minutes: Int, restart: String) {
+        val store = SaveStore(org.robolectric.RuntimeEnvironment.getApplication()).apply { clear() }
+        val lot = io.github.fershibli.megagames.games.parking.ParkingState(
+            listOf(io.github.fershibli.megagames.games.parking.Vehicle(true, 2, 2), io.github.fershibli.megagames.games.parking.Vehicle(false, 4, 3)), listOf(0, 1), par = 2,
+        ).let { io.github.fershibli.megagames.games.parking.Parking.move(it, 1, 2) }
+        val saved = io.github.fershibli.megagames.core.SavedGame(GameId.PARKING.key, Difficulty.EASY, io.github.fershibli.megagames.core.AppJson.encodeToJsonElement(io.github.fershibli.megagames.games.parking.ParkingState.serializer(), lot))
+        rule.setContent {
+            MegaGamesTheme(settings) {
+                Box(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
+                    GameScreen(GameId.PARKING, Difficulty.EASY, saved, store, settings, {}, askResume = false, onResumeAnswered = {}, onExit = {}, setup = io.github.fershibli.megagames.core.PlaySetup(minutes = minutes))
+                }
+            }
+        }
+        rule.waitUntil(60_000) { rule.onAllNodes(hasText(restart)).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText(restart).performClick()
+        rule.waitForIdle()
+        save(name)
+        store.clear()
+    }
+    @Test fun parkingRestartPt() = restartShot("game_parking_restart_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), 5, "Recomeçar")
+    @Test fun parkingRestartDark() = restartShot("game_parking_restart_dark", Settings(darkMode = true), 5, "Restart")
+    @Test fun parkingRestartNoClock() = restartShot("game_parking_restart_no_clock", Settings(), 0, "Restart")
     @Test fun battleship() = shot("game_battleship") { GameContent(GameId.BATTLESHIP, battleshipHost()) }
     @Test fun battleshipPt() = shot("game_battleship_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) { GameContent(GameId.BATTLESHIP, battleshipHost()) }
     @Test fun battleshipDark() = shot("game_battleship_dark", Settings(darkMode = true)) { GameContent(GameId.BATTLESHIP, battleshipHost()) }
