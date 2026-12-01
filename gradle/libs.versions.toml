@@ -7,7 +7,7 @@ serialization = "1.12.0"
 # Pinned above what activity-compose brings (2.9.x): the lint checks inside older lifecycle-runtime fail under AGP 9.5.
 lifecycle = "2.11.0"
 junit = "4.13.2"
-robolectric = "4.17"
+robolectric = "4.18.1"
 
 [libraries]
 compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
