@@ -77,6 +77,9 @@ object Blocks {
         "...X|XXXX", // 26 long hook, mirrored
         ".X..|XXXX", // 27 line with a bump
         "X.X|.X.|X.X", // 28 diagonal cross
+        ".XX|.X.|XX.", // 29 big Z, mirrored
+        "XX.|.XX|.X.", // 30 twisted plus, mirrored
+        "..X.|XXXX", // 31 line with a bump, mirrored
     )
 
     /**
@@ -85,10 +88,10 @@ object Blocks {
      * diagonals, the rectangle and the big square) that force the player to plan ahead.
      */
     private val WEIGHTS = mapOf(
-        //                         0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
-        Difficulty.EASY to intArrayOf(6, 6, 5, 2, 0, 6, 5, 0, 2, 0, 0, 0, 2, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-        Difficulty.MEDIUM to intArrayOf(2, 3, 3, 3, 2, 3, 3, 2, 2, 1, 1, 2, 3, 2, 2, 2, 2, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0),
-        Difficulty.HARD to intArrayOf(0, 1, 2, 2, 3, 2, 2, 3, 2, 2, 2, 2, 3, 3, 3, 2, 2, 3, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 1),
+        //                         0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+        Difficulty.EASY to intArrayOf(6, 6, 5, 2, 0, 6, 5, 0, 2, 0, 0, 0, 2, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+        Difficulty.MEDIUM to intArrayOf(2, 3, 3, 3, 2, 3, 3, 2, 2, 1, 1, 2, 3, 2, 2, 2, 2, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1),
+        Difficulty.HARD to intArrayOf(0, 1, 2, 2, 3, 2, 2, 3, 2, 2, 2, 2, 3, 3, 3, 2, 2, 3, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 1, 2, 2, 2),
     )
 
     /** Each step of a combo adds this much per line cleared. */

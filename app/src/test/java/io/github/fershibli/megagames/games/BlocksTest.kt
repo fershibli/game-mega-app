@@ -55,6 +55,28 @@ class BlocksTest {
     }
 
     @Test
+    fun everyPieceThatChangesInTheMirrorHasItsMirrorToo() {
+        // A turn cannot flip a piece, so a piece whose mirror image is a different piece needs that
+        // mirror as a shape of its own. Cells are compared as sorted (row, col) pairs.
+        fun turns(shape: Int) = (0..3).map { t ->
+            val a = Blocks.cells(BlocksPiece(shape, t, 0))
+            (a.indices step 2).map { a[it] to a[it + 1] }.sortedWith(compareBy({ it.first }, { it.second }))
+        }
+        val all = Blocks.SHAPES.indices.associateWith { turns(it) }
+        for (shape in Blocks.SHAPES.indices) {
+            val a = Blocks.cells(BlocksPiece(shape, 0, 0))
+            val w = Blocks.width(BlocksPiece(shape, 0, 0))
+            val mirror = (a.indices step 2).map { a[it] to w - 1 - a[it + 1] }.sortedWith(compareBy({ it.first }, { it.second }))
+            if (mirror in all.getValue(shape)) continue // the same piece in the mirror
+            assertTrue("shape $shape has no mirror", all.any { (other, turns) -> other != shape && mirror in turns })
+        }
+        // The three mirrors added last: big Z, twisted plus and line with a bump.
+        for ((shape, mirrored) in listOf(23 to 29, 24 to 30, 27 to 31)) {
+            assertEquals(Blocks.cells(BlocksPiece(shape, 0, 0)).size, Blocks.cells(BlocksPiece(mirrored, 0, 0)).size)
+        }
+    }
+
+    @Test
     fun placingNeedsFreeCellsInsideTheBoard() {
         val s = state(filled = listOf(5), tray = listOf(lineOfFive, single, single))
         assertNull(Blocks.place(s, 0, 0, 1)) // covers the filled cell 5
