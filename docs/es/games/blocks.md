@@ -11,13 +11,15 @@ Un puzle tranquilo, sin reloj y sin nada que caiga. Debajo del tablero tienes tr
 ## Puntos
 - 1 punto por cada bloque colocado.
 - Líneas borradas: 10 puntos por una línea, 30 por dos a la vez, 60 por tres, y así sucesivamente.
+- **Combos:** vuelve a borrar líneas dentro de las tres piezas siguientes para mantener un combo. El segundo borrado de un combo suma 10 puntos más por línea, el tercero 20, y así sucesivamente; el combo termina tras tres piezas seguidas sin borrar nada.
 
 ## Niveles
 - **Fácil:** tablero de 9 × 9, piezas casi siempre pequeñas y un botón **Girar pieza** para girar la pieza elegida.
-- **Medio:** tablero de 10 × 10 y una mezcla de piezas pequeñas y grandes.
-- **Difícil:** tablero de 10 × 10 con más piezas grandes (líneas de cinco, esquinas grandes, cruces).
+- **Medio:** tablero de 10 × 10 y una mezcla de piezas pequeñas y grandes, ahora con piezas en T, S y Z, ganchos y algunas piezas de cinco bloques.
+- **Difícil:** tablero de 10 × 10, sin ayuda al repartir y con muchas piezas difíciles: escaleras, ganchos largos, el rectángulo de 2 × 3, el cuadrado grande de 3 × 3 y piezas diagonales cuyos bloques solo se tocan por las esquinas.
 
 ## Consejos
 - Deja libre el centro del tablero: las piezas grandes necesitan espacio.
 - Intenta borrar una fila y una columna con la misma pieza para sumar más.
 - Antes de colocar una pieza, mira si las otras dos seguirán teniendo sitio.
+- En Difícil, deja libre un hueco de 3 × 3: el cuadrado grande puede llegar en cualquier momento, y las piezas diagonales encajan mejor en los huecos que dejan las demás.
