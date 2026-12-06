@@ -38,8 +38,10 @@ data class Placement(val slot: Int, val row: Int, val col: Int)
 
 object Blocks {
     /**
-     * The piece set: small squares, lines, corners and a few larger shapes, from 1 to 5 blocks.
-     * Rows are separated by '|'. Pieces are dealt in any of their four turns.
+     * The piece set: small squares, lines, corners, tetrominoes, pentominoes, big rectangles and
+     * diagonal pieces whose blocks only touch at a corner, from 1 to 9 blocks. Rows are separated
+     * by '|'. Pieces are dealt in any of their four turns; mirror images are separate shapes
+     * because a turn cannot flip a piece. New shapes go at the end so saved games stay valid.
      */
     val SHAPES: List<String> = listOf(
         "X", // 0 single block
@@ -54,13 +56,35 @@ object Blocks {
         ".X.|XXX|.X.", // 9 plus
         "X.X|XXX", // 10 cup
         "XX|XX|X.", // 11 square with a tail
+        "XXX|.X.", // 12 T
+        "XX.|.XX", // 13 Z
+        ".XX|XX.", // 14 S
+        ".X|.X|XX", // 15 long corner, mirrored
+        "XX|XX|.X", // 16 square with a tail, mirrored
+        "XXX|XXX", // 17 rectangle of six
+        "XXX|XXX|XXX", // 18 big square of nine
+        "X.|.X", // 19 short diagonal
+        "X..|.X.|..X", // 20 long diagonal
+        "XXX|.X.|.X.", // 21 big T
+        "X..|XX.|.XX", // 22 stairs
+        "XX.|.X.|.XX", // 23 big Z
+        ".XX|XX.|.X.", // 24 twisted plus
+        "X...|XXXX", // 25 long hook
+        "...X|XXXX", // 26 long hook, mirrored
+        ".X..|XXXX", // 27 line with a bump
+        "X.X|.X.|X.X", // 28 diagonal cross
     )
 
-    /** How often each shape is dealt on each level: Easy mostly small pieces, Hard more large ones. */
+    /**
+     * How often each shape is dealt on each level. Easy keeps to small, friendly pieces; Medium
+     * adds the tetrominoes and a few pentominoes; Hard deals many awkward pieces (stairs, hooks,
+     * diagonals, the rectangle and the big square) that force the player to plan ahead.
+     */
     private val WEIGHTS = mapOf(
-        Difficulty.EASY to intArrayOf(6, 6, 5, 2, 0, 6, 5, 0, 2, 0, 0, 0),
-        Difficulty.MEDIUM to intArrayOf(3, 4, 4, 3, 2, 4, 4, 2, 3, 1, 1, 2),
-        Difficulty.HARD to intArrayOf(1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 2, 3),
+        //                         0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+        Difficulty.EASY to intArrayOf(6, 6, 5, 2, 0, 6, 5, 0, 2, 0, 0, 0, 2, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+        Difficulty.MEDIUM to intArrayOf(2, 3, 3, 3, 2, 3, 3, 2, 2, 1, 1, 2, 3, 2, 2, 2, 2, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0),
+        Difficulty.HARD to intArrayOf(0, 1, 2, 2, 3, 2, 2, 3, 2, 2, 2, 2, 3, 3, 3, 2, 2, 3, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 1),
     )
 
     const val COLORS = 6

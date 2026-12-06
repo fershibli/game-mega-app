@@ -25,10 +25,16 @@ class BlocksTest {
         assertEquals(9, Blocks.newGame(Difficulty.EASY, 1).size)
         assertEquals(10, Blocks.newGame(Difficulty.MEDIUM, 1).size)
         assertEquals(10, Blocks.newGame(Difficulty.HARD, 1).size)
-        // Every shape has 1 to 5 blocks, and the set is not just four-block pieces.
+        // Every shape has 1 to 9 blocks, fits a 4 × 4 box, and the set is not just four-block pieces.
         val sizes = Blocks.SHAPES.indices.map { Blocks.cells(BlocksPiece(it, 0, 0)).size / 2 }
-        assertTrue(sizes.all { it in 1..5 })
-        assertEquals(setOf(1, 2, 3, 4, 5), sizes.toSet())
+        assertTrue(sizes.all { it in 1..9 })
+        assertEquals(setOf(1, 2, 3, 4, 5, 6, 9), sizes.toSet())
+        assertTrue(Blocks.SHAPES.indices.all { maxOf(Blocks.width(BlocksPiece(it, 0, 0)), Blocks.height(BlocksPiece(it, 0, 0))) <= 5 })
+        // No two shapes are the same piece in another turn (mirror images are distinct shapes).
+        fun key(shape: Int, turn: Int) = Blocks.cells(BlocksPiece(shape, turn, 0)).toList()
+        for (a in Blocks.SHAPES.indices) for (b in a + 1 until Blocks.SHAPES.size) {
+            assertTrue("shapes $a and $b repeat", (0..3).none { key(a, 0) == key(b, it) })
+        }
         // Easy deals smaller pieces than Hard on average.
         fun average(d: Difficulty) = (1L..200L).flatMap { Blocks.newGame(d, it).tray.filterNotNull() }.map { Blocks.cells(it).size / 2 }.average()
         assertTrue(average(Difficulty.EASY) + 0.7 < average(Difficulty.HARD))
@@ -127,5 +133,26 @@ class BlocksTest {
         assertEquals(a, Blocks.newGame(Difficulty.HARD, 42))
         val json = AppJson.encodeToString(BlocksState.serializer(), a)
         assertEquals(a, AppJson.decodeFromString(BlocksState.serializer(), json))
+    }
+
+    @Test
+    fun hardDealsTheNewAwkwardPiecesAndEasyDoesNot() {
+        fun shapes(d: Difficulty) = (1L..300L).flatMap { Blocks.newGame(d, it).tray.filterNotNull() }.map { it.shape }.toSet()
+        val bigSquare = 18
+        val diagonals = setOf(19, 20, 28)
+        assertTrue(bigSquare in shapes(Difficulty.HARD))
+        assertTrue(shapes(Difficulty.HARD).containsAll(diagonals))
+        assertFalse(bigSquare in shapes(Difficulty.EASY))
+        assertTrue(shapes(Difficulty.EASY).none { it in diagonals })
+    }
+
+    @Test
+    fun diagonalPiecesNeedOnlyTheirOwnCells() {
+        val diagonal = BlocksPiece(19, 0, 0) // blocks at (0,0) and (1,1)
+        // The two other corners of the 2 × 2 box are filled, and it still fits.
+        val s = state(filled = listOf(1, 10), tray = listOf(diagonal, null, null))
+        val placed = Blocks.place(s, 0, 0, 0)!!
+        assertEquals(listOf(0, 1, 10, 11), placed.board.indices.filter { placed.board[it] != 0 })
+        assertNull(Blocks.place(state(filled = listOf(11), tray = listOf(diagonal, null, null)), 0, 0, 0))
     }
 }
