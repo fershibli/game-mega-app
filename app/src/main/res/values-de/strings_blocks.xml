@@ -7,4 +7,5 @@
     <string name="blocks_no_fit">Kein Teil passt mehr</string>
     <string name="blocks_final">Punkte: %1$d\nRekord: %2$d</string>
     <string name="blocks_new_best">Neuer Rekord!</string>
+    <string name="blocks_combo">Kombo ×%1$d</string>
 </resources>

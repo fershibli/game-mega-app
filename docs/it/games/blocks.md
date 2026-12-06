@@ -11,13 +11,15 @@ Un puzzle tranquillo, senza tempo e senza niente che cade. Sotto il tabellone ha
 ## Punti
 - 1 punto per ogni blocco posato.
 - Linee liberate: 10 punti per una linea, 30 per due insieme, 60 per tre, e così via.
+- **Combo:** libera di nuovo delle linee entro i tre pezzi successivi per tenere viva una combo. La seconda liberazione di una combo vale 10 punti in più per linea, la terza 20, e così via; la combo finisce dopo tre pezzi di fila senza liberare nulla.
 
 ## Livelli
 - **Facile:** tabellone 9 × 9, pezzi quasi sempre piccoli e un pulsante **Ruota pezzo** per girare il pezzo scelto.
-- **Medio:** tabellone 10 × 10 e un misto di pezzi piccoli e grandi.
-- **Difficile:** tabellone 10 × 10 con più pezzi grandi (linee da cinque, angoli grandi, croci).
+- **Medio:** tabellone 10 × 10 e un misto di pezzi piccoli e grandi, ora con pezzi a T, S e Z, uncini e alcuni pezzi da cinque blocchi.
+- **Difficile:** tabellone 10 × 10, nessun aiuto nella distribuzione e molti pezzi scomodi: scale, uncini lunghi, il rettangolo 2 × 3, il quadrato grande 3 × 3 e pezzi in diagonale i cui blocchi si toccano solo negli angoli.
 
 ## Consigli
 - Lascia libero il centro: i pezzi grandi hanno bisogno di spazio.
 - Prova a liberare una riga e una colonna con lo stesso pezzo per fare più punti.
 - Prima di posare un pezzo, controlla che gli altri due abbiano ancora posto.
+- In Difficile lascia libero uno spazio 3 × 3: il quadrato grande può arrivare in qualsiasi momento, e i pezzi in diagonale entrano meglio nei buchi lasciati dagli altri.

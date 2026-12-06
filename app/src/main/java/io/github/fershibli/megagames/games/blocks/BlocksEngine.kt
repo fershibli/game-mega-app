@@ -26,6 +26,10 @@ data class BlocksState(
     /** Pieces are dealt from [seed] and the number of trays already [dealt], so a restored game continues identically. */
     val seed: Long,
     val dealt: Int = 0,
+    /** Clearing placements in the current combo; it ends after [Blocks.COMBO_GRACE] placements without a clear. */
+    val combo: Int = 0,
+    /** Placements since the last one that cleared a line. */
+    val sinceClear: Int = 0,
     val over: Boolean = false,
     /** Best score of this level when the game started (a higher score at the end is a new record). */
     val recordToBeat: Int = 0,
@@ -38,8 +42,10 @@ data class Placement(val slot: Int, val row: Int, val col: Int)
 
 object Blocks {
     /**
-     * The piece set: small squares, lines, corners and a few larger shapes, from 1 to 5 blocks.
-     * Rows are separated by '|'. Pieces are dealt in any of their four turns.
+     * The piece set: small squares, lines, corners, tetrominoes, pentominoes, big rectangles and
+     * diagonal pieces whose blocks only touch at a corner, from 1 to 9 blocks. Rows are separated
+     * by '|'. Pieces are dealt in any of their four turns; mirror images are separate shapes
+     * because a turn cannot flip a piece. New shapes go at the end so saved games stay valid.
      */
     val SHAPES: List<String> = listOf(
         "X", // 0 single block
@@ -54,14 +60,45 @@ object Blocks {
         ".X.|XXX|.X.", // 9 plus
         "X.X|XXX", // 10 cup
         "XX|XX|X.", // 11 square with a tail
+        "XXX|.X.", // 12 T
+        "XX.|.XX", // 13 Z
+        ".XX|XX.", // 14 S
+        ".X|.X|XX", // 15 long corner, mirrored
+        "XX|XX|.X", // 16 square with a tail, mirrored
+        "XXX|XXX", // 17 rectangle of six
+        "XXX|XXX|XXX", // 18 big square of nine
+        "X.|.X", // 19 short diagonal
+        "X..|.X.|..X", // 20 long diagonal
+        "XXX|.X.|.X.", // 21 big T
+        "X..|XX.|.XX", // 22 stairs
+        "XX.|.X.|.XX", // 23 big Z
+        ".XX|XX.|.X.", // 24 twisted plus
+        "X...|XXXX", // 25 long hook
+        "...X|XXXX", // 26 long hook, mirrored
+        ".X..|XXXX", // 27 line with a bump
+        "X.X|.X.|X.X", // 28 diagonal cross
     )
 
-    /** How often each shape is dealt on each level: Easy mostly small pieces, Hard more large ones. */
+    /**
+     * How often each shape is dealt on each level. Easy keeps to small, friendly pieces; Medium
+     * adds the tetrominoes and a few pentominoes; Hard deals many awkward pieces (stairs, hooks,
+     * diagonals, the rectangle and the big square) that force the player to plan ahead.
+     */
     private val WEIGHTS = mapOf(
-        Difficulty.EASY to intArrayOf(6, 6, 5, 2, 0, 6, 5, 0, 2, 0, 0, 0),
-        Difficulty.MEDIUM to intArrayOf(3, 4, 4, 3, 2, 4, 4, 2, 3, 1, 1, 2),
-        Difficulty.HARD to intArrayOf(1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 2, 3),
+        //                         0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+        Difficulty.EASY to intArrayOf(6, 6, 5, 2, 0, 6, 5, 0, 2, 0, 0, 0, 2, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+        Difficulty.MEDIUM to intArrayOf(2, 3, 3, 3, 2, 3, 3, 2, 2, 1, 1, 2, 3, 2, 2, 2, 2, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0),
+        Difficulty.HARD to intArrayOf(0, 1, 2, 2, 3, 2, 2, 3, 2, 2, 2, 2, 3, 3, 3, 2, 2, 3, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 1),
     )
+
+    /** Each step of a combo adds this much per line cleared. */
+    const val COMBO_BONUS = 10
+
+    /**
+     * A combo survives this many placements without a clear (one tray), so the player can set up
+     * the next clear instead of having to clear with every single piece.
+     */
+    const val COMBO_GRACE = 3
 
     const val COLORS = 6
 
@@ -151,6 +188,13 @@ object Blocks {
     /** Points for clearing [lines] lines at once: 10, 30, 60, 100... */
     fun linePoints(lines: Int) = 10 * lines * (lines + 1) / 2
 
+    /**
+     * Extra points for a combo: the second clear of a combo adds 10 per line, the third 20 per
+     * line, and so on. Clearing often, without letting a whole tray go by without a clear, pays
+     * more than waiting for one big clear.
+     */
+    fun comboPoints(combo: Int, lines: Int) = if (combo < 2) 0 else COMBO_BONUS * (combo - 1) * lines
+
     /** The board after putting [piece] at ([row], [col]) and clearing the full lines. */
     fun boardAfter(board: List<Int>, size: Int, piece: BlocksPiece, row: Int, col: Int, lines: List<Int>): List<Int> {
         val next = board.toMutableList()
@@ -172,9 +216,16 @@ object Blocks {
         var tray = s.tray.toMutableList().also { it[slot] = null }.toList()
         var dealt = s.dealt
         if (tray.all { it == null }) deal(s.difficulty, s.seed, s.dealt, board, s.size).let { tray = it.first; dealt = it.second }
+        val sinceClear = if (lines.isEmpty()) s.sinceClear + 1 else 0
+        val combo = when {
+            lines.isNotEmpty() -> s.combo + 1
+            sinceClear >= COMBO_GRACE -> 0
+            else -> s.combo
+        }
         val next = s.copy(
-            board = board, tray = tray, dealt = dealt,
-            score = s.score + cells(piece).size / 2 + linePoints(lines.size), lines = s.lines + lines.size,
+            board = board, tray = tray, dealt = dealt, combo = combo, sinceClear = sinceClear,
+            score = s.score + cells(piece).size / 2 + linePoints(lines.size) + comboPoints(combo, lines.size),
+            lines = s.lines + lines.size,
         )
         return next.copy(over = isStuck(next))
     }
