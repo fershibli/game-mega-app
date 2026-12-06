@@ -155,4 +155,64 @@ class BlocksTest {
         assertEquals(listOf(0, 1, 10, 11), placed.board.indices.filter { placed.board[it] != 0 })
         assertNull(Blocks.place(state(filled = listOf(11), tray = listOf(diagonal, null, null)), 0, 0, 0))
     }
+
+    @Test
+    fun combosRewardClearingAgainWithinATray() {
+        // Rows 0 to 3 are full except for column 0, so every single block clears one row.
+        val filled = (0..3).flatMap { r -> (1..9).map { r * 10 + it } }
+        var s = state(filled = filled, tray = listOf(single, single, single))
+        s = Blocks.place(s, 0, 0, 0)!!
+        assertEquals(1, s.combo)
+        assertEquals(1 + 10, s.score)
+        s = Blocks.place(s, 1, 1, 0)!!
+        assertEquals(2, s.combo)
+        assertEquals(11 + 1 + 10 + 10, s.score) // second clear of the combo: +10 per line
+        // Two placements without a clear keep the combo, the third ends it.
+        s = s.copy(tray = listOf(single, single, single))
+        s = Blocks.place(s, 0, 9, 9)!!
+        s = Blocks.place(s, 1, 9, 8)!!
+        assertEquals(2, s.combo)
+        val before = s.score
+        val kept = Blocks.place(s, 2, 2, 0)!! // third piece clears: the combo goes on
+        assertEquals(3, kept.combo)
+        assertEquals(before + 1 + 10 + 20, kept.score)
+        val ended = Blocks.place(s, 2, 9, 7)!! // third piece without a clear ends it
+        assertEquals(0, ended.combo)
+        assertEquals(20, Blocks.comboPoints(3, 1))
+        assertEquals(0, Blocks.comboPoints(1, 3))
+    }
+
+    @Test
+    fun oldSavesWithoutCombosKeepTheGameAndContinue() {
+        // A save from before combos (v0): no "combo" and no "sinceClear", and only the first 12 shapes.
+        // Row 0 is full except for its last cell; the tray holds a single block and a line of five.
+        val board = List(100) { if (it < 9) 3 else 0 }.joinToString(",")
+        val old = """{"size":10,"difficulty":"HARD","board":[$board],""" +
+            """"tray":[{"shape":0,"turns":0,"color":2},null,{"shape":4,"turns":1,"color":5}],""" +
+            """"score":57,"lines":4,"seed":9,"dealt":6,"over":false,"recordToBeat":120}"""
+        val st = AppJson.decodeFromString(BlocksState.serializer(), old)
+        // Everything the player had is kept, and the new fields start empty.
+        assertEquals(Difficulty.HARD, st.difficulty)
+        assertEquals(57, st.score)
+        assertEquals(4, st.lines)
+        assertEquals(120, st.recordToBeat)
+        assertEquals(6, st.dealt)
+        assertEquals(9, st.board.count { it == 3 })
+        assertEquals(listOf(BlocksPiece(0, 0, 2), null, BlocksPiece(4, 1, 5)), st.tray)
+        assertEquals(0, st.combo)
+        assertEquals(0, st.sinceClear)
+        assertFalse(st.over)
+        // The game goes on: the single block clears row 0 (no combo bonus on the first clear).
+        val cleared = Blocks.place(st, 0, 0, 9)!!
+        assertEquals(57 + 1 + 10, cleared.score)
+        assertEquals(1, cleared.combo)
+        assertTrue(cleared.board.all { it == 0 })
+        // Using the last piece deals a new tray from the full piece set.
+        val next = Blocks.place(cleared, 2, 0, 0)!!
+        assertEquals(3, next.tray.filterNotNull().size)
+        assertTrue(next.tray.filterNotNull().all { it.shape in Blocks.SHAPES.indices })
+        assertTrue(next.dealt > st.dealt)
+        // Saved again, it reads back the same.
+        assertEquals(next, AppJson.decodeFromString(BlocksState.serializer(), AppJson.encodeToString(BlocksState.serializer(), next)))
+    }
 }

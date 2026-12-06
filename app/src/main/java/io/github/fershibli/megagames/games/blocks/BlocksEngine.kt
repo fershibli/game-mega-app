@@ -26,6 +26,10 @@ data class BlocksState(
     /** Pieces are dealt from [seed] and the number of trays already [dealt], so a restored game continues identically. */
     val seed: Long,
     val dealt: Int = 0,
+    /** Clearing placements in the current combo; it ends after [Blocks.COMBO_GRACE] placements without a clear. */
+    val combo: Int = 0,
+    /** Placements since the last one that cleared a line. */
+    val sinceClear: Int = 0,
     val over: Boolean = false,
     /** Best score of this level when the game started (a higher score at the end is a new record). */
     val recordToBeat: Int = 0,
@@ -86,6 +90,15 @@ object Blocks {
         Difficulty.MEDIUM to intArrayOf(2, 3, 3, 3, 2, 3, 3, 2, 2, 1, 1, 2, 3, 2, 2, 2, 2, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0),
         Difficulty.HARD to intArrayOf(0, 1, 2, 2, 3, 2, 2, 3, 2, 2, 2, 2, 3, 3, 3, 2, 2, 3, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 1),
     )
+
+    /** Each step of a combo adds this much per line cleared. */
+    const val COMBO_BONUS = 10
+
+    /**
+     * A combo survives this many placements without a clear (one tray), so the player can set up
+     * the next clear instead of having to clear with every single piece.
+     */
+    const val COMBO_GRACE = 3
 
     const val COLORS = 6
 
@@ -175,6 +188,13 @@ object Blocks {
     /** Points for clearing [lines] lines at once: 10, 30, 60, 100... */
     fun linePoints(lines: Int) = 10 * lines * (lines + 1) / 2
 
+    /**
+     * Extra points for a combo: the second clear of a combo adds 10 per line, the third 20 per
+     * line, and so on. Clearing often, without letting a whole tray go by without a clear, pays
+     * more than waiting for one big clear.
+     */
+    fun comboPoints(combo: Int, lines: Int) = if (combo < 2) 0 else COMBO_BONUS * (combo - 1) * lines
+
     /** The board after putting [piece] at ([row], [col]) and clearing the full lines. */
     fun boardAfter(board: List<Int>, size: Int, piece: BlocksPiece, row: Int, col: Int, lines: List<Int>): List<Int> {
         val next = board.toMutableList()
@@ -196,9 +216,16 @@ object Blocks {
         var tray = s.tray.toMutableList().also { it[slot] = null }.toList()
         var dealt = s.dealt
         if (tray.all { it == null }) deal(s.difficulty, s.seed, s.dealt, board, s.size).let { tray = it.first; dealt = it.second }
+        val sinceClear = if (lines.isEmpty()) s.sinceClear + 1 else 0
+        val combo = when {
+            lines.isNotEmpty() -> s.combo + 1
+            sinceClear >= COMBO_GRACE -> 0
+            else -> s.combo
+        }
         val next = s.copy(
-            board = board, tray = tray, dealt = dealt,
-            score = s.score + cells(piece).size / 2 + linePoints(lines.size), lines = s.lines + lines.size,
+            board = board, tray = tray, dealt = dealt, combo = combo, sinceClear = sinceClear,
+            score = s.score + cells(piece).size / 2 + linePoints(lines.size) + comboPoints(combo, lines.size),
+            lines = s.lines + lines.size,
         )
         return next.copy(over = isStuck(next))
     }
