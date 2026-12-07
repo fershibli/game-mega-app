@@ -32,6 +32,25 @@ class LevelsTest {
     }
 
     @Test
+    fun onlyTheBlockPuzzleOffersVeryHard() {
+        for (game in GameId.entries) assertEquals(game.name, game == GameId.BLOCKS, Difficulty.VERY_HARD in game.levels)
+        assertEquals(Difficulty.entries, GameId.BLOCKS.levels)
+    }
+
+    @Test
+    fun theBlockPuzzleLevelScreenOffersVeryHardAfterHard() {
+        var heard: Difficulty? = null
+        rule.setContent {
+            MegaGamesTheme(english) { DifficultyScreen(GameId.BLOCKS, Difficulty.HARD, { heard = it }, {}, {}) }
+        }
+        rule.onNodeWithText("Very hard").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("Confirm").performClick()
+        rule.waitForIdle()
+        assertEquals(Difficulty.VERY_HARD, heard)
+    }
+
+    @Test
     fun otherGamesDoNotShowVeryHard() {
         var heard: Difficulty? = null
         rule.setContent {
