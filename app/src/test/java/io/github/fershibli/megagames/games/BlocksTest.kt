@@ -158,14 +158,87 @@ class BlocksTest {
     }
 
     @Test
-    fun hardDealsTheNewAwkwardPiecesAndEasyDoesNot() {
-        fun shapes(d: Difficulty) = (1L..300L).flatMap { Blocks.newGame(d, it).tray.filterNotNull() }.map { it.shape }.toSet()
-        val bigSquare = 18
-        val diagonals = setOf(19, 20, 28)
-        assertTrue(bigSquare in shapes(Difficulty.HARD))
-        assertTrue(shapes(Difficulty.HARD).containsAll(diagonals))
-        assertFalse(bigSquare in shapes(Difficulty.EASY))
-        assertTrue(shapes(Difficulty.EASY).none { it in diagonals })
+    fun eachLevelDealsItsOwnPieces() {
+        fun shapes(d: Difficulty) = (1L..400L).flatMap { Blocks.newGame(d, it).tray.filterNotNull() }.map { it.shape }.toSet()
+        val awkward = setOf(17, 18, 19, 20, 21, 22, 23, 24, 27, 28, 29, 30, 31) // rectangle, big square, diagonals, pentominoes
+        // Very hard deals every piece.
+        assertEquals(Blocks.SHAPES.indices.toSet(), shapes(Difficulty.VERY_HARD))
+        // Hard is the original set with a few friendly new pieces, and none of the awkward ones.
+        val hard = shapes(Difficulty.HARD)
+        assertTrue(hard.containsAll((0..11).toList()))
+        assertTrue(hard.containsAll(listOf(12, 13, 14, 15, 16, 25, 26)))
+        assertTrue(hard.none { it in awkward })
+        // Medium and Easy deal nothing Hard does not.
+        assertTrue(hard.containsAll(shapes(Difficulty.MEDIUM)))
+        assertTrue(shapes(Difficulty.EASY).none { it in awkward })
+        assertEquals(10, Blocks.newGame(Difficulty.VERY_HARD, 1).size)
+    }
+
+    /** Places a single block in the bottom right corner, so a new tray is dealt on [board]. */
+    private fun dealOn(d: Difficulty, seed: Long, filled: Iterable<Int>): BlocksState {
+        val s = BlocksState(10, d, List(100) { if (it in filled) 1 else 0 }, listOf(single, null, null), seed = seed)
+        return Blocks.place(s, 0, 9, 9)!!
+    }
+
+    @Test
+    fun veryHardOftenDealsTraysThatCannotClearAtOnce() {
+        // Row 0 is full but for its last cell: a single block, a line or a corner would clear it.
+        val nearlyFull = (0..8).toList()
+        fun clearsAtOnce(s: BlocksState) = s.tray.filterNotNull().any { piece ->
+            (0 until 10).any { r -> (0 until 10).any { c -> Blocks.fits(s.board, 10, piece, r, c) && Blocks.linesCompleted(s.board, 10, piece, r, c).isNotEmpty() } }
+        }
+        fun share(d: Difficulty) = (1L..300L).count { clearsAtOnce(dealOn(d, it, nearlyFull)) } / 300.0
+        val hard = share(Difficulty.HARD)
+        val veryHard = share(Difficulty.VERY_HARD)
+        assertTrue("hard $hard, very hard $veryHard", veryHard < hard - 0.2)
+        // But not every tray: about half are dealt at random and can still help.
+        assertTrue("very hard $veryHard", veryHard > 0.05)
+    }
+
+    @Test
+    fun trickyTraysAreAlwaysFair() {
+        val lineOfThree = BlocksPiece(2, 0, 0)
+        // A checkerboard of free cells: single blocks fit, a line of three never does, and a few
+        // singles cannot complete a line (each row and column keeps five free cells).
+        val unfair = listOf<BlocksPiece?>(lineOfThree, single, single)
+        val fair = listOf<BlocksPiece?>(single, single, single)
+        val board = List(100) { if ((it / 10 + it % 10) % 2 == 0) 0 else 1 }
+        // Filling a corner can clear lines and make room: the check plays the clears too.
+        val corner = List(100) { if (it / 10 < 3 && it % 10 < 3) 0 else 1 }
+        assertTrue(Blocks.placeableInSomeOrder(corner, 10, listOf(BlocksPiece(18, 0, 0), lineOfThree, lineOfThree)))
+        assertFalse(Blocks.placeableInSomeOrder(board, 10, unfair.filterNotNull()))
+        assertTrue(Blocks.placeableInSomeOrder(board, 10, fair.filterNotNull()))
+        assertEquals(fair, Blocks.tricky(board, 10, listOf(unfair, fair)))
+        assertNull(Blocks.tricky(board, 10, listOf(unfair)))
+        // Of two fair trays, the one that cannot clear a line at once is chosen.
+        val open = (0..8).toList()
+        val clearing = listOf<BlocksPiece?>(single, lineOfThree, lineOfThree)
+        val blocking = listOf<BlocksPiece?>(BlocksPiece(19, 0, 0), BlocksPiece(19, 0, 0), BlocksPiece(19, 0, 0))
+        val b2 = List(100) { if (it in open) 1 else 0 }
+        assertEquals(blocking, Blocks.tricky(b2, 10, listOf(clearing, blocking)))
+    }
+
+    @Test
+    fun veryHardGamesEndAndDealQuickly() {
+        var slowest = 0L
+        var trays = 0
+        for (seed in 1L..12L) {
+            var s = Blocks.newGame(Difficulty.VERY_HARD, seed)
+            var moves = 0
+            while (!s.over && moves < 400) {
+                val move = Blocks.bestMove(s) ?: break
+                val start = System.nanoTime()
+                s = Blocks.place(s, move.slot, move.row, move.col)!!
+                slowest = maxOf(slowest, System.nanoTime() - start)
+                moves++
+            }
+            trays += s.dealt
+            assertTrue("seed $seed never ended", s.over)
+            assertTrue("seed $seed ended after $moves moves", moves >= 6)
+        }
+        // Every placement, a deal with its fairness check included, stays well under a frame budget on the JVM.
+        assertTrue("slowest placement ${slowest / 1_000_000} ms", slowest < 150_000_000L)
+        assertTrue(trays > 12)
     }
 
     @Test

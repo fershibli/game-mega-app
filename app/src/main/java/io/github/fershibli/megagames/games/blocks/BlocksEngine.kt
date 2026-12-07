@@ -83,16 +83,26 @@ object Blocks {
     )
 
     /**
-     * How often each shape is dealt on each level. Easy keeps to small, friendly pieces; Medium
-     * adds the tetrominoes and a few pentominoes; Hard deals many awkward pieces (stairs, hooks,
-     * diagonals, the rectangle and the big square) that force the player to plan ahead.
+     * How often each shape is dealt on each level. Easy keeps to small, friendly pieces; Medium and
+     * Hard add the four-block shapes and the long hooks to the original set; Very hard deals every
+     * piece, with the awkward ones (stairs, diagonals, the rectangle and the big square) often.
      */
     private val WEIGHTS = mapOf(
-        //                         0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+        //                              0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
         Difficulty.EASY to intArrayOf(6, 6, 5, 2, 0, 6, 5, 0, 2, 0, 0, 0, 2, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-        Difficulty.MEDIUM to intArrayOf(2, 3, 3, 3, 2, 3, 3, 2, 2, 1, 1, 2, 3, 2, 2, 2, 2, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1),
-        Difficulty.HARD to intArrayOf(0, 1, 2, 2, 3, 2, 2, 3, 2, 2, 2, 2, 3, 3, 3, 2, 2, 3, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 1, 2, 2, 2),
+        Difficulty.MEDIUM to intArrayOf(3, 4, 4, 3, 2, 4, 4, 2, 3, 1, 1, 2, 2, 1, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+        Difficulty.HARD to intArrayOf(1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 2, 3, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0),
+        Difficulty.VERY_HARD to intArrayOf(1, 1, 1, 2, 3, 1, 2, 3, 2, 2, 2, 2, 3, 3, 3, 2, 2, 3, 3, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2),
     )
+
+    /** On Very hard, the share of trays chosen to get in the way (the others are dealt at random). */
+    const val TRICKY_SHARE = 0.5f
+
+    /** Candidate trays drawn for a tricky deal; the most troublesome fair one is dealt. */
+    private const val TRICKY_CANDIDATES = 6
+
+    /** Board positions the fairness check may try per candidate, so a deal stays quick on a simple phone. */
+    private const val FAIRNESS_BUDGET = 4_000
 
     /** Each step of a combo adds this much per line cleared. */
     const val COMBO_BONUS = 10
@@ -137,25 +147,81 @@ object Blocks {
 
     /**
      * Deals three pieces. Easy and Medium make sure at least one of them fits the board (when
-     * some piece can), so the game does not end on bad luck alone.
+     * some piece can), so the game does not end on bad luck alone. Hard deals at random. Very hard
+     * deals at random too, except that about half of the trays are [tricky].
      */
     private fun deal(d: Difficulty, seed: Long, dealt: Int, board: List<Int>, size: Int): Pair<List<BlocksPiece?>, Int> {
-        val weights = WEIGHTS.getValue(d)
-        val total = weights.sum()
         var n = dealt
         var tray: List<BlocksPiece?> = emptyList()
-        repeat(if (d == Difficulty.HARD) 1 else 30) {
+        repeat(if (d == Difficulty.HARD || d == Difficulty.VERY_HARD) 1 else 30) {
             val random = Random(seed * 1_000_003L + n * 7_919L)
             n++
-            tray = List(3) {
-                var pick = random.nextInt(total)
-                var shape = 0
-                while (pick >= weights[shape]) { pick -= weights[shape]; shape++ }
-                BlocksPiece(shape, random.nextInt(4), random.nextInt(COLORS))
-            }
+            if (d == Difficulty.VERY_HARD) return deal(random, board, size) to n
+            tray = randomTray(d, random)
             if (tray.any { fitsAnywhere(board, size, it!!, d == Difficulty.EASY) }) return tray to n
         }
         return tray to n
+    }
+
+    private fun randomTray(d: Difficulty, random: Random): List<BlocksPiece?> {
+        val weights = WEIGHTS.getValue(d)
+        val total = weights.sum()
+        return List(3) {
+            var pick = random.nextInt(total)
+            var shape = 0
+            while (pick >= weights[shape]) { pick -= weights[shape]; shape++ }
+            BlocksPiece(shape, random.nextInt(4), random.nextInt(COLORS))
+        }
+    }
+
+    /** A Very hard tray: tricky about [TRICKY_SHARE] of the time, otherwise at random. */
+    private fun deal(random: Random, board: List<Int>, size: Int): List<BlocksPiece?> {
+        val candidates = List(TRICKY_CANDIDATES) { randomTray(Difficulty.VERY_HARD, random) }
+        if (random.nextFloat() >= TRICKY_SHARE) return candidates.first()
+        return tricky(board, size, candidates) ?: candidates.first()
+    }
+
+    /**
+     * The tray among [candidates] that gets most in the player's way while staying fair: none of
+     * its pieces clears a line at once if possible, its pieces fit in few places, and they are
+     * large. Fair means the three pieces can all be placed in some order (lines clearing on the
+     * way), so a tricky tray never ends the game by itself. Null when no candidate is fair.
+     */
+    fun tricky(board: List<Int>, size: Int, candidates: List<List<BlocksPiece?>>): List<BlocksPiece?>? =
+        candidates
+            .filter { tray -> placeableInSomeOrder(board, size, tray.filterNotNull()) }
+            .maxByOrNull { trouble(board, size, it.filterNotNull()) }
+
+    /** How much a tray gets in the way on [board]: higher is harder. */
+    fun trouble(board: List<Int>, size: Int, pieces: List<BlocksPiece>): Int {
+        var places = 0
+        var clearsAtOnce = false
+        for (piece in pieces) for (r in 0 until size) for (c in 0 until size) {
+            if (!fits(board, size, piece, r, c)) continue
+            places++
+            if (!clearsAtOnce && linesCompleted(board, size, piece, r, c).isNotEmpty()) clearsAtOnce = true
+        }
+        val blocks = pieces.sumOf { cells(it).size / 2 }
+        return (if (clearsAtOnce) 0 else 1_000) + blocks * 20 - places
+    }
+
+    /** True when [pieces] can all be placed, one after the other in some order, on [board]. */
+    fun placeableInSomeOrder(board: List<Int>, size: Int, pieces: List<BlocksPiece>): Boolean {
+        var budget = FAIRNESS_BUDGET
+        fun search(b: List<Int>, left: List<BlocksPiece>): Boolean {
+            if (left.isEmpty()) return true
+            for (k in left.indices) {
+                val piece = left[k]
+                val rest = left.filterIndexed { i, _ -> i != k }
+                for (r in 0 until size) for (c in 0 until size) {
+                    if (!fits(b, size, piece, r, c)) continue
+                    if (--budget < 0) return false
+                    if (search(boardAfter(b, size, piece, r, c, linesCompleted(b, size, piece, r, c)), rest)) return true
+                }
+            }
+            return false
+        }
+        return search(board, pieces)
     }
 
     fun fits(board: List<Int>, size: Int, piece: BlocksPiece, row: Int, col: Int): Boolean {
