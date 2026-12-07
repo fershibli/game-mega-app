@@ -15,11 +15,12 @@ Un puzzle tranquille, sans chrono et sans rien qui tombe. Sous le plateau, vous 
 
 ## Niveaux
 - **Facile :** plateau de 9 × 9, surtout de petites pièces, et un bouton **Tourner** pour faire pivoter la pièce choisie.
-- **Moyen :** plateau de 10 × 10 et un mélange de petites et de grandes pièces, désormais avec des pièces en T, S et Z, des crochets et quelques pièces de cinq blocs.
-- **Difficile :** plateau de 10 × 10, aucune aide lors de la distribution et beaucoup de pièces délicates : escaliers, longs crochets, le rectangle de 2 × 3, le grand carré de 3 × 3 et des pièces en diagonale dont les blocs ne se touchent que par les coins.
+- **Moyen :** plateau de 10 × 10 et un mélange de petites et de grandes pièces, désormais aussi avec des pièces en T, S et Z.
+- **Difficile :** plateau de 10 × 10, aucune aide lors de la distribution, plus de grandes pièces (lignes de cinq, grands coins, croix), des pièces en T, S et Z et de longs crochets.
+- **Très difficile :** plateau de 10 × 10 avec toutes les pièces : escaliers, crochets, le rectangle de 2 × 3, le grand carré de 3 × 3 et des pièces en diagonale dont les blocs ne se touchent que par les coins. Environ la moitié des tours apporte des pièces choisies pour gêner : des pièces qui se posent à peu d’endroits et n’effacent pas de ligne tout de suite. Les trois pièces d’un tour peuvent toujours être posées, dans un certain ordre.
 
 ## Conseils
 - Gardez le centre du plateau libre : les grandes pièces ont besoin de place.
 - Essayez d’effacer une ligne et une colonne avec la même pièce pour gagner plus.
 - Avant de poser une pièce, vérifiez que les deux autres auront encore de la place.
-- En Difficile, gardez un espace de 3 × 3 libre : le grand carré peut arriver à tout moment, et les pièces en diagonale se logent mieux dans les trous laissés par les autres.
+- En Très difficile, gardez un espace de 3 × 3 libre pour le grand carré et prévoyez comme si le tour suivant n’allait pas aider : les pièces en diagonale se logent mieux dans les trous laissés par les autres.

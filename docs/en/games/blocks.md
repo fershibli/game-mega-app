@@ -15,11 +15,12 @@ A calm puzzle with no clock and nothing falling. Below the board you get three p
 
 ## Levels
 - **Easy:** a 9 × 9 board, mostly small pieces, and a **Turn piece** button to rotate the chosen piece.
-- **Medium:** a 10 × 10 board and a mix of small and large pieces, now with T, S and Z shapes, hooks and a few five-block pieces.
-- **Hard:** a 10 × 10 board, no help when dealing, and many awkward pieces: stairs, long hooks, the 2 × 3 rectangle, the big 3 × 3 square and diagonal pieces whose blocks only touch at a corner.
+- **Medium:** a 10 × 10 board and a mix of small and large pieces, now with T, S and Z shapes too.
+- **Hard:** a 10 × 10 board, no help when dealing, more large pieces (lines of five, big corners, crosses), T, S and Z shapes and long hooks.
+- **Very hard:** a 10 × 10 board with every piece: stairs, hooks, the 2 × 3 rectangle, the big 3 × 3 square and diagonal pieces whose blocks only touch at a corner. About half of the trays are chosen to get in your way: pieces that fit in few places and cannot clear a line at once. The three pieces of a tray can always all be placed, in some order.
 
 ## Tips
 - Keep the middle of the board open: large pieces need room.
 - Try to clear a row and a column with the same piece for extra points.
 - Before placing a piece, check that the other two will still have a place.
-- Leave a 3 × 3 space free on Hard: the big square can arrive at any time, and diagonal pieces fit best in the gaps other pieces leave.
+- On Very hard, keep a 3 × 3 space free for the big square, and plan as if the next tray will not help: diagonal pieces fit best in the gaps other pieces leave.

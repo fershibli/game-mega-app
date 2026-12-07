@@ -15,11 +15,12 @@ Un puzzle tranquillo, senza tempo e senza niente che cade. Sotto il tabellone ha
 
 ## Livelli
 - **Facile:** tabellone 9 × 9, pezzi quasi sempre piccoli e un pulsante **Ruota pezzo** per girare il pezzo scelto.
-- **Medio:** tabellone 10 × 10 e un misto di pezzi piccoli e grandi, ora con pezzi a T, S e Z, uncini e alcuni pezzi da cinque blocchi.
-- **Difficile:** tabellone 10 × 10, nessun aiuto nella distribuzione e molti pezzi scomodi: scale, uncini lunghi, il rettangolo 2 × 3, il quadrato grande 3 × 3 e pezzi in diagonale i cui blocchi si toccano solo negli angoli.
+- **Medio:** tabellone 10 × 10 e un misto di pezzi piccoli e grandi, ora anche con pezzi a T, S e Z.
+- **Difficile:** tabellone 10 × 10, nessun aiuto nella distribuzione, più pezzi grandi (linee da cinque, angoli grandi, croci), pezzi a T, S e Z e uncini lunghi.
+- **Molto difficile:** tabellone 10 × 10 con tutti i pezzi: scale, uncini, il rettangolo 2 × 3, il quadrato grande 3 × 3 e pezzi in diagonale i cui blocchi si toccano solo negli angoli. Circa metà dei turni porta pezzi scelti per ostacolare: pezzi che entrano in pochi posti e non liberano subito una linea. I tre pezzi di un turno si possono sempre posare tutti, in qualche ordine.
 
 ## Consigli
 - Lascia libero il centro: i pezzi grandi hanno bisogno di spazio.
 - Prova a liberare una riga e una colonna con lo stesso pezzo per fare più punti.
 - Prima di posare un pezzo, controlla che gli altri due abbiano ancora posto.
-- In Difficile lascia libero uno spazio 3 × 3: il quadrato grande può arrivare in qualsiasi momento, e i pezzi in diagonale entrano meglio nei buchi lasciati dagli altri.
+- In Molto difficile lascia libero uno spazio 3 × 3 per il quadrato grande e pianifica come se il turno successivo non dovesse aiutare: i pezzi in diagonale entrano meglio nei buchi lasciati dagli altri.

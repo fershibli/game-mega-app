@@ -15,11 +15,12 @@ Un puzle tranquilo, sin reloj y sin nada que caiga. Debajo del tablero tienes tr
 
 ## Niveles
 - **Fácil:** tablero de 9 × 9, piezas casi siempre pequeñas y un botón **Girar pieza** para girar la pieza elegida.
-- **Medio:** tablero de 10 × 10 y una mezcla de piezas pequeñas y grandes, ahora con piezas en T, S y Z, ganchos y algunas piezas de cinco bloques.
-- **Difícil:** tablero de 10 × 10, sin ayuda al repartir y con muchas piezas difíciles: escaleras, ganchos largos, el rectángulo de 2 × 3, el cuadrado grande de 3 × 3 y piezas diagonales cuyos bloques solo se tocan por las esquinas.
+- **Medio:** tablero de 10 × 10 y una mezcla de piezas pequeñas y grandes, ahora también con piezas en T, S y Z.
+- **Difícil:** tablero de 10 × 10, sin ayuda al repartir, más piezas grandes (líneas de cinco, esquinas grandes, cruces), piezas en T, S y Z y ganchos largos.
+- **Muy difícil:** tablero de 10 × 10 con todas las piezas: escaleras, ganchos, el rectángulo de 2 × 3, el cuadrado grande de 3 × 3 y piezas diagonales cuyos bloques solo se tocan por las esquinas. Cerca de la mitad de las rondas trae piezas elegidas para estorbar: piezas que caben en pocos sitios y no completan una línea enseguida. Las tres piezas de una ronda siempre se pueden colocar, en algún orden.
 
 ## Consejos
 - Deja libre el centro del tablero: las piezas grandes necesitan espacio.
 - Intenta borrar una fila y una columna con la misma pieza para sumar más.
 - Antes de colocar una pieza, mira si las otras dos seguirán teniendo sitio.
-- En Difícil, deja libre un hueco de 3 × 3: el cuadrado grande puede llegar en cualquier momento, y las piezas diagonales encajan mejor en los huecos que dejan las demás.
+- En Muy difícil, deja libre un hueco de 3 × 3 para el cuadrado grande y planea como si la siguiente ronda no fuera a ayudar: las piezas diagonales encajan mejor en los huecos que dejan las demás.

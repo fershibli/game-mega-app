@@ -15,11 +15,12 @@ Um quebra-cabeça tranquilo, sem relógio e sem nada caindo. Embaixo do tabuleir
 
 ## Níveis
 - **Fácil:** tabuleiro 9 × 9, peças quase sempre pequenas e um botão **Girar peça** para virar a peça escolhida.
-- **Médio:** tabuleiro 10 × 10 e uma mistura de peças pequenas e grandes, agora com peças em T, S e Z, ganchos e algumas peças de cinco blocos.
-- **Difícil:** tabuleiro 10 × 10, sem ajuda na hora de distribuir as peças e com muitas peças difíceis: escadas, ganchos longos, o retângulo 2 × 3, o quadrado grande 3 × 3 e peças diagonais, cujos blocos só se tocam pelas pontas.
+- **Médio:** tabuleiro 10 × 10 e uma mistura de peças pequenas e grandes, agora também com peças em T, S e Z.
+- **Difícil:** tabuleiro 10 × 10, sem ajuda na hora de distribuir as peças, mais peças grandes (linhas de cinco, cantos grandes, cruzes), peças em T, S e Z e ganchos longos.
+- **Muito difícil:** tabuleiro 10 × 10 com todas as peças: escadas, ganchos, o retângulo 2 × 3, o quadrado grande 3 × 3 e peças diagonais, cujos blocos só se tocam pelas pontas. Cerca de metade das rodadas traz peças escolhidas para atrapalhar: peças que cabem em poucos lugares e não completam uma linha de imediato. As três peças de uma rodada sempre podem ser colocadas, em alguma ordem.
 
 ## Dicas
 - Deixe o meio do tabuleiro livre: as peças grandes precisam de espaço.
 - Tente limpar uma linha e uma coluna com a mesma peça para ganhar mais pontos.
 - Antes de colocar uma peça, veja se as outras duas ainda terão lugar.
-- No Difícil, deixe um espaço 3 × 3 livre: o quadrado grande pode chegar a qualquer momento, e as peças diagonais encaixam melhor nos buracos que as outras deixam.
+- No Muito difícil, deixe um espaço 3 × 3 livre para o quadrado grande e planeje como se a próxima rodada não fosse ajudar: as peças diagonais encaixam melhor nos buracos que as outras deixam.
