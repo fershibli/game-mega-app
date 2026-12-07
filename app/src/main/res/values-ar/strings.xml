@@ -18,6 +18,7 @@
     <string name="difficulty_easy">سهل</string>
     <string name="difficulty_medium">متوسط</string>
     <string name="difficulty_hard">صعب</string>
+    <string name="difficulty_very_hard">صعب جدًا</string>
 
     <!-- Games -->
     <string name="game_sudoku">سودوكو</string>

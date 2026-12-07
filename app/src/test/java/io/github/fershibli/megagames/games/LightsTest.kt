@@ -17,7 +17,7 @@ class LightsTest {
 
     @Test
     fun levelsAreThreeFiveAndSixLampsASide() {
-        assertEquals(listOf(3, 5, 6), Difficulty.entries.map { Lights.sizeFor(it) })
+        assertEquals(listOf(3, 5, 6), Difficulty.STANDARD.map { Lights.sizeFor(it) })
     }
 
     @Test
@@ -32,7 +32,7 @@ class LightsTest {
 
     @Test
     fun everyGridCanBeSwitchedOffByItsSolution() {
-        for (d in Difficulty.entries) repeat(40) { seed ->
+        for (d in Difficulty.STANDARD) repeat(40) { seed ->
             val s = Lights.newGame(d, Random(seed))
             assertTrue("dealt grid already dark", s.on.any { it })
             val way = Lights.solve(s.on, s.size)

@@ -11,13 +11,16 @@ Un puzzle tranquille, sans chrono et sans rien qui tombe. Sous le plateau, vous 
 ## Points
 - 1 point par bloc posé.
 - Lignes effacées : 10 points pour une ligne, 30 pour deux d’un coup, 60 pour trois, et ainsi de suite.
+- **Combos :** effacez à nouveau des lignes dans les trois pièces suivantes pour garder un combo. Le deuxième effacement d’un combo rapporte 10 points de plus par ligne, le troisième 20, et ainsi de suite ; le combo s’arrête après trois pièces de suite sans rien effacer.
 
 ## Niveaux
 - **Facile :** plateau de 9 × 9, surtout de petites pièces, et un bouton **Tourner** pour faire pivoter la pièce choisie.
-- **Moyen :** plateau de 10 × 10 et un mélange de petites et de grandes pièces.
-- **Difficile :** plateau de 10 × 10 avec plus de grandes pièces (lignes de cinq, grands coins, croix).
+- **Moyen :** plateau de 10 × 10 et un mélange de petites et de grandes pièces, désormais aussi avec des pièces en T, S et Z.
+- **Difficile :** plateau de 10 × 10, aucune aide lors de la distribution, plus de grandes pièces (lignes de cinq, grands coins, croix), des pièces en T, S et Z et de longs crochets.
+- **Très difficile :** plateau de 10 × 10 avec toutes les pièces : escaliers, crochets, le rectangle de 2 × 3, le grand carré de 3 × 3 et des pièces en diagonale dont les blocs ne se touchent que par les coins. Environ la moitié des tours apporte des pièces choisies pour gêner : des pièces qui se posent à peu d’endroits et n’effacent pas de ligne tout de suite. Les trois pièces d’un tour peuvent toujours être posées, dans un certain ordre.
 
 ## Conseils
 - Gardez le centre du plateau libre : les grandes pièces ont besoin de place.
 - Essayez d’effacer une ligne et une colonne avec la même pièce pour gagner plus.
 - Avant de poser une pièce, vérifiez que les deux autres auront encore de la place.
+- En Très difficile, gardez un espace de 3 × 3 libre pour le grand carré et prévoyez comme si le tour suivant n’allait pas aider : les pièces en diagonale se logent mieux dans les trous laissés par les autres.

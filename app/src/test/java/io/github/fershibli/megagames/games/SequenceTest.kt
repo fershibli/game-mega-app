@@ -14,7 +14,7 @@ import kotlin.random.Random
 class SequenceTest {
     @Test
     fun goalsAndPaceDifferByLevel() {
-        assertEquals(listOf(5, 8, 12), Difficulty.entries.map { Sequence.newGame(it, Random(1)).goal })
+        assertEquals(listOf(5, 8, 12), Difficulty.STANDARD.map { Sequence.newGame(it, Random(1)).goal })
         assertTrue(Sequence.pace(Difficulty.EASY).lit > Sequence.pace(Difficulty.MEDIUM).lit)
         assertTrue(Sequence.pace(Difficulty.MEDIUM).lit > Sequence.pace(Difficulty.HARD).lit)
     }
@@ -38,7 +38,7 @@ class SequenceTest {
 
     @Test
     fun repeatingEveryRoundWins() {
-        for (d in Difficulty.entries) {
+        for (d in Difficulty.STANDARD) {
             var s = Sequence.start(Sequence.newGame(d, Random(4)))
             while (s.phase != SequencePhase.DONE) s = repeatRound(s, d)
             assertTrue(s.won)

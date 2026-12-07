@@ -123,7 +123,7 @@ class LudoTest {
     @Test
     fun everyLevelTakesTheWinningMoveAndMediumLikesCaptures() {
         val win = game(listOf(HOME, HOME, HOME, 53), listOf(10, 20, YARD, YARD), die = 3)
-        for (level in Difficulty.entries) {
+        for (level in Difficulty.STANDARD) {
             val m = Ludo.choose(win, classic, level, Random(1))!!
             assertEquals(0, Ludo.play(win, m, classic).winner)
         }
@@ -155,7 +155,7 @@ class LudoTest {
 
     @Test
     fun computerPlayersFinishGamesFastOnEveryLevelAndTable() {
-        for (rules in LudoRules.ALL) for (seats in 2..4) for (level in Difficulty.entries) {
+        for (rules in LudoRules.ALL) for (seats in 2..4) for (level in Difficulty.STANDARD) {
             val (end, slowest) = playOut(seats, rules, listOf(level), Random(seats * 10 + level.ordinal))
             assertTrue("${rules.key} $seats $level ended", end.winner >= 0)
             assertTrue(end.pieces[end.winner].all { it == HOME })

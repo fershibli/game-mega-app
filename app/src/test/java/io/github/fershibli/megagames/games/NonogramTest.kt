@@ -59,7 +59,7 @@ class NonogramTest {
 
     @Test
     fun everyLevelHasItsSizeAndASolvablePicture() {
-        for (d in Difficulty.entries) for (seed in 1..10) {
+        for (d in Difficulty.STANDARD) for (seed in 1..10) {
             val p = Nonogram.generate(d, Random(seed))
             assertEquals(Nonogram.sizeFor(d), p.width)
             assertTrue(Nonogram.isLineSolvable(p))

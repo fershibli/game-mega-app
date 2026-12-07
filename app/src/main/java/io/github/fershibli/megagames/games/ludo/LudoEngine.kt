@@ -240,7 +240,7 @@ object Ludo {
         return when (difficulty) {
             Difficulty.EASY -> moves.random(random)
             Difficulty.MEDIUM -> moves.shuffled(random).maxBy { greedyScore(s, it, rules) }
-            Difficulty.HARD -> moves.shuffled(random).maxBy { expectimax(s, it, rules) }
+            Difficulty.HARD, Difficulty.VERY_HARD -> moves.shuffled(random).maxBy { expectimax(s, it, rules) }
         }
     }
 }

@@ -145,7 +145,7 @@ object FourInRowAi {
         return when (difficulty) {
             Difficulty.EASY -> if (random.nextFloat() < 0.35f) safe.random(random) else Search(Long.MAX_VALUE).root(pos, mask, moves, 2, safe, random)
             Difficulty.MEDIUM -> Search(Long.MAX_VALUE).root(pos, mask, moves, MEDIUM_DEPTH, safe, random)
-            Difficulty.HARD -> Search(System.nanoTime() + HARD_MS * 1_000_000).root(pos, mask, moves, FourInRow.ROWS * FourInRow.COLS, safe, random)
+            Difficulty.HARD, Difficulty.VERY_HARD -> Search(System.nanoTime() + HARD_MS * 1_000_000).root(pos, mask, moves, FourInRow.ROWS * FourInRow.COLS, safe, random)
         }
     }
 

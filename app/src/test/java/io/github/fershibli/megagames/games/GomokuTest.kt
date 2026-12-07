@@ -49,7 +49,7 @@ class GomokuTest {
     fun computerTakesAWinAndBlocksFours() {
         // White has four in a row with one end open; Black has scattered stones.
         val win = board(listOf(at(1, 1), at(2, 9), at(12, 12), at(6, 3)), (4..7).map { at(6, it) })
-        for (d in Difficulty.entries) assertEquals(d.name, at(6, 8), GomokuAi.bestMove(win, WHITE, d, Random(1)))
+        for (d in Difficulty.STANDARD) assertEquals(d.name, at(6, 8), GomokuAi.bestMove(win, WHITE, d, Random(1)))
         // Black threatens five; White must block the only point.
         val block = board((4..7).map { at(9, it) }, listOf(at(9, 3), at(2, 2), at(3, 3)))
         for (d in listOf(Difficulty.MEDIUM, Difficulty.HARD)) assertEquals(d.name, at(9, 8), GomokuAi.bestMove(block, WHITE, d, Random(2)))
@@ -71,7 +71,7 @@ class GomokuTest {
         // A quiet opening (no four anywhere), so every level really searches.
         val moves = listOf(Gomoku.CENTER, Gomoku.CENTER + 1, Gomoku.CENTER + Gomoku.N + 1, Gomoku.CENTER - Gomoku.N, Gomoku.CENTER + 2 * Gomoku.N - 1)
         val p = GomokuPosition(moves)
-        for (d in Difficulty.entries) {
+        for (d in Difficulty.STANDARD) {
             val t = System.nanoTime()
             val m = GomokuAi.bestMove(p.board, p.toMove, d, Random(4))
             val ms = (System.nanoTime() - t) / 1_000_000

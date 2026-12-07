@@ -68,21 +68,21 @@ object Pinball {
     fun balls(difficulty: Difficulty) = when (difficulty) {
         Difficulty.EASY -> 5
         Difficulty.MEDIUM -> 4
-        Difficulty.HARD -> 3
+        Difficulty.HARD, Difficulty.VERY_HARD -> 3
     }
 
     /** How fast time runs on the table: a slow, floaty ball on Easy. */
     fun timeScale(difficulty: Difficulty) = when (difficulty) {
         Difficulty.EASY -> 0.55f
         Difficulty.MEDIUM -> 0.72f
-        Difficulty.HARD -> 0.9f
+        Difficulty.HARD, Difficulty.VERY_HARD -> 0.9f
     }
 
     /** Seconds after a serve during which a lost ball comes back (none on Hard). */
     fun saverSeconds(difficulty: Difficulty) = when (difficulty) {
         Difficulty.EASY -> 12f
         Difficulty.MEDIUM -> 6f
-        Difficulty.HARD -> 0f
+        Difficulty.HARD, Difficulty.VERY_HARD -> 0f
     }
 
     const val GRAVITY = 1.7f

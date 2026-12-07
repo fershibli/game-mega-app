@@ -15,7 +15,7 @@ class BattleshipTest {
     @Test
     fun fleetsFitTheSeaAndShipsNeverTouch() {
         repeat(50) { seed ->
-            for (d in Difficulty.entries) {
+            for (d in Difficulty.STANDARD) {
                 val n = Battleship.size(d)
                 val ships = Battleship.arrange(n, Battleship.fleet(d), Random(seed))
                 assertEquals(Battleship.fleet(d), ships.map { it.cells.size })

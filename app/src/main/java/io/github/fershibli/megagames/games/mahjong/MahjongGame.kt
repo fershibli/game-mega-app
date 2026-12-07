@@ -53,7 +53,7 @@ const val UNLIMITED = 99
 
 fun newMahjong(d: Difficulty, random: Random = Random.Default): MahjongState {
     val tiles = Mahjong.newGame(d, random)
-    return MahjongState(tiles, tiles.size, shufflesLeft = when (d) { Difficulty.EASY -> UNLIMITED; Difficulty.MEDIUM -> 3; Difficulty.HARD -> 1 })
+    return MahjongState(tiles, tiles.size, shufflesLeft = when (d) { Difficulty.EASY -> UNLIMITED; Difficulty.MEDIUM -> 3; Difficulty.HARD, Difficulty.VERY_HARD -> 1 })
 }
 
 @Composable

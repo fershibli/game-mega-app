@@ -228,7 +228,7 @@ fun SettingsScreen(
 
                 Section(stringResource(R.string.default_difficulty)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Difficulty.entries.forEach { d ->
+                        Difficulty.STANDARD.forEach { d ->
                             BigButton(
                                 stringResource(d.label), { onChange(settings.copy(defaultDifficulty = d)) },
                                 Modifier.weight(1f), compact = true,

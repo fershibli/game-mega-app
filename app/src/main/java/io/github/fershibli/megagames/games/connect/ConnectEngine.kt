@@ -21,13 +21,13 @@ object Connect {
     fun sizeFor(d: Difficulty) = when (d) {
         Difficulty.EASY -> 5
         Difficulty.MEDIUM -> 7
-        Difficulty.HARD -> 9
+        Difficulty.HARD, Difficulty.VERY_HARD -> 9
     }
 
     fun colorsFor(d: Difficulty) = when (d) {
         Difficulty.EASY -> 4
         Difficulty.MEDIUM -> 6
-        Difficulty.HARD -> 8
+        Difficulty.HARD, Difficulty.VERY_HARD -> 8
     }
 
     fun adjacent(a: Int, b: Int, size: Int): Boolean {

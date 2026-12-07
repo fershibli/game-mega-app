@@ -151,7 +151,7 @@ class CachetaTest {
 
     @Test
     fun computerGamesEndWithoutLosingCardsAndEachStepIsFast() {
-        for (rules in CachetaRules.entries) for (level in Difficulty.entries) for (players in 2..4) {
+        for (rules in CachetaRules.entries) for (level in Difficulty.STANDARD) for (players in 2..4) {
             val r = Random(players * 31 + level.ordinal)
             var st = Cacheta.deal(rules, players, r)
             var steps = 0

@@ -73,8 +73,10 @@ fun DifficultyScreen(
     onOptions: (bestOf: Int, minutes: Int) -> Unit = { _, _ -> },
 ) {
     val p = LocalPalette.current
-    var selected by remember { mutableIntStateOf(initial.ordinal) }
-    val labels = Difficulty.entries.map { stringResource(it.label) }
+    // Only the levels this game offers; a level it does not offer starts on the closest one below.
+    val levels = game.levels
+    var selected by remember { mutableIntStateOf(levels.indexOf(initial).takeIf { it >= 0 } ?: levels.lastIndex.coerceAtMost(initial.ordinal)) }
+    val labels = levels.map { stringResource(it.label) }
     var bestOf by remember { mutableIntStateOf(initialBestOf ?: 1) }
     var minutes by remember { mutableIntStateOf(initialMinutes ?: 0) }
     StepScreen(
@@ -82,7 +84,7 @@ fun DifficultyScreen(
         actions = {
             BigButton(stringResource(R.string.confirm), {
                 onOptions(bestOf, minutes)
-                onConfirm(Difficulty.entries[selected])
+                onConfirm(levels[selected])
             }, icon = AppIcon.CHECK)
             BigButton(stringResource(R.string.back), onBack, icon = AppIcon.BACK, style = ButtonStyle.SECONDARY)
         },

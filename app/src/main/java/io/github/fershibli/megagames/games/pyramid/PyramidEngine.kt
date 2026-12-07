@@ -58,7 +58,7 @@ object Pyramid {
         val passes = when (difficulty) {
             Difficulty.EASY -> -1
             Difficulty.MEDIUM -> 2
-            Difficulty.HARD -> 0
+            Difficulty.HARD, Difficulty.VERY_HARD -> 0
         }
         // Every deal must be possible to clear (with unlimited passes); almost all are tried once or twice.
         var best: PyramidState? = null

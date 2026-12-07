@@ -100,7 +100,7 @@ object HeartsAi {
         return when (d) {
             Difficulty.EASY -> if (random.nextFloat() < 0.45f) legal.random(random) else sensible(s)
             Difficulty.MEDIUM -> sensible(s)
-            Difficulty.HARD -> if (legal.size == 1) legal[0] else search(s, legal, random)
+            Difficulty.HARD, Difficulty.VERY_HARD -> if (legal.size == 1) legal[0] else search(s, legal, random)
         }
     }
 

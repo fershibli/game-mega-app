@@ -11,13 +11,16 @@ Ein ruhiges Puzzle ohne Uhr, bei dem nichts herunterfällt. Unter dem Spielfeld 
 ## Punkte
 - 1 Punkt für jeden gelegten Block.
 - Volle Reihen: 10 Punkte für eine, 30 für zwei auf einmal, 60 für drei und so weiter.
+- **Kombos:** Räume innerhalb der nächsten drei Teile wieder Reihen ab, damit eine Kombo weiterläuft. Das zweite Abräumen einer Kombo bringt 10 Punkte mehr pro Reihe, das dritte 20 und so weiter; die Kombo endet nach drei Teilen hintereinander ohne Abräumen.
 
 ## Stufen
 - **Leicht:** ein 9 × 9-Feld, meist kleine Teile und ein Knopf **Drehen**, um das gewählte Teil zu drehen.
-- **Mittel:** ein 10 × 10-Feld und eine Mischung aus kleinen und großen Teilen.
-- **Schwer:** ein 10 × 10-Feld mit mehr großen Teilen (Fünferreihen, große Ecken, Kreuze).
+- **Mittel:** ein 10 × 10-Feld und eine Mischung aus kleinen und großen Teilen, jetzt auch mit T-, S- und Z-Formen.
+- **Schwer:** ein 10 × 10-Feld, keine Hilfe beim Austeilen, mehr große Teile (Fünferreihen, große Ecken, Kreuze), T-, S- und Z-Formen und lange Haken.
+- **Sehr schwer:** ein 10 × 10-Feld mit allen Teilen: Treppen, Haken, das 2 × 3-Rechteck, das große 3 × 3-Quadrat und schräge Teile, deren Blöcke sich nur an den Ecken berühren. Etwa die Hälfte der Runden bringt Teile, die stören sollen: Teile, die nur an wenige Stellen passen und nicht sofort eine Reihe abräumen. Die drei Teile einer Runde lassen sich immer alle legen, in irgendeiner Reihenfolge.
 
 ## Tipps
 - Halte die Mitte frei: Große Teile brauchen Platz.
 - Räume mit einem Teil eine Reihe und eine Spalte zugleich ab, das gibt mehr Punkte.
 - Prüfe vor dem Legen, ob die anderen beiden Teile noch Platz haben.
+- Lass auf Sehr schwer eine 3 × 3-Fläche für das große Quadrat frei und plane so, als würde die nächste Runde nicht helfen: Schräge Teile passen am besten in die Lücken, die andere Teile lassen.

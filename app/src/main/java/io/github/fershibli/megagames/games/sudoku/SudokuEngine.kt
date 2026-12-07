@@ -18,7 +18,7 @@ object SudokuEngine {
     fun targetClues(difficulty: Difficulty) = when (difficulty) {
         Difficulty.EASY -> 40
         Difficulty.MEDIUM -> 32
-        Difficulty.HARD -> 26
+        Difficulty.HARD, Difficulty.VERY_HARD -> 26
     }
 
     fun generate(difficulty: Difficulty, random: Random): Puzzle {
