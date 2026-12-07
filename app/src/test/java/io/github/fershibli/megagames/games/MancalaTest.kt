@@ -110,7 +110,7 @@ class MancalaTest {
         val owareWin = MancalaState(holes(0 to 1, 1 to 1, 12 to 1, 7 to 2, 6 to 20, 13 to 23), turn = 1)
         // Kalah: pit 7 lands in empty pit 8 and takes pit 4, which empties your side and ends the game.
         val kalahWin = MancalaState(holes(7 to 1, 10 to 1, 4 to 2, 6 to 22, 13 to 22), turn = 1)
-        for (level in Difficulty.entries) repeat(5) { k ->
+        for (level in Difficulty.STANDARD) repeat(5) { k ->
             assertEquals("oware $level", 12, Mancala.bestMove(owareWin, oware, level, Random(k)))
             assertEquals("kalah $level", 7, Mancala.bestMove(kalahWin, kalah, level, Random(k)))
         }
@@ -118,7 +118,7 @@ class MancalaTest {
 
     @Test
     fun computerFinishesGamesFastOnEveryVariantAndLevel() {
-        for (rules in MancalaRules.ALL) for (level in Difficulty.entries) {
+        for (rules in MancalaRules.ALL) for (level in Difficulty.STANDARD) {
             val random = Random(level.ordinal * 3 + if (rules.oware) 1 else 0)
             var s = Mancala.initial()
             var slowest = 0L

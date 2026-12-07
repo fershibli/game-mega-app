@@ -17,6 +17,7 @@
     <string name="difficulty_easy">简单</string>
     <string name="difficulty_medium">中等</string>
     <string name="difficulty_hard">困难</string>
+    <string name="difficulty_very_hard">非常困难</string>
 
     <string name="game_sudoku">数独</string>
     <string name="game_solitaire">纸牌接龙</string>

@@ -36,13 +36,13 @@ object WordSearch {
     fun sizeFor(d: Difficulty) = when (d) {
         Difficulty.EASY -> 8
         Difficulty.MEDIUM -> 10
-        Difficulty.HARD -> 12
+        Difficulty.HARD, Difficulty.VERY_HARD -> 12
     }
 
     fun wordsFor(d: Difficulty) = when (d) {
         Difficulty.EASY -> 6
         Difficulty.MEDIUM -> 8
-        Difficulty.HARD -> 10
+        Difficulty.HARD, Difficulty.VERY_HARD -> 10
     }
 
     /**
@@ -56,7 +56,7 @@ object WordSearch {
         return when (d) {
             Difficulty.EASY -> forward
             Difficulty.MEDIUM -> forward + diagonals
-            Difficulty.HARD -> (forward + diagonals).flatMap { listOf(it, -it.first to -it.second) }
+            Difficulty.HARD, Difficulty.VERY_HARD -> (forward + diagonals).flatMap { listOf(it, -it.first to -it.second) }
         }
     }
 

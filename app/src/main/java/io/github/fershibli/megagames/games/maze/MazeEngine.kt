@@ -18,14 +18,14 @@ object Maze {
     fun sizeFor(d: Difficulty) = when (d) {
         Difficulty.EASY -> 8
         Difficulty.MEDIUM -> 14
-        Difficulty.HARD -> 20
+        Difficulty.HARD, Difficulty.VERY_HARD -> 20
     }
 
     /** Steps of the way shown by one Hint. */
     fun hintSteps(d: Difficulty) = when (d) {
         Difficulty.EASY -> 6
         Difficulty.MEDIUM -> 5
-        Difficulty.HARD -> 4
+        Difficulty.HARD, Difficulty.VERY_HARD -> 4
     }
 
     private fun opposite(dir: Int) = when (dir) {

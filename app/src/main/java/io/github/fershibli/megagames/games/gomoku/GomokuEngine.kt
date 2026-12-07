@@ -99,7 +99,7 @@ object GomokuAi {
         return when (difficulty) {
             Difficulty.EASY -> if (random.nextFloat() < 0.25f) ordered.take(6).random(random) else ordered.first()
             Difficulty.MEDIUM -> deepen(board, c, MEDIUM_MS, maxDepth = 4, random)
-            Difficulty.HARD -> {
+            Difficulty.HARD, Difficulty.VERY_HARD -> {
                 val quick = Search(board, System.nanoTime() + HARD_MS * 1_000_000 / 4)
                 quick.vcf(c, 10).takeIf { it >= 0 } ?: deepen(board, c, HARD_MS * 3 / 4, maxDepth = 10, random)
             }

@@ -210,7 +210,7 @@ object Mancala {
     private fun limits(difficulty: Difficulty): Pair<Int, Long> = when (difficulty) {
         Difficulty.EASY -> 1 to 100L
         Difficulty.MEDIUM -> 4 to 300L
-        Difficulty.HARD -> 16 to 650L
+        Difficulty.HARD, Difficulty.VERY_HARD -> 16 to 650L
     }
 
     /**

@@ -198,7 +198,7 @@ class TrucoTest {
     @Test
     fun computerGamesFinishAndEachDecisionIsFast() {
         var slowest = 0L
-        for (rules in TrucoRules.entries) for (seats in listOf(2, 4)) for (level in Difficulty.entries) {
+        for (rules in TrucoRules.entries) for (seats in listOf(2, 4)) for (level in Difficulty.STANDARD) {
             val st = playOut(rules, seats, { level }, Random(seats * 7 + level.ordinal)) { slowest = maxOf(slowest, it) }
             assertTrue(st.score.max() == Truco.TARGET)
         }

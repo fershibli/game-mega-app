@@ -18,6 +18,7 @@
     <string name="difficulty_easy">かんたん</string>
     <string name="difficulty_medium">ふつう</string>
     <string name="difficulty_hard">むずかしい</string>
+    <string name="difficulty_very_hard">とてもむずかしい</string>
 
     <!-- Games -->
     <string name="game_sudoku">ナンプレ</string>

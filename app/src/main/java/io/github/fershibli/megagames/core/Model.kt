@@ -4,11 +4,22 @@ import kotlinx.serialization.Serializable
 import androidx.annotation.StringRes
 import io.github.fershibli.megagames.R
 
-/** Difficulty chosen before each game. Every game interprets it in its own way. */
+/**
+ * Difficulty chosen before each game. Every game interprets it in its own way. Most games offer
+ * the three [STANDARD] levels; a game that also offers [VERY_HARD] says so in [GameId.levels], and
+ * the other games never receive it (their rules treat it as [HARD]).
+ */
 enum class Difficulty(@StringRes val label: Int) {
     EASY(R.string.difficulty_easy),
     MEDIUM(R.string.difficulty_medium),
     HARD(R.string.difficulty_hard),
+    VERY_HARD(R.string.difficulty_very_hard),
+    ;
+
+    companion object {
+        /** The levels every game offers, and the only ones the settings offer as a default. */
+        val STANDARD: List<Difficulty> = listOf(EASY, MEDIUM, HARD)
+    }
 }
 
 /** Groups shown on the home screen, in this order. */
@@ -90,6 +101,8 @@ enum class GameId(
     val takeTurns: Boolean = false,
     val tables: List<TableSize> = emptyList(),
     val languages: Set<AppLanguage>? = null,
+    /** Levels offered before a game, in order. */
+    val levels: List<Difficulty> = Difficulty.STANDARD,
 ) {
     SUDOKU("sudoku", R.string.game_sudoku, R.string.howto_sudoku, GameCategory.PUZZLES),
     SOLITAIRE("solitaire", R.string.game_solitaire, R.string.howto_solitaire, GameCategory.CARDS),

@@ -367,12 +367,12 @@ class EasternSearch private constructor(private val pos: GridPosition, private v
             val (depth, noise, quiescence) = when (difficulty) {
                 Difficulty.EASY -> Triple(1, 140, 0)
                 Difficulty.MEDIUM -> Triple(3, 0, 4)
-                Difficulty.HARD -> Triple(12, 0, 8)
+                Difficulty.HARD, Difficulty.VERY_HARD -> Triple(12, 0, 8)
             }
             val ms = budgetMs ?: when (difficulty) {
                 Difficulty.EASY -> 200L
                 Difficulty.MEDIUM -> 350L
-                Difficulty.HARD -> 650L
+                Difficulty.HARD, Difficulty.VERY_HARD -> 650L
             }
             val search = EasternSearch(position, System.nanoTime() + ms * 1_000_000, quiescence)
             return search.run(root, depth, noise, random)

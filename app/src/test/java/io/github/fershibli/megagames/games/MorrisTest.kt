@@ -122,7 +122,7 @@ class MorrisTest {
     @Test
     fun everyLevelTakesAnImmediateWin() {
         val s = state(nine, listOf(10, 13, 22), listOf(0, 1, 3, 20), turn = BLACK)
-        for (level in Difficulty.entries) repeat(5) { k ->
+        for (level in Difficulty.STANDARD) repeat(5) { k ->
             val m = Morris.bestMove(s, nine, level, Random(k))!!
             assertEquals("$level", BLACK, Morris.apply(s, m, nine).winner)
         }
@@ -130,7 +130,7 @@ class MorrisTest {
 
     @Test
     fun computerPlaysLegalMovesFastOnEveryVariantAndLevel() {
-        for (rules in MorrisRules.ALL) for (level in Difficulty.entries) {
+        for (rules in MorrisRules.ALL) for (level in Difficulty.STANDARD) {
             val random = Random(rules.points + level.ordinal)
             var s = Morris.initial(rules)
             var slowest = 0L

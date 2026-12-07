@@ -157,7 +157,7 @@ class XiangqiTest {
 
     @Test
     fun everyLevelAnswersQuickly() {
-        for (d in Difficulty.entries) {
+        for (d in Difficulty.STANDARD) {
             val r = Random(42)
             val x = Xiangqi.start()
             var slowest = 0L

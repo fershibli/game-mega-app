@@ -17,6 +17,7 @@
     <string name="difficulty_easy">Facile</string>
     <string name="difficulty_medium">Moyen</string>
     <string name="difficulty_hard">Difficile</string>
+    <string name="difficulty_very_hard">Très difficile</string>
 
     <string name="game_sudoku">Sudoku</string>
     <string name="game_solitaire">Solitaire</string>

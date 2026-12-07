@@ -60,14 +60,14 @@ object Pairs {
     fun colorsFor(d: Difficulty) = when (d) {
         Difficulty.EASY -> 3
         Difficulty.MEDIUM -> 4
-        Difficulty.HARD -> 5
+        Difficulty.HARD, Difficulty.VERY_HARD -> 5
     }
 
     /** Milliseconds between two steps of the falling pair: slow, slower on Easy. */
     fun fallMillis(d: Difficulty): Long = when (d) {
         Difficulty.EASY -> 1200L
         Difficulty.MEDIUM -> 900L
-        Difficulty.HARD -> 650L
+        Difficulty.HARD, Difficulty.VERY_HARD -> 650L
     }
 
     /** Milliseconds the popping drops stay on screen before they go. */

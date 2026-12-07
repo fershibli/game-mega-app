@@ -36,7 +36,7 @@ class TrickCardsTest {
     private fun c(r: Int) = Card(Suit.CLUBS, r)
     private fun d(r: Int) = Card(Suit.DIAMONDS, r)
 
-    private val levels = Difficulty.entries
+    private val levels = Difficulty.STANDARD
 
     // ----- Shared ----------------------------------------------------------------------------
 

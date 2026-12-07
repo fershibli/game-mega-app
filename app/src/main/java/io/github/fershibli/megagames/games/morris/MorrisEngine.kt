@@ -327,7 +327,7 @@ object Morris {
     private fun limits(difficulty: Difficulty): Pair<Int, Long> = when (difficulty) {
         Difficulty.EASY -> 1 to 150L
         Difficulty.MEDIUM -> 3 to 350L
-        Difficulty.HARD -> 9 to 700L
+        Difficulty.HARD, Difficulty.VERY_HARD -> 9 to 700L
     }
 
     /**

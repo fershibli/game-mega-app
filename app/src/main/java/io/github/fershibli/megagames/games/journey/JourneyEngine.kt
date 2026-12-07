@@ -269,7 +269,7 @@ object Journey {
     private fun scale(d: Difficulty) = when (d) {
         Difficulty.EASY -> 0.75f
         Difficulty.MEDIUM -> 1f
-        Difficulty.HARD -> 1.25f
+        Difficulty.HARD, Difficulty.VERY_HARD -> 1.25f
     }
 
     private fun friendFighter(w: JourneyWorld, id: String): Fighter {
