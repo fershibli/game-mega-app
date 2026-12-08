@@ -109,4 +109,7 @@
     <string name="farm_achievement_stars">必要な星：%1$d</string>
     <string name="farm_achievement_unlocked">解放済み</string>
     <string name="farm_achievement_needs_mill">先に風車小屋をつくってください</string>
+    <string name="farm_house_button">家、タップして実績を見る</string>
+    <string name="farm_barn_button">納屋、タップして納屋を開く</string>
+    <string name="farm_truck_button">ピックアップトラックと郵便ポスト、タップして注文を見る</string>
 </resources>

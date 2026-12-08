@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.lerp
+import io.github.fershibli.megagames.core.ColorMode
 import io.github.fershibli.megagames.ui.art.IsoGrid
 import io.github.fershibli.megagames.ui.art.PixelArt
 import io.github.fershibli.megagames.ui.art.PixelColors
@@ -97,6 +98,64 @@ object FarmMap {
         val halfW = art.width * px / 2
         val halfH = art.height * px / 2
         return Rect(c.x - halfW, c.y - halfH, c.x + halfW, c.y + halfH)
+    }
+
+    /**
+     * Where the house and the barn stand, in map cells (fractions: they sit on the lane, between
+     * cells). They are buttons: the house leads to the awards and the barn to the barn.
+     */
+    const val HOUSE_COL = 1.2f
+    const val HOUSE_ROW = -0.3f
+    const val BARN_COL = 4.6f
+    const val BARN_ROW = -0.6f
+
+    /**
+     * Where the pickup truck is parked, in the meadow beside the house (to its left, behind the
+     * beds' tallest crops, clear of the mill and of the trees), with the mailbox right next to it.
+     * Like the mill, the cell lies off the map, so the farm does not grow.
+     */
+    const val TRUCK_COL = -3.35f
+    const val TRUCK_ROW = -0.45f
+
+    /** Pixels between the truck's nose and the mailbox, in picture squares. */
+    private const val MAILBOX_GAP = 1
+
+    fun houseFoot(grid: IsoGrid): Offset = grid.toScreen(HOUSE_COL + 0.5f, HOUSE_ROW + 0.5f)
+    fun barnFoot(grid: IsoGrid): Offset = grid.toScreen(BARN_COL + 0.5f, BARN_ROW + 0.5f)
+    fun truckFoot(grid: IsoGrid): Offset = grid.toScreen(TRUCK_COL + 0.5f, TRUCK_ROW + 0.5f)
+
+    /** Foot of the mailbox: just in front of the truck's nose. */
+    fun mailboxFoot(grid: IsoGrid): Offset {
+        val px = farmPixel(grid)
+        val half = (FarmSprites.truck.width + FarmSprites.mailbox.width) / 2f + MAILBOX_GAP
+        return truckFoot(grid) + Offset(half * px, 0f)
+    }
+
+    /** The picture of [art] standing at [foot], as [stand] draws it. */
+    private fun pictureBounds(art: PixelArt, foot: Offset, px: Float): Rect {
+        val left = floor(foot.x - art.width * px / 2)
+        val top = floor(foot.y - art.height * px)
+        return Rect(left, top, left + art.width * px, top + art.height * px)
+    }
+
+    fun houseBounds(grid: IsoGrid): Rect = pictureBounds(FarmSprites.house, houseFoot(grid), farmPixel(grid))
+    fun barnBounds(grid: IsoGrid): Rect = pictureBounds(FarmSprites.barn, barnFoot(grid), farmPixel(grid))
+    fun truckBounds(grid: IsoGrid): Rect = pictureBounds(FarmSprites.truck, truckFoot(grid), farmPixel(grid))
+    fun mailboxBounds(grid: IsoGrid): Rect = pictureBounds(FarmSprites.mailbox, mailboxFoot(grid), farmPixel(grid))
+
+    /** The truck and the mailbox together: the orders button's picture. */
+    fun ordersBounds(grid: IsoGrid): Rect = truckBounds(grid).let { t -> mailboxBounds(grid).let { m ->
+        Rect(minOf(t.left, m.left), minOf(t.top, m.top), maxOf(t.right, m.right), maxOf(t.bottom, m.bottom))
+    } }
+
+    /**
+     * [picture] grown around its middle to at least [minSize] in each direction: the touch target
+     * of a building, which must be easy to hit even when its picture is small.
+     */
+    fun touchTarget(picture: Rect, minSize: Float): Rect {
+        val dx = max(0f, (minSize - picture.width) / 2)
+        val dy = max(0f, (minSize - picture.height) / 2)
+        return Rect(picture.left - dx, picture.top - dy, picture.right + dx, picture.bottom + dy)
     }
 
     /** The lane at the back of the farm. */
@@ -612,6 +671,42 @@ object FarmSprites {
     )
 
     /**
+     * The pickup truck parked beside the house: a blue cab, a cargo bed with two crates and a
+     * headlight to the right. Tapping it (with the mailbox) opens the orders. Its look will grow
+     * with the farm later.
+     */
+    val truck = pixelArt(
+        "$OUTLINE b=3F7FBF B=2F6399 g=A8D8F5 c=D9A441 C=A9742A k=2B2B2B h=BDBDBD y=FFE082",
+        ".ooooo.ooooo............",
+        ".occCo.occCo...oooo.....",
+        ".occCo.occCo..oggggo....",
+        "ooooooooooooooggggo.....",
+        "oBBBBBBBBBBBBoobbbbooooo",
+        "obbbbbbbbbbbbooobbbbbbby",
+        "obbbbbbbbbbbbooobbbbbbbo",
+        "oooookkkooooooooookkkooo",
+        "..okhhhko.......okhhhko.",
+        "..okhhhko.......okhhhko.",
+        "...okkko.........okkko..",
+    )
+
+    /** The mailbox beside the truck: a post, a box and a red flag, so it reads as "post". */
+    val mailbox = pixelArt(
+        "$OUTLINE m=7C8FA6 M=5C6E85 r=D84315 t=7A5230",
+        ".......rr",
+        "..ooooorr",
+        ".ommmmmmo",
+        ".ommmmmmo",
+        ".oMMMMMMo",
+        "..ooooooo",
+        "...ott...",
+        "...ott...",
+        "...ott...",
+        "...ott...",
+        "..ooooo..",
+    )
+
+    /**
      * The mill: a round tower with a red cap and four sails, drawn in [MILL_FRAMES] turns of a
      * quarter of a circle (the sails look the same every quarter turn). The first frame is the
      * mill at rest; the others follow it while the mill works.
@@ -927,6 +1022,20 @@ private val nightCache = HashMap<PixelArt, PixelArt>()
 private fun PixelArt.forPalette(p: Palette): PixelArt =
     if (!p.isDark) this else nightCache.getOrPut(this) { recolored(night(p)) }
 
+private val sharpCache = HashMap<Triple<PixelArt, Boolean, ColorMode>, PixelArt>()
+
+/**
+ * A new picture (truck, mailbox) for [p]: dimmed at night and stronger in high contrast, with the
+ * outline black there, like [PixelColors].
+ */
+private fun PixelArt.sharp(p: Palette): PixelArt {
+    if (!p.isDark && p.mode != ColorMode.HIGH_CONTRAST) return this
+    return sharpCache.getOrPut(Triple(this, p.isDark, p.mode)) {
+        val outline = PixelColors.adapt(PixelColors.Day.outline, p)
+        recolored { c -> PixelColors.adapt(c, p).let { if (it == outline && p.mode == ColorMode.HIGH_CONTRAST) Color.Black else it } }
+    }
+}
+
 /**
  * What one moment of the farm looks like on the scene; [glow] rings a bed just bought, [sail] is
  * the mill's turn, [ripple] the lake's glints and [swim] whether a fish may pass in the lake.
@@ -1106,8 +1215,12 @@ fun DrawScope.drawFarmScene(
     val things = ArrayList<Thing>()
     var heartAnchor: Offset? = null
     fun foot(col: Float, row: Float) = grid.toScreen(col + 0.5f, row + 0.5f)
-    things += Thing(1f) { stand(FarmSprites.house.forPalette(p), foot(1.2f, -0.3f), px) }
-    things += Thing(4f) { stand(FarmSprites.barn.forPalette(p), foot(4.6f, -0.6f), px) }
+    things += Thing(1f) { stand(FarmSprites.house.forPalette(p), FarmMap.houseFoot(grid), px) }
+    things += Thing(4f) { stand(FarmSprites.barn.forPalette(p), FarmMap.barnFoot(grid), px) }
+    things += Thing(FarmMap.TRUCK_COL + FarmMap.TRUCK_ROW + 1f) {
+        stand(FarmSprites.truck.sharp(p), FarmMap.truckFoot(grid), px)
+        stand(FarmSprites.mailbox.sharp(p), FarmMap.mailboxFoot(grid), px)
+    }
     val trees = listOf(0 to 0, 3 to 0, 6 to 0, 0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }
     for ((tc, tr) in trees) things += Thing(tc + tr + 0.1f) { stand(FarmSprites.tree.forPalette(p), foot(tc.toFloat(), tr.toFloat()), px) }
     val bushes = listOf(6 to 2, 3 to 2, 8 to 2, 11 to 2).filter { it.first < columns }

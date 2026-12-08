@@ -109,4 +109,7 @@
     <string name="farm_achievement_stars">Estrelas necessárias: %1$d</string>
     <string name="farm_achievement_unlocked">Liberado</string>
     <string name="farm_achievement_needs_mill">Construa o moinho primeiro</string>
+    <string name="farm_house_button">Casa, toque para ver as conquistas</string>
+    <string name="farm_barn_button">Celeiro, toque para abrir o celeiro</string>
+    <string name="farm_truck_button">Camionete e caixa postal, toque para ver os pedidos</string>
 </resources>

@@ -48,6 +48,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
@@ -182,7 +183,7 @@ fun FarmGame(host: GameHost) {
         FarmTabs(tab) { tab = it; say(null) }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (tab) {
-                Tab.FARM -> SceneTab(w, now, time, p, change, say)
+                Tab.FARM -> SceneTab(w, now, time, p, change, say) { tab = it; say(null) }
                 Tab.ORDERS -> OrdersTab(w, p, change, say)
                 Tab.BARN -> BarnTab(w, p, change)
                 Tab.ACHIEVEMENTS -> AchievementsTab(w, p)
@@ -192,6 +193,12 @@ fun FarmGame(host: GameHost) {
         }
     }
 }
+
+/** A building of the scene that is a button: its tag, where it is touched, what it says and the tab it opens. */
+private data class Spot(val tag: String, val bounds: Rect, val label: String, val tab: Tab)
+
+/** The smallest touch target of the house, the barn and the truck. */
+private val BUILDING_TARGET = 48.dp
 
 /** What was just touched on the scene: a bed or an animal, and how many hearts it shows. */
 private class Touched(val isPlot: Boolean, val index: Int, val hearts: Int)
@@ -222,7 +229,7 @@ private fun InfoCard(text: String, p: Palette, modifier: Modifier = Modifier, on
 // ---------------------------------------------------------------------------------------------
 
 @Composable
-private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, change: ((FarmWorld) -> FarmWorld) -> Unit, say: (String?) -> Unit) {
+private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, change: ((FarmWorld) -> FarmWorld) -> Unit, say: (String?) -> Unit, open: (Tab) -> Unit) {
     var sowing by remember { mutableStateOf<Int?>(null) }
     var buying by remember { mutableStateOf(false) }
     val pace = currentPace
@@ -293,6 +300,9 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
     val builtNet = stringResource(R.string.farm_built_net, FarmRules.NET_MINUTES)
     val lakeName = stringResource(R.string.farm_building_lake)
     val lakeTap = stringResource(R.string.farm_lake_tap)
+    val houseLabel = stringResource(R.string.farm_house_button)
+    val barnLabel = stringResource(R.string.farm_barn_button)
+    val truckLabel = stringResource(R.string.farm_truck_button)
     fun left(ms: Long): String {
         val minutes = (ms + 59_999L) / 60_000L
         return if (minutes <= 1) lessMinute else minutesLeft.format(minutes.toInt())
@@ -385,6 +395,7 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
     val onPen by rememberUpdatedState<(Int) -> Unit> { tapPen(it) }
     val onMill by rememberUpdatedState<() -> Unit> { tapMill() }
     val onLake by rememberUpdatedState<() -> Unit> { tapLake() }
+    val onOpen by rememberUpdatedState(open)
     Column(Modifier.fillMaxSize()) {
         ZoomableBoard(Modifier.weight(1f).fillMaxWidth(), rememberZoomState(), panWithOneFinger = true) {
             BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -393,6 +404,11 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
                 val hPx = with(density) { maxHeight.toPx() }
                 val columns = FarmMap.columns(w.plots.size, w.pens.size)
                 val grid = FarmMap.grid(wPx, hPx, columns)
+                // The house, the barn and the truck are buttons: at least this big, whatever their picture.
+                val minTargetPx = with(density) { BUILDING_TARGET.toPx() }
+                val house = FarmMap.touchTarget(FarmMap.houseBounds(grid), minTargetPx)
+                val barn = FarmMap.touchTarget(FarmMap.barnBounds(grid), minTargetPx)
+                val truck = FarmMap.touchTarget(FarmMap.ordersBounds(grid), minTargetPx)
                 val description = stringResource(R.string.farm_scene, w.plots.size, w.pens.size)
                 Canvas(
                     Modifier
@@ -403,6 +419,9 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
                             detectTapGestures { pos ->
                                 if (w.mill != null && FarmMap.millBounds(grid).contains(pos)) return@detectTapGestures onMill()
                                 if (w.lake != null && FarmMap.lakeBounds(grid, columns).contains(pos)) return@detectTapGestures onLake()
+                                if (house.contains(pos)) return@detectTapGestures onOpen(Tab.ACHIEVEMENTS)
+                                if (barn.contains(pos)) return@detectTapGestures onOpen(Tab.BARN)
+                                if (truck.contains(pos)) return@detectTapGestures onOpen(Tab.ORDERS)
                                 val hit = FarmMap.hit(grid, pos, w.plots.size, w.pens.size) ?: return@detectTapGestures
                                 if (hit.first) onPlot(hit.second) else onPen(hit.second)
                             }
@@ -430,6 +449,23 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
                                 contentDescription = label
                                 role = Role.Button
                                 onClick { tapPlot(i); true }
+                            },
+                    )
+                }
+                for ((tag, bounds, label, tab) in listOf(
+                    Spot("farm-house", house, houseLabel, Tab.ACHIEVEMENTS),
+                    Spot("farm-barn", barn, barnLabel, Tab.BARN),
+                    Spot("farm-orders-truck", truck, truckLabel, Tab.ORDERS),
+                )) {
+                    Box(
+                        Modifier
+                            .offset { IntOffset(bounds.left.roundToInt(), bounds.top.roundToInt()) }
+                            .size(with(density) { bounds.width.toDp() }, with(density) { bounds.height.toDp() })
+                            .testTag(tag)
+                            .semantics {
+                                contentDescription = label
+                                role = Role.Button
+                                onClick { onOpen(tab); true }
                             },
                     )
                 }

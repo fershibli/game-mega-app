@@ -6,6 +6,8 @@ Una pequeña granja que vive en tu teléfono. Siembra, riega y cosecha, cuida de
 
 Cuatro botones arriba abren la **Granja**, los **Pedidos**, el **Granero** y los **Logros**. Con un texto más grande quedan en dos filas de dos, para que las palabras sigan grandes. Encima, una **moneda** dorada y una **estrella** muestran cuántas monedas y estrellas tienes. La granja es un solo dibujo: el huerto con los bancales, el corral con los animales, la casa y el granero. Pellizca para verla más grande; el botón redondo la deja como estaba. Con la granja ampliada, arrastra con un dedo para moverte.
 
+En la propia granja, los edificios también son botones: toca la **casa** para abrir los **Logros**, el **granero** para abrir el **Granero** y la **camioneta aparcada junto al buzón**, al lado de la casa, para abrir los **Pedidos**. Las pestañas siguen ahí para quien las prefiera. Cada edificio tiene al menos el tamaño de un botón para tocarlo, y al arrastrar la granja ampliada con un dedo no se abre nada sin querer.
+
 Cuando tocas un bancal o un animal, lo que dice (su nombre, el tiempo que falta, «¡Cosechado!») aparece en una tarjeta pequeña sobre la parte de arriba de la granja. Desaparece sola tras unos segundos, o cuando la tocas, y nunca mueve los botones.
 
 ## El huerto

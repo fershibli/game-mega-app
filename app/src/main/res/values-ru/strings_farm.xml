@@ -109,4 +109,7 @@
     <string name="farm_achievement_stars">Нужно звёзд: %1$d</string>
     <string name="farm_achievement_unlocked">Открыто</string>
     <string name="farm_achievement_needs_mill">Сначала постройте мельницу</string>
+    <string name="farm_house_button">Дом, нажмите, чтобы увидеть награды</string>
+    <string name="farm_barn_button">Амбар, нажмите, чтобы открыть амбар</string>
+    <string name="farm_truck_button">Пикап и почтовый ящик, нажмите, чтобы увидеть заказы</string>
 </resources>
