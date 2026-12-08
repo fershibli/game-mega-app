@@ -18,11 +18,11 @@ Cuando tocas un bancal o un animal, lo que dice (su nombre, el tiempo que falta,
 | Cultivo | Tiempo | Semillas | Se vende a (cada) | Estrellas |
 |---|---|---|---|---|
 | Lechuga | 2 min | 2 | 3 | 0 |
-| Zanahoria | 5 min | 4 | 5 | 0 |
-| Maíz | 10 min | 6 | 8 | 1 |
-| Tomate | 20 min | 9 | 12 | 3 |
-| Fresa | 40 min | 12 | 16 | 5 |
-| Calabaza | 90 min | 20 | 28 | 8 |
+| Zanahoria | 5 min | 4 | 5 | 3 |
+| Maíz | 10 min | 6 | 8 | 10 |
+| Tomate | 20 min | 9 | 12 | 24 |
+| Fresa | 40 min | 12 | 16 | 46 |
+| Calabaza | 90 min | 20 | 28 | 78 |
 | Trigo | 15 min | 7 | 9 | molino |
 
 ## Los animales
@@ -30,16 +30,16 @@ Compra animales con **Comprar un animal**. Cada uno produce solo y guarda hasta 
 
 | Animal | Da | Cada | Cuesta | Se vende a | Estrellas |
 |---|---|---|---|---|---|
-| Gallina | Huevo | 10 min | 40 | 10 | 0 |
-| Vaca | Leche | 30 min | 120 | 22 | 2 |
-| Oveja | Lana | 60 min | 200 | 40 | 4 |
+| Gallina | Huevo | 10 min | 40 | 10 | 6 |
+| Vaca | Leche | 30 min | 120 | 22 | 16 |
+| Oveja | Lana | 60 min | 200 | 40 | 34 |
 
-**Cariño.** Toca un bancal sembrado o un animal y responde con un saltito o un meneo, y un corazoncito sube flotando sobre él. Cada animal tiene de **1 a 5 corazones** de cariño ("Cariño: 3/5" en su descripción, para lectores de pantalla), y al tocarlo se ven juntos tantos corazones como tenga. Crece cuando lo acaricias (una caricia cuenta una vez cada **3 minutos** por animal, así que tocar sin parar no lo llena de golpe) y con el paso de los días. Nunca baja, y no se pierde ni falta nada de ningún modo: es solo para mimar. El toque sigue haciendo lo de siempre (recoger, cosechar, leer la tarjeta). Con las animaciones desactivadas nada se mueve y el corazón se queda quieto un momento.
+**Cariño.** Toca un bancal sembrado o un animal y responde con un saltito o un meneo, y un corazoncito sube flotando sobre él. Cada animal tiene de **1 a 5 corazones** de cariño ("Cariño: 3/5" en su descripción, para lectores de pantalla), y al tocarlo se ven juntos tantos corazones como tenga. Crece cuando lo acaricias (una caricia cuenta una vez cada **2 horas** por animal, así que tocar sin parar no lo llena de golpe) y con el paso de los días. Nunca baja, y no se pierde ni falta nada de ningún modo: es solo para mimar. El toque sigue haciendo lo de siempre (recoger, cosechar, leer la tarjeta). Con las animaciones desactivadas nada se mueve y el corazón se queda quieto un momento. Cada corazón necesita **10** puntos: uno por cada caricia que cuenta y uno por cada día en la granja, así que los cinco corazones llevan días de cuidado.
 
 ## Construir y el molino
 El botón **Construir** (junto a **Nuevo bancal** y **Comprar un animal**) abre una lista de lo que se puede construir, cada cosa con su dibujo, su precio junto a la moneda y cuántas estrellas faltan todavía. Lo que aún no está disponible se ve apagado; toca lo que esté listo para construirlo. El botón desaparece cuando todo está construido.
 
-El **molino** necesita **6 estrellas** y cuesta **120** monedas. Está en el prado del fondo, a la izquierda de la granja, junto al huerto. Sus aspas giran despacio mientras trabaja y se paran cuando descansa (quedan quietas si las animaciones están desactivadas). Una vez construido, el trigo se suma a las semillas y los vecinos también empiezan a pedir harina de maíz y harina de trigo.
+El **molino** necesita **60 estrellas** y cuesta **120** monedas. Está en el prado del fondo, a la izquierda de la granja, junto al huerto. Sus aspas giran despacio mientras trabaja y se paran cuando descansa (quedan quietas si las animaciones están desactivadas). Una vez construido, el trigo se suma a las semillas y los vecinos también empiezan a pedir harina de maíz y harina de trigo.
 
 Toca el molino para abrir su tarjeta: cada receta muestra sus ingredientes y cuántos hay en el granero. **Moler** saca los ingredientes del granero y empieza, y una barrita muestra el tiempo. El molino muele una receta cada vez y guarda hasta **3** en la cola. Si falta algo, el botón sigue a la vista y dice qué ("Faltan: Maíz ×2"). Cuando un saco está listo, aparece un globito sobre el molino; toca el molino o **Recoger todo** para llevarlo al granero.
 
@@ -51,8 +51,10 @@ Toca el molino para abrir su tarjeta: cada receta muestra sus ingredientes y cu�
 ## Pedidos y estrellas
 Los vecinos piden unas cuantas cosas cada vez y pagan **la mitad más** que el mercado, y además una **estrella**. **Entregar** se activa cuando el granero lo tiene todo. **Otro pedido** cambia el pedido por uno nuevo, gratis. Las estrellas traen nuevas semillas y animales, como muestran las tablas.
 
+**Pedidos especiales.** Una granja empezada en una versión anterior de la app puede tener animales que ahora necesitan más estrellas. No se quita nada: siguen en la granja, y cada tipo llega como un **pedido especial**, en una tarjeta de otro color con la etiqueta **Pedido especial**, con cuántos son y sus corazones ("Vaca: 1 · Cariño: 2/5"). Esos animales ya son tuyos, así que **Entregar** siempre está listo: paga monedas y una estrella como cualquier pedido, y los animales se quedan. Los pedidos especiales no tienen **Otro pedido** y no ocupan el lugar de los pedidos de siempre.
+
 ## El lago y la pesca
-El **lago** necesita **10 estrellas** y cuesta **200** monedas (desde **Construir**). Está en el rincón de hierba a la derecha del corral. El agua brilla suavemente y de vez en cuando pasa un pececito (todo quieto si las animaciones están apagadas).
+El **lago** necesita **100 estrellas** y cuesta **200** monedas (desde **Construir**). Está en el rincón de hierba a la derecha del corral. El agua brilla suavemente y de vez en cuando pasa un pececito (todo quieto si las animaciones están apagadas).
 
 Toca el lago para abrir la tarjeta de pesca y toca el botón grande **Lanzar la caña**. El flotador descansa en el agua unos segundos. Cuando un pez pica, el flotador se hunde, aparece un círculo brillante a su alrededor, el teléfono vibra suavemente, la tarjeta lo dice (el lector de pantalla lo lee en voz alta) y el botón pasa a ser **¡Tirar!**. Hay tiempo de sobra para tirar: unos 4 segundos, más con un tiempo de espera tranquilo. Si el pez se va, no se pierde nada: basta con lanzar otra vez. El pez pescado aparece con su dibujo y su nombre y va al granero.
 
@@ -64,13 +66,13 @@ El lago tiene **5 cebos** ("Cebos: 3/5"). Cada lanzamiento usa uno, y vuelve uno
 | Tilapia | común | 14 |
 | Tucunaré | más raro | 30 |
 
-La **Red del lago** es un logro: con **15 estrellas** y el lago construido aparece lista en **Construir**, gratis (antes se ve apagada en la lista). Una vez puesta, atrapa sola un pez cada **20 minutos** y guarda hasta **3**, que se ven en un globito sobre el lago. Toca el lago o **Recoger todo** para llevarlos al granero. La caña sigue funcionando como antes.
+La **Red del lago** es un logro: con **130 estrellas** y el lago construido aparece lista en **Construir**, gratis (antes se ve apagada en la lista). Una vez puesta, atrapa sola un pez cada **20 minutos** y guarda hasta **3**, que se ven en un globito sobre el lago. Toca el lago o **Recoger todo** para llevarlos al granero. La caña sigue funcionando como antes.
 
 ## El granero
 Todo lo que cosechas y recoges espera en el granero, con su precio. **Vender 1** o **Vender todo** lo convierte en monedas. Si te quedas sin monedas, siempre hay algo que vender, o una lechuga que sembrar por dos monedas.
 
 ## Logros
-El botón **Logros** lista todo lo que abren las estrellas, de menos a más estrellas: cada cultivo, cada animal, el molino, el lago y la red del lago. Cada fila muestra el dibujo, el nombre y las estrellas que necesita (una estrella con un número). Lo que la granja ya tiene se ve con sus colores normales y dice **Desbloqueado**; lo que aún espera se ve apagado y dice cuántas estrellas faltan ("Estrellas que faltan: 3"). El trigo llega con el molino y la red del lago necesita el lago, así que esas filas dicen **Construye primero el molino** o **Construye primero el lago** hasta que el edificio esté levantado. Es solo una guía de lo que viene: nada de esto cuesta ni se pierde.
+El botón **Logros** lista todo lo que abren las estrellas, de menos a más estrellas: cada cultivo, cada animal, el molino, el lago y la red del lago. Cada fila muestra el dibujo, el nombre y las estrellas que necesita (una estrella con un número). Lo que la granja ya tiene se ve con sus colores normales y dice **Desbloqueado**; lo que aún espera se ve apagado y dice cuántas estrellas faltan ("Estrellas que faltan: 3"). El trigo llega con el molino y la red del lago necesita el lago, así que esas filas dicen **Construye primero el molino** o **Construye primero el lago** hasta que el edificio esté levantado. Es solo una guía de lo que viene: nada de esto cuesta ni se pierde. Lo que una granja antigua construyó antes de tener las estrellas que ahora necesita sigue en su sitio y dice **Ya está en tu granja**.
 
 ## Guardado
-Todo se guarda en el teléfono al momento. Cerrar la app, jugar a otro juego o **Nuevo juego** en los ajustes nunca borra la granja. Desinstalar la app, sí.
+Todo se guarda en el teléfono al momento. Cerrar la app, jugar a otro juego o **Nuevo juego** en los ajustes nunca borra la granja. Desinstalar la app, sí. Una granja de una versión anterior de la app se pone al día al abrirse, y todo lo que tiene se queda (mira los pedidos especiales más arriba).
