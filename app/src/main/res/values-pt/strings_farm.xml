@@ -109,4 +109,9 @@
     <string name="farm_achievement_stars">Estrelas necessárias: %1$d</string>
     <string name="farm_achievement_unlocked">Liberado</string>
     <string name="farm_achievement_needs_mill">Construa o moinho primeiro</string>
+    <string name="farm_collect_all_shown">Coletar tudo (%1$s)</string>
+    <string name="farm_collect_all_cost">Coletar tudo (%1$d moedas)</string>
+    <string name="farm_water_all_shown">Regar tudo (%1$s)</string>
+    <string name="farm_water_all_cost">Regar tudo (%1$d moedas)</string>
+    <string name="farm_all_short">Faltam moedas para os botões grandes. Tocar nos canteiros e nos animais, um a um, não custa nada.</string>
 </resources>

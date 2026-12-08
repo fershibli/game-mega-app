@@ -109,4 +109,9 @@
     <string name="farm_achievement_stars">Stelle necessarie: %1$d</string>
     <string name="farm_achievement_unlocked">Sbloccato</string>
     <string name="farm_achievement_needs_mill">Costruisci prima il mulino</string>
+    <string name="farm_collect_all_shown">Prendi tutto (%1$s)</string>
+    <string name="farm_collect_all_cost">Prendi tutto (%1$d monete)</string>
+    <string name="farm_water_all_shown">Annaffia tutto (%1$s)</string>
+    <string name="farm_water_all_cost">Annaffia tutto (%1$d monete)</string>
+    <string name="farm_all_short">Monete insufficienti per i pulsanti grandi. Toccare le aiuole e gli animali uno alla volta è gratis.</string>
 </resources>

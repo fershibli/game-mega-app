@@ -109,4 +109,9 @@
     <string name="farm_achievement_stars">Nötige Sterne: %1$d</string>
     <string name="farm_achievement_unlocked">Freigeschaltet</string>
     <string name="farm_achievement_needs_mill">Bauen Sie zuerst die Mühle</string>
+    <string name="farm_collect_all_shown">Alles einsammeln (%1$s)</string>
+    <string name="farm_collect_all_cost">Alles einsammeln (%1$d Münzen)</string>
+    <string name="farm_water_all_shown">Alles gießen (%1$s)</string>
+    <string name="farm_water_all_cost">Alles gießen (%1$d Münzen)</string>
+    <string name="farm_all_short">Nicht genug Münzen für die großen Knöpfe. Beete und Tiere einzeln anzutippen ist kostenlos.</string>
 </resources>

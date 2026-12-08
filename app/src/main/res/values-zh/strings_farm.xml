@@ -109,4 +109,9 @@
     <string name="farm_achievement_stars">所需星星：%1$d</string>
     <string name="farm_achievement_unlocked">已解锁</string>
     <string name="farm_achievement_needs_mill">请先建造磨坊</string>
+    <string name="farm_collect_all_shown">全部收集（%1$s）</string>
+    <string name="farm_collect_all_cost">全部收集（%1$d 金币）</string>
+    <string name="farm_water_all_shown">全部浇水（%1$s）</string>
+    <string name="farm_water_all_cost">全部浇水（%1$d 金币）</string>
+    <string name="farm_all_short">金币不够用大按钮。一个一个点菜畦和动物是免费的。</string>
 </resources>

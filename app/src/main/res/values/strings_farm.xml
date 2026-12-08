@@ -109,4 +109,9 @@
     <string name="farm_achievement_stars">Stars needed: %1$d</string>
     <string name="farm_achievement_unlocked">Unlocked</string>
     <string name="farm_achievement_needs_mill">Build the mill first</string>
+    <string name="farm_collect_all_shown">Collect all (%1$s)</string>
+    <string name="farm_collect_all_cost">Collect all (coins: %1$d)</string>
+    <string name="farm_water_all_shown">Water all (%1$s)</string>
+    <string name="farm_water_all_cost">Water all (coins: %1$d)</string>
+    <string name="farm_all_short">Not enough coins for the big buttons. Tapping the beds and animals one by one is free.</string>
 </resources>

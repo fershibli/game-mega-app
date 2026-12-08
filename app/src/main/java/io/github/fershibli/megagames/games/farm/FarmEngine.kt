@@ -245,6 +245,17 @@ object FarmRules {
     private const val BAIT_MS = BAIT_MINUTES * MINUTE
     private const val NET_MS = NET_MINUTES * MINUTE
 
+    /**
+     * Prices of "Collect all" and "Water all", in coins (chosen values, kept here so they are easy to review).
+     * Collecting: base + per bed + per animal. Watering: base + per bed (animals don't count).
+     * Even a full farm (12 beds, 6 animals) pays no more than the first new bed. Tapping one bed or one animal stays free.
+     */
+    const val GATHER_ALL_BASE = 1
+    const val GATHER_ALL_PER_PLOT = 1
+    const val GATHER_ALL_PER_PEN = 2
+    const val WATER_ALL_BASE = 1
+    const val WATER_ALL_PER_PLOT = 1
+
     /** Price of the next bed: dearer as the field grows. */
     fun plotCost(world: FarmWorld): Int = 25 * (world.plots.size - START_PLOTS + 1)
 
@@ -292,8 +303,21 @@ object FarmRules {
         return world.copy(plots = world.plots.replace(index, plot.copy(wateredAt = now)))
     }
 
-    fun waterAll(world: FarmWorld, now: Long): FarmWorld =
-        world.copy(plots = world.plots.map { if (canWater(it, now)) it.copy(wateredAt = now) else it })
+    /** How many beds can be watered right now. */
+    fun thirstyCount(world: FarmWorld, now: Long): Int = world.plots.count { canWater(it, now) }
+
+    /** What "Water all" costs: a base plus a little per bed. Animals don't count; one bed at a time is free. */
+    fun waterAllCost(world: FarmWorld): Int = WATER_ALL_BASE + WATER_ALL_PER_PLOT * world.plots.size
+
+    /** Whether "Water all" can be used now: a bed is thirsty and the coins cover [waterAllCost]. */
+    fun canWaterAll(world: FarmWorld, now: Long): Boolean = thirstyCount(world, now) > 0 && world.coins >= waterAllCost(world)
+
+    /** Waters every thirsty bed for [waterAllCost]. Without a thirsty bed or enough coins nothing changes and nothing is charged. */
+    fun waterAll(world: FarmWorld, now: Long): FarmWorld {
+        if (!canWaterAll(world, now)) return world
+        val watered = world.copy(plots = world.plots.map { if (canWater(it, now)) it.copy(wateredAt = now) else it })
+        return watered.copy(coins = watered.coins - waterAllCost(world))
+    }
 
     fun harvest(world: FarmWorld, index: Int, now: Long): FarmWorld {
         val plot = world.plots.getOrNull(index) ?: return world
@@ -618,16 +642,25 @@ object FarmRules {
     /**
      * Brings into the barn everything that is ready: every ripe bed, every animal's products,
      * what the mill has ground and the fish in the lake's net. Returns the new farm and what
-     * entered the barn, by item.
+     * entered the barn, by item. It costs [gatherAllCost]; without something ready or enough
+     * coins nothing changes and nothing is charged (taking things one by one is always free).
      */
     fun gatherAll(world: FarmWorld, now: Long): Pair<FarmWorld, Map<Item, Int>> {
-        val gathered = collectNet(collectMill(collectAll(harvestAll(world, now), now), now), now)
+        if (!canGatherAll(world, now)) return world to emptyMap()
+        val taken = collectNet(collectMill(collectAll(harvestAll(world, now), now), now), now)
+        val gathered = taken.copy(coins = taken.coins - gatherAllCost(world))
         val brought = Item.entries.mapNotNull { item ->
             val n = gathered.count(item) - world.count(item)
             if (n > 0) item to n else null
         }.toMap()
         return gathered to brought
     }
+
+    /** What "Collect all" costs: a base plus a little per bed and per animal, so a bigger farm pays more. */
+    fun gatherAllCost(world: FarmWorld): Int = GATHER_ALL_BASE + GATHER_ALL_PER_PLOT * world.plots.size + GATHER_ALL_PER_PEN * world.pens.size
+
+    /** Whether "Collect all" can be used now: something is ready and the coins cover [gatherAllCost]. */
+    fun canGatherAll(world: FarmWorld, now: Long): Boolean = readyCount(world, now) > 0 && world.coins >= gatherAllCost(world)
 
     /** How many things are ready to gather: ripe beds, products waiting, jobs the mill finished and fish in the net. */
     fun readyCount(world: FarmWorld, now: Long): Int =
