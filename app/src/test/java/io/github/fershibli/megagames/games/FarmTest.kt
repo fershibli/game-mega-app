@@ -1,6 +1,8 @@
 package io.github.fershibli.megagames.games
 
+import androidx.compose.ui.geometry.Rect
 import io.github.fershibli.megagames.core.AppJson
+import io.github.fershibli.megagames.games.farm.farmPixel
 import io.github.fershibli.megagames.games.farm.Achievement
 import io.github.fershibli.megagames.games.farm.Animal
 import io.github.fershibli.megagames.games.farm.Building
@@ -672,6 +674,58 @@ class FarmTest {
         // The new pictures exist and the fish have pictures.
         Fish.entries.forEach { assertNotNull(FarmSprites.products[it.item]) }
         assertTrue(FarmSprites.shimmer.size >= 2 && FarmSprites.ripples.size >= 2)
+    }
+
+    @Test
+    fun theTruckAndTheMailboxStandBesideTheHouseClearOfEverythingAtAnyFarmSize() {
+        for ((w, h) in listOf(800f to 1200f, 400f to 700f)) {
+            for ((plots, pens) in listOf(FarmRules.START_PLOTS to 0, FarmRules.START_PLOTS to 3, FarmRules.MAX_PLOTS to FarmRules.MAX_PENS)) {
+                val columns = FarmMap.columns(plots, pens)
+                val grid = FarmMap.grid(w, h, columns)
+                val px = farmPixel(grid)
+                val truck = FarmMap.truckBounds(grid)
+                val mailbox = FarmMap.mailboxBounds(grid)
+                val orders = FarmMap.ordersBounds(grid)
+                val house = FarmMap.houseBounds(grid)
+                // On the screen, to the left of the house and close to it, the mailbox right next to the truck.
+                assertTrue("$orders", orders.left >= 0f && orders.top >= 0f && orders.right <= w && orders.bottom <= h)
+                assertTrue("$truck $house", truck.center.x < house.left && house.left - mailbox.right < grid.tileW)
+                assertTrue("$mailbox $truck", mailbox.left >= truck.right && mailbox.left - truck.right <= 2 * px)
+                val scenery = mutableListOf(house, FarmMap.barnBounds(grid), FarmMap.millBounds(grid), FarmMap.lakeBounds(grid, columns))
+                // Every bed with its tallest crop and sparkle, every animal with its bubble, the trees and the bushes.
+                for ((c, r) in FarmMap.plots.take(plots)) {
+                    val f = grid.center(c, r)
+                    scenery += Rect(f.x - px * 7, f.y - px * 20, f.x + px * 7, f.y + px * 5)
+                }
+                for ((c, r) in FarmMap.pens.take(pens)) {
+                    val f = grid.center(c, r)
+                    scenery += Rect(f.x - px * 8, f.y - px * 34, f.x + px * 8, f.y + px * 3)
+                }
+                for ((c, r) in listOf(0 to 0, 3 to 0, 6 to 0, 0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }) {
+                    val f = grid.center(c, r)
+                    scenery += Rect(f.x - px * 6, f.y - px * 12, f.x + px * 6, f.y)
+                }
+                for ((c, r) in listOf(6 to 2, 3 to 2, 8 to 2, 11 to 2).filter { it.first < columns }) {
+                    val f = grid.center(c, r)
+                    scenery += Rect(f.x - px * 4, f.y - px * 5, f.x + px * 4, f.y)
+                }
+                for (thing in scenery) {
+                    assertFalse("truck $truck over $thing ($plots beds, $pens animals, ${w}x$h)", truck.overlaps(thing))
+                    assertFalse("mailbox $mailbox over $thing ($plots beds, $pens animals, ${w}x$h)", mailbox.overlaps(thing))
+                }
+                assertFalse(truck.overlaps(mailbox))
+                assertFalse(house.overlaps(FarmMap.barnBounds(grid)))
+            }
+        }
+        // The new pictures are whole, and the touch target grows a small picture to the minimum.
+        assertEquals(24, FarmSprites.truck.width)
+        assertEquals(9, FarmSprites.mailbox.width)
+        val small = Rect(0f, 0f, 30f, 20f)
+        val target = FarmMap.touchTarget(small, 48f)
+        assertEquals(48f, target.width, 0.01f)
+        assertEquals(48f, target.height, 0.01f)
+        assertEquals(small.center, target.center)
+        assertEquals(small, FarmMap.touchTarget(small, 10f))
     }
 
     // Affection.

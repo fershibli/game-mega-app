@@ -16,6 +16,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.click
+import androidx.compose.ui.geometry.Offset
 import io.github.fershibli.megagames.core.Difficulty
 import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.GameId
@@ -43,6 +46,7 @@ import io.github.fershibli.megagames.games.farm.Pen
 import io.github.fershibli.megagames.games.farm.Plot
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -645,5 +649,58 @@ class FarmUiTest {
         rule.onNodeWithContentDescription("Lake net · Stars needed: 15 · Build the lake first").performScrollTo().assertExists()
         rule.onNodeWithContentDescription("Wheat · Stars needed: 6 · Build the mill first").performScrollTo().assertExists()
         rule.onNodeWithContentDescription("Mill · Stars needed: 6 · Unlocked").performScrollTo().assertExists()
+    }
+
+    // The buildings of the scene are buttons.
+
+    private fun buildingTarget(tag: String) = rule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+
+    @Test
+    fun tappingTheHouseOpensTheAwardsAndTheTabsStayTooThenBack() {
+        show()
+        rule.onNodeWithTag("farm-house").assertContentDescriptionEquals("House, tap to see the awards").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-achievements").assertExists()
+        rule.onNodeWithTag("farm-house").assertDoesNotExist()
+        // The tabs are still there and lead back to the farm.
+        rule.onNodeWithTag("farm-tab-farm").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-house").assertExists()
+    }
+
+    @Test
+    fun tappingTheBarnOpensTheBarn() {
+        seed(FarmWorld(coins = 0, barn = mapOf("egg" to 2)))
+        show()
+        rule.onNodeWithTag("farm-barn").assertContentDescriptionEquals("Barn, tap to open the barn").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-barn-egg").assertExists()
+        rule.onNodeWithTag("farm-scene").assertDoesNotExist()
+    }
+
+    @Test
+    fun tappingTheTruckOpensTheOrders() {
+        show()
+        rule.onNodeWithTag("farm-orders-truck").assertContentDescriptionEquals("Pickup truck and mailbox, tap to see the orders").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-order-0").assertExists()
+        rule.onNodeWithTag("farm-scene").assertDoesNotExist()
+    }
+
+    @Test
+    fun theBuildingsAreAtLeast48DpToTouchAndATapOnTheirPictureReachesThem() {
+        seed(FarmWorld(coins = 0, barn = mapOf("egg" to 2)))
+        show()
+        val dp = RuntimeEnvironment.getApplication().resources.displayMetrics.density
+        for (tag in listOf("farm-house", "farm-barn", "farm-orders-truck")) {
+            val b = buildingTarget(tag)
+            assertTrue("$tag ${b.width / dp} x ${b.height / dp} dp", b.width >= 48 * dp - 1 && b.height >= 48 * dp - 1)
+        }
+        // A tap on the scene near the barn's corner (not its middle) also opens it.
+        val scene = buildingTarget("farm-scene")
+        val barn = buildingTarget("farm-barn")
+        rule.onNodeWithTag("farm-scene").performTouchInput { click(barn.topLeft + Offset(6f, 6f) - scene.topLeft) }
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-barn-egg").assertExists()
     }
 }

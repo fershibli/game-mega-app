@@ -147,4 +147,44 @@ class FarmPanUiTest {
         rule.waitForIdle()
         assertEquals(normal.width, bounds("farm-plot-0").width, 0.5f)
     }
+
+    /** Pinches open around the building [tag], so it stays on the screen while the farm grows. */
+    private fun zoomAround(tag: String) {
+        val focus = bounds(tag).center - bounds("farm-scene").topLeft
+        rule.onNodeWithTag("farm-scene").performTouchInput {
+            pinch(focus - Offset(20f, 0f), focus - Offset(100f, 0f), focus + Offset(20f, 0f), focus + Offset(100f, 0f))
+        }
+        rule.waitForIdle()
+    }
+
+    private fun buildingTab() = rule.onAllNodes(hasTestTag("farm-achievements") or hasTestTag("farm-order-0")).fetchSemanticsNodes().isNotEmpty()
+
+    private fun dragFromBuilding(tag: String) {
+        show()
+        zoomAround(tag)
+        val before = bounds(tag)
+        drag(bounds(tag).center - bounds("farm-scene").topLeft, Offset(-30f, 20f))
+        assertTrue("$tag moved", bounds(tag) != before)
+        assertFalse("$tag: a drag is never also a tap", buildingTab())
+        rule.onNodeWithTag("farm-scene").assertExists()
+    }
+
+    @Test
+    fun aDragThatStartsOnTheHouseMovesTheMapAndDoesNotOpenATab() = dragFromBuilding("farm-house")
+
+    @Test
+    fun aDragThatStartsOnTheBarnMovesTheMapAndDoesNotOpenATab() = dragFromBuilding("farm-barn")
+
+    @Test
+    fun aDragThatStartsOnTheTruckMovesTheMapAndDoesNotOpenATab() = dragFromBuilding("farm-orders-truck")
+
+    @Test
+    fun aTapOnABuildingStillWorksAfterZoomingAndMovingTheMap() {
+        show()
+        zoomAround("farm-house")
+        drag(Offset(300f, 300f), Offset(-20f, 10f))
+        rule.onNodeWithTag("farm-house").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-achievements").assertExists()
+    }
 }
