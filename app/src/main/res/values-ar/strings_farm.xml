@@ -30,7 +30,6 @@
     <string name="farm_seed_option">%1$s · %2$d عملة · %3$d دقيقة</string>
     <string name="farm_no_coins">العملات لا تكفي. بِع شيئًا في الحظيرة أولًا.</string>
     <string name="farm_more_with_stars">تظهر بذور وحيوانات أخرى كلما ربحت نجومًا من الطلبات.</string>
-    <string name="farm_water_all">اسقِ الكل</string>
     <string name="farm_buy_plot">حوض جديد (%1$d عملة)</string>
     <string name="farm_collect_all">اجمع الكل</string>
     <string name="farm_buy_animal">اشترِ حيوانًا</string>

@@ -30,7 +30,6 @@
     <string name="farm_seed_option">%1$s・%2$dコイン・%3$d分</string>
     <string name="farm_no_coins">コインが足りません。先に納屋で何か売りましょう。</string>
     <string name="farm_more_with_stars">注文で星を集めると、種や動物が増えます。</string>
-    <string name="farm_water_all">全部に水やり</string>
     <string name="farm_buy_plot">畝を増やす（%1$dコイン）</string>
     <string name="farm_collect_all">全部集める</string>
     <string name="farm_buy_animal">動物を買う</string>

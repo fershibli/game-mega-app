@@ -30,7 +30,6 @@
     <string name="farm_seed_option">%1$s · монет: %2$d · %3$d мин</string>
     <string name="farm_no_coins">Не хватает монет. Сначала продайте что-нибудь в амбаре.</string>
     <string name="farm_more_with_stars">Новые семена и животные появляются, когда вы получаете звёзды за заказы.</string>
-    <string name="farm_water_all">Полить всё</string>
     <string name="farm_buy_plot">Новая грядка (монет: %1$d)</string>
     <string name="farm_collect_all">Забрать всё</string>
     <string name="farm_buy_animal">Купить животное</string>
