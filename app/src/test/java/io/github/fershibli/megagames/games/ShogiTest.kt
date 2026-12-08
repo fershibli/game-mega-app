@@ -157,7 +157,7 @@ class ShogiTest {
 
     @Test
     fun everyLevelAnswersQuicklyOnBothBoards() {
-        for (mini in listOf(false, true)) for (d in Difficulty.entries) {
+        for (mini in listOf(false, true)) for (d in Difficulty.STANDARD) {
             val r = Random(21)
             val s = Shogi.start(mini)
             var slowest = 0L

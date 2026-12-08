@@ -38,12 +38,12 @@ Requisitos: Android 6.0 ou mais novo, cerca de 5 MB livres. O app nunca precisa 
 
 ## Como navegar
 
-Na primeira vez que abre, o app faz algumas perguntas rápidas, uma por tela (tamanho do texto, qual mão você usa, como os jogos aparecem na lista, fundo claro ou escuro, dificuldade). Cada resposta vale na hora, **Pular** deixa tudo como está, e **Configuração inicial**, no fim das configurações, faz as perguntas de novo.
+Na primeira vez que abre depois de instalado do zero (não depois de uma atualização), o app faz algumas perguntas rápidas, uma por tela (tamanho do texto, qual mão você usa, como os jogos aparecem na lista, fundo claro ou escuro, dificuldade). Cada resposta vale na hora, **Pular** deixa tudo como está, e **Configuração inicial**, no fim das configurações, faz as perguntas de novo.
 
 Depois disso, o app tem só três tipos de tela.
 
 1. **Escolha seu jogo.** Uma grade de imagens, duas por linha. Não há texto de propósito: cada imagem *é* o jogo (um sudoku, cartas, um tabuleiro de gamão…). A lista rola sem fim nos dois sentidos — continue rolando e os jogos voltam a aparecer. Toque numa imagem para escolher.
-2. **Algumas perguntas curtas, uma por tela.** Primeiro a figura do jogo com uma frase sobre ele: **Aprenda a jogar** abre a página completa de regras (nos jogos que têm lição, como a Paciência, primeiro ensina no próprio tabuleiro: uma mão mostra cada jogada e depois é a sua vez de tentar), e **Seguir para o jogo** continua. Depois, só quando o jogo tem: com quais regras jogar, **Como você quer jogar?** (com o computador, ou pessoas revezando o celular) e a dificuldade, numa roleta com **Fácil / Médio / Difícil**. O que você escolheu da última vez, e a sua dificuldade padrão, já vêm selecionados: basta apertar **Confirmar**. **Voltar** retorna uma tela.
+2. **Algumas perguntas curtas, uma por tela.** Primeiro a figura do jogo com uma frase sobre ele: **Aprenda a jogar** abre a página completa de regras (nos jogos que têm lição, como a Paciência, primeiro ensina no próprio tabuleiro: uma mão mostra cada jogada e depois é a sua vez de tentar), e **Seguir para o jogo** continua. Depois, só quando o jogo tem: com quais regras jogar, **Como você quer jogar?** (com o computador, ou pessoas revezando o celular) e a dificuldade, numa roleta com **Fácil / Médio / Difícil** (o quebra-cabeça de blocos tem também **Muito difícil**). O que você escolheu da última vez, e a sua dificuldade padrão, já vêm selecionados: basta apertar **Confirmar**. **Voltar** retorna uma tela.
 3. **O jogo.** O nome do jogo fica no alto e a **engrenagem ⚙** no canto superior direito, exatamente onde estava na primeira tela. Os botões do jogo (desfazer, dica…) ficam embaixo, perto do polegar.
 
 A **engrenagem** abre as configurações. Dentro de um jogo, as configurações também mostram três botões grandes embaixo:
@@ -68,7 +68,7 @@ Os jogos que aceitam um número diferente de pessoas perguntam antes **Quantos �
 
 Na tela de nível, os jogos contra o computador (gamão, damas, xadrez, buraco, truco...) mostram **Partida: Jogo único / Melhor de 3 / Melhor de 5**. Numa série, o placar aparece no fim de cada jogo e o botão **Próxima partida** continua a série; ganha quem vencer a maioria dos jogos. Se o app for fechado no meio, o placar volta junto com o jogo salvo.
 
-Os jogos de jogar sozinho (sudoku, paciência, palavras cruzadas...) mostram **Tempo: Sem limite / 5 / 10 / 20 / 30 min**, em qualquer nível. Com tempo, um relógio no alto conta para trás (fica vermelho no último minuto) e para enquanto as configurações estão abertas ou o app está em segundo plano; se o tempo acabar, a partida é perdida. O app lembra a última escolha de cada jogo.
+Os jogos de jogar sozinho (sudoku, paciência, palavras cruzadas...) mostram **Tempo: Sem limite / 5 / 10 / 20 / 30 min**, em qualquer nível. Com tempo, um relógio no alto conta para trás (fica vermelho no último minuto) e para enquanto as configurações estão abertas ou o app está em segundo plano; se o tempo acabar, a partida é perdida. O app lembra a última escolha de cada jogo. O relógio só começa depois que o jogo termina de carregar. Nos jogos com botão de recomeçar, ele sempre pergunta antes, com o relógio parado: você pode reiniciar as posições e o tempo, reiniciar só as posições ou voltar.
 
 ## Salvamento automático e "continuar?"
 

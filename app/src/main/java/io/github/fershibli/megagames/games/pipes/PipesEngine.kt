@@ -21,7 +21,7 @@ object Pipes {
     fun sizeFor(d: Difficulty) = when (d) {
         Difficulty.EASY -> 5
         Difficulty.MEDIUM -> 7
-        Difficulty.HARD -> 9
+        Difficulty.HARD, Difficulty.VERY_HARD -> 9
     }
 
     fun opposite(d: Int) = when (d) { N -> S; S -> N; E -> W; else -> E }

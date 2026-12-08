@@ -4,11 +4,22 @@ import kotlinx.serialization.Serializable
 import androidx.annotation.StringRes
 import io.github.fershibli.megagames.R
 
-/** Difficulty chosen before each game. Every game interprets it in its own way. */
+/**
+ * Difficulty chosen before each game. Every game interprets it in its own way. Most games offer
+ * the three [STANDARD] levels; a game that also offers [VERY_HARD] says so in [GameId.levels], and
+ * the other games never receive it (their rules treat it as [HARD]).
+ */
 enum class Difficulty(@StringRes val label: Int) {
     EASY(R.string.difficulty_easy),
     MEDIUM(R.string.difficulty_medium),
     HARD(R.string.difficulty_hard),
+    VERY_HARD(R.string.difficulty_very_hard),
+    ;
+
+    companion object {
+        /** The levels every game offers, and the only ones the settings offer as a default. */
+        val STANDARD: List<Difficulty> = listOf(EASY, MEDIUM, HARD)
+    }
 }
 
 /** Groups shown on the home screen, in this order. */
@@ -90,6 +101,8 @@ enum class GameId(
     val takeTurns: Boolean = false,
     val tables: List<TableSize> = emptyList(),
     val languages: Set<AppLanguage>? = null,
+    /** Levels offered before a game, in order. */
+    val levels: List<Difficulty> = Difficulty.STANDARD,
 ) {
     SUDOKU("sudoku", R.string.game_sudoku, R.string.howto_sudoku, GameCategory.PUZZLES),
     SOLITAIRE("solitaire", R.string.game_solitaire, R.string.howto_solitaire, GameCategory.CARDS),
@@ -111,7 +124,7 @@ enum class GameId(
     CACHETA("cacheta", R.string.game_cacheta, R.string.howto_cacheta, GameCategory.CARDS, listOf(GameVariant("classic", R.string.cacheta_variant_classic, R.string.cacheta_variant_classic_desc), GameVariant("wild", R.string.cacheta_variant_wild, R.string.cacheta_variant_wild_desc), GameVariant("pife", R.string.cacheta_variant_pife, R.string.cacheta_variant_pife_desc)), takeTurns = true, tables = listOf(TableSize(2), TableSize(3), TableSize(4))),
     TRUCO("truco", R.string.game_truco, R.string.howto_truco, GameCategory.CARDS, listOf(GameVariant("paulista", R.string.truco_variant_paulista, R.string.truco_variant_paulista_desc), GameVariant("mineiro", R.string.truco_variant_mineiro, R.string.truco_variant_mineiro_desc)), takeTurns = true, tables = listOf(TableSize(2), TableSize(4, R.string.truco_table_pairs))),
     CUBE("cube", R.string.game_cube, R.string.howto_cube, GameCategory.PUZZLES, listOf(GameVariant("2", R.string.cube_variant_2, R.string.cube_variant_2_desc), GameVariant("3", R.string.cube_variant_3, R.string.cube_variant_3_desc), GameVariant("4", R.string.cube_variant_4, R.string.cube_variant_4_desc), GameVariant("5", R.string.cube_variant_5, R.string.cube_variant_5_desc))),
-    BLOCKS("blocks", R.string.game_blocks, R.string.howto_blocks, GameCategory.PUZZLES),
+    BLOCKS("blocks", R.string.game_blocks, R.string.howto_blocks, GameCategory.PUZZLES, levels = Difficulty.entries),
     PAIRS("pairs", R.string.game_pairs, R.string.howto_pairs, GameCategory.PUZZLES),
     SNAKE("snake", R.string.game_snake, R.string.howto_snake, GameCategory.CALM_ACTION),
     XIANGQI("xiangqi", R.string.game_xiangqi, R.string.howto_xiangqi, GameCategory.BOARD, takeTurns = true),

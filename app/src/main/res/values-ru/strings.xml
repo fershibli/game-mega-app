@@ -18,6 +18,7 @@
     <string name="difficulty_easy">Легко</string>
     <string name="difficulty_medium">Средне</string>
     <string name="difficulty_hard">Сложно</string>
+    <string name="difficulty_very_hard">Очень сложно</string>
 
     <!-- Games -->
     <string name="game_sudoku">Судоку</string>
@@ -49,6 +50,12 @@
     <string name="main_menu">Главное меню</string>
     <string name="new_game_title">Начать новую игру?</string>
     <string name="new_game_message">Текущая партия будет потеряна.</string>
+    <string name="restart_title">Начать сначала?</string>
+    <string name="restart_message">Всё вернётся к началу.</string>
+    <string name="restart_message_timed">Всё вернётся к началу. Можно также вернуть часы к полному времени.</string>
+    <string name="restart_positions_time">Сбросить позиции и время</string>
+    <string name="restart_positions">Сбросить позиции</string>
+    <string name="restart_confirm">Начать сначала</string>
     <string name="resume_title">С возвращением!</string>
     <string name="resume_message">У вас есть незаконченная партия: %1$s. Продолжить с того места, где вы остановились, или вернуться в главное меню?</string>
     <string name="resume_continue">Продолжить игру</string>

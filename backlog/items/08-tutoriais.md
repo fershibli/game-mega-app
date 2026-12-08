@@ -1,8 +1,10 @@
 # 08 — Lições do tutorial interativo para outros jogos
 
-**Hoje** só a Paciência tem lição interativa (`games/solitaire/SolitaireTutorial.kt`, com `TutorialGuide`, `LocalTutorial`, `TutorialScreen` e `games/Tutorials.kt`). Os outros jogos têm só o texto "Aprenda a jogar".
+**Hoje** só a Paciência e a Jornada têm lição interativa (`games/solitaire/SolitaireTutorial.kt`, `games/journey/JourneyTutorial.kt`, com `TutorialGuide`, `LocalTutorial`, `TutorialScreen` e `games/Tutorials.kt`). Os outros jogos têm só o texto "Aprenda a jogar".
 
-**Aguardando decisão:** a dona do produto escolhe os próximos jogos, em lotes de 2 ou 3. Sugestão de ordem: Buraco, Sudoku, Mahjong, Damas, Palavras cruzadas.
+**Decidido (17.1): todos os jogos ganham lição interativa.**
+- **Jogos que já existem:** a lição é feita de forma retroativa, **em lotes** (2 ou 3 jogos por PR), por causa da quantidade de jogos. Sugestão de ordem para os primeiros lotes: Buraco, Sudoku, Mahjong, Damas, Palavras cruzadas; depois os demais, agrupando jogos parecidos (cartas, tabuleiro, quebra-cabeças, ação calma).
+- **Jogos novos:** já entram com a lição interativa no mesmo PR (regra em [`rules/07-pronto.md`](../../rules/07-pronto.md)).
 
 ## Como fazer cada lição
 - Seguir a Paciência: frases curtas, uma por passo; uma mão mostra o movimento e depois é a vez da pessoa; só o alvo responde; depois de dois toques fora do alvo, a mão mostra onde tocar.

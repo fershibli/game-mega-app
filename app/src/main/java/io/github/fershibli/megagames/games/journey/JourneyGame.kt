@@ -285,7 +285,7 @@ private fun VillageScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWor
         }
         Text(stringResource(R.string.journey_enemies), style = MaterialTheme.typography.titleMedium, color = p.text)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            for (d in Difficulty.entries) {
+            for (d in Difficulty.STANDARD) {
                 BigButton(
                     stringResource(d.label), { change { Journey.setDifficulty(it, d) } }, Modifier.weight(1f).testTag("journey-level-${d.name.lowercase()}"),
                     style = if (w.difficulty == d) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, compact = true,

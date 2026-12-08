@@ -28,7 +28,9 @@ import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.core.SettingsStore
 import io.github.fershibli.megagames.core.offersMatches
 import io.github.fershibli.megagames.core.offersTimeLimit
+import io.github.fershibli.megagames.core.WorldStore
 import io.github.fershibli.megagames.core.rememberChoiceStore
+import io.github.fershibli.megagames.core.rememberWorldStore
 import io.github.fershibli.megagames.games.tutorialOf
 import io.github.fershibli.megagames.ui.components.BigDialog
 import io.github.fershibli.megagames.ui.screens.DifficultyScreen
@@ -83,6 +85,7 @@ fun MegaGamesApp(
     languagesOf: (GameId) -> Set<AppLanguage>? = { it.languages },
     // The first time the app opens it asks a few questions before showing the games.
     firstRun: Boolean = false,
+    worldStore: WorldStore = rememberWorldStore(),
 ) {
     var settings by remember { mutableStateOf(settingsStore.load()) }
     LaunchedEffect(settings.darkMode) { onDarkMode(settings.darkMode) }
@@ -94,6 +97,8 @@ fun MegaGamesApp(
     // to the game screen, which asks "continue or go back to the menu?". Off, the app opens on the
     // menu; the game stays saved and can be continued from the list.
     val initial = remember {
+        // The setup is for fresh installs only: someone updating from an older version skips it.
+        if (firstRun) settingsStore.skipSetupForExistingUser(saveStore, worldStore)
         val saved = if (offerResume && settings.openLastGame) saveStore.load() else null
         val game = saved?.let { GameId.fromKey(it.game) }
         if (saved != null && game != null) {

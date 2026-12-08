@@ -138,7 +138,7 @@ class GoTest {
         val eyes = setOf(at(1, 1, n), at(3, 3, n))
         val b = board(n, (0 until n * n).filter { it !in eyes }, emptyList())
         assertTrue(GoAi.candidates(b, Go.BLACK).isEmpty())
-        for (d in Difficulty.entries) assertEquals(d.name, Go.NONE, GoAi.choose(b, Go.BLACK, Go.KOMI, d, Random(2), false, 30))
+        for (d in Difficulty.STANDARD) assertEquals(d.name, Go.NONE, GoAi.choose(b, Go.BLACK, Go.KOMI, d, Random(2), false, 30))
     }
 
     @Test
@@ -165,7 +165,7 @@ class GoTest {
                 if (g.whyIllegal(m) == Go.OK) moves += m
             }
             val g = GoRecord(n, moves)
-            for (d in Difficulty.entries) {
+            for (d in Difficulty.STANDARD) {
                 val t = System.nanoTime()
                 val p = GoAi.choose(g.board, g.toMove, Go.KOMI, d, Random(4), false, g.played)
                 val ms = (System.nanoTime() - t) / 1_000_000

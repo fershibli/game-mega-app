@@ -110,7 +110,7 @@ class CryptogramTest {
 
     @Test
     fun levelsRevealThreeOneOrNoLettersAndEasyUsesNumbers() {
-        for (lang in languages) for (d in Difficulty.entries) {
+        for (lang in languages) for (d in Difficulty.STANDARD) {
             val s = cryptogramFor(sayings(lang).first(), lang, d, Random(5))
             assertEquals("$lang $d", Cryptogram.revealed(d), s.locked.size)
             assertEquals(Cryptogram.usesNumbers(d), s.cipher.first().first().isDigit())

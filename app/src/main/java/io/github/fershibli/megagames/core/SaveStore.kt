@@ -1,6 +1,9 @@
 package io.github.fershibli.megagames.core
 
 import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -161,6 +164,15 @@ class GameHost(
 ) {
     @Volatile var finished = false
         private set
+
+    /**
+     * True once the game has been built (or restored) and is on screen. A game against the clock
+     * does not start counting before that: creating a big puzzle can take a while.
+     */
+    var ready by mutableStateOf(false)
+        private set
+
+    fun markReady() { ready = true }
 
     /** Language the game is pinned to and saved with (see [GameLanguages]); `null` follows the app. */
     var language: AppLanguage? = null

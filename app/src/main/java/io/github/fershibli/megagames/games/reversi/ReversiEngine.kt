@@ -136,7 +136,7 @@ object Reversi {
         return when (difficulty) {
             Difficulty.EASY -> 1
             Difficulty.MEDIUM -> if (empties <= 8) 8 else 3
-            Difficulty.HARD -> if (empties <= 12) 12 else 6
+            Difficulty.HARD, Difficulty.VERY_HARD -> if (empties <= 12) 12 else 6
         }
     }
 

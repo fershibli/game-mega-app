@@ -7,7 +7,7 @@ Führe den runden Freund durch den Raum und schiebe jede Kiste auf einen runden 
 ## So wird gespielt
 - Wische, nutze die Pfeile oder tippe ein Feld an, um dorthin zu gehen.
 - Laufe gegen eine Kiste, um sie ein Feld zu schieben. Kisten lassen sich nur schieben, nie ziehen, und immer nur eine.
-- **Rückgängig** so oft du willst; **Neu beginnen** startet den Raum neu; **Tipp** zeigt den nächsten Schritt.
+- **Rückgängig** so oft du willst; **Neu beginnen** startet den Raum neu; **Tipp** zeigt den nächsten Schritt. **Neu beginnen** fragt immer vorher nach, und bei einem Zeitlimit können Sie auch die Uhr auf die volle Zeit zurückstellen; die Uhr wartet, während Sie entscheiden.
 - Steckt eine Kiste fest und kann keinen Punkt mehr erreichen, sagt das Spiel es: Tippe auf Rückgängig, um sie zu befreien.
 
 ## Stufen

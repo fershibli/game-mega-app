@@ -17,6 +17,7 @@ Copie esta lista na descrição do PR (ou confira item a item).
 - [ ] Strings nos 10 idiomas, com placeholders conferidos.
 - [ ] Nada de "%d palavra" em inglês (lint `PluralsCandidate`).
 - [ ] "Aprenda a jogar" nos 10 idiomas, com os nomes de botão iguais aos do app.
+- [ ] Jogo novo: já vem com lição interativa (como a da Paciência; veja o item 08 do backlog), com textos nos 10 idiomas.
 - [ ] Linha no `CHANGELOG.md`.
 
 **Visual**

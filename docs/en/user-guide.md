@@ -38,12 +38,12 @@ Requirements: Android 6.0 or newer, about 5 MB of free space. The app never need
 
 ## Getting around
 
-The first time it opens, the app asks a few quick questions, one per screen (text size, which hand you use, how the games are listed, light or dark background, difficulty). Each answer takes effect at once, **Skip** leaves everything as it is, and **Initial setup** at the end of the settings asks them again.
+The first time it opens on a fresh install (not after an update), the app asks a few quick questions, one per screen (text size, which hand you use, how the games are listed, light or dark background, difficulty). Each answer takes effect at once, **Skip** leaves everything as it is, and **Initial setup** at the end of the settings asks them again.
 
 After that, the app has only three kinds of screens.
 
 1. **Choose your game.** A grid of pictures, two per row. There is no text on purpose: each picture *is* the game (a sudoku grid, cards, a backgammon board…). The list scrolls endlessly in both directions — keep scrolling and the games come round again. Tap a picture to choose it.
-2. **A few short questions, one per screen.** First the game's picture with a sentence about it: **Learn to play** opens the whole page of rules (in games that have a lesson, such as Solitaire, it first teaches on the board itself: a hand shows each move, then it is your turn to try), and **Go to the game** moves on. Then, only when the game has them: which rules to play, **How do you want to play?** (with the computer, or people taking turns on this phone) and the difficulty, on a scroll wheel with **Easy / Medium / Hard**. What you chose last time, and your default difficulty, are already selected, so **Confirm** is enough. **Back** returns one step.
+2. **A few short questions, one per screen.** First the game's picture with a sentence about it: **Learn to play** opens the whole page of rules (in games that have a lesson, such as Solitaire, it first teaches on the board itself: a hand shows each move, then it is your turn to try), and **Go to the game** moves on. Then, only when the game has them: which rules to play, **How do you want to play?** (with the computer, or people taking turns on this phone) and the difficulty, on a scroll wheel with **Easy / Medium / Hard** (the block puzzle also has **Very hard**). What you chose last time, and your default difficulty, are already selected, so **Confirm** is enough. **Back** returns one step.
 3. **The game.** The game name is at the top and the **gear ⚙** is in the top-right corner, exactly where it was on the first screen. Game buttons (undo, hint…) are at the bottom, near your thumb.
 
 The **gear** opens the settings. Inside a game, settings also show three big buttons at the bottom:
@@ -68,7 +68,7 @@ Games that can be played with different numbers of people ask **How many at the 
 
 On the level screen, games against the computer (backgammon, checkers, chess, buraco, truco...) show **Match: Single game / Best of 3 / Best of 5**. In a match the score is shown at the end of each game and **Next game** carries on; whoever wins most of the games takes the match. If the app is closed halfway, the score comes back with the saved game.
 
-Games played alone (sudoku, solitaire, crossword...) show **Time: No limit / 5 / 10 / 20 / 30 min**, at any level. With a limit a clock counts down at the top (red in the last minute) and stops while the settings are open or the app is in the background; when the time runs out the game is lost. The app remembers the last choice of each game.
+Games played alone (sudoku, solitaire, crossword...) show **Time: No limit / 5 / 10 / 20 / 30 min**, at any level. With a limit a clock counts down at the top (red in the last minute) and stops while the settings are open or the app is in the background; when the time runs out the game is lost. The app remembers the last choice of each game. The clock only starts once the game has finished loading. In games with a Restart button, Restart always asks first, with the clock paused: you can restart the positions and the time, restart only the positions, or go back.
 
 ## Automatic save and "continue?"
 

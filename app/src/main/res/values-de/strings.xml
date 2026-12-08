@@ -18,6 +18,7 @@
     <string name="difficulty_easy">Leicht</string>
     <string name="difficulty_medium">Mittel</string>
     <string name="difficulty_hard">Schwer</string>
+    <string name="difficulty_very_hard">Sehr schwer</string>
 
     <!-- Games -->
     <string name="game_sudoku">Sudoku</string>
@@ -49,6 +50,12 @@
     <string name="main_menu">Hauptmenü</string>
     <string name="new_game_title">Neues Spiel beginnen?</string>
     <string name="new_game_message">Das laufende Spiel geht verloren.</string>
+    <string name="restart_title">Neu beginnen?</string>
+    <string name="restart_message">Alles kehrt zum Anfang zurück.</string>
+    <string name="restart_message_timed">Alles kehrt zum Anfang zurück. Sie können auch die Uhr auf die volle Zeit zurückstellen.</string>
+    <string name="restart_positions_time">Positionen und Zeit zurücksetzen</string>
+    <string name="restart_positions">Positionen zurücksetzen</string>
+    <string name="restart_confirm">Neu beginnen</string>
     <string name="resume_title">Willkommen zurück!</string>
     <string name="resume_message">Eine Partie %1$s ist noch nicht beendet. Möchtest du dort weiterspielen, wo du aufgehört hast, oder zum Hauptmenü zurückkehren?</string>
     <string name="resume_continue">Weiterspielen</string>

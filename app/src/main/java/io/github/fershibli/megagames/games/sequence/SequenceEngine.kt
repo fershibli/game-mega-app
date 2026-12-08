@@ -59,14 +59,14 @@ object Sequence {
     fun goal(d: Difficulty): Int = when (d) {
         Difficulty.EASY -> 5
         Difficulty.MEDIUM -> 8
-        Difficulty.HARD -> 12
+        Difficulty.HARD, Difficulty.VERY_HARD -> 12
     }
 
     /** Easy is slow, Hard a bit faster; never hurried. */
     fun pace(d: Difficulty): SequencePace = when (d) {
         Difficulty.EASY -> SequencePace(lit = 900, gap = 400)
         Difficulty.MEDIUM -> SequencePace(lit = 700, gap = 320)
-        Difficulty.HARD -> SequencePace(lit = 520, gap = 240)
+        Difficulty.HARD, Difficulty.VERY_HARD -> SequencePace(lit = 520, gap = 240)
     }
 
     /** On Easy a mistake shows the same colors again instead of ending the game. */

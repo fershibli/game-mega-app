@@ -69,7 +69,7 @@ object Memory {
     fun size(d: Difficulty): Pair<Int, Int> = when (d) {
         Difficulty.EASY -> 3 to 4
         Difficulty.MEDIUM -> 4 to 4
-        Difficulty.HARD -> 5 to 6
+        Difficulty.HARD, Difficulty.VERY_HARD -> 5 to 6
     }
 
     fun kinds(variant: String): Int = if (variant == CARDS) CARD_KINDS else PICTURES

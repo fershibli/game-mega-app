@@ -25,10 +25,16 @@ class BlocksTest {
         assertEquals(9, Blocks.newGame(Difficulty.EASY, 1).size)
         assertEquals(10, Blocks.newGame(Difficulty.MEDIUM, 1).size)
         assertEquals(10, Blocks.newGame(Difficulty.HARD, 1).size)
-        // Every shape has 1 to 5 blocks, and the set is not just four-block pieces.
+        // Every shape has 1 to 9 blocks, fits a 4 × 4 box, and the set is not just four-block pieces.
         val sizes = Blocks.SHAPES.indices.map { Blocks.cells(BlocksPiece(it, 0, 0)).size / 2 }
-        assertTrue(sizes.all { it in 1..5 })
-        assertEquals(setOf(1, 2, 3, 4, 5), sizes.toSet())
+        assertTrue(sizes.all { it in 1..9 })
+        assertEquals(setOf(1, 2, 3, 4, 5, 6, 9), sizes.toSet())
+        assertTrue(Blocks.SHAPES.indices.all { maxOf(Blocks.width(BlocksPiece(it, 0, 0)), Blocks.height(BlocksPiece(it, 0, 0))) <= 5 })
+        // No two shapes are the same piece in another turn (mirror images are distinct shapes).
+        fun key(shape: Int, turn: Int) = Blocks.cells(BlocksPiece(shape, turn, 0)).toList()
+        for (a in Blocks.SHAPES.indices) for (b in a + 1 until Blocks.SHAPES.size) {
+            assertTrue("shapes $a and $b repeat", (0..3).none { key(a, 0) == key(b, it) })
+        }
         // Easy deals smaller pieces than Hard on average.
         fun average(d: Difficulty) = (1L..200L).flatMap { Blocks.newGame(d, it).tray.filterNotNull() }.map { Blocks.cells(it).size / 2 }.average()
         assertTrue(average(Difficulty.EASY) + 0.7 < average(Difficulty.HARD))
@@ -46,6 +52,28 @@ class BlocksTest {
         // A line of five turned once stands up.
         assertEquals(1, Blocks.width(lineOfFive.copy(turns = 1)))
         assertEquals(5, Blocks.height(lineOfFive.copy(turns = 1)))
+    }
+
+    @Test
+    fun everyPieceThatChangesInTheMirrorHasItsMirrorToo() {
+        // A turn cannot flip a piece, so a piece whose mirror image is a different piece needs that
+        // mirror as a shape of its own. Cells are compared as sorted (row, col) pairs.
+        fun turns(shape: Int) = (0..3).map { t ->
+            val a = Blocks.cells(BlocksPiece(shape, t, 0))
+            (a.indices step 2).map { a[it] to a[it + 1] }.sortedWith(compareBy({ it.first }, { it.second }))
+        }
+        val all = Blocks.SHAPES.indices.associateWith { turns(it) }
+        for (shape in Blocks.SHAPES.indices) {
+            val a = Blocks.cells(BlocksPiece(shape, 0, 0))
+            val w = Blocks.width(BlocksPiece(shape, 0, 0))
+            val mirror = (a.indices step 2).map { a[it] to w - 1 - a[it + 1] }.sortedWith(compareBy({ it.first }, { it.second }))
+            if (mirror in all.getValue(shape)) continue // the same piece in the mirror
+            assertTrue("shape $shape has no mirror", all.any { (other, turns) -> other != shape && mirror in turns })
+        }
+        // The three mirrors added last: big Z, twisted plus and line with a bump.
+        for ((shape, mirrored) in listOf(23 to 29, 24 to 30, 27 to 31)) {
+            assertEquals(Blocks.cells(BlocksPiece(shape, 0, 0)).size, Blocks.cells(BlocksPiece(mirrored, 0, 0)).size)
+        }
     }
 
     @Test
@@ -127,5 +155,159 @@ class BlocksTest {
         assertEquals(a, Blocks.newGame(Difficulty.HARD, 42))
         val json = AppJson.encodeToString(BlocksState.serializer(), a)
         assertEquals(a, AppJson.decodeFromString(BlocksState.serializer(), json))
+    }
+
+    @Test
+    fun eachLevelDealsItsOwnPieces() {
+        fun shapes(d: Difficulty) = (1L..400L).flatMap { Blocks.newGame(d, it).tray.filterNotNull() }.map { it.shape }.toSet()
+        val awkward = setOf(17, 18, 19, 20, 21, 22, 23, 24, 27, 28, 29, 30, 31) // rectangle, big square, diagonals, pentominoes
+        // Very hard deals every piece.
+        assertEquals(Blocks.SHAPES.indices.toSet(), shapes(Difficulty.VERY_HARD))
+        // Hard is the original set with a few friendly new pieces, and none of the awkward ones.
+        val hard = shapes(Difficulty.HARD)
+        assertTrue(hard.containsAll((0..11).toList()))
+        assertTrue(hard.containsAll(listOf(12, 13, 14, 15, 16, 25, 26)))
+        assertTrue(hard.none { it in awkward })
+        // Medium and Easy deal nothing Hard does not.
+        assertTrue(hard.containsAll(shapes(Difficulty.MEDIUM)))
+        assertTrue(shapes(Difficulty.EASY).none { it in awkward })
+        assertEquals(10, Blocks.newGame(Difficulty.VERY_HARD, 1).size)
+    }
+
+    /** Places a single block in the bottom right corner, so a new tray is dealt on [board]. */
+    private fun dealOn(d: Difficulty, seed: Long, filled: Iterable<Int>): BlocksState {
+        val s = BlocksState(10, d, List(100) { if (it in filled) 1 else 0 }, listOf(single, null, null), seed = seed)
+        return Blocks.place(s, 0, 9, 9)!!
+    }
+
+    @Test
+    fun veryHardOftenDealsTraysThatCannotClearAtOnce() {
+        // Row 0 is full but for its last cell: a single block, a line or a corner would clear it.
+        val nearlyFull = (0..8).toList()
+        fun clearsAtOnce(s: BlocksState) = s.tray.filterNotNull().any { piece ->
+            (0 until 10).any { r -> (0 until 10).any { c -> Blocks.fits(s.board, 10, piece, r, c) && Blocks.linesCompleted(s.board, 10, piece, r, c).isNotEmpty() } }
+        }
+        fun share(d: Difficulty) = (1L..300L).count { clearsAtOnce(dealOn(d, it, nearlyFull)) } / 300.0
+        val hard = share(Difficulty.HARD)
+        val veryHard = share(Difficulty.VERY_HARD)
+        assertTrue("hard $hard, very hard $veryHard", veryHard < hard - 0.2)
+        // But not every tray: about half are dealt at random and can still help.
+        assertTrue("very hard $veryHard", veryHard > 0.05)
+    }
+
+    @Test
+    fun trickyTraysAreAlwaysFair() {
+        val lineOfThree = BlocksPiece(2, 0, 0)
+        // A checkerboard of free cells: single blocks fit, a line of three never does, and a few
+        // singles cannot complete a line (each row and column keeps five free cells).
+        val unfair = listOf<BlocksPiece?>(lineOfThree, single, single)
+        val fair = listOf<BlocksPiece?>(single, single, single)
+        val board = List(100) { if ((it / 10 + it % 10) % 2 == 0) 0 else 1 }
+        // Filling a corner can clear lines and make room: the check plays the clears too.
+        val corner = List(100) { if (it / 10 < 3 && it % 10 < 3) 0 else 1 }
+        assertTrue(Blocks.placeableInSomeOrder(corner, 10, listOf(BlocksPiece(18, 0, 0), lineOfThree, lineOfThree)))
+        assertFalse(Blocks.placeableInSomeOrder(board, 10, unfair.filterNotNull()))
+        assertTrue(Blocks.placeableInSomeOrder(board, 10, fair.filterNotNull()))
+        assertEquals(fair, Blocks.tricky(board, 10, listOf(unfair, fair)))
+        assertNull(Blocks.tricky(board, 10, listOf(unfair)))
+        // Of two fair trays, the one that cannot clear a line at once is chosen.
+        val open = (0..8).toList()
+        val clearing = listOf<BlocksPiece?>(single, lineOfThree, lineOfThree)
+        val blocking = listOf<BlocksPiece?>(BlocksPiece(19, 0, 0), BlocksPiece(19, 0, 0), BlocksPiece(19, 0, 0))
+        val b2 = List(100) { if (it in open) 1 else 0 }
+        assertEquals(blocking, Blocks.tricky(b2, 10, listOf(clearing, blocking)))
+    }
+
+    @Test
+    fun veryHardGamesEndAndDealQuickly() {
+        var slowest = 0L
+        var trays = 0
+        for (seed in 1L..12L) {
+            var s = Blocks.newGame(Difficulty.VERY_HARD, seed)
+            var moves = 0
+            while (!s.over && moves < 400) {
+                val move = Blocks.bestMove(s) ?: break
+                val start = System.nanoTime()
+                s = Blocks.place(s, move.slot, move.row, move.col)!!
+                slowest = maxOf(slowest, System.nanoTime() - start)
+                moves++
+            }
+            trays += s.dealt
+            assertTrue("seed $seed never ended", s.over)
+            assertTrue("seed $seed ended after $moves moves", moves >= 6)
+        }
+        // Every placement, a deal with its fairness check included, stays well under a frame budget on the JVM.
+        assertTrue("slowest placement ${slowest / 1_000_000} ms", slowest < 150_000_000L)
+        assertTrue(trays > 12)
+    }
+
+    @Test
+    fun diagonalPiecesNeedOnlyTheirOwnCells() {
+        val diagonal = BlocksPiece(19, 0, 0) // blocks at (0,0) and (1,1)
+        // The two other corners of the 2 × 2 box are filled, and it still fits.
+        val s = state(filled = listOf(1, 10), tray = listOf(diagonal, null, null))
+        val placed = Blocks.place(s, 0, 0, 0)!!
+        assertEquals(listOf(0, 1, 10, 11), placed.board.indices.filter { placed.board[it] != 0 })
+        assertNull(Blocks.place(state(filled = listOf(11), tray = listOf(diagonal, null, null)), 0, 0, 0))
+    }
+
+    @Test
+    fun combosRewardClearingAgainWithinATray() {
+        // Rows 0 to 3 are full except for column 0, so every single block clears one row.
+        val filled = (0..3).flatMap { r -> (1..9).map { r * 10 + it } }
+        var s = state(filled = filled, tray = listOf(single, single, single))
+        s = Blocks.place(s, 0, 0, 0)!!
+        assertEquals(1, s.combo)
+        assertEquals(1 + 10, s.score)
+        s = Blocks.place(s, 1, 1, 0)!!
+        assertEquals(2, s.combo)
+        assertEquals(11 + 1 + 10 + 10, s.score) // second clear of the combo: +10 per line
+        // Two placements without a clear keep the combo, the third ends it.
+        s = s.copy(tray = listOf(single, single, single))
+        s = Blocks.place(s, 0, 9, 9)!!
+        s = Blocks.place(s, 1, 9, 8)!!
+        assertEquals(2, s.combo)
+        val before = s.score
+        val kept = Blocks.place(s, 2, 2, 0)!! // third piece clears: the combo goes on
+        assertEquals(3, kept.combo)
+        assertEquals(before + 1 + 10 + 20, kept.score)
+        val ended = Blocks.place(s, 2, 9, 7)!! // third piece without a clear ends it
+        assertEquals(0, ended.combo)
+        assertEquals(20, Blocks.comboPoints(3, 1))
+        assertEquals(0, Blocks.comboPoints(1, 3))
+    }
+
+    @Test
+    fun oldSavesWithoutCombosKeepTheGameAndContinue() {
+        // A save from before combos (v0): no "combo" and no "sinceClear", and only the first 12 shapes.
+        // Row 0 is full except for its last cell; the tray holds a single block and a line of five.
+        val board = List(100) { if (it < 9) 3 else 0 }.joinToString(",")
+        val old = """{"size":10,"difficulty":"HARD","board":[$board],""" +
+            """"tray":[{"shape":0,"turns":0,"color":2},null,{"shape":4,"turns":1,"color":5}],""" +
+            """"score":57,"lines":4,"seed":9,"dealt":6,"over":false,"recordToBeat":120}"""
+        val st = AppJson.decodeFromString(BlocksState.serializer(), old)
+        // Everything the player had is kept, and the new fields start empty.
+        assertEquals(Difficulty.HARD, st.difficulty)
+        assertEquals(57, st.score)
+        assertEquals(4, st.lines)
+        assertEquals(120, st.recordToBeat)
+        assertEquals(6, st.dealt)
+        assertEquals(9, st.board.count { it == 3 })
+        assertEquals(listOf(BlocksPiece(0, 0, 2), null, BlocksPiece(4, 1, 5)), st.tray)
+        assertEquals(0, st.combo)
+        assertEquals(0, st.sinceClear)
+        assertFalse(st.over)
+        // The game goes on: the single block clears row 0 (no combo bonus on the first clear).
+        val cleared = Blocks.place(st, 0, 0, 9)!!
+        assertEquals(57 + 1 + 10, cleared.score)
+        assertEquals(1, cleared.combo)
+        assertTrue(cleared.board.all { it == 0 })
+        // Using the last piece deals a new tray from the full piece set.
+        val next = Blocks.place(cleared, 2, 0, 0)!!
+        assertEquals(3, next.tray.filterNotNull().size)
+        assertTrue(next.tray.filterNotNull().all { it.shape in Blocks.SHAPES.indices })
+        assertTrue(next.dealt > st.dealt)
+        // Saved again, it reads back the same.
+        assertEquals(next, AppJson.decodeFromString(BlocksState.serializer(), AppJson.encodeToString(BlocksState.serializer(), next)))
     }
 }

@@ -15,9 +15,9 @@ class MergeTest {
 
     @Test
     fun levelsHaveTheirBoardsGoalsAndUndo() {
-        assertEquals(listOf(5, 4, 4), Difficulty.entries.map { MergeRules.sizeFor(it) })
-        assertEquals(listOf(256, 512, 1024), Difficulty.entries.map { MergeRules.goalFor(it) })
-        for (d in Difficulty.entries) {
+        assertEquals(listOf(5, 4, 4), Difficulty.STANDARD.map { MergeRules.sizeFor(it) })
+        assertEquals(listOf(256, 512, 1024), Difficulty.STANDARD.map { MergeRules.goalFor(it) })
+        for (d in Difficulty.STANDARD) {
             val s = MergeRules.newGame(d, seed = 3)
             assertEquals(2, s.tiles.count { it != 0 })
             assertTrue(s.tiles.all { it == 0 || it == 2 || it == 4 })

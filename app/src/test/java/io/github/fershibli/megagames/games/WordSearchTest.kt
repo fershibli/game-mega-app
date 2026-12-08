@@ -25,7 +25,7 @@ class WordSearchTest {
     fun everyLanguageAndLevelHidesEveryWordInAnAllowedDirection() {
         for (lang in languages) {
             val words = dictionary(lang)
-            for (d in Difficulty.entries) for (seed in 1..4) {
+            for (d in Difficulty.STANDARD) for (seed in 1..4) {
                 val size = WordSearch.sizeFor(d)
                 val dirs = WordSearch.directions(d)
                 val p = WordSearch.generate(words, size, WordSearch.wordsFor(d), dirs, Random(seed), WordSearch.minLength(lang))
@@ -53,7 +53,7 @@ class WordSearchTest {
         assertEquals(setOf(0 to 1, 1 to 0), WordSearch.directions(Difficulty.EASY).toSet())
         assertEquals(setOf(0 to 1, 1 to 0, 1 to 1, -1 to 1), WordSearch.directions(Difficulty.MEDIUM).toSet())
         assertEquals(8, WordSearch.directions(Difficulty.HARD).toSet().size)
-        assertEquals(listOf(8, 10, 12), Difficulty.entries.map { WordSearch.sizeFor(it) })
+        assertEquals(listOf(8, 10, 12), Difficulty.STANDARD.map { WordSearch.sizeFor(it) })
     }
 
     @Test

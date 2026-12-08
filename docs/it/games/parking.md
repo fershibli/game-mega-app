@@ -8,7 +8,7 @@ Un parcheggio pieno su una griglia di 6 × 6. Fai uscire l’**auto rossa** dal 
 - **Trascina** col dito un’auto (2 caselle) o un camion (3 caselle). Ognuno si muove solo nella sua direzione, avanti o indietro, fin dove la strada è libera; non gira mai e non passa mai sopra un altro.
 - Ogni trascinamento conta una mossa, qualunque sia la distanza.
 - Quando niente separa l’auto rossa dal varco, falla uscire.
-- **Annulla mossa** toglie una mossa, **Ricomincia** rimette tutti i veicoli al posto di partenza e **Suggerimento** cerchia un veicolo e mostra con un contorno tratteggiato dove deve andare sulla via più breve.
+- **Annulla mossa** toglie una mossa, **Ricomincia** rimette tutti i veicoli al posto di partenza e **Suggerimento** cerchia un veicolo e mostra con un contorno tratteggiato dove deve andare sulla via più breve. **Ricomincia** chiede sempre conferma e, con un limite di tempo, puoi anche riportare l’orologio al tempo intero; l’orologio aspetta mentre decidi.
 
 Ogni rompicapo è nuovo e l’app calcola il numero minimo di mosse; compare accanto al tuo.
 

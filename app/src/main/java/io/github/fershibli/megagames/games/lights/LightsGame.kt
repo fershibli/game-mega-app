@@ -32,6 +32,7 @@ import io.github.fershibli.megagames.R
 import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.GameOutcome
 import io.github.fershibli.megagames.ui.art.darker
+import io.github.fershibli.megagames.ui.components.LocalAskRestart
 import io.github.fershibli.megagames.ui.components.ActionBar
 import io.github.fershibli.megagames.ui.components.AppIcon
 import io.github.fershibli.megagames.ui.components.BigButton
@@ -64,6 +65,7 @@ fun LightsGame(host: GameHost) {
 
 @Composable
 private fun LightsScreen(state: MutableState<LightsState>, host: GameHost) {
+    val askRestart = LocalAskRestart.current
     val s = state.value
     val n = s.size
     val p = LocalPalette.current
@@ -101,7 +103,7 @@ private fun LightsScreen(state: MutableState<LightsState>, host: GameHost) {
             ActionBar {
                 BigButton(stringResource(R.string.undo), { state.value = Lights.undo(state.value) }, icon = AppIcon.UNDO, style = ButtonStyle.SECONDARY, enabled = playing && s.presses.isNotEmpty(), compact = true)
                 BigButton(stringResource(R.string.hint), { state.value = Lights.hint(state.value) }, icon = AppIcon.HINT, style = ButtonStyle.SECONDARY, enabled = playing, compact = true)
-                BigButton(stringResource(R.string.lights_restart), { state.value = Lights.restart(state.value) }, icon = AppIcon.NEW_GAME, style = ButtonStyle.SECONDARY, enabled = playing && s.presses.isNotEmpty(), compact = true)
+                BigButton(stringResource(R.string.lights_restart), { askRestart { state.value = Lights.restart(state.value) } }, icon = AppIcon.NEW_GAME, style = ButtonStyle.SECONDARY, enabled = playing && s.presses.isNotEmpty(), compact = true)
             }
         },
     ) {

@@ -42,6 +42,7 @@ import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.games.GameContent
 import io.github.fershibli.megagames.ui.components.BigDialog
 import io.github.fershibli.megagames.ui.components.FloatingGear
+import io.github.fershibli.megagames.ui.components.LocalAskRestart
 import io.github.fershibli.megagames.ui.components.TopBar
 import io.github.fershibli.megagames.ui.theme.LocalGameCovered
 import io.github.fershibli.megagames.ui.theme.LocalPalette
@@ -72,6 +73,8 @@ fun GameScreen(
     language: AppLanguage? = null,
     /** Starts a new game of [game] choosing its options again (null: the game has none to choose). */
     onNewOptions: (() -> Unit)? = null,
+    /** What draws the game; tests swap it for a game that loads slowly. */
+    gameContent: @Composable (GameId, GameHost) -> Unit = { id, h -> GameContent(id, h) },
 ) {
     // Pastimes (no difficulty: a pet, a farm) keep their own lasting world: no autosave, no "new game".
     val lasting = !game.hasDifficulty
@@ -105,10 +108,13 @@ fun GameScreen(
 
     // Against the clock: the time left, counted only while the game is on screen and playable.
     var secondsLeft by rememberSaveable(session) { mutableIntStateOf(setup.minutes * 60) }
+    // "Restart" asks first (see [LocalAskRestart]); what it will do is kept here while the question is open.
+    var pendingRestart by remember { mutableStateOf<(() -> Unit)?>(null) }
     val timeUp = stringResource(R.string.time_up)
     if (setup.minutes > 0) {
-        LaunchedEffect(session, showSettings, outcome, askResume) {
-            if (showSettings || outcome != null || askResume) return@LaunchedEffect
+        // Paused while the game is still loading, the settings or the restart question are open, and at the end.
+        LaunchedEffect(session, showSettings, outcome, askResume, host.ready, pendingRestart != null) {
+            if (showSettings || outcome != null || askResume || !host.ready || pendingRestart != null) return@LaunchedEffect
             // Frames stop while the app is in the background, so measuring time between frames
             // (at most a second per step) pauses the clock there too.
             var last = withFrameMillis { it }
@@ -130,8 +136,11 @@ fun GameScreen(
         Column(Modifier.fillMaxSize()) {
             TopBar(stringResource(game.title), onSettings = { showSettings = true })
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                CompositionLocalProvider(LocalUpdateSettings provides onSettingsChange, LocalGameCovered provides showSettings) {
-                    key(session) { ProvideGameLanguage(language) { GameContent(game, host) } }
+                CompositionLocalProvider(
+                    LocalUpdateSettings provides onSettingsChange, LocalGameCovered provides showSettings,
+                    LocalAskRestart provides { restart: () -> Unit -> pendingRestart = restart },
+                ) {
+                    key(session) { ProvideGameLanguage(language) { gameContent(game, host) } }
                 }
             }
         }
@@ -169,6 +178,24 @@ fun GameScreen(
                 stringResource(R.string.resume_continue) to { onResumeAnswered(true) },
                 stringResource(R.string.main_menu) to { onResumeAnswered(false) },
             ),
+        )
+    }
+
+    pendingRestart?.let { restart ->
+        val timed = setup.minutes > 0
+        // Whatever the answer, closing the question lets the clock run again (see the effect above).
+        val close = { pendingRestart = null }
+        val timedButtons = listOf(
+            stringResource(R.string.restart_positions_time) to { restart(); secondsLeft = setup.minutes * 60; close() },
+            stringResource(R.string.restart_positions) to { restart(); close() },
+        )
+        BigDialog(
+            title = stringResource(R.string.restart_title),
+            message = stringResource(if (timed) R.string.restart_message_timed else R.string.restart_message),
+            onDismiss = close,
+            buttons = (if (timed) timedButtons else listOf(stringResource(R.string.restart_confirm) to { restart(); close() })) +
+                (stringResource(R.string.back) to close),
+            primaryIndex = if (timed) 1 else 0,
         )
     }
 

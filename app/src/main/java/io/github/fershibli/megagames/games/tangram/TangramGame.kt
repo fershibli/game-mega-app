@@ -35,6 +35,7 @@ import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.GameOutcome
 import io.github.fershibli.megagames.ui.art.darker
 import io.github.fershibli.megagames.ui.art.lighter
+import io.github.fershibli.megagames.ui.components.LocalAskRestart
 import io.github.fershibli.megagames.ui.components.ActionBar
 import io.github.fershibli.megagames.ui.components.AppIcon
 import io.github.fershibli.megagames.ui.components.BigButton
@@ -69,6 +70,7 @@ fun TangramGame(host: GameHost) {
 
 @Composable
 private fun TangramScreen(state: MutableState<TangramState>, host: GameHost) {
+    val askRestart = LocalAskRestart.current
     val s = state.value
     val p = LocalPalette.current
     val pace = currentPace
@@ -106,7 +108,7 @@ private fun TangramScreen(state: MutableState<TangramState>, host: GameHost) {
             ActionBar {
                 BigButton(stringResource(R.string.hint), { state.value = Tangram.hint(state.value) }, icon = AppIcon.HINT, style = ButtonStyle.SECONDARY, enabled = playing, compact = true)
                 BigButton(stringResource(R.string.tangram_flip), { state.value = Tangram.flip(state.value) }, icon = AppIcon.ROTATE, style = ButtonStyle.SECONDARY, enabled = playing, compact = true)
-                BigButton(stringResource(R.string.tangram_restart), { state.value = Tangram.restart(state.value) }, icon = AppIcon.NEW_GAME, style = ButtonStyle.SECONDARY, enabled = playing, compact = true)
+                BigButton(stringResource(R.string.tangram_restart), { askRestart { state.value = Tangram.restart(state.value) } }, icon = AppIcon.NEW_GAME, style = ButtonStyle.SECONDARY, enabled = playing, compact = true)
             }
         },
     ) {

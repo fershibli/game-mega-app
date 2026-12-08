@@ -142,7 +142,7 @@ fun SetupScreen(settings: Settings, onChange: (Settings) -> Unit, onDone: () -> 
             }
             SetupStep.LEVEL -> {
                 question(R.string.setup_level_question)
-                Difficulty.entries.forEach { level ->
+                Difficulty.STANDARD.forEach { level ->
                     ChoiceCard(stringResource(level.label), settings.defaultDifficulty == level, { onChange(settings.copy(defaultDifficulty = level)) })
                 }
             }

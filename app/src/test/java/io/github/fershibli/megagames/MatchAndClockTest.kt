@@ -4,14 +4,18 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
+import io.github.fershibli.megagames.core.AppJson
 import io.github.fershibli.megagames.core.AppLanguage
 import io.github.fershibli.megagames.core.Difficulty
 import io.github.fershibli.megagames.core.GameId
 import io.github.fershibli.megagames.core.PlaySetup
 import io.github.fershibli.megagames.core.SaveStore
+import io.github.fershibli.megagames.core.SavedGame
 import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.core.offersMatches
 import io.github.fershibli.megagames.core.offersTimeLimit
+import io.github.fershibli.megagames.games.sudoku.SudokuState
+import io.github.fershibli.megagames.games.sudoku.newSudoku
 import io.github.fershibli.megagames.ui.screens.DifficultyScreen
 import io.github.fershibli.megagames.ui.screens.GameScreen
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
@@ -23,6 +27,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import kotlin.random.Random
 
 /** Matches of 3 or 5 against the computer, and games against the clock. */
 @RunWith(RobolectricTestRunner::class)
@@ -81,15 +86,22 @@ class MatchAndClockTest {
     @Test
     fun whenTheTimeRunsOutTheGameIsLost() {
         val store = SaveStore(ApplicationProvider.getApplicationContext()).apply { clear() }
-        rule.mainClock.autoAdvance = false
+        // A puzzle made up front and handed over as a save: the game loads it at once instead of
+        // generating one on a background thread, whose timing depends on how busy the machine is.
+        val setup = PlaySetup(minutes = 5)
+        val puzzle = newSudoku(Difficulty.EASY, Random(7))
+        val saved = SavedGame(GameId.SUDOKU.key, Difficulty.EASY, AppJson.encodeToJsonElement(SudokuState.serializer(), puzzle), setup = setup)
         rule.setContent {
             MegaGamesTheme(english) {
                 GameScreen(
-                    GameId.SUDOKU, Difficulty.EASY, null, store, english, {}, askResume = false, onResumeAnswered = {}, onExit = {},
-                    setup = PlaySetup(minutes = 5),
+                    GameId.SUDOKU, Difficulty.EASY, saved, store, english, {}, askResume = false, onResumeAnswered = {}, onExit = {},
+                    setup = setup,
                 )
             }
         }
+        // The clock only starts once the game has loaded, which saves it for the first time.
+        rule.waitUntil(10_000) { GameId.SUDOKU in store.inProgress() }
+        rule.mainClock.autoAdvance = false
         rule.mainClock.advanceTimeBy(2_000)
         rule.onNodeWithText("⏱", substring = true).assertExists()
         repeat(320) { rule.mainClock.advanceTimeBy(1_000) }

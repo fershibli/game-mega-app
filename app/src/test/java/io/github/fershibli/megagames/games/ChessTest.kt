@@ -166,7 +166,7 @@ class ChessTest {
 
     @Test
     fun computerMovesStayFastOnEveryLevel() {
-        for (d in Difficulty.entries) {
+        for (d in Difficulty.STANDARD) {
             val random = Random(11)
             var g = ChessGameLine.fromUci(emptyList())
             var slowest = 0L

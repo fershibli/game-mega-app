@@ -17,6 +17,7 @@
     <string name="difficulty_easy">Facile</string>
     <string name="difficulty_medium">Moyen</string>
     <string name="difficulty_hard">Difficile</string>
+    <string name="difficulty_very_hard">Très difficile</string>
 
     <string name="game_sudoku">Sudoku</string>
     <string name="game_solitaire">Solitaire</string>
@@ -46,6 +47,12 @@
     <string name="main_menu">Menu principal</string>
     <string name="new_game_title">Commencer une nouvelle partie ?</string>
     <string name="new_game_message">La partie en cours sera perdue.</string>
+    <string name="restart_title">Recommencer ?</string>
+    <string name="restart_message">Tout revient comme au départ.</string>
+    <string name="restart_message_timed">Tout revient comme au départ. Vous pouvez aussi remettre l’horloge au temps complet.</string>
+    <string name="restart_positions_time">Recommencer positions et temps</string>
+    <string name="restart_positions">Recommencer les positions</string>
+    <string name="restart_confirm">Recommencer</string>
     <string name="resume_title">Bon retour !</string>
     <string name="resume_message">Vous avez une partie de %1$s en cours. Voulez-vous reprendre là où vous vous étiez arrêté ou revenir au menu principal ?</string>
     <string name="resume_continue">Continuer la partie</string>

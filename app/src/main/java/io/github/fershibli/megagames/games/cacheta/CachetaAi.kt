@@ -120,7 +120,7 @@ object CachetaAi {
         return when (difficulty) {
             Difficulty.EASY -> best - base >= 12 && random.nextFloat() < 0.5f
             Difficulty.MEDIUM -> best - base >= 6
-            Difficulty.HARD -> best - base >= 5 || t.isWild(top)
+            Difficulty.HARD, Difficulty.VERY_HARD -> best - base >= 5 || t.isWild(top)
         }
     }
 
@@ -139,7 +139,7 @@ object CachetaAi {
         val noise = when (difficulty) {
             Difficulty.EASY -> 14.0
             Difficulty.MEDIUM -> 2.0
-            Difficulty.HARD -> 0.5
+            Difficulty.HARD, Difficulty.VERY_HARD -> 0.5
         }
         val card = chooseDiscard(s, danger = difficulty == Difficulty.HARD, noise = noise, random = random)
         return Cacheta.discard(s, card) ?: s

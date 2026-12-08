@@ -24,7 +24,7 @@ class KillerTest {
 
     @Test
     fun everyLevelGivesValidCagesAndAPuzzleFinishedByItsLogic() {
-        for (d in Difficulty.entries) for (seed in 1..8) {
+        for (d in Difficulty.STANDARD) for (seed in 1..8) {
             val p = Killer.generate(d, Random(seed))
             val level = Killer.level(d)
             assertTrue(SudokuEngine.conflicts(p.solution.toList()).isEmpty())
@@ -41,7 +41,7 @@ class KillerTest {
             when (d) {
                 Difficulty.EASY -> assertTrue("easy singles $singles", singles >= 8)
                 Difficulty.MEDIUM -> assertTrue("medium singles $singles", singles in 1..16)
-                Difficulty.HARD -> assertEquals(0, singles)
+                Difficulty.HARD, Difficulty.VERY_HARD -> assertEquals(0, singles)
             }
         }
     }
@@ -84,7 +84,7 @@ class KillerTest {
 
     @Test
     fun generatingIsFast() {
-        for (d in Difficulty.entries) {
+        for (d in Difficulty.STANDARD) {
             val start = System.nanoTime()
             repeat(10) { Killer.generate(d, Random(200 + it)) }
             val each = (System.nanoTime() - start) / 10 / 1_000_000

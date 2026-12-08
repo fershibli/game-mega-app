@@ -42,7 +42,7 @@ object FreeCellDeals {
     private fun matches(s: FreeCellState, difficulty: Difficulty): Boolean = when (difficulty) {
         Difficulty.EASY -> wins(s, 2, GRADE_NODES)
         Difficulty.MEDIUM -> !wins(s, 2, GRADE_NODES) && wins(s, 3, GRADE_NODES)
-        Difficulty.HARD -> !wins(s, 3, GRADE_NODES) && wins(s, 4, SOLVE_NODES)
+        Difficulty.HARD, Difficulty.VERY_HARD -> !wins(s, 3, GRADE_NODES) && wins(s, 4, SOLVE_NODES)
     }
 
     /** A winnable deal of the [difficulty] wanted (or a winnable one if time runs out). */

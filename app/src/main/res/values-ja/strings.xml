@@ -18,6 +18,7 @@
     <string name="difficulty_easy">かんたん</string>
     <string name="difficulty_medium">ふつう</string>
     <string name="difficulty_hard">むずかしい</string>
+    <string name="difficulty_very_hard">とてもむずかしい</string>
 
     <!-- Games -->
     <string name="game_sudoku">ナンプレ</string>
@@ -49,6 +50,12 @@
     <string name="main_menu">メインメニュー</string>
     <string name="new_game_title">新しいゲームを始めますか？</string>
     <string name="new_game_message">今のゲームは消えてしまいます。</string>
+    <string name="restart_title">最初からやり直しますか？</string>
+    <string name="restart_message">すべて最初の状態に戻ります。</string>
+    <string name="restart_message_timed">すべて最初の状態に戻ります。時計を最初の時間に戻すこともできます。</string>
+    <string name="restart_positions_time">位置と時間をもどす</string>
+    <string name="restart_positions">位置だけをもどす</string>
+    <string name="restart_confirm">最初からやり直す</string>
     <string name="resume_title">おかえりなさい！</string>
     <string name="resume_message">%1$sのゲームが途中です。続きから遊びますか？ それともメインメニューに戻りますか？</string>
     <string name="resume_continue">続きから遊ぶ</string>

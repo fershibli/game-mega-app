@@ -33,7 +33,7 @@ object Nonogram {
     fun sizeFor(difficulty: Difficulty) = when (difficulty) {
         Difficulty.EASY -> 5
         Difficulty.MEDIUM -> 10
-        Difficulty.HARD -> 15
+        Difficulty.HARD, Difficulty.VERY_HARD -> 15
     }
 
     /** Lengths of the painted blocks of a line, in order (empty for a blank line). */

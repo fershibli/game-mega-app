@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import io.github.fershibli.megagames.R
 import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.GameOutcome
+import io.github.fershibli.megagames.ui.components.LocalAskRestart
 import io.github.fershibli.megagames.ui.components.ActionBar
 import io.github.fershibli.megagames.ui.components.AppIcon
 import io.github.fershibli.megagames.ui.components.BigButton
@@ -55,6 +56,7 @@ fun ParkingGame(host: GameHost) {
 
 @Composable
 private fun ParkingScreen(state: MutableState<ParkingState>, host: GameHost) {
+    val askRestart = LocalAskRestart.current
     val s = state.value
     val p = LocalPalette.current
     val pace = currentPace
@@ -101,7 +103,7 @@ private fun ParkingScreen(state: MutableState<ParkingState>, host: GameHost) {
                         if (state.value == now) state.value = h
                     }
                 }, Modifier.testTag("parking-hint"), icon = AppIcon.HINT, style = ButtonStyle.SECONDARY, enabled = playing, compact = true)
-                BigButton(stringResource(R.string.parking_restart), { state.value = Parking.restart(state.value) }, icon = AppIcon.NEW_GAME, style = ButtonStyle.SECONDARY, enabled = playing && s.moves > 0, compact = true)
+                BigButton(stringResource(R.string.parking_restart), { askRestart { state.value = Parking.restart(state.value) } }, icon = AppIcon.NEW_GAME, style = ButtonStyle.SECONDARY, enabled = playing && s.moves > 0, compact = true)
             }
         },
     ) {

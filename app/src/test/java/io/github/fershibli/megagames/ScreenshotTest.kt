@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onRoot
@@ -743,6 +744,30 @@ class ScreenshotTest {
     @Test fun parking() = gameShot("game_parking", GameId.PARKING, Difficulty.MEDIUM)
     @Test fun parkingPt() = gameShot("game_parking_pt", GameId.PARKING, Difficulty.EASY, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun parkingDark() = gameShot("game_parking_dark", GameId.PARKING, Difficulty.HARD, Settings(darkMode = true))
+
+    /** "Restart" in a game against the clock (or without one): the question, with a car already moved. */
+    private fun restartShot(name: String, settings: Settings, minutes: Int, restart: String) {
+        val store = SaveStore(org.robolectric.RuntimeEnvironment.getApplication()).apply { clear() }
+        val lot = io.github.fershibli.megagames.games.parking.ParkingState(
+            listOf(io.github.fershibli.megagames.games.parking.Vehicle(true, 2, 2), io.github.fershibli.megagames.games.parking.Vehicle(false, 4, 3)), listOf(0, 1), par = 2,
+        ).let { io.github.fershibli.megagames.games.parking.Parking.move(it, 1, 2) }
+        val saved = io.github.fershibli.megagames.core.SavedGame(GameId.PARKING.key, Difficulty.EASY, io.github.fershibli.megagames.core.AppJson.encodeToJsonElement(io.github.fershibli.megagames.games.parking.ParkingState.serializer(), lot))
+        rule.setContent {
+            MegaGamesTheme(settings) {
+                Box(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
+                    GameScreen(GameId.PARKING, Difficulty.EASY, saved, store, settings, {}, askResume = false, onResumeAnswered = {}, onExit = {}, setup = io.github.fershibli.megagames.core.PlaySetup(minutes = minutes))
+                }
+            }
+        }
+        rule.waitUntil(60_000) { rule.onAllNodes(hasText(restart)).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText(restart).performClick()
+        rule.waitForIdle()
+        save(name)
+        store.clear()
+    }
+    @Test fun parkingRestartPt() = restartShot("game_parking_restart_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), 5, "Recomeçar")
+    @Test fun parkingRestartDark() = restartShot("game_parking_restart_dark", Settings(darkMode = true), 5, "Restart")
+    @Test fun parkingRestartNoClock() = restartShot("game_parking_restart_no_clock", Settings(), 0, "Restart")
     @Test fun battleship() = shot("game_battleship") { GameContent(GameId.BATTLESHIP, battleshipHost()) }
     @Test fun battleshipPt() = shot("game_battleship_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) { GameContent(GameId.BATTLESHIP, battleshipHost()) }
     @Test fun battleshipDark() = shot("game_battleship_dark", Settings(darkMode = true)) { GameContent(GameId.BATTLESHIP, battleshipHost()) }
@@ -815,6 +840,52 @@ class ScreenshotTest {
     @Test fun buracoFour() = BuracoUiTest.fourHost().let { host -> shot("game_buraco_four") { GameContent(GameId.BURACO, host) } }
     @Test fun takeTurnsBuracoHandoff() = BuracoUiTest.handoffHost().let { host -> shot("take_turns_buraco_handoff", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) { GameContent(GameId.BURACO, host) } }
     @Test fun blocks() = gameShot("game_blocks", GameId.BLOCKS)
+    /** Very hard, mid-game: three of the pieces only it deals (big square, diagonal cross, stairs) and a combo next to the score. */
+    @Test fun blocksNewPiecesVeryHard() = blocksShot("game_blocks_new_pieces", Difficulty.VERY_HARD, listOf(18, 28, 22))
+    /** Hard in Portuguese and dark mode: T, long hook and S pieces, with the combo in the status. */
+    @Test fun blocksNewPiecesPtDark() = blocksShot(
+        "game_blocks_new_pieces_pt_dark", Difficulty.HARD, listOf(12, 25, 14),
+        Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true),
+    )
+
+    /** The block puzzle's level wheel, the only one with a fourth level, on Very hard. */
+    @Test fun blocksLevels() = shot("difficulty_blocks_very_hard") { DifficultyScreen(GameId.BLOCKS, Difficulty.VERY_HARD, {}, {}, {}) }
+    @Test fun blocksLevelsPt() = shot("difficulty_blocks_very_hard_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
+        DifficultyScreen(GameId.BLOCKS, Difficulty.VERY_HARD, {}, {}, {})
+    }
+
+    private fun blocksShot(name: String, difficulty: Difficulty, shapes: List<Int>, settings: Settings = Settings()) {
+        val rows = listOf(
+            "..........",
+            "..........",
+            "...11.....",
+            "..2222....",
+            "......3...",
+            "4.....33..",
+            "44....5...",
+            "445..5555.",
+            "4455.55555",
+            "4455555.55",
+        )
+        val board = rows.joinToString("").map { if (it == '.') 0 else it.digitToInt() }
+        val tray = shapes.mapIndexed { i, shape -> io.github.fershibli.megagames.games.blocks.BlocksPiece(shape, i % 2, (i * 2 + 1) % io.github.fershibli.megagames.games.blocks.Blocks.COLORS) }
+        val state = io.github.fershibli.megagames.games.blocks.BlocksState(
+            size = 10, difficulty = difficulty, board = board, tray = tray,
+            score = 148, lines = 9, seed = 7, dealt = 6, combo = 2, recordToBeat = 210,
+        )
+        val restored = io.github.fershibli.megagames.core.AppJson.encodeToJsonElement(io.github.fershibli.megagames.games.blocks.BlocksState.serializer(), state)
+        rule.setContent {
+            MegaGamesTheme(settings) {
+                Column(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
+                    TopBar(stringResource(GameId.BLOCKS.title), {})
+                    Box(Modifier.weight(1f)) { GameContent(GameId.BLOCKS, GameHost(GameId.BLOCKS, difficulty, restored, null) {}) }
+                }
+            }
+        }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("blocks-board").fetchSemanticsNodes().isNotEmpty() }
+        rule.waitForIdle()
+        save(name)
+    }
     @Test fun pairs() = gameShot("game_pairs", GameId.PAIRS)
     @Test fun pairsColorblindHard() = gameShot("game_pairs_colorblind", GameId.PAIRS, Difficulty.HARD, Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.COLORBLIND))
     @Test fun snake() = gameShot("game_snake", GameId.SNAKE, Difficulty.HARD)

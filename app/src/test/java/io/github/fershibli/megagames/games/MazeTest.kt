@@ -25,12 +25,12 @@ class MazeTest {
 
     @Test
     fun levelsAreEightFourteenAndTwentySquares() {
-        assertEquals(listOf(8, 14, 20), Difficulty.entries.map { Maze.sizeFor(it) })
+        assertEquals(listOf(8, 14, 20), Difficulty.STANDARD.map { Maze.sizeFor(it) })
     }
 
     @Test
     fun everyMazeIsPerfectAndSolvable() {
-        for (d in Difficulty.entries) repeat(25) { seed ->
+        for (d in Difficulty.STANDARD) repeat(25) { seed ->
             val n = Maze.sizeFor(d)
             val open = Maze.generate(n, Random(seed))
             // Walls are the same seen from both sides, and the outer border is closed.
