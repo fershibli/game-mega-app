@@ -861,11 +861,14 @@ class ScreenshotTest {
             "4455.55555",
             "4455555.55",
         )
-        val board = rows.joinToString("").map { if (it == '.') 0 else it.digitToInt() }
+        // Very hard's board is two rows and columns bigger: the same blocks, with room above and to the right.
+        val n = io.github.fershibli.megagames.games.blocks.Blocks.sizeFor(difficulty)
+        val padded = List(n - rows.size) { ".".repeat(n) } + rows.map { it.padEnd(n, '.') }
+        val board = padded.joinToString("").map { if (it == '.') 0 else it.digitToInt() }
         val tray = shapes.mapIndexed { i, shape -> io.github.fershibli.megagames.games.blocks.BlocksPiece(shape, i % 2, (i * 2 + 1) % io.github.fershibli.megagames.games.blocks.Blocks.COLORS) }
         val state = io.github.fershibli.megagames.games.blocks.BlocksState(
-            size = 10, difficulty = difficulty, board = board, tray = tray,
-            score = 148, lines = 9, seed = 7, dealt = 6, combo = 2, recordToBeat = 210,
+            size = n, difficulty = difficulty, board = board, tray = tray,
+            score = 148, lines = 9, seed = 7, dealt = 23, round = 23, combo = 2, recordToBeat = 210,
         )
         val restored = io.github.fershibli.megagames.core.AppJson.encodeToJsonElement(io.github.fershibli.megagames.games.blocks.BlocksState.serializer(), state)
         rule.setContent {
