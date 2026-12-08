@@ -147,7 +147,12 @@ object Blocks {
     /** Groups open on [d] at [round]: 1 at the first tray, all of them for a save from before rounds. */
     fun groupsOpen(d: Difficulty, round: Int?): Int = if (round == null) GROUPS.size else unlockRounds(d).count { round >= it }
 
-    fun sizeFor(d: Difficulty) = if (d == Difficulty.EASY) 9 else 10
+    /** Very hard has a bigger board, two more rows and columns, for its bigger and more awkward pieces. */
+    fun sizeFor(d: Difficulty) = when (d) {
+        Difficulty.EASY -> 9
+        Difficulty.VERY_HARD -> 12
+        else -> 10
+    }
 
     /** Cells of every shape in every turn, as (row, col) pairs, with the box starting at (0, 0). */
     private val CELLS: List<List<IntArray>> = SHAPES.map { shape ->

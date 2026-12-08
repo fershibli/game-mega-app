@@ -25,6 +25,8 @@ class BlocksTest {
         assertEquals(9, Blocks.newGame(Difficulty.EASY, 1).size)
         assertEquals(10, Blocks.newGame(Difficulty.MEDIUM, 1).size)
         assertEquals(10, Blocks.newGame(Difficulty.HARD, 1).size)
+        assertEquals(12, Blocks.newGame(Difficulty.VERY_HARD, 1).size) // two more rows and columns
+        assertEquals(144, Blocks.newGame(Difficulty.VERY_HARD, 1).board.size)
         // Every shape has 1 to 9 blocks, fits a 4 × 4 box, and the set is not just four-block pieces.
         val sizes = Blocks.SHAPES.indices.map { Blocks.cells(BlocksPiece(it, 0, 0)).size / 2 }
         assertTrue(sizes.all { it in 1..9 })
@@ -177,7 +179,6 @@ class BlocksTest {
         // Medium and Easy deal nothing Hard does not.
         assertTrue(hard.containsAll(shapes(Difficulty.MEDIUM)))
         assertTrue(shapes(Difficulty.EASY).none { it in awkward })
-        assertEquals(10, Blocks.newGame(Difficulty.VERY_HARD, 1).size)
     }
 
     @Test
@@ -309,6 +310,7 @@ class BlocksTest {
                 moves++
             }
             trays += s.dealt
+            assertEquals(12, s.size)
             assertTrue("seed $seed never ended", s.over)
             assertTrue("seed $seed ended after $moves moves", moves >= 6)
         }
