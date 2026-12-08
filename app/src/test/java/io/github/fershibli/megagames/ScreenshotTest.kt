@@ -295,7 +295,7 @@ class ScreenshotTest {
     }
     /** A tap on an animal that is very fond of the farm: five hearts float up above it as it hops. */
     @Test fun farmHeartsPt() {
-        seedFarm(full = true, pats = 11)
+        seedFarm(full = true, pats = 4 * io.github.fershibli.megagames.games.farm.FarmRules.POINTS_PER_HEART - 1)
         gameShot("game_farm_hearts_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
         rule.mainClock.autoAdvance = false
         rule.onNodeWithTag("farm-pen-1").performClick()
@@ -305,7 +305,7 @@ class ScreenshotTest {
         save("game_farm_hearts_pt")
     }
     @Test fun farmHeartsDark() {
-        seedFarm(full = true, pats = 5)
+        seedFarm(full = true, pats = 2 * io.github.fershibli.megagames.games.farm.FarmRules.POINTS_PER_HEART - 1)
         gameShot("game_farm_hearts_dark", GameId.FARM, settings = Settings(darkMode = true))
         rule.mainClock.autoAdvance = false
         rule.onNodeWithTag("farm-pen-2").performClick()
@@ -315,7 +315,8 @@ class ScreenshotTest {
         save("game_farm_hearts_dark")
     }
     @Test fun farmSowPrices() {
-        seedFarm()
+        // Every crop open (the pumpkin's stars), so every price shows.
+        seedFarm(stars = io.github.fershibli.megagames.games.farm.Crop.PUMPKIN.stars)
         gameShot("game_farm_sow_prices", GameId.FARM)
         // Every seed shows its price with the coin picture.
         rule.onNodeWithTag("farm-plot-4").performClick()
@@ -324,7 +325,7 @@ class ScreenshotTest {
         save("game_farm_sow_prices")
     }
     @Test fun farmSowPricesBigText() {
-        seedFarm()
+        seedFarm(stars = io.github.fershibli.megagames.games.farm.Crop.PUMPKIN.stars)
         gameShot("game_farm_sow_big_text", GameId.FARM, settings = Settings(fontScale = Settings.SCALE_MAX, darkMode = true))
         rule.onNodeWithTag("farm-plot-4").performClick()
         rule.waitForIdle()
@@ -376,22 +377,35 @@ class ScreenshotTest {
         gameShot("game_farm_orders", GameId.FARM, tab = "orders")
     }
 
-    /** Mid-game farm (8 stars, no mill yet): the animals and crops are open, the buildings still faded. */
+    /** Early mid-game (20 stars, no mill yet): the first crops, hens and the cow are open; the rest is still faded with its stars. */
     @Test fun farmAchievementsPt() {
-        seedFarm(full = true, stars = 2)
+        seedFarm(full = true, stars = 20)
         gameShot("game_farm_achievements_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), tab = "achievements")
     }
     @Test fun farmAchievementsDark() {
-        seedFarm(full = true, stars = 2)
+        seedFarm(full = true, stars = 20)
         gameShot("game_farm_achievements_dark", GameId.FARM, settings = Settings(darkMode = true), tab = "achievements")
     }
     @Test fun farmAchievementsHighContrast() {
-        seedFarm(full = true, stars = 2)
+        seedFarm(full = true, stars = 20)
         gameShot("game_farm_achievements_high_contrast", GameId.FARM, settings = Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST), tab = "achievements")
     }
     @Test fun farmAchievementsBigTextPt() {
-        seedFarm(full = true, stars = 1)
+        seedFarm(full = true, stars = 4)
         gameShot("game_farm_achievements_big_text_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX), tab = "achievements")
+    }
+    /**
+     * A farm saved by an older version (no save version) with 8 stars: brought up to date on
+     * opening, its cows and sheep (not earned yet under the new stars) come as special orders,
+     * in cards of another colour above the usual three.
+     */
+    @Test fun farmSpecialOrdersPt() {
+        seedFarm(full = true, pats = 5, version = 0)
+        gameShot("game_farm_special_orders_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), tab = "orders")
+    }
+    @Test fun farmSpecialOrdersDarkPt() {
+        seedFarm(full = true, pats = 5, version = 0)
+        gameShot("game_farm_special_orders_dark_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), tab = "orders")
     }
     @Test fun farmLakePt() {
         // The lake beside the paddock with its net and two fish waiting, and the mill at work.
@@ -402,8 +416,8 @@ class ScreenshotTest {
         save("game_farm_lake_pt")
     }
     @Test fun farmBuildLakePt() {
-        // Twelve stars and the mill built: the lake can be built, the net is still faded.
-        seedFarm(stars = 12, coins = 260, mill = io.github.fershibli.megagames.games.farm.Mill())
+        // The lake's stars and the mill built: the lake can be built, the net is still faded.
+        seedFarm(stars = io.github.fershibli.megagames.games.farm.Building.LAKE.stars + 2, coins = 260, mill = io.github.fershibli.megagames.games.farm.Mill())
         gameShot("game_farm_build_lake_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
         rule.onNodeWithTag("farm-build").performClick()
         rule.waitForIdle()
@@ -501,6 +515,7 @@ class ScreenshotTest {
         wheat: Boolean = false,
         lake: io.github.fershibli.megagames.games.farm.Lake? = null,
         pats: Int = 0,
+        version: Int = io.github.fershibli.megagames.games.farm.FarmRules.SAVE_VERSION,
     ) {
         val now = System.currentTimeMillis()
         val m = 60_000L
@@ -529,9 +544,9 @@ class ScreenshotTest {
             io.github.fershibli.megagames.games.farm.Pen("sheep", now - 10 * m),
             io.github.fershibli.megagames.games.farm.Pen("cow", now - 40 * m),
         ) else emptyList()
-        val fond = pens.map { it.copy(adopted = now - 5 * m, pats = pats, lastPat = now - 10 * m) }
+        val fond = pens.map { it.copy(adopted = now - 5 * m, pats = pats, lastPat = now - 3 * 60 * m) }
         val world = io.github.fershibli.megagames.games.farm.FarmRules.fillOrders(
-            io.github.fershibli.megagames.games.farm.FarmWorld(coins = coins, stars = stars, plots = if (full) first + more else first, pens = fond, barn = barn, orderSerial = 11, mill = mill, lake = lake, version = io.github.fershibli.megagames.games.farm.FarmRules.SAVE_VERSION),
+            io.github.fershibli.megagames.games.farm.FarmWorld(coins = coins, stars = stars, plots = if (full) first + more else first, pens = fond, barn = barn, orderSerial = 11, mill = mill, lake = lake, version = version),
         )
         WorldStore(RuntimeEnvironment.getApplication()).run {
             save(io.github.fershibli.megagames.games.farm.FARM_WORLD_KEY, io.github.fershibli.megagames.games.farm.FarmWorld.serializer(), world)
