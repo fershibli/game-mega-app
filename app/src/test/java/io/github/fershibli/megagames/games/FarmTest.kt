@@ -92,7 +92,7 @@ class FarmTest {
     @Test
     fun gatherAllTakesRipeCropsAndAnimalProductsTogether() {
         val w = FarmWorld(
-            coins = 5,
+            coins = 50,
             plots = listOf(Plot("lettuce", t0), Plot("carrot", t0), Plot("corn", t0 + 30 * min), Plot()),
             pens = listOf(Pen("chicken", t0), Pen("cow", t0)),
         )
@@ -119,6 +119,100 @@ class FarmTest {
         val (after, brought) = FarmRules.gatherAll(w, now)
         assertEquals(w, after)
         assertTrue(brought.isEmpty())
+    }
+
+    private fun farmOf(plots: Int, pens: Int, coins: Int = 500) = FarmWorld(
+        coins = coins,
+        plots = List(plots) { Plot("lettuce", t0) },
+        pens = List(pens) { Pen("chicken", t0) },
+    )
+
+    @Test
+    fun theCostOfCollectAllGrowsWithBedsAndAnimals() {
+        val start = FarmRules.gatherAllCost(farmOf(FarmRules.START_PLOTS, 0))
+        assertEquals(FarmRules.GATHER_ALL_BASE + FarmRules.GATHER_ALL_PER_PLOT * FarmRules.START_PLOTS, start)
+        assertTrue(FarmRules.gatherAllCost(farmOf(FarmRules.START_PLOTS + 1, 0)) > start)
+        assertTrue(FarmRules.gatherAllCost(farmOf(FarmRules.START_PLOTS, 1)) > start)
+        assertTrue(FarmRules.gatherAllCost(farmOf(FarmRules.START_PLOTS, 2)) > FarmRules.gatherAllCost(farmOf(FarmRules.START_PLOTS, 1)))
+        // Small enough that one tap never ruins anyone: even the fullest farm pays no more than the first new bed.
+        val fullest = FarmRules.gatherAllCost(farmOf(FarmRules.MAX_PLOTS, FarmRules.MAX_PENS))
+        assertTrue(fullest <= FarmRules.plotCost(FarmWorld()))
+    }
+
+    @Test
+    fun theCostOfWaterAllGrowsWithBedsAndIgnoresAnimals() {
+        val start = FarmRules.waterAllCost(farmOf(FarmRules.START_PLOTS, 0))
+        assertEquals(FarmRules.WATER_ALL_BASE + FarmRules.WATER_ALL_PER_PLOT * FarmRules.START_PLOTS, start)
+        assertTrue(FarmRules.waterAllCost(farmOf(FarmRules.START_PLOTS + 1, 0)) > start)
+        for (pens in 1..FarmRules.MAX_PENS) assertEquals(start, FarmRules.waterAllCost(farmOf(FarmRules.START_PLOTS, pens)))
+        assertTrue(FarmRules.waterAllCost(farmOf(FarmRules.MAX_PLOTS, 0)) < FarmRules.plotCost(FarmWorld()))
+    }
+
+    @Test
+    fun collectAllChargesItsCostAndTheThingsStillComeIn() {
+        val w = farmOf(2, 1, coins = 50)
+        val now = t0 + 40 * min
+        val cost = FarmRules.gatherAllCost(w)
+        assertTrue(FarmRules.canGatherAll(w, now))
+        val (after, brought) = FarmRules.gatherAll(w, now)
+        assertEquals(50 - cost, after.coins)
+        assertEquals(4, after.count(Item.LETTUCE))
+        assertTrue(brought.isNotEmpty())
+    }
+
+    @Test
+    fun withoutEnoughCoinsCollectAllDoesNothingAndNothingIsLost() {
+        val rich = farmOf(2, 1)
+        val now = t0 + 40 * min
+        val cost = FarmRules.gatherAllCost(rich)
+        val w = rich.copy(coins = cost - 1)
+        assertFalse(FarmRules.canGatherAll(w, now))
+        val (after, brought) = FarmRules.gatherAll(w, now)
+        assertEquals(w, after)
+        assertTrue(brought.isEmpty())
+        // One by one is still free, with the same coins.
+        val one = FarmRules.harvest(w, 0, now)
+        assertEquals(w.coins, one.coins)
+        assertEquals(FarmRules.YIELD, one.count(Item.LETTUCE))
+        assertEquals(w.coins, FarmRules.collect(w, 0, now).coins)
+        // With exactly the cost it works and leaves nothing.
+        val exact = rich.copy(coins = cost)
+        assertEquals(0, FarmRules.gatherAll(exact, now).first.coins)
+    }
+
+    @Test
+    fun nothingReadyCostsNothing() {
+        val w = farmOf(3, 1, coins = 50)
+        val now = t0 + min / 2
+        assertFalse(FarmRules.canGatherAll(w, now))
+        assertEquals(w to emptyMap<Item, Int>(), FarmRules.gatherAll(w, now))
+    }
+
+    @Test
+    fun waterAllChargesOnlyForBedsAndWaters() {
+        val w = FarmWorld(
+            coins = 40,
+            plots = listOf(Plot("corn", t0), Plot("carrot", t0), Plot()),
+            pens = listOf(Pen("chicken", t0), Pen("cow", t0), Pen("sheep", t0)),
+        )
+        val now = t0 + min
+        assertEquals(2, FarmRules.thirstyCount(w, now))
+        val after = FarmRules.waterAll(w, now)
+        assertEquals(40 - (FarmRules.WATER_ALL_BASE + FarmRules.WATER_ALL_PER_PLOT * 3), after.coins)
+        assertEquals(0, FarmRules.thirstyCount(after, now))
+        // Nothing thirsty any more: no charge.
+        assertEquals(after, FarmRules.waterAll(after, now))
+    }
+
+    @Test
+    fun withoutEnoughCoinsWaterAllDoesNothingAndASingleBedIsFree() {
+        val w = FarmWorld(coins = 0, plots = listOf(Plot("corn", t0), Plot("carrot", t0)))
+        val now = t0 + min
+        assertFalse(FarmRules.canWaterAll(w, now))
+        assertEquals(w, FarmRules.waterAll(w, now))
+        val one = FarmRules.water(w, 0, now)
+        assertEquals(0, one.coins)
+        assertEquals(now, one.plots[0].wateredAt)
     }
 
     @Test
@@ -572,7 +666,7 @@ class FarmTest {
 
     @Test
     fun theNetCatchesAFishEveryTwentyMinutesKeepsThreeAndCollectAllTakesThem() {
-        val w = FarmRules.build(withLake(stars = 15), Building.NET, t0)
+        val w = FarmRules.build(withLake(stars = 15), Building.NET, t0).copy(coins = 50)
         assertEquals(0, FarmRules.netWaiting(w, t0 + 19 * min))
         assertEquals(1, FarmRules.netWaiting(w, t0 + 20 * min))
         assertEquals(2, FarmRules.netWaiting(w, t0 + 45 * min))

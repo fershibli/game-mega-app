@@ -138,7 +138,7 @@ class FarmUiTest {
     @Test
     fun oneCollectAllButtonGathersCropsAndAnimalProductsAndSaysWhat() {
         val t = clock.time
-        seed(FarmWorld(coins = 0, plots = listOf(Plot("lettuce", t - 10 * minute), Plot()), pens = listOf(Pen("chicken", t - 25 * minute))))
+        seed(FarmWorld(coins = 50, plots = listOf(Plot("lettuce", t - 10 * minute), Plot()), pens = listOf(Pen("chicken", t - 25 * minute))))
         show()
         rule.onNodeWithTag("farm-harvest-all").assertDoesNotExist()
         rule.onNodeWithTag("farm-collect-all").assertIsEnabled().performClick()
@@ -148,6 +148,47 @@ class FarmUiTest {
         rule.onNodeWithText("In the barn: Lettuce ×2, Egg ×2", substring = true).assertExists()
         // Nothing is ready any more, so the button rests.
         rule.onNodeWithTag("farm-collect-all").assertIsNotEnabled()
+    }
+
+    @Test
+    fun theBigButtonsShowTheirCostAndChargeIt() {
+        val t = clock.time
+        val world = FarmWorld(coins = 50, plots = listOf(Plot("lettuce", t - 10 * minute), Plot("carrot", t), Plot()), pens = listOf(Pen("chicken", t - 25 * minute)))
+        seed(world)
+        show()
+        val gather = FarmRules.gatherAllCost(world)
+        val water = FarmRules.waterAllCost(world)
+        rule.onNodeWithContentDescription("Collect all (coins: $gather)").assertExists()
+        rule.onNodeWithContentDescription("Water all (coins: $water)").assertExists()
+        // The price is the coin picture, not the word, and nothing warns about coins.
+        rule.onNode(hasTestTag("farm-price-coin") and hasAnyAncestor(hasTestTag("farm-collect-all")), useUnmergedTree = true).assertExists()
+        rule.onNode(hasTestTag("farm-price-coin") and hasAnyAncestor(hasTestTag("farm-water-all")), useUnmergedTree = true).assertExists()
+        rule.onNodeWithTag("farm-all-short").assertDoesNotExist()
+        rule.onNodeWithTag("farm-water-all").assertIsEnabled().performClick()
+        rule.waitForIdle()
+        assertEquals(50 - water, stored().coins)
+        assertEquals(clock.time, stored().plots[1].wateredAt)
+        rule.onNodeWithTag("farm-collect-all").assertIsEnabled().performClick()
+        rule.waitForIdle()
+        assertEquals(50 - water - gather, stored().coins)
+        assertEquals(2, stored().count(Item.LETTUCE))
+    }
+
+    @Test
+    fun withoutCoinsTheBigButtonsRestWithAnExplanationAndOneByOneStaysFree() {
+        val t = clock.time
+        seed(FarmWorld(coins = 1, plots = listOf(Plot("lettuce", t - 10 * minute), Plot("carrot", t), Plot()), pens = listOf(Pen("chicken", t - 25 * minute))))
+        show()
+        rule.onNodeWithTag("farm-collect-all").assertIsNotEnabled()
+        rule.onNodeWithTag("farm-water-all").assertIsNotEnabled()
+        rule.onNodeWithTag("farm-all-short").assertExists()
+        rule.onNodeWithText("Tapping the beds and animals one by one is free", substring = true).assertExists()
+        // Nothing was charged or lost; a single bed still works for free.
+        assertEquals(1, stored().coins)
+        rule.onNodeWithTag("farm-plot-0").performClick()
+        rule.waitForIdle()
+        assertEquals(2, stored().count(Item.LETTUCE))
+        assertEquals(1, stored().coins)
     }
 
     @Test
@@ -200,7 +241,7 @@ class FarmUiTest {
         // The new-bed button: the coin picture and the number, the words for screen readers.
         rule.onNodeWithContentDescription("New bed (coins: $bed)").assertExists()
         rule.onNodeWithText("coins", substring = true).assertDoesNotExist()
-        rule.onAllNodesWithTag("farm-price-coin", useUnmergedTree = true).assertCountEquals(1)
+        rule.onAllNodesWithTag("farm-price-coin", useUnmergedTree = true).assertCountEquals(3)
         // The seed options of the sow dialog.
         rule.onNodeWithTag("farm-plot-1").performClick()
         rule.onNodeWithContentDescription("Lettuce · coins: 2 · 2 min").assertExists()
@@ -425,7 +466,7 @@ class FarmUiTest {
     @Test
     fun collectAllAndATapOnTheLakeBringTheNetsFish() {
         // Two catches waiting in the net, and the lake shows them.
-        seed(lakeFarm(stars = 15).copy(lake = Lake(FarmRules.BAITS, clock.time, net = clock.time - 45 * minute)))
+        seed(lakeFarm(stars = 15).copy(coins = 50, lake = Lake(FarmRules.BAITS, clock.time, net = clock.time - 45 * minute)))
         show()
         rule.onNodeWithTag("farm-collect-all").assertIsEnabled().performClick()
         rule.waitForIdle()
@@ -497,7 +538,7 @@ class FarmUiTest {
     @Test
     fun collectAllBringsWhatTheMillFinishedAndTheMillShowsItsSack() {
         val t = clock.time
-        seed(FarmWorld(coins = 0, stars = 6, mill = Mill(listOf(MillJob("cornmeal", t - 11 * minute), MillJob("flour", t - minute)))))
+        seed(FarmWorld(coins = 50, stars = 6, mill = Mill(listOf(MillJob("cornmeal", t - 11 * minute), MillJob("flour", t - minute)))))
         show()
         rule.onNodeWithContentDescription("Mill, Corn meal ready: 1").assertExists()
         rule.onNodeWithTag("farm-collect-all").assertIsEnabled().performClick()
