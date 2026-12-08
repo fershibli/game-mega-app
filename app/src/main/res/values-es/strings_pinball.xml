@@ -23,7 +23,7 @@
     <string name="pinball_new_best">¡Nuevo récord en este nivel!</string>
     <string name="pinball_final">Puntos: %1$d. Récord: %2$d.</string>
     <string name="pinball_launch">Lanzar</string>
-    <string name="pinball_double">Puntos ×2</string>
+    <string name="pinball_double">Puntos dobles</string>
     <string name="pinball_all_lanes">¡Los tres carriles encendidos! Puntos ×2 hasta perder esta bola.</string>
     <string name="pinball_all_targets">¡Las tres dianas derribadas! Premio +400.</string>
 </resources>

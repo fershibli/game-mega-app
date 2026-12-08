@@ -3,6 +3,7 @@ package io.github.fershibli.megagames.games.pinball
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -40,7 +41,7 @@ import io.github.fershibli.megagames.ui.art.PixelArt
 import io.github.fershibli.megagames.ui.art.drawFitted
 import io.github.fershibli.megagames.ui.art.pixelArt
 
-/** Everything the panel over the table tells. The previous record itself is not shown, only that it was passed. */
+/** Everything the panel over the table tells. The previous record itself is never shown, only that it was passed. */
 data class ScoreInfo(
     val score: Int,
     val balls: Int,
@@ -94,17 +95,33 @@ fun ScorePanel(info: ScoreInfo, modifier: Modifier = Modifier) {
     }
 }
 
+/**
+ * One line, no words: a star and the points, then the "×2" and trophy spots (kept free, so nothing
+ * moves when they appear) and a ball and the balls left. Each icon with its number is one node for a
+ * screen reader ("Points: 9 876 543", "Double points", "New best", "Balls left: 3"), read left to right.
+ */
 @Composable
 private fun PanelRows(info: ScoreInfo, line: Dp) {
-    Row(Modifier.fillMaxWidth().height(line), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(line))
-        FitText(stringResource(R.string.pinball_points, groupDigits(info.score)), Modifier.weight(1f))
-        TrophySlot(info.newBest, line)
-    }
-    Row(Modifier.fillMaxWidth().height(line), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(line))
-        FitText(stringResource(R.string.pinball_balls, info.balls), Modifier.weight(1f))
-        DoubleSlot(info.double, line)
+    val icon = line * 0.9f
+    val points = stringResource(R.string.pinball_points, groupDigits(info.score))
+    val balls = stringResource(R.string.pinball_balls, info.balls)
+    Row(Modifier.fillMaxWidth().height(line), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(
+            Modifier.weight(1f).testTag("pinball-points").clearAndSetSemantics { contentDescription = points },
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            PixelIcon(StarArt, icon)
+            FitText(groupDigits(info.score), Modifier.weight(1f), align = TextAlign.Start)
+        }
+        DoubleSlot(info.double, icon)
+        TrophySlot(info.newBest, icon)
+        Row(
+            Modifier.testTag("pinball-balls").clearAndSetSemantics { contentDescription = balls },
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            PixelIcon(BallArt, icon)
+            BasicText(info.balls.toString(), style = numberStyle, maxLines = 1)
+        }
     }
 }
 
@@ -115,7 +132,7 @@ private fun TrophySlot(show: Boolean, size: Dp) {
         if (show) {
             val description = stringResource(R.string.pinball_trophy)
             PixelIcon(
-                TrophyArt, size * 0.9f,
+                TrophyArt, size,
                 Modifier.testTag("pinball-trophy").semantics {
                     contentDescription = description
                     liveRegion = LiveRegionMode.Polite
@@ -160,4 +177,30 @@ private val TrophyArt = pixelArt(
     "....AAA....",
     "...AAAAA...",
     "...DDDDD...",
+)
+
+private val StarArt = pixelArt(
+    "Y=FFD54F D=E0A100",
+    "....Y....",
+    "....Y....",
+    "...YYY...",
+    "YYYYYYYYY",
+    ".YYYYYYY.",
+    "..YYYYY..",
+    "..YYYYY..",
+    ".YYY.YYY.",
+    ".YD...DY.",
+)
+
+private val BallArt = pixelArt(
+    "s=D5DBE3 w=FFFFFF d=7B8794",
+    "..sssss..",
+    ".swwsssd.",
+    "swwsssssd",
+    "swsssssdd",
+    "sssssssdd",
+    "sssssssdd",
+    "sssssdddd",
+    ".sddddddd",
+    "..ddddd..",
 )

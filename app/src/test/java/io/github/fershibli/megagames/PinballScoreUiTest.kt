@@ -11,6 +11,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -105,8 +106,9 @@ class PinballScoreUiTest {
         host = host(101, 100)
         waitForPoints(101)
         rule.onNodeWithTag("pinball-trophy").assertContentDescriptionEquals("New best")
-        // The record itself is not on the panel.
+        // The previous record itself is never on the panel.
         assertEquals(0, rule.onAllNodes(hasText("Best", substring = true)).fetchSemanticsNodes().size)
+        assertEquals(0, rule.onAllNodes(hasContentDescription("Best", substring = true)).fetchSemanticsNodes().size)
     }
 
     @Test
@@ -115,6 +117,15 @@ class PinballScoreUiTest {
         rule.onNodeWithTag("pinball-trophy")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
             .assertContentDescriptionEquals("New best")
+    }
+
+    @Test
+    fun everyIconWithItsNumberHasAFullDescription() {
+        rule.setContent { MegaGamesTheme(Settings()) { ScorePanel(ScoreInfo(9_876_543, 3, true, true), Modifier) } }
+        rule.onNodeWithTag("pinball-points").assertContentDescriptionEquals("Points: 9\u202f876\u202f543")
+        rule.onNodeWithTag("pinball-balls").assertContentDescriptionEquals("Balls left: 3")
+        rule.onNodeWithTag("pinball-double").assertContentDescriptionEquals("Double points")
+        rule.onNodeWithTag("pinball-trophy").assertContentDescriptionEquals("New best")
     }
 
     @Test
@@ -128,7 +139,7 @@ class PinballScoreUiTest {
     }
 
     private fun waitForPoints(score: Int) {
-        rule.waitUntil(10_000) { rule.onAllNodes(hasText("Points: ${groupDigits(score)}")).fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(10_000) { rule.onAllNodes(hasContentDescription("Points: ${groupDigits(score)}")).fetchSemanticsNodes().isNotEmpty() }
         rule.waitForIdle()
     }
 

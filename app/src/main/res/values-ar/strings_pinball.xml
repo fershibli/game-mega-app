@@ -23,7 +23,7 @@
     <string name="pinball_new_best">رقم قياسي جديد في هذا المستوى!</string>
     <string name="pinball_final">النقاط: %1$d. الأفضل: %2$d.</string>
     <string name="pinball_launch">أطلق</string>
-    <string name="pinball_double">النقاط ×2</string>
+    <string name="pinball_double">نقاط مضاعفة</string>
     <string name="pinball_all_lanes">المسارات الثلاثة مضاءة! النقاط ×2 حتى تسقط هذه الكرة.</string>
     <string name="pinball_all_targets">سقطت الأهداف الثلاثة! مكافأة ‎+400.</string>
 </resources>

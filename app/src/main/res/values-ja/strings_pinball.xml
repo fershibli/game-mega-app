@@ -23,7 +23,7 @@
     <string name="pinball_new_best">このレベルの新記録です！</string>
     <string name="pinball_final">点数：%1$d。最高：%2$d。</string>
     <string name="pinball_launch">発射</string>
-    <string name="pinball_double">得点 ×2</string>
+    <string name="pinball_double">得点2倍</string>
     <string name="pinball_all_lanes">3つのレーンが光りました！このボールが落ちるまで得点 ×2。</string>
     <string name="pinball_all_targets">3つのターゲットを全部たおしました！ボーナス +400。</string>
 </resources>

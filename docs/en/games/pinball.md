@@ -25,7 +25,7 @@ A gentle pinball table: the ball rolls slowly and there is time to see it coming
 
 The best score of each level is kept.
 
-The panel over the table only shows your points and the balls left, in two lines that never change size. Once you pass the best score kept for that level, a small trophy appears next to your points.
+The panel over the table is a single line that never changes size, even with a huge score: a star and your points, a small ×2 while points count double, a ball and the balls left. Once you pass the best score kept for that level, a small trophy appears next to your points; the best score itself is shown only when the game ends.
 
 ## Levels
 | Level | Balls | Speed | Ball saver |

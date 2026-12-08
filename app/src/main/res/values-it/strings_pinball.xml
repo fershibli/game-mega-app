@@ -23,7 +23,7 @@
     <string name="pinball_new_best">Nuovo record per questo livello!</string>
     <string name="pinball_final">Punti: %1$d. Record: %2$d.</string>
     <string name="pinball_launch">Lancia</string>
-    <string name="pinball_double">Punti ×2</string>
+    <string name="pinball_double">Punti doppi</string>
     <string name="pinball_all_lanes">Tutte e tre le corsie accese! Punti ×2 finché non perdi questa pallina.</string>
     <string name="pinball_all_targets">Tutti e tre i bersagli abbattuti! Bonus +400.</string>
 </resources>
