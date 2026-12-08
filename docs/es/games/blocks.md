@@ -17,7 +17,9 @@ Un puzle tranquilo, sin reloj y sin nada que caiga. Debajo del tablero tienes tr
 - **Fácil:** tablero de 9 × 9, piezas casi siempre pequeñas y un botón **Girar pieza** para girar la pieza elegida.
 - **Medio:** tablero de 10 × 10 y una mezcla de piezas pequeñas y grandes, ahora también con piezas en T, S y Z.
 - **Difícil:** tablero de 10 × 10, sin ayuda al repartir, más piezas grandes (líneas de cinco, esquinas grandes, cruces), piezas en T, S y Z y ganchos largos.
-- **Muy difícil:** tablero de 10 × 10 con todas las piezas: escaleras, ganchos, el rectángulo de 2 × 3, el cuadrado grande de 3 × 3 y piezas diagonales cuyos bloques solo se tocan por las esquinas. Cerca de la mitad de las rondas trae piezas elegidas para estorbar: piezas que caben en pocos sitios y no completan una línea enseguida. Las tres piezas de una ronda siempre se pueden colocar, en algún orden.
+- **Muy difícil:** tablero de 12 × 12 con todas las piezas: escaleras, ganchos, el rectángulo de 2 × 3, el cuadrado grande de 3 × 3 y piezas diagonales cuyos bloques solo se tocan por las esquinas. Cerca de la mitad de las rondas trae piezas elegidas para estorbar: piezas que caben en pocos sitios y no completan una línea enseguida. Las tres piezas de una ronda siempre se pueden colocar, en algún orden.
+
+La partida empieza con las piezas más fáciles, y las más difíciles se suman poco a poco: desde la 10.ª ronda, la línea de cinco, las esquinas y las piezas en T, S y Z; desde la 20.ª, la cruz, la copa, los ganchos y las líneas con saliente; desde la 30.ª, el rectángulo, las escaleras, la T grande, la Z grande, la cruz torcida y la diagonal corta; y desde la 50.ª, el cuadrado grande, la diagonal larga y, por último, la X diagonal. En Muy difícil se suman el doble de rápido, en las rondas 5.ª, 10.ª, 15.ª y 20.ª. Cada nivel solo reparte sus propias piezas.
 
 ## Consejos
 - Deja libre el centro del tablero: las piezas grandes necesitan espacio.
