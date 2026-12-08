@@ -35,8 +35,8 @@ class BlocksTest {
         for (a in Blocks.SHAPES.indices) for (b in a + 1 until Blocks.SHAPES.size) {
             assertTrue("shapes $a and $b repeat", (0..3).none { key(a, 0) == key(b, it) })
         }
-        // Easy deals smaller pieces than Hard on average.
-        fun average(d: Difficulty) = (1L..200L).flatMap { Blocks.newGame(d, it).tray.filterNotNull() }.map { Blocks.cells(it).size / 2 }.average()
+        // Easy deals smaller pieces than Hard on average, once every group is open.
+        fun average(d: Difficulty) = (1L..200L).flatMap { dealAt(d, it, round = 60).tray.filterNotNull() }.map { Blocks.cells(it).size / 2 }.average()
         assertTrue(average(Difficulty.EASY) + 0.7 < average(Difficulty.HARD))
     }
 
@@ -157,9 +157,15 @@ class BlocksTest {
         assertEquals(a, AppJson.decodeFromString(BlocksState.serializer(), json))
     }
 
+    /** The tray dealt after round [round] on [d]: the single block of the last tray is placed in a corner. */
+    private fun dealAt(d: Difficulty, seed: Long, round: Int?): BlocksState {
+        val s = BlocksState(10, d, List(100) { 0 }, listOf(single, null, null), seed = seed, round = round)
+        return Blocks.place(s, 0, 9, 9)!!
+    }
+
     @Test
     fun eachLevelDealsItsOwnPieces() {
-        fun shapes(d: Difficulty) = (1L..400L).flatMap { Blocks.newGame(d, it).tray.filterNotNull() }.map { it.shape }.toSet()
+        fun shapes(d: Difficulty) = (1L..400L).flatMap { dealAt(d, it, round = 60).tray.filterNotNull() }.map { it.shape }.toSet()
         val awkward = setOf(17, 18, 19, 20, 21, 22, 23, 24, 27, 28, 29, 30, 31) // rectangle, big square, diagonals, pentominoes
         // Very hard deals every piece.
         assertEquals(Blocks.SHAPES.indices.toSet(), shapes(Difficulty.VERY_HARD))
@@ -172,6 +178,76 @@ class BlocksTest {
         assertTrue(hard.containsAll(shapes(Difficulty.MEDIUM)))
         assertTrue(shapes(Difficulty.EASY).none { it in awkward })
         assertEquals(10, Blocks.newGame(Difficulty.VERY_HARD, 1).size)
+    }
+
+    @Test
+    fun piecesComeInGroupsFromTheFriendliestToTheDiagonalCross() {
+        // Every shape is in exactly one group, and the diagonal cross is in the last one.
+        assertEquals(Blocks.SHAPES.indices.toList(), Blocks.GROUPS.flatten().sorted())
+        assertTrue(28 in Blocks.GROUPS.last())
+        // The first group is small, friendly pieces every level deals; the second adds bigger ones,
+        // the later groups awkward ones (diagonals, stairs) and the last has the biggest pieces.
+        assertTrue(Blocks.GROUPS.first().all { Blocks.cells(BlocksPiece(it, 0, 0)).size / 2 <= 4 })
+        for (d in Difficulty.entries) assertTrue(d.name, Blocks.weights(d, 1).sum() > 0)
+        fun blocks(group: List<Int>) = group.map { Blocks.cells(BlocksPiece(it, 0, 0)).size / 2 }.average()
+        val averages = Blocks.GROUPS.map { blocks(it) }
+        assertTrue("$averages", averages[1] > averages[0])
+        assertTrue("$averages", averages.last() == averages.max())
+        assertTrue(listOf(19, 20, 22, 28).all { it in Blocks.GROUPS[3] + Blocks.GROUPS[4] }) // diagonals and stairs come late
+    }
+
+    @Test
+    fun groupsOpenAsTheRoundsGoBy() {
+        assertEquals(listOf(1, 10, 20, 30, 50), Blocks.unlockRounds(Difficulty.HARD))
+        assertEquals(listOf(1, 5, 10, 15, 20), Blocks.unlockRounds(Difficulty.VERY_HARD))
+        assertEquals(1, Blocks.groupsOpen(Difficulty.MEDIUM, 1))
+        assertEquals(1, Blocks.groupsOpen(Difficulty.MEDIUM, 9))
+        assertEquals(2, Blocks.groupsOpen(Difficulty.MEDIUM, 10))
+        assertEquals(4, Blocks.groupsOpen(Difficulty.MEDIUM, 49))
+        assertEquals(5, Blocks.groupsOpen(Difficulty.MEDIUM, 50))
+        assertEquals(5, Blocks.groupsOpen(Difficulty.VERY_HARD, 20))
+        assertEquals(5, Blocks.groupsOpen(Difficulty.HARD, null)) // a save from before rounds
+        // A new game starts at round 1 and deals only the first group.
+        for (d in Difficulty.entries) for (seed in 1L..100L) {
+            val s = Blocks.newGame(d, seed)
+            assertEquals(1, s.round)
+            assertTrue(s.tray.filterNotNull().all { it.shape in Blocks.GROUPS[0] })
+        }
+        // Each new tray is the next round, and deals only the groups open at it.
+        val next = dealAt(Difficulty.VERY_HARD, 3, round = 4)
+        assertEquals(5, next.round)
+        for (d in Difficulty.entries) for (round in listOf(1, 9, 19, 29, 49)) {
+            val open = Blocks.GROUPS.take(Blocks.groupsOpen(d, round + 1)).flatten()
+            val dealt = (1L..150L).flatMap { dealAt(d, it, round).tray.filterNotNull() }.map { it.shape }
+            assertTrue("$d after round $round", dealt.all { it in open })
+        }
+        // The diagonal cross only comes in the last group: round 50, or 20 on Very hard.
+        fun dealsCross(round: Int) = (1L..300L).any { seed -> dealAt(Difficulty.VERY_HARD, seed, round).tray.any { it?.shape == 28 } }
+        assertFalse(dealsCross(18))
+        assertTrue(dealsCross(19))
+    }
+
+    @Test
+    fun theFirstRoundsAreGentlerThanTheLaterOnes() {
+        // Played by the hint, a game gets through more trays than the opening one on every level,
+        // and the pieces it is dealt grow as it goes.
+        for (d in Difficulty.entries) {
+            var s = Blocks.newGame(d, 11)
+            val sizes = mutableMapOf<Int, MutableList<Int>>()
+            var moves = 0
+            while (!s.over && moves < 600) {
+                val move = Blocks.bestMove(s) ?: break
+                s = Blocks.place(s, move.slot, move.row, move.col)!!
+                moves++
+                if (s.tray.count { it != null } == 3) {
+                    sizes.getOrPut(Blocks.groupsOpen(d, s.round)) { mutableListOf() } += s.tray.filterNotNull().map { Blocks.cells(it).size / 2 }
+                }
+            }
+            assertTrue("$d reached round ${s.round}", s.round!! >= 10)
+            val first = sizes.getValue(1).average()
+            val later = sizes.filterKeys { it > 1 }.values.flatten().average()
+            assertTrue("$d: $first then $later", later > first)
+        }
     }
 
     /** Places a single block in the bottom right corner, so a new tray is dealt on [board]. */
@@ -296,6 +372,7 @@ class BlocksTest {
         assertEquals(listOf(BlocksPiece(0, 0, 2), null, BlocksPiece(4, 1, 5)), st.tray)
         assertEquals(0, st.combo)
         assertEquals(0, st.sinceClear)
+        assertNull(st.round) // no rounds: it keeps every piece of its level
         assertFalse(st.over)
         // The game goes on: the single block clears row 0 (no combo bonus on the first clear).
         val cleared = Blocks.place(st, 0, 0, 9)!!
@@ -307,6 +384,7 @@ class BlocksTest {
         assertEquals(3, next.tray.filterNotNull().size)
         assertTrue(next.tray.filterNotNull().all { it.shape in Blocks.SHAPES.indices })
         assertTrue(next.dealt > st.dealt)
+        assertNull(next.round)
         // Saved again, it reads back the same.
         assertEquals(next, AppJson.decodeFromString(BlocksState.serializer(), AppJson.encodeToString(BlocksState.serializer(), next)))
     }
