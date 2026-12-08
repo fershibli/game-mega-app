@@ -271,6 +271,28 @@ class ScreenshotTest {
         seedFarm(full = true, stars = 16, mill = workingMill(), lake = lakeWithNet())
         gameShot("game_farm_high_contrast", GameId.FARM, settings = Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST))
     }
+    /** The big buttons with their prices (the bigger the farm, the dearer), in light, dark and the largest text. */
+    @Test fun farmPaidPt() {
+        seedFarm(full = true)
+        gameShot("game_farm_paid_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    }
+    @Test fun farmPaidDarkPt() {
+        seedFarm(full = true)
+        gameShot("game_farm_paid_dark_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    }
+    @Test fun farmPaidBigTextPt() {
+        seedFarm(full = true)
+        gameShot("game_farm_paid_big_text_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+    }
+    /** Not enough coins: the buttons rest and a line says one by one is free. */
+    @Test fun farmPaidShortPt() {
+        seedFarm(full = true, coins = 3)
+        gameShot("game_farm_paid_short_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    }
+    @Test fun farmPaidShortBigTextPt() {
+        seedFarm(full = true, coins = 3)
+        gameShot("game_farm_paid_short_big_text_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+    }
     @Test fun farmNewBedPt() {
         seedFarm()
         gameShot("game_farm_new_bed_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
