@@ -46,7 +46,7 @@ class FarmInfoCardUiTest {
         WorldStore(RuntimeEnvironment.getApplication()).run {
             save(
                 FARM_WORLD_KEY, FarmWorld.serializer(),
-                FarmWorld(plots = List(FarmRules.START_PLOTS) { if (it < 2) Plot("tomato", t - minute) else Plot() }, pens = listOf(Pen("cow", t - minute))),
+                FarmWorld(plots = List(FarmRules.START_PLOTS) { if (it < 2) Plot("tomato", t - minute) else Plot() }, pens = listOf(Pen("cow", t - minute)), version = FarmRules.SAVE_VERSION),
             )
             flush()
         }

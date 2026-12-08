@@ -531,7 +531,7 @@ class ScreenshotTest {
         ) else emptyList()
         val fond = pens.map { it.copy(adopted = now - 5 * m, pats = pats, lastPat = now - 10 * m) }
         val world = io.github.fershibli.megagames.games.farm.FarmRules.fillOrders(
-            io.github.fershibli.megagames.games.farm.FarmWorld(coins = coins, stars = stars, plots = if (full) first + more else first, pens = fond, barn = barn, orderSerial = 11, mill = mill, lake = lake),
+            io.github.fershibli.megagames.games.farm.FarmWorld(coins = coins, stars = stars, plots = if (full) first + more else first, pens = fond, barn = barn, orderSerial = 11, mill = mill, lake = lake, version = io.github.fershibli.megagames.games.farm.FarmRules.SAVE_VERSION),
         )
         WorldStore(RuntimeEnvironment.getApplication()).run {
             save(io.github.fershibli.megagames.games.farm.FARM_WORLD_KEY, io.github.fershibli.megagames.games.farm.FarmWorld.serializer(), world)

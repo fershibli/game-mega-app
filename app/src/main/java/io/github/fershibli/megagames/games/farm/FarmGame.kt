@@ -145,7 +145,11 @@ fun FarmGame(host: GameHost) {
     val clock = LocalFarmClock.current
     var world by remember(host) {
         store.flush()
-        mutableStateOf(FarmRules.adoptUnknown(FarmRules.rescue(FarmRules.fillOrders(store.load(FARM_WORLD_KEY, FarmWorld.serializer()) ?: FarmRules.newFarm())), clock.now()))
+        // An older save is brought up to date first (never thrown away) and kept so at once.
+        val loaded = store.load(FARM_WORLD_KEY, FarmWorld.serializer())
+        val saved = loaded?.let { FarmRules.migrate(it, clock.now()) }
+        if (saved != null && saved != loaded) store.save(FARM_WORLD_KEY, FarmWorld.serializer(), saved)
+        mutableStateOf(FarmRules.adoptUnknown(FarmRules.rescue(FarmRules.fillOrders(saved ?: FarmRules.newFarm())), clock.now()))
     }
     // Every change applies to the latest farm, so quick taps in a row all count.
     val change: ((FarmWorld) -> FarmWorld) -> Unit = { f ->
@@ -183,7 +187,7 @@ fun FarmGame(host: GameHost) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (tab) {
                 Tab.FARM -> SceneTab(w, now, time, p, change, say)
-                Tab.ORDERS -> OrdersTab(w, p, change, say)
+                Tab.ORDERS -> OrdersTab(w, now, time, p, change, say)
                 Tab.BARN -> BarnTab(w, p, change)
                 Tab.ACHIEVEMENTS -> AchievementsTab(w, p)
             }
@@ -922,9 +926,11 @@ private fun ItemIcon(item: Item, p: Palette) {
 }
 
 @Composable
-private fun OrdersTab(w: FarmWorld, p: Palette, change: ((FarmWorld) -> FarmWorld) -> Unit, say: (String?) -> Unit) {
+private fun OrdersTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, change: ((FarmWorld) -> FarmWorld) -> Unit, say: (String?) -> Unit) {
     val scroll = rememberScrollState()
     Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        // Special orders first: they are few, stay until delivered and are not part of the usual three.
+        w.specials.forEachIndexed { i, order -> SpecialOrderCard(i, order, w, now, time, p, change, say) }
         w.orders.forEachIndexed { i, order ->
             val ok = FarmRules.canDeliver(w, order)
             val delivered = stringResource(R.string.farm_delivered, order.coins)
@@ -948,6 +954,46 @@ private fun OrdersTab(w: FarmWorld, p: Palette, change: ((FarmWorld) -> FarmWorl
                 }
             }
         }
+    }
+}
+
+/**
+ * A special order for animals the farm already has (made when an old farm was brought up to date).
+ * Its card has another colour and a label, so colour is never the only sign; there is no
+ * "another order", and delivering it leaves the animals on the farm.
+ */
+@Composable
+private fun SpecialOrderCard(
+    index: Int, order: SpecialOrder, w: FarmWorld, now: Long, time: () -> Long, p: Palette,
+    change: ((FarmWorld) -> FarmWorld) -> Unit, say: (String?) -> Unit,
+) {
+    val ok = FarmRules.canDeliver(w, order, now)
+    val delivered = stringResource(R.string.farm_special_delivered, order.coins)
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        Modifier.fillMaxWidth().testTag("farm-special-$index").clip(shape).background(p.highlight)
+            .border(BorderStroke(if (p.strongOutlines) 3.dp else 2.dp, p.outline), shape).padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            stringResource(R.string.farm_special_label), Modifier.testTag("farm-special-label-$index"),
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = p.text,
+        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            val art = FarmSprites.animals.getValue(order.kind)[0].adaptedTo(p)
+            Canvas(Modifier.size(48.dp)) { drawFitted(art) }
+            Spacer(Modifier.width(10.dp))
+            Text(
+                stringResource(R.string.farm_special_need, stringResource(order.kind.label), order.count, order.hearts, FarmRules.MAX_HEARTS),
+                style = MaterialTheme.typography.titleMedium, color = p.text,
+            )
+        }
+        Text(stringResource(R.string.farm_special_note), style = MaterialTheme.typography.bodyLarge, color = p.text)
+        PricedText(stringResource(R.string.farm_order_reward_shown, price("+${order.coins}")), stringResource(R.string.farm_order_reward, order.coins), MaterialTheme.typography.titleMedium, p.text)
+        BigButton(
+            stringResource(R.string.farm_deliver), { change { FarmRules.deliverSpecial(it, index, time()) }; say(delivered) },
+            Modifier.fillMaxWidth().testTag("farm-deliver-special-$index"), enabled = ok, compact = true,
+        )
     }
 }
 
@@ -1001,6 +1047,8 @@ private fun AchievementRow(a: Achievement, w: FarmWorld, p: Palette) {
     val missingBuilding = FarmRules.buildingMissing(w, a)
     // Never only a colour: the state is also said in words.
     val status = when {
+        // Built on an older farm before the stars it now needs: it stays, and says so.
+        open && FarmRules.starsMissing(w, a) > 0 -> stringResource(R.string.farm_achievement_already)
         open -> stringResource(R.string.farm_achievement_unlocked)
         FarmRules.starsMissing(w, a) > 0 -> stringResource(R.string.farm_build_stars, FarmRules.starsMissing(w, a))
         missingBuilding == Building.MILL -> stringResource(R.string.farm_achievement_needs_mill)

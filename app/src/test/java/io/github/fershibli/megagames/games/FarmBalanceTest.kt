@@ -1,0 +1,134 @@
+package io.github.fershibli.megagames.games
+
+import io.github.fershibli.megagames.games.farm.Animal
+import io.github.fershibli.megagames.games.farm.Building
+import io.github.fershibli.megagames.games.farm.Crop
+import io.github.fershibli.megagames.games.farm.FarmRules
+import io.github.fershibli.megagames.games.farm.FarmWorld
+import io.github.fershibli.megagames.games.farm.Fish
+import io.github.fershibli.megagames.games.farm.Item
+import io.github.fershibli.megagames.games.farm.Recipe
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import kotlin.random.Random
+
+/**
+ * Balance of the farm's progression: a simple player who keeps filling orders (sowing what they ask
+ * for, collecting, grinding, fishing, buying animals and buildings as they open) must reach every
+ * achievement, and the time it takes is printed so the table can be reviewed.
+ */
+class FarmBalanceTest {
+    private val t0 = 1_800_000_000_000L
+    private val min = 60_000L
+    private val day = 24 * 60 * min
+
+    /**
+     * How a player visits the farm: every [everyMinutes], only between [fromHour] and [toHour]
+     * (a day of 24 hours starting at t0).
+     */
+    private class Habit(val everyMinutes: Int, val fromHour: Int, val toHour: Int)
+
+    /** Steady play: a look every 2 minutes, all day long. The fastest anyone can go. */
+    private val steady = Habit(2, 0, 24)
+
+    /** Relaxed play: a look every hour, from 8 in the morning to 10 at night. */
+    private val relaxed = Habit(60, 8, 22)
+
+    /** Plays until every achievement is open or [days] pass; returns the minute each achievement opened. */
+    private fun play(habit: Habit, days: Int): Map<String, Long> {
+        val random = Random(7)
+        var w = FarmRules.newFarm()
+        val opened = LinkedHashMap<String, Long>()
+        val all = FarmRules.achievements()
+        var t = t0
+        while (t < t0 + days * day && opened.size < all.size) {
+            val hour = ((t - t0) % day) / (60 * min)
+            if (hour >= habit.fromHour && hour < habit.toHour) w = visit(w, t, random)
+            all.filter { it.key !in opened && FarmRules.isUnlocked(w, it) }.forEach { opened[it.key] = (t - t0) / min }
+            t += habit.everyMinutes * min
+        }
+        return opened
+    }
+
+    /** One visit: collect, deliver, sell the rest, then sow, grind, fish and buy for what is asked. */
+    private fun visit(start: FarmWorld, now: Long, random: Random): FarmWorld {
+        var w = FarmRules.gatherAll(start, now).first
+        while (true) {
+            val i = w.orders.indexOfFirst { FarmRules.canDeliver(w, it) }
+            if (i < 0) break
+            w = FarmRules.deliver(w, i)
+        }
+        // What the orders still need, by item.
+        val need = HashMap<Item, Int>()
+        w.orders.forEach { o -> o.items.forEach { (k, n) -> Item.fromKey(k)?.let { need[it] = (need[it] ?: 0) + n } } }
+        // The mill's products need their grain first.
+        Recipe.entries.forEach { r ->
+            val queued = w.mill?.jobs?.count { it.kind == r } ?: 0
+            val missing = (need[r.output] ?: 0) - w.count(r.output) - queued
+            if (missing > 0) need[r.input] = (need[r.input] ?: 0) + missing * r.amount
+        }
+        // Whatever no order wants goes to the market (the grain for the mill stays).
+        Item.entries.forEach { item ->
+            val extra = w.count(item) - (need[item] ?: 0)
+            if (extra > 0) w = FarmRules.sell(w, item, extra)
+        }
+        Recipe.entries.forEach { r ->
+            val queued = w.mill?.jobs?.count { it.kind == r } ?: 0
+            repeat(((need[r.output] ?: 0) - w.count(r.output) - queued).coerceAtLeast(0)) { w = FarmRules.grind(w, r, now) }
+        }
+        // Fish: cast and pull as soon as it bites.
+        while (Fish.entries.any { w.count(it.item) < (need[it.item] ?: 0) } && FarmRules.canCast(w, now)) {
+            val (cast, c) = FarmRules.cast(w, now, random) ?: break
+            w = FarmRules.pull(cast, c, c.biteAt).first
+        }
+        // Sow: first what the orders need (counting what already grows), then the best crop for coins.
+        w.plots.indices.forEach { i ->
+            if (w.plots[i].sown != null) return@forEach
+            val growing = w.plots.mapNotNull { it.sown }.groupingBy { it.item }.eachCount()
+            val open = FarmRules.unlocked(w).filter { it.seedCost <= w.coins }
+            val wanted = open.filter { (need[it.item] ?: 0) - w.count(it.item) - (growing[it.item] ?: 0) * FarmRules.YIELD > 0 }
+            val crop = wanted.maxByOrNull { it.item.price } ?: open.maxByOrNull { (it.item.price * FarmRules.YIELD - it.seedCost).toDouble() / it.minutes }
+            if (crop != null) w = FarmRules.plant(w, i, crop, now)
+        }
+        w = FarmRules.waterAll(w, now)
+        // Build and grow the farm with what is left, keeping a little for seeds.
+        Building.entries.forEach { if (FarmRules.canBuild(w, it)) w = FarmRules.build(w, it, now) }
+        val nextBuilding = Building.entries.firstOrNull { !FarmRules.isBuilt(w, it) && it.cost > 0 }
+        val saving = if (nextBuilding != null && w.stars >= nextBuilding.stars - 3) nextBuilding.cost else 0
+        val kind = Animal.entries.filter { it.stars <= w.stars }.minByOrNull { a -> w.pens.count { it.kind == a } * 10 - a.ordinal }
+        if (kind != null && w.pens.size < FarmRules.MAX_PENS && w.coins >= kind.cost + 30 + saving) w = FarmRules.buyAnimal(w, kind, now)
+        if (FarmRules.canBuyPlot(w) && w.coins >= FarmRules.plotCost(w) + 30 + saving) w = FarmRules.buyPlot(w)
+        return w
+    }
+
+    private fun report(name: String, opened: Map<String, Long>) {
+        println("Farm balance, $name:")
+        FarmRules.achievements().forEach { a ->
+            val m = opened[a.key]
+            println("  ${a.key.padEnd(18)} ${a.stars.toString().padStart(3)} stars  " + (m?.let { "%.1f h (day %d)".format(it / 60.0, it / (24 * 60) + 1) } ?: "never"))
+        }
+    }
+
+    @Test
+    fun steadyPlayReachesEveryAchievement() {
+        val opened = play(steady, 60)
+        report("a look every 2 minutes", opened)
+        assertEquals(FarmRules.achievements().map { it.key }.toSet(), opened.keys)
+        // Much longer than the first table (about an hour of steady play for all of it).
+        assertTrue("${opened["building-net"]} min", opened.getValue("building-net") >= 10 * 60)
+        // Each achievement comes after the one before it.
+        val times = FarmRules.achievements().map { opened.getValue(it.key) }
+        assertEquals(times, times.sorted())
+    }
+
+    @Test
+    fun relaxedPlayReachesEveryAchievementToo() {
+        val opened = play(relaxed, 120)
+        report("a look every hour from 8 to 22", opened)
+        assertEquals(FarmRules.achievements().map { it.key }.toSet(), opened.keys)
+        // Several days, not one afternoon.
+        assertTrue("${opened["building-net"]} min", opened.getValue("building-net") >= 3 * 24 * 60)
+        assertEquals(0, Crop.LETTUCE.stars)
+    }
+}
