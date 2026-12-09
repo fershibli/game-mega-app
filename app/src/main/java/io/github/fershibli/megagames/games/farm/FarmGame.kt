@@ -415,7 +415,8 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
                 val minTargetPx = with(density) { BUILDING_TARGET.toPx() }
                 val house = FarmMap.touchTarget(FarmMap.houseBounds(grid), minTargetPx)
                 val barn = FarmMap.touchTarget(FarmMap.barnBounds(grid), minTargetPx)
-                val truck = FarmMap.touchTarget(FarmMap.ordersBounds(grid), minTargetPx)
+                val truck = FarmMap.touchTarget(FarmMap.truckBounds(grid), minTargetPx)
+                val mailbox = FarmMap.touchTarget(FarmMap.mailboxBounds(grid), minTargetPx)
                 val description = stringResource(R.string.farm_scene, w.plots.size, w.pens.size)
                 Canvas(
                     Modifier
@@ -428,7 +429,7 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
                                 if (w.lake != null && FarmMap.lakeBounds(grid, columns).contains(pos)) return@detectTapGestures onLake()
                                 if (house.contains(pos)) return@detectTapGestures onOpen(Tab.ACHIEVEMENTS)
                                 if (barn.contains(pos)) return@detectTapGestures onOpen(Tab.BARN)
-                                if (truck.contains(pos)) return@detectTapGestures onOpen(Tab.ORDERS)
+                                if (truck.contains(pos) || mailbox.contains(pos)) return@detectTapGestures onOpen(Tab.ORDERS)
                                 val hit = FarmMap.hit(grid, pos, w.plots.size, w.pens.size) ?: return@detectTapGestures
                                 if (hit.first) onPlot(hit.second) else onPen(hit.second)
                             }
@@ -463,6 +464,7 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
                     Spot("farm-house", house, houseLabel, Tab.ACHIEVEMENTS),
                     Spot("farm-barn", barn, barnLabel, Tab.BARN),
                     Spot("farm-orders-truck", truck, truckLabel, Tab.ORDERS),
+                    Spot("farm-orders-mailbox", mailbox, truckLabel, Tab.ORDERS),
                 )) {
                     Box(
                         Modifier

@@ -771,7 +771,7 @@ class FarmTest {
     }
 
     @Test
-    fun theTruckAndTheMailboxStandBesideTheHouseClearOfEverythingAtAnyFarmSize() {
+    fun theTruckAndTheMailboxStandRightOfTheHouseClearOfEverythingAtAnyFarmSize() {
         for ((w, h) in listOf(800f to 1200f, 400f to 700f)) {
             for ((plots, pens) in listOf(FarmRules.START_PLOTS to 0, FarmRules.START_PLOTS to 3, FarmRules.MAX_PLOTS to FarmRules.MAX_PENS)) {
                 val columns = FarmMap.columns(plots, pens)
@@ -779,23 +779,22 @@ class FarmTest {
                 val px = farmPixel(grid)
                 val truck = FarmMap.truckBounds(grid)
                 val mailbox = FarmMap.mailboxBounds(grid)
-                val orders = FarmMap.ordersBounds(grid)
                 val house = FarmMap.houseBounds(grid)
-                // On the screen, to the left of the house and close to it, the mailbox right next to the truck.
-                assertTrue("$orders", orders.left >= 0f && orders.top >= 0f && orders.right <= w && orders.bottom <= h)
-                assertTrue("$truck $house", truck.center.x < house.left && house.left - mailbox.right < grid.tileW)
-                assertTrue("$mailbox $truck", mailbox.left >= truck.right && mailbox.left - truck.right <= 2 * px)
+                // On the screen, right of the house and close to it, level with or below it (towards the viewer), the mailbox in front of the truck.
+                for (r in listOf(truck, mailbox)) assertTrue("$r", r.left >= 0f && r.top >= 0f && r.right <= w && r.bottom <= h)
+                assertTrue("$truck $house", truck.left >= house.right && truck.left - house.right <= grid.tileW && truck.bottom >= house.bottom)
+                assertTrue("$mailbox $truck", mailbox.top >= truck.bottom && mailbox.top - truck.bottom <= 2 * px && mailbox.right <= truck.right)
                 val scenery = mutableListOf(house, FarmMap.barnBounds(grid), FarmMap.millBounds(grid), FarmMap.lakeBounds(grid, columns))
                 // Every bed with its tallest crop and sparkle, every animal with its bubble, the trees and the bushes.
                 for ((c, r) in FarmMap.plots.take(plots)) {
                     val f = grid.center(c, r)
-                    scenery += Rect(f.x - px * 7, f.y - px * 20, f.x + px * 7, f.y + px * 5)
+                    scenery += Rect(f.x - px * 6, f.y - px * 20, f.x + px * 10, f.y + px * 5)
                 }
                 for ((c, r) in FarmMap.pens.take(pens)) {
                     val f = grid.center(c, r)
                     scenery += Rect(f.x - px * 8, f.y - px * 34, f.x + px * 8, f.y + px * 3)
                 }
-                for ((c, r) in listOf(3 to 0, 6 to 0, 0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }) {
+                for ((c, r) in listOf(0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }) {
                     val f = grid.center(c, r)
                     scenery += Rect(f.x - px * 6, f.y - px * 12, f.x + px * 6, f.y)
                 }

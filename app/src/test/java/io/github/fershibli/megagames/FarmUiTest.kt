@@ -729,6 +729,15 @@ class FarmUiTest {
     }
 
     @Test
+    fun tappingTheMailboxAlsoOpensTheOrders() {
+        show()
+        rule.onNodeWithTag("farm-orders-mailbox").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-order-0").assertExists()
+        rule.onNodeWithTag("farm-scene").assertDoesNotExist()
+    }
+
+    @Test
     fun theBuildingsAreAtLeast48DpToTouchAndATapOnTheirPictureReachesThem() {
         seed(FarmWorld(coins = 0, barn = mapOf("egg" to 2)))
         show()
