@@ -2,6 +2,7 @@ package io.github.fershibli.megagames
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.captureToImage
@@ -110,8 +111,12 @@ class FarmSpecialOrderUiTest {
         rule.onNodeWithTag("farm-special-1").assertExists()
         rule.onNodeWithTag("farm-special-2").assertDoesNotExist()
         rule.onAllNodesWithText("Special order").assertCountEquals(2)
-        rule.onNodeWithText("Chicken: 2 · Affection: 1/5").assertExists()
-        rule.onNodeWithText("Cow: 1 · Affection: 2/5").assertExists()
+        rule.onNodeWithText("Chicken: 2").assertExists()
+        rule.onNodeWithText("Cow: 1").assertExists()
+        // The hearts are pictures (earned in colour, the rest in grey), read out in words.
+        rule.onNodeWithTag("farm-special-hearts-0").assertContentDescriptionEquals("Affection: 1 of 5")
+        rule.onNodeWithTag("farm-special-hearts-1").assertContentDescriptionEquals("Affection: 2 of 5")
+        rule.onNode(hasText("Affection", substring = true) and hasAnyAncestor(hasTestTag("farm-special-0"))).assertDoesNotExist()
         rule.onNodeWithTag("farm-order-${FarmRules.ORDERS - 1}").performScrollTo().assertExists()
         // The old order is gone, and the special cards have no "Another order".
         rule.onNodeWithText("Pumpkin: 0 of 9").assertDoesNotExist()

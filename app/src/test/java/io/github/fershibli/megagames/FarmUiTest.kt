@@ -587,7 +587,7 @@ class FarmUiTest {
         rule.onNodeWithTag("farm-pen-0").performClick()
         rule.waitForIdle()
         rule.mainClock.advanceTimeBy(100)
-        rule.onNodeWithTag("farm-hearts").assertContentDescriptionEquals("Affection: 1/5")
+        rule.onNodeWithTag("farm-hearts").assertContentDescriptionEquals("Affection: 1 of 5")
         rule.mainClock.autoAdvance = true
         rule.waitForIdle()
         // The tap collected the eggs as before, and the pat was kept.
@@ -620,7 +620,7 @@ class FarmUiTest {
         rule.onNodeWithTag("farm-pen-0").performClick()
         rule.waitForIdle()
         rule.mainClock.advanceTimeBy(100)
-        rule.onNodeWithTag("farm-hearts").assertContentDescriptionEquals("Affection: 4/5")
+        rule.onNodeWithTag("farm-hearts").assertContentDescriptionEquals("Affection: 4 of 5")
     }
 
     @Test
@@ -628,7 +628,7 @@ class FarmUiTest {
         val t = clock.time
         seed(FarmWorld(coins = 0, pens = listOf(Pen("cow", t, adopted = t, pats = FarmRules.POINTS_PER_HEART))))
         show()
-        rule.onNodeWithTag("farm-pen-0").assertContentDescriptionEquals("Cow, 30 min, Affection: 2/5")
+        rule.onNodeWithTag("farm-pen-0").assertContentDescriptionEquals("Cow, 30 min, Affection: 2 of 5")
     }
 
     @Test

@@ -63,6 +63,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
@@ -187,13 +188,13 @@ fun FarmGame(host: GameHost) {
         FarmTabs(tab) { tab = it; say(null) }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (tab) {
-                Tab.FARM -> SceneTab(w, now, time, p, change, say)
+                Tab.FARM -> SceneTab(w, now, time, p, change, say) { text, hearts -> message = FarmNote(text, hearts) }
                 Tab.ORDERS -> OrdersTab(w, now, time, p, change, say)
                 Tab.BARN -> BarnTab(w, p, change)
                 Tab.ACHIEVEMENTS -> AchievementsTab(w, p)
             }
             // Over the content, not in the layout: nothing below it moves, and taps outside it pass through.
-            message?.let { InfoCard(it.text, p, Modifier.align(Alignment.TopCenter).padding(top = NOTE_TOP, start = 12.dp, end = 12.dp)) { message = null } }
+            message?.let { InfoCard(it.text, p, Modifier.align(Alignment.TopCenter).padding(top = NOTE_TOP, start = 12.dp, end = 12.dp), it.hearts) { message = null } }
         }
     }
 }
@@ -204,21 +205,46 @@ private class Touched(val isPlot: Boolean, val index: Int, val hearts: Int)
 /** Where the hearts stand while they are kept still (movement off). */
 private const val STILL_PROGRESS = 0.3f
 
-/** One message on the card; a new object each time, so the same words again start a new timer. */
-private class FarmNote(val text: String)
+/**
+ * One message on the card; a new object each time, so the same words again start a new timer.
+ * An animal's message also carries its [hearts], shown as a row of hearts under the words.
+ */
+private class FarmNote(val text: String, val hearts: Int? = null)
 
 /** A card with what the farm says. It reads out politely, wraps at any text size and goes away when tapped. */
 @Composable
-private fun InfoCard(text: String, p: Palette, modifier: Modifier = Modifier, onDismiss: () -> Unit) {
+private fun InfoCard(text: String, p: Palette, modifier: Modifier = Modifier, hearts: Int? = null, onDismiss: () -> Unit) {
     Surface(
         modifier.widthIn(max = 360.dp).testTag("farm-note").semantics { liveRegion = LiveRegionMode.Polite },
         shape = RoundedCornerShape(16.dp), color = p.surface, shadowElevation = 6.dp,
         border = BorderStroke(if (p.strongOutlines) 3.dp else 1.dp, p.outline),
     ) {
-        Text(
-            text, Modifier.clickable(onClick = onDismiss).padding(horizontal = 16.dp, vertical = 10.dp),
-            color = p.text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
-        )
+        Column(
+            Modifier.clickable(onClick = onDismiss).padding(horizontal = 16.dp, vertical = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text(text, color = p.text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+            if (hearts != null) HeartRow(hearts, p, Modifier.testTag("farm-note-hearts"))
+        }
+    }
+}
+
+/**
+ * An animal's affection as hearts: [hearts] in colour and the rest, up to [FarmRules.MAX_HEARTS],
+ * in grey, each as tall as the text. Screen readers hear it in words ("Affection: 2 of 5").
+ */
+@Composable
+private fun HeartRow(hearts: Int, p: Palette, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.titleMedium) {
+    val size = with(LocalDensity.current) { style.fontSize.toDp() }
+    val spoken = stringResource(R.string.farm_affection, hearts, FarmRules.MAX_HEARTS)
+    Row(
+        modifier.clearAndSetSemantics { contentDescription = spoken },
+        horizontalArrangement = Arrangement.spacedBy(size / 6), verticalAlignment = Alignment.CenterVertically,
+    ) {
+        repeat(FarmRules.MAX_HEARTS) { k ->
+            val art = heartArt(p, k < hearts)
+            Canvas(Modifier.size(size)) { drawFitted(art) }
+        }
     }
 }
 
@@ -227,7 +253,10 @@ private fun InfoCard(text: String, p: Palette, modifier: Modifier = Modifier, on
 // ---------------------------------------------------------------------------------------------
 
 @Composable
-private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, change: ((FarmWorld) -> FarmWorld) -> Unit, say: (String?) -> Unit) {
+private fun SceneTab(
+    w: FarmWorld, now: Long, time: () -> Long, p: Palette, change: ((FarmWorld) -> FarmWorld) -> Unit, say: (String?) -> Unit,
+    sayWithHearts: (String, Int) -> Unit,
+) {
     var sowing by remember { mutableStateOf<Int?>(null) }
     var buying by remember { mutableStateOf(false) }
     val pace = currentPace
@@ -315,13 +344,14 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
         }
     }
 
-    fun penText(i: Int, at: Long, hearts: Int = FarmRules.affection(w.pens[i], at)): String {
+    /** What an animal says; its affection in words too, unless [withHearts] is false (the card then shows the hearts). */
+    fun penText(i: Int, at: Long, hearts: Int = FarmRules.affection(w.pens[i], at), withHearts: Boolean = true): String {
         val pen = w.pens[i]
         val name = animalNames.getValue(pen.kind)
         val n = FarmRules.waiting(pen, at)
-        val love = affectionLabel.format(hearts, FarmRules.MAX_HEARTS)
-        return if (n > 0) "$name, ${penReady.format(itemNames.getValue(pen.kind.item), n)}, $love"
-        else "$name, ${left(((1f - FarmRules.penProgress(pen, at)) * pen.kind.periodMs).toLong())}, $love"
+        val love = if (withHearts) ", " + affectionLabel.format(hearts, FarmRules.MAX_HEARTS) else ""
+        return if (n > 0) "$name, ${penReady.format(itemNames.getValue(pen.kind.item), n)}$love"
+        else "$name, ${left(((1f - FarmRules.penProgress(pen, at)) * pen.kind.periodMs).toLong())}$love"
     }
 
     /** What the mill says: ready sacks, the job being ground and the time left, or that it waits for work. */
@@ -380,7 +410,7 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
         change { FarmRules.pat(it, i, t) }
         val hearts = FarmRules.affection(FarmRules.pat(w, i, t).pens[i], t)
         touched = Touched(false, i, hearts)
-        say(penText(i, time(), hearts))
+        sayWithHearts(penText(i, time(), hearts, withHearts = false), hearts)
     }
 
     val gatherable = FarmRules.readyCount(w, now)
@@ -999,10 +1029,10 @@ private fun SpecialOrderCard(
             val art = FarmSprites.animals.getValue(order.kind)[0].adaptedTo(p)
             Canvas(Modifier.size(48.dp)) { drawFitted(art) }
             Spacer(Modifier.width(10.dp))
-            Text(
-                stringResource(R.string.farm_special_need, stringResource(order.kind.label), order.count, order.hearts, FarmRules.MAX_HEARTS),
-                style = MaterialTheme.typography.titleMedium, color = p.text,
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.farm_special_count, stringResource(order.kind.label), order.count), style = MaterialTheme.typography.titleMedium, color = p.text)
+                HeartRow(order.hearts, p, Modifier.testTag("farm-special-hearts-$index"))
+            }
         }
         Text(stringResource(R.string.farm_special_note), style = MaterialTheme.typography.bodyLarge, color = p.text)
         PricedText(stringResource(R.string.farm_order_reward_shown, price("+${order.coins}")), stringResource(R.string.farm_order_reward, order.coins), MaterialTheme.typography.titleMedium, p.text)

@@ -1,6 +1,7 @@
 package io.github.fershibli.megagames
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -114,6 +115,9 @@ class FarmInfoCardUiTest {
         rule.waitForIdle()
         assertEquals(1, rule.onAllNodes(hasTestTag("farm-note")).fetchSemanticsNodes().size)
         rule.onNode(hasText("Cow", substring = true) and hasAnyAncestor(hasTestTag("farm-note"))).assertExists()
+        // The animal's affection shows as a row of hearts on the card, read out in words.
+        rule.onNodeWithTag("farm-note-hearts", useUnmergedTree = true).assertContentDescriptionEquals("Affection: 1 of 5")
+        rule.onNode(hasText("Affection", substring = true) and hasAnyAncestor(hasTestTag("farm-note"))).assertDoesNotExist()
         // The first timer would have ended by now; the second one has not.
         rule.mainClock.advanceTimeBy(3_000)
         rule.waitForIdle()

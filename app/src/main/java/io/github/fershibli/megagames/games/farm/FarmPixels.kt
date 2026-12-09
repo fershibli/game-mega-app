@@ -974,6 +974,19 @@ private val heartCache = HashMap<Int, PixelArt>()
 private fun heartFor(p: Palette): PixelArt =
     heartCache.getOrPut((if (p.isDark) 1 else 0) + 2 * p.mode.ordinal) { FarmSprites.heart.recolored { PixelColors.adapt(it, p) } }
 
+/** The same heart in grey, for a heart not earned yet in a row of hearts. */
+private val greyHeartCache = HashMap<Int, PixelArt>()
+
+/** The heart for a row of hearts: in colour when [earned], grey when not (the outline stays, so its shape is always clear). */
+fun heartArt(p: Palette, earned: Boolean): PixelArt = if (earned) heartFor(p) else
+    greyHeartCache.getOrPut((if (p.isDark) 1 else 0) + 2 * p.mode.ordinal) {
+        heartFor(p).recolored { c ->
+            val l = 0.3f * c.red + 0.59f * c.green + 0.11f * c.blue
+            val g = if (p.isDark) 0.35f + l * 0.4f else 0.55f + l * 0.4f
+            androidx.compose.ui.graphics.Color(g, g, g, c.alpha)
+        }
+    }
+
 /**
  * [n] hearts in a tight group (up to three in a row, more in a second row below), floating above
  * [anchor], the point over the middle of what was touched.
