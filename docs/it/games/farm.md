@@ -21,9 +21,9 @@ Quando tocchi un'aiuola o un animale, ciò che dice (il nome, il tempo che manca
 | Lattuga | 2 min | 2 | 3 | 0 |
 | Carota | 5 min | 4 | 5 | 3 |
 | Mais | 10 min | 6 | 8 | 10 |
-| Pomodoro | 20 min | 9 | 12 | 24 |
-| Fragola | 40 min | 12 | 16 | 46 |
-| Zucca | 90 min | 20 | 28 | 78 |
+| Pomodoro | 20 min | 9 | 12 | 34 |
+| Fragola | 40 min | 12 | 16 | 86 |
+| Zucca | 90 min | 20 | 28 | 178 |
 | Grano | 15 min | 7 | 9 | il mulino |
 
 ## Gli animali
@@ -32,15 +32,15 @@ Compra gli animali con **Compra un animale**. Ognuno produce da solo e tiene fin
 | Animale | Dà | Ogni | Costa | Si vende a | Stelle |
 |---|---|---|---|---|---|
 | Gallina | Uovo | 10 min | 40 | 10 | 6 |
-| Mucca | Latte | 30 min | 120 | 22 | 16 |
-| Pecora | Lana | 60 min | 200 | 40 | 34 |
+| Mucca | Latte | 30 min | 120 | 22 | 19 |
+| Pecora | Lana | 60 min | 200 | 40 | 56 |
 
-**Affetto.** Tocca un’aiuola seminata o un animale: risponde con un saltello o una dondolata, e un cuoricino sale fluttuando sopra di lui. Ogni animale ha da **1 a 5 cuori** di affetto («Affetto: 3/5» nella descrizione, per i lettori di schermo), e un tocco mostra insieme tanti cuori quanti ne ha. Cresce quando lo accarezzi (una carezza conta una volta ogni **2 ore** per animale, quindi toccare di continuo non lo riempie in un colpo) e con il passare dei giorni. Non cala mai, e non si perde né manca nulla in nessun caso: è solo per le coccole. Il tocco fa sempre ciò che faceva (raccogliere, mietere, leggere la scheda). Con le animazioni spente nulla si muove e il cuore resta fermo un momento. Ogni cuore richiede **10** punti: uno per ogni carezza che conta e uno per ogni giorno nella fattoria, quindi i cinque cuori richiedono giorni di cure.
+**Affetto.** Tocca un’aiuola seminata o un animale: risponde con un saltello o una dondolata, e un cuoricino sale fluttuando sopra di lui. Ogni animale ha da **1 a 5 cuori** di affetto («Affetto: 3 su 5» nella descrizione, per i lettori di schermo), e un tocco mostra insieme tanti cuori quanti ne ha. Cresce quando lo accarezzi (una carezza conta una volta ogni **2 ore** per animale, quindi toccare di continuo non lo riempie in un colpo) e con il passare dei giorni. Non cala mai, e non si perde né manca nulla in nessun caso: è solo per le coccole. Il tocco fa sempre ciò che faceva (raccogliere, mietere, leggere la scheda). Con le animazioni spente nulla si muove e il cuore resta fermo un momento. Ogni cuore richiede **10** punti: uno per ogni carezza che conta e uno per ogni giorno nella fattoria, quindi i cinque cuori richiedono giorni di cure. Quando tocchi un animale, la scheda sopra la fattoria mostra i suoi cuori allo stesso modo.
 
 ## Costruire e il mulino
 Il pulsante **Costruisci** (accanto a **Nuova aiuola** e **Compra un animale**) apre l’elenco di ciò che si può costruire, ognuno con il suo disegno, il prezzo accanto alla moneta e quante stelle mancano ancora. Ciò che non è ancora disponibile appare sbiadito; tocca ciò che è pronto per costruirlo. Il pulsante sparisce quando è tutto costruito.
 
-Il **mulino** richiede **60 stelle** e costa **120** monete. Sorge nel prato in fondo, a sinistra della fattoria, accanto all’orto. Le pale girano piano mentre lavora e si fermano quando riposa (restano ferme se le animazioni sono disattivate). Una volta costruito, il grano entra tra i semi e i vicini cominciano a chiedere anche farina di mais e farina di grano.
+Il **mulino** richiede **126 stelle** e costa **120** monete. Sorge nel prato in fondo, a sinistra della fattoria, accanto all’orto. Le pale girano piano mentre lavora e si fermano quando riposa (restano ferme se le animazioni sono disattivate). Una volta costruito, il grano entra tra i semi e i vicini cominciano a chiedere anche farina di mais e farina di grano.
 
 Tocca il mulino per aprire la sua scheda: ogni ricetta mostra gli ingredienti e quanti ne ha il fienile. **Macina** prende gli ingredienti dal fienile e comincia, e una barretta mostra il tempo. Il mulino fa una ricetta alla volta e tiene fino a **3** in coda. Se manca qualcosa, il pulsante resta in vista e dice cosa ("Mancano: Mais ×2"). Quando un sacco è pronto, compare un fumetto sopra il mulino; tocca il mulino o **Prendi tutto** per portarlo nel fienile.
 
@@ -52,10 +52,10 @@ Tocca il mulino per aprire la sua scheda: ogni ricetta mostra gli ingredienti e 
 ## Ordini e stelle
 I vicini chiedono poche cose alla volta e pagano **la metà in più** del mercato, più una **stella**. **Consegna** si accende quando il fienile ha tutto. **Altro ordine** cambia l’ordine con uno nuovo, gratis. Le stelle portano nuovi semi e animali, come mostrano le tabelle.
 
-**Ordini speciali.** Una fattoria iniziata in una versione precedente dell’app può avere animali che ora richiedono più stelle. Non si toglie nulla: restano nella fattoria, e ogni tipo arriva come **ordine speciale**, in una scheda di un altro colore con l’etichetta **Ordine speciale**, con quanti sono e i loro cuori («Mucca: 1 · Affetto: 2/5»). Questi animali sono già tuoi, quindi **Consegna** è sempre pronto: paga monete e una stella come ogni ordine, e gli animali restano. Gli ordini speciali non hanno **Altro ordine** e non prendono il posto degli ordini soliti.
+**Ordini speciali.** Una fattoria iniziata in una versione precedente dell’app può avere animali che ora richiedono più stelle. Non si toglie nulla: restano nella fattoria, e ogni tipo arriva come **ordine speciale**, in una scheda di un altro colore con l’etichetta **Ordine speciale**, con quanti sono e i loro cuori («Mucca: 1», con una fila di cuori sotto: quelli guadagnati a colori, gli altri in grigio). Questi animali sono già tuoi, quindi **Consegna** è sempre pronto: paga monete e una stella come ogni ordine, e gli animali restano. Gli ordini speciali non hanno **Altro ordine** e non prendono il posto degli ordini soliti.
 
 ## Il lago e la pesca
-Il **lago** richiede **100 stelle** e costa **200** monete (da **Costruisci**). Si trova nell’angolo d’erba a destra del recinto. L’acqua luccica piano e ogni tanto passa un pesciolino (tutto fermo se le animazioni sono spente).
+Il **lago** richiede **244 stelle** e costa **200** monete (da **Costruisci**). Si trova nell’angolo d’erba a destra del recinto. L’acqua luccica piano e ogni tanto passa un pesciolino (tutto fermo se le animazioni sono spente).
 
 Tocca il lago per aprire la scheda della pesca e tocca il grande pulsante **Lancia la lenza**. Il galleggiante resta sull’acqua per qualche secondo. Quando un pesce abbocca, il galleggiante affonda, gli compare intorno un cerchio luminoso, il telefono vibra leggermente, la scheda lo dice (il lettore dello schermo lo legge) e il pulsante diventa **Tira!**. C’è tutto il tempo per tirare: circa 4 secondi, di più con un tempo di attesa calmo. Se il pesce scappa non si perde niente: basta lanciare di nuovo. Il pesce pescato compare con il disegno e il nome e va nel fienile.
 
@@ -67,7 +67,7 @@ Il lago ha **5 esche** ("Esche: 3/5"). Ogni lancio ne usa una, e ne torna una og
 | Tilapia | comune | 14 |
 | Tucunaré | più raro | 30 |
 
-La **Rete del lago** è una conquista: con **130 stelle** e il lago costruito compare pronta in **Costruisci**, gratis (prima è sbiadita nella lista). Una volta messa, prende da sola un pesce ogni **20 minuti** e ne tiene fino a **3**, mostrati in un fumetto sopra il lago. Tocca il lago o **Prendi tutto** per portarli nel fienile. La lenza continua a funzionare come prima.
+La **Rete del lago** è una conquista: con **330 stelle** e il lago costruito compare pronta in **Costruisci**, gratis (prima è sbiadita nella lista). Una volta messa, prende da sola un pesce ogni **20 minuti** e ne tiene fino a **3**, mostrati in un fumetto sopra il lago. Tocca il lago o **Prendi tutto** per portarli nel fienile. La lenza continua a funzionare come prima.
 
 ## Il fienile
 Tutto ciò che raccogli aspetta nel fienile, con il suo prezzo. **Vendi 1** o **Vendi tutto** lo trasforma in monete. Se resti senza monete, c’è sempre qualcosa da vendere, o una lattuga da seminare per due monete.

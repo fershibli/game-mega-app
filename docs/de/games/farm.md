@@ -21,9 +21,9 @@ Wenn du ein Beet oder ein Tier antippst, erscheint das, was es sagt (sein Name, 
 | Salat | 2 Min. | 2 | 3 | 0 |
 | Karotte | 5 Min. | 4 | 5 | 3 |
 | Mais | 10 Min. | 6 | 8 | 10 |
-| Tomate | 20 Min. | 9 | 12 | 24 |
-| Erdbeere | 40 Min. | 12 | 16 | 46 |
-| Kürbis | 90 Min. | 20 | 28 | 78 |
+| Tomate | 20 Min. | 9 | 12 | 34 |
+| Erdbeere | 40 Min. | 12 | 16 | 86 |
+| Kürbis | 90 Min. | 20 | 28 | 178 |
 | Weizen | 15 Min. | 7 | 9 | die Mühle |
 
 ## Die Tiere
@@ -32,15 +32,15 @@ Kaufe Tiere mit **Tier kaufen**. Jedes erzeugt von selbst sein Produkt und hält
 | Tier | Gibt | Alle | Kostet | Verkauf | Sterne |
 |---|---|---|---|---|---|
 | Huhn | Ei | 10 Min. | 40 | 10 | 6 |
-| Kuh | Milch | 30 Min. | 120 | 22 | 16 |
-| Schaf | Wolle | 60 Min. | 200 | 40 | 34 |
+| Kuh | Milch | 30 Min. | 120 | 22 | 19 |
+| Schaf | Wolle | 60 Min. | 200 | 40 | 56 |
 
-**Zuneigung.** Tippe auf ein bepflanztes Beet oder ein Tier: Es antwortet mit einem kleinen Hüpfer oder Wackeln, und ein Herzchen schwebt darüber nach oben. Jedes Tier hat **1 bis 5 Herzen** Zuneigung („Zuneigung: 3/5“ in der Beschreibung, für Screenreader), und beim Antippen erscheinen so viele Herzen zusammen, wie es hat. Sie wächst, wenn du das Tier streichelst (ein Streicheln zählt pro Tier einmal alle **2 Stunden**, mit ständigem Tippen ist sie also nicht sofort voll) und mit den Tagen. Sie sinkt nie, und nichts geht verloren oder fehlt, egal wie: Es ist nur zum Kuscheln. Das Tippen tut weiterhin, was es vorher tat (einsammeln, ernten, die Karte lesen). Bei ausgeschalteten Animationen bewegt sich nichts, und das Herz bleibt nur einen Moment still stehen. Jedes Herz braucht **10** Punkte: einen für jedes Streicheln, das zählt, und einen für jeden Tag auf dem Hof; die fünf Herzen brauchen also Tage der Pflege.
+**Zuneigung.** Tippe auf ein bepflanztes Beet oder ein Tier: Es antwortet mit einem kleinen Hüpfer oder Wackeln, und ein Herzchen schwebt darüber nach oben. Jedes Tier hat **1 bis 5 Herzen** Zuneigung („Zuneigung: 3 von 5“ in der Beschreibung, für Screenreader), und beim Antippen erscheinen so viele Herzen zusammen, wie es hat. Sie wächst, wenn du das Tier streichelst (ein Streicheln zählt pro Tier einmal alle **2 Stunden**, mit ständigem Tippen ist sie also nicht sofort voll) und mit den Tagen. Sie sinkt nie, und nichts geht verloren oder fehlt, egal wie: Es ist nur zum Kuscheln. Das Tippen tut weiterhin, was es vorher tat (einsammeln, ernten, die Karte lesen). Bei ausgeschalteten Animationen bewegt sich nichts, und das Herz bleibt nur einen Moment still stehen. Jedes Herz braucht **10** Punkte: einen für jedes Streicheln, das zählt, und einen für jeden Tag auf dem Hof; die fünf Herzen brauchen also Tage der Pflege. Wenn du ein Tier antippst, zeigt die Karte über dem Hof seine Herzen genauso.
 
 ## Bauen und die Mühle
 Der Knopf **Bauen** (neben **Neues Beet** und **Tier kaufen**) öffnet eine Liste dessen, was gebaut werden kann, jeweils mit Bild, dem Preis neben der Münze und den Sternen, die noch fehlen. Was noch nicht möglich ist, erscheint blass; tippen Sie auf etwas Fertiges, um es zu bauen. Der Knopf verschwindet, sobald alles gebaut ist.
 
-Die **Mühle** braucht **60 Sterne** und kostet **120** Münzen. Sie steht auf der hinteren Wiese, links von der Farm, neben dem Beet. Ihre Flügel drehen sich langsam, solange sie arbeitet, und stehen still, wenn sie ruht (sie bleiben stehen, wenn die Animationen aus sind). Nach dem Bau kommt der Weizen zu den Samen, und die Nachbarn bestellen auch Maismehl und Weizenmehl.
+Die **Mühle** braucht **126 Sterne** und kostet **120** Münzen. Sie steht auf der hinteren Wiese, links von der Farm, neben dem Beet. Ihre Flügel drehen sich langsam, solange sie arbeitet, und stehen still, wenn sie ruht (sie bleiben stehen, wenn die Animationen aus sind). Nach dem Bau kommt der Weizen zu den Samen, und die Nachbarn bestellen auch Maismehl und Weizenmehl.
 
 Tippen Sie auf die Mühle, um ihre Karte zu öffnen: Jedes Rezept zeigt die Zutaten und wie viele die Scheune hat. **Mahlen** nimmt die Zutaten aus der Scheune und beginnt, ein Balken zeigt die Zeit. Die Mühle mahlt ein Rezept nach dem anderen und hält bis zu **3** in der Warteschlange. Fehlt etwas, bleibt der Knopf sichtbar und sagt, was ("Es fehlt: Mais ×2"). Ist ein Sack fertig, erscheint eine Blase über der Mühle; tippen Sie auf die Mühle oder auf **Alles einsammeln**, um ihn in die Scheune zu bringen.
 
@@ -52,10 +52,10 @@ Tippen Sie auf die Mühle, um ihre Karte zu öffnen: Jedes Rezept zeigt die Zuta
 ## Bestellungen und Sterne
 Die Nachbarn bestellen ein paar Dinge auf einmal und zahlen **anderthalbmal so viel** wie der Markt, dazu einen **Stern**. **Liefern** leuchtet auf, wenn die Scheune alles hat. **Andere Bestellung** tauscht eine Bestellung kostenlos gegen eine neue. Sterne bringen neue Samen und Tiere, wie die Tabellen zeigen.
 
-**Sonderbestellungen.** Ein Hof, der in einer älteren Version der App begonnen wurde, kann Tiere haben, die jetzt mehr Sterne brauchen. Nichts wird weggenommen: Sie bleiben auf dem Hof, und jede Tierart kommt als **Sonderbestellung** auf einer Karte in einer anderen Farbe mit der Aufschrift **Sonderbestellung**, mit ihrer Anzahl und ihren Herzen („Kuh: 1 · Zuneigung: 2/5“). Diese Tiere gehören dir schon, daher ist **Liefern** immer bereit: Es bringt Münzen und einen Stern wie jede Bestellung, und die Tiere bleiben. Sonderbestellungen haben kein **Andere Bestellung** und nehmen nicht den Platz der üblichen Bestellungen ein.
+**Sonderbestellungen.** Ein Hof, der in einer älteren Version der App begonnen wurde, kann Tiere haben, die jetzt mehr Sterne brauchen. Nichts wird weggenommen: Sie bleiben auf dem Hof, und jede Tierart kommt als **Sonderbestellung** auf einer Karte in einer anderen Farbe mit der Aufschrift **Sonderbestellung**, mit ihrer Anzahl und ihren Herzen („Kuh: 1“, darunter eine Reihe Herzen: die verdienten bunt, die übrigen grau). Diese Tiere gehören dir schon, daher ist **Liefern** immer bereit: Es bringt Münzen und einen Stern wie jede Bestellung, und die Tiere bleiben. Sonderbestellungen haben kein **Andere Bestellung** und nehmen nicht den Platz der üblichen Bestellungen ein.
 
 ## Der Teich und das Angeln
-Der **Teich** braucht **100 Sterne** und kostet **200** Münzen (über **Bauen**). Er liegt in der Grasecke rechts von der Koppel. Das Wasser glitzert sanft, und ab und zu schwimmt ein kleiner Fisch vorbei (alles steht still, wenn die Animationen aus sind).
+Der **Teich** braucht **244 Sterne** und kostet **200** Münzen (über **Bauen**). Er liegt in der Grasecke rechts von der Koppel. Das Wasser glitzert sanft, und ab und zu schwimmt ein kleiner Fisch vorbei (alles steht still, wenn die Animationen aus sind).
 
 Tippen Sie auf den Teich, um die Angelkarte zu öffnen, und dann auf die große Taste **Angel auswerfen**. Der Schwimmer ruht ein paar Sekunden auf dem Wasser. Beißt ein Fisch an, taucht der Schwimmer ab, ein heller Kreis erscheint um ihn, das Handy vibriert leicht, die Karte sagt es an (der Bildschirmleser liest es vor) und die Taste wird zu **Ziehen!**. Zum Ziehen bleibt viel Zeit: etwa 4 Sekunden, mit ruhiger Wartezeit länger. Schwimmt der Fisch weg, geht nichts verloren: einfach wieder auswerfen. Der gefangene Fisch erscheint mit Bild und Namen und kommt in die Scheune.
 
@@ -67,7 +67,7 @@ Der Teich hat **5 Köder** („Köder: 3/5“). Jeder Wurf braucht einen, und al
 | Tilapia | häufig | 14 |
 | Tucunaré | seltener | 30 |
 
-Das **Teichnetz** ist eine Belohnung: mit **130 Sternen** und gebautem Teich erscheint es bereit unter **Bauen**, kostenlos (vorher ist es in der Liste blass). Einmal aufgestellt, fängt es von selbst alle **20 Minuten** einen Fisch und hält bis zu **3** bereit, gezeigt in einer Blase über dem Teich. Tippen Sie auf den Teich oder auf **Alles einsammeln**, um sie in die Scheune zu bringen. Die Angel funktioniert weiter wie bisher.
+Das **Teichnetz** ist eine Belohnung: mit **330 Sternen** und gebautem Teich erscheint es bereit unter **Bauen**, kostenlos (vorher ist es in der Liste blass). Einmal aufgestellt, fängt es von selbst alle **20 Minuten** einen Fisch und hält bis zu **3** bereit, gezeigt in einer Blase über dem Teich. Tippen Sie auf den Teich oder auf **Alles einsammeln**, um sie in die Scheune zu bringen. Die Angel funktioniert weiter wie bisher.
 
 ## Die Scheune
 Alles, was du erntest und einsammelst, wartet mit seinem Preis in der Scheune. **1 verkaufen** oder **Alles verkaufen** macht Münzen daraus. Wenn die Münzen ausgehen, gibt es immer etwas zu verkaufen, oder einen Salat, den man für zwei Münzen säen kann.

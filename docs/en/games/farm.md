@@ -21,9 +21,9 @@ When you tap a bed or an animal, what it says (its name, the time left, "Harvest
 | Lettuce | 2 min | 2 | 3 | 0 |
 | Carrot | 5 min | 4 | 5 | 3 |
 | Corn | 10 min | 6 | 8 | 10 |
-| Tomato | 20 min | 9 | 12 | 24 |
-| Strawberry | 40 min | 12 | 16 | 46 |
-| Pumpkin | 90 min | 20 | 28 | 78 |
+| Tomato | 20 min | 9 | 12 | 34 |
+| Strawberry | 40 min | 12 | 16 | 86 |
+| Pumpkin | 90 min | 20 | 28 | 178 |
 | Wheat | 15 min | 7 | 9 | the mill |
 
 ## The animals
@@ -32,15 +32,15 @@ Buy animals with **Buy an animal**. Each one makes its product on its own and ke
 | Animal | Gives | Every | Costs | Sells for | Stars needed |
 |---|---|---|---|---|---|
 | Chicken | Egg | 10 min | 40 | 10 | 6 |
-| Cow | Milk | 30 min | 120 | 22 | 16 |
-| Sheep | Wool | 60 min | 200 | 40 | 34 |
+| Cow | Milk | 30 min | 120 | 22 | 19 |
+| Sheep | Wool | 60 min | 200 | 40 | 56 |
 
-**Affection.** Tap a planted bed or an animal and it answers with a little hop or wiggle, and a small heart floats up above it. Every animal has **1 to 5 hearts** of affection ("Affection: 3/5" in its description for screen readers), and a tap shows as many hearts together as it has. It grows when you pet it (a pat counts once every **2 hours** per animal, so tapping again and again does not fill it at once) and as the days go by. It never goes down, and nothing is lost or lacking either way: it is only for cuddles. The tap still does what it did before (collect, harvest, read the card). With animations off nothing moves and the heart just stays still for a moment. Each heart takes **10** points: one for every pat that counts and one for every day on the farm, so five hearts take days of care.
+**Affection.** Tap a planted bed or an animal and it answers with a little hop or wiggle, and a small heart floats up above it. Every animal has **1 to 5 hearts** of affection ("Affection: 3 of 5" in its description for screen readers), and a tap shows as many hearts together as it has. It grows when you pet it (a pat counts once every **2 hours** per animal, so tapping again and again does not fill it at once) and as the days go by. It never goes down, and nothing is lost or lacking either way: it is only for cuddles. The tap still does what it did before (collect, harvest, read the card). With animations off nothing moves and the heart just stays still for a moment. Each heart takes **10** points: one for every pat that counts and one for every day on the farm, so five hearts take days of care. When you tap an animal, the card over the farm shows its hearts the same way.
 
 ## Building and the mill
 The **Build** button (next to **New bed** and **Buy an animal**) opens a list of what can be built, each with its picture, its price next to the coin and how many stars are still missing. What is not available yet shows faded; tap one that is ready to build it. The button disappears once everything is built.
 
-The **mill** needs **60 stars** and costs **120** coins. It stands in the meadow at the back left of the farm, beside the field. Its sails turn slowly while it works and stop when it rests (they stay still if animations are off). Once it is built, wheat joins the seeds and the neighbours also start asking for corn meal and flour.
+The **mill** needs **126 stars** and costs **120** coins. It stands in the meadow at the back left of the farm, beside the field. Its sails turn slowly while it works and stop when it rests (they stay still if animations are off). Once it is built, wheat joins the seeds and the neighbours also start asking for corn meal and flour.
 
 Tap the mill to open its card: each recipe shows its ingredients and how many the barn has. **Grind** takes the ingredients from the barn and starts, and a bar shows the time. The mill grinds one recipe at a time and keeps up to **3** in its queue. If something is missing, the button stays in view and says what ("Missing: Corn ×2"). When a sack is ready, a bubble appears over the mill; tap the mill or **Collect all** to take it to the barn.
 
@@ -52,10 +52,10 @@ Tap the mill to open its card: each recipe shows its ingredients and how many th
 ## Orders and stars
 Neighbours ask for a few things at a time and pay **half as much again** as the market, plus a **star**. **Deliver** lights up when the barn has everything. **Another order** swaps an order for a new one, free. Stars bring new seeds and animals, as the tables show.
 
-**Special orders.** A farm started in an older version of the app may have animals that now need more stars. Nothing is taken away: they stay on the farm, and each kind comes as a **special order**, on a card of another colour labelled **Special order**, with how many there are and their hearts ("Cow: 1 · Affection: 2/5"). These animals are already yours, so **Deliver** is always ready: it pays coins and a star like any order, and the animals stay. Special orders have no **Another order** and do not take the place of the usual orders.
+**Special orders.** A farm started in an older version of the app may have animals that now need more stars. Nothing is taken away: they stay on the farm, and each kind comes as a **special order**, on a card of another colour labelled **Special order**, with how many there are and their hearts ("Cow: 1", with a row of hearts below: the ones earned in colour, the rest in grey). These animals are already yours, so **Deliver** is always ready: it pays coins and a star like any order, and the animals stay. Special orders have no **Another order** and do not take the place of the usual orders.
 
 ## The lake and fishing
-The **lake** needs **100 stars** and costs **200** coins (from **Build**). It lies in the grass corner to the right of the paddock. The water glints softly and now and then a small fish passes (all still if animations are off).
+The **lake** needs **244 stars** and costs **200** coins (from **Build**). It lies in the grass corner to the right of the paddock. The water glints softly and now and then a small fish passes (all still if animations are off).
 
 Tap the lake to open the fishing card and touch the big **Cast the rod** button. The float rests on the water for a few seconds. When a fish bites, the float dips, a bright circle appears around it, the phone vibrates gently, the card says so (screen readers read it out) and the button becomes **Pull!**. There is plenty of time to pull: about 4 seconds, longer with a calmer waiting time. If the fish swims away, nothing is lost: just cast again. The fish caught appears with its picture and name and goes to the barn.
 
@@ -67,7 +67,7 @@ The lake has **5 baits** ("Bait: 3/5"). Each cast uses one, and one comes back e
 | Tilapia | common | 14 |
 | Tucunaré | rarer | 30 |
 
-The **Lake net** is an achievement: with **130 stars** and the lake built it shows up ready in **Build**, and costs nothing (before that it is faded in the list). Once placed, it catches a fish by itself every **20 minutes** and keeps up to **3**, shown in a bubble over the lake. Tap the lake or **Collect all** to take them to the barn. The rod keeps working as before.
+The **Lake net** is an achievement: with **330 stars** and the lake built it shows up ready in **Build**, and costs nothing (before that it is faded in the list). Once placed, it catches a fish by itself every **20 minutes** and keeps up to **3**, shown in a bubble over the lake. Tap the lake or **Collect all** to take them to the barn. The rod keeps working as before.
 
 ## The barn
 Everything you harvest and collect waits in the barn, with its price. **Sell 1** or **Sell all** turns it into coins. If you ever run out of coins, there is always something to sell, or a lettuce to sow for two coins.
