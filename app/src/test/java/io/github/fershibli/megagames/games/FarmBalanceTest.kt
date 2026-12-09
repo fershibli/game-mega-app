@@ -106,7 +106,7 @@ class FarmBalanceTest {
         println("Farm balance, $name:")
         FarmRules.achievements().forEach { a ->
             val m = opened[a.key]
-            println("  ${a.key.padEnd(18)} ${a.stars.toString().padStart(3)} stars  " + (m?.let { "%.1f h (day %d)".format(it / 60.0, it / (24 * 60) + 1) } ?: "never"))
+            println("  ${a.key.padEnd(18)} ${a.stars.toString().padStart(3)} stars  " + (m?.let { "%5d min = %5.1f h (day %d, %02d:%02d)".format(it, it / 60.0, it / (24 * 60) + 1, it % (24 * 60) / 60, it % 60) } ?: "never"))
         }
     }
 
