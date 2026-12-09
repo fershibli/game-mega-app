@@ -30,7 +30,6 @@
     <string name="farm_seed_option">%1$s・%2$dコイン・%3$d分</string>
     <string name="farm_no_coins">コインが足りません。先に納屋で何か売りましょう。</string>
     <string name="farm_more_with_stars">注文で星を集めると、種や動物が増えます。</string>
-    <string name="farm_water_all">全部に水やり</string>
     <string name="farm_buy_plot">畝を増やす（%1$dコイン）</string>
     <string name="farm_collect_all">全部集める</string>
     <string name="farm_buy_animal">動物を買う</string>
@@ -112,4 +111,9 @@
     <string name="farm_house_button">家、タップして実績を見る</string>
     <string name="farm_barn_button">納屋、タップして納屋を開く</string>
     <string name="farm_truck_button">ピックアップトラックと郵便ポスト、タップして注文を見る</string>
+    <string name="farm_collect_all_shown">全部集める（%1$s）</string>
+    <string name="farm_collect_all_cost">全部集める（%1$dコイン）</string>
+    <string name="farm_water_all_shown">全部に水やり（%1$s）</string>
+    <string name="farm_water_all_cost">全部に水やり（%1$dコイン）</string>
+    <string name="farm_all_short">大きなボタンにはコインが足りません。畝や動物を一つずつさわるのは無料です。</string>
 </resources>

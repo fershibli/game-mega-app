@@ -15,6 +15,7 @@ When you tap a bed or an animal, what it says (its name, the time left, "Harvest
 - A crop grows by itself in real time: first a sprout, then a young plant with a small bar that fills up, then the ripe crop, which sparkles. Tap a growing bed to read its name and the time left.
 - **Watering** (tap a bed with a blue drop, or **Water all**) makes the rest of the growing go twice as fast. Once per crop is enough.
 - Tap a ripe bed: it gives **two** of its crop, which go straight into the barn. **Collect all** does it for every ripe bed at once, and also takes what the animals have made. It lights up when something is ready, and says what went into the barn, such as "In the barn: Lettuce ×4, Egg ×2".
+- **Collect all** and **Water all** cost a few coins, and the price is on the button next to the coin picture. **Collect all** costs 1 coin plus 1 for each bed and 2 for each animal; **Water all** costs 1 coin plus 1 for each bed (the animals don't count). The bigger the farm, the dearer, but never more than the price of a new bed. If the coins are short, the button rests and a line says so: tapping the beds and animals one by one is always free, so nothing is ever lost.
 - **New bed** adds a bed to the field, up to twelve. It asks first, with a picture of a bed growing, and needs something already sown: that way there is always a harvest to sell. The new bed blinks for a moment so you can see where it went.
 
 | Crop | Time | Seeds | Sells for (each) | Stars needed |

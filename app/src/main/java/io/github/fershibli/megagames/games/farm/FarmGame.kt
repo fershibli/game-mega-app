@@ -29,6 +29,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -389,7 +390,13 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
     }
 
     val gatherable = FarmRules.readyCount(w, now)
-    val thirsty = w.plots.count { FarmRules.canWater(it, now) }
+    val thirsty = FarmRules.thirstyCount(w, now)
+    val gatherCost = FarmRules.gatherAllCost(w)
+    val waterCost = FarmRules.waterAllCost(w)
+    val canGather = FarmRules.canGatherAll(w, now)
+    val canWaterAll = FarmRules.canWaterAll(w, now)
+    // Something is waiting but the coins are short: the button is inactive and a line says why.
+    val shortOfCoins = (gatherable > 0 && !canGather) || (thirsty > 0 && !canWaterAll)
     // The scene's tap handler lives as long as the scene: it must always reach the latest farm.
     val onPlot by rememberUpdatedState<(Int) -> Unit> { tapPlot(it) }
     val onPen by rememberUpdatedState<(Int) -> Unit> { tapPen(it) }
@@ -518,17 +525,26 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
             }
         }
         Column(Modifier.fillMaxWidth().background(p.surface).padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (shortOfCoins) {
+                BasicText(stringResource(R.string.farm_all_short), Modifier.fillMaxWidth().testTag("farm-all-short"), style = MaterialTheme.typography.bodyMedium.copy(color = p.text, textAlign = TextAlign.Center))
+            }
             ActionBar {
                 BigButton(
-                    stringResource(R.string.farm_collect_all),
                     {
                         val brought = FarmRules.gatherAll(w, time()).second
                         change { FarmRules.gatherAll(it, time()).first }
                         if (brought.isNotEmpty()) say(inBarn.format(brought.entries.joinToString(", ") { "${itemNames.getValue(it.key)} ×${it.value}" }))
                     },
-                    Modifier.testTag("farm-collect-all"), style = if (gatherable > 0) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, enabled = gatherable > 0, compact = true,
-                )
-                BigButton(stringResource(R.string.farm_water_all), { change { FarmRules.waterAll(it, time()) } }, style = ButtonStyle.SECONDARY, enabled = thirsty > 0, compact = true)
+                    Modifier.testTag("farm-collect-all"), style = if (canGather) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, enabled = canGather, compact = true,
+                ) { st, fg ->
+                    PricedText(stringResource(R.string.farm_collect_all_shown, price(gatherCost)), stringResource(R.string.farm_collect_all_cost, gatherCost), st, fg, maxLines = 2, shrink = true, textAlign = TextAlign.Center)
+                }
+                BigButton(
+                    { change { FarmRules.waterAll(it, time()) } },
+                    Modifier.testTag("farm-water-all"), style = ButtonStyle.SECONDARY, enabled = canWaterAll, compact = true,
+                ) { st, fg ->
+                    PricedText(stringResource(R.string.farm_water_all_shown, price(waterCost)), stringResource(R.string.farm_water_all_cost, waterCost), st, fg, maxLines = 2, shrink = true, textAlign = TextAlign.Center)
+                }
                 // Third in the first row: with three buttons in the second one, the labels did not fit at the largest text.
                 // It goes away once everything is built; the list says what is still missing for each building.
                 if (FarmRules.toBuild(w).isNotEmpty()) {

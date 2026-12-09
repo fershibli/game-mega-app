@@ -15,6 +15,7 @@ Quando tocchi un'aiuola o un animale, ciò che dice (il nome, il tempo che manca
 - La pianta cresce da sola, in tempo reale: prima un germoglio, poi una piantina con una barretta che si riempie, poi il raccolto maturo, che luccica. Tocca un’aiuola che sta crescendo per leggerne il nome e il tempo che manca.
 - **Annaffiare** (tocca un’aiuola con una goccia blu, o **Annaffia tutto**) fa crescere il resto due volte più in fretta. Basta una volta per pianta.
 - Tocca un’aiuola matura: dà **due** del suo raccolto, che vanno subito nel fienile. **Prendi tutto** lo fa con tutte le aiuole mature insieme e porta anche ciò che hanno prodotto gli animali. Il pulsante si accende quando c’è qualcosa di pronto e dice cosa è andato nel fienile, per esempio «Nel fienile: Lattuga ×4, Uovo ×2».
+- **Prendi tutto** e **Annaffia tutto** costano qualche moneta, e il prezzo è sul pulsante, accanto alla moneta. **Prendi tutto** costa 1 moneta più 1 per aiuola e 2 per animale; **Annaffia tutto** costa 1 moneta più 1 per aiuola (gli animali non contano). Più la fattoria è grande, più costa, ma mai più di un’aiuola nuova. Se mancano monete, il pulsante riposa e una riga lo spiega: toccare le aiuole e gli animali uno alla volta è sempre gratis, quindi non si perde nulla.
 - **Nuova aiuola** allarga l’orto, fino a dodici aiuole. Prima chiede, con il disegno di un’aiuola che cresce, e serve aver già seminato qualcosa: così c’è sempre un raccolto da vendere. L’aiuola nuova lampeggia per un momento, per vedere dove si trova.
 
 | Pianta | Tempo | Semi | Si vende a (l’uno) | Stelle |

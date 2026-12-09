@@ -15,6 +15,7 @@ Cuando tocas un bancal o un animal, lo que dice (su nombre, el tiempo que falta,
 - La planta crece sola, en tiempo real: primero un brote, luego una planta joven con una barrita que se va llenando, luego la cosecha madura, que brilla. Toca un bancal que está creciendo para ver su nombre y el tiempo que falta.
 - **Regar** (toca un bancal con una gota azul, o **Regar todo**) hace que el resto del crecimiento vaya el doble de rápido. Basta una vez por cultivo.
 - Toca un bancal maduro: da **dos** de su cultivo, que van directos al granero. **Recoger todo** lo hace con todos los bancales maduros a la vez y además lleva lo que han producido los animales. El botón se ilumina cuando hay algo listo y dice qué fue al granero, por ejemplo "En el granero: Lechuga ×4, Huevo ×2".
+- **Recoger todo** y **Regar todo** cuestan unas pocas monedas, y el precio aparece en el botón, junto a la moneda. **Recoger todo** cuesta 1 moneda más 1 por bancal y 2 por animal; **Regar todo** cuesta 1 moneda más 1 por bancal (los animales no cuentan). Cuanto más grande la granja, más caro, pero nunca más que un bancal nuevo. Si faltan monedas, el botón descansa y una línea lo explica: tocar los bancales y los animales uno a uno es siempre gratis, así que nada se pierde.
 - **Nuevo bancal** añade un bancal, hasta doce. Antes pregunta, con el dibujo de un bancal creciendo, y solo se puede si ya hay algo sembrado: así siempre hay una cosecha para vender. El bancal nuevo parpadea un momento para que veas dónde quedó.
 
 | Cultivo | Tiempo | Semillas | Se vende a (cada) | Estrellas |

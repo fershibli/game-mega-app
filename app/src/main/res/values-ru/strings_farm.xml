@@ -30,7 +30,6 @@
     <string name="farm_seed_option">%1$s · монет: %2$d · %3$d мин</string>
     <string name="farm_no_coins">Не хватает монет. Сначала продайте что-нибудь в амбаре.</string>
     <string name="farm_more_with_stars">Новые семена и животные появляются, когда вы получаете звёзды за заказы.</string>
-    <string name="farm_water_all">Полить всё</string>
     <string name="farm_buy_plot">Новая грядка (монет: %1$d)</string>
     <string name="farm_collect_all">Забрать всё</string>
     <string name="farm_buy_animal">Купить животное</string>
@@ -112,4 +111,9 @@
     <string name="farm_house_button">Дом, нажмите, чтобы увидеть награды</string>
     <string name="farm_barn_button">Амбар, нажмите, чтобы открыть амбар</string>
     <string name="farm_truck_button">Пикап и почтовый ящик, нажмите, чтобы увидеть заказы</string>
+    <string name="farm_collect_all_shown">Забрать всё (%1$s)</string>
+    <string name="farm_collect_all_cost">Забрать всё (монет: %1$d)</string>
+    <string name="farm_water_all_shown">Полить всё (%1$s)</string>
+    <string name="farm_water_all_cost">Полить всё (монет: %1$d)</string>
+    <string name="farm_all_short">Не хватает монет для больших кнопок. Касаться грядок и животных по одному можно бесплатно.</string>
 </resources>
