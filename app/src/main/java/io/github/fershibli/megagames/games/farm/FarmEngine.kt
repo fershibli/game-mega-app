@@ -29,16 +29,16 @@ object FarmProgress {
     const val CARROT_STARS = 3
     const val CHICKEN_STARS = 6
     const val CORN_STARS = 10
-    const val COW_STARS = 16
-    const val TOMATO_STARS = 24
-    const val SHEEP_STARS = 34
-    const val STRAWBERRY_STARS = 46
+    const val COW_STARS = 19
+    const val TOMATO_STARS = 34
+    const val SHEEP_STARS = 56
+    const val STRAWBERRY_STARS = 86
 
     /** The mill, and the wheat that comes with it. */
-    const val MILL_STARS = 60
-    const val PUMPKIN_STARS = 78
-    const val LAKE_STARS = 100
-    const val NET_STARS = 130
+    const val MILL_STARS = 126
+    const val PUMPKIN_STARS = 178
+    const val LAKE_STARS = 244
+    const val NET_STARS = 330
 
     /** A pat counts at most once in this long per animal. */
     const val PAT_COOLDOWN_MINUTES = 120

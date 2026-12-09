@@ -29,8 +29,11 @@ class FarmBalanceTest {
      */
     private class Habit(val everyMinutes: Int, val fromHour: Int, val toHour: Int)
 
-    /** Steady play: a look every 2 minutes, all day long. The fastest anyone can go. */
-    private val steady = Habit(2, 0, 24)
+    /** Nonstop play: a look every 2 minutes, day and night. The fastest anyone can go. */
+    private val nonstop = Habit(2, 0, 24)
+
+    /** An avid player: a look every 5 minutes, all day long, from 7 in the morning to 11 at night. */
+    private val avid = Habit(5, 7, 23)
 
     /** Relaxed play: a look every hour, from 8 in the morning to 10 at night. */
     private val relaxed = Habit(60, 8, 22)
@@ -118,25 +121,42 @@ class FarmBalanceTest {
         }
     }
 
-    @Test
-    fun steadyPlayReachesEveryAchievement() {
-        val opened = play(steady, 60)
-        report("a look every 2 minutes", opened)
+    private val minutesPerDay = 24 * 60L
+
+    private fun assertAllInOrder(opened: Map<String, Long>) {
         assertEquals(FarmRules.achievements().map { it.key }.toSet(), opened.keys)
-        // Much longer than the first table (about an hour of steady play for all of it).
-        assertTrue("${opened["building-net"]} min", opened.getValue("building-net") >= 10 * 60)
         // Each achievement comes after the one before it.
         val times = FarmRules.achievements().map { opened.getValue(it.key) }
         assertEquals(times, times.sorted())
     }
 
     @Test
+    fun nonstopPlayReachesEveryAchievement() {
+        val opened = play(nonstop, 60)
+        report("a look every 2 minutes, day and night", opened)
+        assertAllInOrder(opened)
+        // Even without ever stopping, the net takes more than two days (the first table: under an hour).
+        assertTrue("${opened["building-net"]} min", opened.getValue("building-net") >= 2 * minutesPerDay)
+    }
+
+    @Test
+    fun anAvidPlayerTakesDaysToTheNetButGetsTheFirstAwardsInTheFirstHour() {
+        val opened = play(avid, 60)
+        report("a look every 5 minutes from 7 to 23", opened)
+        assertAllInOrder(opened)
+        // Carrot, hens and corn come within the first hour of play (play starts at 7:00).
+        listOf("crop-carrot", "animal-chicken", "crop-corn").forEach { assertTrue("$it ${opened[it]}", opened.getValue(it) <= 8 * 60) }
+        // The lake with its net takes days: not before the fourth day.
+        assertTrue("${opened["building-net"]} min", opened.getValue("building-net") >= 3 * minutesPerDay)
+    }
+
+    @Test
     fun relaxedPlayReachesEveryAchievementToo() {
         val opened = play(relaxed, 120)
         report("a look every hour from 8 to 22", opened)
-        assertEquals(FarmRules.achievements().map { it.key }.toSet(), opened.keys)
-        // Several days, not one afternoon.
-        assertTrue("${opened["building-net"]} min", opened.getValue("building-net") >= 3 * 24 * 60)
+        assertAllInOrder(opened)
+        // More than a week, not one afternoon.
+        assertTrue("${opened["building-net"]} min", opened.getValue("building-net") >= 7 * minutesPerDay)
         assertEquals(0, Crop.LETTUCE.stars)
     }
 }

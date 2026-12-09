@@ -1026,7 +1026,7 @@ class FarmTest {
         assertEquals(2 + FarmRules.YIELD, picked.count(Item.PUMPKIN))
         assertTrue(Crop.PUMPKIN !in FarmRules.unlocked(picked))
         assertEquals(picked, FarmRules.plant(picked, 0, Crop.PUMPKIN, t0))
-        // The tomato (16 stars now) also grows on.
+        // The tomato (more stars now too) also grows on.
         assertEquals("tomato", w.plots[4].crop)
         assertEquals(Stage.RIPE, FarmRules.stage(w.plots[4], t0 + 20 * min))
     }
@@ -1094,9 +1094,10 @@ class FarmTest {
         assertEquals(w.barn, after.barn)
         assertEquals(w.orders, after.orders)
         assertEquals(listOf("sheep"), after.specials.map { it.animal })
-        // The 16th star earns the cow: more can be bought now.
-        assertEquals(Animal.COW.stars, after.stars)
-        assertEquals(4, FarmRules.buyAnimal(after.copy(coins = 500, pens = after.pens.take(3)), Animal.COW, t0).pens.size)
+        // Delivering does not open the cow early: more cows wait for their stars, as for anyone.
+        val rich = after.copy(coins = 500, pens = after.pens.take(3))
+        assertEquals(rich, FarmRules.buyAnimal(rich, Animal.COW, t0))
+        assertEquals(4, FarmRules.buyAnimal(rich.copy(stars = Animal.COW.stars), Animal.COW, t0).pens.size)
         // Nothing happens for an order that is not there.
         assertEquals(after, FarmRules.deliverSpecial(after, 5, t0))
     }
