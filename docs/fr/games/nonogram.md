@@ -11,7 +11,7 @@ Peindre avec des nombres. Les nombres à côté de chaque ligne et au-dessus de 
 - Glissez le long d’une ligne ou d’une colonne pour peindre (ou marquer) plusieurs cases d’un coup.
 - Les nombres d’une ligne pâlissent quand ses cases peintes y correspondent.
 - **Annuler** reprend le dernier changement. **Indice** corrige d’abord une erreur ; sinon il peint une case qu’une ligne décide déjà.
-- Pincez pour zoomer sur les grandes grilles.
+- Pincez pour zoomer sur les grandes grilles. Quand la **Taille des pièces et des boutons** est plus grande dans les Réglages, le plateau s’ouvre déjà agrandi, dans le coin supérieur gauche, là où commencent les nombres des indices. Faites glisser deux doigts pour voir le reste ; le bouton **Revenir à la taille normale** montre tout le plateau.
 
 ## Niveaux
 

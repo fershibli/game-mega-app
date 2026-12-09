@@ -13,3 +13,5 @@ No Fácil e no Médio, as peças **que não estão livres ficam escurecidas**. *
 | Difícil | 144 (tartaruga clássica) | 1 |
 
 Cada distribuição é montada para **sempre ter solução**.
+
+Com um **Tamanho das peças e botões** maior nas Configurações, o tabuleiro já abre ampliado, no meio do tabuleiro. Arraste com dois dedos para ver o resto; o botão **Voltar ao tamanho normal** mostra o tabuleiro inteiro.

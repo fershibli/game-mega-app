@@ -75,6 +75,7 @@ Tous les plateaux peuvent être agrandis.
 
 - **Zoom à deux doigts** (activé par défaut) : posez deux doigts sur le plateau et écartez-les pour agrandir, rapprochez-les pour réduire. Déplacez le plateau agrandi avec deux doigts. Un seul doigt joue toujours normalement.
 - Pendant le zoom, un bouton (quatre coins) apparaît dans le coin inférieur pour **revenir à la taille normale**.
+- Certains jeux s’ouvrent **déjà agrandis** quand la **Taille des pièces et des boutons** dépasse 100 % (Kakuro, Sudoku des sommes, Nonogramme et Mahjong), chacun regardant l’endroit où il vaut mieux commencer. Les trois premières fois que chacun s’ouvre ainsi (avec le zoom à deux doigts activé), l’écran s’assombrit quelques secondes et une petite main montre comment faire glisser deux doigts ; touchez l’écran pour la faire disparaître.
 - En **mode une main**, deux doigts ne sont pas nécessaires ; voir plus bas.
 
 ## Réglages
@@ -83,7 +84,7 @@ Tous les plateaux peuvent être agrandis.
 |---|---|
 | **Langue** | English, Português, Español, Français, Italiano, Deutsch, Русский, 日本語, 中文, العربية, ou « Comme le téléphone ». Change toute l’application, y compris les mots croisés. |
 | **Taille du texte** | De 80 % à 160 % de la taille normale. |
-| **Taille des pièces et des boutons** | De 80 % à 160 %. Agrandit pavés numériques, claviers, cartes en main et autres commandes. Les plateaux occupent toujours l’écran ; utilisez le zoom pour les agrandir davantage. |
+| **Taille des pièces et des boutons** | De 80 % à 160 %. Agrandit pavés numériques, claviers, cartes en main et autres commandes. Les plateaux occupent toujours l’écran ; utilisez le zoom pour les agrandir davantage. Kakuro, Sudoku des sommes, Nonogramme et Mahjong s’ouvrent déjà agrandis avec cette taille. |
 | **Couleurs** | *Normal* (doux, contraste moyen) · *Contraste élevé* (couleurs vives, contours épais) · *Adapté au daltonisme* (couleurs qui restent distinctes, formes dessinées sur les pièces, jeu de cartes à quatre couleurs). |
 | **Mode sombre** | Fond sombre. Chaque mode de couleur a sa propre version sombre. |
 | **Zoom à deux doigts** | Active ou désactive le zoom et le déplacement à deux doigts. |

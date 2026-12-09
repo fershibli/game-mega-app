@@ -10,7 +10,7 @@ A crossword of numbers. Fill each white square with a digit from 1 to 9. Each ru
 - **Notes** turns the numbers into small reminders inside the square.
 - The runs through the selected square are tinted and their sums highlighted.
 - **Hint** first shows the combinations of digits that can make the sums of the selected square (→ across, ↓ down); tap it again to fill in the square.
-- **Undo** takes back the last change. Pinch to zoom in.
+- **Undo** takes back the last change. Pinch to zoom in. With a bigger **Piece and button size** in Settings, the board opens already zoomed in, at its top left where the clue numbers begin. Drag with two fingers to see the rest; the **Reset zoom** button shows the whole board.
 
 ## Levels
 

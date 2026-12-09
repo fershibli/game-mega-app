@@ -13,3 +13,5 @@ Bei Leicht und Mittel sind Steine, die **nicht frei sind, abgedunkelt**. **Tipp*
 | Schwer | 144 (klassische Schildkröte) | 1 |
 
 Jede Verteilung ist so aufgebaut, dass sie **immer lösbar** ist.
+
+Stellst du die **Größe von Spielsteinen und Tasten** in den Einstellungen höher ein, öffnet sich das Spielfeld schon vergrößert, in der Mitte des Spielfelds. Ziehe mit zwei Fingern, um den Rest zu sehen; die Taste **Zoom zurücksetzen** zeigt das ganze Spielfeld.
