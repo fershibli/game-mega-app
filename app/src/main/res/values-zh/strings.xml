@@ -13,6 +13,7 @@
     <string name="decrease">减小</string>
     <string name="increase">增大</string>
     <string name="zoom_reset">恢复正常大小</string>
+    <string name="zoom_hint">用两根手指拖动，查看棋盘的其余部分</string>
 
     <string name="difficulty_easy">简单</string>
     <string name="difficulty_medium">中等</string>

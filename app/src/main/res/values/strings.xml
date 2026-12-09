@@ -15,6 +15,7 @@
     <string name="decrease">Decrease</string>
     <string name="increase">Increase</string>
     <string name="zoom_reset">Reset zoom</string>
+    <string name="zoom_hint">Drag with two fingers to see the rest of the board</string>
 
     <!-- Difficulty -->
     <string name="difficulty_easy">Easy</string>

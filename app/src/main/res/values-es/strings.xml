@@ -13,6 +13,7 @@
     <string name="decrease">Disminuir</string>
     <string name="increase">Aumentar</string>
     <string name="zoom_reset">Volver al tamaño normal</string>
+    <string name="zoom_hint">Arrastra con dos dedos para ver el resto del tablero</string>
 
     <string name="difficulty_easy">Fácil</string>
     <string name="difficulty_medium">Medio</string>
