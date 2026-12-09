@@ -11,7 +11,7 @@ Colorare con i numeri. I numeri accanto a ogni riga e sopra ogni colonna indican
 - Trascina lungo una riga o una colonna per colorare (o segnare) più quadrati insieme.
 - I numeri di una linea diventano chiari quando i quadrati colorati corrispondono.
 - **Annulla mossa** toglie l’ultima modifica. **Suggerimento** prima corregge un errore; altrimenti colora un quadrato che una linea già decide.
-- Allarga con due dita per ingrandire le griglie più grandi.
+- Allarga con due dita per ingrandire le griglie più grandi. Con una **Dimensione di pezzi e pulsanti** maggiore nelle Impostazioni, il tabellone si apre già ingrandito, nell’angolo in alto a sinistra, dove iniziano i numeri degli indizi. Trascina con due dita per vedere il resto; il pulsante **Ripristina lo zoom** mostra tutto il tabellone.
 
 ## Livelli
 

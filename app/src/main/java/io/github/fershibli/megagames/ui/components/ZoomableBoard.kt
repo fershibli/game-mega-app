@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -31,15 +33,21 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.fershibli.megagames.R
 import io.github.fershibli.megagames.core.OneHandZoom
+import io.github.fershibli.megagames.core.rememberChoiceStore
 import io.github.fershibli.megagames.ui.theme.LocalSettings
 import io.github.fershibli.megagames.ui.theme.currentHaptics
 import kotlin.math.PI
@@ -48,11 +56,27 @@ import kotlin.math.atan2
 import kotlin.math.exp
 import kotlinx.coroutines.withTimeoutOrNull
 
+/**
+ * Where a board that opens zoomed in is looking: the point of the viewport that stays put when the
+ * zoom is applied, as a fraction of its width and height.
+ */
+enum class ZoomAnchor(internal val x: Float, internal val y: Float) {
+    /** The middle of the board (the default). */
+    CENTER(0.5f, 0.5f),
+
+    /** The top-left corner, for boards that keep their clues along the top and the left. */
+    TOP_LEFT(0f, 0f),
+}
+
 /** Zoom/pan state of a game board. Offsets are in viewport pixels, scale is 1x..[MAX_SCALE]. */
 @Stable
 class ZoomState(
     /** Zoom to show once the board's size is known (1 = the whole board). */
     private val initial: Float = 1f,
+    /** Where the board looks when it opens at [initial]. */
+    private val anchor: ZoomAnchor = ZoomAnchor.CENTER,
+    /** Whether to show the "drag to see the rest" hint when the zoom is applied by itself. */
+    private val hint: Boolean = false,
 ) {
     var scale by mutableFloatStateOf(1f)
         private set
@@ -62,19 +86,59 @@ class ZoomState(
         set(value) {
             val first = field == IntSize.Zero
             field = value
-            // The first time the board is measured, start at the initial zoom, centered.
-            if (first && initial > 1.01f && value != IntSize.Zero) zoomAt(Offset(value.width / 2f, value.height / 2f), initial)
+            // The first time the board is measured, start at the initial zoom, at its anchor.
+            if (first && initial > 1.01f && value != IntSize.Zero) {
+                zoomAt(Offset(value.width * anchor.x, value.height * anchor.y), initial)
+                hintVisible = hint
+                cornerPending = anchor == ZoomAnchor.TOP_LEFT
+            }
         }
+
+    internal var viewportCoords: LayoutCoordinates? = null
+
+    /** Where the board really is inside the viewport (see [Modifier.zoomBoard]). */
+    internal var boardCoords: LayoutCoordinates? = null
+
+    /** A board that opens at [ZoomAnchor.TOP_LEFT] still has to move its own corner to the viewport's. */
+    internal var cornerPending by mutableStateOf(false)
+        private set
+
+    /**
+     * A board rarely fills its viewport (a square board on a tall screen has room above and below),
+     * so the viewport's top-left corner may be empty. Once both are on screen, moves the board's own
+     * top-left corner, [margin] pixels in, to the viewport's. Only before the player moved the view.
+     */
+    internal fun alignToBoardCorner(margin: Float) {
+        if (!cornerPending) return
+        val view = viewportCoords?.takeIf { it.isAttached } ?: return
+        val board = boardCoords?.takeIf { it.isAttached } ?: return
+        cornerPending = false
+        val delta = board.positionInRoot() - view.positionInRoot() - Offset(margin, margin)
+        offset = clamp(offset - delta, scale)
+    }
+
+    /** True while the "drag to see the rest" hint is on screen: the zoom was applied by itself, not by the player. */
+    var hintVisible by mutableStateOf(false)
+        private set
+
+    /** The game this state belongs to, for counting how often its hint was shown. */
+    internal var hintKey: String? = null
+
+    fun dismissHint() {
+        hintVisible = false
+    }
 
     val isZoomed: Boolean get() = scale > 1.01f
 
     fun reset() {
+        cornerPending = false
         scale = 1f
         offset = Offset.Zero
     }
 
     /** Zooms to [newScale] keeping the viewport point [focus] fixed under the finger. */
     fun zoomAt(focus: Offset, newScale: Float) {
+        cornerPending = false
         val target = newScale.coerceIn(1f, MAX_SCALE)
         val ratio = target / scale
         offset = clamp(focus - (focus - offset) * ratio, target)
@@ -82,6 +146,7 @@ class ZoomState(
     }
 
     fun panBy(delta: Offset) {
+        cornerPending = false
         offset = clamp(offset + delta, scale)
     }
 
@@ -103,8 +168,27 @@ class ZoomState(
     }
 }
 
+/**
+ * A [ZoomState] that opens at [initial] looking at [anchor]. With [hintKey] (the game's key),
+ * a board that opens zoomed in shows the "drag to see the rest" hint, only for the first
+ * [ZOOM_HINT_STARTS] times that game does so.
+ */
+/**
+ * Marks the board inside a [ZoomableBoard]: a board that opens at [ZoomAnchor.TOP_LEFT] starts at its
+ * own top-left corner, not at the corner of the empty space around it.
+ */
+fun Modifier.zoomBoard(state: ZoomState): Modifier = onGloballyPositioned { state.boardCoords = it }
+
 @Composable
-fun rememberZoomState(initial: Float = 1f): ZoomState = remember { ZoomState(initial) }
+fun rememberZoomState(initial: Float = 1f, anchor: ZoomAnchor = ZoomAnchor.CENTER, hintKey: String? = null): ZoomState {
+    val store = rememberChoiceStore()
+    // Two fingers move the view, so without them (one-hand mode) the hint would say something untrue.
+    val pinch = LocalSettings.current.pinchZoom
+    return remember {
+        ZoomState(initial, anchor, hint = hintKey != null && pinch && store.zoomHintsShown(hintKey) < ZOOM_HINT_STARTS)
+            .also { it.hintKey = hintKey }
+    }
+}
 
 /**
  * Wraps a game board and adds the zoom gestures configured in Settings:
@@ -140,7 +224,9 @@ fun ZoomableBoard(
     Box(
         modifier
             .clipToBounds()
+            .testTag("zoom-board")
             .onSizeChanged { state.viewport = it }
+            .onGloballyPositioned { state.viewportCoords = it }
             .pointerInput(twoFinger, oneHand, oneHandMode, panWithOneFinger) {
                 zoomGestures(state, twoFinger, oneHand, oneHandMode, panWithOneFinger, haptics)
             },
@@ -168,6 +254,16 @@ fun ZoomableBoard(
                 content = content,
             )
         }
+        if (state.cornerPending) {
+            val margin = with(LocalDensity.current) { 4.dp.toPx() }
+            // Let the first frame lay the board out and zoom it, then move its corner into place.
+            LaunchedEffect(state) {
+                withFrameNanos { }
+                withFrameNanos { }
+                state.alignToBoardCorner(margin)
+            }
+        }
+        if (state.hintVisible) ZoomHint(state)
         if (state.isZoomed) {
             RoundIconButton(
                 AppIcon.ZOOM_RESET, stringResource(R.string.zoom_reset), { state.reset() },

@@ -32,6 +32,7 @@ import io.github.fershibli.megagames.ui.components.ButtonStyle
 import io.github.fershibli.megagames.ui.components.GameLayout
 import io.github.fershibli.megagames.ui.components.LoadGame
 import io.github.fershibli.megagames.ui.components.StatusPill
+import io.github.fershibli.megagames.ui.components.ZoomAnchor
 import io.github.fershibli.megagames.ui.components.rememberZoomState
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.LocalSettings
@@ -119,9 +120,10 @@ private fun MahjongScreen(state: MutableState<MahjongState>, host: GameHost) {
     }
 
     GameLayout(
-        // The layout always fits the screen, so a bigger piece size starts the board zoomed in
-        // (centered); the reset button or a pinch shows the whole layout again.
-        zoom = rememberZoomState(LocalSettings.current.pieceScale),
+        // The layout always fits the screen, so a bigger piece size starts the board zoomed in.
+        // Its tiles pile up around the middle, so it looks at the center; the reset button or a
+        // pinch shows the whole layout again.
+        zoom = rememberZoomState(LocalSettings.current.pieceScale, ZoomAnchor.CENTER, hintKey = "mahjong"),
         status = {
             val text = if (pairs.isEmpty() && s.tiles.isNotEmpty()) stringResource(R.string.mahjong_stuck)
             else stringResource(R.string.mahjong_status, s.tiles.size, pairs.size)

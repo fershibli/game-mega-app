@@ -9,7 +9,7 @@ Un sudoku sin ningún número dado. Como siempre, cada fila, columna y caja de 3
 - Como en el Sudoku: toca un cuadro y luego un número; **Notas** para pequeños recordatorios; **Deshacer** para volver atrás.
 - Los cuadros de la zona elegida se colorean.
 - **Pista** primero muestra las combinaciones que forman la suma de la zona del cuadro elegido; tócala otra vez para rellenar el cuadro.
-- Pellizca para ampliar.
+- Pellizca para ampliar. Con un **Tamaño de piezas y botones** mayor en Ajustes, el tablero se abre ya ampliado, por el centro del tablero. Arrastra con dos dedos para ver el resto; el botón **Volver al tamaño normal** muestra el tablero entero.
 
 ## Niveles
 

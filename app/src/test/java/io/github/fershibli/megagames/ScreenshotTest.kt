@@ -985,4 +985,42 @@ class ScreenshotTest {
     @Test fun heartsBig() = TrickCardsUiTest.heartsScreenshotHost().let { host -> shot("game_hearts_big", Settings(pieceScale = 1.4f)) { GameContent(GameId.HEARTS, host) } }
     @Test fun escova() = TrickCardsUiTest.escovaScreenshotHost().let { host -> shot("game_escova") { GameContent(GameId.ESCOVA, host) } }
 
+    /** A game opened zoomed in by a bigger piece size, in Portuguese. */
+    private val zoomedPt = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, pieceScale = 1.6f)
+
+    /** Runs [shot] as if the hint of [key] had already been shown as often as it ever is. */
+    private fun withoutHint(key: String, shot: () -> Unit) {
+        val store = io.github.fershibli.megagames.core.ChoiceStore(RuntimeEnvironment.getApplication())
+        repeat(io.github.fershibli.megagames.ui.components.ZOOM_HINT_STARTS) { store.countZoomHint(key) }
+        shot()
+    }
+
+    @Test fun nonogramZoomedPt() = withoutHint("nonogram") { gameShot("game_nonogram_zoomed_pt", GameId.NONOGRAM, Difficulty.MEDIUM, zoomedPt) }
+    @Test fun kakuroZoomedPt() = withoutHint("kakuro") { gameShot("game_kakuro_zoomed_pt", GameId.KAKURO, Difficulty.MEDIUM, zoomedPt) }
+    @Test fun killerZoomedPt() = withoutHint("killer") { gameShot("game_killer_zoomed_pt", GameId.KILLER, Difficulty.MEDIUM, zoomedPt) }
+
+    /** The hint over a board that opened zoomed in, a moment after it started (the hand halfway along its path). */
+    private fun zoomHintShot(name: String, game: GameId, settings: Settings) {
+        rule.mainClock.autoAdvance = false
+        rule.setContent {
+            MegaGamesTheme(settings) {
+                Column(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
+                    TopBar(stringResource(game.title), {})
+                    Box(Modifier.weight(1f)) { GameContent(game, GameHost(game, Difficulty.MEDIUM, null, null, game.variant(null)) {}) }
+                }
+            }
+        }
+        val end = System.currentTimeMillis() + 60_000
+        while (rule.onAllNodesWithTag("zoom-hint").fetchSemanticsNodes().isEmpty()) {
+            check(System.currentTimeMillis() < end) { "the hint never showed up" }
+            rule.mainClock.advanceTimeBy(16)
+            Thread.sleep(10)
+        }
+        rule.mainClock.advanceTimeBy(900)
+        rule.waitForIdle()
+        save(name)
+    }
+
+    @Test fun zoomHintPt() = zoomHintShot("zoom_hint_pt", GameId.NONOGRAM, zoomedPt)
+    @Test fun zoomHintDarkPt() = zoomHintShot("zoom_hint_dark_pt", GameId.NONOGRAM, zoomedPt.copy(darkMode = true))
 }

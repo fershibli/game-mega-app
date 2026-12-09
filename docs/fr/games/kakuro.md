@@ -10,7 +10,7 @@ Des mots croisés de chiffres. Remplissez chaque case blanche avec un chiffre de
 - **Notes** transforme les chiffres en petits pense-bêtes dans la case.
 - Les suites de la case choisie sont teintées et leurs sommes mises en avant.
 - **Indice** montre d’abord les combinaisons de chiffres qui donnent les sommes de la case choisie (→ horizontale, ↓ verticale) ; touchez-le encore pour remplir la case.
-- **Annuler** reprend le dernier changement. Pincez pour zoomer.
+- **Annuler** reprend le dernier changement. Pincez pour zoomer. Quand la **Taille des pièces et des boutons** est plus grande dans les Réglages, le plateau s’ouvre déjà agrandi, dans le coin supérieur gauche, là où commencent les nombres des indices. Faites glisser deux doigts pour voir le reste ; le bouton **Revenir à la taille normale** montre tout le plateau.
 
 ## Niveaux
 

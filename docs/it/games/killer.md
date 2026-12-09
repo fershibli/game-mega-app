@@ -9,7 +9,7 @@ Un sudoku senza nessun numero dato. Come sempre, ogni riga, colonna e riquadro 3
 - Come nel Sudoku: tocca un quadrato, poi un numero; **Note** per piccoli promemoria; **Annulla mossa** per tornare indietro.
 - I quadrati della gabbia scelta si colorano.
 - **Suggerimento** prima mostra le combinazioni che danno la somma della gabbia del quadrato scelto; toccalo di nuovo per riempire il quadrato.
-- Allarga con due dita per ingrandire.
+- Allarga con due dita per ingrandire. Con una **Dimensione di pezzi e pulsanti** maggiore nelle Impostazioni, il tabellone si apre già ingrandito, al centro del tabellone. Trascina con due dita per vedere il resto; il pulsante **Ripristina lo zoom** mostra tutto il tabellone.
 
 ## Livelli
 

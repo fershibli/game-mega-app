@@ -75,6 +75,7 @@ Ogni tabellone si può ingrandire.
 
 - **Zoom con due dita** (attivo all’inizio): appoggia due dita sul tabellone e allargale per ingrandire, avvicinale per rimpicciolire. Sposta il tabellone ingrandito con due dita. Con un dito solo si gioca sempre normalmente.
 - Mentre lo zoom è attivo, nell’angolo in basso compare un pulsante **ripristina** (quattro angoli): toccalo per tornare alla dimensione normale.
+- Alcuni giochi si aprono **già ingranditi** quando la **Dimensione di pezzi e pulsanti** supera il 100 % (Kakuro, Sudoku delle somme, Nonogramma e Mahjong), ognuno guardando il punto da cui conviene cominciare. Le prime tre volte che ciascuno si apre così (con lo zoom con due dita attivo), lo schermo si oscura per qualche secondo e una manina mostra come trascinare con due dita; tocca lo schermo per toglierla.
 - Nella **modalità una mano** non servono due dita: vedi qui sotto.
 
 ## Impostazioni
@@ -83,7 +84,7 @@ Ogni tabellone si può ingrandire.
 |---|---|
 | **Lingua** | English, Português, Español, Français, Italiano, Deutsch, Русский, 日本語, 中文, العربية, oppure **Come il telefono**. Cambia tutta l’app, comprese le parole dei cruciverba. |
 | **Dimensione del testo** | Dall’80 % al 160 % della dimensione normale. |
-| **Dimensione di pezzi e pulsanti** | Dall’80 % al 160 %. Ingrandisce tastierini numerici, tastiere, carte in mano e gli altri comandi. I tabelloni occupano sempre tutto lo schermo; per ingrandirli ancora usa lo zoom. |
+| **Dimensione di pezzi e pulsanti** | Dall’80 % al 160 %. Ingrandisce tastierini numerici, tastiere, carte in mano e gli altri comandi. I tabelloni occupano sempre tutto lo schermo; per ingrandirli ancora usa lo zoom. Kakuro, Sudoku delle somme, Nonogramma e Mahjong si aprono già ingranditi con questa dimensione. |
 | **Colori** | *Normale* (colori tenui, contrasto medio) · *Alto contrasto* (colori forti, bordi spessi) · *Adatto ai daltonici* (colori che restano distinguibili, con forme disegnate sui pezzi e carte in quattro colori). |
 | **Modalità scura** | Sfondo scuro. Ogni modalità di colore ha la sua versione scura. |
 | **Zoom con due dita** | Attiva o disattiva lo zoom e lo spostamento con due dita. |

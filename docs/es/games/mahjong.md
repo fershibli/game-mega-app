@@ -13,3 +13,5 @@ En Fácil y Medio, las fichas **que no están libres se oscurecen**. **Pista** m
 | Difícil | 144 (tortuga clásica) | 1 |
 
 Cada reparto se construye para que **siempre tenga solución**.
+
+Con un **Tamaño de piezas y botones** mayor en Ajustes, el tablero se abre ya ampliado, por el centro del tablero. Arrastra con dos dedos para ver el resto; el botón **Volver al tamaño normal** muestra el tablero entero.

@@ -75,6 +75,7 @@ Jedes Spielfeld lässt sich vergrößern.
 
 - **Mit zwei Fingern zoomen** (von Anfang an eingeschaltet): Lege zwei Finger auf das Spielfeld und ziehe sie auseinander, um zu vergrößern; schiebe sie zusammen, um zu verkleinern. Mit zwei Fingern verschiebst du das vergrößerte Spielfeld. Mit einem Finger spielst du immer ganz normal.
 - Solange vergrößert ist, erscheint in der unteren Ecke eine Taste **Zoom zurücksetzen** (vier Ecken); tippe darauf, um zur normalen Größe zurückzukehren.
+- Manche Spiele öffnen sich **schon vergrößert**, wenn die **Größe von Spielsteinen und Tasten** über 100 % liegt (Kakuro, Summen-Sudoku, Nonogramm und Mahjong); jedes schaut dorthin, wo man am besten beginnt. Bei den ersten drei Malen, in denen sich ein Spiel so öffnet (bei eingeschaltetem Zoomen mit zwei Fingern), wird der Bildschirm für ein paar Sekunden abgedunkelt, und eine kleine Hand zeigt, wie man mit zwei Fingern zieht; tippe auf den Bildschirm, um sie wegzuschicken.
 - Im **Einhand-Modus** brauchst du keine zwei Finger, siehe unten.
 
 ## Einstellungen
@@ -83,7 +84,7 @@ Jedes Spielfeld lässt sich vergrößern.
 |---|---|
 | **Sprache** | English, Português, Español, Français, Italiano, Deutsch, Русский, 日本語, 中文, العربية oder „Sprache des Telefons“. Ändert die ganze App, auch die Wörter im Kreuzworträtsel. |
 | **Textgröße** | 80 % bis 160 % der normalen Größe. |
-| **Größe von Spielsteinen und Tasten** | 80 % bis 160 %. Vergrößert Zahlenfelder, Tastaturen, die Karten in deiner Hand und andere Bedienelemente. Spielfelder füllen immer den Bildschirm aus; mit dem Zoom kannst du sie noch weiter vergrößern. |
+| **Größe von Spielsteinen und Tasten** | 80 % bis 160 %. Vergrößert Zahlenfelder, Tastaturen, die Karten in deiner Hand und andere Bedienelemente. Spielfelder füllen immer den Bildschirm aus; mit dem Zoom kannst du sie noch weiter vergrößern. Kakuro, Summen-Sudoku, Nonogramm und Mahjong öffnen sich bei dieser Größe schon vergrößert. |
 | **Farben** | *Normal* (sanft, mittlerer Kontrast) · *Hoher Kontrast* (kräftige Farben, dicke Umrisse) · *Für Farbenblinde* (Farben, die unterscheidbar bleiben, mit Formen auf den Spielsteinen und Karten in vier Farben). |
 | **Dunkler Modus** | Dunkler Hintergrund. Jeder Farbmodus hat seine eigene dunkle Version. |
 | **Mit zwei Fingern zoomen** | Schaltet das Zoomen und Verschieben mit zwei Fingern ein oder aus. |

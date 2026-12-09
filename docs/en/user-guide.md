@@ -87,6 +87,7 @@ Every game board can be enlarged.
 
 - **Pinch to zoom** (on by default): put two fingers on the board and spread them apart to enlarge, pinch to shrink. Move the enlarged board with two fingers. One finger always plays normally.
 - A **reset** button (four corners) appears in the lower corner while zoomed; tap it to go back to the normal size.
+- Some games open **already zoomed in** when **Piece and button size** is above 100 % (Kakuro, Killer sudoku, Nonogram and Mahjong), each looking at the place where it is best to start. The first three times each of them opens like that (with pinch to zoom on), the screen dims for a few seconds and a little hand shows how to drag with two fingers; touch the screen to put it away.
 - In **one-hand mode** two fingers are not needed, see below.
 
 ## Settings
@@ -95,7 +96,7 @@ Every game board can be enlarged.
 |---|---|
 | **Language** | English, Português, Español, Français, Italiano, Deutsch, Русский, 日本語, 中文, العربية, or "Same as the phone". Changes the whole app, including the crossword words. |
 | **Text size** | 80 % to 160 % of the normal size. |
-| **Piece and button size** | 80 % to 160 %. Enlarges number pads, keyboards, cards in your hand and other controls. Boards always fill the screen; use zoom to enlarge them further. |
+| **Piece and button size** | 80 % to 160 %. Enlarges number pads, keyboards, cards in your hand and other controls. Boards always fill the screen; use zoom to enlarge them further. Kakuro, Killer sudoku, Nonogram and Mahjong open already zoomed in at this size. |
 | **Colors** | *Normal* (soft, medium contrast) · *High contrast* (strong colors, thick outlines) · *Color blind friendly* (colors that stay distinct, with shapes drawn on pieces and a four-color card deck). |
 | **Dark mode** | Dark background. Each color mode has its own dark version. |
 | **Pinch to zoom** | Turns two-finger zoom and two-finger panning on or off. |
