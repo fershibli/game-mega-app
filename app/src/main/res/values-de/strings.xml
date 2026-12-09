@@ -13,6 +13,7 @@
     <string name="decrease">Verkleinern</string>
     <string name="increase">Vergrößern</string>
     <string name="zoom_reset">Zoom zurücksetzen</string>
+    <string name="zoom_hint">Mit zwei Fingern ziehen, um den Rest des Spielfelds zu sehen</string>
 
     <!-- Difficulty -->
     <string name="difficulty_easy">Leicht</string>

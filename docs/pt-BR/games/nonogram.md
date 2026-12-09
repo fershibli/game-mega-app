@@ -11,7 +11,7 @@ Pintar por números. Os números ao lado de cada linha e acima de cada coluna d�
 - Arraste por uma linha ou coluna para pintar (ou marcar) vários quadrados de uma vez.
 - Os números de uma linha ficam claros quando os quadrados pintados correspondem a eles.
 - **Desfazer** volta a última mudança. **Dica** primeiro corrige um erro; senão, pinta um quadrado que uma linha já decide.
-- Use o gesto de pinça para ampliar as grades maiores.
+- Use o gesto de pinça para ampliar as grades maiores. Com um **Tamanho das peças e botões** maior nas Configurações, o tabuleiro já abre ampliado, no canto superior esquerdo, onde começam os números das pistas. Arraste com dois dedos para ver o resto; o botão **Voltar ao tamanho normal** mostra o tabuleiro inteiro.
 
 ## Níveis
 

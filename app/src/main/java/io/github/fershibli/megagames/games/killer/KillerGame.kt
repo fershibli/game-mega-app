@@ -39,6 +39,9 @@ import io.github.fershibli.megagames.ui.art.text
 import io.github.fershibli.megagames.ui.components.GameLayout
 import io.github.fershibli.megagames.ui.components.LoadGame
 import io.github.fershibli.megagames.ui.components.StatusPill
+import io.github.fershibli.megagames.ui.components.ZoomAnchor
+import io.github.fershibli.megagames.ui.components.rememberZoomState
+import io.github.fershibli.megagames.ui.theme.LocalSettings
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.Palette
 import kotlinx.serialization.Serializable
@@ -124,6 +127,7 @@ private fun KillerScreen(state: MutableState<KillerState>, host: GameHost) {
     val counts = IntArray(10).also { c -> s.values.forEach { c[it]++ } }
 
     GameLayout(
+        zoom = rememberZoomState(LocalSettings.current.pieceScale, ZoomAnchor.CENTER, hintKey = "killer"),
         status = {
             val status = when {
                 s.hintCell == s.selected -> {
