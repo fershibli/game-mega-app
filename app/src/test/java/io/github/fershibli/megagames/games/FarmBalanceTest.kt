@@ -53,7 +53,8 @@ class FarmBalanceTest {
 
     /** One visit: collect, deliver, sell the rest, then sow, grind, fish and buy for what is asked. */
     private fun visit(start: FarmWorld, now: Long, random: Random): FarmWorld {
-        var w = FarmRules.gatherAll(start, now).first
+        // "Collect all" and "Water all" cost coins: the player uses them when the coins cover them, and taps one by one (free) otherwise.
+        var w = if (FarmRules.canGatherAll(start, now)) FarmRules.gatherAll(start, now).first else gatherOneByOne(start, now)
         while (true) {
             val i = w.orders.indexOfFirst { FarmRules.canDeliver(w, it) }
             if (i < 0) break
@@ -91,7 +92,7 @@ class FarmBalanceTest {
             val crop = wanted.maxByOrNull { it.item.price } ?: open.maxByOrNull { (it.item.price * FarmRules.YIELD - it.seedCost).toDouble() / it.minutes }
             if (crop != null) w = FarmRules.plant(w, i, crop, now)
         }
-        w = FarmRules.waterAll(w, now)
+        w = if (FarmRules.canWaterAll(w, now)) FarmRules.waterAll(w, now) else w.plots.indices.fold(w) { acc, i -> FarmRules.water(acc, i, now) }
         // Build and grow the farm with what is left, keeping a little for seeds.
         Building.entries.forEach { if (FarmRules.canBuild(w, it)) w = FarmRules.build(w, it, now) }
         val nextBuilding = Building.entries.firstOrNull { !FarmRules.isBuilt(w, it) && it.cost > 0 }
@@ -100,6 +101,13 @@ class FarmBalanceTest {
         if (kind != null && w.pens.size < FarmRules.MAX_PENS && w.coins >= kind.cost + 30 + saving) w = FarmRules.buyAnimal(w, kind, now)
         if (FarmRules.canBuyPlot(w) && w.coins >= FarmRules.plotCost(w) + 30 + saving) w = FarmRules.buyPlot(w)
         return w
+    }
+
+    /** Every bed, animal, the mill and the net tapped one at a time: free. */
+    private fun gatherOneByOne(start: FarmWorld, now: Long): FarmWorld {
+        var w = start.plots.indices.fold(start) { acc, i -> FarmRules.harvest(acc, i, now) }
+        w = w.pens.indices.fold(w) { acc, i -> FarmRules.collect(acc, i, now) }
+        return FarmRules.collectNet(FarmRules.collectMill(w, now), now)
     }
 
     private fun report(name: String, opened: Map<String, Long>) {

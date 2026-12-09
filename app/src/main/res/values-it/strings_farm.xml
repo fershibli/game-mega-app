@@ -30,7 +30,6 @@
     <string name="farm_seed_option">%1$s · %2$d monete · %3$d min</string>
     <string name="farm_no_coins">Monete insufficienti. Prima vendi qualcosa nel fienile.</string>
     <string name="farm_more_with_stars">Arrivano altri semi e animali man mano che guadagni stelle con gli ordini.</string>
-    <string name="farm_water_all">Annaffia tutto</string>
     <string name="farm_buy_plot">Nuova aiuola (%1$d monete)</string>
     <string name="farm_collect_all">Prendi tutto</string>
     <string name="farm_buy_animal">Compra un animale</string>
@@ -114,4 +113,9 @@
     <string name="farm_special_note">Questi animali sono già tuoi e restano nella fattoria.</string>
     <string name="farm_special_delivered">Ordine speciale consegnato! I tuoi animali restano con te. +%1$d monete e una stella.</string>
     <string name="farm_achievement_already">Già nella tua fattoria</string>
+    <string name="farm_collect_all_shown">Prendi tutto (%1$s)</string>
+    <string name="farm_collect_all_cost">Prendi tutto (%1$d monete)</string>
+    <string name="farm_water_all_shown">Annaffia tutto (%1$s)</string>
+    <string name="farm_water_all_cost">Annaffia tutto (%1$d monete)</string>
+    <string name="farm_all_short">Monete insufficienti per i pulsanti grandi. Toccare le aiuole e gli animali uno alla volta è gratis.</string>
 </resources>

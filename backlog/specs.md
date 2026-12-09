@@ -30,7 +30,7 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 20 | [Pinball: botões maiores, sem pausa e com Tilt](items/20-pinball-botoes-e-tilt.md) | jogo | — | feito |
 | 21 | [Fazenda: versão do save e migração](items/21-fazenda-versao-do-save.md) | jogo + salvamento | — | livre (prioridade alta) |
 | 22 | [Fazenda: progressão mais longa](items/22-fazenda-progressao-mais-longa.md) | jogo | 21 | livre (prioridade alta) |
-| 23 | [Fazenda: "Coletar tudo" e "Regar tudo" pagos](items/23-fazenda-coletar-e-regar-pagos.md) | jogo | 21 | livre |
+| 23 | [Fazenda: "Coletar tudo" e "Regar tudo" pagos](items/23-fazenda-coletar-e-regar-pagos.md) | jogo | 21 | feito |
 | 24 | [Fazenda: alimentar os animais, ração e receitas secretas](items/24-fazenda-racao-e-receitas.md) | jogo | 21, 22, 26 | livre |
 | 25 | [Fazenda: construções como botões](items/25-fazenda-construcoes-como-botoes.md) | jogo + visual | — | livre |
 | 26 | [Fazenda: melhorias](items/26-fazenda-melhorias.md) | jogo | 21, 22 | livre |

@@ -271,6 +271,28 @@ class ScreenshotTest {
         seedFarm(full = true, stars = 16, mill = workingMill(), lake = lakeWithNet())
         gameShot("game_farm_high_contrast", GameId.FARM, settings = Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST))
     }
+    /** The big buttons with their prices (the bigger the farm, the dearer), in light, dark and the largest text. */
+    @Test fun farmPaidPt() {
+        seedFarm(full = true)
+        gameShot("game_farm_paid_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    }
+    @Test fun farmPaidDarkPt() {
+        seedFarm(full = true)
+        gameShot("game_farm_paid_dark_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    }
+    @Test fun farmPaidBigTextPt() {
+        seedFarm(full = true)
+        gameShot("game_farm_paid_big_text_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+    }
+    /** Not enough coins: the buttons rest and a line says one by one is free. */
+    @Test fun farmPaidShortPt() {
+        seedFarm(full = true, coins = 3)
+        gameShot("game_farm_paid_short_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    }
+    @Test fun farmPaidShortBigTextPt() {
+        seedFarm(full = true, coins = 3)
+        gameShot("game_farm_paid_short_big_text_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+    }
     @Test fun farmNewBedPt() {
         seedFarm()
         gameShot("game_farm_new_bed_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
@@ -556,14 +578,20 @@ class ScreenshotTest {
     @Test fun pinball() = pinballShot("game_pinball", Settings())
     @Test fun pinballPt() = pinballShot("game_pinball_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun pinballDark() = pinballShot("game_pinball_dark", Settings(darkMode = true), launch = false)
+    /** A score in the millions with the trophy and the double points: the panel keeps its size. */
+    @Test fun pinballHighScorePt() = pinballShot(
+        "game_pinball_high_score_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), launch = false,
+        restored = io.github.fershibli.megagames.games.pinball.PinballState(Difficulty.EASY, score = 9_876_543, balls = 3, recordToBeat = 9_000_000, multiplier = 2, served = 1),
+    )
 
     /** The fair table with the ball launched and rolling (or waiting on the plunger). */
-    private fun pinballShot(name: String, settings: Settings, launch: Boolean = true) {
+    private fun pinballShot(name: String, settings: Settings, launch: Boolean = true, restored: io.github.fershibli.megagames.games.pinball.PinballState? = null) {
+        val json = restored?.let { io.github.fershibli.megagames.core.AppJson.encodeToJsonElement(io.github.fershibli.megagames.games.pinball.PinballState.serializer(), it) }
         rule.setContent {
             MegaGamesTheme(settings) {
                 Column(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
                     TopBar(stringResource(GameId.PINBALL.title), {})
-                    Box(Modifier.weight(1f)) { GameContent(GameId.PINBALL, GameHost(GameId.PINBALL, Difficulty.EASY, null, null) {}) }
+                    Box(Modifier.weight(1f)) { GameContent(GameId.PINBALL, GameHost(GameId.PINBALL, Difficulty.EASY, json, null) {}) }
                 }
             }
         }
