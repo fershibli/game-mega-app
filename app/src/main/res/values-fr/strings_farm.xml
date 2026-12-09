@@ -30,7 +30,6 @@
     <string name="farm_seed_option">%1$s · %2$d pièces · %3$d min</string>
     <string name="farm_no_coins">Pas assez de pièces. Vendez d’abord quelque chose à la grange.</string>
     <string name="farm_more_with_stars">D’autres graines et animaux arrivent à mesure que vous gagnez des étoiles avec les commandes.</string>
-    <string name="farm_water_all">Tout arroser</string>
     <string name="farm_buy_plot">Nouveau carré (%1$d pièces)</string>
     <string name="farm_collect_all">Tout ramasser</string>
     <string name="farm_buy_animal">Acheter un animal</string>
@@ -109,4 +108,9 @@
     <string name="farm_achievement_stars">Étoiles requises : %1$d</string>
     <string name="farm_achievement_unlocked">Débloqué</string>
     <string name="farm_achievement_needs_mill">Construisez d\'abord le moulin</string>
+    <string name="farm_collect_all_shown">Tout ramasser (%1$s)</string>
+    <string name="farm_collect_all_cost">Tout ramasser (%1$d pièces)</string>
+    <string name="farm_water_all_shown">Tout arroser (%1$s)</string>
+    <string name="farm_water_all_cost">Tout arroser (%1$d pièces)</string>
+    <string name="farm_all_short">Pas assez de pièces pour les gros boutons. Toucher les carrés et les animaux un par un est gratuit.</string>
 </resources>

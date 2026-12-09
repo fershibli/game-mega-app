@@ -30,7 +30,6 @@
     <string name="farm_seed_option">%1$s · %2$d monedas · %3$d min</string>
     <string name="farm_no_coins">Faltan monedas. Vende algo en el granero primero.</string>
     <string name="farm_more_with_stars">Llegan más semillas y animales a medida que ganas estrellas con los pedidos.</string>
-    <string name="farm_water_all">Regar todo</string>
     <string name="farm_buy_plot">Nuevo bancal (%1$d monedas)</string>
     <string name="farm_collect_all">Recoger todo</string>
     <string name="farm_buy_animal">Comprar un animal</string>
@@ -109,4 +108,9 @@
     <string name="farm_achievement_stars">Estrellas necesarias: %1$d</string>
     <string name="farm_achievement_unlocked">Desbloqueado</string>
     <string name="farm_achievement_needs_mill">Construye primero el molino</string>
+    <string name="farm_collect_all_shown">Recoger todo (%1$s)</string>
+    <string name="farm_collect_all_cost">Recoger todo (%1$d monedas)</string>
+    <string name="farm_water_all_shown">Regar todo (%1$s)</string>
+    <string name="farm_water_all_cost">Regar todo (%1$d monedas)</string>
+    <string name="farm_all_short">Faltan monedas para los botones grandes. Tocar los bancales y los animales uno a uno es gratis.</string>
 </resources>
