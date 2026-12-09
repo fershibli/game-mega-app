@@ -795,7 +795,7 @@ class FarmTest {
                     val f = grid.center(c, r)
                     scenery += Rect(f.x - px * 8, f.y - px * 34, f.x + px * 8, f.y + px * 3)
                 }
-                for ((c, r) in listOf(0 to 0, 3 to 0, 6 to 0, 0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }) {
+                for ((c, r) in listOf(3 to 0, 6 to 0, 0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }) {
                     val f = grid.center(c, r)
                     scenery += Rect(f.x - px * 6, f.y - px * 12, f.x + px * 6, f.y)
                 }
@@ -809,10 +809,16 @@ class FarmTest {
                 }
                 assertFalse(truck.overlaps(mailbox))
                 assertFalse(house.overlaps(FarmMap.barnBounds(grid)))
+                // The truck stands on a tile (a gravel driveway), right at its middle, and the whole picture is on the driveway's width.
+                val tile = grid.cellAt(FarmMap.truckFoot(grid) - androidx.compose.ui.geometry.Offset(0f, 1f))
+                assertEquals(FarmMap.TRUCK_COL.toInt() to FarmMap.TRUCK_ROW.toInt(), tile)
+                assertTrue(tile in FarmMap.driveway)
+                assertTrue("$truck", truck.height > px * 12 && truck.width >= px * 28)
             }
         }
         // The new pictures are whole, and the touch target grows a small picture to the minimum.
-        assertEquals(24, FarmSprites.truck.width)
+        assertEquals(28, FarmSprites.truck.width)
+        assertTrue(FarmSprites.truck.width > FarmSprites.house.width)
         assertEquals(9, FarmSprites.mailbox.width)
         val small = Rect(0f, 0f, 30f, 20f)
         val target = FarmMap.touchTarget(small, 48f)

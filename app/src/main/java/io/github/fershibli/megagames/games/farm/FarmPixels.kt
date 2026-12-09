@@ -64,8 +64,8 @@ object FarmMap {
      * from the house, the barn and the beds, so nothing covers it and the farm does not grow. The
      * cell lies off the map (on the meadow behind it), which is why it is a fraction.
      */
-    const val MILL_COL = -3.5f
-    const val MILL_ROW = 2.9f
+    const val MILL_COL = -3.75f
+    const val MILL_ROW = 3.15f
 
     /** Foot of the mill (the middle of its base) on the screen. */
     fun millFoot(grid: IsoGrid): Offset = grid.toScreen(MILL_COL + 0.5f, MILL_ROW + 0.5f)
@@ -110,12 +110,16 @@ object FarmMap {
     const val BARN_ROW = -0.6f
 
     /**
-     * Where the pickup truck is parked, in the meadow beside the house (to its left, behind the
-     * beds' tallest crops, clear of the mill and of the trees), with the mailbox right next to it.
-     * Like the mill, the cell lies off the map, so the farm does not grow.
+     * The tile the pickup truck stands on, beside the house (up and to its left, above the beds'
+     * tallest crops and clear of the mill and the buildings), with the mailbox right next to it
+     * towards the house. The tile lies off the map, on a small gravel [driveway] of four tiles
+     * drawn under the truck, so the farm does not grow.
      */
-    const val TRUCK_COL = -3.35f
-    const val TRUCK_ROW = -0.45f
+    const val TRUCK_COL = -3f
+    const val TRUCK_ROW = 0f
+
+    /** The gravel tiles under the truck (a block of 2 × 2 tiles whose middle is the truck's tile corner). */
+    val driveway: List<Pair<Int, Int>> = listOf(-4 to -1, -3 to -1, -4 to 0, -3 to 0)
 
     /** Pixels between the truck's nose and the mailbox, in picture squares. */
     private const val MAILBOX_GAP = 1
@@ -124,11 +128,14 @@ object FarmMap {
     fun barnFoot(grid: IsoGrid): Offset = grid.toScreen(BARN_COL + 0.5f, BARN_ROW + 0.5f)
     fun truckFoot(grid: IsoGrid): Offset = grid.toScreen(TRUCK_COL + 0.5f, TRUCK_ROW + 0.5f)
 
-    /** Foot of the mailbox: just in front of the truck's nose. */
+    /**
+     * Foot of the mailbox: just in front of the truck's nose, one picture square higher so it stands
+     * clear of the house's roof line.
+     */
     fun mailboxFoot(grid: IsoGrid): Offset {
         val px = farmPixel(grid)
         val half = (FarmSprites.truck.width + FarmSprites.mailbox.width) / 2f + MAILBOX_GAP
-        return truckFoot(grid) + Offset(half * px, 0f)
+        return truckFoot(grid) + Offset(half * px, -px)
     }
 
     /** The picture of [art] standing at [foot], as [stand] draws it. */
@@ -671,23 +678,26 @@ object FarmSprites {
     )
 
     /**
-     * The pickup truck parked beside the house: a blue cab, a cargo bed with two crates and a
-     * headlight to the right. Tapping it (with the mailbox) opens the orders. Its look will grow
-     * with the farm later.
+     * The pickup truck parked beside the house, seen from the side like the house and the barn: a
+     * blue cab with a hood, a cargo bed with two crates, chrome bumpers and a light at each end,
+     * facing the house. Tapping it (with the mailbox) opens the orders. Its look will grow with the
+     * farm later.
      */
     val truck = pixelArt(
-        "$OUTLINE b=3F7FBF B=2F6399 g=A8D8F5 c=D9A441 C=A9742A k=2B2B2B h=BDBDBD y=FFE082",
-        ".ooooo.ooooo............",
-        ".occCo.occCo...oooo.....",
-        ".occCo.occCo..oggggo....",
-        "ooooooooooooooggggo.....",
-        "oBBBBBBBBBBBBoobbbbooooo",
-        "obbbbbbbbbbbbooobbbbbbby",
-        "obbbbbbbbbbbbooobbbbbbbo",
-        "oooookkkooooooooookkkooo",
-        "..okhhhko.......okhhhko.",
-        "..okhhhko.......okhhhko.",
-        "...okkko.........okkko..",
+        "$OUTLINE b=3F7FBF B=2A588F l=7FB5E8 g=A8D8F5 c=E6B455 C=A9742A k=2B2B2B h=BDBDBD y=FFE082 r=D84315",
+        "..oooooo......ooooooooo.....",
+        ".occCcccooooooblllllllbo....",
+        ".occCccccccccobggbgggbbo....",
+        ".oCCCCCCcccccobggbggbgboo...",
+        ".occccccCCCCCobggbggbgblloo.",
+        "olllllllllllllbbbBbbbblllllo",
+        "orbbbbbbbbbbbbbbhBbbbbbbbbyo",
+        "orbbokkkkobbbbbbbokkkkobbbyo",
+        "obbbkkhhkkbbbbbbbkkhhkkbbbho",
+        "ohBBkkkhkkBBBBbbbkkkhkkbbbho",
+        ".oookkhhkkoooooookkhhkkoooo.",
+        "....okkkko.......okkkko.....",
+        ".....oooo.........oooo......",
     )
 
     /** The mailbox beside the truck: a post, a box and a red flag, so it reads as "post". */
@@ -1181,6 +1191,8 @@ fun DrawScope.drawFarmScene(
             drawLine(c.soilDark, t, u, max(1f, px * 0.6f))
         }
     }
+    // The gravel driveway under the truck.
+    for ((dc, dr) in FarmMap.driveway) diamond(grid, dc, dr, lerp(c.soil, c.cream, if ((dc + dr) % 2 == 0) 0.45f else 0.55f), edge)
     // A bed just bought blinks a bright ring, so it is easy to see where it went.
     val glow = scene.glow?.let { FarmMap.plots.getOrNull(it) }
     if (glow != null && scene.tick % 2 == 0) {
@@ -1221,7 +1233,7 @@ fun DrawScope.drawFarmScene(
         stand(FarmSprites.truck.sharp(p), FarmMap.truckFoot(grid), px)
         stand(FarmSprites.mailbox.sharp(p), FarmMap.mailboxFoot(grid), px)
     }
-    val trees = listOf(0 to 0, 3 to 0, 6 to 0, 0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }
+    val trees = listOf(3 to 0, 6 to 0, 0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }
     for ((tc, tr) in trees) things += Thing(tc + tr + 0.1f) { stand(FarmSprites.tree.forPalette(p), foot(tc.toFloat(), tr.toFloat()), px) }
     val bushes = listOf(6 to 2, 3 to 2, 8 to 2, 11 to 2).filter { it.first < columns }
     for ((bc, br) in bushes) things += Thing(bc + br + 0.1f) { stand(FarmSprites.bush.forPalette(p), foot(bc.toFloat(), br.toFloat()), px) }
