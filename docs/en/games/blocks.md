@@ -19,7 +19,7 @@ A calm puzzle with no clock and nothing falling. Below the board you get three p
 - **Hard:** a 10 × 10 board, no help when dealing, more large pieces (lines of five, big corners, crosses), T, S and Z shapes and long hooks.
 - **Very hard:** a 12 × 12 board with every piece: stairs, hooks, the 2 × 3 rectangle, the big 3 × 3 square and diagonal pieces whose blocks only touch at a corner. About half of the trays are chosen to get in your way: pieces that fit in few places and cannot clear a line at once. The three pieces of a tray can always all be placed, in some order.
 
-A game starts with the friendliest pieces, and harder ones join as it goes: from the 10th tray the line of five, the corners and the T, S and Z shapes; from the 20th the plus, the cup, the hooks and the lines with a bump; from the 30th the rectangle, the stairs, the big T, the big Z, the twisted plus and the short diagonal; and from the 50th the big square, the long diagonal and, last of all, the diagonal cross. On Very hard they join twice as fast, at the 5th, 10th, 15th and 20th trays. Each level only deals its own pieces.
+A game starts with the friendliest pieces, and harder ones join as it goes: from the 10th tray the line of five, the corners and the T, S and Z shapes; from the 20th the plus, the cup, the hooks and the lines with a bump; from the 30th the rectangle, the stairs, the big T, the big Z, the twisted plus and the short diagonal; and from the 50th the big square, the long diagonal and, last of all, the diagonal cross. On Very hard they join much sooner, at the 3rd, 6th, 10th and 15th trays. Each level only deals its own pieces.
 
 ## Tips
 - Keep the middle of the board open: large pieces need room.
