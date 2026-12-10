@@ -136,10 +136,11 @@ object Blocks {
 
     /**
      * The round (tray number) at which each group of [GROUPS] starts being dealt. Very hard opens
-     * them twice as fast: its games are short, and at the 10th, 20th, 30th and 50th trays most of
-     * them would end before the last group (with the diagonal cross) ever came.
+     * them much sooner: its games are short, at the 10th, 20th, 30th and 50th trays most of them
+     * would end before the last group (with the diagonal cross) ever came, and its first rounds
+     * would be as easy as Easy's.
      */
-    fun unlockRounds(d: Difficulty): List<Int> = if (d == Difficulty.VERY_HARD) listOf(1, 5, 10, 15, 20) else listOf(1, 10, 20, 30, 50)
+    fun unlockRounds(d: Difficulty): List<Int> = if (d == Difficulty.VERY_HARD) listOf(1, 3, 6, 10, 15) else listOf(1, 10, 20, 30, 50)
 
     /** Group of each shape in [GROUPS]. */
     private val GROUP_OF: IntArray = IntArray(SHAPES.size).also { g -> GROUPS.forEachIndexed { i, shapes -> shapes.forEach { g[it] = i } } }

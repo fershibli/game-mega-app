@@ -200,13 +200,13 @@ class BlocksTest {
     @Test
     fun groupsOpenAsTheRoundsGoBy() {
         assertEquals(listOf(1, 10, 20, 30, 50), Blocks.unlockRounds(Difficulty.HARD))
-        assertEquals(listOf(1, 5, 10, 15, 20), Blocks.unlockRounds(Difficulty.VERY_HARD))
+        assertEquals(listOf(1, 3, 6, 10, 15), Blocks.unlockRounds(Difficulty.VERY_HARD))
         assertEquals(1, Blocks.groupsOpen(Difficulty.MEDIUM, 1))
         assertEquals(1, Blocks.groupsOpen(Difficulty.MEDIUM, 9))
         assertEquals(2, Blocks.groupsOpen(Difficulty.MEDIUM, 10))
         assertEquals(4, Blocks.groupsOpen(Difficulty.MEDIUM, 49))
         assertEquals(5, Blocks.groupsOpen(Difficulty.MEDIUM, 50))
-        assertEquals(5, Blocks.groupsOpen(Difficulty.VERY_HARD, 20))
+        assertEquals(5, Blocks.groupsOpen(Difficulty.VERY_HARD, 15))
         assertEquals(5, Blocks.groupsOpen(Difficulty.HARD, null)) // a save from before rounds
         // A new game starts at round 1 and deals only the first group.
         for (d in Difficulty.entries) for (seed in 1L..100L) {
@@ -222,10 +222,10 @@ class BlocksTest {
             val dealt = (1L..150L).flatMap { dealAt(d, it, round).tray.filterNotNull() }.map { it.shape }
             assertTrue("$d after round $round", dealt.all { it in open })
         }
-        // The diagonal cross only comes in the last group: round 50, or 20 on Very hard.
+        // The diagonal cross only comes in the last group: round 50, or 15 on Very hard.
         fun dealsCross(round: Int) = (1L..300L).any { seed -> dealAt(Difficulty.VERY_HARD, seed, round).tray.any { it?.shape == 28 } }
-        assertFalse(dealsCross(18))
-        assertTrue(dealsCross(19))
+        assertFalse(dealsCross(13))
+        assertTrue(dealsCross(14))
     }
 
     @Test
