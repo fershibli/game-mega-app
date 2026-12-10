@@ -32,6 +32,11 @@ data class SavedGame(
      * [GameLanguages]); `null` (also in old saves) means "the app language".
      */
     val language: String? = null,
+    /**
+     * Seconds left on the clock of a game with a time limit ([PlaySetup.minutes]), kept so that
+     * continuing resumes from there. `null` (also in old saves) means the full time.
+     */
+    val secondsLeft: Int? = null,
 ) {
     companion object {
         const val FORMAT_VERSION = 1
@@ -160,10 +165,21 @@ class GameHost(
     private val store: SaveStore?,
     val variant: GameVariant? = game.variant(null),
     val setup: PlaySetup = PlaySetup(),
+    /** Seconds left on the clock when the game starts (see [SavedGame.secondsLeft]); `null`: no time limit. */
+    secondsLeft: Int? = null,
     private val onFinish: (GameOutcome) -> Unit,
 ) {
     @Volatile var finished = false
         private set
+
+    /**
+     * Seconds left on the clock, written into every save of the game. The screen updates it as the
+     * clock counts; only [saveTime] (and the game's own saves) put it on disk.
+     */
+    @Volatile var secondsLeft: Int? = secondsLeft
+
+    /** The state last saved (or restored): what [saveTime] writes again with the new time. */
+    @Volatile private var lastState: JsonElement? = restored
 
     /**
      * True once the game has been built (or restored) and is on screen. A game against the clock
@@ -183,7 +199,18 @@ class GameHost(
     fun <T> save(serializer: KSerializer<T>, value: T) {
         if (finished) return
         val element = runCatching { AppJson.encodeToJsonElement(serializer, value) }.getOrNull() ?: return
-        store?.save(SavedGame(game.key, difficulty, element, variant = variant?.key, setup = setup, language = language?.name))
+        lastState = element
+        write(element)
+    }
+
+    /** Saves the time left again, with the state of the game as it was last saved (nothing if there is none yet). */
+    fun saveTime() {
+        if (finished || secondsLeft == null) return
+        lastState?.let { write(it) }
+    }
+
+    private fun write(element: JsonElement) {
+        store?.save(SavedGame(game.key, difficulty, element, variant = variant?.key, setup = setup, language = language?.name, secondsLeft = secondsLeft))
     }
 
     /**
