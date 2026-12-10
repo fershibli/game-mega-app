@@ -13,3 +13,5 @@ En Facile et Moyen, les tuiles **qui ne sont pas libres sont assombries**. **Ind
 | Difficile | 144 (tortue classique) | 1 |
 
 Chaque donne est construite pour **toujours avoir une solution**.
+
+Quand la **Taille des pièces et des boutons** est plus grande dans les Réglages, le plateau s’ouvre déjà agrandi, au centre du plateau. Faites glisser deux doigts pour voir le reste ; le bouton **Revenir à la taille normale** montre tout le plateau.

@@ -11,7 +11,7 @@ Pintar por números. Los números junto a cada fila y sobre cada columna indican
 - Arrastra por una fila o una columna para pintar (o marcar) varios cuadros a la vez.
 - Los números de una línea se aclaran cuando sus cuadros pintados coinciden con ellos.
 - **Deshacer** quita el último cambio. **Pista** primero corrige un error; si no hay, pinta un cuadro que una línea ya decide.
-- Pellizca para ampliar las cuadrículas grandes.
+- Pellizca para ampliar las cuadrículas grandes. Con un **Tamaño de piezas y botones** mayor en Ajustes, el tablero se abre ya ampliado, en la esquina superior izquierda, donde empiezan los números de las pistas. Arrastra con dos dedos para ver el resto; el botón **Volver al tamaño normal** muestra el tablero entero.
 
 ## Niveles
 

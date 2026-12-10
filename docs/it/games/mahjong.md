@@ -13,3 +13,5 @@ Nei livelli Facile e Medio, le tessere **non libere appaiono sbiadite**. **Sugge
 | Difficile | 144 (la classica tartaruga) | 1 |
 
 Ogni partita è costruita in modo da **poter essere sempre risolta**.
+
+Con una **Dimensione di pezzi e pulsanti** maggiore nelle Impostazioni, il tabellone si apre già ingrandito, al centro del tabellone. Trascina con due dita per vedere il resto; il pulsante **Ripristina lo zoom** mostra tutto il tabellone.

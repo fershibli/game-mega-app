@@ -13,6 +13,7 @@
     <string name="decrease">Riduci</string>
     <string name="increase">Aumenta</string>
     <string name="zoom_reset">Ripristina lo zoom</string>
+    <string name="zoom_hint">Trascina con due dita per vedere il resto del tabellone</string>
 
     <!-- Difficulty -->
     <string name="difficulty_easy">Facile</string>

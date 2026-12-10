@@ -48,3 +48,13 @@ O autor propôs que **adaptar o save vire regra do projeto**: o código evolui e
 - `games/farm/FarmGame.kt` (`OrdersTab`, cartão do pedido especial)
 - `core/WorldStore.kt` (leitura do mundo, se a versão for lida ali)
 - `res/values*/strings_farm*.xml`
+
+## Como ficou
+- `FarmWorld.version` (sem o campo, vale 0) e `FarmRules.SAVE_VERSION = 1`. `FarmRules.migrate(world, agora)` leva um save v0 à versão 1 uma só vez; rodar de novo não muda nada. O jogo grava o resultado logo ao abrir.
+- **Mantido:** moedas, estrelas, celeiro, canteiros (mesmo com planta que agora pede mais estrelas: ela cresce e é colhida, só não dá para plantar de novo), animais, moinho com a fila, lago, iscas e rede.
+- **Corações:** cada animal continua com os corações que tinha (os carinhos contados são convertidos para a regra nova do item 22).
+- **Conquistas:** o que liberam segue a tabela nova. O que já está de pé fica e aparece nas Conquistas como **Já está na sua fazenda**; o trigo continua liberado enquanto houver moinho.
+- **Pedidos:** os antigos somem e vêm três novos, da tabela nova.
+- **Pedidos especiais:** um por tipo de animal que a fazenda tem e ainda não conquistou, com a quantidade que tem e os corações que todos eles têm (o menor deles). Ficam antes dos pedidos comuns, fora do limite de três, num cartão amarelo (a cor de destaque do tema, também no escuro e no alto contraste) com o rótulo **Pedido especial** e a frase "Estes animais já são seus e continuam na fazenda". Não têm **Outro pedido**.
+- **Entregar um pedido especial** (decisão tomada aqui, para revisão): paga como um pedido comum daquela quantidade do produto do animal (moedas = valor × 1,5 + 5, como em `newOrder`) e **uma estrela**, e **os animais ficam**: nada sai do pasto, para ninguém se sentir prejudicado. Não libera a compra de mais animais daquele tipo antes das estrelas (as estrelas seguem sendo a única regra de liberação). O pedido fica até ser entregue, mesmo que as estrelas cheguem antes.
+- Testes: `FarmTest` (um save v0 em JSON, sem o campo de versão; estado mantido, pedidos limpos, pedidos especiais, idempotência) e `FarmSpecialOrderUiTest` (cartões de outra cor, sem "Outro pedido", entregar mantém os animais).

@@ -46,7 +46,7 @@
     <string name="farm_sell_one">Продать 1</string>
     <string name="farm_sell_all">Продать всё</string>
     <string name="farm_scene">Ферма. Грядки: %1$d. Животные: %2$d.</string>
-    <string name="farm_affection">Привязанность: %1$d/%2$d</string>
+    <string name="farm_affection">Привязанность: %1$d из %2$d</string>
     <string name="farm_heart">Сердечко</string>
     <string name="farm_plot_title">Новая грядка</string>
     <string name="farm_plot_note">Цена в монетах: %1$d. Она появится рядом с другими грядками и растёт так же: росток, листья, потом урожай.</string>
@@ -111,6 +111,11 @@
     <string name="farm_house_button">Дом, нажмите, чтобы увидеть награды</string>
     <string name="farm_barn_button">Амбар, нажмите, чтобы открыть амбар</string>
     <string name="farm_truck_button">Пикап и почтовый ящик, нажмите, чтобы увидеть заказы</string>
+    <string name="farm_special_label">Особый заказ</string>
+    <string name="farm_special_count">%1$s: %2$d</string>
+    <string name="farm_special_note">Эти животные уже ваши и остаются на ферме.</string>
+    <string name="farm_special_delivered">Особый заказ выполнен! Ваши животные остаются с вами. Монет: +%1$d и звезда.</string>
+    <string name="farm_achievement_already">Уже есть на ферме</string>
     <string name="farm_collect_all_shown">Забрать всё (%1$s)</string>
     <string name="farm_collect_all_cost">Забрать всё (монет: %1$d)</string>
     <string name="farm_water_all_shown">Полить всё (%1$s)</string>

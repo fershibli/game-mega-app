@@ -8,6 +8,7 @@ import io.github.fershibli.megagames.games.farm.Animal
 import io.github.fershibli.megagames.games.farm.Building
 import io.github.fershibli.megagames.games.farm.Crop
 import io.github.fershibli.megagames.games.farm.FarmMap
+import io.github.fershibli.megagames.games.farm.FarmProgress
 import io.github.fershibli.megagames.games.farm.FarmRules
 import io.github.fershibli.megagames.games.farm.Pen
 import io.github.fershibli.megagames.games.farm.FarmWorld
@@ -36,7 +37,7 @@ class FarmTest {
 
     @Test
     fun aCropGrowsInRealTimeAndNeverWilts() {
-        var w = FarmRules.plant(FarmRules.newFarm(), 0, Crop.CARROT, t0)
+        var w = FarmRules.plant(FarmRules.newFarm().copy(stars = Crop.CARROT.stars), 0, Crop.CARROT, t0)
         assertEquals(FarmRules.START_COINS - Crop.CARROT.seedCost, w.coins)
         assertEquals(Stage.SPROUT, FarmRules.stage(w.plots[0], t0 + min))
         assertEquals(Stage.GROWING, FarmRules.stage(w.plots[0], t0 + 3 * min))
@@ -57,7 +58,7 @@ class FarmTest {
 
     @Test
     fun wateringMakesTheRestGrowTwiceAsFast() {
-        var w = FarmRules.plant(FarmRules.newFarm().copy(stars = 1), 0, Crop.CORN, t0) // 10 minutes
+        var w = FarmRules.plant(FarmRules.newFarm().copy(stars = Crop.CORN.stars), 0, Crop.CORN, t0) // 10 minutes
         w = FarmRules.water(w, 0, t0 + 4 * min)
         // 4 minutes dry, then 3 watered minutes count as 6: ripe at 7 minutes instead of 10.
         assertEquals(Stage.GROWING, FarmRules.stage(w.plots[0], t0 + 6 * min))
@@ -74,12 +75,12 @@ class FarmTest {
         val noStars = FarmWorld(coins = 500)
         assertEquals(noStars, FarmRules.plant(noStars, 0, Crop.PUMPKIN, t0))
         assertTrue(Crop.PUMPKIN !in FarmRules.unlocked(noStars))
-        assertTrue(Crop.PUMPKIN in FarmRules.unlocked(noStars.copy(stars = 8)))
+        assertTrue(Crop.PUMPKIN in FarmRules.unlocked(noStars.copy(stars = Crop.PUMPKIN.stars)))
     }
 
     @Test
     fun animalsMakeProductsUpToThreeAndKeepTheirProgress() {
-        var w = FarmRules.buyAnimal(FarmWorld(coins = 100), Animal.CHICKEN, t0)
+        var w = FarmRules.buyAnimal(FarmWorld(coins = 100, stars = Animal.CHICKEN.stars), Animal.CHICKEN, t0)
         assertEquals(60, w.coins)
         val pen = w.pens.single()
         assertEquals(0, FarmRules.waiting(pen, t0 + 9 * min))
@@ -293,21 +294,21 @@ class FarmTest {
     // The mill, wheat and the Build list.
 
     private fun withMill(coins: Int = 0, barn: Map<String, Int> = emptyMap(), jobs: List<MillJob> = emptyList()) =
-        FarmWorld(coins = coins, stars = 6, barn = barn, mill = Mill(jobs))
+        FarmWorld(coins = coins, stars = Building.MILL.stars, barn = barn, mill = Mill(jobs))
 
     @Test
-    fun theMillNeedsSixStarsAnd120CoinsAndIsBuiltOnlyOnce() {
-        assertEquals(6, Building.MILL.stars)
+    fun theMillNeedsItsStarsAnd120CoinsAndIsBuiltOnlyOnce() {
+        assertEquals(FarmProgress.MILL_STARS, Building.MILL.stars)
         assertEquals(120, Building.MILL.cost)
-        val fewStars = FarmWorld(coins = 500, stars = 5)
+        val fewStars = FarmWorld(coins = 500, stars = Building.MILL.stars - 1)
         assertFalse(FarmRules.canBuild(fewStars, Building.MILL))
         assertEquals(1, FarmRules.starsMissing(fewStars, Building.MILL))
         assertEquals(fewStars, FarmRules.build(fewStars, Building.MILL, t0))
-        val fewCoins = FarmWorld(coins = 119, stars = 8)
+        val fewCoins = FarmWorld(coins = 119, stars = Building.MILL.stars + 2)
         assertFalse(FarmRules.canBuild(fewCoins, Building.MILL))
         assertEquals(0, FarmRules.starsMissing(fewCoins, Building.MILL))
         assertEquals(fewCoins, FarmRules.build(fewCoins, Building.MILL, t0))
-        val ready = FarmWorld(coins = 130, stars = 6)
+        val ready = FarmWorld(coins = 130, stars = Building.MILL.stars)
         assertEquals(listOf(Building.MILL, Building.LAKE, Building.NET), FarmRules.toBuild(ready))
         val built = FarmRules.build(ready, Building.MILL, t0)
         assertEquals(10, built.coins)
@@ -324,7 +325,7 @@ class FarmTest {
         assertEquals(7, Crop.WHEAT.seedCost)
         assertEquals(15, Crop.WHEAT.minutes)
         assertEquals(9, Item.WHEAT.price)
-        val rich = FarmWorld(coins = 200, stars = 8)
+        val rich = FarmWorld(coins = 200, stars = Building.MILL.stars + 2)
         assertTrue(Crop.WHEAT !in FarmRules.unlocked(rich))
         assertEquals(rich, FarmRules.plant(rich, 0, Crop.WHEAT, t0))
         val milled = FarmRules.build(rich, Building.MILL, t0)
@@ -424,7 +425,7 @@ class FarmTest {
     @Test
     fun collectAllAlsoBringsTheMillsSacksAndTheButtonCountsThem() {
         val w = FarmWorld(
-            coins = 5, stars = 6, plots = listOf(Plot("lettuce", t0), Plot()),
+            coins = 5, stars = Building.MILL.stars, plots = listOf(Plot("lettuce", t0), Plot()),
             mill = Mill(listOf(MillJob("cornmeal", t0), MillJob("flour", t0 + 10 * min), MillJob("cornmeal", t0 + 22 * min))),
         )
         val now = t0 + 25 * min
@@ -443,7 +444,7 @@ class FarmTest {
 
     @Test
     fun theNeighboursAskForTheMillsProductsOnlyOnceItIsBuilt() {
-        val plain = FarmWorld(stars = 8)
+        val plain = FarmWorld(stars = Building.MILL.stars + 2)
         assertTrue(Item.CORN_MEAL !in FarmRules.available(plain))
         assertTrue(Item.WHEAT !in FarmRules.available(plain))
         val milled = FarmRules.build(plain.copy(coins = 200), Building.MILL, t0)
@@ -478,8 +479,8 @@ class FarmTest {
         assertEquals(4, w.count(Item.CORN))
         assertEquals("corn", w.plots.single().crop)
         assertEquals(listOf(Building.MILL, Building.LAKE, Building.NET), FarmRules.toBuild(w))
-        assertEquals(2, FarmRules.starsMissing(w.copy(stars = 4), Building.MILL))
-        val grown = FarmRules.build(w.copy(stars = 6, coins = 120), Building.MILL, t0)
+        assertEquals(2, FarmRules.starsMissing(w.copy(stars = Building.MILL.stars - 2), Building.MILL))
+        val grown = FarmRules.build(w.copy(stars = Building.MILL.stars, coins = 120), Building.MILL, t0)
         assertNotNull(grown.mill)
         // A farm with a mill round-trips through the save.
         val ground = FarmRules.grind(grown.copy(barn = mapOf("corn" to 2)), Recipe.CORN_MEAL, t0)
@@ -506,7 +507,7 @@ class FarmTest {
 
     @Test
     fun aMillWithJobsKeepsTheFarmFromBeingStuck() {
-        val busy = FarmWorld(coins = 0, stars = 6, mill = Mill(listOf(MillJob("flour", t0))))
+        val busy = FarmWorld(coins = 0, stars = Building.MILL.stars, mill = Mill(listOf(MillJob("flour", t0))))
         assertEquals(0, FarmRules.rescue(busy).coins)
         assertEquals(Crop.LETTUCE.seedCost, FarmRules.rescue(busy.copy(mill = Mill())).coins)
     }
@@ -538,19 +539,19 @@ class FarmTest {
         override fun nextInt(until: Int) = int.coerceIn(0, until - 1)
     }
 
-    private fun withLake(stars: Int = 10, barn: Map<String, Int> = emptyMap(), lake: Lake = Lake(FarmRules.BAITS, t0)) =
+    private fun withLake(stars: Int = Building.LAKE.stars, barn: Map<String, Int> = emptyMap(), lake: Lake = Lake(FarmRules.BAITS, t0)) =
         FarmWorld(coins = 0, stars = stars, barn = barn, lake = lake)
 
     @Test
-    fun theLakeNeedsTenStarsAnd200CoinsAndStartsWithAFullBaitTin() {
-        assertEquals(10, Building.LAKE.stars)
+    fun theLakeNeedsItsStarsAnd200CoinsAndStartsWithAFullBaitTin() {
+        assertEquals(FarmProgress.LAKE_STARS, Building.LAKE.stars)
         assertEquals(200, Building.LAKE.cost)
-        val fewStars = FarmWorld(coins = 500, stars = 9)
+        val fewStars = FarmWorld(coins = 500, stars = Building.LAKE.stars - 1)
         assertFalse(FarmRules.canBuild(fewStars, Building.LAKE))
         assertEquals(fewStars, FarmRules.build(fewStars, Building.LAKE, t0))
-        val fewCoins = FarmWorld(coins = 199, stars = 10)
+        val fewCoins = FarmWorld(coins = 199, stars = Building.LAKE.stars)
         assertEquals(fewCoins, FarmRules.build(fewCoins, Building.LAKE, t0))
-        val built = FarmRules.build(FarmWorld(coins = 210, stars = 10), Building.LAKE, t0)
+        val built = FarmRules.build(FarmWorld(coins = 210, stars = Building.LAKE.stars), Building.LAKE, t0)
         assertEquals(10, built.coins)
         assertEquals(FarmRules.BAITS, FarmRules.baits(built, t0))
         assertTrue(FarmRules.isBuilt(built, Building.LAKE))
@@ -558,19 +559,20 @@ class FarmTest {
     }
 
     @Test
-    fun theNetIsFreeButNeedsFifteenStarsAndTheLake() {
+    fun theNetIsFreeButNeedsMoreStarsThanTheLakeAndTheLake() {
         assertEquals(0, Building.NET.cost)
-        assertEquals(15, Building.NET.stars)
-        // No lake: not even fifteen stars are enough.
-        val noLake = FarmWorld(coins = 0, stars = 20)
+        assertEquals(FarmProgress.NET_STARS, Building.NET.stars)
+        assertTrue(Building.NET.stars > Building.LAKE.stars)
+        // No lake: not even more than enough stars will do.
+        val noLake = FarmWorld(coins = 0, stars = Building.NET.stars + 5)
         assertFalse(FarmRules.isUnlocked(noLake, Building.NET))
         assertEquals(noLake, FarmRules.build(noLake, Building.NET, t0))
         // A lake but too few stars.
-        val fewStars = withLake(stars = 14)
+        val fewStars = withLake(stars = Building.NET.stars - 1)
         assertFalse(FarmRules.canBuild(fewStars, Building.NET))
         assertEquals(1, FarmRules.starsMissing(fewStars, Building.NET))
         // Both: it is placed for free and starts fishing now.
-        val ready = withLake(stars = 15)
+        val ready = withLake(stars = Building.NET.stars)
         assertTrue(FarmRules.canBuild(ready, Building.NET))
         val built = FarmRules.build(ready, Building.NET, t0)
         assertEquals(0, built.coins)
@@ -668,7 +670,7 @@ class FarmTest {
 
     @Test
     fun theNetCatchesAFishEveryTwentyMinutesKeepsThreeAndCollectAllTakesThem() {
-        val w = FarmRules.build(withLake(stars = 15), Building.NET, t0).copy(coins = 50)
+        val w = FarmRules.build(withLake(stars = Building.NET.stars), Building.NET, t0).copy(coins = 50)
         assertEquals(0, FarmRules.netWaiting(w, t0 + 19 * min))
         assertEquals(1, FarmRules.netWaiting(w, t0 + 20 * min))
         assertEquals(2, FarmRules.netWaiting(w, t0 + 45 * min))
@@ -697,7 +699,7 @@ class FarmTest {
 
     @Test
     fun theNeighboursAskForFishOnlyOnceTheLakeIsBuilt() {
-        val plain = FarmWorld(stars = 12)
+        val plain = FarmWorld(stars = Building.LAKE.stars + 2)
         val fish = Fish.entries.map { it.item }
         assertTrue(fish.none { it in FarmRules.available(plain) })
         val lake = FarmRules.build(plain.copy(coins = 200), Building.LAKE, t0)
@@ -719,7 +721,7 @@ class FarmTest {
 
     @Test
     fun aFarmWithALakeIsNeverStuck() {
-        val lake = FarmWorld(coins = 0, stars = 10, lake = Lake(0, t0))
+        val lake = FarmWorld(coins = 0, stars = Building.LAKE.stars, lake = Lake(0, t0))
         assertEquals(0, FarmRules.rescue(lake).coins)
         assertEquals(Crop.LETTUCE.seedCost, FarmRules.rescue(lake.copy(lake = null)).coins)
     }
@@ -732,7 +734,7 @@ class FarmTest {
         assertNotNull(w.mill)
         assertEquals(42, w.coins)
         assertEquals(0, FarmRules.baits(w, t0))
-        val lake = w.copy(stars = 15, lake = Lake(2, t0, net = t0 + min), barn = mapOf("tilapia" to 3))
+        val lake = w.copy(stars = Building.NET.stars, lake = Lake(2, t0, net = t0 + min), barn = mapOf("tilapia" to 3))
         val back = AppJson.decodeFromString(FarmWorld.serializer(), AppJson.encodeToString(FarmWorld.serializer(), lake))
         assertEquals(lake, back)
         // New keys, never to change.
@@ -830,10 +832,12 @@ class FarmTest {
     // Affection.
 
     private fun pet(world: FarmWorld, at: Long) = FarmRules.pat(world, 0, at)
+    private val day = 24 * 60 * min
+    private val daysPerHeart = FarmRules.POINTS_PER_HEART / FarmProgress.POINTS_PER_DAY
 
     @Test
     fun aNewAnimalStartsWithOneHeartAndPatsGrowItUpToTheCap() {
-        var w = FarmRules.buyAnimal(FarmWorld(coins = 500, stars = 9), Animal.COW, t0)
+        var w = FarmRules.buyAnimal(FarmWorld(coins = 500, stars = Animal.COW.stars), Animal.COW, t0)
         assertEquals(t0, w.pens[0].adopted)
         assertEquals(1, FarmRules.affection(w.pens[0], t0))
         var seen = 1
@@ -869,9 +873,12 @@ class FarmTest {
     @Test
     fun timeOwnedAlsoGrowsAffectionWithoutAnyPats() {
         val pen = Pen("sheep", t0, adopted = t0)
-        assertEquals(1, FarmRules.affection(pen, t0 + 24 * 60 * min))
-        assertEquals(2, FarmRules.affection(pen, t0 + 48 * 60 * min))
-        assertEquals(FarmRules.MAX_HEARTS, FarmRules.affection(pen, t0 + 30 * 24 * 60 * min))
+        assertEquals(1, FarmRules.affection(pen, t0 + (daysPerHeart - 1) * day))
+        assertEquals(2, FarmRules.affection(pen, t0 + daysPerHeart * day))
+        // Without a single pat it takes many weeks.
+        assertEquals(FarmRules.MAX_HEARTS - 1, FarmRules.affection(pen, t0 + (4 * daysPerHeart - 1) * day))
+        assertEquals(FarmRules.MAX_HEARTS, FarmRules.affection(pen, t0 + 4 * daysPerHeart * day))
+        assertTrue(4 * daysPerHeart >= 30)
         // A clock set back never takes hearts away below one.
         assertEquals(1, FarmRules.affection(pen, t0 - 5 * 24 * 60 * min))
     }
@@ -898,7 +905,7 @@ class FarmTest {
         val met = FarmRules.adoptUnknown(w, t0)
         assertEquals(t0, met.pens[0].adopted)
         assertEquals(1, FarmRules.affection(met.pens[0], t0))
-        assertEquals(2, FarmRules.affection(met.pens[0], t0 + 48 * 60 * min))
+        assertEquals(2, FarmRules.affection(met.pens[0], t0 + daysPerHeart * day))
         // Animals that already know their day are left alone.
         assertEquals(met, FarmRules.adoptUnknown(met, t0 + 5 * min))
         // And the new fields round-trip through the save.
@@ -932,14 +939,14 @@ class FarmTest {
     @Test
     fun anAchievementIsUnlockedOnceTheFarmHasItsStars() {
         val cow = FarmRules.achievements().first { it.key == "animal-cow" }
-        val one = FarmWorld(stars = 1)
+        val one = FarmWorld(stars = Animal.COW.stars - 1)
         assertFalse(FarmRules.isUnlocked(one, cow))
         assertEquals(1, FarmRules.starsMissing(one, cow))
-        val two = FarmWorld(stars = 2)
+        val two = FarmWorld(stars = Animal.COW.stars)
         assertTrue(FarmRules.isUnlocked(two, cow))
         assertEquals(0, FarmRules.starsMissing(two, cow))
         // Crops agree with what the farm really offers to sow.
-        for (stars in 0..16) {
+        for (stars in 0..Building.NET.stars + 1) {
             val w = FarmWorld(stars = stars, mill = Mill())
             for (a in FarmRules.achievements()) {
                 if (a is Achievement.ForCrop && !a.crop.needsMill) assertEquals("${a.key} at $stars stars", a.crop in FarmRules.unlocked(w), FarmRules.isUnlocked(w, a))
@@ -952,14 +959,229 @@ class FarmTest {
     fun theNetAchievementNeedsTheLakeAndWheatNeedsTheMill() {
         val net = FarmRules.achievements().first { it.key == "building-net" }
         val wheat = FarmRules.achievements().first { it.key == "crop-wheat" }
-        val noLake = FarmWorld(stars = 15)
+        val noLake = FarmWorld(stars = Building.NET.stars)
         assertFalse(FarmRules.isUnlocked(noLake, net))
         assertEquals(Building.LAKE, FarmRules.buildingMissing(noLake, net))
         assertEquals(0, FarmRules.starsMissing(noLake, net))
-        assertTrue(FarmRules.isUnlocked(FarmWorld(stars = 15, lake = Lake()), net))
-        assertFalse(FarmRules.isUnlocked(FarmWorld(stars = 14, lake = Lake()), net))
-        assertFalse(FarmRules.isUnlocked(FarmWorld(stars = 6), wheat))
-        assertEquals(Building.MILL, FarmRules.buildingMissing(FarmWorld(stars = 6), wheat))
-        assertTrue(FarmRules.isUnlocked(FarmWorld(stars = 6, mill = Mill()), wheat))
+        assertTrue(FarmRules.isUnlocked(FarmWorld(stars = Building.NET.stars, lake = Lake()), net))
+        assertFalse(FarmRules.isUnlocked(FarmWorld(stars = Building.NET.stars - 1, lake = Lake()), net))
+        assertFalse(FarmRules.isUnlocked(FarmWorld(stars = Building.MILL.stars), wheat))
+        assertEquals(Building.MILL, FarmRules.buildingMissing(FarmWorld(stars = Building.MILL.stars), wheat))
+        assertTrue(FarmRules.isUnlocked(FarmWorld(stars = Building.MILL.stars, mill = Mill()), wheat))
+    }
+
+    // The longer progression (backlog item 22).
+
+    @Test
+    fun theProgressionTableGrowsStepByStepAndTheNetNeedsMoreThanTheLake() {
+        val stars = FarmRules.achievements().map { it.stars }.distinct()
+        assertEquals(stars, stars.sorted())
+        val steps = stars.zipWithNext { a, b -> b - a }
+        // Every step is at least as long as the one before: a growing curve.
+        assertEquals(steps, steps.sorted())
+        assertTrue(Building.NET.stars > Building.LAKE.stars)
+        // Every achievement needs more stars than in the first version of the farm (only lettuce stays free).
+        val before = mapOf(
+            "crop-carrot" to 0, "animal-chicken" to 0, "crop-corn" to 1, "animal-cow" to 2, "crop-tomato" to 3, "animal-sheep" to 4,
+            "crop-strawberry" to 5, "crop-wheat" to 6, "building-mill" to 6, "crop-pumpkin" to 8, "building-lake" to 10, "building-net" to 15,
+        )
+        FarmRules.achievements().filter { it.key != "crop-lettuce" }.forEach { assertTrue(it.key, it.stars > before.getValue(it.key)) }
+        assertEquals(0, Crop.LETTUCE.stars)
+    }
+
+    @Test
+    fun noAchievementSpendsStarsAndEverythingBoughtCostsCoins() {
+        var w = FarmWorld(coins = 900, stars = Building.LAKE.stars, version = FarmRules.SAVE_VERSION)
+        w = FarmRules.build(w, Building.MILL, t0)
+        w = FarmRules.build(w, Building.LAKE, t0)
+        w = FarmRules.buyAnimal(w, Animal.SHEEP, t0)
+        w = FarmRules.plant(w, 0, Crop.PUMPKIN, t0)
+        assertEquals(Building.LAKE.stars, w.stars)
+        assertEquals(900 - Building.MILL.cost - Building.LAKE.cost - Animal.SHEEP.cost - Crop.PUMPKIN.seedCost, w.coins)
+    }
+
+    @Test
+    fun maxAffectionTakesDaysOfCareEvenPattingAsOftenAsItCounts() {
+        assertTrue(FarmRules.PAT_COOLDOWN_MINUTES >= 60)
+        var w = FarmWorld(pens = listOf(Pen("cow", t0, adopted = t0)))
+        var at = t0
+        while (FarmRules.affection(w.pens[0], at) < FarmRules.MAX_HEARTS) {
+            w = pet(w, at)
+            at += FarmRules.PAT_COOLDOWN_MINUTES * min
+        }
+        val days = (at - t0).toDouble() / day
+        println("Max affection petting every ${FarmRules.PAT_COOLDOWN_MINUTES} min, day and night: %.1f days".format(days))
+        assertTrue("$days days", days >= 3)
+        // Spamming in one sitting gives one point, not a heart.
+        var quick = FarmWorld(pens = listOf(Pen("cow", t0, adopted = t0)))
+        repeat(60) { quick = pet(quick, t0 + it * min) }
+        assertEquals(1, FarmRules.affection(quick.pens[0], t0 + 60 * min))
+    }
+
+    // Save version and the migration of old farms (backlog item 21).
+
+    /**
+     * A farm saved before the save had a version (v0), as the app wrote it: 15 stars (old table:
+     * everything open, net placed), a pumpkin ripe in the field, two hens, a cow, a sheep, the mill
+     * at work, the lake with its net, and three orders. No "version" and no "specials".
+     */
+    private val v0Save = """
+        {"coins":340,"stars":15,
+         "plots":[{"crop":"pumpkin","plantedAt":1799994000000,"wateredAt":null},{"crop":"strawberry","plantedAt":1799999400000},
+                  {"crop":"wheat","plantedAt":1799999400000},{"crop":null,"plantedAt":0},{"crop":"tomato","plantedAt":1799999700000},{}],
+         "pens":[{"animal":"chicken","since":1799999400000,"adopted":1799913600000,"pats":12,"lastPat":1799999000000},
+                 {"animal":"chicken","since":1799999400000,"adopted":1799913600000,"pats":0,"lastPat":0},
+                 {"animal":"cow","since":1799998200000,"adopted":1799827200000,"pats":3,"lastPat":1799990000000},
+                 {"animal":"sheep","since":1799997000000}],
+         "barn":{"pumpkin":2,"wool":3,"flour":1,"lambari":2},
+         "orders":[{"items":{"wool":2},"coins":125},{"items":{"pumpkin":1,"egg":2},"coins":77},{"items":{"tilapia":1},"coins":26}],
+         "orderSerial":40,
+         "mill":{"jobs":[{"recipe":"flour","start":1799999700000}]},
+         "lake":{"baits":3,"baitSince":1799999000000,"net":1799998000000}}
+    """.trimIndent()
+
+    private fun oldFarm() = AppJson.decodeFromString(FarmWorld.serializer(), v0Save)
+
+    /** Hearts as the old rules counted them: a heart every 3 points, 2 points per day owned. */
+    private fun oldHearts(pen: Pen, now: Long): Int {
+        val days = pen.adopted?.let { ((now - it) / day).toInt() } ?: 0
+        return (1 + (pen.pats + days * 2) / 3).coerceIn(1, FarmRules.MAX_HEARTS)
+    }
+
+    @Test
+    fun aSaveWithoutAVersionReadsAsVersionZeroAndANewFarmIsCurrent() {
+        val old = oldFarm()
+        assertEquals(0, old.version)
+        assertTrue(old.specials.isEmpty())
+        assertEquals(FarmRules.SAVE_VERSION, FarmRules.newFarm().version)
+        // A current farm is left exactly as it is.
+        val fresh = FarmRules.newFarm()
+        assertEquals(fresh, FarmRules.migrate(fresh, t0))
+    }
+
+    @Test
+    fun migratingAnOldFarmKeepsEverythingThePersonHas() {
+        val old = oldFarm()
+        val w = FarmRules.migrate(old, t0)
+        assertEquals(FarmRules.SAVE_VERSION, w.version)
+        assertEquals(old.coins, w.coins)
+        assertEquals(old.stars, w.stars)
+        assertEquals(old.barn, w.barn)
+        assertEquals(old.plots, w.plots)
+        assertEquals(old.mill, w.mill)
+        assertEquals(old.lake, w.lake)
+        assertEquals(old.pens.map { it.copy(pats = 0) }, w.pens.map { it.copy(pats = 0) })
+        // Every animal keeps the hearts it had.
+        old.pens.zip(w.pens).forEach { (before, after) -> assertEquals(before.animal, oldHearts(before, t0), FarmRules.affection(after, t0)) }
+        assertEquals(listOf(5, 1, 3, 1), w.pens.map { FarmRules.affection(it, t0) })
+    }
+
+    @Test
+    fun aCropThatNowNeedsMoreStarsStaysPlantedAndCanBeHarvestedButNotSownAgain() {
+        val w = FarmRules.migrate(oldFarm(), t0)
+        assertTrue(w.stars < Crop.PUMPKIN.stars)
+        assertEquals(Stage.RIPE, FarmRules.stage(w.plots[0], t0))
+        val picked = FarmRules.harvest(w, 0, t0)
+        assertEquals(2 + FarmRules.YIELD, picked.count(Item.PUMPKIN))
+        assertTrue(Crop.PUMPKIN !in FarmRules.unlocked(picked))
+        assertEquals(picked, FarmRules.plant(picked, 0, Crop.PUMPKIN, t0))
+        // The tomato (more stars now too) also grows on.
+        assertEquals("tomato", w.plots[4].crop)
+        assertEquals(Stage.RIPE, FarmRules.stage(w.plots[4], t0 + 20 * min))
+    }
+
+    @Test
+    fun whatStandsStaysButNewThingsFollowTheNewTable() {
+        val w = FarmRules.migrate(oldFarm(), t0)
+        // The mill, the lake and the net keep working.
+        assertTrue(w.stars < Building.MILL.stars)
+        assertEquals(1, FarmRules.millJobs(w))
+        assertTrue(FarmRules.netWaiting(w, t0) > 0)
+        assertTrue(Crop.WHEAT in FarmRules.unlocked(w))
+        assertTrue(FarmRules.toBuild(w).isEmpty())
+        // In the Awards they are open (already on the farm); what is not there waits for its stars.
+        val awards = FarmRules.achievements().associateBy { it.key }
+        listOf("building-mill", "building-lake", "building-net", "crop-wheat", "animal-chicken", "crop-corn").forEach { assertTrue(it, FarmRules.isUnlocked(w, awards.getValue(it))) }
+        listOf("crop-pumpkin", "crop-strawberry", "crop-tomato", "animal-cow", "animal-sheep").forEach { assertFalse(it, FarmRules.isUnlocked(w, awards.getValue(it))) }
+        // No more cows or sheep until the stars come, even with coins to spare.
+        val rich = w.copy(coins = 900, pens = w.pens.take(2))
+        assertEquals(rich, FarmRules.buyAnimal(rich, Animal.COW, t0))
+        assertEquals(rich, FarmRules.buyAnimal(rich, Animal.SHEEP, t0))
+        assertEquals(3, FarmRules.buyAnimal(rich, Animal.CHICKEN, t0).pens.size)
+    }
+
+    @Test
+    fun theOldOrdersGoAndNewOnesFollowTheNewTable() {
+        val old = oldFarm()
+        val w = FarmRules.migrate(old, t0)
+        assertEquals(FarmRules.ORDERS, w.orders.size)
+        assertTrue(w.orders.none { it in old.orders })
+        w.orders.forEach { o -> o.items.keys.forEach { assertTrue(it, Item.fromKey(it) in FarmRules.available(w)) } }
+        assertTrue(Item.PUMPKIN !in FarmRules.available(w))
+    }
+
+    @Test
+    fun animalsNotEarnedYetGetSpecialOrdersWithTheirCountAndHearts() {
+        val w = FarmRules.migrate(oldFarm(), t0)
+        // Hens are earned at 15 stars; the cow and the sheep are not.
+        assertEquals(listOf("cow", "sheep"), w.specials.map { it.animal })
+        val (cow, sheep) = w.specials
+        assertEquals(1, cow.count)
+        assertEquals(3, cow.hearts)
+        assertEquals(FarmRules.specialCoins(Animal.COW, 1), cow.coins)
+        assertEquals(1, sheep.count)
+        assertEquals(1, sheep.hearts)
+        // They do not take the place of the usual orders.
+        assertEquals(FarmRules.ORDERS, w.orders.size)
+        assertTrue(w.specials.all { FarmRules.canDeliver(w, it, t0) })
+        // Two animals of a kind: one order for both, with the hearts both have.
+        val two = FarmRules.migrate(oldFarm().copy(pens = oldFarm().pens + Pen("cow", t0, adopted = t0)), t0)
+        assertEquals(2, two.specials.first().count)
+        assertEquals(1, two.specials.first().hearts)
+        // A farm with no animals beyond its stars gets none.
+        assertTrue(FarmRules.migrate(oldFarm().copy(stars = Animal.SHEEP.stars), t0).specials.isEmpty())
+    }
+
+    @Test
+    fun deliveringASpecialOrderPaysLikeAnOrderAndTheAnimalsStay() {
+        val w = FarmRules.migrate(oldFarm(), t0)
+        val cow = w.specials[0]
+        val after = FarmRules.deliverSpecial(w, 0, t0 + min)
+        assertEquals(w.coins + cow.coins, after.coins)
+        assertEquals(w.stars + 1, after.stars)
+        assertEquals(w.pens, after.pens)
+        assertEquals(w.barn, after.barn)
+        assertEquals(w.orders, after.orders)
+        assertEquals(listOf("sheep"), after.specials.map { it.animal })
+        // Delivering does not open the cow early: more cows wait for their stars, as for anyone.
+        val rich = after.copy(coins = 500, pens = after.pens.take(3))
+        assertEquals(rich, FarmRules.buyAnimal(rich, Animal.COW, t0))
+        assertEquals(4, FarmRules.buyAnimal(rich.copy(stars = Animal.COW.stars), Animal.COW, t0).pens.size)
+        // Nothing happens for an order that is not there.
+        assertEquals(after, FarmRules.deliverSpecial(after, 5, t0))
+    }
+
+    @Test
+    fun migratingTwiceGivesTheSameFarmAndItRoundTripsThroughTheSave() {
+        val once = FarmRules.migrate(oldFarm(), t0)
+        assertEquals(once, FarmRules.migrate(once, t0))
+        assertEquals(once, FarmRules.migrate(once, t0 + 5 * day))
+        val back = AppJson.decodeFromString(FarmWorld.serializer(), AppJson.encodeToString(FarmWorld.serializer(), once))
+        assertEquals(once, back)
+        assertEquals(once, FarmRules.migrate(back, t0 + day))
+        // A delivered special order never comes back.
+        val delivered = FarmRules.deliverSpecial(once, 0, t0)
+        assertEquals(delivered, FarmRules.migrate(delivered, t0 + day))
+    }
+
+    @Test
+    fun theOldestSavesWithoutAffectionOrBuildingsAlsoMigrate() {
+        val oldest = """{"coins":42,"stars":3,"plots":[{"crop":"corn","plantedAt":5}],"pens":[{"animal":"cow","since":7}],"barn":{"corn":4,"egg":1},"orders":[{"items":{"egg":1},"coins":20}],"orderSerial":9}"""
+        val w = FarmRules.migrate(AppJson.decodeFromString(FarmWorld.serializer(), oldest), t0)
+        assertEquals(42, w.coins)
+        assertEquals("corn", w.plots.single().crop)
+        assertEquals(listOf("cow"), w.specials.map { it.animal })
+        assertEquals(1, w.specials.single().hearts)
+        assertEquals(FarmRules.ORDERS, w.orders.size)
     }
 }

@@ -46,7 +46,7 @@
     <string name="farm_sell_one">Vender 1</string>
     <string name="farm_sell_all">Vender todo</string>
     <string name="farm_scene">Granja. Bancales: %1$d. Animales: %2$d.</string>
-    <string name="farm_affection">Cariño: %1$d/%2$d</string>
+    <string name="farm_affection">Cariño: %1$d de %2$d</string>
     <string name="farm_heart">Corazón</string>
     <string name="farm_plot_title">Un bancal nuevo</string>
     <string name="farm_plot_note">Precio en monedas: %1$d. Va junto a los otros bancales y crece como ellos: brote, hojas y luego la cosecha.</string>
@@ -111,6 +111,11 @@
     <string name="farm_house_button">Casa, toca para ver los logros</string>
     <string name="farm_barn_button">Granero, toca para abrir el granero</string>
     <string name="farm_truck_button">Camioneta y buzón, toca para ver los pedidos</string>
+    <string name="farm_special_label">Pedido especial</string>
+    <string name="farm_special_count">%1$s: %2$d</string>
+    <string name="farm_special_note">Estos animales ya son tuyos y se quedan en la granja.</string>
+    <string name="farm_special_delivered">¡Pedido especial entregado! Tus animales se quedan contigo. +%1$d monedas y una estrella.</string>
+    <string name="farm_achievement_already">Ya está en tu granja</string>
     <string name="farm_collect_all_shown">Recoger todo (%1$s)</string>
     <string name="farm_collect_all_cost">Recoger todo (%1$d monedas)</string>
     <string name="farm_water_all_shown">Regar todo (%1$s)</string>

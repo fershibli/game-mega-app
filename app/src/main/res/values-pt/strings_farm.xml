@@ -46,7 +46,7 @@
     <string name="farm_sell_one">Vender 1</string>
     <string name="farm_sell_all">Vender tudo</string>
     <string name="farm_scene">Fazenda. Canteiros: %1$d. Animais: %2$d.</string>
-    <string name="farm_affection">Afeto: %1$d/%2$d</string>
+    <string name="farm_affection">Afeto: %1$d de %2$d</string>
     <string name="farm_heart">Coração</string>
     <string name="farm_plot_title">Um canteiro novo</string>
     <string name="farm_plot_note">Preço em moedas: %1$d. Ele fica ao lado dos outros canteiros e cresce como eles: broto, folhas e então a colheita.</string>
@@ -111,6 +111,11 @@
     <string name="farm_house_button">Casa, toque para ver as conquistas</string>
     <string name="farm_barn_button">Celeiro, toque para abrir o celeiro</string>
     <string name="farm_truck_button">Camionete e caixa postal, toque para ver os pedidos</string>
+    <string name="farm_special_label">Pedido especial</string>
+    <string name="farm_special_count">%1$s: %2$d</string>
+    <string name="farm_special_note">Estes animais já são seus e continuam na fazenda.</string>
+    <string name="farm_special_delivered">Pedido especial entregue! Seus animais continuam com você. +%1$d moedas e uma estrela.</string>
+    <string name="farm_achievement_already">Já está na sua fazenda</string>
     <string name="farm_collect_all_shown">Coletar tudo (%1$s)</string>
     <string name="farm_collect_all_cost">Coletar tudo (%1$d moedas)</string>
     <string name="farm_water_all_shown">Regar tudo (%1$s)</string>

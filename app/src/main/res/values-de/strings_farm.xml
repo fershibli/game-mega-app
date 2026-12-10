@@ -46,7 +46,7 @@
     <string name="farm_sell_one">1 verkaufen</string>
     <string name="farm_sell_all">Alles verkaufen</string>
     <string name="farm_scene">Bauernhof. Beete: %1$d. Tiere: %2$d.</string>
-    <string name="farm_affection">Zuneigung: %1$d/%2$d</string>
+    <string name="farm_affection">Zuneigung: %1$d von %2$d</string>
     <string name="farm_heart">Herz</string>
     <string name="farm_plot_title">Ein neues Beet</string>
     <string name="farm_plot_note">Preis in Münzen: %1$d. Es kommt neben die anderen Beete und wächst wie sie: Keim, Blätter, dann die Ernte.</string>
@@ -111,6 +111,11 @@
     <string name="farm_house_button">Haus, tippen, um die Erfolge zu sehen</string>
     <string name="farm_barn_button">Scheune, tippen, um die Scheune zu öffnen</string>
     <string name="farm_truck_button">Pick-up und Briefkasten, tippen, um die Bestellungen zu sehen</string>
+    <string name="farm_special_label">Sonderbestellung</string>
+    <string name="farm_special_count">%1$s: %2$d</string>
+    <string name="farm_special_note">Diese Tiere gehören schon Ihnen und bleiben auf dem Hof.</string>
+    <string name="farm_special_delivered">Sonderbestellung geliefert! Ihre Tiere bleiben bei Ihnen. +%1$d Münzen und ein Stern.</string>
+    <string name="farm_achievement_already">Schon auf Ihrem Hof</string>
     <string name="farm_collect_all_shown">Alles einsammeln (%1$s)</string>
     <string name="farm_collect_all_cost">Alles einsammeln (%1$d Münzen)</string>
     <string name="farm_water_all_shown">Alles gießen (%1$s)</string>

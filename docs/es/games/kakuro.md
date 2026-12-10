@@ -10,7 +10,7 @@ Un crucigrama de números. Rellena cada cuadro blanco con una cifra del 1 al 9. 
 - **Notas** convierte los números en pequeños recordatorios dentro del cuadro.
 - Los tramos del cuadro elegido se colorean y sus sumas se resaltan.
 - **Pista** primero muestra las combinaciones de cifras que forman las sumas del cuadro elegido (→ horizontal, ↓ vertical); tócala otra vez para rellenar el cuadro.
-- **Deshacer** quita el último cambio. Pellizca para ampliar.
+- **Deshacer** quita el último cambio. Pellizca para ampliar. Con un **Tamaño de piezas y botones** mayor en Ajustes, el tablero se abre ya ampliado, en la esquina superior izquierda, donde empiezan los números de las pistas. Arrastra con dos dedos para ver el resto; el botón **Volver al tamaño normal** muestra el tablero entero.
 
 ## Niveles
 

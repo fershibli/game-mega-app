@@ -1,5 +1,6 @@
 package io.github.fershibli.megagames.games.nonogram
 
+import io.github.fershibli.megagames.ui.theme.LocalSettings
 import io.github.fershibli.megagames.ui.theme.currentPace
 import io.github.fershibli.megagames.ui.theme.wait
 import androidx.annotation.StringRes
@@ -46,6 +47,9 @@ import io.github.fershibli.megagames.ui.components.ButtonStyle
 import io.github.fershibli.megagames.ui.components.GameLayout
 import io.github.fershibli.megagames.ui.components.LoadGame
 import io.github.fershibli.megagames.ui.components.StatusPill
+import io.github.fershibli.megagames.ui.components.ZoomAnchor
+import io.github.fershibli.megagames.ui.components.rememberZoomState
+import io.github.fershibli.megagames.ui.components.zoomBoard
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.Palette
 import kotlinx.serialization.Serializable
@@ -171,7 +175,9 @@ private fun NonogramScreen(state: MutableState<NonogramState>, host: GameHost) {
         update(now.copy(marks = marks, hintsUsed = now.hintsUsed + 1))
     }
 
+    val zoom = rememberZoomState(LocalSettings.current.pieceScale, ZoomAnchor.TOP_LEFT, hintKey = "nonogram")
     GameLayout(
+        zoom = zoom,
         status = {
             when {
                 solved -> StatusPill(detail, emphasized = true)
@@ -200,7 +206,7 @@ private fun NonogramScreen(state: MutableState<NonogramState>, host: GameHost) {
             val cell = minOf(maxWidth / across, maxHeight / down)
             NonogramBoard(
                 s, rows, columns, clueCols, clueRows, showErrors, callbacks,
-                Modifier.size(cell * across, cell * down).testTag("nonogram-board"),
+                Modifier.zoomBoard(zoom).size(cell * across, cell * down).testTag("nonogram-board"),
             )
         }
     }

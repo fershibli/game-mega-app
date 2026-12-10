@@ -21,11 +21,11 @@ Quand vous touchez une planche ou un animal, ce qu'il dit (son nom, le temps res
 | Culture | Temps | Graines | Vendu (l’unité) | Étoiles |
 |---|---|---|---|---|
 | Salade | 2 min | 2 | 3 | 0 |
-| Carotte | 5 min | 4 | 5 | 0 |
-| Maïs | 10 min | 6 | 8 | 1 |
-| Tomate | 20 min | 9 | 12 | 3 |
-| Fraise | 40 min | 12 | 16 | 5 |
-| Citrouille | 90 min | 20 | 28 | 8 |
+| Carotte | 5 min | 4 | 5 | 3 |
+| Maïs | 10 min | 6 | 8 | 10 |
+| Tomate | 20 min | 9 | 12 | 34 |
+| Fraise | 40 min | 12 | 16 | 86 |
+| Citrouille | 90 min | 20 | 28 | 178 |
 | Blé | 15 min | 7 | 9 | le moulin |
 
 ## Les animaux
@@ -33,16 +33,16 @@ Achetez des animaux avec **Acheter un animal**. Chacun produit tout seul et gard
 
 | Animal | Donne | Toutes les | Coûte | Vendu | Étoiles |
 |---|---|---|---|---|---|
-| Poule | Œuf | 10 min | 40 | 10 | 0 |
-| Vache | Lait | 30 min | 120 | 22 | 2 |
-| Mouton | Laine | 60 min | 200 | 40 | 4 |
+| Poule | Œuf | 10 min | 40 | 10 | 6 |
+| Vache | Lait | 30 min | 120 | 22 | 19 |
+| Mouton | Laine | 60 min | 200 | 40 | 56 |
 
-**Affection.** Touchez un carré planté ou un animal : il répond par un petit saut ou un petit balancement, et un petit cœur monte en flottant au-dessus de lui. Chaque animal a de **1 à 5 cœurs** d’affection (« Affection : 3/5 » dans sa description, pour les lecteurs d’écran), et un toucher montre ensemble autant de cœurs qu’il en a. Elle grandit quand vous le caressez (une caresse compte une fois toutes les **3 minutes** par animal, donc toucher sans arrêt ne la remplit pas d’un coup) et avec les jours qui passent. Elle ne baisse jamais, et rien ne se perd ni ne manque : c’est seulement pour les câlins. Le toucher fait toujours ce qu’il faisait (ramasser, récolter, lire la carte). Sans animations, rien ne bouge et le cœur reste immobile un instant.
+**Affection.** Touchez un carré planté ou un animal : il répond par un petit saut ou un petit balancement, et un petit cœur monte en flottant au-dessus de lui. Chaque animal a de **1 à 5 cœurs** d’affection (« Affection : 3 sur 5 » dans sa description, pour les lecteurs d’écran), et un toucher montre ensemble autant de cœurs qu’il en a. Elle grandit quand vous le caressez (une caresse compte une fois toutes les **2 heures** par animal, donc toucher sans arrêt ne la remplit pas d’un coup) et avec les jours qui passent. Elle ne baisse jamais, et rien ne se perd ni ne manque : c’est seulement pour les câlins. Le toucher fait toujours ce qu’il faisait (ramasser, récolter, lire la carte). Sans animations, rien ne bouge et le cœur reste immobile un instant. Chaque cœur demande **10** points : un par caresse qui compte et un par jour à la ferme ; les cinq cœurs prennent donc des jours de soins. Quand vous touchez un animal, la carte au-dessus de la ferme montre ses cœurs de la même façon.
 
 ## Construire et le moulin
 Le bouton **Construire** (à côté de **Nouveau carré** et **Acheter un animal**) ouvre la liste de ce que l’on peut construire, avec pour chaque chose son dessin, son prix à côté de la pièce et le nombre d’étoiles qui manquent encore. Ce qui n’est pas encore disponible apparaît estompé ; touchez ce qui est prêt pour le construire. Le bouton disparaît quand tout est construit.
 
-Le **moulin** demande **6 étoiles** et coûte **120** pièces. Il se dresse dans le pré du fond, à gauche de la ferme, près du potager. Ses ailes tournent lentement quand il travaille et s’arrêtent quand il se repose (elles restent immobiles si les animations sont coupées). Une fois construit, le blé rejoint les graines et les voisins demandent aussi de la farine de maïs et de la farine de blé.
+Le **moulin** demande **126 étoiles** et coûte **120** pièces. Il se dresse dans le pré du fond, à gauche de la ferme, près du potager. Ses ailes tournent lentement quand il travaille et s’arrêtent quand il se repose (elles restent immobiles si les animations sont coupées). Une fois construit, le blé rejoint les graines et les voisins demandent aussi de la farine de maïs et de la farine de blé.
 
 Touchez le moulin pour ouvrir sa carte : chaque recette montre ses ingrédients et combien la grange en a. **Moudre** prend les ingrédients dans la grange et commence, et une petite barre montre le temps. Le moulin fait une recette à la fois et garde jusqu’à **3** dans sa file. S’il manque quelque chose, le bouton reste visible et dit quoi (« Il manque : Maïs ×2 »). Quand un sac est prêt, une bulle apparaît au-dessus du moulin ; touchez le moulin ou **Tout ramasser** pour le mettre dans la grange.
 
@@ -54,8 +54,10 @@ Touchez le moulin pour ouvrir sa carte : chaque recette montre ses ingrédients 
 ## Commandes et étoiles
 Les voisins demandent quelques produits à la fois et paient **moitié plus** que le marché, avec une **étoile** en prime. **Livrer** s’allume quand la grange a tout. **Autre commande** remplace une commande par une nouvelle, gratuitement. Les étoiles débloquent de nouvelles graines et de nouveaux animaux, comme le montrent les tableaux.
 
+**Commandes spéciales.** Une ferme commencée dans une ancienne version de l’application peut avoir des animaux qui demandent maintenant plus d’étoiles. Rien n’est retiré : ils restent à la ferme, et chaque espèce arrive comme une **commande spéciale**, sur une carte d’une autre couleur marquée **Commande spéciale**, avec leur nombre et leurs cœurs (« Vache : 1 », avec une rangée de cœurs dessous : ceux gagnés en couleur, les autres en gris). Ces animaux sont déjà à vous, donc **Livrer** est toujours prêt : cela rapporte des pièces et une étoile comme toute commande, et les animaux restent. Les commandes spéciales n’ont pas **Autre commande** et ne prennent pas la place des commandes habituelles.
+
 ## Le lac et la pêche
-Le **lac** demande **10 étoiles** et coûte **200** pièces (depuis **Construire**). Il se trouve dans le coin d’herbe à droite de l’enclos. L’eau scintille doucement et de temps en temps un petit poisson passe (tout reste immobile si les animations sont coupées).
+Le **lac** demande **244 étoiles** et coûte **200** pièces (depuis **Construire**). Il se trouve dans le coin d’herbe à droite de l’enclos. L’eau scintille doucement et de temps en temps un petit poisson passe (tout reste immobile si les animations sont coupées).
 
 Touchez le lac pour ouvrir la carte de pêche, puis le grand bouton **Lancer la ligne**. Le flotteur repose sur l’eau quelques secondes. Quand un poisson mord, le flotteur s’enfonce, un cercle lumineux l’entoure, le téléphone vibre doucement, la carte l’annonce (le lecteur d’écran le lit) et le bouton devient **Tirer !**. Vous avez largement le temps de tirer : environ 4 secondes, davantage avec un temps d’attente calme. Si le poisson s’éloigne, rien n’est perdu : relancez simplement. Le poisson pêché apparaît avec son dessin et son nom et va dans la grange.
 
@@ -67,13 +69,13 @@ Le lac a **5 appâts** (« Appâts : 3/5 »). Chaque lancer en utilise un, et il
 | Tilapia | courant | 14 |
 | Tucunaré | plus rare | 30 |
 
-Le **Filet du lac** est une récompense : avec **15 étoiles** et le lac construit, il apparaît prêt dans **Construire**, gratuitement (avant, il est pâli dans la liste). Une fois posé, il attrape seul un poisson toutes les **20 minutes** et en garde jusqu’à **3**, montrés dans une bulle au-dessus du lac. Touchez le lac ou **Tout ramasser** pour les mettre dans la grange. La ligne fonctionne toujours comme avant.
+Le **Filet du lac** est une récompense : avec **330 étoiles** et le lac construit, il apparaît prêt dans **Construire**, gratuitement (avant, il est pâli dans la liste). Une fois posé, il attrape seul un poisson toutes les **20 minutes** et en garde jusqu’à **3**, montrés dans une bulle au-dessus du lac. Touchez le lac ou **Tout ramasser** pour les mettre dans la grange. La ligne fonctionne toujours comme avant.
 
 ## La grange
 Tout ce que vous récoltez et ramassez attend dans la grange, avec son prix. **Vendre 1** ou **Tout vendre** le change en pièces. Si vous n’avez plus de pièces, il y a toujours quelque chose à vendre, ou une salade à semer pour deux pièces.
 
 ## Succès
-Le bouton **Succès** liste tout ce que les étoiles ouvrent, de la plus petite à la plus grande quantité : chaque culture, chaque animal, le moulin, le lac et le filet du lac. Chaque ligne montre le dessin, le nom et les étoiles nécessaires (une étoile avec un nombre). Ce que la ferme a déjà s’affiche en couleurs normales et indique **Débloqué** ; ce qui attend encore est estompé et dit combien d’étoiles manquent (« Étoiles manquantes : 3 »). Le blé arrive avec le moulin et le filet a besoin du lac : ces lignes disent **Construisez d’abord le moulin** ou **Construisez d’abord le lac** tant que le bâtiment n’est pas là. Ce n’est qu’un guide de la suite : rien ici ne coûte ni ne se perd.
+Le bouton **Succès** liste tout ce que les étoiles ouvrent, de la plus petite à la plus grande quantité : chaque culture, chaque animal, le moulin, le lac et le filet du lac. Chaque ligne montre le dessin, le nom et les étoiles nécessaires (une étoile avec un nombre). Ce que la ferme a déjà s’affiche en couleurs normales et indique **Débloqué** ; ce qui attend encore est estompé et dit combien d’étoiles manquent (« Étoiles manquantes : 3 »). Le blé arrive avec le moulin et le filet a besoin du lac : ces lignes disent **Construisez d’abord le moulin** ou **Construisez d’abord le lac** tant que le bâtiment n’est pas là. Ce n’est qu’un guide de la suite : rien ici ne coûte ni ne se perd. Ce qu’une ancienne ferme a construit avant d’avoir les étoiles nécessaires aujourd’hui reste en place et indique **Déjà à votre ferme**.
 
 ## Sauvegarde
-Tout est enregistré sur le téléphone aussitôt. Fermer l’application, jouer à un autre jeu ou **Nouvelle partie** dans les réglages n’efface jamais la ferme. Désinstaller l’application, si.
+Tout est enregistré sur le téléphone aussitôt. Fermer l’application, jouer à un autre jeu ou **Nouvelle partie** dans les réglages n’efface jamais la ferme. Désinstaller l’application, si. Une ferme d’une ancienne version de l’application est mise à jour à l’ouverture, et tout ce qu’elle contient reste (voir les commandes spéciales plus haut).
