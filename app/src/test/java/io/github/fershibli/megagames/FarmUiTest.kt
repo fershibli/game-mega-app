@@ -728,7 +728,7 @@ class FarmUiTest {
     @Test
     fun tappingTheTruckOpensTheOrders() {
         show()
-        rule.onNodeWithTag("farm-orders-truck").assertContentDescriptionEquals("Pickup truck and mailbox, tap to see the orders").performClick()
+        rule.onNodeWithTag("farm-orders-truck").assertContentDescriptionEquals("Pickup truck, tap to see the orders").performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-order-0").assertExists()
         rule.onNodeWithTag("farm-scene").assertDoesNotExist()
