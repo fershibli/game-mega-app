@@ -35,6 +35,10 @@ import io.github.fershibli.megagames.ui.art.text
 import io.github.fershibli.megagames.ui.components.GameLayout
 import io.github.fershibli.megagames.ui.components.LoadGame
 import io.github.fershibli.megagames.ui.components.StatusPill
+import io.github.fershibli.megagames.ui.components.ZoomAnchor
+import io.github.fershibli.megagames.ui.components.rememberZoomState
+import io.github.fershibli.megagames.ui.components.zoomBoard
+import io.github.fershibli.megagames.ui.theme.LocalSettings
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.Palette
 import kotlinx.serialization.Serializable
@@ -116,7 +120,9 @@ private fun KakuroScreen(state: MutableState<KakuroState>, host: GameHost) {
         update(s.copy(values = values, notes = notes, selected = target, hintsUsed = s.hintsUsed + 1))
     }
 
+    val zoom = rememberZoomState(LocalSettings.current.pieceScale, ZoomAnchor.TOP_LEFT, hintKey = "kakuro")
     GameLayout(
+        zoom = zoom,
         status = {
             val status = when {
                 s.hintCell == s.selected -> {
@@ -146,7 +152,7 @@ private fun KakuroScreen(state: MutableState<KakuroState>, host: GameHost) {
     ) {
         BoxWithConstraints(Modifier.fillMaxSize().padding(8.dp), contentAlignment = Alignment.Center) {
             val cell = minOf(maxWidth / s.width, maxHeight / s.height)
-            KakuroBoard(s, runs, showErrors, Modifier.size(cell * s.width, cell * s.height).testTag("kakuro-board")) {
+            KakuroBoard(s, runs, showErrors, Modifier.zoomBoard(zoom).size(cell * s.width, cell * s.height).testTag("kakuro-board")) {
                 if (state.value.solution[it] != 0) state.value = state.value.copy(selected = it, hintCell = -1)
             }
         }

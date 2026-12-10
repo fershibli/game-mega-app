@@ -30,7 +30,6 @@
     <string name="farm_seed_option">%1$s · %2$d عملة · %3$d دقيقة</string>
     <string name="farm_no_coins">العملات لا تكفي. بِع شيئًا في الحظيرة أولًا.</string>
     <string name="farm_more_with_stars">تظهر بذور وحيوانات أخرى كلما ربحت نجومًا من الطلبات.</string>
-    <string name="farm_water_all">اسقِ الكل</string>
     <string name="farm_buy_plot">حوض جديد (%1$d عملة)</string>
     <string name="farm_collect_all">اجمع الكل</string>
     <string name="farm_buy_animal">اشترِ حيوانًا</string>
@@ -47,7 +46,7 @@
     <string name="farm_sell_one">بِع 1</string>
     <string name="farm_sell_all">بِع الكل</string>
     <string name="farm_scene">المزرعة. الأحواض: %1$d. الحيوانات: %2$d.</string>
-    <string name="farm_affection">المودة: %1$d/%2$d</string>
+    <string name="farm_affection">المودة: %1$d من %2$d</string>
     <string name="farm_heart">قلب</string>
     <string name="farm_plot_title">حوض جديد</string>
     <string name="farm_plot_note">السعر بالعملات: %1$d. يوضع بجانب الأحواض الأخرى وينمو مثلها: برعم، أوراق، ثم الحصاد.</string>
@@ -109,4 +108,17 @@
     <string name="farm_achievement_stars">النجوم المطلوبة: %1$d</string>
     <string name="farm_achievement_unlocked">مفتوح</string>
     <string name="farm_achievement_needs_mill">ابنِ الطاحونة أولًا</string>
+    <string name="farm_house_button">المنزل، اضغط لرؤية الإنجازات</string>
+    <string name="farm_barn_button">الحظيرة، اضغط لفتح الحظيرة</string>
+    <string name="farm_truck_button">الشاحنة وصندوق البريد، اضغط لرؤية الطلبات</string>
+    <string name="farm_special_label">طلب خاص</string>
+    <string name="farm_special_count">%1$s: %2$d</string>
+    <string name="farm_special_note">هذه الحيوانات لك بالفعل، وتبقى في المزرعة.</string>
+    <string name="farm_special_delivered">تم تسليم الطلب الخاص! حيواناتك تبقى معك. ‎+%1$d عملة ونجمة.</string>
+    <string name="farm_achievement_already">موجود في مزرعتك</string>
+    <string name="farm_collect_all_shown">اجمع الكل (%1$s)</string>
+    <string name="farm_collect_all_cost">اجمع الكل (%1$d عملة)</string>
+    <string name="farm_water_all_shown">اسقِ الكل (%1$s)</string>
+    <string name="farm_water_all_cost">اسقِ الكل (%1$d عملة)</string>
+    <string name="farm_all_short">العملات لا تكفي للأزرار الكبيرة. لمس الأحواض والحيوانات واحدًا واحدًا مجاني.</string>
 </resources>

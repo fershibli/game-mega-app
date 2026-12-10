@@ -6,6 +6,8 @@ Uma pequena fazenda que mora no seu celular. Plante, regue e colha, cuide das ga
 
 Quatro botões em cima abrem a **Fazenda**, os **Pedidos**, o **Celeiro** e as **Conquistas**. Com letras maiores, eles ficam em duas linhas de dois, para as palavras continuarem grandes. Acima deles, uma **moeda** dourada e uma **estrela** mostram quantas moedas e estrelas você tem. A fazenda é um desenho só: a horta com os canteiros, o cercado com os animais, a casa e o celeiro. Faça o gesto de pinça para ver maior; o botão redondo volta ao tamanho normal. Com a fazenda ampliada, arraste com um dedo para se mover.
 
+Na própria fazenda, as construções também são botões: toque na **casa** para abrir as **Conquistas**, no **celeiro** para abrir o **Celeiro** e na **camionete estacionada ao lado da caixa postal**, junto da casa, para abrir os **Pedidos**. As abas continuam para quem prefere usá-las. Cada construção tem pelo menos o tamanho de um botão para tocar, e ao arrastar a fazenda ampliada com um dedo nada abre sem querer.
+
 Quando você toca num canteiro ou num animal, o que ele diz (o nome, o tempo que falta, "Colhido!") aparece num cartãozinho sobre o alto da fazenda. Ele some sozinho depois de alguns segundos, ou quando você toca nele, e nunca empurra os botões.
 
 ## A horta
@@ -13,16 +15,17 @@ Quando você toca num canteiro ou num animal, o que ele diz (o nome, o tempo que
 - A planta cresce sozinha, no tempo de verdade: primeiro um brotinho, depois uma planta nova com uma barrinha que vai enchendo, depois a colheita madura, que brilha. Toque num canteiro que está crescendo para ver o nome e o tempo que falta.
 - **Regar** (toque num canteiro com uma gota azul, ou em **Regar tudo**) faz o resto do crescimento andar duas vezes mais rápido. Uma vez por plantação basta.
 - Toque num canteiro maduro: ele dá **dois** do que foi plantado, que vão direto para o celeiro. **Coletar tudo** faz isso com todos os canteiros maduros de uma vez e também leva o que os animais produziram. O botão acende quando há algo pronto e diz o que foi para o celeiro, como "No celeiro: Alface ×4, Ovo ×2".
+- **Coletar tudo** e **Regar tudo** custam algumas moedas, e o preço aparece no botão, ao lado da moeda. **Coletar tudo** custa 1 moeda mais 1 por canteiro e 2 por animal; **Regar tudo** custa 1 moeda mais 1 por canteiro (os animais não entram na conta). Quanto maior a fazenda, mais caro, mas nunca mais que o preço de um canteiro novo. Se faltarem moedas, o botão descansa e uma linha avisa: tocar nos canteiros e nos animais, um a um, é sempre de graça, então nada se perde.
 - **Novo canteiro** aumenta a horta, até doze canteiros. Antes ele pergunta, com o desenho de um canteiro crescendo, e só aparece se já houver algo plantado: assim sempre tem uma colheita para vender. O canteiro novo pisca por um momento, para você ver onde ele ficou.
 
 | Planta | Tempo | Semente | Vende por (cada) | Estrelas |
 |---|---|---|---|---|
 | Alface | 2 min | 2 | 3 | 0 |
-| Cenoura | 5 min | 4 | 5 | 0 |
-| Milho | 10 min | 6 | 8 | 1 |
-| Tomate | 20 min | 9 | 12 | 3 |
-| Morango | 40 min | 12 | 16 | 5 |
-| Abóbora | 90 min | 20 | 28 | 8 |
+| Cenoura | 5 min | 4 | 5 | 3 |
+| Milho | 10 min | 6 | 8 | 10 |
+| Tomate | 20 min | 9 | 12 | 34 |
+| Morango | 40 min | 12 | 16 | 86 |
+| Abóbora | 90 min | 20 | 28 | 178 |
 | Trigo | 15 min | 7 | 9 | moinho |
 
 ## Os animais
@@ -30,16 +33,16 @@ Compre animais em **Comprar animal**. Cada um produz sozinho e guarda até **tr�
 
 | Animal | Dá | A cada | Custa | Vende por | Estrelas |
 |---|---|---|---|---|---|
-| Galinha | Ovo | 10 min | 40 | 10 | 0 |
-| Vaca | Leite | 30 min | 120 | 22 | 2 |
-| Ovelha | Lã | 60 min | 200 | 40 | 4 |
+| Galinha | Ovo | 10 min | 40 | 10 | 6 |
+| Vaca | Leite | 30 min | 120 | 22 | 19 |
+| Ovelha | Lã | 60 min | 200 | 40 | 56 |
 
-**Afeto.** Toque num canteiro plantado ou num animal e ele responde com um pulinho ou uma balançada, e um coraçãozinho sobe flutuando acima dele. Cada animal tem de **1 a 5 corações** de afeto ("Afeto: 3/5" na descrição, para leitores de tela), e o toque mostra juntos tantos corações quantos ele tem. O afeto cresce quando você faz carinho (um carinho conta uma vez a cada **3 minutos** por animal, então tocar sem parar não enche tudo de uma vez) e com o passar dos dias. Ele nunca diminui, e nada se perde nem falta de nenhum jeito: é só para dar carinho. O toque continua fazendo o que fazia (recolher, colher, ler o cartão). Com as animações desligadas nada se mexe e o coração só fica parado um instante.
+**Afeto.** Toque num canteiro plantado ou num animal e ele responde com um pulinho ou uma balançada, e um coraçãozinho sobe flutuando acima dele. Cada animal tem de **1 a 5 corações** de afeto ("Afeto: 3 de 5" na descrição, para leitores de tela), e o toque mostra juntos tantos corações quantos ele tem. O afeto cresce quando você faz carinho (um carinho conta uma vez a cada **2 horas** por animal, então tocar sem parar não enche tudo de uma vez) e com o passar dos dias. Ele nunca diminui, e nada se perde nem falta de nenhum jeito: é só para dar carinho. O toque continua fazendo o que fazia (recolher, colher, ler o cartão). Com as animações desligadas nada se mexe e o coração só fica parado um instante. Cada coração precisa de **10** pontos: um por carinho que conta e um por dia na fazenda; por isso os cinco corações levam dias de cuidado. Ao tocar num animal, o cartão sobre a fazenda mostra os corações dele do mesmo jeito.
 
 ## Construir e o moinho
 O botão **Construir** (ao lado de **Novo canteiro** e **Comprar animal**) abre a lista do que dá para construir, cada item com o desenho, o preço ao lado da moeda e quantas estrelas ainda faltam. O que ainda não está liberado aparece apagado; toque num que esteja pronto para construí-lo. O botão some quando tudo já estiver construído.
 
-O **moinho** precisa de **6 estrelas** e custa **120** moedas. Fica no pasto do fundo, à esquerda da fazenda, ao lado da horta. As pás giram devagar enquanto ele trabalha e param quando ele descansa (ficam paradas se as animações estiverem desligadas). Depois de construído, o trigo entra na lista de sementes e os vizinhos passam a pedir também fubá e farinha.
+O **moinho** precisa de **126 estrelas** e custa **120** moedas. Fica no pasto do fundo, à esquerda da fazenda, ao lado da horta. As pás giram devagar enquanto ele trabalha e param quando ele descansa (ficam paradas se as animações estiverem desligadas). Depois de construído, o trigo entra na lista de sementes e os vizinhos passam a pedir também fubá e farinha.
 
 Toque no moinho para abrir o cartão: cada receita mostra os ingredientes e quantos há no celeiro. **Moer** tira os ingredientes do celeiro e começa, e uma barrinha mostra o tempo. O moinho faz uma receita de cada vez e guarda até **3** na fila. Se faltar algo, o botão continua à vista e diz o quê ("Faltam: Milho ×2"). Quando um saquinho fica pronto, aparece um balãozinho sobre o moinho; toque no moinho ou em **Coletar tudo** para levá-lo ao celeiro.
 
@@ -51,8 +54,10 @@ Toque no moinho para abrir o cartão: cada receita mostra os ingredientes e quan
 ## Pedidos e estrelas
 Os vizinhos pedem algumas coisas de cada vez e pagam **metade a mais** que o mercado, e ainda dão uma **estrela**. **Entregar** acende quando o celeiro tem tudo. **Outro pedido** troca o pedido por um novo, de graça. As estrelas liberam novas sementes e animais, como mostram as tabelas.
 
+**Pedidos especiais.** Uma fazenda começada numa versão antiga do app pode ter animais que agora precisam de mais estrelas. Nada é tirado: eles continuam na fazenda, e cada tipo vira um **pedido especial**, num cartão de outra cor com o rótulo **Pedido especial**, com quantos são e os corações deles ("Vaca: 1", com uma fileira de corações embaixo: os conquistados coloridos, os outros cinza). Esses animais já são seus, então **Entregar** está sempre pronto: paga moedas e uma estrela como qualquer pedido, e os animais ficam. Pedidos especiais não têm **Outro pedido** e não ocupam o lugar dos pedidos comuns.
+
 ## O lago e a pescaria
-O **lago** precisa de **10 estrelas** e custa **200** moedas (pelo **Construir**). Ele fica no canto de grama à direita do cercado dos animais. A água brilha de leve e às vezes passa um peixinho (tudo parado se as animações estiverem desligadas).
+O **lago** precisa de **244 estrelas** e custa **200** moedas (pelo **Construir**). Ele fica no canto de grama à direita do cercado dos animais. A água brilha de leve e às vezes passa um peixinho (tudo parado se as animações estiverem desligadas).
 
 Toque no lago para abrir o cartão de pesca e toque no botão grande **Lançar a vara**. A boia fica na água por alguns segundos. Quando um peixe morde, a boia afunda, aparece um círculo brilhante em volta dela, o celular vibra de leve, o cartão avisa (o leitor de tela lê em voz alta) e o botão vira **Puxar!**. Há bastante tempo para puxar: cerca de 4 segundos, mais com o tempo de espera calmo. Se o peixe fugir, nada se perde: é só lançar de novo. O peixe pescado aparece com o desenho e o nome e vai para o celeiro.
 
@@ -64,13 +69,13 @@ O lago tem **5 iscas** ("Iscas: 3/5"). Cada lançada usa uma, e uma volta a cada
 | Tilápia | comum | 14 |
 | Tucunaré | mais raro | 30 |
 
-A **Rede do lago** é uma conquista: com **15 estrelas** e o lago construído ela aparece pronta no **Construir**, sem custo (antes disso fica apagada na lista). Depois de colocada, pega um peixe sozinha a cada **20 minutos** e guarda até **3**, mostrados num balãozinho sobre o lago. Toque no lago ou em **Coletar tudo** para levá-los ao celeiro. A vara continua funcionando como antes.
+A **Rede do lago** é uma conquista: com **330 estrelas** e o lago construído ela aparece pronta no **Construir**, sem custo (antes disso fica apagada na lista). Depois de colocada, pega um peixe sozinha a cada **20 minutos** e guarda até **3**, mostrados num balãozinho sobre o lago. Toque no lago ou em **Coletar tudo** para levá-los ao celeiro. A vara continua funcionando como antes.
 
 ## O celeiro
 Tudo o que você colhe e recolhe espera no celeiro, com o preço. **Vender 1** ou **Vender tudo** transforma em moedas. Se as moedas acabarem, sempre há algo para vender, ou uma alface para plantar por duas moedas.
 
 ## Conquistas
-O botão **Conquistas** lista tudo o que as estrelas liberam, das menos estrelas para as mais: cada planta, cada animal, o moinho, o lago e a rede do lago. Cada linha mostra o desenho, o nome e as estrelas necessárias (uma estrela com um número). O que a fazenda já tem aparece com as cores normais e diz **Liberado**; o que ainda espera aparece apagado e diz quantas estrelas faltam ("Faltam estrelas: 3"). O trigo vem com o moinho e a rede do lago precisa do lago; por isso essas linhas dizem **Construa o moinho primeiro** ou **Construa o lago primeiro** até a construção ficar pronta. É só um guia do que vem a seguir: nada aqui custa nada nem se perde.
+O botão **Conquistas** lista tudo o que as estrelas liberam, das menos estrelas para as mais: cada planta, cada animal, o moinho, o lago e a rede do lago. Cada linha mostra o desenho, o nome e as estrelas necessárias (uma estrela com um número). O que a fazenda já tem aparece com as cores normais e diz **Liberado**; o que ainda espera aparece apagado e diz quantas estrelas faltam ("Faltam estrelas: 3"). O trigo vem com o moinho e a rede do lago precisa do lago; por isso essas linhas dizem **Construa o moinho primeiro** ou **Construa o lago primeiro** até a construção ficar pronta. É só um guia do que vem a seguir: nada aqui custa nada nem se perde. O que uma fazenda antiga construiu antes de ter as estrelas que agora precisa continua no lugar e diz **Já está na sua fazenda**.
 
 ## Salvamento
-Tudo fica salvo no celular na hora. Fechar o app, jogar outro jogo ou tocar em **Novo jogo** nas configurações nunca apaga a fazenda. Desinstalar o app apaga.
+Tudo fica salvo no celular na hora. Fechar o app, jogar outro jogo ou tocar em **Novo jogo** nas configurações nunca apaga a fazenda. Desinstalar o app apaga. Uma fazenda de uma versão antiga do app é atualizada ao abrir, e tudo o que há nela continua (veja os pedidos especiais acima).

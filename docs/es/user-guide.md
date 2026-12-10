@@ -75,6 +75,7 @@ Todos los tableros se pueden ampliar.
 
 - **Zoom con dos dedos** (activado de serie): pon dos dedos sobre el tablero y sepáralos para ampliar; júntalos para reducir. Mueve el tablero ampliado con dos dedos. Un dedo siempre juega con normalidad.
 - Mientras hay zoom aparece en la esquina inferior un botón (cuatro esquinas) para **volver al tamaño normal**.
+- Algunos juegos se abren **ya ampliados** cuando el **Tamaño de piezas y botones** pasa del 100 % (Kakuro, Sudoku de sumas, Nonograma y Mahjong), cada uno mirando el lugar donde conviene empezar. Las tres primeras veces que cada uno se abre así (con el zoom con dos dedos activado), la pantalla se oscurece unos segundos y una manita muestra cómo arrastrar con dos dedos; toca la pantalla para quitar el aviso.
 - En el **modo una mano** no hacen falta dos dedos; ver más abajo.
 
 ## Ajustes
@@ -83,7 +84,7 @@ Todos los tableros se pueden ampliar.
 |---|---|
 | **Idioma** | English, Português, Español, Français, Italiano, Deutsch, Русский, 日本語, 中文, العربية, o "El mismo del teléfono". Cambia toda la aplicación, también las palabras del crucigrama. |
 | **Tamaño del texto** | Del 80 % al 160 % del tamaño normal. |
-| **Tamaño de piezas y botones** | Del 80 % al 160 %. Agranda teclados numéricos, teclados de letras, las cartas de tu mano y otros controles. Los tableros siempre ocupan la pantalla; usa el zoom para agrandarlos más. |
+| **Tamaño de piezas y botones** | Del 80 % al 160 %. Agranda teclados numéricos, teclados de letras, las cartas de tu mano y otros controles. Los tableros siempre ocupan la pantalla; usa el zoom para agrandarlos más. Kakuro, Sudoku de sumas, Nonograma y Mahjong se abren ya ampliados con este tamaño. |
 | **Colores** | *Normal* (suave, contraste medio) · *Alto contraste* (colores fuertes, bordes gruesos) · *Para daltonismo* (colores que se siguen distinguiendo, con formas dibujadas en las piezas y baraja de cuatro colores). |
 | **Modo oscuro** | Fondo oscuro. Cada modo de color tiene su propia versión oscura. |
 | **Zoom con dos dedos** | Activa o desactiva el zoom y el desplazamiento con dos dedos. |

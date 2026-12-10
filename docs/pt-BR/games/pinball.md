@@ -25,6 +25,8 @@ Uma mesa de pinball tranquila: a bola rola devagar e dá tempo de ver ela chegan
 
 O melhor placar de cada nível fica guardado.
 
+O painel sobre a mesa é uma só linha que nunca muda de tamanho, mesmo com um placar enorme: uma estrela e os seus pontos, um pequeno ×2 enquanto os pontos valem em dobro, uma bola e as bolas que restam. Quando você passa o melhor placar guardado daquele nível, um pequeno troféu aparece ao lado dos pontos; o melhor placar em si só aparece no fim do jogo.
+
 ## Níveis
 | Nível | Bolas | Velocidade | Salva-bola |
 |---|---|---|---|

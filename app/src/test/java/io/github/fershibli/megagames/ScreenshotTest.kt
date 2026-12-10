@@ -271,6 +271,28 @@ class ScreenshotTest {
         seedFarm(full = true, stars = 16, mill = workingMill(), lake = lakeWithNet())
         gameShot("game_farm_high_contrast", GameId.FARM, settings = Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST))
     }
+    /** The big buttons with their prices (the bigger the farm, the dearer), in light, dark and the largest text. */
+    @Test fun farmPaidPt() {
+        seedFarm(full = true)
+        gameShot("game_farm_paid_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    }
+    @Test fun farmPaidDarkPt() {
+        seedFarm(full = true)
+        gameShot("game_farm_paid_dark_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    }
+    @Test fun farmPaidBigTextPt() {
+        seedFarm(full = true)
+        gameShot("game_farm_paid_big_text_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+    }
+    /** Not enough coins: the buttons rest and a line says one by one is free. */
+    @Test fun farmPaidShortPt() {
+        seedFarm(full = true, coins = 3)
+        gameShot("game_farm_paid_short_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    }
+    @Test fun farmPaidShortBigTextPt() {
+        seedFarm(full = true, coins = 3)
+        gameShot("game_farm_paid_short_big_text_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+    }
     @Test fun farmNewBedPt() {
         seedFarm()
         gameShot("game_farm_new_bed_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
@@ -295,7 +317,7 @@ class ScreenshotTest {
     }
     /** A tap on an animal that is very fond of the farm: five hearts float up above it as it hops. */
     @Test fun farmHeartsPt() {
-        seedFarm(full = true, pats = 11)
+        seedFarm(full = true, pats = 4 * io.github.fershibli.megagames.games.farm.FarmRules.POINTS_PER_HEART - 1)
         gameShot("game_farm_hearts_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
         rule.mainClock.autoAdvance = false
         rule.onNodeWithTag("farm-pen-1").performClick()
@@ -305,7 +327,7 @@ class ScreenshotTest {
         save("game_farm_hearts_pt")
     }
     @Test fun farmHeartsDark() {
-        seedFarm(full = true, pats = 5)
+        seedFarm(full = true, pats = 2 * io.github.fershibli.megagames.games.farm.FarmRules.POINTS_PER_HEART - 1)
         gameShot("game_farm_hearts_dark", GameId.FARM, settings = Settings(darkMode = true))
         rule.mainClock.autoAdvance = false
         rule.onNodeWithTag("farm-pen-2").performClick()
@@ -315,7 +337,8 @@ class ScreenshotTest {
         save("game_farm_hearts_dark")
     }
     @Test fun farmSowPrices() {
-        seedFarm()
+        // Every crop open (the pumpkin's stars), so every price shows.
+        seedFarm(stars = io.github.fershibli.megagames.games.farm.Crop.PUMPKIN.stars)
         gameShot("game_farm_sow_prices", GameId.FARM)
         // Every seed shows its price with the coin picture.
         rule.onNodeWithTag("farm-plot-4").performClick()
@@ -324,7 +347,7 @@ class ScreenshotTest {
         save("game_farm_sow_prices")
     }
     @Test fun farmSowPricesBigText() {
-        seedFarm()
+        seedFarm(stars = io.github.fershibli.megagames.games.farm.Crop.PUMPKIN.stars)
         gameShot("game_farm_sow_big_text", GameId.FARM, settings = Settings(fontScale = Settings.SCALE_MAX, darkMode = true))
         rule.onNodeWithTag("farm-plot-4").performClick()
         rule.waitForIdle()
@@ -376,22 +399,35 @@ class ScreenshotTest {
         gameShot("game_farm_orders", GameId.FARM, tab = "orders")
     }
 
-    /** Mid-game farm (8 stars, no mill yet): the animals and crops are open, the buildings still faded. */
+    /** Early mid-game (20 stars, no mill yet): the first crops, hens and the cow are open; the rest is still faded with its stars. */
     @Test fun farmAchievementsPt() {
-        seedFarm(full = true, stars = 2)
+        seedFarm(full = true, stars = 20)
         gameShot("game_farm_achievements_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), tab = "achievements")
     }
     @Test fun farmAchievementsDark() {
-        seedFarm(full = true, stars = 2)
+        seedFarm(full = true, stars = 20)
         gameShot("game_farm_achievements_dark", GameId.FARM, settings = Settings(darkMode = true), tab = "achievements")
     }
     @Test fun farmAchievementsHighContrast() {
-        seedFarm(full = true, stars = 2)
+        seedFarm(full = true, stars = 20)
         gameShot("game_farm_achievements_high_contrast", GameId.FARM, settings = Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST), tab = "achievements")
     }
     @Test fun farmAchievementsBigTextPt() {
-        seedFarm(full = true, stars = 1)
+        seedFarm(full = true, stars = 4)
         gameShot("game_farm_achievements_big_text_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX), tab = "achievements")
+    }
+    /**
+     * A farm saved by an older version (no save version) with 8 stars: brought up to date on
+     * opening, its cows and sheep (not earned yet under the new stars) come as special orders,
+     * in cards of another colour above the usual three.
+     */
+    @Test fun farmSpecialOrdersPt() {
+        seedFarm(full = true, pats = 5, version = 0)
+        gameShot("game_farm_special_orders_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), tab = "orders")
+    }
+    @Test fun farmSpecialOrdersDarkPt() {
+        seedFarm(full = true, pats = 5, version = 0)
+        gameShot("game_farm_special_orders_dark_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), tab = "orders")
     }
     @Test fun farmLakePt() {
         // The lake beside the paddock with its net and two fish waiting, and the mill at work.
@@ -402,8 +438,8 @@ class ScreenshotTest {
         save("game_farm_lake_pt")
     }
     @Test fun farmBuildLakePt() {
-        // Twelve stars and the mill built: the lake can be built, the net is still faded.
-        seedFarm(stars = 12, coins = 260, mill = io.github.fershibli.megagames.games.farm.Mill())
+        // The lake's stars and the mill built: the lake can be built, the net is still faded.
+        seedFarm(stars = io.github.fershibli.megagames.games.farm.Building.LAKE.stars + 2, coins = 260, mill = io.github.fershibli.megagames.games.farm.Mill())
         gameShot("game_farm_build_lake_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
         rule.onNodeWithTag("farm-build").performClick()
         rule.waitForIdle()
@@ -501,6 +537,7 @@ class ScreenshotTest {
         wheat: Boolean = false,
         lake: io.github.fershibli.megagames.games.farm.Lake? = null,
         pats: Int = 0,
+        version: Int = io.github.fershibli.megagames.games.farm.FarmRules.SAVE_VERSION,
     ) {
         val now = System.currentTimeMillis()
         val m = 60_000L
@@ -529,9 +566,9 @@ class ScreenshotTest {
             io.github.fershibli.megagames.games.farm.Pen("sheep", now - 10 * m),
             io.github.fershibli.megagames.games.farm.Pen("cow", now - 40 * m),
         ) else emptyList()
-        val fond = pens.map { it.copy(adopted = now - 5 * m, pats = pats, lastPat = now - 10 * m) }
+        val fond = pens.map { it.copy(adopted = now - 5 * m, pats = pats, lastPat = now - 3 * 60 * m) }
         val world = io.github.fershibli.megagames.games.farm.FarmRules.fillOrders(
-            io.github.fershibli.megagames.games.farm.FarmWorld(coins = coins, stars = stars, plots = if (full) first + more else first, pens = fond, barn = barn, orderSerial = 11, mill = mill, lake = lake),
+            io.github.fershibli.megagames.games.farm.FarmWorld(coins = coins, stars = stars, plots = if (full) first + more else first, pens = fond, barn = barn, orderSerial = 11, mill = mill, lake = lake, version = version),
         )
         WorldStore(RuntimeEnvironment.getApplication()).run {
             save(io.github.fershibli.megagames.games.farm.FARM_WORLD_KEY, io.github.fershibli.megagames.games.farm.FarmWorld.serializer(), world)
@@ -541,14 +578,20 @@ class ScreenshotTest {
     @Test fun pinball() = pinballShot("game_pinball", Settings())
     @Test fun pinballPt() = pinballShot("game_pinball_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun pinballDark() = pinballShot("game_pinball_dark", Settings(darkMode = true), launch = false)
+    /** A score in the millions with the trophy and the double points: the panel keeps its size. */
+    @Test fun pinballHighScorePt() = pinballShot(
+        "game_pinball_high_score_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), launch = false,
+        restored = io.github.fershibli.megagames.games.pinball.PinballState(Difficulty.EASY, score = 9_876_543, balls = 3, recordToBeat = 9_000_000, multiplier = 2, served = 1),
+    )
 
     /** The fair table with the ball launched and rolling (or waiting on the plunger). */
-    private fun pinballShot(name: String, settings: Settings, launch: Boolean = true) {
+    private fun pinballShot(name: String, settings: Settings, launch: Boolean = true, restored: io.github.fershibli.megagames.games.pinball.PinballState? = null) {
+        val json = restored?.let { io.github.fershibli.megagames.core.AppJson.encodeToJsonElement(io.github.fershibli.megagames.games.pinball.PinballState.serializer(), it) }
         rule.setContent {
             MegaGamesTheme(settings) {
                 Column(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
                     TopBar(stringResource(GameId.PINBALL.title), {})
-                    Box(Modifier.weight(1f)) { GameContent(GameId.PINBALL, GameHost(GameId.PINBALL, Difficulty.EASY, null, null) {}) }
+                    Box(Modifier.weight(1f)) { GameContent(GameId.PINBALL, GameHost(GameId.PINBALL, Difficulty.EASY, json, null) {}) }
                 }
             }
         }
@@ -945,4 +988,42 @@ class ScreenshotTest {
     @Test fun heartsBig() = TrickCardsUiTest.heartsScreenshotHost().let { host -> shot("game_hearts_big", Settings(pieceScale = 1.4f)) { GameContent(GameId.HEARTS, host) } }
     @Test fun escova() = TrickCardsUiTest.escovaScreenshotHost().let { host -> shot("game_escova") { GameContent(GameId.ESCOVA, host) } }
 
+    /** A game opened zoomed in by a bigger piece size, in Portuguese. */
+    private val zoomedPt = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, pieceScale = 1.6f)
+
+    /** Runs [shot] as if the hint of [key] had already been shown as often as it ever is. */
+    private fun withoutHint(key: String, shot: () -> Unit) {
+        val store = io.github.fershibli.megagames.core.ChoiceStore(RuntimeEnvironment.getApplication())
+        repeat(io.github.fershibli.megagames.ui.components.ZOOM_HINT_STARTS) { store.countZoomHint(key) }
+        shot()
+    }
+
+    @Test fun nonogramZoomedPt() = withoutHint("nonogram") { gameShot("game_nonogram_zoomed_pt", GameId.NONOGRAM, Difficulty.MEDIUM, zoomedPt) }
+    @Test fun kakuroZoomedPt() = withoutHint("kakuro") { gameShot("game_kakuro_zoomed_pt", GameId.KAKURO, Difficulty.MEDIUM, zoomedPt) }
+    @Test fun killerZoomedPt() = withoutHint("killer") { gameShot("game_killer_zoomed_pt", GameId.KILLER, Difficulty.MEDIUM, zoomedPt) }
+
+    /** The hint over a board that opened zoomed in, a moment after it started (the hand halfway along its path). */
+    private fun zoomHintShot(name: String, game: GameId, settings: Settings) {
+        rule.mainClock.autoAdvance = false
+        rule.setContent {
+            MegaGamesTheme(settings) {
+                Column(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
+                    TopBar(stringResource(game.title), {})
+                    Box(Modifier.weight(1f)) { GameContent(game, GameHost(game, Difficulty.MEDIUM, null, null, game.variant(null)) {}) }
+                }
+            }
+        }
+        val end = System.currentTimeMillis() + 60_000
+        while (rule.onAllNodesWithTag("zoom-hint").fetchSemanticsNodes().isEmpty()) {
+            check(System.currentTimeMillis() < end) { "the hint never showed up" }
+            rule.mainClock.advanceTimeBy(16)
+            Thread.sleep(10)
+        }
+        rule.mainClock.advanceTimeBy(900)
+        rule.waitForIdle()
+        save(name)
+    }
+
+    @Test fun zoomHintPt() = zoomHintShot("zoom_hint_pt", GameId.NONOGRAM, zoomedPt)
+    @Test fun zoomHintDarkPt() = zoomHintShot("zoom_hint_dark_pt", GameId.NONOGRAM, zoomedPt.copy(darkMode = true))
 }

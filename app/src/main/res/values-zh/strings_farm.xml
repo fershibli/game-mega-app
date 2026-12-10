@@ -30,7 +30,6 @@
     <string name="farm_seed_option">%1$s · %2$d 金币 · %3$d 分钟</string>
     <string name="farm_no_coins">金币不够。先去谷仓卖点东西吧。</string>
     <string name="farm_more_with_stars">完成订单得到星星后，会有更多种子和动物。</string>
-    <string name="farm_water_all">全部浇水</string>
     <string name="farm_buy_plot">新菜畦（%1$d 金币）</string>
     <string name="farm_collect_all">全部收集</string>
     <string name="farm_buy_animal">买动物</string>
@@ -47,7 +46,7 @@
     <string name="farm_sell_one">卖 1 个</string>
     <string name="farm_sell_all">全部卖掉</string>
     <string name="farm_scene">农场。菜畦：%1$d。动物：%2$d。</string>
-    <string name="farm_affection">亲密度：%1$d/%2$d</string>
+    <string name="farm_affection">亲密度：%1$d（满分 %2$d）</string>
     <string name="farm_heart">爱心</string>
     <string name="farm_plot_title">新的菜畦</string>
     <string name="farm_plot_note">价格（金币）：%1$d。它会出现在其他菜畦旁边，长法一样：发芽、长叶，然后收获。</string>
@@ -109,4 +108,17 @@
     <string name="farm_achievement_stars">所需星星：%1$d</string>
     <string name="farm_achievement_unlocked">已解锁</string>
     <string name="farm_achievement_needs_mill">请先建造磨坊</string>
+    <string name="farm_house_button">房子，点按查看成就</string>
+    <string name="farm_barn_button">谷仓，点按打开谷仓</string>
+    <string name="farm_truck_button">皮卡和邮箱，点按查看订单</string>
+    <string name="farm_special_label">特别订单</string>
+    <string name="farm_special_count">%1$s：%2$d</string>
+    <string name="farm_special_note">这些动物已经是你的了，会一直留在农场。</string>
+    <string name="farm_special_delivered">特别订单完成！你的动物仍然留在你身边。+%1$d 金币和一颗星。</string>
+    <string name="farm_achievement_already">已在你的农场</string>
+    <string name="farm_collect_all_shown">全部收集（%1$s）</string>
+    <string name="farm_collect_all_cost">全部收集（%1$d 金币）</string>
+    <string name="farm_water_all_shown">全部浇水（%1$s）</string>
+    <string name="farm_water_all_cost">全部浇水（%1$d 金币）</string>
+    <string name="farm_all_short">金币不够用大按钮。一个一个点菜畦和动物是免费的。</string>
 </resources>

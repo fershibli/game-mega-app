@@ -25,6 +25,8 @@ Un tavolo da flipper tranquillo: la pallina rotola piano e c’è il tempo di ve
 
 Il miglior punteggio di ogni livello viene conservato.
 
+Il pannello sopra il tavolo è una sola riga che non cambia mai dimensione, nemmeno con un punteggio enorme: una stella e i tuoi punti, un piccolo ×2 finché i punti valgono il doppio, una pallina e le palline rimaste. Quando superi il miglior punteggio conservato per quel livello, accanto ai punti compare un piccolo trofeo; il miglior punteggio in sé si vede solo alla fine della partita.
+
 ## Livelli
 | Livello | Palline | Velocità | Salva-pallina |
 |---|---|---|---|

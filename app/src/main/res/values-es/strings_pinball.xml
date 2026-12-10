@@ -2,7 +2,8 @@
 <resources>
     <string name="game_pinball">Pinball</string>
     <string name="howto_pinball">Toca Poner la bola y luego Lanzar (en Medio y Difícil, mantenlo más tiempo para un tiro más fuerte). Mantén pulsados los botones Izquierda y Derecha (o un lado de la mesa) para subir las paletas y mantener la bola en juego. Los bumpers dan puntos; enciende las cuatro estrellas o los tres carriles de arriba (puntos ×2), derriba las tres dianas y sube la rampa de la izquierda para ganar más. La bola va despacio, y en Fácil una bola perdida al principio vuelve. El botón Sacudir, entre los dos, sacude la mesa si la bola se atasca; púlsalo hasta tres veces seguidas para sacudir más fuerte.</string>
-    <string name="pinball_score">Puntos: %1$d · Récord: %2$d</string>
+    <string name="pinball_points">Puntos: %1$s</string>
+    <string name="pinball_trophy">Nuevo récord</string>
     <string name="pinball_balls">Bolas: %1$d</string>
     <string name="pinball_left">◀ Izquierda</string>
     <string name="pinball_right">Derecha ▶</string>
@@ -22,7 +23,7 @@
     <string name="pinball_new_best">¡Nuevo récord en este nivel!</string>
     <string name="pinball_final">Puntos: %1$d. Récord: %2$d.</string>
     <string name="pinball_launch">Lanzar</string>
-    <string name="pinball_double">Puntos ×2</string>
+    <string name="pinball_double">Puntos dobles</string>
     <string name="pinball_all_lanes">¡Los tres carriles encendidos! Puntos ×2 hasta perder esta bola.</string>
     <string name="pinball_all_targets">¡Las tres dianas derribadas! Premio +400.</string>
 </resources>

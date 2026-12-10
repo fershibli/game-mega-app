@@ -29,6 +29,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -48,6 +49,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
@@ -62,6 +64,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
@@ -145,7 +148,11 @@ fun FarmGame(host: GameHost) {
     val clock = LocalFarmClock.current
     var world by remember(host) {
         store.flush()
-        mutableStateOf(FarmRules.adoptUnknown(FarmRules.rescue(FarmRules.fillOrders(store.load(FARM_WORLD_KEY, FarmWorld.serializer()) ?: FarmRules.newFarm())), clock.now()))
+        // An older save is brought up to date first (never thrown away) and kept so at once.
+        val loaded = store.load(FARM_WORLD_KEY, FarmWorld.serializer())
+        val saved = loaded?.let { FarmRules.migrate(it, clock.now()) }
+        if (saved != null && saved != loaded) store.save(FARM_WORLD_KEY, FarmWorld.serializer(), saved)
+        mutableStateOf(FarmRules.adoptUnknown(FarmRules.rescue(FarmRules.fillOrders(saved ?: FarmRules.newFarm())), clock.now()))
     }
     // Every change applies to the latest farm, so quick taps in a row all count.
     val change: ((FarmWorld) -> FarmWorld) -> Unit = { f ->
@@ -182,16 +189,22 @@ fun FarmGame(host: GameHost) {
         FarmTabs(tab) { tab = it; say(null) }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (tab) {
-                Tab.FARM -> SceneTab(w, now, time, p, change, say)
-                Tab.ORDERS -> OrdersTab(w, p, change, say)
+                Tab.FARM -> SceneTab(w, now, time, p, change, say, { text, hearts -> message = FarmNote(text, hearts) }) { tab = it; say(null) }
+                Tab.ORDERS -> OrdersTab(w, now, time, p, change, say)
                 Tab.BARN -> BarnTab(w, p, change)
                 Tab.ACHIEVEMENTS -> AchievementsTab(w, p)
             }
             // Over the content, not in the layout: nothing below it moves, and taps outside it pass through.
-            message?.let { InfoCard(it.text, p, Modifier.align(Alignment.TopCenter).padding(top = NOTE_TOP, start = 12.dp, end = 12.dp)) { message = null } }
+            message?.let { InfoCard(it.text, p, Modifier.align(Alignment.TopCenter).padding(top = NOTE_TOP, start = 12.dp, end = 12.dp), it.hearts) { message = null } }
         }
     }
 }
+
+/** A building of the scene that is a button: its tag, where it is touched, what it says and the tab it opens. */
+private data class Spot(val tag: String, val bounds: Rect, val label: String, val tab: Tab)
+
+/** The smallest touch target of the house, the barn and the truck. */
+private val BUILDING_TARGET = 48.dp
 
 /** What was just touched on the scene: a bed or an animal, and how many hearts it shows. */
 private class Touched(val isPlot: Boolean, val index: Int, val hearts: Int)
@@ -199,21 +212,46 @@ private class Touched(val isPlot: Boolean, val index: Int, val hearts: Int)
 /** Where the hearts stand while they are kept still (movement off). */
 private const val STILL_PROGRESS = 0.3f
 
-/** One message on the card; a new object each time, so the same words again start a new timer. */
-private class FarmNote(val text: String)
+/**
+ * One message on the card; a new object each time, so the same words again start a new timer.
+ * An animal's message also carries its [hearts], shown as a row of hearts under the words.
+ */
+private class FarmNote(val text: String, val hearts: Int? = null)
 
 /** A card with what the farm says. It reads out politely, wraps at any text size and goes away when tapped. */
 @Composable
-private fun InfoCard(text: String, p: Palette, modifier: Modifier = Modifier, onDismiss: () -> Unit) {
+private fun InfoCard(text: String, p: Palette, modifier: Modifier = Modifier, hearts: Int? = null, onDismiss: () -> Unit) {
     Surface(
         modifier.widthIn(max = 360.dp).testTag("farm-note").semantics { liveRegion = LiveRegionMode.Polite },
         shape = RoundedCornerShape(16.dp), color = p.surface, shadowElevation = 6.dp,
         border = BorderStroke(if (p.strongOutlines) 3.dp else 1.dp, p.outline),
     ) {
-        Text(
-            text, Modifier.clickable(onClick = onDismiss).padding(horizontal = 16.dp, vertical = 10.dp),
-            color = p.text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
-        )
+        Column(
+            Modifier.clickable(onClick = onDismiss).padding(horizontal = 16.dp, vertical = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text(text, color = p.text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+            if (hearts != null) HeartRow(hearts, p, Modifier.testTag("farm-note-hearts"))
+        }
+    }
+}
+
+/**
+ * An animal's affection as hearts: [hearts] in colour and the rest, up to [FarmRules.MAX_HEARTS],
+ * in grey, each as tall as the text. Screen readers hear it in words ("Affection: 2 of 5").
+ */
+@Composable
+private fun HeartRow(hearts: Int, p: Palette, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.titleMedium) {
+    val size = with(LocalDensity.current) { style.fontSize.toDp() }
+    val spoken = stringResource(R.string.farm_affection, hearts, FarmRules.MAX_HEARTS)
+    Row(
+        modifier.clearAndSetSemantics { contentDescription = spoken },
+        horizontalArrangement = Arrangement.spacedBy(size / 6), verticalAlignment = Alignment.CenterVertically,
+    ) {
+        repeat(FarmRules.MAX_HEARTS) { k ->
+            val art = heartArt(p, k < hearts)
+            Canvas(Modifier.size(size)) { drawFitted(art) }
+        }
     }
 }
 
@@ -222,7 +260,10 @@ private fun InfoCard(text: String, p: Palette, modifier: Modifier = Modifier, on
 // ---------------------------------------------------------------------------------------------
 
 @Composable
-private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, change: ((FarmWorld) -> FarmWorld) -> Unit, say: (String?) -> Unit) {
+private fun SceneTab(
+    w: FarmWorld, now: Long, time: () -> Long, p: Palette, change: ((FarmWorld) -> FarmWorld) -> Unit, say: (String?) -> Unit,
+    sayWithHearts: (String, Int) -> Unit, open: (Tab) -> Unit,
+) {
     var sowing by remember { mutableStateOf<Int?>(null) }
     var buying by remember { mutableStateOf(false) }
     val pace = currentPace
@@ -293,6 +334,9 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
     val builtNet = stringResource(R.string.farm_built_net, FarmRules.NET_MINUTES)
     val lakeName = stringResource(R.string.farm_building_lake)
     val lakeTap = stringResource(R.string.farm_lake_tap)
+    val houseLabel = stringResource(R.string.farm_house_button)
+    val barnLabel = stringResource(R.string.farm_barn_button)
+    val truckLabel = stringResource(R.string.farm_truck_button)
     fun left(ms: Long): String {
         val minutes = (ms + 59_999L) / 60_000L
         return if (minutes <= 1) lessMinute else minutesLeft.format(minutes.toInt())
@@ -310,13 +354,14 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
         }
     }
 
-    fun penText(i: Int, at: Long, hearts: Int = FarmRules.affection(w.pens[i], at)): String {
+    /** What an animal says; its affection in words too, unless [withHearts] is false (the card then shows the hearts). */
+    fun penText(i: Int, at: Long, hearts: Int = FarmRules.affection(w.pens[i], at), withHearts: Boolean = true): String {
         val pen = w.pens[i]
         val name = animalNames.getValue(pen.kind)
         val n = FarmRules.waiting(pen, at)
-        val love = affectionLabel.format(hearts, FarmRules.MAX_HEARTS)
-        return if (n > 0) "$name, ${penReady.format(itemNames.getValue(pen.kind.item), n)}, $love"
-        else "$name, ${left(((1f - FarmRules.penProgress(pen, at)) * pen.kind.periodMs).toLong())}, $love"
+        val love = if (withHearts) ", " + affectionLabel.format(hearts, FarmRules.MAX_HEARTS) else ""
+        return if (n > 0) "$name, ${penReady.format(itemNames.getValue(pen.kind.item), n)}$love"
+        else "$name, ${left(((1f - FarmRules.penProgress(pen, at)) * pen.kind.periodMs).toLong())}$love"
     }
 
     /** What the mill says: ready sacks, the job being ground and the time left, or that it waits for work. */
@@ -375,16 +420,23 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
         change { FarmRules.pat(it, i, t) }
         val hearts = FarmRules.affection(FarmRules.pat(w, i, t).pens[i], t)
         touched = Touched(false, i, hearts)
-        say(penText(i, time(), hearts))
+        sayWithHearts(penText(i, time(), hearts, withHearts = false), hearts)
     }
 
     val gatherable = FarmRules.readyCount(w, now)
-    val thirsty = w.plots.count { FarmRules.canWater(it, now) }
+    val thirsty = FarmRules.thirstyCount(w, now)
+    val gatherCost = FarmRules.gatherAllCost(w)
+    val waterCost = FarmRules.waterAllCost(w)
+    val canGather = FarmRules.canGatherAll(w, now)
+    val canWaterAll = FarmRules.canWaterAll(w, now)
+    // Something is waiting but the coins are short: the button is inactive and a line says why.
+    val shortOfCoins = (gatherable > 0 && !canGather) || (thirsty > 0 && !canWaterAll)
     // The scene's tap handler lives as long as the scene: it must always reach the latest farm.
     val onPlot by rememberUpdatedState<(Int) -> Unit> { tapPlot(it) }
     val onPen by rememberUpdatedState<(Int) -> Unit> { tapPen(it) }
     val onMill by rememberUpdatedState<() -> Unit> { tapMill() }
     val onLake by rememberUpdatedState<() -> Unit> { tapLake() }
+    val onOpen by rememberUpdatedState(open)
     Column(Modifier.fillMaxSize()) {
         ZoomableBoard(Modifier.weight(1f).fillMaxWidth(), rememberZoomState(), panWithOneFinger = true) {
             BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -393,6 +445,12 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
                 val hPx = with(density) { maxHeight.toPx() }
                 val columns = FarmMap.columns(w.plots.size, w.pens.size)
                 val grid = FarmMap.grid(wPx, hPx, columns)
+                // The house, the barn and the truck are buttons: at least this big, whatever their picture.
+                val minTargetPx = with(density) { BUILDING_TARGET.toPx() }
+                val house = FarmMap.touchTarget(FarmMap.houseBounds(grid), minTargetPx)
+                val barn = FarmMap.touchTarget(FarmMap.barnBounds(grid), minTargetPx)
+                val truck = FarmMap.touchTarget(FarmMap.truckBounds(grid), minTargetPx)
+                val mailbox = FarmMap.touchTarget(FarmMap.mailboxBounds(grid), minTargetPx)
                 val description = stringResource(R.string.farm_scene, w.plots.size, w.pens.size)
                 Canvas(
                     Modifier
@@ -403,6 +461,9 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
                             detectTapGestures { pos ->
                                 if (w.mill != null && FarmMap.millBounds(grid).contains(pos)) return@detectTapGestures onMill()
                                 if (w.lake != null && FarmMap.lakeBounds(grid, columns).contains(pos)) return@detectTapGestures onLake()
+                                if (house.contains(pos)) return@detectTapGestures onOpen(Tab.ACHIEVEMENTS)
+                                if (barn.contains(pos)) return@detectTapGestures onOpen(Tab.BARN)
+                                if (truck.contains(pos) || mailbox.contains(pos)) return@detectTapGestures onOpen(Tab.ORDERS)
                                 val hit = FarmMap.hit(grid, pos, w.plots.size, w.pens.size) ?: return@detectTapGestures
                                 if (hit.first) onPlot(hit.second) else onPen(hit.second)
                             }
@@ -430,6 +491,24 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
                                 contentDescription = label
                                 role = Role.Button
                                 onClick { tapPlot(i); true }
+                            },
+                    )
+                }
+                for ((tag, bounds, label, tab) in listOf(
+                    Spot("farm-house", house, houseLabel, Tab.ACHIEVEMENTS),
+                    Spot("farm-barn", barn, barnLabel, Tab.BARN),
+                    Spot("farm-orders-truck", truck, truckLabel, Tab.ORDERS),
+                    Spot("farm-orders-mailbox", mailbox, truckLabel, Tab.ORDERS),
+                )) {
+                    Box(
+                        Modifier
+                            .offset { IntOffset(bounds.left.roundToInt(), bounds.top.roundToInt()) }
+                            .size(with(density) { bounds.width.toDp() }, with(density) { bounds.height.toDp() })
+                            .testTag(tag)
+                            .semantics {
+                                contentDescription = label
+                                role = Role.Button
+                                onClick { onOpen(tab); true }
                             },
                     )
                 }
@@ -482,17 +561,26 @@ private fun SceneTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, chan
             }
         }
         Column(Modifier.fillMaxWidth().background(p.surface).padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (shortOfCoins) {
+                BasicText(stringResource(R.string.farm_all_short), Modifier.fillMaxWidth().testTag("farm-all-short"), style = MaterialTheme.typography.bodyMedium.copy(color = p.text, textAlign = TextAlign.Center))
+            }
             ActionBar {
                 BigButton(
-                    stringResource(R.string.farm_collect_all),
                     {
                         val brought = FarmRules.gatherAll(w, time()).second
                         change { FarmRules.gatherAll(it, time()).first }
                         if (brought.isNotEmpty()) say(inBarn.format(brought.entries.joinToString(", ") { "${itemNames.getValue(it.key)} ×${it.value}" }))
                     },
-                    Modifier.testTag("farm-collect-all"), style = if (gatherable > 0) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, enabled = gatherable > 0, compact = true,
-                )
-                BigButton(stringResource(R.string.farm_water_all), { change { FarmRules.waterAll(it, time()) } }, style = ButtonStyle.SECONDARY, enabled = thirsty > 0, compact = true)
+                    Modifier.testTag("farm-collect-all"), style = if (canGather) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, enabled = canGather, compact = true,
+                ) { st, fg ->
+                    PricedText(stringResource(R.string.farm_collect_all_shown, price(gatherCost)), stringResource(R.string.farm_collect_all_cost, gatherCost), st, fg, maxLines = 2, shrink = true, textAlign = TextAlign.Center)
+                }
+                BigButton(
+                    { change { FarmRules.waterAll(it, time()) } },
+                    Modifier.testTag("farm-water-all"), style = ButtonStyle.SECONDARY, enabled = canWaterAll, compact = true,
+                ) { st, fg ->
+                    PricedText(stringResource(R.string.farm_water_all_shown, price(waterCost)), stringResource(R.string.farm_water_all_cost, waterCost), st, fg, maxLines = 2, shrink = true, textAlign = TextAlign.Center)
+                }
                 // Third in the first row: with three buttons in the second one, the labels did not fit at the largest text.
                 // It goes away once everything is built; the list says what is still missing for each building.
                 if (FarmRules.toBuild(w).isNotEmpty()) {
@@ -922,9 +1010,11 @@ private fun ItemIcon(item: Item, p: Palette) {
 }
 
 @Composable
-private fun OrdersTab(w: FarmWorld, p: Palette, change: ((FarmWorld) -> FarmWorld) -> Unit, say: (String?) -> Unit) {
+private fun OrdersTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, change: ((FarmWorld) -> FarmWorld) -> Unit, say: (String?) -> Unit) {
     val scroll = rememberScrollState()
     Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        // Special orders first: they are few, stay until delivered and are not part of the usual three.
+        w.specials.forEachIndexed { i, order -> SpecialOrderCard(i, order, w, now, time, p, change, say) }
         w.orders.forEachIndexed { i, order ->
             val ok = FarmRules.canDeliver(w, order)
             val delivered = stringResource(R.string.farm_delivered, order.coins)
@@ -948,6 +1038,46 @@ private fun OrdersTab(w: FarmWorld, p: Palette, change: ((FarmWorld) -> FarmWorl
                 }
             }
         }
+    }
+}
+
+/**
+ * A special order for animals the farm already has (made when an old farm was brought up to date).
+ * Its card has another colour and a label, so colour is never the only sign; there is no
+ * "another order", and delivering it leaves the animals on the farm.
+ */
+@Composable
+private fun SpecialOrderCard(
+    index: Int, order: SpecialOrder, w: FarmWorld, now: Long, time: () -> Long, p: Palette,
+    change: ((FarmWorld) -> FarmWorld) -> Unit, say: (String?) -> Unit,
+) {
+    val ok = FarmRules.canDeliver(w, order, now)
+    val delivered = stringResource(R.string.farm_special_delivered, order.coins)
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        Modifier.fillMaxWidth().testTag("farm-special-$index").clip(shape).background(p.highlight)
+            .border(BorderStroke(if (p.strongOutlines) 3.dp else 2.dp, p.outline), shape).padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            stringResource(R.string.farm_special_label), Modifier.testTag("farm-special-label-$index"),
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = p.text,
+        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            val art = FarmSprites.animals.getValue(order.kind)[0].adaptedTo(p)
+            Canvas(Modifier.size(48.dp)) { drawFitted(art) }
+            Spacer(Modifier.width(10.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.farm_special_count, stringResource(order.kind.label), order.count), style = MaterialTheme.typography.titleMedium, color = p.text)
+                HeartRow(order.hearts, p, Modifier.testTag("farm-special-hearts-$index"))
+            }
+        }
+        Text(stringResource(R.string.farm_special_note), style = MaterialTheme.typography.bodyLarge, color = p.text)
+        PricedText(stringResource(R.string.farm_order_reward_shown, price("+${order.coins}")), stringResource(R.string.farm_order_reward, order.coins), MaterialTheme.typography.titleMedium, p.text)
+        BigButton(
+            stringResource(R.string.farm_deliver), { change { FarmRules.deliverSpecial(it, index, time()) }; say(delivered) },
+            Modifier.fillMaxWidth().testTag("farm-deliver-special-$index"), enabled = ok, compact = true,
+        )
     }
 }
 
@@ -1001,6 +1131,8 @@ private fun AchievementRow(a: Achievement, w: FarmWorld, p: Palette) {
     val missingBuilding = FarmRules.buildingMissing(w, a)
     // Never only a colour: the state is also said in words.
     val status = when {
+        // Built on an older farm before the stars it now needs: it stays, and says so.
+        open && FarmRules.starsMissing(w, a) > 0 -> stringResource(R.string.farm_achievement_already)
         open -> stringResource(R.string.farm_achievement_unlocked)
         FarmRules.starsMissing(w, a) > 0 -> stringResource(R.string.farm_build_stars, FarmRules.starsMissing(w, a))
         missingBuilding == Building.MILL -> stringResource(R.string.farm_achievement_needs_mill)
