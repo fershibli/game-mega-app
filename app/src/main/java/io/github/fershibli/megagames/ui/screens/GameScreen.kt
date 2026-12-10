@@ -21,6 +21,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameMillis
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -51,6 +53,9 @@ import io.github.fershibli.megagames.ui.theme.ProvideGameLanguage
 import io.github.fershibli.megagames.ui.theme.currentHaptics
 import java.util.Locale
 import kotlinx.coroutines.delay
+
+/** While the clock counts, the time left is saved every this many seconds. */
+private const val SAVE_TIME_EVERY = 5
 
 /**
  * Hosts one game: top bar with the gear, the game itself, the in-game settings (which can
@@ -86,8 +91,14 @@ fun GameScreen(
     var wins by rememberSaveable { mutableIntStateOf(setup.wins) }
     var losses by rememberSaveable { mutableIntStateOf(setup.losses) }
     val match = setup.bestOf > 1 && !setup.together
+    val fullTime = setup.minutes * 60
+    // Against the clock: the time left, counted only while the game is on screen and playable.
+    // A saved game that is continued keeps the time it had left (an old save has none: full time).
+    var secondsLeft by rememberSaveable(session) {
+        mutableIntStateOf(saved?.secondsLeft?.takeIf { session == 0 && setup.minutes > 0 }?.coerceIn(1, fullTime) ?: fullTime)
+    }
     val host = remember(session) {
-        GameHost(game, difficulty, if (session == 0) saved?.state else null, saveStore.takeUnless { lasting }, variant, setup.copy(wins = wins, losses = losses)) { result ->
+        GameHost(game, difficulty, if (session == 0) saved?.state else null, saveStore.takeUnless { lasting }, variant, setup.copy(wins = wins, losses = losses), secondsLeft.takeIf { setup.minutes > 0 }) { result ->
             if (match && !result.shared) if (result.won) wins++ else losses++
             outcome = result
         }.also { it.language = language }
@@ -106,8 +117,6 @@ fun GameScreen(
         nextGame()
     }
 
-    // Against the clock: the time left, counted only while the game is on screen and playable.
-    var secondsLeft by rememberSaveable(session) { mutableIntStateOf(setup.minutes * 60) }
     // "Restart" asks first (see [LocalAskRestart]); what it will do is kept here while the question is open.
     var pendingRestart by remember { mutableStateOf<(() -> Unit)?>(null) }
     val timeUp = stringResource(R.string.time_up)
@@ -119,15 +128,29 @@ fun GameScreen(
             // (at most a second per step) pauses the clock there too.
             var last = withFrameMillis { it }
             var carry = 0L
-            while (secondsLeft > 0) {
-                delay(250)
-                val now = withFrameMillis { it }
-                carry += (now - last).coerceAtMost(1000L)
-                last = now
-                while (carry >= 1000L && secondsLeft > 0) { carry -= 1000L; secondsLeft-- }
+            try {
+                while (secondsLeft > 0) {
+                    delay(250)
+                    val now = withFrameMillis { it }
+                    carry += (now - last).coerceAtMost(1000L)
+                    last = now
+                    while (carry >= 1000L && secondsLeft > 0) {
+                        carry -= 1000L
+                        secondsLeft--
+                        host.secondsLeft = secondsLeft
+                        // On disk every few seconds, never every tick; pausing and leaving save it too (below).
+                        if (secondsLeft % SAVE_TIME_EVERY == 0) host.saveTime()
+                    }
+                }
+                outcome = GameOutcome(false, timeUp)
+            } finally {
+                // Paused (settings, restart question) or leaving the screen: the exact time goes to the save.
+                // At zero the game is over and its save goes away as before.
+                if (secondsLeft > 0) host.saveTime()
             }
-            outcome = GameOutcome(false, timeUp)
         }
+        // The app going to the background (frames stop, and so does the clock) may be followed by its end.
+        LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (secondsLeft > 0 && outcome == null && host.ready) host.saveTime() }
     }
 
     BackHandler { showSettings = !showSettings }
@@ -186,7 +209,7 @@ fun GameScreen(
         // Whatever the answer, closing the question lets the clock run again (see the effect above).
         val close = { pendingRestart = null }
         val timedButtons = listOf(
-            stringResource(R.string.restart_positions_time) to { restart(); secondsLeft = setup.minutes * 60; close() },
+            stringResource(R.string.restart_positions_time) to { restart(); secondsLeft = fullTime; host.secondsLeft = fullTime; host.saveTime(); close() },
             stringResource(R.string.restart_positions) to { restart(); close() },
         )
         BigDialog(

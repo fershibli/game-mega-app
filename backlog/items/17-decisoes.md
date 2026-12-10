@@ -4,6 +4,7 @@ Ninguém implementa nada daqui sem a resposta dela.
 
 1. **Tutorial:** quais jogos ganham lição em seguida (item 08). **Decidido:** todos. Os jogos que já existem ganham a lição em lotes; todo jogo novo já vem com lição interativa (regra em `rules/07-pronto.md`).
 2. **Tempo nos jogos contra o relógio:** guardar o tempo restante ao continuar uma partida salva?
+   **Decidido: guarda o tempo restante ao continuar.** O relógio retoma de onde parou, só depois de o jogo carregar; o tempo fora do jogo nunca conta. "Reiniciar posições e tempo" volta ao tempo cheio, "Reiniciar posições" mantém o que sobrou, e jogo novo começa com o tempo cheio. Saves antigos (sem o campo) continuam com o tempo cheio.
 3. **Configuração inicial:** mostrar só para quem instala o app do zero, ou também para quem já usa? (Hoje aparece uma vez para todos.)
    **Decidido:** só para quem instala o app do zero. Quem atualiza não vê a configuração inicial, porque já conhece o app.
 4. **Atalho:** botão "Jogar como da última vez" na tela de apresentação do jogo, para encurtar os toques.
