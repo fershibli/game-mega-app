@@ -46,7 +46,7 @@
     <string name="farm_sell_one">Sell 1</string>
     <string name="farm_sell_all">Sell all</string>
     <string name="farm_scene">Farm. Beds: %1$d. Animals: %2$d.</string>
-    <string name="farm_affection">Affection: %1$d/%2$d</string>
+    <string name="farm_affection">Affection: %1$d of %2$d</string>
     <string name="farm_heart">Heart</string>
     <string name="farm_plot_title">A new bed</string>
     <string name="farm_plot_note">Price in coins: %1$d. It goes next to the other beds and grows like them: sprout, leaves, then the harvest.</string>
@@ -108,6 +108,11 @@
     <string name="farm_achievement_stars">Stars needed: %1$d</string>
     <string name="farm_achievement_unlocked">Unlocked</string>
     <string name="farm_achievement_needs_mill">Build the mill first</string>
+    <string name="farm_special_label">Special order</string>
+    <string name="farm_special_count">%1$s: %2$d</string>
+    <string name="farm_special_note">These animals are already yours, and they stay on the farm.</string>
+    <string name="farm_special_delivered">Special order delivered! Your animals stay with you. A star, and coins +%1$d.</string>
+    <string name="farm_achievement_already">Already on your farm</string>
     <string name="farm_collect_all_shown">Collect all (%1$s)</string>
     <string name="farm_collect_all_cost">Collect all (coins: %1$d)</string>
     <string name="farm_water_all_shown">Water all (%1$s)</string>

@@ -18,6 +18,37 @@ val SystemFarmClock = FarmClock { System.currentTimeMillis() }
 private const val MINUTE = 60_000L
 
 /**
+ * The progression of the farm, in one place: the stars each achievement needs and how fast an
+ * animal's affection grows. Stars are never spent: they only say what is open (everything bought
+ * costs coins). The values are a suggestion for the product owner (backlog item 22): the
+ * achievements follow a growing curve, each step a little longer than the one before, and the
+ * lake net needs more stars than the lake.
+ */
+object FarmProgress {
+    const val LETTUCE_STARS = 0
+    const val CARROT_STARS = 3
+    const val CHICKEN_STARS = 6
+    const val CORN_STARS = 10
+    const val COW_STARS = 19
+    const val TOMATO_STARS = 34
+    const val SHEEP_STARS = 56
+    const val STRAWBERRY_STARS = 86
+
+    /** The mill, and the wheat that comes with it. */
+    const val MILL_STARS = 126
+    const val PUMPKIN_STARS = 178
+    const val LAKE_STARS = 244
+    const val NET_STARS = 330
+
+    /** A pat counts at most once in this long per animal. */
+    const val PAT_COOLDOWN_MINUTES = 120
+
+    /** Points of affection for one more heart: one per pat that counted, [POINTS_PER_DAY] per day owned. */
+    const val POINTS_PER_HEART = 10
+    const val POINTS_PER_DAY = 1
+}
+
+/**
  * Everything the farm makes and keeps in the barn. The [key] is saved, so it must never change.
  * [price] is what the market pays for one.
  */
@@ -51,12 +82,12 @@ enum class Item(val key: String, @StringRes val label: Int, val price: Int) {
  * mill is built.
  */
 enum class Crop(val key: String, val item: Item, val minutes: Int, val seedCost: Int, val stars: Int, val needsMill: Boolean = false) {
-    LETTUCE("lettuce", Item.LETTUCE, 2, 2, 0),
-    CARROT("carrot", Item.CARROT, 5, 4, 0),
-    CORN("corn", Item.CORN, 10, 6, 1),
-    TOMATO("tomato", Item.TOMATO, 20, 9, 3),
-    STRAWBERRY("strawberry", Item.STRAWBERRY, 40, 12, 5),
-    PUMPKIN("pumpkin", Item.PUMPKIN, 90, 20, 8),
+    LETTUCE("lettuce", Item.LETTUCE, 2, 2, FarmProgress.LETTUCE_STARS),
+    CARROT("carrot", Item.CARROT, 5, 4, FarmProgress.CARROT_STARS),
+    CORN("corn", Item.CORN, 10, 6, FarmProgress.CORN_STARS),
+    TOMATO("tomato", Item.TOMATO, 20, 9, FarmProgress.TOMATO_STARS),
+    STRAWBERRY("strawberry", Item.STRAWBERRY, 40, 12, FarmProgress.STRAWBERRY_STARS),
+    PUMPKIN("pumpkin", Item.PUMPKIN, 90, 20, FarmProgress.PUMPKIN_STARS),
     WHEAT("wheat", Item.WHEAT, 15, 7, 0, needsMill = true),
     ;
 
@@ -72,9 +103,9 @@ enum class Crop(val key: String, val item: Item, val minutes: Int, val seedCost:
  * waiting to be collected; it never needs feeding and never gets ill.
  */
 enum class Animal(val key: String, @StringRes val label: Int, val item: Item, val minutes: Int, val cost: Int, val stars: Int) {
-    CHICKEN("chicken", R.string.farm_animal_chicken, Item.EGG, 10, 40, 0),
-    COW("cow", R.string.farm_animal_cow, Item.MILK, 30, 120, 2),
-    SHEEP("sheep", R.string.farm_animal_sheep, Item.WOOL, 60, 200, 4),
+    CHICKEN("chicken", R.string.farm_animal_chicken, Item.EGG, 10, 40, FarmProgress.CHICKEN_STARS),
+    COW("cow", R.string.farm_animal_cow, Item.MILK, 30, 120, FarmProgress.COW_STARS),
+    SHEEP("sheep", R.string.farm_animal_sheep, Item.WOOL, 60, 200, FarmProgress.SHEEP_STARS),
     ;
 
     val periodMs: Long get() = minutes * MINUTE
@@ -115,9 +146,9 @@ enum class Fish(val item: Item, val weight: Int) {
  * lake already built). The [key] never changes. The net is an achievement: it costs nothing.
  */
 enum class Building(val key: String, @StringRes val label: Int, val cost: Int, val stars: Int, val needsLake: Boolean = false) {
-    MILL("mill", R.string.farm_building_mill, 120, 6),
-    LAKE("lake", R.string.farm_building_lake, 200, 10),
-    NET("net", R.string.farm_building_net, 0, 15, needsLake = true),
+    MILL("mill", R.string.farm_building_mill, 120, FarmProgress.MILL_STARS),
+    LAKE("lake", R.string.farm_building_lake, 200, FarmProgress.LAKE_STARS),
+    NET("net", R.string.farm_building_net, 0, FarmProgress.NET_STARS, needsLake = true),
     ;
 
     companion object {
@@ -183,6 +214,18 @@ enum class Bobber { WAITING, BITE, GONE }
 @Serializable
 data class Order(val items: Map<String, Int>, val coins: Int)
 
+/**
+ * A special order, made once when an old farm is brought up to date: it names [count] animals of
+ * one kind the farm already had before it earned them under the new star table, with at least
+ * [hearts] of affection. The farm already has them, so it can always be delivered; delivering it
+ * pays [coins] and a star like any order, and the animals stay on the farm. It has no "another
+ * order" and does not count towards [FarmRules.ORDERS].
+ */
+@Serializable
+data class SpecialOrder(val animal: String, val count: Int, val hearts: Int, val coins: Int) {
+    val kind: Animal get() = Animal.fromKey(animal) ?: Animal.CHICKEN
+}
+
 /** The whole farm. It is kept forever in the world store; nothing in it can ever be lost. */
 @Serializable
 data class FarmWorld(
@@ -198,6 +241,13 @@ data class FarmWorld(
     val mill: Mill? = null,
     /** The lake, once built; null before. */
     val lake: Lake? = null,
+    /**
+     * The format of the save. Saves from before it existed have no such field and read as 0;
+     * [FarmRules.migrate] brings them up to [FarmRules.SAVE_VERSION].
+     */
+    val version: Int = 0,
+    /** Special orders for animals an old farm already had (see [SpecialOrder]). */
+    val specials: List<SpecialOrder> = emptyList(),
 ) {
     fun count(item: Item): Int = barn[item.key] ?: 0
 }
@@ -219,11 +269,14 @@ object FarmRules {
     const val MAX_HEARTS = 5
 
     /** A pat counts at most once in this long per animal, so tapping again and again does not max it at once. */
-    const val PAT_COOLDOWN_MINUTES = 3
+    const val PAT_COOLDOWN_MINUTES = FarmProgress.PAT_COOLDOWN_MINUTES
 
-    /** Every this many points of affection (one per pat that counted, two per day owned) give one more heart. */
-    const val POINTS_PER_HEART = 3
+    /** Every this many points of affection (one per pat that counted, [FarmProgress.POINTS_PER_DAY] per day owned) give one more heart. */
+    const val POINTS_PER_HEART = FarmProgress.POINTS_PER_HEART
     private const val DAY_MS = 24 * 60 * MINUTE
+
+    /** The format of the farm's save written by this version (see [migrate]). */
+    const val SAVE_VERSION = 1
 
     /** The mill grinds one thing at a time and holds up to this many jobs, finished or not. */
     const val MILL_QUEUE = 3
@@ -377,14 +430,16 @@ object FarmRules {
 
     // Affection.
 
+    /** Whole days [pen] has been on the farm at [now] (0 while unknown). */
+    private fun daysOwned(pen: Pen, now: Long): Int = pen.adopted?.let { ((now - it).coerceAtLeast(0L) / DAY_MS).toInt() } ?: 0
+
     /**
      * How fond of the farm an animal is, from 1 to [MAX_HEARTS] hearts. Each pat that counted is
-     * one point and each day owned is two; every [POINTS_PER_HEART] points give a heart. It only grows.
+     * one point and each day owned is [FarmProgress.POINTS_PER_DAY]; every [POINTS_PER_HEART]
+     * points give a heart. It only grows.
      */
-    fun affection(pen: Pen, now: Long): Int {
-        val days = pen.adopted?.let { ((now - it).coerceAtLeast(0L) / DAY_MS).toInt() } ?: 0
-        return (1 + (pen.pats + days * 2) / POINTS_PER_HEART).coerceIn(1, MAX_HEARTS)
-    }
+    fun affection(pen: Pen, now: Long): Int =
+        (1 + (pen.pats + daysOwned(pen, now) * FarmProgress.POINTS_PER_DAY) / POINTS_PER_HEART).coerceIn(1, MAX_HEARTS)
 
     /** Whether a pat on [pen] at [now] counts: the first one, or one after the cooldown. */
     fun canPat(pen: Pen, now: Long): Boolean =
@@ -448,8 +503,16 @@ object FarmRules {
     /** The building [a] still waits for (the mill for wheat, the lake for the net), or null when there is none or it stands. */
     fun buildingMissing(world: FarmWorld, a: Achievement): Building? = a.needs?.takeIf { !isBuilt(world, it) }
 
-    /** Whether [a] is open to the farm now: enough stars, and the building it comes with (if any) built. */
-    fun isUnlocked(world: FarmWorld, a: Achievement): Boolean = starsMissing(world, a) == 0 && buildingMissing(world, a) == null
+    /**
+     * Whether [a] is open to the farm now: enough stars, and the building it comes with (if any)
+     * built. A building that already stands is open whatever the stars (an old farm keeps what it
+     * built), and so is wheat once the mill stands.
+     */
+    fun isUnlocked(world: FarmWorld, a: Achievement): Boolean = when (a) {
+        is Achievement.ForBuilding -> isBuilt(world, a.building) || starsMissing(world, a) == 0 && buildingMissing(world, a) == null
+        is Achievement.ForCrop -> a.crop in unlocked(world)
+        is Achievement.ForAnimal -> starsMissing(world, a) == 0
+    }
 
     /** Stars still missing for [building] (0 when the farm has enough). */
     fun starsMissing(world: FarmWorld, building: Building): Int = (building.stars - world.stars).coerceAtLeast(0)
@@ -718,8 +781,66 @@ object FarmRules {
         return world.copy(orders = world.orders.replace(index, fresh), orderSerial = world.orderSerial + 1)
     }
 
+    // Special orders (from bringing an old farm up to date).
+
+    /** Whether the farm has the animals [order] names, with its hearts: always, since animals never leave and affection never drops. */
+    fun canDeliver(world: FarmWorld, order: SpecialOrder, now: Long): Boolean =
+        world.pens.count { it.kind == order.kind && affection(it, now) >= order.hearts } >= order.count
+
+    /** Delivers the special order in [index]: its coins and a star, and the animals stay where they are. */
+    fun deliverSpecial(world: FarmWorld, index: Int, now: Long): FarmWorld {
+        val order = world.specials.getOrNull(index) ?: return world
+        if (!canDeliver(world, order, now)) return world
+        return world.copy(coins = world.coins + order.coins, stars = world.stars + 1, specials = world.specials.filterIndexed { i, _ -> i != index })
+    }
+
+    /** What a special order for [count] of [animal] pays: like an order for that many of its product. */
+    fun specialCoins(animal: Animal, count: Int): Int {
+        val value = animal.item.price * count
+        return value + value / 2 + 5
+    }
+
+    // Old saves.
+
+    /** How affection was counted before [SAVE_VERSION] 1: a heart every 3 points, two points per day owned. */
+    private const val V0_POINTS_PER_HEART = 3
+    private const val V0_POINTS_PER_DAY = 2
+
+    private fun v0Affection(pen: Pen, now: Long): Int =
+        (1 + (pen.pats + daysOwned(pen, now) * V0_POINTS_PER_DAY) / V0_POINTS_PER_HEART).coerceIn(1, MAX_HEARTS)
+
+    /**
+     * Brings a farm saved by an older version up to [SAVE_VERSION]; a farm already there comes back
+     * unchanged, so running it twice gives the same farm. Nothing the person has is taken away.
+     */
+    fun migrate(world: FarmWorld, now: Long): FarmWorld {
+        var w = world
+        if (w.version < 1) w = fromV0(w, now)
+        return w
+    }
+
+    /**
+     * Version 0 to 1 (the longer progression of backlog item 22). The farm stays as it is: coins,
+     * stars, barn, beds (even with a crop that now needs more stars), animals, mill, lake and net.
+     * What the stars open follows the new table from now on, and what already stands stays. The
+     * old orders go (they were made for the old table) and new ones come. Every animal keeps the
+     * hearts it had. Each kind of animal the farm has but has not earned yet gets a special order.
+     */
+    private fun fromV0(old: FarmWorld, now: Long): FarmWorld {
+        val pens = old.pens.map { pen ->
+            val hearts = v0Affection(pen, now)
+            val needed = (hearts - 1) * POINTS_PER_HEART - daysOwned(pen, now) * FarmProgress.POINTS_PER_DAY
+            pen.copy(pats = maxOf(pen.pats, needed))
+        }
+        val specials = Animal.entries.filter { it.stars > old.stars }.mapNotNull { kind ->
+            val mine = pens.filter { it.kind == kind }
+            if (mine.isEmpty()) null else SpecialOrder(kind.key, mine.size, mine.minOf { affection(it, now) }, specialCoins(kind, mine.size))
+        }
+        return fillOrders(old.copy(version = 1, pens = pens, orders = emptyList(), specials = old.specials + specials))
+    }
+
     /** A brand-new farm with its first orders on the board. */
-    fun newFarm(): FarmWorld = fillOrders(FarmWorld())
+    fun newFarm(): FarmWorld = fillOrders(FarmWorld(version = SAVE_VERSION))
 
     private fun <T> List<T>.replace(index: Int, value: T): List<T> = mapIndexed { i, v -> if (i == index) value else v }
 

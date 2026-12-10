@@ -46,7 +46,7 @@
     <string name="farm_sell_one">بِع 1</string>
     <string name="farm_sell_all">بِع الكل</string>
     <string name="farm_scene">المزرعة. الأحواض: %1$d. الحيوانات: %2$d.</string>
-    <string name="farm_affection">المودة: %1$d/%2$d</string>
+    <string name="farm_affection">المودة: %1$d من %2$d</string>
     <string name="farm_heart">قلب</string>
     <string name="farm_plot_title">حوض جديد</string>
     <string name="farm_plot_note">السعر بالعملات: %1$d. يوضع بجانب الأحواض الأخرى وينمو مثلها: برعم، أوراق، ثم الحصاد.</string>
@@ -108,6 +108,11 @@
     <string name="farm_achievement_stars">النجوم المطلوبة: %1$d</string>
     <string name="farm_achievement_unlocked">مفتوح</string>
     <string name="farm_achievement_needs_mill">ابنِ الطاحونة أولًا</string>
+    <string name="farm_special_label">طلب خاص</string>
+    <string name="farm_special_count">%1$s: %2$d</string>
+    <string name="farm_special_note">هذه الحيوانات لك بالفعل، وتبقى في المزرعة.</string>
+    <string name="farm_special_delivered">تم تسليم الطلب الخاص! حيواناتك تبقى معك. ‎+%1$d عملة ونجمة.</string>
+    <string name="farm_achievement_already">موجود في مزرعتك</string>
     <string name="farm_collect_all_shown">اجمع الكل (%1$s)</string>
     <string name="farm_collect_all_cost">اجمع الكل (%1$d عملة)</string>
     <string name="farm_water_all_shown">اسقِ الكل (%1$s)</string>

@@ -24,6 +24,8 @@ import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.core.WorldStore
 import io.github.fershibli.megagames.games.GameContent
 import io.github.fershibli.megagames.games.farm.Animal
+import io.github.fershibli.megagames.games.farm.Building
+import io.github.fershibli.megagames.games.farm.Crop
 import io.github.fershibli.megagames.games.farm.FARM_WORLD_KEY
 import io.github.fershibli.megagames.games.farm.FarmClock
 import io.github.fershibli.megagames.games.farm.FarmRules
@@ -73,8 +75,9 @@ class FarmUiTest {
         rule.waitForIdle()
     }
 
-    private fun seed(world: FarmWorld) = WorldStore(app).run {
-        save(FARM_WORLD_KEY, FarmWorld.serializer(), world)
+    /** Saves [world] as the farm; it is marked as a current save unless [current] is false (an old save, to be migrated). */
+    private fun seed(world: FarmWorld, current: Boolean = true) = WorldStore(app).run {
+        save(FARM_WORLD_KEY, FarmWorld.serializer(), if (current) world.copy(version = FarmRules.SAVE_VERSION) else world)
         flush()
     }
 
@@ -234,7 +237,7 @@ class FarmUiTest {
     @Test
     fun pricesShowTheCoinPictureAndStillReadTheWords() {
         val t = clock.time
-        val world = FarmWorld(coins = 80, stars = 3, plots = listOf(Plot("lettuce", t - minute), Plot()), orders = listOf(Order(mapOf("egg" to 2), 40)), barn = mapOf("egg" to 3))
+        val world = FarmWorld(coins = 80, stars = Animal.CHICKEN.stars, plots = listOf(Plot("lettuce", t - minute), Plot()), orders = listOf(Order(mapOf("egg" to 2), 40)), barn = mapOf("egg" to 3))
         val bed = FarmRules.plotCost(world)
         seed(world)
         show()
@@ -271,8 +274,8 @@ class FarmUiTest {
     }
 
     @Test
-    fun theBuildListShowsTheMillFadedBelowSixStarsAndDoesNotBuildIt() {
-        seed(FarmWorld(coins = 500, stars = 4))
+    fun theBuildListShowsTheMillFadedBelowItsStarsAndDoesNotBuildIt() {
+        seed(FarmWorld(coins = 500, stars = Building.MILL.stars - 2))
         show()
         rule.onNodeWithTag("farm-build").performClick()
         rule.waitForIdle()
@@ -291,7 +294,7 @@ class FarmUiTest {
 
     @Test
     fun buildingTheMillCostsCoinsPutsItOnTheFarmAndHidesTheBuildButton() {
-        seed(FarmWorld(coins = 130, stars = 6))
+        seed(FarmWorld(coins = 130, stars = Building.MILL.stars))
         show()
         rule.onNodeWithTag("farm-mill").assertDoesNotExist()
         rule.onNodeWithTag("farm-build").performClick()
@@ -309,7 +312,7 @@ class FarmUiTest {
 
     @Test
     fun theBuildButtonGoesAwayOnceTheMillTheLakeAndTheNetAreBuilt() {
-        seed(FarmWorld(coins = 0, stars = 20, mill = Mill(), lake = Lake(FarmRules.BAITS, clock.time, net = clock.time)))
+        seed(FarmWorld(coins = 0, stars = Building.NET.stars + 5, mill = Mill(), lake = Lake(FarmRules.BAITS, clock.time, net = clock.time)))
         show()
         rule.onNodeWithTag("farm-lake").assertExists()
         rule.onNodeWithTag("farm-build").assertDoesNotExist()
@@ -317,7 +320,7 @@ class FarmUiTest {
 
     // The lake.
 
-    private fun lakeFarm(baits: Int = FarmRules.BAITS, since: Long = clock.time, stars: Int = 10) =
+    private fun lakeFarm(baits: Int = FarmRules.BAITS, since: Long = clock.time, stars: Int = Building.LAKE.stars) =
         FarmWorld(coins = 7, stars = stars, barn = mapOf("egg" to 2), lake = Lake(baits, since))
 
     /** Moves the farm's clock half a second at a time until the button says Pull!. */
@@ -414,8 +417,8 @@ class FarmUiTest {
     }
 
     @Test
-    fun theLakeIsBuiltFromTheListAndTheNetShowsFadedUntilFifteenStars() {
-        seed(FarmWorld(coins = 210, stars = 12, mill = Mill()))
+    fun theLakeIsBuiltFromTheListAndTheNetShowsFadedUntilItsStars() {
+        seed(FarmWorld(coins = 210, stars = Building.NET.stars - 3, mill = Mill()))
         show()
         rule.onNodeWithTag("farm-lake").assertDoesNotExist()
         rule.onNodeWithTag("farm-build").performClick()
@@ -429,7 +432,7 @@ class FarmUiTest {
         assertEquals(FarmRules.BAITS, FarmRules.baits(stored(), clock.time))
         rule.onNodeWithText("The lake is ready!", substring = true).assertExists()
         rule.onNodeWithTag("farm-lake").assertExists()
-        // Still twelve stars: the net stays faded.
+        // Still three stars short: the net stays faded.
         rule.onNodeWithTag("farm-build").performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-build-net").assertIsNotEnabled()
@@ -439,8 +442,8 @@ class FarmUiTest {
     }
 
     @Test
-    fun theNetNeedsTheLakeEvenWithFifteenStars() {
-        seed(FarmWorld(coins = 0, stars = 15))
+    fun theNetNeedsTheLakeEvenWithItsStars() {
+        seed(FarmWorld(coins = 0, stars = Building.NET.stars))
         show()
         rule.onNodeWithTag("farm-build").performClick()
         rule.waitForIdle()
@@ -449,8 +452,8 @@ class FarmUiTest {
     }
 
     @Test
-    fun withFifteenStarsAndTheLakeTheNetIsPlacedForFree() {
-        seed(lakeFarm(stars = 15).copy(mill = Mill()))
+    fun withItsStarsAndTheLakeTheNetIsPlacedForFree() {
+        seed(lakeFarm(stars = Building.NET.stars).copy(mill = Mill()))
         show()
         rule.onNodeWithTag("farm-build").performClick()
         rule.waitForIdle()
@@ -466,7 +469,7 @@ class FarmUiTest {
     @Test
     fun collectAllAndATapOnTheLakeBringTheNetsFish() {
         // Two catches waiting in the net, and the lake shows them.
-        seed(lakeFarm(stars = 15).copy(coins = 50, lake = Lake(FarmRules.BAITS, clock.time, net = clock.time - 45 * minute)))
+        seed(lakeFarm(stars = Building.NET.stars).copy(coins = 50, lake = Lake(FarmRules.BAITS, clock.time, net = clock.time - 45 * minute)))
         show()
         rule.onNodeWithTag("farm-collect-all").assertIsEnabled().performClick()
         rule.waitForIdle()
@@ -482,7 +485,7 @@ class FarmUiTest {
 
     @Test
     fun grindingFromTheMillCardTakesTheBarnsIngredientsAndTappingTheMillCollects() {
-        seed(FarmWorld(coins = 0, stars = 6, barn = mapOf("corn" to 3, "wheat" to 1), mill = Mill()))
+        seed(FarmWorld(coins = 0, stars = Building.MILL.stars, barn = mapOf("corn" to 3, "wheat" to 1), mill = Mill()))
         show()
         rule.onNodeWithTag("farm-mill").performClick()
         rule.waitForIdle()
@@ -518,7 +521,7 @@ class FarmUiTest {
 
     @Test
     fun theMillQueuesThreeAndThenSaysItIsFull() {
-        seed(FarmWorld(coins = 0, stars = 6, barn = mapOf("corn" to 20), mill = Mill()))
+        seed(FarmWorld(coins = 0, stars = Building.MILL.stars, barn = mapOf("corn" to 20), mill = Mill()))
         show()
         rule.onNodeWithTag("farm-mill").performClick()
         rule.waitForIdle()
@@ -538,7 +541,7 @@ class FarmUiTest {
     @Test
     fun collectAllBringsWhatTheMillFinishedAndTheMillShowsItsSack() {
         val t = clock.time
-        seed(FarmWorld(coins = 50, stars = 6, mill = Mill(listOf(MillJob("cornmeal", t - 11 * minute), MillJob("flour", t - minute)))))
+        seed(FarmWorld(coins = 50, stars = Building.MILL.stars, mill = Mill(listOf(MillJob("cornmeal", t - 11 * minute), MillJob("flour", t - minute)))))
         show()
         rule.onNodeWithContentDescription("Mill, Corn meal ready: 1").assertExists()
         rule.onNodeWithTag("farm-collect-all").assertIsEnabled().performClick()
@@ -556,7 +559,7 @@ class FarmUiTest {
 
     @Test
     fun wheatIsNotOnTheSeedListBeforeTheMill() {
-        seed(FarmWorld(coins = 100, stars = 6))
+        seed(FarmWorld(coins = 100, stars = Building.MILL.stars))
         show()
         rule.onNodeWithTag("farm-plot-0").performClick()
         rule.onNodeWithContentDescription("Carrot · coins: 4 · 5 min").assertExists()
@@ -565,7 +568,7 @@ class FarmUiTest {
 
     @Test
     fun wheatIsOnTheSeedListOnceTheMillIsBuilt() {
-        seed(FarmWorld(coins = 100, stars = 6, mill = Mill()))
+        seed(FarmWorld(coins = 100, stars = Building.MILL.stars, mill = Mill()))
         show()
         rule.onNodeWithTag("farm-plot-0").performClick()
         rule.onNodeWithContentDescription("Wheat · coins: 7 · 15 min").performClick()
@@ -584,7 +587,7 @@ class FarmUiTest {
         rule.onNodeWithTag("farm-pen-0").performClick()
         rule.waitForIdle()
         rule.mainClock.advanceTimeBy(100)
-        rule.onNodeWithTag("farm-hearts").assertContentDescriptionEquals("Affection: 1/5")
+        rule.onNodeWithTag("farm-hearts").assertContentDescriptionEquals("Affection: 1 of 5")
         rule.mainClock.autoAdvance = true
         rule.waitForIdle()
         // The tap collected the eggs as before, and the pat was kept.
@@ -602,7 +605,7 @@ class FarmUiTest {
         rule.waitForIdle()
         assertEquals(1, stored().pens[0].pats)
         // Later, with the cooldown over, it counts again.
-        clock.time += 4 * minute
+        clock.time += (FarmRules.PAT_COOLDOWN_MINUTES + 1) * minute
         rule.onNodeWithTag("farm-pen-0").performClick()
         rule.waitForIdle()
         assertEquals(2, stored().pens[0].pats)
@@ -611,21 +614,21 @@ class FarmUiTest {
     @Test
     fun manyPatsGrowTheHeartsShownOnTheAnimal() {
         val t = clock.time
-        seed(FarmWorld(coins = 0, pens = listOf(Pen("cow", t, adopted = t, pats = 8, lastPat = t - 10 * minute))))
+        seed(FarmWorld(coins = 0, pens = listOf(Pen("cow", t, adopted = t, pats = 3 * FarmRules.POINTS_PER_HEART - 1, lastPat = t - FarmRules.PAT_COOLDOWN_MINUTES * minute))))
         show()
         rule.mainClock.autoAdvance = false
         rule.onNodeWithTag("farm-pen-0").performClick()
         rule.waitForIdle()
         rule.mainClock.advanceTimeBy(100)
-        rule.onNodeWithTag("farm-hearts").assertContentDescriptionEquals("Affection: 4/5")
+        rule.onNodeWithTag("farm-hearts").assertContentDescriptionEquals("Affection: 4 of 5")
     }
 
     @Test
     fun theAnimalIsDescribedWithItsHearts() {
         val t = clock.time
-        seed(FarmWorld(coins = 0, pens = listOf(Pen("cow", t, adopted = t, pats = 3))))
+        seed(FarmWorld(coins = 0, pens = listOf(Pen("cow", t, adopted = t, pats = FarmRules.POINTS_PER_HEART))))
         show()
-        rule.onNodeWithTag("farm-pen-0").assertContentDescriptionEquals("Cow, 30 min, Affection: 2/5")
+        rule.onNodeWithTag("farm-pen-0").assertContentDescriptionEquals("Cow, 30 min, Affection: 2 of 5")
     }
 
     @Test
@@ -666,25 +669,28 @@ class FarmUiTest {
 
     @Test
     fun theAchievementsTabShowsWhatIsUnlockedAndWhatIsStillLocked() {
-        seed(FarmWorld(coins = 0, stars = 3))
+        val stars = Crop.TOMATO.stars
+        seed(FarmWorld(coins = 0, stars = stars))
         show()
         rule.onNodeWithTag("farm-tab-achievements").performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-achievements").assertExists()
-        // Tomato needs three stars: open. The mill needs six: locked, and it says how many are missing.
-        rule.onNodeWithContentDescription("Tomato · Stars needed: 3 · Unlocked").assertExists()
-        rule.onNodeWithContentDescription("Mill · Stars needed: 6 · Stars missing: 3").performScrollTo().assertExists()
-        rule.onNodeWithContentDescription("Lake net · Stars needed: 15 · Stars missing: 12").performScrollTo().assertExists()
+        // The tomato's stars are there: open. The mill needs more: locked, and it says how many are missing.
+        rule.onNodeWithContentDescription("Tomato · Stars needed: $stars · Unlocked").performScrollTo().assertExists()
+        rule.onNodeWithContentDescription("Mill · Stars needed: ${Building.MILL.stars} · Stars missing: ${Building.MILL.stars - stars}").performScrollTo().assertExists()
+        rule.onNodeWithContentDescription("Lake net · Stars needed: ${Building.NET.stars} · Stars missing: ${Building.NET.stars - stars}").performScrollTo().assertExists()
     }
 
     @Test
     fun withTheStarsButNoLakeTheNetSaysToBuildTheLakeFirst() {
-        seed(FarmWorld(coins = 0, stars = 15))
+        val net = Building.NET.stars
+        val mill = Building.MILL.stars
+        seed(FarmWorld(coins = 0, stars = net))
         show()
         rule.onNodeWithTag("farm-tab-achievements").performClick()
         rule.waitForIdle()
-        rule.onNodeWithContentDescription("Lake net · Stars needed: 15 · Build the lake first").performScrollTo().assertExists()
-        rule.onNodeWithContentDescription("Wheat · Stars needed: 6 · Build the mill first").performScrollTo().assertExists()
-        rule.onNodeWithContentDescription("Mill · Stars needed: 6 · Unlocked").performScrollTo().assertExists()
+        rule.onNodeWithContentDescription("Lake net · Stars needed: $net · Build the lake first").performScrollTo().assertExists()
+        rule.onNodeWithContentDescription("Wheat · Stars needed: $mill · Build the mill first").performScrollTo().assertExists()
+        rule.onNodeWithContentDescription("Mill · Stars needed: $mill · Unlocked").performScrollTo().assertExists()
     }
 }
