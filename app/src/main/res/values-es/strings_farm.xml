@@ -108,6 +108,9 @@
     <string name="farm_achievement_stars">Estrellas necesarias: %1$d</string>
     <string name="farm_achievement_unlocked">Desbloqueado</string>
     <string name="farm_achievement_needs_mill">Construye primero el molino</string>
+    <string name="farm_house_button">Casa, toca para ver los logros</string>
+    <string name="farm_barn_button">Granero, toca para abrir el granero</string>
+    <string name="farm_truck_button">Camioneta y buzón, toca para ver los pedidos</string>
     <string name="farm_special_label">Pedido especial</string>
     <string name="farm_special_count">%1$s: %2$d</string>
     <string name="farm_special_note">Estos animales ya son tuyos y se quedan en la granja.</string>

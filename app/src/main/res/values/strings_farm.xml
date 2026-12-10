@@ -108,6 +108,9 @@
     <string name="farm_achievement_stars">Stars needed: %1$d</string>
     <string name="farm_achievement_unlocked">Unlocked</string>
     <string name="farm_achievement_needs_mill">Build the mill first</string>
+    <string name="farm_house_button">House, tap to see the awards</string>
+    <string name="farm_barn_button">Barn, tap to open the barn</string>
+    <string name="farm_truck_button">Pickup truck and mailbox, tap to see the orders</string>
     <string name="farm_special_label">Special order</string>
     <string name="farm_special_count">%1$s: %2$d</string>
     <string name="farm_special_note">These animals are already yours, and they stay on the farm.</string>

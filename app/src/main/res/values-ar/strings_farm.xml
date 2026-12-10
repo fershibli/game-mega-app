@@ -108,6 +108,9 @@
     <string name="farm_achievement_stars">النجوم المطلوبة: %1$d</string>
     <string name="farm_achievement_unlocked">مفتوح</string>
     <string name="farm_achievement_needs_mill">ابنِ الطاحونة أولًا</string>
+    <string name="farm_house_button">المنزل، اضغط لرؤية الإنجازات</string>
+    <string name="farm_barn_button">الحظيرة، اضغط لفتح الحظيرة</string>
+    <string name="farm_truck_button">الشاحنة وصندوق البريد، اضغط لرؤية الطلبات</string>
     <string name="farm_special_label">طلب خاص</string>
     <string name="farm_special_count">%1$s: %2$d</string>
     <string name="farm_special_note">هذه الحيوانات لك بالفعل، وتبقى في المزرعة.</string>
