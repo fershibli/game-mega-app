@@ -735,15 +735,6 @@ class FarmUiTest {
     }
 
     @Test
-    fun tappingTheMailboxAlsoOpensTheOrders() {
-        show()
-        rule.onNodeWithTag("farm-orders-mailbox").performClick()
-        rule.waitForIdle()
-        rule.onNodeWithTag("farm-order-0").assertExists()
-        rule.onNodeWithTag("farm-scene").assertDoesNotExist()
-    }
-
-    @Test
     fun theBuildingsAreAtLeast48DpToTouchAndATapOnTheirPictureReachesThem() {
         seed(FarmWorld(coins = 0, barn = mapOf("egg" to 2)))
         show()
@@ -752,10 +743,10 @@ class FarmUiTest {
             val b = buildingTarget(tag)
             assertTrue("$tag ${b.width / dp} x ${b.height / dp} dp", b.width >= 48 * dp - 1 && b.height >= 48 * dp - 1)
         }
-        // A tap on the scene near the barn's corner (not its middle) also opens it.
+        // A tap on the scene near the barn's outer corner (not its middle) also opens it.
         val scene = buildingTarget("farm-scene")
         val barn = buildingTarget("farm-barn")
-        rule.onNodeWithTag("farm-scene").performTouchInput { click(barn.topLeft + Offset(6f, 6f) - scene.topLeft) }
+        rule.onNodeWithTag("farm-scene").performTouchInput { click(barn.bottomRight - Offset(6f, 6f) - scene.topLeft) }
         rule.waitForIdle()
         rule.onNodeWithTag("farm-barn-egg").assertExists()
     }

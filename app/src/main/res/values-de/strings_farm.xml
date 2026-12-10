@@ -110,7 +110,7 @@
     <string name="farm_achievement_needs_mill">Bauen Sie zuerst die Mühle</string>
     <string name="farm_house_button">Haus, tippen, um die Erfolge zu sehen</string>
     <string name="farm_barn_button">Scheune, tippen, um die Scheune zu öffnen</string>
-    <string name="farm_truck_button">Pick-up und Briefkasten, tippen, um die Bestellungen zu sehen</string>
+    <string name="farm_truck_button">Pick-up, tippen, um die Bestellungen zu sehen</string>
     <string name="farm_special_label">Sonderbestellung</string>
     <string name="farm_special_count">%1$s: %2$d</string>
     <string name="farm_special_note">Diese Tiere gehören schon Ihnen und bleiben auf dem Hof.</string>

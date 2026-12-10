@@ -450,7 +450,6 @@ private fun SceneTab(
                 val house = FarmMap.touchTarget(FarmMap.houseBounds(grid), minTargetPx)
                 val barn = FarmMap.touchTarget(FarmMap.barnBounds(grid), minTargetPx)
                 val truck = FarmMap.touchTarget(FarmMap.truckBounds(grid), minTargetPx)
-                val mailbox = FarmMap.touchTarget(FarmMap.mailboxBounds(grid), minTargetPx)
                 val description = stringResource(R.string.farm_scene, w.plots.size, w.pens.size)
                 Canvas(
                     Modifier
@@ -461,9 +460,12 @@ private fun SceneTab(
                             detectTapGestures { pos ->
                                 if (w.mill != null && FarmMap.millBounds(grid).contains(pos)) return@detectTapGestures onMill()
                                 if (w.lake != null && FarmMap.lakeBounds(grid, columns).contains(pos)) return@detectTapGestures onLake()
-                                if (house.contains(pos)) return@detectTapGestures onOpen(Tab.ACHIEVEMENTS)
-                                if (barn.contains(pos)) return@detectTapGestures onOpen(Tab.BARN)
-                                if (truck.contains(pos) || mailbox.contains(pos)) return@detectTapGestures onOpen(Tab.ORDERS)
+                                // The buildings stand close together, so their grown targets can touch: the one
+                                // whose middle is nearest to the tap wins.
+                                listOf(house to Tab.ACHIEVEMENTS, truck to Tab.ORDERS, barn to Tab.BARN)
+                                    .filter { it.first.contains(pos) }
+                                    .minByOrNull { (it.first.center - pos).getDistanceSquared() }
+                                    ?.let { return@detectTapGestures onOpen(it.second) }
                                 val hit = FarmMap.hit(grid, pos, w.plots.size, w.pens.size) ?: return@detectTapGestures
                                 if (hit.first) onPlot(hit.second) else onPen(hit.second)
                             }
@@ -498,7 +500,6 @@ private fun SceneTab(
                     Spot("farm-house", house, houseLabel, Tab.ACHIEVEMENTS),
                     Spot("farm-barn", barn, barnLabel, Tab.BARN),
                     Spot("farm-orders-truck", truck, truckLabel, Tab.ORDERS),
-                    Spot("farm-orders-mailbox", mailbox, truckLabel, Tab.ORDERS),
                 )) {
                     Box(
                         Modifier
