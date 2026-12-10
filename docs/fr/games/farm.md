@@ -16,7 +16,7 @@ Quand vous touchez une planche ou un animal, ce qu'il dit (son nom, le temps res
 - **Arroser** (touchez un carré avec une goutte bleue, ou **Tout arroser**) fait pousser le reste deux fois plus vite. Une fois par culture suffit.
 - Touchez un carré mûr : il donne **deux** de sa culture, qui vont directement à la grange. **Tout ramasser** le fait pour tous les carrés mûrs à la fois et prend aussi ce que les animaux ont produit. Le bouton s’allume quand quelque chose est prêt et dit ce qui est allé à la grange, par exemple « Dans la grange : Salade ×4, Œuf ×2 ».
 - **Tout ramasser** et **Tout arroser** coûtent quelques pièces, et le prix est sur le bouton, à côté de la pièce. **Tout ramasser** coûte 1 pièce plus 1 par carré et 2 par animal ; **Tout arroser** coûte 1 pièce plus 1 par carré (les animaux ne comptent pas). Plus la ferme est grande, plus c’est cher, mais jamais plus qu’un nouveau carré. S’il manque des pièces, le bouton se repose et une ligne l’explique : toucher les carrés et les animaux un par un est toujours gratuit, rien n’est donc perdu.
-- **Nouveau carré** agrandit le potager, jusqu’à douze carrés. Il demande d’abord, avec le dessin d’un carré qui pousse, et il faut déjà avoir semé quelque chose : ainsi il y a toujours une récolte à vendre. Le nouveau carré clignote un moment pour que vous voyiez où il est.
+- **Nouveau carré** agrandit le potager, jusqu’à douze carrés (jusqu’à dix-huit avec les améliorations du potager). Il demande d’abord, avec le dessin d’un carré qui pousse, et il faut déjà avoir semé quelque chose : ainsi il y a toujours une récolte à vendre. Le nouveau carré clignote un moment pour que vous voyiez où il est.
 
 | Culture | Temps | Graines | Vendu (l’unité) | Étoiles |
 |---|---|---|---|---|
@@ -40,7 +40,7 @@ Achetez des animaux avec **Acheter un animal**. Chacun produit tout seul et gard
 **Affection.** Touchez un carré planté ou un animal : il répond par un petit saut ou un petit balancement, et un petit cœur monte en flottant au-dessus de lui. Chaque animal a de **1 à 5 cœurs** d’affection (« Affection : 3 sur 5 » dans sa description, pour les lecteurs d’écran), et un toucher montre ensemble autant de cœurs qu’il en a. Elle grandit quand vous le caressez (une caresse compte une fois toutes les **2 heures** par animal, donc toucher sans arrêt ne la remplit pas d’un coup) et avec les jours qui passent. Elle ne baisse jamais, et rien ne se perd ni ne manque : c’est seulement pour les câlins. Le toucher fait toujours ce qu’il faisait (ramasser, récolter, lire la carte). Sans animations, rien ne bouge et le cœur reste immobile un instant. Chaque cœur demande **10** points : un par caresse qui compte et un par jour à la ferme ; les cinq cœurs prennent donc des jours de soins. Quand vous touchez un animal, la carte au-dessus de la ferme montre ses cœurs de la même façon.
 
 ## Construire et le moulin
-Le bouton **Construire** (à côté de **Nouveau carré** et **Acheter un animal**) ouvre la liste de ce que l’on peut construire, avec pour chaque chose son dessin, son prix à côté de la pièce et le nombre d’étoiles qui manquent encore. Ce qui n’est pas encore disponible apparaît estompé ; touchez ce qui est prêt pour le construire. Le bouton disparaît quand tout est construit.
+Le bouton **Construire** (à côté de **Nouveau carré** et **Acheter un animal**) ouvre la liste de ce que l’on peut construire, avec pour chaque chose son dessin, son prix à côté de la pièce et le nombre d’étoiles qui manquent encore. Ce qui n’est pas encore disponible apparaît estompé ; touchez ce qui est prêt pour le construire. Après les bâtiments viennent les **améliorations** (voir plus bas) ; quand tout est construit, le bouton dit **Améliorations**, et il disparaît quand il ne reste plus rien.
 
 Le **moulin** demande **126 étoiles** et coûte **120** pièces. Il se dresse dans le pré du fond, à gauche de la ferme, près du potager. Ses ailes tournent lentement quand il travaille et s’arrêtent quand il se repose (elles restent immobiles si les animations sont coupées). Une fois construit, le blé rejoint les graines et les voisins demandent aussi de la farine de maïs et de la farine de blé.
 
@@ -61,7 +61,7 @@ Le **lac** demande **244 étoiles** et coûte **200** pièces (depuis **Construi
 
 Touchez le lac pour ouvrir la carte de pêche, puis le grand bouton **Lancer la ligne**. Le flotteur repose sur l’eau quelques secondes. Quand un poisson mord, le flotteur s’enfonce, un cercle lumineux l’entoure, le téléphone vibre doucement, la carte l’annonce (le lecteur d’écran le lit) et le bouton devient **Tirer !**. Vous avez largement le temps de tirer : environ 4 secondes, davantage avec un temps d’attente calme. Si le poisson s’éloigne, rien n’est perdu : relancez simplement. Le poisson pêché apparaît avec son dessin et son nom et va dans la grange.
 
-Le lac a **5 appâts** (« Appâts : 3/5 »). Chaque lancer en utilise un, et il en revient un toutes les **10 minutes**. Sans appât, le bouton indique quand revient le suivant. Fermer la carte avant une prise rend l’appât. Une fois le lac construit, les voisins demandent aussi du poisson.
+Le lac a **5 appâts** (« Appâts : 3/5 »). Chaque lancer en utilise un, et il en revient un toutes les **30 minutes** (plus vite avec les améliorations du lac ; un lac construit dans une ancienne version de l’application garde ses 10 minutes). Sans appât, le bouton indique quand revient le suivant. Fermer la carte avant une prise rend l’appât. Une fois le lac construit, les voisins demandent aussi du poisson.
 
 | Poisson | Fréquence | Vendu |
 |---|---|---|
@@ -70,6 +70,22 @@ Le lac a **5 appâts** (« Appâts : 3/5 »). Chaque lancer en utilise un, et il
 | Tucunaré | plus rare | 30 |
 
 Le **Filet du lac** est une récompense : avec **330 étoiles** et le lac construit, il apparaît prêt dans **Construire**, gratuitement (avant, il est pâli dans la liste). Une fois posé, il attrape seul un poisson toutes les **20 minutes** et en garde jusqu’à **3**, montrés dans une bulle au-dessus du lac. Touchez le lac ou **Tout ramasser** pour les mettre dans la grange. La ligne fonctionne toujours comme avant.
+
+## Améliorations
+
+Quand la ferme a grandi, les pièces achètent des **améliorations**. Elles sont dans la liste **Construire**, après les bâtiments (quand tout est construit, le bouton dit **Améliorations**) ; celles du moulin sont aussi à la fin de la carte du moulin, et celles du lac et du filet à la fin de la carte de pêche. Chaque amélioration montre ce qu’elle fait maintenant et ce que l’étape suivante apporte (« Maintenant : Un appât toutes les 30 min », « Ensuite : Un appât toutes les 29 min »), le prix à côté de la pièce et, s’il manque des pièces, combien (« Pièces manquantes : 40 ») ; touchez-la pour acheter l’étape suivante. Les améliorations ne coûtent que des pièces : les étoiles ne sont jamais dépensées, mais certaines améliorations n’apparaissent que lorsque la ferme a assez d’étoiles. Rien n’est perdu en améliorant : ce qui pousse, ce qui se moud ou ce qui revient continue.
+
+| Amélioration | Où | Apparaît | Chaque étape | Étapes | Premier prix | Dernier prix |
+|---|---|---|---|---|---|---|
+| Sol | **Construire** | 56 étoiles | chaque carré mûr donne un de plus (2 → 6) | 4 | 1500 | 23400 |
+| Potager | **Construire** | 86 étoiles | de la place pour 2 carrés de plus (12 → 18) | 3 | 3000 | 18800 |
+| Pâturage | **Construire** | 56 étoiles | un point d’affection de plus par jour à la ferme | 3 | 1200 | 7500 |
+| Enclos | **Construire** | 86 étoiles | de la place pour un animal de plus (6 → 9) | 3 | 4000 | 25000 |
+| Moulin | carte du moulin, **Construire** | avec le moulin | moud un de plus à la fois (1 → 5) et en garde un de plus dans la file | 4 | 5000 | 40000 |
+| Lac | carte de pêche, **Construire** | avec le lac | un appât une minute plus tôt (30 → 5 min) ou un appât de plus dans la boîte (5 → 30), à tour de rôle ; une canne de plus toutes les 6 paires (jusqu’à 4) | 53 | 400 | 35300 |
+| Filet du lac | carte de pêche, **Construire** | avec le filet | plus rapide (20 → 15 → 10 → 5 min) ou garde un poisson de plus (3 → 4), à tour de rôle | 4 | 20000 | 82000 |
+
+Chaque étape coûte un peu plus que la précédente. Avec plus de cannes, chaque canne a son dessin, son texte et son bouton ; avec quatre, le dessin de chaque canne est son propre bouton (touchez-le pour lancer, puis encore pour tirer). Chaque étape du moulin ouvre aussi une étape des recettes (des recettes avec plus d’ingrédients), pour les nouvelles recettes à venir.
 
 ## La grange
 Tout ce que vous récoltez et ramassez attend dans la grange, avec son prix. **Vendre 1** ou **Tout vendre** le change en pièces. Si vous n’avez plus de pièces, il y a toujours quelque chose à vendre, ou une salade à semer pour deux pièces.
