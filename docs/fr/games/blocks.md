@@ -17,7 +17,9 @@ Un puzzle tranquille, sans chrono et sans rien qui tombe. Sous le plateau, vous 
 - **Facile :** plateau de 9 × 9, surtout de petites pièces, et un bouton **Tourner** pour faire pivoter la pièce choisie.
 - **Moyen :** plateau de 10 × 10 et un mélange de petites et de grandes pièces, désormais aussi avec des pièces en T, S et Z.
 - **Difficile :** plateau de 10 × 10, aucune aide lors de la distribution, plus de grandes pièces (lignes de cinq, grands coins, croix), des pièces en T, S et Z et de longs crochets.
-- **Très difficile :** plateau de 10 × 10 avec toutes les pièces : escaliers, crochets, le rectangle de 2 × 3, le grand carré de 3 × 3 et des pièces en diagonale dont les blocs ne se touchent que par les coins. Environ la moitié des tours apporte des pièces choisies pour gêner : des pièces qui se posent à peu d’endroits et n’effacent pas de ligne tout de suite. Les trois pièces d’un tour peuvent toujours être posées, dans un certain ordre.
+- **Très difficile :** plateau de 12 × 12 avec toutes les pièces : escaliers, crochets, le rectangle de 2 × 3, le grand carré de 3 × 3 et des pièces en diagonale dont les blocs ne se touchent que par les coins. Environ la moitié des tours apporte des pièces choisies pour gêner : des pièces qui se posent à peu d’endroits et n’effacent pas de ligne tout de suite. Les trois pièces d’un tour peuvent toujours être posées, dans un certain ordre.
+
+Une partie commence avec les pièces les plus simples, et les plus difficiles arrivent peu à peu : à partir du 10ᵉ tour, la ligne de cinq, les coins et les pièces en T, S et Z ; à partir du 20ᵉ, la croix, la coupe, les crochets et les lignes à bosse ; à partir du 30ᵉ, le rectangle, les escaliers, le grand T, le grand Z, la croix tordue et la petite diagonale ; et à partir du 50ᵉ, le grand carré, la grande diagonale et, en tout dernier, le X en diagonale. En Très difficile, elles arrivent bien plus tôt, aux 3ᵉ, 6ᵉ, 10ᵉ et 15ᵉ tours. Chaque niveau ne distribue que ses propres pièces.
 
 ## Conseils
 - Gardez le centre du plateau libre : les grandes pièces ont besoin de place.

@@ -9,7 +9,7 @@ Um sudoku sem nenhum número dado. Como sempre, cada linha, coluna e bloco 3×3 
 - Como no Sudoku: toque num quadrado e depois num número; **Notas** para pequenos lembretes; **Desfazer** para voltar.
 - Os quadrados da área escolhida ficam coloridos.
 - **Dica** primeiro mostra as combinações que formam a soma da área do quadrado escolhido; toque de novo para preencher o quadrado.
-- Use o gesto de pinça para ampliar. Com um **Tamanho das peças e botões** maior nas Configurações, o tabuleiro já abre ampliado, no meio do tabuleiro. Arraste com dois dedos para ver o resto; o botão **Voltar ao tamanho normal** mostra o tabuleiro inteiro.
+- Use o gesto de pinça para ampliar. Com um **Tamanho das peças e botões** maior nas Configurações, o tabuleiro já abre ampliado, no meio do tabuleiro. Arraste com um dedo para ver o resto (um toque continua jogando); o botão **Voltar ao tamanho normal** mostra o tabuleiro inteiro.
 
 ## Níveis
 

@@ -14,6 +14,6 @@ No Fácil e no Médio, as peças **que não estão livres ficam escurecidas**. *
 
 Cada distribuição é montada para **sempre ter solução**.
 
-Com um **Tamanho das peças e botões** maior nas Configurações, o tabuleiro já abre ampliado, no meio do tabuleiro. Arraste com dois dedos para ver o resto; o botão **Voltar ao tamanho normal** mostra o tabuleiro inteiro.
+Com um **Tamanho das peças e botões** maior nas Configurações, o tabuleiro já abre ampliado, no meio do tabuleiro. Arraste com um dedo para ver o resto (um toque continua jogando); o botão **Voltar ao tamanho normal** mostra o tabuleiro inteiro.
 
 Os desenhos nas peças também crescem com essa configuração: quanto maior ela for, mais espaço do rosto da peça o desenho ocupa (até cerca de 13 % mais, em 160 %), e as peças ficam mais fáceis de ler mesmo antes de ampliar. Em 100 % ou menos, elas ficam como antes.

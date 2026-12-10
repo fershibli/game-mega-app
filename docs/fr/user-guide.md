@@ -75,8 +75,9 @@ Tous les plateaux peuvent être agrandis.
 
 - **Zoom à deux doigts** (activé par défaut) : posez deux doigts sur le plateau et écartez-les pour agrandir, rapprochez-les pour réduire. Déplacez le plateau agrandi avec deux doigts. Un seul doigt joue toujours normalement.
 - Pendant le zoom, un bouton (quatre coins) apparaît dans le coin inférieur pour **revenir à la taille normale**.
-- Certains jeux s’ouvrent **déjà agrandis** quand la **Taille des pièces et des boutons** dépasse 100 % (Kakuro, Sudoku des sommes, Nonogramme et Mahjong), chacun regardant l’endroit où il vaut mieux commencer. Les trois premières fois que chacun s’ouvre ainsi (avec le zoom à deux doigts activé), l’écran s’assombrit quelques secondes et une petite main montre comment faire glisser deux doigts ; touchez l’écran pour la faire disparaître.
-- En **mode une main**, deux doigts ne sont pas nécessaires ; voir plus bas.
+- **Un doigt peut aussi le déplacer.** Dans le Kakuro, le Sudoku des sommes et le Mahjong, qui se jouent seulement en touchant, faites glisser un doigt pour déplacer le plateau agrandi ; un simple toucher joue toujours. Dans le Nonogramme, où glisser colorie les cases, faites glisser un doigt en partant des nombres des indices ou de l’extérieur de la grille pour déplacer le plateau ; glisser sur la grille colorie toujours.
+- Certains jeux s’ouvrent **déjà agrandis** quand la **Taille des pièces et des boutons** dépasse 100 % (Kakuro, Sudoku des sommes, Nonogramme et Mahjong), chacun regardant l’endroit où il vaut mieux commencer. Les trois premières fois que chacun s’ouvre ainsi, l’écran s’assombrit quelques secondes et une petite main montre comment déplacer le plateau, avec un doigt (Kakuro, Sudoku des sommes et Mahjong) ou avec deux doigts (Nonogramme) ; avec le zoom à deux doigts désactivé, la main du Nonogramme fait glisser un doigt sur les nombres des indices. Touchez l’écran pour la faire disparaître.
+- En **mode une main**, deux doigts ne sont pas nécessaires ; voir plus bas. L’indication y apparaît aussi, avec un doigt.
 
 ## Réglages
 

@@ -35,6 +35,7 @@ import io.github.fershibli.megagames.ui.art.text
 import io.github.fershibli.megagames.ui.components.GameLayout
 import io.github.fershibli.megagames.ui.components.LoadGame
 import io.github.fershibli.megagames.ui.components.StatusPill
+import io.github.fershibli.megagames.ui.components.OneFingerPan
 import io.github.fershibli.megagames.ui.components.ZoomAnchor
 import io.github.fershibli.megagames.ui.components.rememberZoomState
 import io.github.fershibli.megagames.ui.components.zoomBoard
@@ -120,7 +121,7 @@ private fun KakuroScreen(state: MutableState<KakuroState>, host: GameHost) {
         update(s.copy(values = values, notes = notes, selected = target, hintsUsed = s.hintsUsed + 1))
     }
 
-    val zoom = rememberZoomState(LocalSettings.current.pieceScale, ZoomAnchor.TOP_LEFT, hintKey = "kakuro")
+    val zoom = rememberZoomState(LocalSettings.current.pieceScale, ZoomAnchor.TOP_LEFT, hintKey = "kakuro", onePan = OneFingerPan.ANYWHERE)
     GameLayout(
         zoom = zoom,
         status = {

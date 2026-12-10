@@ -30,6 +30,12 @@ data class BlocksState(
     val combo: Int = 0,
     /** Placements since the last one that cleared a line. */
     val sinceClear: Int = 0,
+    /**
+     * Trays dealt so far, counting the one in play: the piece groups open as it grows (see
+     * [Blocks.unlockRounds]). Null for a game saved before rounds existed, which keeps every
+     * piece of its level, as it had.
+     */
+    val round: Int? = null,
     val over: Boolean = false,
     /** Best score of this level when the game started (a higher score at the end is a new record). */
     val recordToBeat: Int = 0,
@@ -115,7 +121,39 @@ object Blocks {
 
     const val COLORS = 6
 
-    fun sizeFor(d: Difficulty) = if (d == Difficulty.EASY) 9 else 10
+    /**
+     * The pieces in groups, from the friendliest to the most awkward. A game starts with group 0
+     * and opens the next group at each round of [unlockRounds], so the game gets harder as it
+     * goes. A level still deals only the pieces of its own [WEIGHTS].
+     */
+    val GROUPS: List<List<Int>> = listOf(
+        listOf(0, 1, 2, 3, 5, 6), // single, two, lines of three and four, small corner, small square
+        listOf(4, 7, 8, 12, 13, 14, 15), // line of five, corners, T, Z, S
+        listOf(9, 10, 11, 16, 25, 26, 27, 31), // plus, cup, square with a tail, long hooks, lines with a bump
+        listOf(17, 19, 21, 22, 23, 24, 29, 30), // rectangle, short diagonal, big T, stairs, big Z, twisted plus
+        listOf(18, 20, 28), // big square, long diagonal, diagonal cross
+    )
+
+    /**
+     * The round (tray number) at which each group of [GROUPS] starts being dealt. Very hard opens
+     * them much sooner: its games are short, at the 10th, 20th, 30th and 50th trays most of them
+     * would end before the last group (with the diagonal cross) ever came, and its first rounds
+     * would be as easy as Easy's.
+     */
+    fun unlockRounds(d: Difficulty): List<Int> = if (d == Difficulty.VERY_HARD) listOf(1, 3, 6, 10, 15) else listOf(1, 10, 20, 30, 50)
+
+    /** Group of each shape in [GROUPS]. */
+    private val GROUP_OF: IntArray = IntArray(SHAPES.size).also { g -> GROUPS.forEachIndexed { i, shapes -> shapes.forEach { g[it] = i } } }
+
+    /** Groups open on [d] at [round]: 1 at the first tray, all of them for a save from before rounds. */
+    fun groupsOpen(d: Difficulty, round: Int?): Int = if (round == null) GROUPS.size else unlockRounds(d).count { round >= it }
+
+    /** Very hard has a bigger board, two more rows and columns, for its bigger and more awkward pieces. */
+    fun sizeFor(d: Difficulty) = when (d) {
+        Difficulty.EASY -> 9
+        Difficulty.VERY_HARD -> 12
+        else -> 10
+    }
 
     /** Cells of every shape in every turn, as (row, col) pairs, with the box starting at (0, 0). */
     private val CELLS: List<List<IntArray>> = SHAPES.map { shape ->
@@ -141,30 +179,36 @@ object Blocks {
     fun newGame(d: Difficulty, seed: Long, recordToBeat: Int = 0): BlocksState {
         val size = sizeFor(d)
         val empty = List(size * size) { 0 }
-        val (tray, dealt) = deal(d, seed, 0, empty, size)
-        return BlocksState(size, d, empty, tray, seed = seed, dealt = dealt, recordToBeat = recordToBeat)
+        val (tray, dealt) = deal(d, seed, 0, empty, size, round = 1)
+        return BlocksState(size, d, empty, tray, seed = seed, dealt = dealt, round = 1, recordToBeat = recordToBeat)
     }
 
     /**
      * Deals three pieces. Easy and Medium make sure at least one of them fits the board (when
      * some piece can), so the game does not end on bad luck alone. Hard deals at random. Very hard
-     * deals at random too, except that about half of the trays are [tricky].
+     * deals at random too, except that about half of the trays are [tricky]. Only the groups open
+     * at [round] are dealt.
      */
-    private fun deal(d: Difficulty, seed: Long, dealt: Int, board: List<Int>, size: Int): Pair<List<BlocksPiece?>, Int> {
+    private fun deal(d: Difficulty, seed: Long, dealt: Int, board: List<Int>, size: Int, round: Int?): Pair<List<BlocksPiece?>, Int> {
+        val groups = groupsOpen(d, round)
         var n = dealt
         var tray: List<BlocksPiece?> = emptyList()
         repeat(if (d == Difficulty.HARD || d == Difficulty.VERY_HARD) 1 else 30) {
             val random = Random(seed * 1_000_003L + n * 7_919L)
             n++
-            if (d == Difficulty.VERY_HARD) return deal(random, board, size) to n
-            tray = randomTray(d, random)
+            if (d == Difficulty.VERY_HARD) return deal(random, board, size, groups) to n
+            tray = randomTray(d, random, groups)
             if (tray.any { fitsAnywhere(board, size, it!!, d == Difficulty.EASY) }) return tray to n
         }
         return tray to n
     }
 
-    private fun randomTray(d: Difficulty, random: Random): List<BlocksPiece?> {
-        val weights = WEIGHTS.getValue(d)
+    /** How often each shape is dealt on [d] with [groups] groups open. */
+    fun weights(d: Difficulty, groups: Int): IntArray =
+        WEIGHTS.getValue(d).let { all -> IntArray(all.size) { if (GROUP_OF[it] < groups) all[it] else 0 } }
+
+    private fun randomTray(d: Difficulty, random: Random, groups: Int): List<BlocksPiece?> {
+        val weights = weights(d, groups)
         val total = weights.sum()
         return List(3) {
             var pick = random.nextInt(total)
@@ -175,8 +219,8 @@ object Blocks {
     }
 
     /** A Very hard tray: tricky about [TRICKY_SHARE] of the time, otherwise at random. */
-    private fun deal(random: Random, board: List<Int>, size: Int): List<BlocksPiece?> {
-        val candidates = List(TRICKY_CANDIDATES) { randomTray(Difficulty.VERY_HARD, random) }
+    private fun deal(random: Random, board: List<Int>, size: Int, groups: Int): List<BlocksPiece?> {
+        val candidates = List(TRICKY_CANDIDATES) { randomTray(Difficulty.VERY_HARD, random, groups) }
         if (random.nextFloat() >= TRICKY_SHARE) return candidates.first()
         return tricky(board, size, candidates) ?: candidates.first()
     }
@@ -284,7 +328,11 @@ object Blocks {
         val board = boardAfter(s.board, s.size, piece, row, col, lines)
         var tray = s.tray.toMutableList().also { it[slot] = null }.toList()
         var dealt = s.dealt
-        if (tray.all { it == null }) deal(s.difficulty, s.seed, s.dealt, board, s.size).let { tray = it.first; dealt = it.second }
+        var round = s.round
+        if (tray.all { it == null }) {
+            round = round?.plus(1)
+            deal(s.difficulty, s.seed, s.dealt, board, s.size, round).let { tray = it.first; dealt = it.second }
+        }
         val sinceClear = if (lines.isEmpty()) s.sinceClear + 1 else 0
         val combo = when {
             lines.isNotEmpty() -> s.combo + 1
@@ -292,7 +340,7 @@ object Blocks {
             else -> s.combo
         }
         val next = s.copy(
-            board = board, tray = tray, dealt = dealt, combo = combo, sinceClear = sinceClear,
+            board = board, tray = tray, dealt = dealt, round = round, combo = combo, sinceClear = sinceClear,
             score = s.score + cells(piece).size / 2 + linePoints(lines.size) + comboPoints(combo, lines.size),
             lines = s.lines + lines.size,
         )

@@ -108,6 +108,9 @@
     <string name="farm_achievement_stars">Stelle necessarie: %1$d</string>
     <string name="farm_achievement_unlocked">Sbloccato</string>
     <string name="farm_achievement_needs_mill">Costruisci prima il mulino</string>
+    <string name="farm_house_button">Casa, tocca per vedere i traguardi</string>
+    <string name="farm_barn_button">Fienile, tocca per aprire il fienile</string>
+    <string name="farm_truck_button">Furgone e cassetta della posta, tocca per vedere gli ordini</string>
     <string name="farm_special_label">Ordine speciale</string>
     <string name="farm_special_count">%1$s: %2$d</string>
     <string name="farm_special_note">Questi animali sono già tuoi e restano nella fattoria.</string>

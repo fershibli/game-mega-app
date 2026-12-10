@@ -75,8 +75,9 @@ Ogni tabellone si può ingrandire.
 
 - **Zoom con due dita** (attivo all’inizio): appoggia due dita sul tabellone e allargale per ingrandire, avvicinale per rimpicciolire. Sposta il tabellone ingrandito con due dita. Con un dito solo si gioca sempre normalmente.
 - Mentre lo zoom è attivo, nell’angolo in basso compare un pulsante **ripristina** (quattro angoli): toccalo per tornare alla dimensione normale.
-- Alcuni giochi si aprono **già ingranditi** quando la **Dimensione di pezzi e pulsanti** supera il 100 % (Kakuro, Sudoku delle somme, Nonogramma e Mahjong), ognuno guardando il punto da cui conviene cominciare. Le prime tre volte che ciascuno si apre così (con lo zoom con due dita attivo), lo schermo si oscura per qualche secondo e una manina mostra come trascinare con due dita; tocca lo schermo per toglierla.
-- Nella **modalità una mano** non servono due dita: vedi qui sotto.
+- **Anche un dito può spostarlo.** Nel Kakuro, nel Sudoku delle somme e nel Mahjong, che si giocano solo con i tocchi, trascina un dito per spostare il tabellone ingrandito; un tocco continua a giocare. Nel Nonogramma, dove trascinare colora le caselle, trascina un dito partendo dai numeri degli indizi o da fuori della griglia per spostare il tabellone; trascinare sulla griglia continua a colorare.
+- Alcuni giochi si aprono **già ingranditi** quando la **Dimensione di pezzi e pulsanti** supera il 100 % (Kakuro, Sudoku delle somme, Nonogramma e Mahjong), ognuno guardando il punto da cui conviene cominciare. Le prime tre volte che ciascuno si apre così, lo schermo si oscura per qualche secondo e una manina mostra come spostare il tabellone, con un dito (Kakuro, Sudoku delle somme e Mahjong) o con due dita (Nonogramma); con lo zoom con due dita disattivato, la manina del Nonogramma trascina un dito sui numeri degli indizi. Tocca lo schermo per toglierla.
+- Nella **modalità una mano** non servono due dita: vedi qui sotto. L’avviso compare anche lì, con un dito.
 
 ## Impostazioni
 

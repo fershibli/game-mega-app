@@ -75,8 +75,9 @@ Jedes Spielfeld lässt sich vergrößern.
 
 - **Mit zwei Fingern zoomen** (von Anfang an eingeschaltet): Lege zwei Finger auf das Spielfeld und ziehe sie auseinander, um zu vergrößern; schiebe sie zusammen, um zu verkleinern. Mit zwei Fingern verschiebst du das vergrößerte Spielfeld. Mit einem Finger spielst du immer ganz normal.
 - Solange vergrößert ist, erscheint in der unteren Ecke eine Taste **Zoom zurücksetzen** (vier Ecken); tippe darauf, um zur normalen Größe zurückzukehren.
-- Manche Spiele öffnen sich **schon vergrößert**, wenn die **Größe von Spielsteinen und Tasten** über 100 % liegt (Kakuro, Summen-Sudoku, Nonogramm und Mahjong); jedes schaut dorthin, wo man am besten beginnt. Bei den ersten drei Malen, in denen sich ein Spiel so öffnet (bei eingeschaltetem Zoomen mit zwei Fingern), wird der Bildschirm für ein paar Sekunden abgedunkelt, und eine kleine Hand zeigt, wie man mit zwei Fingern zieht; tippe auf den Bildschirm, um sie wegzuschicken.
-- Im **Einhand-Modus** brauchst du keine zwei Finger, siehe unten.
+- **Auch ein Finger kann es verschieben.** Bei Kakuro, Summen-Sudoku und Mahjong, die nur mit Tippen gespielt werden, ziehst du mit einem Finger das vergrößerte Spielfeld; ein Tippen spielt weiterhin. Beim Nonogramm, wo Ziehen Felder ausmalt, ziehst du mit einem Finger, der bei den Hinweiszahlen oder außerhalb des Gitters beginnt, um das Spielfeld zu verschieben; Ziehen auf dem Gitter malt weiterhin.
+- Manche Spiele öffnen sich **schon vergrößert**, wenn die **Größe von Spielsteinen und Tasten** über 100 % liegt (Kakuro, Summen-Sudoku, Nonogramm und Mahjong); jedes schaut dorthin, wo man am besten beginnt. Bei den ersten drei Malen, in denen sich ein Spiel so öffnet, wird der Bildschirm für ein paar Sekunden abgedunkelt, und eine kleine Hand zeigt, wie man das Spielfeld verschiebt: mit einem Finger (Kakuro, Summen-Sudoku und Mahjong) oder mit zwei Fingern (Nonogramm); bei ausgeschaltetem Zoomen mit zwei Fingern zieht die Hand beim Nonogramm mit einem Finger über die Hinweiszahlen. Tippe auf den Bildschirm, um sie wegzuschicken.
+- Im **Einhand-Modus** brauchst du keine zwei Finger, siehe unten; der Hinweis erscheint dort auch, mit einem Finger.
 
 ## Einstellungen
 

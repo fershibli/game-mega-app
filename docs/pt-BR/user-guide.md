@@ -68,7 +68,7 @@ Os jogos que aceitam um número diferente de pessoas perguntam antes **Quantos �
 
 Na tela de nível, os jogos contra o computador (gamão, damas, xadrez, buraco, truco...) mostram **Partida: Jogo único / Melhor de 3 / Melhor de 5**. Numa série, o placar aparece no fim de cada jogo e o botão **Próxima partida** continua a série; ganha quem vencer a maioria dos jogos. Se o app for fechado no meio, o placar volta junto com o jogo salvo.
 
-Os jogos de jogar sozinho (sudoku, paciência, palavras cruzadas...) mostram **Tempo: Sem limite / 5 / 10 / 20 / 30 min**, em qualquer nível. Com tempo, um relógio no alto conta para trás (fica vermelho no último minuto) e para enquanto as configurações estão abertas ou o app está em segundo plano; se o tempo acabar, a partida é perdida. O app lembra a última escolha de cada jogo. O relógio só começa depois que o jogo termina de carregar. Nos jogos com botão de recomeçar, ele sempre pergunta antes, com o relógio parado: você pode reiniciar as posições e o tempo, reiniciar só as posições ou voltar.
+Os jogos de jogar sozinho (sudoku, paciência, palavras cruzadas...) mostram **Tempo: Sem limite / 5 / 10 / 20 / 30 min**, em qualquer nível. Com tempo, um relógio no alto conta para trás (fica vermelho no último minuto) e para enquanto as configurações estão abertas ou o app está em segundo plano; se o tempo acabar, a partida é perdida. O app lembra a última escolha de cada jogo. O relógio só começa depois que o jogo termina de carregar. Se você largar uma partida com tempo e voltar depois, o relógio continua de onde parou, e não do tempo cheio; o tempo fora do jogo (app fechado, menu principal, configurações) nunca conta, e um jogo novo começa com o tempo cheio. Nos jogos com botão de recomeçar, ele sempre pergunta antes, com o relógio parado: você pode reiniciar as posições e o tempo (o relógio volta ao tempo cheio), reiniciar só as posições (o tempo que sobrou continua) ou voltar.
 
 ## Salvamento automático e "continuar?"
 
@@ -87,8 +87,9 @@ Todo tabuleiro pode ser ampliado.
 
 - **Zoom com pinça** (ligado de fábrica): coloque dois dedos no tabuleiro e afaste-os para ampliar; aproxime-os para diminuir. Arraste com dois dedos para mover o tabuleiro ampliado. Um dedo sempre joga normalmente.
 - Enquanto estiver ampliado, aparece no canto de baixo um botão (quatro cantinhos) para **voltar ao tamanho normal**.
-- Alguns jogos abrem **já ampliados** quando o **Tamanho das peças e botões** passa de 100 % (Kakuro, Sudoku de somas, Nonograma e Mahjong), cada um olhando para o lugar onde é melhor começar. Nas três primeiras vezes em que cada um abre assim (com o zoom com pinça ligado), a tela escurece por alguns segundos e uma mãozinha mostra como arrastar com dois dedos; toque na tela para tirar o aviso.
-- No **modo uma mão** não é preciso usar dois dedos — veja abaixo.
+- **Um dedo também move.** No Kakuro, no Sudoku de somas e no Mahjong, que se jogam só com toques, arraste um dedo para mover o tabuleiro ampliado; um toque continua jogando. No Nonograma, em que arrastar pinta os quadrados, arraste um dedo começando pelos números das pistas ou fora da grade para mover o tabuleiro; arrastar sobre a grade continua pintando.
+- Alguns jogos abrem **já ampliados** quando o **Tamanho das peças e botões** passa de 100 % (Kakuro, Sudoku de somas, Nonograma e Mahjong), cada um olhando para o lugar onde é melhor começar. Nas três primeiras vezes em que cada um abre assim, a tela escurece por alguns segundos e uma mãozinha mostra como mover o tabuleiro, com um dedo (Kakuro, Sudoku de somas e Mahjong) ou com dois dedos (Nonograma); com o zoom com pinça desligado, a mãozinha do Nonograma arrasta um dedo pelos números das pistas. Toque na tela para tirar o aviso.
+- No **modo uma mão** não é preciso usar dois dedos — veja abaixo; o aviso também aparece nele, com um dedo.
 
 ## Configurações
 

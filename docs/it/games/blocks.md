@@ -17,7 +17,9 @@ Un puzzle tranquillo, senza tempo e senza niente che cade. Sotto il tabellone ha
 - **Facile:** tabellone 9 × 9, pezzi quasi sempre piccoli e un pulsante **Ruota pezzo** per girare il pezzo scelto.
 - **Medio:** tabellone 10 × 10 e un misto di pezzi piccoli e grandi, ora anche con pezzi a T, S e Z.
 - **Difficile:** tabellone 10 × 10, nessun aiuto nella distribuzione, più pezzi grandi (linee da cinque, angoli grandi, croci), pezzi a T, S e Z e uncini lunghi.
-- **Molto difficile:** tabellone 10 × 10 con tutti i pezzi: scale, uncini, il rettangolo 2 × 3, il quadrato grande 3 × 3 e pezzi in diagonale i cui blocchi si toccano solo negli angoli. Circa metà dei turni porta pezzi scelti per ostacolare: pezzi che entrano in pochi posti e non liberano subito una linea. I tre pezzi di un turno si possono sempre posare tutti, in qualche ordine.
+- **Molto difficile:** tabellone 12 × 12 con tutti i pezzi: scale, uncini, il rettangolo 2 × 3, il quadrato grande 3 × 3 e pezzi in diagonale i cui blocchi si toccano solo negli angoli. Circa metà dei turni porta pezzi scelti per ostacolare: pezzi che entrano in pochi posti e non liberano subito una linea. I tre pezzi di un turno si possono sempre posare tutti, in qualche ordine.
+
+La partita comincia con i pezzi più facili, e quelli più difficili arrivano poco a poco: dal 10° turno la linea da cinque, gli angoli e i pezzi a T, S e Z; dal 20° la croce, la coppa, gli uncini e le linee con sporgenza; dal 30° il rettangolo, le scale, la T grande, la Z grande, la croce storta e la diagonale corta; e dal 50° il quadrato grande, la diagonale lunga e, per ultima, la X in diagonale. In Molto difficile arrivano molto prima, al 3°, 6°, 10° e 15° turno. Ogni livello distribuisce solo i suoi pezzi.
 
 ## Consigli
 - Lascia libero il centro: i pezzi grandi hanno bisogno di spazio.

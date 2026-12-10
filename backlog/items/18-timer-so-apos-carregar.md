@@ -11,7 +11,7 @@ O timer só dispara depois que o carregamento do jogo termina. Enquanto o jogo c
 ## Notas técnicas
 - O relógio vive em `ui/screens/GameScreen.kt` (`secondsLeft` e o `LaunchedEffect` que o desconta). Hoje ele só espera `showSettings`, `outcome` e `askResume`; não sabe se o jogo dentro de `GameContent` já terminou de carregar (o `LoadGame` cria o jogo fora da thread principal).
 - É preciso um sinal de "pronto" que o jogo avise ao `GameScreen` (por exemplo um estado ou callback no `LoadGame`/`GameHost`), valendo para todos os jogos com tempo. Prefira uma solução única no `GameScreen`, e não um ajuste em cada jogo.
-- **Relação com a decisão aberta 17.2** ([item 17](17-decisoes.md)): guardar ou não o tempo restante ao continuar uma partida salva. Este item **não** decide isso; só garante que o tempo não corre durante o carregamento. Se a dona do produto responder 17.2, o ponto de "pronto" definido aqui é o mesmo em que o tempo guardado passa a valer.
+- **Relação com a decisão 17.2** ([item 17](17-decisoes.md), decidido: o tempo restante é guardado ao continuar uma partida salva). Este item só garante que o tempo não corre durante o carregamento; o ponto de "pronto" definido aqui é o mesmo em que o tempo guardado passa a valer.
 
 ## Pronto quando
 - [ ] Com carregamento lento, o tempo mostrado no início da partida é o limite escolhido inteiro (por exemplo 5:00).

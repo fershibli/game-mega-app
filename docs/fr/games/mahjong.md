@@ -14,6 +14,6 @@ En Facile et Moyen, les tuiles **qui ne sont pas libres sont assombries**. **Ind
 
 Chaque donne est construite pour **toujours avoir une solution**.
 
-Quand la **Taille des pièces et des boutons** est plus grande dans les Réglages, le plateau s’ouvre déjà agrandi, au centre du plateau. Faites glisser deux doigts pour voir le reste ; le bouton **Revenir à la taille normale** montre tout le plateau.
+Quand la **Taille des pièces et des boutons** est plus grande dans les Réglages, le plateau s’ouvre déjà agrandi, au centre du plateau. Faites glisser un doigt pour voir le reste (un simple toucher joue toujours) ; le bouton **Revenir à la taille normale** montre tout le plateau.
 
 Les dessins sur les tuiles grandissent aussi avec ce réglage : plus il est grand, plus le dessin occupe la face de la tuile (jusqu’à 13 % de plus à 160 %), et les tuiles se lisent mieux avant même d’agrandir. À 100 % ou moins, elles restent comme avant.

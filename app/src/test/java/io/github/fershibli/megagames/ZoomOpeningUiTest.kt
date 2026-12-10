@@ -2,6 +2,9 @@ package io.github.fershibli.megagames
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
@@ -19,8 +22,12 @@ import io.github.fershibli.megagames.core.GameId
 import io.github.fershibli.megagames.core.Motion
 import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.games.GameContent
+import io.github.fershibli.megagames.ui.components.HintKind
+import io.github.fershibli.megagames.ui.components.OneFingerPan
 import io.github.fershibli.megagames.ui.components.ZOOM_HINT_MILLIS
 import io.github.fershibli.megagames.ui.components.ZOOM_HINT_STARTS
+import io.github.fershibli.megagames.ui.components.ZoomHint
+import io.github.fershibli.megagames.ui.components.ZoomState
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -43,7 +50,9 @@ import org.robolectric.annotation.GraphicsMode
 class ZoomOpeningUiTest {
     @get:Rule val rule = createComposeRule()
     private val app get() = RuntimeEnvironment.getApplication()
-    private val hintText get() = app.getString(R.string.zoom_hint)
+    private val twoFingersText get() = app.getString(R.string.zoom_hint)
+    private val oneFingerText get() = app.getString(R.string.zoom_hint_one)
+    private val cluesText get() = app.getString(R.string.zoom_hint_clues)
     private val resetLabel get() = app.getString(R.string.zoom_reset)
 
     private val big = Settings(pieceScale = 1.6f)
@@ -166,7 +175,7 @@ class ZoomOpeningUiTest {
     @Test fun theHintShowsWhenTheZoomCameByItselfAndATapPutsItAway() {
         openFrozen(GameId.KAKURO, big)
         assertTrue(hintShown())
-        rule.onNodeWithText(hintText).assertExists()
+        rule.onNodeWithText(oneFingerText).assertExists()
         rule.onNodeWithTag("zoom-hint").performTouchInput { click(center) }
         advance(50)
         assertFalse("a tap puts it away", hintShown())
@@ -192,9 +201,84 @@ class ZoomOpeningUiTest {
         assertFalse(hintShown())
     }
 
-    @Test fun noHintWithoutPinchZoom() {
-        openFrozen(GameId.KAKURO, Settings(pieceScale = 1.6f, pinchZoom = false))
+    // ---- the hint says what works: one finger, the clue numbers, or two fingers
+
+    private val oneHandBig = Settings(pieceScale = 1.6f, pinchZoom = false)
+
+    @Test fun killerSaysOneFingerWithPinchZoomOn() {
+        openFrozen(GameId.KILLER, big)
+        assertTrue(hintShown())
+        rule.onNodeWithText(oneFingerText).assertExists()
+        rule.onNodeWithText(twoFingersText).assertDoesNotExist()
+    }
+
+    @Test fun mahjongSaysOneFingerWithPinchZoomOn() {
+        openFrozen(GameId.MAHJONG, big)
+        assertTrue(hintShown())
+        rule.onNodeWithText(oneFingerText).assertExists()
+    }
+
+    @Test fun theNonogramKeepsTwoFingersWithPinchZoomOn() {
+        openFrozen(GameId.NONOGRAM, big)
+        assertTrue(hintShown())
+        rule.onNodeWithText(twoFingersText).assertExists()
+    }
+
+    @Test fun oneHandModeAlsoShowsTheHintForKakuroWithOneFinger() {
+        openFrozen(GameId.KAKURO, oneHandBig)
+        assertTrue(hintShown())
+        rule.onNodeWithText(oneFingerText).assertExists()
+    }
+
+    @Test fun oneHandModeAlsoShowsTheHintForKillerWithOneFinger() {
+        openFrozen(GameId.KILLER, oneHandBig)
+        assertTrue(hintShown())
+        rule.onNodeWithText(oneFingerText).assertExists()
+    }
+
+    @Test fun oneHandModeAlsoShowsTheHintForMahjongWithOneFinger() {
+        openFrozen(GameId.MAHJONG, oneHandBig)
+        assertTrue(hintShown())
+        rule.onNodeWithText(oneFingerText).assertExists()
+    }
+
+    @Test fun oneHandModeNonogramHintSaysToDragTheNumbers() {
+        openFrozen(GameId.NONOGRAM, oneHandBig)
+        assertTrue(hintShown())
+        rule.onNodeWithText(cluesText).assertExists()
+        rule.onNodeWithText(twoFingersText).assertDoesNotExist()
+        rule.onNodeWithText(oneFingerText).assertDoesNotExist()
+    }
+
+    @Test fun oneHandModeHintStillGoesAwayWithATapAndIsCounted() {
+        val store = ChoiceStore(app)
+        openFrozen(GameId.NONOGRAM, oneHandBig)
+        assertEquals(1, store.zoomHintsShown("nonogram"))
+        rule.onNodeWithTag("zoom-hint").performTouchInput { click(center) }
+        advance(50)
         assertFalse(hintShown())
+        assertTrue(zoomed())
+    }
+
+    /** The hand in the hint, alone on a dimmed screen: how many of its pixels are skin, for each gesture. */
+    private fun skinPixels(kinds: List<HintKind>): List<Int> {
+        var state by mutableStateOf(ZoomState(2f, hint = true, onePan = OneFingerPan.OFF, hintKind = kinds.first()))
+        rule.setContent {
+            MegaGamesTheme(Settings(motion = Motion.NONE)) { Box(Modifier.fillMaxSize()) { ZoomHint(state) } }
+        }
+        val skin = 0xFFFFE3C2.toInt()
+        return kinds.map { kind ->
+            state = ZoomState(2f, hint = true, onePan = OneFingerPan.OFF, hintKind = kind)
+            rule.waitForIdle()
+            hintPixels().count { it == skin }
+        }
+    }
+
+    @Test fun theHandHasOneFingerOrTwoAccordingToTheGesture() {
+        val (one, clues, two) = skinPixels(listOf(HintKind.ONE_FINGER, HintKind.CLUES, HintKind.TWO_FINGERS))
+        assertTrue("a hand was drawn", one > 100)
+        assertEquals("the clues gesture is also one finger", one, clues)
+        assertTrue("two fingers show more hand than one ($one, $two)", two > one)
     }
 
     @Test fun theHintIsShownOnlyTheFirstFewTimesAGameOpensZoomed() {
@@ -217,7 +301,7 @@ class ZoomOpeningUiTest {
 
     @Test fun theHintTextIsReadOutPolitely() {
         openFrozen(GameId.KAKURO, big)
-        val node = rule.onNodeWithText(hintText).fetchSemanticsNode()
+        val node = rule.onNodeWithText(oneFingerText).fetchSemanticsNode()
         assertEquals(
             androidx.compose.ui.semantics.LiveRegionMode.Polite,
             node.config[androidx.compose.ui.semantics.SemanticsProperties.LiveRegion],
@@ -234,7 +318,7 @@ class ZoomOpeningUiTest {
     @Test fun withMovementOffTheHandStaysStill() {
         openFrozen(GameId.KAKURO, big.copy(motion = Motion.NONE))
         assertTrue(hintShown())
-        rule.onNodeWithText(hintText).assertExists()
+        rule.onNodeWithText(oneFingerText).assertExists()
         val before = hintPixels()
         advance(700)
         assertTrue("the hand did not move", before.contentEquals(hintPixels()))
