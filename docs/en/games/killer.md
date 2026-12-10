@@ -9,7 +9,7 @@ A sudoku with no numbers given. As usual, each row, column and 3×3 box holds th
 - As in Sudoku: tap a square, then a number; **Notes** for small reminders; **Undo** to take back.
 - The squares of the selected cage are tinted.
 - **Hint** first shows the combinations that can make the sum of the selected square's cage; tap it again to fill in the square.
-- Pinch to zoom in. With a bigger **Piece and button size** in Settings, the board opens already zoomed in, on the middle of the board. Drag with two fingers to see the rest; the **Reset zoom** button shows the whole board.
+- Pinch to zoom in. With a bigger **Piece and button size** in Settings, the board opens already zoomed in, on the middle of the board. Drag with one finger to see the rest (a tap still plays); the **Reset zoom** button shows the whole board.
 
 ## Levels
 

@@ -1026,4 +1026,10 @@ class ScreenshotTest {
 
     @Test fun zoomHintPt() = zoomHintShot("zoom_hint_pt", GameId.NONOGRAM, zoomedPt)
     @Test fun zoomHintDarkPt() = zoomHintShot("zoom_hint_dark_pt", GameId.NONOGRAM, zoomedPt.copy(darkMode = true))
+
+    /** One-hand mode (pinch zoom off): the Nonogram's hand drags one finger over the clue numbers, which stay bright. */
+    @Test fun zoomHintOneHandPt() = zoomHintShot("zoom_hint_onehand_pt", GameId.NONOGRAM, zoomedPt.copy(pinchZoom = false))
+
+    /** A game played by taps: one finger moves the board, so the hand has one finger and the text says so. */
+    @Test fun zoomHintOneFingerPt() = zoomHintShot("zoom_hint_one_finger_pt", GameId.KAKURO, zoomedPt)
 }

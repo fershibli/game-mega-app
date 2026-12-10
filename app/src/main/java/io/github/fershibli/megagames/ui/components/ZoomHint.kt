@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
@@ -50,8 +51,33 @@ const val ZOOM_HINT_MILLIS = 7_000L
 private const val SLIDE_MILLIS = 1_600
 private const val REST_MILLIS = 600L
 
+/** A hand and the column of its fingertip (the middle of the fingers), which is what lands on the path. */
+private class Hand(val art: PixelArt, val tipColumn: Float)
+
+/** One finger (the index), the way a board is moved where one finger is enough. */
+private val oneFinger = Hand(
+    pixelArt(
+        "o=2B2622 s=FFE3C2 d=E3B98F",
+        "..ooo........",
+        ".ossso.......",
+        ".ossso.......",
+        ".ossso.......",
+        ".ossso.......",
+        ".ossso.......",
+        "ooossssssssso",
+        "ossdsssdsssso",
+        "osssssssssso.",
+        ".ossssssssso.",
+        ".ossssssssso.",
+        "..osssssssso.",
+        "..ossssssso..",
+        "..ooooooooo..",
+    ),
+    tipColumn = 3.5f,
+)
+
 /** Two fingers (index and middle) held together, the way the board is moved. */
-private val hand: PixelArt = pixelArt(
+private val twoFingers = Hand(pixelArt(
     "o=2B2622 s=FFE3C2 d=E3B98F",
     "..ooo.ooo....",
     ".osssosssso..",
@@ -67,10 +93,12 @@ private val hand: PixelArt = pixelArt(
     "..osssssssso.",
     "..ossssssso..",
     "..ooooooooo..",
-)
+), tipColumn = 6.5f)
 
 /**
- * Dims the board and shows a small hand dragging two fingers across it, with a line saying so. It
+ * Dims the board and shows a small hand dragging across it, with a line saying so: two fingers, one
+ * finger, or (where the game itself reads one-finger drags) one finger on the clue numbers, which
+ * are left undimmed because they are what that finger grabs. It
  * is shown when the board opened zoomed in by itself, so the person knows the rest is one drag
  * away. A touch anywhere (or moving the board) puts it away, and so does the time running out; the
  * touch that puts it away does not reach the game.
@@ -119,12 +147,26 @@ internal fun BoxScope.ZoomHint(state: ZoomState) {
                 }
             },
     ) {
+        val kind = state.hintKind
         Canvas(Modifier.fillMaxSize()) {
-            drawRect(Color.Black.copy(alpha = 0.6f))
+            // Read here so the picture follows the board when it moves its corner into place.
+            state.offset
+            state.scale
+            val dim = Color.Black.copy(alpha = 0.6f)
+            val play = if (kind == HintKind.CLUES) state.playAreaInViewport() else null
+            // The play area is the part that stays dimmed, so what the finger grabs stays in view.
+            if (play != null) clipRect(play.left, play.top, play.right, play.bottom) { drawRect(dim) } else drawRect(dim)
             // The path runs from the lower right to the upper left: dragging that way brings the
             // right and the bottom of a zoomed-in board into view.
-            val from = Offset(size.width * 0.66f, size.height * 0.52f)
-            val to = Offset(size.width * 0.34f, size.height * 0.30f)
+            var from = Offset(size.width * 0.66f, size.height * 0.52f)
+            var to = Offset(size.width * 0.34f, size.height * 0.30f)
+            if (play != null && play.top > 40.dp.toPx()) {
+                // Along the clues above the grid, a little upwards (the corner moves the same way).
+                val y = play.top * 0.55f
+                from = Offset(size.width * 0.66f, y)
+                to = Offset(size.width * 0.34f, y - play.top * 0.15f)
+            }
+            val hand = if (kind == HintKind.TWO_FINGERS) twoFingers else oneFinger
             val px = 5.dp.toPx()
             val dot = px * 1.2f
             for (i in 0..6) {
@@ -134,12 +176,18 @@ internal fun BoxScope.ZoomHint(state: ZoomState) {
             val t = slide.value
             val at = from + (to - from) * t
             // Pixels land on whole squares, so the hand never blurs.
-            val left = (at.x / px).roundToInt() * px - hand.width * px / 2
+            val left = (at.x / px).roundToInt() * px - hand.tipColumn * px
             val top = (at.y / px).roundToInt() * px
-            hand.draw(this, left, top, px)
+            hand.art.draw(this, left, top, px)
         }
         StatusPill(
-            stringResource(R.string.zoom_hint),
+            stringResource(
+                when (kind) {
+                    HintKind.TWO_FINGERS -> R.string.zoom_hint
+                    HintKind.ONE_FINGER -> R.string.zoom_hint_one
+                    HintKind.CLUES -> R.string.zoom_hint_clues
+                },
+            ),
             Modifier
                 .align(Alignment.BottomCenter)
                 // Clear of the reset button in the corner.

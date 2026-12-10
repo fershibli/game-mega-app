@@ -11,7 +11,7 @@ Malen nach Zahlen. Die Zahlen neben jeder Zeile und über jeder Spalte geben die
 - Ziehe über eine Zeile oder Spalte, um mehrere Felder auf einmal zu malen (oder zu markieren).
 - Die Zahlen einer Reihe werden blass, wenn ihre bemalten Felder dazu passen.
 - **Rückgängig** nimmt die letzte Änderung zurück. **Tipp** korrigiert zuerst einen Fehler; sonst malt er ein Feld, das eine Reihe schon festlegt.
-- Mit zwei Fingern lassen sich die großen Gitter vergrößern. Stellst du die **Größe von Spielsteinen und Tasten** in den Einstellungen höher ein, öffnet sich das Spielfeld schon vergrößert, oben links, wo die Zahlen der Hinweise beginnen. Ziehe mit zwei Fingern, um den Rest zu sehen; die Taste **Zoom zurücksetzen** zeigt das ganze Spielfeld.
+- Mit zwei Fingern lassen sich die großen Gitter vergrößern. Stellst du die **Größe von Spielsteinen und Tasten** in den Einstellungen höher ein, öffnet sich das Spielfeld schon vergrößert, oben links, wo die Zahlen der Hinweise beginnen. Ziehe mit zwei Fingern oder mit einem Finger, der bei den Hinweiszahlen oder außerhalb des Gitters beginnt, um den Rest zu sehen (Ziehen auf dem Gitter malt wie immer); die Taste **Zoom zurücksetzen** zeigt das ganze Spielfeld.
 
 ## Stufen
 

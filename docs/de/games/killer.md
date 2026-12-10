@@ -9,7 +9,7 @@ Ein Sudoku ohne vorgegebene Zahlen. Wie üblich enthält jede Zeile, jede Spalte
 - Wie beim Sudoku: Tippe auf ein Feld, dann auf eine Zahl; **Notizen** für kleine Merkhilfen; **Rückgängig** zum Zurücknehmen.
 - Die Felder des gewählten Käfigs werden eingefärbt.
 - **Tipp** zeigt zuerst die Kombinationen, die die Summe des Käfigs des gewählten Felds ergeben; tippe noch einmal, um das Feld auszufüllen.
-- Mit zwei Fingern vergrößern. Stellst du die **Größe von Spielsteinen und Tasten** in den Einstellungen höher ein, öffnet sich das Spielfeld schon vergrößert, in der Mitte des Spielfelds. Ziehe mit zwei Fingern, um den Rest zu sehen; die Taste **Zoom zurücksetzen** zeigt das ganze Spielfeld.
+- Mit zwei Fingern vergrößern. Stellst du die **Größe von Spielsteinen und Tasten** in den Einstellungen höher ein, öffnet sich das Spielfeld schon vergrößert, in der Mitte des Spielfelds. Ziehe mit einem Finger, um den Rest zu sehen (ein Tippen spielt weiterhin); die Taste **Zoom zurücksetzen** zeigt das ganze Spielfeld.
 
 ## Stufen
 

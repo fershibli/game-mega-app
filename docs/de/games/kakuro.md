@@ -10,7 +10,7 @@ Ein Kreuzworträtsel aus Zahlen. Fülle jedes weiße Feld mit einer Ziffer von 1
 - **Notizen** macht aus den Zahlen kleine Merkhilfen im Feld.
 - Die Reihen durch das gewählte Feld werden eingefärbt und ihre Summen hervorgehoben.
 - **Tipp** zeigt zuerst die Ziffernkombinationen, die die Summen des gewählten Felds ergeben (→ waagerecht, ↓ senkrecht); tippe noch einmal, um das Feld auszufüllen.
-- **Rückgängig** nimmt die letzte Änderung zurück. Mit zwei Fingern vergrößern. Stellst du die **Größe von Spielsteinen und Tasten** in den Einstellungen höher ein, öffnet sich das Spielfeld schon vergrößert, oben links, wo die Zahlen der Hinweise beginnen. Ziehe mit zwei Fingern, um den Rest zu sehen; die Taste **Zoom zurücksetzen** zeigt das ganze Spielfeld.
+- **Rückgängig** nimmt die letzte Änderung zurück. Mit zwei Fingern vergrößern. Stellst du die **Größe von Spielsteinen und Tasten** in den Einstellungen höher ein, öffnet sich das Spielfeld schon vergrößert, oben links, wo die Zahlen der Hinweise beginnen. Ziehe mit einem Finger, um den Rest zu sehen (ein Tippen spielt weiterhin); die Taste **Zoom zurücksetzen** zeigt das ganze Spielfeld.
 
 ## Stufen
 

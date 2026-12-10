@@ -11,7 +11,7 @@ Paint by numbers. The numbers beside each row and above each column give the len
 - Drag along a row or a column to paint (or mark) several squares at once.
 - The numbers of a line turn pale when its painted squares match them.
 - **Undo** takes back the last change. **Hint** first corrects a mistake; otherwise it paints a square that one line already decides.
-- Pinch to zoom in on the bigger grids. With a bigger **Piece and button size** in Settings, the board opens already zoomed in, at its top left where the clue numbers begin. Drag with two fingers to see the rest; the **Reset zoom** button shows the whole board.
+- Pinch to zoom in on the bigger grids. With a bigger **Piece and button size** in Settings, the board opens already zoomed in, at its top left where the clue numbers begin. Drag with two fingers to see the rest, or with one finger starting on the clue numbers or outside the grid (a drag on the grid paints, as always); the **Reset zoom** button shows the whole board.
 
 ## Levels
 
