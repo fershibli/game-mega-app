@@ -59,13 +59,13 @@ object FarmUpgradeValues {
      */
     class Price(val first: Int, val growthPercent: Int, val stars: Int = 0)
 
-    val SOIL_PRICE = Price(first = 150, growthPercent = 90, stars = FarmProgress.SHEEP_STARS)
-    val BEDS_PRICE = Price(first = 300, growthPercent = 80, stars = FarmProgress.STRAWBERRY_STARS)
-    val PASTURE_PRICE = Price(first = 250, growthPercent = 80, stars = FarmProgress.SHEEP_STARS)
-    val PENS_PRICE = Price(first = 400, growthPercent = 80, stars = FarmProgress.STRAWBERRY_STARS)
-    val MILL_PRICE = Price(first = 400, growthPercent = 70)
-    val LAKE_PRICE = Price(first = 150, growthPercent = 9)
-    val NET_PRICE = Price(first = 900, growthPercent = 60)
+    val SOIL_PRICE = Price(first = 1_500, growthPercent = 150, stars = FarmProgress.SHEEP_STARS)
+    val BEDS_PRICE = Price(first = 3_000, growthPercent = 150, stars = FarmProgress.STRAWBERRY_STARS)
+    val PASTURE_PRICE = Price(first = 1_200, growthPercent = 150, stars = FarmProgress.SHEEP_STARS)
+    val PENS_PRICE = Price(first = 4_000, growthPercent = 150, stars = FarmProgress.STRAWBERRY_STARS)
+    val MILL_PRICE = Price(first = 5_000, growthPercent = 100)
+    val LAKE_PRICE = Price(first = 400, growthPercent = 9)
+    val NET_PRICE = Price(first = 20_000, growthPercent = 60)
 
     /** How many steps make one level of the scene's look (backlog item 27): every upgrade goes through the same [TIERS] levels. */
     const val TIERS = 4
@@ -134,14 +134,16 @@ private fun netSteps(): List<UpgradeKind> {
 }
 
 /**
- * A price made round: to 5 coins under a hundred, to 10 under five hundred, then to 50, and never
- * a number with "1000" in it (the app never shows that number).
+ * A price made round: to 5 coins under 100, to 10 under 500, to 50 under 5 000, to 100 under
+ * 50 000 and to 500 above, and never a number with "1000" in it (the app never shows that number).
  */
 fun roundPrice(raw: Double): Int {
     val step = when {
         raw < 100 -> 5
         raw < 500 -> 10
-        else -> 50
+        raw < 5_000 -> 50
+        raw < 50_000 -> 100
+        else -> 500
     }
     var price = maxOf(step, (raw / step).roundToInt() * step)
     while (price.toString().contains("1000")) price += step

@@ -295,7 +295,7 @@ class FarmUpgradesTest {
             }
         }
         assertEquals(1050, roundPrice(1000.0))
-        assertEquals(10050, roundPrice(10010.0))
+        assertEquals(10100, roundPrice(10010.0))
         assertEquals(15, roundPrice(14.0))
     }
 
@@ -353,5 +353,16 @@ class FarmUpgradesTest {
         val noLake = FarmRules.migrate(old.copy(lake = null), t0)
         assertEquals(FarmUpgrades(), noLake.upgrades)
         assertEquals(30, FarmRules.baitMinutes(FarmRules.build(noLake.copy(stars = 400), Building.LAKE, t0)))
+    }
+
+    /** Prints the table of prices for the backlog item and "Learn to play" (they are generated from the constants). */
+    @Test
+    fun printThePriceTable() {
+        println("| Upgrade | Steps | Stars | First price | Last price | All steps |")
+        UpgradeTrack.entries.forEach { track ->
+            val costs = track.steps.indices.map { track.cost(it) }
+            println("| ${track.key} | ${track.steps.size} | ${track.price.stars} | ${costs.first()} | ${costs.last()} | ${costs.sum()} |")
+        }
+        UpgradeTrack.entries.forEach { track -> println("${track.key}: " + track.steps.indices.joinToString(" ") { "${track.steps[it].name.lowercase()}=${track.cost(it)}" }) }
     }
 }
