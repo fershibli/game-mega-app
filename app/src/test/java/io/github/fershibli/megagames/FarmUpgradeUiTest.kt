@@ -1,0 +1,181 @@
+package io.github.fershibli.megagames
+
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assertContentDescriptionContains
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import io.github.fershibli.megagames.core.Difficulty
+import io.github.fershibli.megagames.core.GameHost
+import io.github.fershibli.megagames.core.GameId
+import io.github.fershibli.megagames.core.Settings
+import io.github.fershibli.megagames.core.WorldStore
+import io.github.fershibli.megagames.games.GameContent
+import io.github.fershibli.megagames.games.farm.Building
+import io.github.fershibli.megagames.games.farm.FARM_WORLD_KEY
+import io.github.fershibli.megagames.games.farm.FarmClock
+import io.github.fershibli.megagames.games.farm.FarmRules
+import io.github.fershibli.megagames.games.farm.FarmUpgrades
+import io.github.fershibli.megagames.games.farm.FarmWorld
+import io.github.fershibli.megagames.games.farm.Lake
+import io.github.fershibli.megagames.games.farm.LocalFarmClock
+import io.github.fershibli.megagames.games.farm.LocalFarmRandom
+import io.github.fershibli.megagames.games.farm.Mill
+import io.github.fershibli.megagames.games.farm.Plot
+import io.github.fershibli.megagames.games.farm.UpgradeTrack
+import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import kotlin.random.Random
+
+/** Buying the farm's upgrades (backlog item 26) like a person would: in the Build list, the mill's card and the fishing card. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "w400dp-h860dp-xhdpi")
+class FarmUpgradeUiTest {
+    @get:Rule val rule = createComposeRule()
+    private val app get() = RuntimeEnvironment.getApplication()
+    private val t = 1_800_000_000_000L
+    private val clock = FarmClock { t }
+
+    private fun seed(world: FarmWorld) = WorldStore(app).run {
+        save(FARM_WORLD_KEY, FarmWorld.serializer(), FarmRules.fillOrders(world.copy(version = FarmRules.SAVE_VERSION)))
+        flush()
+    }
+
+    private fun stored(): FarmWorld {
+        val store = WorldStore(app)
+        store.flush()
+        return store.load(FARM_WORLD_KEY, FarmWorld.serializer())!!
+    }
+
+    private fun show() {
+        rule.setContent {
+            CompositionLocalProvider(LocalFarmClock provides clock, LocalFarmRandom provides Random(5)) {
+                MegaGamesTheme(Settings()) { GameContent(GameId.FARM, GameHost(GameId.FARM, Difficulty.EASY, null, null) {}) }
+            }
+        }
+        rule.waitUntil(10_000) { rule.onAllNodes(hasTestTag("farm-plot-0")).fetchSemanticsNodes().isNotEmpty() }
+        rule.waitForIdle()
+    }
+
+    private fun openBuild() {
+        rule.onNodeWithTag("farm-build").performClick()
+        rule.waitForIdle()
+    }
+
+    @Test
+    fun buyingTheSoilInTheBuildListChargesCoinsAndMakesHarvestsBigger() {
+        val cost = UpgradeTrack.SOIL.cost(0)
+        seed(FarmWorld(coins = cost + 40, stars = UpgradeTrack.SOIL.price.stars, plots = listOf(Plot("carrot", t - 60 * 60_000L), Plot())))
+        show()
+        openBuild()
+        val row = rule.onNodeWithTag("farm-upgrade-soil").performScrollTo()
+        row.assertContentDescriptionContains("Richer soil", substring = true)
+        rule.onNodeWithTag("farm-upgrade-soil-next").assertTextEquals("Next: Each harvest: 3")
+        rule.onNodeWithTag("farm-upgrade-soil-status").assertTextEquals("Tap to upgrade")
+        // Upgrades not open yet (the mill's, a paddock that needs more stars) are not listed.
+        rule.onNodeWithTag("farm-upgrade-mill").assertDoesNotExist()
+        rule.onNodeWithTag("farm-upgrade-pens").assertDoesNotExist()
+        row.performClick()
+        rule.waitForIdle()
+        assertEquals(40, stored().coins)
+        assertEquals(1, stored().upgrades.soil)
+        rule.onNodeWithTag("farm-upgrade-soil-next").assertTextEquals("Next: Each harvest: 4")
+        // Now short of coins: the row says how many are missing and a tap does nothing.
+        rule.onNodeWithTag("farm-upgrade-soil-status").assertTextEquals("Coins missing: ${UpgradeTrack.SOIL.cost(1) - 40}")
+        rule.onNodeWithTag("farm-upgrade-soil").performClick()
+        rule.waitForIdle()
+        assertEquals(40, stored().coins)
+        rule.onNodeWithText("Close").performClick()
+        rule.waitForIdle()
+        // The ripe carrot now gives three.
+        rule.onNodeWithTag("farm-plot-0").performClick()
+        rule.waitForIdle()
+        assertEquals(3, stored().barn["carrot"])
+    }
+
+    @Test
+    fun theMillsCardSellsItsUpgradeAndThenGrindsTwoAtOnce() {
+        seed(FarmWorld(coins = UpgradeTrack.MILL.cost(0), stars = Building.MILL.stars, mill = Mill(), barn = mapOf("corn" to 4)))
+        show()
+        rule.onNodeWithTag("farm-mill").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-mill-at-once").assertDoesNotExist()
+        rule.onNodeWithTag("farm-upgrade-mill").performScrollTo().performClick()
+        rule.waitForIdle()
+        assertEquals(1, stored().upgrades.mill)
+        assertEquals(0, stored().coins)
+        rule.onNodeWithTag("farm-grind-cornmeal").performScrollTo().performClick()
+        rule.onNodeWithTag("farm-grind-cornmeal").performScrollTo().performClick()
+        rule.waitForIdle()
+        assertEquals(listOf(t, t), stored().mill!!.jobs.map { it.start })
+        rule.onNodeWithTag("farm-mill-at-once").performScrollTo().assertTextEquals("Grinding now: 2 of 2")
+    }
+
+    @Test
+    fun theFishingCardSellsTheLakesUpgradesAndTwoRodsFishOnTheirOwn() {
+        // One step short of the second rod (after six pairs of speed and tin).
+        val upgrades = FarmUpgrades(baitSpeed = 6, baitTin = 6)
+        val cost = FarmRules.nextStep(FarmWorld(upgrades = upgrades, lake = Lake()), UpgradeTrack.LAKE)!!.cost
+        seed(FarmWorld(coins = cost, stars = Building.LAKE.stars, lake = Lake(11, t), upgrades = upgrades))
+        show()
+        rule.onNodeWithTag("farm-lake").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-fishing-button").assertExists()
+        rule.onNodeWithTag("farm-upgrade-lake-next").performScrollTo().assertTextEquals("Next: Rods at once: 2")
+        rule.onNodeWithTag("farm-upgrade-lake").performClick()
+        rule.waitForIdle()
+        assertEquals(1, stored().upgrades.lines)
+        // Two rods, each with its own words and button.
+        rule.onNodeWithTag("farm-fishing-button").assertDoesNotExist()
+        rule.onNodeWithTag("farm-fishing-status-1").performScrollTo().assertTextEquals("Rod 2: Cast the rod and wait calmly for a bite.")
+        rule.onNodeWithTag("farm-fishing-button-0").performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-fishing-button-0").assertIsNotEnabled()
+        rule.onNodeWithTag("farm-fishing-button-1").performScrollTo().assertIsEnabled().performClick()
+        rule.waitForIdle()
+        assertEquals(9, FarmRules.baits(stored(), t))
+        // Closing before a bite gives both baits back.
+        rule.onNodeWithTag("farm-fishing-close").performClick()
+        rule.waitForIdle()
+        assertEquals(11, FarmRules.baits(stored(), t))
+    }
+
+    @Test
+    fun withFourRodsEachPictureIsItsOwnButton() {
+        seed(FarmWorld(coins = 0, stars = Building.LAKE.stars, lake = Lake(8, t), upgrades = FarmUpgrades(baitSpeed = 18, baitTin = 18, lines = 3)))
+        show()
+        rule.onNodeWithTag("farm-lake").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-fishing-button").assertDoesNotExist()
+        rule.onNodeWithTag("farm-fishing-button-0").assertDoesNotExist()
+        rule.onNodeWithTag("farm-fishing-line-3").performScrollTo().assertContentDescriptionContains("Rod 4", substring = true)
+        rule.onNodeWithTag("farm-fishing-line-3").performClick()
+        rule.waitForIdle()
+        assertEquals(7, FarmRules.baits(stored(), t))
+        rule.onNodeWithTag("farm-fishing-line-3").assertContentDescriptionContains("Waiting for a bite", substring = true)
+        rule.onNodeWithTag("farm-fishing-line-0").performClick()
+        rule.waitForIdle()
+        assertEquals(6, FarmRules.baits(stored(), t))
+    }
+
+    @Test
+    fun onceEverythingIsBuiltTheButtonSaysUpgrades() {
+        seed(FarmWorld(coins = 50, stars = Building.NET.stars, mill = Mill(), lake = Lake(5, t, net = t), plots = listOf(Plot("pumpkin", t))))
+        show()
+        rule.onNodeWithTag("farm-build").assertTextEquals("Upgrades")
+        openBuild()
+        rule.onNodeWithTag("farm-upgrade-net").performScrollTo().assertExists()
+    }
+}

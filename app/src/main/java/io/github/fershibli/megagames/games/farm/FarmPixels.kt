@@ -46,15 +46,17 @@ object FarmMap {
 
     /**
      * Cells of the beds, in the order they are bought: the first six make a 3 × 2 field, and the
-     * next ones stretch it to the right. Each bed keeps its cell forever.
+     * next ones stretch it to the right (the last six only with the field upgrades). Each bed keeps
+     * its cell forever.
      */
     val plots: List<Pair<Int, Int>> = listOf(
         0 to 3, 2 to 3, 4 to 3, 0 to 5, 2 to 5, 4 to 5,
         6 to 3, 6 to 5, 8 to 3, 8 to 5, 10 to 3, 10 to 5,
+        12 to 3, 12 to 5, 14 to 3, 14 to 5, 16 to 3, 16 to 5,
     )
 
-    /** Cells of the animals, in a row inside the paddock in front of the field. */
-    val pens: List<Pair<Int, Int>> = listOf(0 to 9, 2 to 9, 4 to 9, 6 to 9, 8 to 9, 10 to 9)
+    /** Cells of the animals, in a row inside the paddock in front of the field (the last three only with the paddock upgrades). */
+    val pens: List<Pair<Int, Int>> = listOf(0 to 9, 2 to 9, 4 to 9, 6 to 9, 8 to 9, 10 to 9, 12 to 9, 14 to 9, 16 to 9)
 
     /** The paddock (fenced) covers these rows. */
     val paddockRows = 8..10

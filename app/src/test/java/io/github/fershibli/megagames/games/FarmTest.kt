@@ -9,6 +9,7 @@ import io.github.fershibli.megagames.games.farm.Building
 import io.github.fershibli.megagames.games.farm.Crop
 import io.github.fershibli.megagames.games.farm.FarmMap
 import io.github.fershibli.megagames.games.farm.FarmProgress
+import io.github.fershibli.megagames.games.farm.FarmUpgrades
 import io.github.fershibli.megagames.games.farm.FarmRules
 import io.github.fershibli.megagames.games.farm.Pen
 import io.github.fershibli.megagames.games.farm.FarmWorld
@@ -583,14 +584,16 @@ class FarmTest {
     }
 
     @Test
-    fun eachCastUsesABaitAndOneComesBackEveryTenMinutesUpToFive() {
-        var w = withLake()
+    fun eachCastUsesABaitAndOneComesBackEveryTenMinutesUpToFiveOnALakeSpedUpToTenMinutes() {
+        // Ten minutes is the speed an old lake keeps (20 speed upgrades from 30 minutes); see FarmUpgradesTest for the others.
+        val tenMinutes = FarmUpgrades(baitSpeed = 20)
+        var w = withLake().copy(upgrades = tenMinutes)
         val random = FixedRandom(0, 0)
         repeat(FarmRules.BAITS) { w = FarmRules.cast(w, t0, random)!!.first }
         assertEquals(0, FarmRules.baits(w, t0))
         assertFalse(FarmRules.canCast(w, t0))
         assertNull(FarmRules.cast(w, t0, random))
-        assertEquals(FarmRules.BAIT_MINUTES * min, FarmRules.nextBaitMs(w, t0))
+        assertEquals(FarmRules.baitMinutes(w) * min, FarmRules.nextBaitMs(w, t0))
         assertEquals(3 * min, FarmRules.nextBaitMs(w, t0 + 7 * min))
         assertEquals(1, FarmRules.baits(w, t0 + 10 * min))
         assertEquals(2, FarmRules.baits(w, t0 + 25 * min))
@@ -603,7 +606,7 @@ class FarmTest {
         assertEquals(FarmRules.BAITS, FarmRules.baits(w, t0 + 7 * 24 * 60 * min))
         assertEquals(0L, FarmRules.nextBaitMs(w, t0 + 7 * 24 * 60 * min))
         // A full tin starts its clock at the cast.
-        val full = FarmRules.cast(withLake(), t0 + 90 * min, random)!!.first
+        val full = FarmRules.cast(withLake().copy(upgrades = tenMinutes), t0 + 90 * min, random)!!.first
         assertEquals(FarmRules.BAITS - 1, FarmRules.baits(full, t0 + 90 * min))
         assertEquals(FarmRules.BAITS, FarmRules.baits(full, t0 + 100 * min))
         // A bait given back (the card closed before a catch) goes back to the tin.
