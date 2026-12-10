@@ -134,23 +134,38 @@ class FarmSpecialOrderUiTest {
     }
 
     @Test
-    fun deliveringASpecialOrderPaysAndKeepsTheAnimals() {
+    fun theCardSaysDeliveringSellsTheAnimalsAndTheButtonSaysSell() {
+        seedOldFarm()
+        show()
+        openOrders()
+        rule.onAllNodesWithText("When you deliver, these animals go to the buyer.").assertCountEquals(2)
+        rule.onAllNodesWithText("They stay on the farm", substring = true).assertCountEquals(0)
+        rule.onNode(hasText("Sell") and hasAnyAncestor(hasTestTag("farm-special-0"))).assertExists()
+        rule.onNode(hasText("Deliver") and hasAnyAncestor(hasTestTag("farm-special-0"))).assertDoesNotExist()
+        // The usual orders keep their own button.
+        rule.onNode(hasText("Deliver") and hasAnyAncestor(hasTestTag("farm-order-0"))).assertExists()
+    }
+
+    @Test
+    fun deliveringASpecialOrderSellsTheAnimalsAndPays() {
         seedOldFarm()
         show()
         openOrders()
         val before = stored()
         val pay = before.specials[0].coins
+        assertEquals(3, before.pens.size)
         rule.onNodeWithTag("farm-deliver-special-0").assertIsEnabled().performClick()
         rule.waitForIdle()
         val after = stored()
         assertEquals(before.coins + pay, after.coins)
         assertEquals(before.stars + 1, after.stars)
-        assertEquals(before.pens, after.pens)
+        // The two hens left the farm; the cow stayed.
+        assertEquals(listOf("cow"), after.pens.map { it.animal })
         assertEquals(before.orders, after.orders)
         assertEquals(listOf("cow"), after.specials.map { it.animal })
-        rule.onNodeWithText("Your animals stay with you", substring = true).assertExists()
+        rule.onNodeWithText("The animals went to the buyer", substring = true).assertExists()
         rule.onNodeWithTag("farm-special-1").assertDoesNotExist()
-        // Opening the farm again does not bring the delivered order back.
+        // Opening the farm again does not bring the delivered order or the animals back.
         assertEquals(after, FarmRules.migrate(after, clock.now()))
     }
 

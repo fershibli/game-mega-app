@@ -1044,7 +1044,7 @@ private fun OrdersTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, cha
 /**
  * A special order for animals the farm already has (made when an old farm was brought up to date).
  * Its card has another colour and a label, so colour is never the only sign; there is no
- * "another order", and delivering it leaves the animals on the farm.
+ * "another order", and delivering it sells the animals it lists.
  */
 @Composable
 private fun SpecialOrderCard(
@@ -1075,7 +1075,7 @@ private fun SpecialOrderCard(
         Text(stringResource(R.string.farm_special_note), style = MaterialTheme.typography.bodyLarge, color = p.text)
         PricedText(stringResource(R.string.farm_order_reward_shown, price("+${order.coins}")), stringResource(R.string.farm_order_reward, order.coins), MaterialTheme.typography.titleMedium, p.text)
         BigButton(
-            stringResource(R.string.farm_deliver), { change { FarmRules.deliverSpecial(it, index, time()) }; say(delivered) },
+            stringResource(R.string.farm_special_sell), { change { FarmRules.deliverSpecial(it, index, time()) }; say(delivered) },
             Modifier.fillMaxWidth().testTag("farm-deliver-special-$index"), enabled = ok, compact = true,
         )
     }

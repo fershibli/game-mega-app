@@ -217,8 +217,8 @@ data class Order(val items: Map<String, Int>, val coins: Int)
 /**
  * A special order, made once when an old farm is brought up to date: it names [count] animals of
  * one kind the farm already had before it earned them under the new star table, with at least
- * [hearts] of affection. The farm already has them, so it can always be delivered; delivering it
- * pays [coins] and a star like any order, and the animals stay on the farm. It has no "another
+ * [hearts] of affection. Delivering it sells those animals to the buyer: they leave the farm
+ * (their pens are freed) and it pays [coins] and a star like any order. It has no "another
  * order" and does not count towards [FarmRules.ORDERS].
  */
 @Serializable
@@ -783,15 +783,34 @@ object FarmRules {
 
     // Special orders (from bringing an old farm up to date).
 
-    /** Whether the farm has the animals [order] names, with its hearts: always, since animals never leave and affection never drops. */
-    fun canDeliver(world: FarmWorld, order: SpecialOrder, now: Long): Boolean =
-        world.pens.count { it.kind == order.kind && affection(it, now) >= order.hearts } >= order.count
+    /** The pens [order] would sell: that kind with at least its hearts, the least fond first (the ones the person likes most stay), up to its count. */
+    private fun penIndicesToSell(world: FarmWorld, order: SpecialOrder, now: Long): List<Int> =
+        world.pens.indices.filter { world.pens[it].kind == order.kind && affection(world.pens[it], now) >= order.hearts }
+            .sortedBy { affection(world.pens[it], now) }.take(order.count)
 
-    /** Delivers the special order in [index]: its coins and a star, and the animals stay where they are. */
+    /**
+     * Whether the farm still has the animals [order] names, with its hearts. Animals only leave
+     * through this very order, so it holds; if it ever did not, the order waits instead of paying
+     * for animals that are not there.
+     */
+    fun canDeliver(world: FarmWorld, order: SpecialOrder, now: Long): Boolean =
+        penIndicesToSell(world, order, now).size >= order.count
+
+    /**
+     * Delivers the special order in [index]: it sells the animals it lists. Whatever they have
+     * ready goes to the barn first, their pens are freed, and then the coins and a star are paid.
+     * Nothing else changes.
+     */
     fun deliverSpecial(world: FarmWorld, index: Int, now: Long): FarmWorld {
         val order = world.specials.getOrNull(index) ?: return world
         if (!canDeliver(world, order, now)) return world
-        return world.copy(coins = world.coins + order.coins, stars = world.stars + 1, specials = world.specials.filterIndexed { i, _ -> i != index })
+        val sold = penIndicesToSell(world, order, now).toSet()
+        val collected = sold.fold(world) { w, i -> collect(w, i, now) }
+        return collected.copy(
+            coins = collected.coins + order.coins, stars = collected.stars + 1,
+            pens = collected.pens.filterIndexed { i, _ -> i !in sold },
+            specials = collected.specials.filterIndexed { i, _ -> i != index },
+        )
     }
 
     /** What a special order for [count] of [animal] pays: like an order for that many of its product. */

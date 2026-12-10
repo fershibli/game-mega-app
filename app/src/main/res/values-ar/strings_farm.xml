@@ -113,8 +113,9 @@
     <string name="farm_truck_button">الشاحنة وصندوق البريد، اضغط لرؤية الطلبات</string>
     <string name="farm_special_label">طلب خاص</string>
     <string name="farm_special_count">%1$s: %2$d</string>
-    <string name="farm_special_note">هذه الحيوانات لك بالفعل، وتبقى في المزرعة.</string>
-    <string name="farm_special_delivered">تم تسليم الطلب الخاص! حيواناتك تبقى معك. ‎+%1$d عملة ونجمة.</string>
+    <string name="farm_special_note">عند التسليم تذهب هذه الحيوانات إلى المشتري.</string>
+    <string name="farm_special_delivered">تم تسليم الطلب الخاص! ذهبت الحيوانات إلى المشتري. ‎+%1$d عملة ونجمة.</string>
+    <string name="farm_special_sell">بِع</string>
     <string name="farm_achievement_already">موجود في مزرعتك</string>
     <string name="farm_collect_all_shown">اجمع الكل (%1$s)</string>
     <string name="farm_collect_all_cost">اجمع الكل (%1$d عملة)</string>
