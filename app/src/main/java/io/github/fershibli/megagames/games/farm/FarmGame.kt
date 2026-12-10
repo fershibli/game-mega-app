@@ -1004,7 +1004,7 @@ private fun LakeDialog(w: FarmWorld, now: Long, p: Palette, change: ((FarmWorld)
     val minutesLeft = stringResource(R.string.farm_minutes_left)
     // The number keeps its unit on the same line, even at the largest text.
     fun left(ms: Long): String =
-        ((ms + 59_999L) / 60_000L).toInt().let { if (it <= 1) lessMinute else minutesLeft.format(it) }.replace(' ', ' ')
+        ((ms + 59_999L) / 60_000L).toInt().let { if (it <= 1) lessMinute else minutesLeft.format(it) }.replace(' ', ' ')
     val baits = FarmRules.baits(w, t)
     fun viewOf(i: Int): FishingView {
         val line = lines[i]
