@@ -143,6 +143,7 @@ private fun MahjongScreen(state: MutableState<MahjongState>, host: GameHost) {
     ) {
         val p = LocalPalette.current
         val measurer = rememberTextMeasurer()
+        val pieceScale = LocalSettings.current.pieceScale
         Canvas(
             Modifier
                 .fillMaxSize()
@@ -158,7 +159,7 @@ private fun MahjongScreen(state: MutableState<MahjongState>, host: GameHost) {
                 drawMahjongTile(
                     t.face, r.topLeft, r.size, g.depth, p, measurer,
                     selected = t.id == s.selected, hinted = t.id in hint,
-                    dimmed = dimBlocked && t.id !in free,
+                    dimmed = dimBlocked && t.id !in free, pieceScale = pieceScale,
                 )
             }
         }

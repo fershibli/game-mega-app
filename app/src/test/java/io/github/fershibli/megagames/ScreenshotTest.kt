@@ -1023,4 +1023,9 @@ class ScreenshotTest {
 
     @Test fun zoomHintPt() = zoomHintShot("zoom_hint_pt", GameId.NONOGRAM, zoomedPt)
     @Test fun zoomHintDarkPt() = zoomHintShot("zoom_hint_dark_pt", GameId.NONOGRAM, zoomedPt.copy(darkMode = true))
+
+    // Decision 17.6: the symbols fill more of the tile when the piece size is above 100 %.
+    @Test fun mahjongHardPt() = gameShot("game_mahjong_hard_pt", GameId.MAHJONG, Difficulty.HARD, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun mahjongBigSymbolsPt() = withoutHint("mahjong") { gameShot("game_mahjong_big_symbols_pt", GameId.MAHJONG, Difficulty.HARD, zoomedPt) }
+    @Test fun mahjongBigSymbolsDarkPt() = withoutHint("mahjong") { gameShot("game_mahjong_big_symbols_dark_pt", GameId.MAHJONG, Difficulty.HARD, zoomedPt.copy(darkMode = true)) }
 }

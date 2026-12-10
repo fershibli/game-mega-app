@@ -35,6 +35,32 @@ private val PIPS: List<List<Offset>> = listOf(
     listOf(Offset(0.2f, 0.18f), Offset(0.5f, 0.18f), Offset(0.8f, 0.18f), Offset(0.2f, 0.5f), Offset(0.5f, 0.5f), Offset(0.8f, 0.5f), Offset(0.2f, 0.82f), Offset(0.5f, 0.82f), Offset(0.8f, 0.82f)),
 )
 
+/** Share of the tile face taken by the symbol at the default piece size (and below). */
+const val MAHJONG_SYMBOL_FILL_BASE = 0.76f
+
+/**
+ * Largest share of the face the symbol may take (at the biggest piece size). The 0.07 margin per
+ * side still clears the inner bevel line (inset 0.06 plus half its stroke), so the frame stays visible.
+ */
+const val MAHJONG_SYMBOL_FILL_MAX = 0.86f
+
+/**
+ * Decision 17.6: share of the tile face (per axis) taken by the symbol. It is exactly
+ * [MAHJONG_SYMBOL_FILL_BASE] at a piece scale of 1.0 or less, and grows linearly up to
+ * [MAHJONG_SYMBOL_FILL_MAX] at the largest piece scale (1.6).
+ */
+fun mahjongSymbolFill(pieceScale: Float): Float {
+    val t = ((pieceScale - 1f) / (1.6f - 1f)).coerceIn(0f, 1f)
+    return MAHJONG_SYMBOL_FILL_BASE + (MAHJONG_SYMBOL_FILL_MAX - MAHJONG_SYMBOL_FILL_BASE) * t
+}
+
+/** The box in which the symbol of a tile is drawn: centred on the face, sized by [mahjongSymbolFill]. */
+fun mahjongSymbolRect(topLeft: Offset, size: Size, pieceScale: Float = 1f): Rect {
+    val fill = mahjongSymbolFill(pieceScale)
+    val margin = (1f - fill) / 2f
+    return Rect(topLeft + Offset(size.width * margin, size.height * margin), Size(size.width * fill, size.height * fill))
+}
+
 /**
  * A mahjong tile with real depth: a thick green/ivory body, a bevelled face and the picture.
  * A small Western index (1-9, E/S/W/N) in the corner helps players who do not read Chinese.
@@ -49,21 +75,27 @@ fun DrawScope.drawMahjongTile(
     selected: Boolean = false,
     dimmed: Boolean = false,
     hinted: Boolean = false,
+    pieceScale: Float = 1f,
 ) {
     val r = size.width * 0.14f
     raisedBlock(topLeft, size, p.tileFace, p.tileSide, p.tileSideDark, depth, r, outline = if (p.strongOutlines) Color.Black else null)
     // Inner bevel line.
     val inset = size.width * 0.06f
     drawRoundRect(Color.Black.copy(alpha = 0.08f), topLeft + Offset(inset, inset), Size(size.width - inset * 2, size.height - inset * 2), CornerRadius(r * 0.7f), style = Stroke(size.width * 0.02f))
-    val art = Rect(topLeft + Offset(size.width * 0.12f, size.height * 0.12f), Size(size.width * 0.76f, size.height * 0.76f))
-    drawMahjongFace(face, art, p, measurer)
+    val art = mahjongSymbolRect(topLeft, size, pieceScale)
+    drawMahjongFace(face, art, p, measurer, mahjongSymbolFill(pieceScale))
     if (selected) drawRoundRect(p.highlight.copy(alpha = 0.55f), topLeft, size, CornerRadius(r))
     if (hinted) drawRoundRect(p.hint, topLeft, size, CornerRadius(r), style = Stroke(size.width * 0.1f))
     if (selected) drawRoundRect(p.primary, topLeft, size, CornerRadius(r), style = Stroke(size.width * 0.08f))
     if (dimmed) drawRoundRect(Color.Black.copy(alpha = if (p.isDark) 0.38f else 0.24f), topLeft, size, CornerRadius(r))
 }
 
-fun DrawScope.drawMahjongFace(face: Int, art: Rect, p: Palette, measurer: TextMeasurer) {
+/**
+ * Draws the symbol of [face] inside [art]. [fill] is the share of the tile that [art] takes (see
+ * [mahjongSymbolFill]); it only decides where the small corner index sits: that label keeps the
+ * corner it has at the default size, so it never runs into the bevel line when the symbol grows.
+ */
+fun DrawScope.drawMahjongFace(face: Int, art: Rect, p: Palette, measurer: TextMeasurer, fill: Float = MAHJONG_SYMBOL_FILL_BASE) {
     val w = art.width
     val h = art.height
     fun at(o: Offset) = Offset(art.left + o.x * w, art.top + o.y * h)
@@ -81,7 +113,7 @@ fun DrawScope.drawMahjongFace(face: Int, art: Rect, p: Palette, measurer: TextMe
                 drawCircle(col, rad * 0.38f, c)
                 if (n == 1) drawCircle(INK_RED, rad * 0.16f, c)
             }
-            index(measurer, n.toString(), art, INK_BLUE)
+            index(measurer, n.toString(), art, INK_BLUE, fill)
         }
         face < 18 -> { // Bamboo
             val n = face - 8
@@ -107,18 +139,18 @@ fun DrawScope.drawMahjongFace(face: Int, art: Rect, p: Palette, measurer: TextMe
                     drawLine(col.darker(0.3f), c - Offset(0f, stickH * 0.4f), c + Offset(0f, stickH * 0.4f), stickW * 0.15f)
                 }
             }
-            index(measurer, n.toString(), art, INK_GREEN)
+            index(measurer, n.toString(), art, INK_GREEN, fill)
         }
         face < 27 -> { // Characters
             val n = face - 17
             text(measurer, CHINESE_NUMERALS[n - 1], at(Offset(0.5f, 0.3f)), INK_DARK, pxToSp(h * 0.36f))
             text(measurer, "萬", at(Offset(0.5f, 0.72f)), INK_RED, pxToSp(h * 0.38f))
-            index(measurer, n.toString(), art, INK_RED)
+            index(measurer, n.toString(), art, INK_RED, fill)
         }
         face < 31 -> { // Winds
             val k = face - 27
             text(measurer, WINDS[k], at(Offset(0.5f, 0.55f)), INK_DARK, pxToSp(h * 0.55f))
-            index(measurer, WIND_LETTERS[k], art, INK_DARK)
+            index(measurer, WIND_LETTERS[k], art, INK_DARK, fill)
         }
         face == 31 -> text(measurer, "中", art.center, INK_RED, pxToSp(h * 0.62f))
         face == 32 -> text(measurer, "發", art.center, INK_GREEN, pxToSp(h * 0.62f))
@@ -147,6 +179,11 @@ fun DrawScope.drawMahjongFace(face: Int, art: Rect, p: Palette, measurer: TextMe
     }
 }
 
-private fun DrawScope.index(measurer: TextMeasurer, label: String, art: Rect, color: Color) {
-    text(measurer, label, Offset(art.left + art.width * 0.02f, art.top + art.height * 0.02f), color.copy(alpha = 0.85f), pxToSp(art.height * 0.17f))
+private fun DrawScope.index(measurer: TextMeasurer, label: String, art: Rect, color: Color, fill: Float) {
+    // Corner and size of the index as at the default size (same centre, base fill): it stays a small aid.
+    val baseW = art.width * MAHJONG_SYMBOL_FILL_BASE / fill
+    val baseH = art.height * MAHJONG_SYMBOL_FILL_BASE / fill
+    val left = art.center.x - baseW / 2
+    val top = art.center.y - baseH / 2
+    text(measurer, label, Offset(left + baseW * 0.02f, top + baseH * 0.02f), color.copy(alpha = 0.85f), pxToSp(baseH * 0.17f))
 }

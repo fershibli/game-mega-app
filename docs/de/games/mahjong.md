@@ -15,3 +15,5 @@ Bei Leicht und Mittel sind Steine, die **nicht frei sind, abgedunkelt**. **Tipp*
 Jede Verteilung ist so aufgebaut, dass sie **immer lösbar** ist.
 
 Stellst du die **Größe von Spielsteinen und Tasten** in den Einstellungen höher ein, öffnet sich das Spielfeld schon vergrößert, in der Mitte des Spielfelds. Ziehe mit zwei Fingern, um den Rest zu sehen; die Taste **Zoom zurücksetzen** zeigt das ganze Spielfeld.
+
+Auch die Bilder auf den Steinen wachsen mit dieser Einstellung mit: Je größer sie ist, desto mehr von der Steinfläche füllt das Bild (bei 160 % bis zu 13 % mehr), und die Steine sind schon vor dem Zoomen besser zu lesen. Bei 100 % oder weniger sehen sie aus wie bisher.

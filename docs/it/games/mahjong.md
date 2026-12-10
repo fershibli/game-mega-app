@@ -15,3 +15,5 @@ Nei livelli Facile e Medio, le tessere **non libere appaiono sbiadite**. **Sugge
 Ogni partita è costruita in modo da **poter essere sempre risolta**.
 
 Con una **Dimensione di pezzi e pulsanti** maggiore nelle Impostazioni, il tabellone si apre già ingrandito, al centro del tabellone. Trascina con due dita per vedere il resto; il pulsante **Ripristina lo zoom** mostra tutto il tabellone.
+
+Anche i disegni sulle tessere crescono con questa impostazione: più è grande, più spazio della faccia della tessera occupa il disegno (fino al 13 % in più al 160 %), e le tessere si leggono meglio anche prima di ingrandire. Al 100 % o meno restano come prima.

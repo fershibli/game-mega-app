@@ -84,7 +84,7 @@ Ogni tabellone si può ingrandire.
 |---|---|
 | **Lingua** | English, Português, Español, Français, Italiano, Deutsch, Русский, 日本語, 中文, العربية, oppure **Come il telefono**. Cambia tutta l’app, comprese le parole dei cruciverba. |
 | **Dimensione del testo** | Dall’80 % al 160 % della dimensione normale. |
-| **Dimensione di pezzi e pulsanti** | Dall’80 % al 160 %. Ingrandisce tastierini numerici, tastiere, carte in mano e gli altri comandi. I tabelloni occupano sempre tutto lo schermo; per ingrandirli ancora usa lo zoom. Kakuro, Sudoku delle somme, Nonogramma e Mahjong si aprono già ingranditi con questa dimensione. |
+| **Dimensione di pezzi e pulsanti** | Dall’80 % al 160 %. Ingrandisce tastierini numerici, tastiere, carte in mano e gli altri comandi. I tabelloni occupano sempre tutto lo schermo; per ingrandirli ancora usa lo zoom. Kakuro, Sudoku delle somme, Nonogramma e Mahjong si aprono già ingranditi con questa dimensione. Nel Mahjong anche il disegno di ogni tessera cresce con questa dimensione. |
 | **Colori** | *Normale* (colori tenui, contrasto medio) · *Alto contrasto* (colori forti, bordi spessi) · *Adatto ai daltonici* (colori che restano distinguibili, con forme disegnate sui pezzi e carte in quattro colori). |
 | **Modalità scura** | Sfondo scuro. Ogni modalità di colore ha la sua versione scura. |
 | **Zoom con due dita** | Attiva o disattiva lo zoom e lo spostamento con due dita. |

@@ -84,7 +84,7 @@ Todos los tableros se pueden ampliar.
 |---|---|
 | **Idioma** | English, Português, Español, Français, Italiano, Deutsch, Русский, 日本語, 中文, العربية, o "El mismo del teléfono". Cambia toda la aplicación, también las palabras del crucigrama. |
 | **Tamaño del texto** | Del 80 % al 160 % del tamaño normal. |
-| **Tamaño de piezas y botones** | Del 80 % al 160 %. Agranda teclados numéricos, teclados de letras, las cartas de tu mano y otros controles. Los tableros siempre ocupan la pantalla; usa el zoom para agrandarlos más. Kakuro, Sudoku de sumas, Nonograma y Mahjong se abren ya ampliados con este tamaño. |
+| **Tamaño de piezas y botones** | Del 80 % al 160 %. Agranda teclados numéricos, teclados de letras, las cartas de tu mano y otros controles. Los tableros siempre ocupan la pantalla; usa el zoom para agrandarlos más. Kakuro, Sudoku de sumas, Nonograma y Mahjong se abren ya ampliados con este tamaño. En el Mahjong, el dibujo de cada ficha también crece con este tamaño. |
 | **Colores** | *Normal* (suave, contraste medio) · *Alto contraste* (colores fuertes, bordes gruesos) · *Para daltonismo* (colores que se siguen distinguiendo, con formas dibujadas en las piezas y baraja de cuatro colores). |
 | **Modo oscuro** | Fondo oscuro. Cada modo de color tiene su propia versión oscura. |
 | **Zoom con dos dedos** | Activa o desactiva el zoom y el desplazamiento con dos dedos. |
