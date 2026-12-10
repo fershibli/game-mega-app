@@ -101,38 +101,36 @@ object FarmMap {
     }
 
     /**
-     * Where the house and the barn stand, in map cells (fractions: they sit between cells). They
-     * are buttons: the house leads to the awards and the barn to the barn. The house is at the
-     * back of the lane; the barn stands to its left, above the beds' tallest crops, which leaves
-     * the right side of the house to the truck.
+     * Where the house and the barn stand, in map cells (fractions: they sit between cells), off the
+     * map on the meadow at the back. They are buttons: the house leads to the awards and the barn to
+     * the barn. Left to right along the back of the farm: the house, the truck's driveway, the barn,
+     * each a little lower than the one before.
      */
-    const val HOUSE_COL = 1.1f
-    const val HOUSE_ROW = -0.2f
-    const val BARN_COL = -3.2f
-    const val BARN_ROW = 0.2f
+    const val HOUSE_COL = -3.25f
+    const val HOUSE_ROW = 0.25f
+    const val BARN_COL = 4.6f
+    const val BARN_ROW = -1.6f
 
     /**
-     * The tile the pickup truck stands on, right of the house (towards the front of the scene,
-     * clear of the beds' tallest crops and of the buildings), facing the house, with the mailbox in
-     * front of it. The tile lies off the map, on a small gravel [driveway] of four tiles drawn under
-     * the truck, so the farm does not grow.
+     * The tile the pickup truck stands on, right of the house and between it and the barn (clear of
+     * the beds' tallest crops), facing the house, with the mailbox between the two. The tile lies off
+     * the map, on a small gravel [driveway] of four tiles drawn under the truck.
      */
-    const val TRUCK_COL = 3f
+    const val TRUCK_COL = 0f
     const val TRUCK_ROW = -2f
 
     /** The gravel tiles under the truck (a block of 2 × 2 tiles whose bottom tile is the truck's). */
-    val driveway: List<Pair<Int, Int>> = listOf(2 to -3, 3 to -3, 2 to -2, 3 to -2)
+    val driveway: List<Pair<Int, Int>> = listOf(-1 to -3, 0 to -3, -1 to -2, 0 to -2)
 
     fun houseFoot(grid: IsoGrid): Offset = grid.toScreen(HOUSE_COL + 0.5f, HOUSE_ROW + 0.5f)
     fun barnFoot(grid: IsoGrid): Offset = grid.toScreen(BARN_COL + 0.5f, BARN_ROW + 0.5f)
     fun truckFoot(grid: IsoGrid): Offset = grid.toScreen(TRUCK_COL + 0.5f, TRUCK_ROW + 0.5f)
 
-    /** Foot of the mailbox: just in front of the truck (below it on the screen), by its tail end. */
+    /** Foot of the mailbox: on the truck's nose side, between the truck and the house, at the roadside. */
     fun mailboxFoot(grid: IsoGrid): Offset {
         val px = farmPixel(grid)
-        val across = (FarmSprites.truck.width - FarmSprites.mailbox.width) / 2f - 1
-        val down = FarmSprites.mailbox.height + 1f
-        return truckFoot(grid) + Offset(across * px, down * px)
+        val across = (FarmSprites.truck.width + FarmSprites.mailbox.width) / 2f + 1
+        return truckFoot(grid) - Offset(across * px, 0f)
     }
 
     /** The picture of [art] standing at [foot], as [stand] draws it. */
@@ -160,10 +158,16 @@ object FarmMap {
     /** The lane at the back of the farm. */
     fun isLane(c: Int, r: Int) = r == 1
 
+    /**
+     * The fewest columns of the map: the beds need seven, and the rest is grass around the farm, so
+     * the house, the driveway and the barn fit side by side at the back with room to spare.
+     */
+    const val MIN_COLUMNS = 9
+
     /** Columns shown for a farm with [plots] beds and [pens] animals: the farm grows to the right. */
     fun columns(plots: Int, pens: Int): Int {
         val used = (this.plots.take(plots) + this.pens.take(pens)).maxOfOrNull { it.first } ?: 0
-        return maxOf(7, used + 2)
+        return maxOf(MIN_COLUMNS, used + 2)
     }
 
     /** Fraction of the drawing kept above the map for the buildings, the sky and its clouds. */
@@ -1232,14 +1236,14 @@ fun DrawScope.drawFarmScene(
     val things = ArrayList<Thing>()
     var heartAnchor: Offset? = null
     fun foot(col: Float, row: Float) = grid.toScreen(col + 0.5f, row + 0.5f)
-    things += Thing(1f) { stand(FarmSprites.house.forPalette(p), FarmMap.houseFoot(grid), px) }
-    things += Thing(4f) { stand(FarmSprites.barn.forPalette(p), FarmMap.barnFoot(grid), px) }
+    things += Thing(FarmMap.HOUSE_COL + FarmMap.HOUSE_ROW + 1f) { stand(FarmSprites.house.forPalette(p), FarmMap.houseFoot(grid), px) }
+    things += Thing(FarmMap.BARN_COL + FarmMap.BARN_ROW + 1f) { stand(FarmSprites.barn.forPalette(p), FarmMap.barnFoot(grid), px) }
     things += Thing(FarmMap.TRUCK_COL + FarmMap.TRUCK_ROW + 1f) {
         // The truck faces the house, on the left.
         stand(FarmSprites.truck.sharp(p), FarmMap.truckFoot(grid), px, flip = true)
     }
     things += Thing(FarmMap.TRUCK_COL + FarmMap.TRUCK_ROW + 1.1f) { stand(FarmSprites.mailbox.sharp(p), FarmMap.mailboxFoot(grid), px) }
-    val trees = listOf(0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }
+    val trees = listOf(3 to 0, 0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }
     for ((tc, tr) in trees) things += Thing(tc + tr + 0.1f) { stand(FarmSprites.tree.forPalette(p), foot(tc.toFloat(), tr.toFloat()), px) }
     val bushes = listOf(6 to 2, 3 to 2, 8 to 2, 11 to 2).filter { it.first < columns }
     for ((bc, br) in bushes) things += Thing(bc + br + 0.1f) { stand(FarmSprites.bush.forPalette(p), foot(bc.toFloat(), br.toFloat()), px) }

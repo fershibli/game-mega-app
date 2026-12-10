@@ -515,7 +515,7 @@ class FarmTest {
     @Test
     fun theMillStandsInAnEmptySpotWithoutGrowingTheFarmAndItsPictureTurns() {
         // The farm is as wide as before, whatever is built.
-        assertEquals(7, FarmMap.columns(FarmRules.START_PLOTS, 0))
+        assertEquals(FarmMap.MIN_COLUMNS, FarmMap.columns(FarmRules.START_PLOTS, 0))
         val grid = FarmMap.grid(800f, 1200f, FarmMap.columns(FarmRules.START_PLOTS, 0))
         val bounds = FarmMap.millBounds(grid)
         assertTrue("$bounds", bounds.left >= 0f)
@@ -782,10 +782,13 @@ class FarmTest {
                 val truck = FarmMap.truckBounds(grid)
                 val mailbox = FarmMap.mailboxBounds(grid)
                 val house = FarmMap.houseBounds(grid)
-                // On the screen, right of the house and close to it, level with or below it (towards the viewer), the mailbox in front of the truck.
-                for (r in listOf(truck, mailbox)) assertTrue("$r", r.left >= 0f && r.top >= 0f && r.right <= w && r.bottom <= h)
-                assertTrue("$truck $house", truck.left >= house.right && truck.left - house.right <= grid.tileW && truck.bottom >= house.bottom)
-                assertTrue("$mailbox $truck", mailbox.top >= truck.bottom && mailbox.top - truck.bottom <= 2 * px && mailbox.right <= truck.right)
+                // On the screen, left to right: the house, the mailbox, the truck, the barn, each one a little lower than the one before.
+                val barn = FarmMap.barnBounds(grid)
+                for (r in listOf(house, truck, mailbox, barn)) assertTrue("$r", r.left >= 0f && r.top >= 0f && r.right <= w && r.bottom <= h)
+                assertTrue("$house $mailbox", mailbox.left >= house.right && mailbox.left - house.right <= grid.tileW)
+                assertTrue("$mailbox $truck", truck.left >= mailbox.right && truck.left - mailbox.right <= 2 * px)
+                assertTrue("$truck $barn", barn.left >= truck.right && barn.left - truck.right <= grid.tileW)
+                assertTrue("$house $truck $barn", house.bottom <= truck.bottom && truck.bottom <= barn.bottom)
                 val scenery = mutableListOf(house, FarmMap.barnBounds(grid), FarmMap.millBounds(grid), FarmMap.lakeBounds(grid, columns))
                 // Every bed with its tallest crop and sparkle, every animal with its bubble, the trees and the bushes.
                 for ((c, r) in FarmMap.plots.take(plots)) {
@@ -796,7 +799,7 @@ class FarmTest {
                     val f = grid.center(c, r)
                     scenery += Rect(f.x - px * 8, f.y - px * 34, f.x + px * 8, f.y + px * 3)
                 }
-                for ((c, r) in listOf(0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }) {
+                for ((c, r) in listOf(3 to 0, 0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }) {
                     val f = grid.center(c, r)
                     scenery += Rect(f.x - px * 6, f.y - px * 12, f.x + px * 6, f.y)
                 }
@@ -804,6 +807,11 @@ class FarmTest {
                     val f = grid.center(c, r)
                     scenery += Rect(f.x - px * 4, f.y - px * 5, f.x + px * 4, f.y)
                 }
+                // The house and the barn too stay clear of the beds, the animals, the mill, the lake and the trees.
+                for (building in listOf(house, barn)) for (thing in scenery.drop(4)) {
+                    assertFalse("building $building over $thing ($plots beds, $pens animals, ${w}x$h)", building.overlaps(thing))
+                }
+                assertFalse(house.overlaps(FarmMap.millBounds(grid)) || house.overlaps(FarmMap.lakeBounds(grid, columns)) || barn.overlaps(FarmMap.millBounds(grid)) || barn.overlaps(FarmMap.lakeBounds(grid, columns)))
                 for (thing in scenery) {
                     assertFalse("truck $truck over $thing ($plots beds, $pens animals, ${w}x$h)", truck.overlaps(thing))
                     assertFalse("mailbox $mailbox over $thing ($plots beds, $pens animals, ${w}x$h)", mailbox.overlaps(thing))
