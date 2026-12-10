@@ -14,4 +14,4 @@ Bei Leicht und Mittel sind Steine, die **nicht frei sind, abgedunkelt**. **Tipp*
 
 Jede Verteilung ist so aufgebaut, dass sie **immer lösbar** ist.
 
-Stellst du die **Größe von Spielsteinen und Tasten** in den Einstellungen höher ein, öffnet sich das Spielfeld schon vergrößert, in der Mitte des Spielfelds. Ziehe mit zwei Fingern, um den Rest zu sehen; die Taste **Zoom zurücksetzen** zeigt das ganze Spielfeld.
+Stellst du die **Größe von Spielsteinen und Tasten** in den Einstellungen höher ein, öffnet sich das Spielfeld schon vergrößert, in der Mitte des Spielfelds. Ziehe mit einem Finger, um den Rest zu sehen (ein Tippen spielt weiterhin); die Taste **Zoom zurücksetzen** zeigt das ganze Spielfeld.

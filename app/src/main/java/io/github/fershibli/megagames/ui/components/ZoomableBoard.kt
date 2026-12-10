@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedback
@@ -68,6 +69,24 @@ enum class ZoomAnchor(internal val x: Float, internal val y: Float) {
     TOP_LEFT(0f, 0f),
 }
 
+/** Whether, and where, one finger moves a zoomed-in board. */
+enum class OneFingerPan {
+    /** Never: the game uses one-finger drags, and the board moves with two fingers. */
+    OFF,
+
+    /** Anywhere on the board: the game is played by taps only. */
+    ANYWHERE,
+
+    /**
+     * Only a drag that starts outside the game's play area (see [Modifier.zoomBoard]): the clue
+     * numbers or the margins. A drag that starts on the play area still belongs to the game.
+     */
+    OUTSIDE,
+}
+
+/** What the "drag to see the rest" hint says and shows. */
+enum class HintKind { TWO_FINGERS, ONE_FINGER, CLUES }
+
 /** Zoom/pan state of a game board. Offsets are in viewport pixels, scale is 1x..[MAX_SCALE]. */
 @Stable
 class ZoomState(
@@ -77,6 +96,10 @@ class ZoomState(
     private val anchor: ZoomAnchor = ZoomAnchor.CENTER,
     /** Whether to show the "drag to see the rest" hint when the zoom is applied by itself. */
     private val hint: Boolean = false,
+    /** How one finger moves the board once it is zoomed in. */
+    internal val onePan: OneFingerPan = OneFingerPan.OFF,
+    /** Which gesture the hint shows. */
+    internal val hintKind: HintKind = HintKind.TWO_FINGERS,
 ) {
     var scale by mutableFloatStateOf(1f)
         private set
@@ -98,6 +121,29 @@ class ZoomState(
 
     /** Where the board really is inside the viewport (see [Modifier.zoomBoard]). */
     internal var boardCoords: LayoutCoordinates? = null
+
+    /** The part of the board where drags are the game's own, in the board's pixels (see [Modifier.zoomBoard]). */
+    internal var playArea: ((IntSize) -> Rect)? = null
+
+    /** The play area, where it is on the viewport right now. */
+    internal fun playAreaInViewport(): Rect? {
+        val view = viewportCoords?.takeIf { it.isAttached } ?: return null
+        val board = boardCoords?.takeIf { it.isAttached } ?: return null
+        val area = playArea?.invoke(board.size) ?: return null
+        return Rect(view.localPositionOf(board, area.topLeft), view.localPositionOf(board, area.bottomRight))
+    }
+
+    /** Whether a touch that lands at [at] (viewport pixels) is one that moves the board with one finger. */
+    internal fun grips(pan: OneFingerPan, at: Offset): Boolean = when (pan) {
+        OneFingerPan.OFF -> false
+        OneFingerPan.ANYWHERE -> true
+        OneFingerPan.OUTSIDE -> {
+            val view = viewportCoords?.takeIf { it.isAttached }
+            val board = boardCoords?.takeIf { it.isAttached }
+            val area = board?.let { playArea?.invoke(it.size) }
+            if (view == null || board == null || area == null) false else !area.contains(board.localPositionOf(view, at))
+        }
+    }
 
     /** A board that opens at [ZoomAnchor.TOP_LEFT] still has to move its own corner to the viewport's. */
     internal var cornerPending by mutableStateOf(false)
@@ -175,18 +221,37 @@ class ZoomState(
  */
 /**
  * Marks the board inside a [ZoomableBoard]: a board that opens at [ZoomAnchor.TOP_LEFT] starts at its
- * own top-left corner, not at the corner of the empty space around it.
+ * own top-left corner, not at the corner of the empty space around it. With [playArea] (given the
+ * board's size, the part where the game reads drags), a state with [OneFingerPan.OUTSIDE] moves the
+ * board by a drag that starts anywhere else.
  */
-fun Modifier.zoomBoard(state: ZoomState): Modifier = onGloballyPositioned { state.boardCoords = it }
+fun Modifier.zoomBoard(state: ZoomState, playArea: ((IntSize) -> Rect)? = null): Modifier {
+    state.playArea = playArea
+    return onGloballyPositioned { state.boardCoords = it }
+}
 
 @Composable
-fun rememberZoomState(initial: Float = 1f, anchor: ZoomAnchor = ZoomAnchor.CENTER, hintKey: String? = null): ZoomState {
+fun rememberZoomState(
+    initial: Float = 1f,
+    anchor: ZoomAnchor = ZoomAnchor.CENTER,
+    hintKey: String? = null,
+    onePan: OneFingerPan = OneFingerPan.OFF,
+): ZoomState {
     val store = rememberChoiceStore()
-    // Two fingers move the view, so without them (one-hand mode) the hint would say something untrue.
     val pinch = LocalSettings.current.pinchZoom
+    // The hint shows the gesture that works: one finger where the game is played by taps, the
+    // clue numbers where one finger plays, two fingers otherwise (and nothing when none works).
+    val kind = when {
+        onePan == OneFingerPan.ANYWHERE -> HintKind.ONE_FINGER
+        onePan == OneFingerPan.OUTSIDE && !pinch -> HintKind.CLUES
+        else -> HintKind.TWO_FINGERS
+    }
+    val canMove = pinch || onePan != OneFingerPan.OFF
     return remember {
-        ZoomState(initial, anchor, hint = hintKey != null && pinch && store.zoomHintsShown(hintKey) < ZOOM_HINT_STARTS)
-            .also { it.hintKey = hintKey }
+        ZoomState(
+            initial, anchor, hint = hintKey != null && canMove && store.zoomHintsShown(hintKey) < ZOOM_HINT_STARTS,
+            onePan = onePan, hintKind = kind,
+        ).also { it.hintKey = hintKey }
     }
 }
 
@@ -202,8 +267,8 @@ fun rememberZoomState(initial: Float = 1f, anchor: ZoomAnchor = ZoomAnchor.CENTE
  * Single-finger taps and drags always reach the game underneath, so the games themselves never
  * need to know about zoom. Coordinates inside [content] are already transformed.
  *
- * With [panWithOneFinger] (off by default, because most games drag pieces or cards with one
- * finger), a zoomed-in board is also moved by dragging one finger: once the finger travels more
+ * With [panWithOneFinger] or the state's [OneFingerPan] (off by default, because most games drag
+ * pieces or cards with one finger), a zoomed-in board is also moved by dragging one finger: once the finger travels more
  * than the touch slop the drag belongs to the board and the game never sees it, so it can't
  * also count as a tap. A touch that stays within the slop is still a tap, and at normal size
  * nothing changes.
@@ -221,14 +286,15 @@ fun ZoomableBoard(
     val twoFinger = settings.pinchZoom
     val oneHand = settings.oneHand
     val oneHandMode = settings.oneHandZoom
+    val pan = if (panWithOneFinger) OneFingerPan.ANYWHERE else state.onePan
     Box(
         modifier
             .clipToBounds()
             .testTag("zoom-board")
             .onSizeChanged { state.viewport = it }
             .onGloballyPositioned { state.viewportCoords = it }
-            .pointerInput(twoFinger, oneHand, oneHandMode, panWithOneFinger) {
-                zoomGestures(state, twoFinger, oneHand, oneHandMode, panWithOneFinger, haptics)
+            .pointerInput(twoFinger, oneHand, oneHandMode, pan) {
+                zoomGestures(state, twoFinger, oneHand, oneHandMode, pan, haptics)
             },
     ) {
         // Boards are drawn and touched in left-to-right coordinates, even when the screens read
@@ -287,7 +353,7 @@ private suspend fun PointerInputScope.zoomGestures(
     twoFinger: Boolean,
     oneHand: Boolean,
     oneHandMode: OneHandZoom,
-    panWithOneFinger: Boolean,
+    pan: OneFingerPan,
     haptics: HapticFeedback,
 ) {
     var lastTapUp = 0L
@@ -329,6 +395,8 @@ private suspend fun PointerInputScope.zoomGestures(
             return@awaitEachGesture
         }
 
+        // Whether this touch began where one finger moves the board (decided once, where it began).
+        val gripped = pan != OneFingerPan.OFF && state.grips(pan, down.position)
         var mode = Mode.NONE
         var moved = false
         var panning = false
@@ -417,7 +485,7 @@ private suspend fun PointerInputScope.zoomGestures(
             }
             val first = pressed.first()
             val own = pressed.firstOrNull { it.id == down.id }
-            if (panWithOneFinger && own != null && state.isZoomed && down.id !in ignored && fingers.size == 1) {
+            if (gripped && own != null && state.isZoomed && down.id !in ignored && fingers.size == 1) {
                 // One finger on a zoomed-in board: past the slop, the drag moves the view and the
                 // game underneath never sees it (so it can't end as a tap).
                 if (!panning && (own.position - down.position).getDistance() > slop) {

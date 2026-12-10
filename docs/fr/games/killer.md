@@ -9,7 +9,7 @@ Un sudoku sans aucun chiffre donné. Comme d’habitude, chaque ligne, colonne e
 - Comme au Sudoku : touchez une case, puis un chiffre ; **Notes** pour de petits pense-bêtes ; **Annuler** pour revenir en arrière.
 - Les cases de la zone choisie sont teintées.
 - **Indice** montre d’abord les combinaisons qui donnent la somme de la zone de la case choisie ; touchez-le encore pour remplir la case.
-- Pincez pour zoomer. Quand la **Taille des pièces et des boutons** est plus grande dans les Réglages, le plateau s’ouvre déjà agrandi, au centre du plateau. Faites glisser deux doigts pour voir le reste ; le bouton **Revenir à la taille normale** montre tout le plateau.
+- Pincez pour zoomer. Quand la **Taille des pièces et des boutons** est plus grande dans les Réglages, le plateau s’ouvre déjà agrandi, au centre du plateau. Faites glisser un doigt pour voir le reste (un simple toucher joue toujours) ; le bouton **Revenir à la taille normale** montre tout le plateau.
 
 ## Niveaux
 

@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -30,6 +31,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import io.github.fershibli.megagames.R
 import io.github.fershibli.megagames.core.Difficulty
@@ -47,6 +49,7 @@ import io.github.fershibli.megagames.ui.components.ButtonStyle
 import io.github.fershibli.megagames.ui.components.GameLayout
 import io.github.fershibli.megagames.ui.components.LoadGame
 import io.github.fershibli.megagames.ui.components.StatusPill
+import io.github.fershibli.megagames.ui.components.OneFingerPan
 import io.github.fershibli.megagames.ui.components.ZoomAnchor
 import io.github.fershibli.megagames.ui.components.rememberZoomState
 import io.github.fershibli.megagames.ui.components.zoomBoard
@@ -175,7 +178,7 @@ private fun NonogramScreen(state: MutableState<NonogramState>, host: GameHost) {
         update(now.copy(marks = marks, hintsUsed = now.hintsUsed + 1))
     }
 
-    val zoom = rememberZoomState(LocalSettings.current.pieceScale, ZoomAnchor.TOP_LEFT, hintKey = "nonogram")
+    val zoom = rememberZoomState(LocalSettings.current.pieceScale, ZoomAnchor.TOP_LEFT, hintKey = "nonogram", onePan = OneFingerPan.OUTSIDE)
     GameLayout(
         zoom = zoom,
         status = {
@@ -206,10 +209,21 @@ private fun NonogramScreen(state: MutableState<NonogramState>, host: GameHost) {
             val cell = minOf(maxWidth / across, maxHeight / down)
             NonogramBoard(
                 s, rows, columns, clueCols, clueRows, showErrors, callbacks,
-                Modifier.zoomBoard(zoom).size(cell * across, cell * down).testTag("nonogram-board"),
+                Modifier.zoomBoard(zoom, playArea = { size -> playArea(size, s.width, s.height, clueCols, clueRows) }).size(cell * across, cell * down).testTag("nonogram-board"),
             )
         }
     }
+}
+
+/**
+ * The squares of the grid, in the board's pixels: the only part where a drag paints. A drag that
+ * starts on the clue numbers or around the board moves the zoomed-in board instead.
+ */
+private fun playArea(size: IntSize, width: Int, height: Int, clueCols: Int, clueRows: Int): Rect {
+    val cell = size.width / (width + clueCols * CLUE_SHARE)
+    val left = clueCols * CLUE_SHARE * cell
+    val top = clueRows * CLUE_SHARE * cell
+    return Rect(left, top, left + width * cell, top + height * cell)
 }
 
 /** What the player does on the grid; see [NonogramBoard]. */

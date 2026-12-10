@@ -87,8 +87,9 @@ Todo tabuleiro pode ser ampliado.
 
 - **Zoom com pinça** (ligado de fábrica): coloque dois dedos no tabuleiro e afaste-os para ampliar; aproxime-os para diminuir. Arraste com dois dedos para mover o tabuleiro ampliado. Um dedo sempre joga normalmente.
 - Enquanto estiver ampliado, aparece no canto de baixo um botão (quatro cantinhos) para **voltar ao tamanho normal**.
-- Alguns jogos abrem **já ampliados** quando o **Tamanho das peças e botões** passa de 100 % (Kakuro, Sudoku de somas, Nonograma e Mahjong), cada um olhando para o lugar onde é melhor começar. Nas três primeiras vezes em que cada um abre assim (com o zoom com pinça ligado), a tela escurece por alguns segundos e uma mãozinha mostra como arrastar com dois dedos; toque na tela para tirar o aviso.
-- No **modo uma mão** não é preciso usar dois dedos — veja abaixo.
+- **Um dedo também move.** No Kakuro, no Sudoku de somas e no Mahjong, que se jogam só com toques, arraste um dedo para mover o tabuleiro ampliado; um toque continua jogando. No Nonograma, em que arrastar pinta os quadrados, arraste um dedo começando pelos números das pistas ou fora da grade para mover o tabuleiro; arrastar sobre a grade continua pintando.
+- Alguns jogos abrem **já ampliados** quando o **Tamanho das peças e botões** passa de 100 % (Kakuro, Sudoku de somas, Nonograma e Mahjong), cada um olhando para o lugar onde é melhor começar. Nas três primeiras vezes em que cada um abre assim, a tela escurece por alguns segundos e uma mãozinha mostra como mover o tabuleiro, com um dedo (Kakuro, Sudoku de somas e Mahjong) ou com dois dedos (Nonograma); com o zoom com pinça desligado, a mãozinha do Nonograma arrasta um dedo pelos números das pistas. Toque na tela para tirar o aviso.
+- No **modo uma mão** não é preciso usar dois dedos — veja abaixo; o aviso também aparece nele, com um dedo.
 
 ## Configurações
 

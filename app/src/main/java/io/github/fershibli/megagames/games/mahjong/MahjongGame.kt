@@ -17,6 +17,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.rememberTextMeasurer
 import io.github.fershibli.megagames.R
@@ -32,6 +33,7 @@ import io.github.fershibli.megagames.ui.components.ButtonStyle
 import io.github.fershibli.megagames.ui.components.GameLayout
 import io.github.fershibli.megagames.ui.components.LoadGame
 import io.github.fershibli.megagames.ui.components.StatusPill
+import io.github.fershibli.megagames.ui.components.OneFingerPan
 import io.github.fershibli.megagames.ui.components.ZoomAnchor
 import io.github.fershibli.megagames.ui.components.rememberZoomState
 import io.github.fershibli.megagames.ui.theme.LocalPalette
@@ -123,7 +125,7 @@ private fun MahjongScreen(state: MutableState<MahjongState>, host: GameHost) {
         // The layout always fits the screen, so a bigger piece size starts the board zoomed in.
         // Its tiles pile up around the middle, so it looks at the center; the reset button or a
         // pinch shows the whole layout again.
-        zoom = rememberZoomState(LocalSettings.current.pieceScale, ZoomAnchor.CENTER, hintKey = "mahjong"),
+        zoom = rememberZoomState(LocalSettings.current.pieceScale, ZoomAnchor.CENTER, hintKey = "mahjong", onePan = OneFingerPan.ANYWHERE),
         status = {
             val text = if (pairs.isEmpty() && s.tiles.isNotEmpty()) stringResource(R.string.mahjong_stuck)
             else stringResource(R.string.mahjong_status, s.tiles.size, pairs.size)
@@ -146,6 +148,7 @@ private fun MahjongScreen(state: MutableState<MahjongState>, host: GameHost) {
         Canvas(
             Modifier
                 .fillMaxSize()
+                .testTag("mahjong-board")
                 .pointerInput(s) {
                     detectTapGestures { pos -> tap(MahjongGeometry(s.tiles, initialTiles, size.width.toFloat(), size.height.toFloat()).hit(pos)) }
                 },

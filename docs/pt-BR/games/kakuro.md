@@ -10,7 +10,7 @@ Uma palavra cruzada de números. Preencha cada quadrado branco com um algarismo 
 - **Notas** transforma os números em pequenos lembretes dentro do quadrado.
 - As sequências do quadrado escolhido ficam coloridas e as somas delas, destacadas.
 - **Dica** primeiro mostra as combinações de algarismos que formam as somas do quadrado escolhido (→ horizontal, ↓ vertical); toque de novo para preencher o quadrado.
-- **Desfazer** volta a última mudança. Use o gesto de pinça para ampliar. Com um **Tamanho das peças e botões** maior nas Configurações, o tabuleiro já abre ampliado, no canto superior esquerdo, onde começam os números das pistas. Arraste com dois dedos para ver o resto; o botão **Voltar ao tamanho normal** mostra o tabuleiro inteiro.
+- **Desfazer** volta a última mudança. Use o gesto de pinça para ampliar. Com um **Tamanho das peças e botões** maior nas Configurações, o tabuleiro já abre ampliado, no canto superior esquerdo, onde começam os números das pistas. Arraste com um dedo para ver o resto (um toque continua jogando); o botão **Voltar ao tamanho normal** mostra o tabuleiro inteiro.
 
 ## Níveis
 

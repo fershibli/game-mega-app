@@ -87,8 +87,9 @@ Every game board can be enlarged.
 
 - **Pinch to zoom** (on by default): put two fingers on the board and spread them apart to enlarge, pinch to shrink. Move the enlarged board with two fingers. One finger always plays normally.
 - A **reset** button (four corners) appears in the lower corner while zoomed; tap it to go back to the normal size.
-- Some games open **already zoomed in** when **Piece and button size** is above 100 % (Kakuro, Killer sudoku, Nonogram and Mahjong), each looking at the place where it is best to start. The first three times each of them opens like that (with pinch to zoom on), the screen dims for a few seconds and a little hand shows how to drag with two fingers; touch the screen to put it away.
-- In **one-hand mode** two fingers are not needed, see below.
+- **One finger can move it too.** In Kakuro, Killer sudoku and Mahjong, which are played by taps, drag one finger to move the zoomed-in board; a tap still plays. In the Nonogram, where dragging paints squares, drag one finger starting on the clue numbers or outside the grid to move the board; a drag on the grid still paints.
+- Some games open **already zoomed in** when **Piece and button size** is above 100 % (Kakuro, Killer sudoku, Nonogram and Mahjong), each looking at the place where it is best to start. The first three times each of them opens like that, the screen dims for a few seconds and a little hand shows how to move the board, with one finger (Kakuro, Killer sudoku and Mahjong) or with two fingers (Nonogram); with pinch to zoom off, the Nonogram's hand drags one finger over the clue numbers. Touch the screen to put it away.
+- In **one-hand mode** two fingers are not needed, see below; the hint appears there too, with one finger.
 
 ## Settings
 

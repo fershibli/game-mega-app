@@ -10,7 +10,7 @@ Un cruciverba di numeri. Riempi ogni quadrato bianco con una cifra da 1 a 9. Ogn
 - **Note** trasforma i numeri in piccoli promemoria dentro il quadrato.
 - Le sequenze del quadrato scelto si colorano e le loro somme vengono evidenziate.
 - **Suggerimento** prima mostra le combinazioni di cifre che danno le somme del quadrato scelto (→ orizzontale, ↓ verticale); toccalo di nuovo per riempire il quadrato.
-- **Annulla mossa** toglie l’ultima modifica. Allarga con due dita per ingrandire. Con una **Dimensione di pezzi e pulsanti** maggiore nelle Impostazioni, il tabellone si apre già ingrandito, nell’angolo in alto a sinistra, dove iniziano i numeri degli indizi. Trascina con due dita per vedere il resto; il pulsante **Ripristina lo zoom** mostra tutto il tabellone.
+- **Annulla mossa** toglie l’ultima modifica. Allarga con due dita per ingrandire. Con una **Dimensione di pezzi e pulsanti** maggiore nelle Impostazioni, il tabellone si apre già ingrandito, nell’angolo in alto a sinistra, dove iniziano i numeri degli indizi. Trascina con un dito per vedere il resto (un tocco continua a giocare); il pulsante **Ripristina lo zoom** mostra tutto il tabellone.
 
 ## Livelli
 

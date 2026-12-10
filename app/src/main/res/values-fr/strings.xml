@@ -14,6 +14,8 @@
     <string name="increase">Augmenter</string>
     <string name="zoom_reset">Revenir à la taille normale</string>
     <string name="zoom_hint">Faites glisser deux doigts pour voir le reste du plateau</string>
+    <string name="zoom_hint_one">Faites glisser pour voir le reste du plateau</string>
+    <string name="zoom_hint_clues">Faites glisser les nombres pour voir le reste du plateau</string>
 
     <string name="difficulty_easy">Facile</string>
     <string name="difficulty_medium">Moyen</string>

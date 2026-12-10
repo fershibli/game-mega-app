@@ -14,4 +14,4 @@ On Easy and Medium, tiles that are **not free are dimmed**. **Hint** outlines a 
 
 Every deal is built so that it **can always be solved**.
 
-With a bigger **Piece and button size** in Settings, the board opens already zoomed in, on the middle of the board. Drag with two fingers to see the rest; the **Reset zoom** button shows the whole board.
+With a bigger **Piece and button size** in Settings, the board opens already zoomed in, on the middle of the board. Drag with one finger to see the rest (a tap still plays); the **Reset zoom** button shows the whole board.

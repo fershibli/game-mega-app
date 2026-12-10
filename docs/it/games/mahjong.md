@@ -14,4 +14,4 @@ Nei livelli Facile e Medio, le tessere **non libere appaiono sbiadite**. **Sugge
 
 Ogni partita è costruita in modo da **poter essere sempre risolta**.
 
-Con una **Dimensione di pezzi e pulsanti** maggiore nelle Impostazioni, il tabellone si apre già ingrandito, al centro del tabellone. Trascina con due dita per vedere il resto; il pulsante **Ripristina lo zoom** mostra tutto il tabellone.
+Con una **Dimensione di pezzi e pulsanti** maggiore nelle Impostazioni, il tabellone si apre già ingrandito, al centro del tabellone. Trascina con un dito per vedere il resto (un tocco continua a giocare); il pulsante **Ripristina lo zoom** mostra tutto il tabellone.
