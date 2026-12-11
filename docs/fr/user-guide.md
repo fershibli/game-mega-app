@@ -85,7 +85,7 @@ Tous les plateaux peuvent être agrandis.
 |---|---|
 | **Langue** | English, Português, Español, Français, Italiano, Deutsch, Русский, 日本語, 中文, العربية, ou « Comme le téléphone ». Change toute l’application, y compris les mots croisés. |
 | **Taille du texte** | De 80 % à 160 % de la taille normale. |
-| **Taille des pièces et des boutons** | De 80 % à 160 %. Agrandit pavés numériques, claviers, cartes en main et autres commandes. Les plateaux occupent toujours l’écran ; utilisez le zoom pour les agrandir davantage. Kakuro, Sudoku des sommes, Nonogramme et Mahjong s’ouvrent déjà agrandis avec cette taille. |
+| **Taille des pièces et des boutons** | De 80 % à 160 %. Agrandit pavés numériques, claviers, cartes en main et autres commandes. Les plateaux occupent toujours l’écran ; utilisez le zoom pour les agrandir davantage. Kakuro, Sudoku des sommes, Nonogramme et Mahjong s’ouvrent déjà agrandis avec cette taille. Au Mahjong, le dessin de chaque tuile grandit aussi avec cette taille. |
 | **Couleurs** | *Normal* (doux, contraste moyen) · *Contraste élevé* (couleurs vives, contours épais) · *Adapté au daltonisme* (couleurs qui restent distinctes, formes dessinées sur les pièces, jeu de cartes à quatre couleurs). |
 | **Mode sombre** | Fond sombre. Chaque mode de couleur a sa propre version sombre. |
 | **Zoom à deux doigts** | Active ou désactive le zoom et le déplacement à deux doigts. |

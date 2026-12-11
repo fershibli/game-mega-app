@@ -97,7 +97,7 @@ Todo tabuleiro pode ser ampliado.
 |---|---|
 | **Idioma** | English, Português, Español, Français, Italiano, Deutsch, Русский, 日本語, 中文, العربية, ou "Igual ao do celular". Muda o app inteiro, inclusive as palavras cruzadas. |
 | **Tamanho do texto** | De 80 % a 160 % do tamanho normal. |
-| **Tamanho das peças e botões** | De 80 % a 160 %. Aumenta teclados numéricos, teclados de letras, as cartas da sua mão e outros controles. Os tabuleiros sempre ocupam a tela; use o zoom para ampliá-los mais. Kakuro, Sudoku de somas, Nonograma e Mahjong já abrem ampliados nesse tamanho. |
+| **Tamanho das peças e botões** | De 80 % a 160 %. Aumenta teclados numéricos, teclados de letras, as cartas da sua mão e outros controles. Os tabuleiros sempre ocupam a tela; use o zoom para ampliá-los mais. Kakuro, Sudoku de somas, Nonograma e Mahjong já abrem ampliados nesse tamanho. No Mahjong, o desenho de cada peça também cresce com esse tamanho. |
 | **Cores** | *Normal* (suave, contraste médio) · *Alto contraste* (cores fortes, contornos grossos) · *Para daltônicos* (cores que continuam diferentes, com formas desenhadas nas peças e baralho de quatro cores). |
 | **Modo escuro** | Fundo escuro. Cada modo de cor tem sua própria versão escura. |
 | **Zoom com pinça** | Liga ou desliga o zoom e o movimento com dois dedos. |

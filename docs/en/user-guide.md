@@ -97,7 +97,7 @@ Every game board can be enlarged.
 |---|---|
 | **Language** | English, Português, Español, Français, Italiano, Deutsch, Русский, 日本語, 中文, العربية, or "Same as the phone". Changes the whole app, including the crossword words. |
 | **Text size** | 80 % to 160 % of the normal size. |
-| **Piece and button size** | 80 % to 160 %. Enlarges number pads, keyboards, cards in your hand and other controls. Boards always fill the screen; use zoom to enlarge them further. Kakuro, Killer sudoku, Nonogram and Mahjong open already zoomed in at this size. |
+| **Piece and button size** | 80 % to 160 %. Enlarges number pads, keyboards, cards in your hand and other controls. Boards always fill the screen; use zoom to enlarge them further. Kakuro, Killer sudoku, Nonogram and Mahjong open already zoomed in at this size. In Mahjong the picture on each tile also grows with this size. |
 | **Colors** | *Normal* (soft, medium contrast) · *High contrast* (strong colors, thick outlines) · *Color blind friendly* (colors that stay distinct, with shapes drawn on pieces and a four-color card deck). |
 | **Dark mode** | Dark background. Each color mode has its own dark version. |
 | **Pinch to zoom** | Turns two-finger zoom and two-finger panning on or off. |
