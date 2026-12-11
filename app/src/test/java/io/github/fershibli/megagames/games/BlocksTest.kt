@@ -269,6 +269,36 @@ class BlocksTest {
     }
 
     @Test
+    fun thePlusIsRareOnVeryHardAndNeverComesWithTheCrossOrAnotherPlus() {
+        // On Very hard the plus is among the rarest pieces.
+        val weights = Blocks.weights(Difficulty.VERY_HARD, Blocks.GROUPS.size)
+        assertEquals(weights.min(), weights[Blocks.PLUS])
+        var pluses = 0
+        var withCross = 0
+        for (d in Difficulty.entries) for (round in listOf(9, 14, 19, 29, 49, 99, null)) for (seed in 1L..300L) {
+            val tray = dealAt(d, seed, round).tray.filterNotNull().map { it.shape }
+            if (Blocks.PLUS in tray) pluses++
+            assertTrue("$d, round $round, seed $seed: $tray", tray.count { it == Blocks.PLUS } <= 1)
+            if (Blocks.CROSS in tray) { withCross++; assertFalse("$d, round $round, seed $seed: $tray", Blocks.PLUS in tray) }
+        }
+        assertTrue("pluses $pluses", pluses > 100)
+        assertTrue("crosses $withCross", withCross > 20)
+        // A whole Very hard game played by the hint keeps to it.
+        var s = Blocks.newGame(Difficulty.VERY_HARD, 8)
+        var moves = 0
+        while (!s.over && moves < 400) {
+            val move = Blocks.bestMove(s) ?: break
+            s = Blocks.place(s, move.slot, move.row, move.col)!!
+            moves++
+            val tray = s.tray.filterNotNull().map { it.shape }
+            if (tray.size == 3) {
+                assertTrue(tray.count { it == Blocks.PLUS } <= 1)
+                assertFalse(Blocks.PLUS in tray && Blocks.CROSS in tray)
+            }
+        }
+    }
+
+    @Test
     fun theFirstRoundsAreGentlerThanTheLaterOnes() {
         // Played by the hint, a game gets through more trays than the opening one on every level,
         // and the pieces it is dealt grow as it goes.

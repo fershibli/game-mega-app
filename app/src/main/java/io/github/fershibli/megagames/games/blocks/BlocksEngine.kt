@@ -98,7 +98,7 @@ object Blocks {
         Difficulty.EASY to intArrayOf(6, 6, 5, 2, 0, 6, 5, 0, 2, 0, 0, 0, 2, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
         Difficulty.MEDIUM to intArrayOf(3, 4, 4, 3, 2, 4, 4, 2, 3, 1, 1, 2, 2, 1, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
         Difficulty.HARD to intArrayOf(1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 2, 3, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0),
-        Difficulty.VERY_HARD to intArrayOf(1, 1, 1, 2, 3, 1, 2, 3, 2, 2, 2, 2, 3, 3, 3, 2, 2, 3, 3, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2),
+        Difficulty.VERY_HARD to intArrayOf(1, 1, 1, 2, 3, 1, 2, 3, 2, 1, 2, 2, 3, 3, 3, 2, 2, 3, 3, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2),
     )
 
     /** On Very hard, the share of trays chosen to get in the way (the others are dealt at random). */
@@ -216,6 +216,9 @@ object Blocks {
     /** The diagonal cross, the last piece to come. */
     const val CROSS = 28
 
+    /** The plus: dealt seldom on Very hard, never twice in a tray and never with the diagonal cross. */
+    const val PLUS = 9
+
     /** True for one of the original pieces, and for one of the hard groups (stairs, diagonals, big square...). */
     fun isEasy(shape: Int) = shape < ORIGINAL_SHAPES
     fun isHard(shape: Int) = GROUP_OF[shape] >= HARD_GROUP
@@ -223,28 +226,41 @@ object Blocks {
     private fun randomTray(d: Difficulty, random: Random, groups: Int): List<BlocksPiece?> {
         val weights = weights(d, groups)
         val tray = MutableList(3) { BlocksPiece(draw(weights, random), random.nextInt(4), random.nextInt(COLORS)) }
+        // Never two pluses in one tray, on any level: a second one is dealt again.
+        val noPlus = without(weights) { it == PLUS }
+        var plus = false
+        for (i in tray.indices) if (tray[i].shape == PLUS) {
+            if (plus) tray[i] = tray[i].copy(shape = draw(noPlus, random)) else plus = true
+        }
         if (d == Difficulty.VERY_HARD && groups > HARD_GROUP) balance(tray, random)
         return tray
     }
 
     /**
      * Very hard, once the hard pieces have come: the diagonal cross never comes with another hard
-     * piece, and every tray has at least one of the original pieces, so a tray of hard pieces
+     * piece nor with the plus, and every tray has at least one of the original pieces, so a tray of hard pieces
      * always leaves the player something to work with.
      */
     private fun balance(tray: MutableList<BlocksPiece>, random: Random) {
-        val notHard = weights(Difficulty.VERY_HARD, HARD_GROUP)
-        val easy = weights(Difficulty.VERY_HARD, GROUPS.size).also { w -> for (i in w.indices) if (!isEasy(i)) w[i] = 0 }
+        val all = weights(Difficulty.VERY_HARD, GROUPS.size)
         val cross = tray.indexOfFirst { it.shape == CROSS }
         if (cross >= 0) {
-            for (i in tray.indices) if (i != cross && isHard(tray[i].shape)) tray[i] = tray[i].copy(shape = draw(notHard, random))
+            val calm = without(all) { isHard(it) || it == PLUS }
+            for (i in tray.indices) {
+                if (i != cross && (isHard(tray[i].shape) || tray[i].shape == PLUS)) tray[i] = tray[i].copy(shape = draw(calm, random))
+            }
         }
         if (tray.none { isEasy(it.shape) }) {
             val slots = tray.indices.filter { it != cross }
             val i = slots[random.nextInt(slots.size)]
-            tray[i] = tray[i].copy(shape = draw(easy, random))
+            // The easy piece is no second plus, and no plus next to the cross.
+            val noPlus = cross >= 0 || tray.any { it.shape == PLUS }
+            tray[i] = tray[i].copy(shape = draw(without(all) { !isEasy(it) || (noPlus && it == PLUS) }, random))
         }
     }
+
+    /** [weights] with the shapes that match [drop] taken out. */
+    private fun without(weights: IntArray, drop: (Int) -> Boolean) = IntArray(weights.size) { if (drop(it)) 0 else weights[it] }
 
     private fun draw(weights: IntArray, random: Random): Int {
         var pick = random.nextInt(weights.sum())
