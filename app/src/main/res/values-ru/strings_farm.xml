@@ -139,13 +139,13 @@
     <string name="farm_up_pens">Место для новых животных</string>
     <string name="farm_up_pens_value">Животных, не больше: %1$d</string>
     <string name="farm_up_bait_speed">Наживка возвращается быстрее</string>
-    <string name="farm_up_bait_speed_value">Одна наживка каждые %1$d мин</string>
+    <string name="farm_up_bait_speed_value">Одна наживка каждые %1$d\u00A0мин</string>
     <string name="farm_up_bait_tin">Банка для наживки побольше</string>
     <string name="farm_up_bait_tin_value">Наживки, не больше: %1$d</string>
     <string name="farm_up_lines">Ещё одна удочка</string>
     <string name="farm_up_lines_value">Удочек сразу: %1$d</string>
     <string name="farm_up_net_speed">Сеть быстрее</string>
-    <string name="farm_up_net_speed_value">Одна рыба каждые %1$d мин</string>
+    <string name="farm_up_net_speed_value">Одна рыба каждые %1$d\u00A0мин</string>
     <string name="farm_up_net_size">Сеть побольше</string>
     <string name="farm_up_net_size_value">Рыбы в сети, не больше: %1$d</string>
     <string name="farm_up_now">Сейчас: %1$s</string>

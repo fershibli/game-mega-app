@@ -139,13 +139,13 @@
     <string name="farm_up_pens">Room for more animals</string>
     <string name="farm_up_pens_value">Animals, at most: %1$d</string>
     <string name="farm_up_bait_speed">Bait comes back sooner</string>
-    <string name="farm_up_bait_speed_value">A bait every %1$d min</string>
+    <string name="farm_up_bait_speed_value">A bait every %1$d\u00A0min</string>
     <string name="farm_up_bait_tin">Bigger bait tin</string>
     <string name="farm_up_bait_tin_value">Baits, at most: %1$d</string>
     <string name="farm_up_lines">One more rod</string>
     <string name="farm_up_lines_value">Rods at once: %1$d</string>
     <string name="farm_up_net_speed">Faster net</string>
-    <string name="farm_up_net_speed_value">A fish every %1$d min</string>
+    <string name="farm_up_net_speed_value">A fish every %1$d\u00A0min</string>
     <string name="farm_up_net_size">Bigger net</string>
     <string name="farm_up_net_size_value">Fish kept, at most: %1$d</string>
     <string name="farm_up_now">Now: %1$s</string>

@@ -139,13 +139,13 @@
     <string name="farm_up_pens">Sitio para más animales</string>
     <string name="farm_up_pens_value">Animales, como máximo: %1$d</string>
     <string name="farm_up_bait_speed">El cebo vuelve antes</string>
-    <string name="farm_up_bait_speed_value">Un cebo cada %1$d min</string>
+    <string name="farm_up_bait_speed_value">Un cebo cada %1$d\u00A0min</string>
     <string name="farm_up_bait_tin">Lata de cebos más grande</string>
     <string name="farm_up_bait_tin_value">Cebos, como máximo: %1$d</string>
     <string name="farm_up_lines">Una caña más</string>
     <string name="farm_up_lines_value">Cañas a la vez: %1$d</string>
     <string name="farm_up_net_speed">Red más rápida</string>
-    <string name="farm_up_net_speed_value">Un pez cada %1$d min</string>
+    <string name="farm_up_net_speed_value">Un pez cada %1$d\u00A0min</string>
     <string name="farm_up_net_size">Red más grande</string>
     <string name="farm_up_net_size_value">Peces guardados, como máximo: %1$d</string>
     <string name="farm_up_now">Ahora: %1$s</string>

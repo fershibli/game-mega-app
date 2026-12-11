@@ -139,13 +139,13 @@
     <string name="farm_up_pens">Platz für mehr Tiere</string>
     <string name="farm_up_pens_value">Tiere, höchstens: %1$d</string>
     <string name="farm_up_bait_speed">Köder kommen schneller zurück</string>
-    <string name="farm_up_bait_speed_value">Ein Köder alle %1$d Min.</string>
+    <string name="farm_up_bait_speed_value">Ein Köder alle %1$d\u00A0Min.</string>
     <string name="farm_up_bait_tin">Größere Köderdose</string>
     <string name="farm_up_bait_tin_value">Köder, höchstens: %1$d</string>
     <string name="farm_up_lines">Noch eine Angel</string>
     <string name="farm_up_lines_value">Angeln auf einmal: %1$d</string>
     <string name="farm_up_net_speed">Schnelleres Netz</string>
-    <string name="farm_up_net_speed_value">Ein Fisch alle %1$d Min.</string>
+    <string name="farm_up_net_speed_value">Ein Fisch alle %1$d\u00A0Min.</string>
     <string name="farm_up_net_size">Größeres Netz</string>
     <string name="farm_up_net_size_value">Fische im Netz, höchstens: %1$d</string>
     <string name="farm_up_now">Jetzt: %1$s</string>
