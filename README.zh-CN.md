@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**十款经典游戏，装在一个小巧、注重隐私的安卓应用里——专为老年人设计。**
+**57 款经典游戏，装在一个小巧、注重隐私的安卓应用里——专为老年人设计。**
 
-数独 · 纸牌接龙 · 巴西拉米（Buraco）· 双陆棋 · 麻将连连看 · 黑白棋 · 填字游戏 · 接水管 · 颜色连线 · 点点消除
+纸牌（11） · 棋类（14） · 益智（26） · 轻松动作（2） · 休闲（4）
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · **中文** · [العربية](README.ar.md)
 
@@ -12,7 +12,7 @@
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![许可证：MIT](https://img.shields.io/badge/license-MIT-green)
 ![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
-![APK 约 1.3 MB](https://img.shields.io/badge/APK-~1.3%20MB-blue)
+![APK 约 4.5 MB](https://img.shields.io/badge/APK-~4.5%20MB-blue)
 ![无任何权限](https://img.shields.io/badge/permissions-none-brightgreen)
 
 <img src="docs/screenshots/home_zh.png" width="220" alt="游戏选择主界面"> <img src="docs/screenshots/game_mahjong_easy.png" width="220" alt="麻将连连看"> <img src="docs/screenshots/game_crossword_zh.png" width="220" alt="中文填字游戏">
@@ -37,15 +37,23 @@
 
 ## 亮点
 
-- **10 款游戏**，每款都有 **简单 / 中等 / 困难** 三个难度。
+- **57 款游戏**，分为五类，大多数都有 **简单 / 中等 / 困难** 三个难度。
 - **题目即时生成**（数独、麻将、接水管、颜色连线、填字游戏……），永远不会重复——而且每一道生成的题目都**保证有解**。
-- **真正的电脑对手**：专门为双陆棋、巴西拉米和黑白棋编写的策略。
+- 有对手的牌类和棋类游戏都可以**和电脑对战**，也可以**轮流用同一部手机**和其他人一起玩。
 - **所有游戏都支持双指缩放**，单手模式下还能用一根手指缩放。
 - **自动保存**：应用意外关闭后，再次打开会询问是否从中断的地方继续（在设置里打开“打开时进入上次的游戏”，启动后就会立刻询问）。
 - **10 种语言**：英语、巴西葡萄牙语、西班牙语、法语、意大利语、德语、俄语、日语、简体中文和阿拉伯语——界面和填字游戏的词库都已翻译。
-- **小巧轻便**：约 **1.3 MB**，原生 Kotlin + Jetpack Compose，没有游戏引擎，也没有图片——所有画面都由代码绘制。
+- **小巧轻便**：约 **4.5 MB**，原生 Kotlin + Jetpack Compose，没有游戏引擎，也没有图片——所有画面都由代码绘制。
 
 ## 游戏介绍
+
+- **纸牌：** 纸牌接龙、巴西拉米（Buraco）、卡舍塔（Cacheta）、特鲁科（Truco）、蜘蛛纸牌、空当接龙、金字塔纸牌、苏埃卡（Sueca）、比斯卡（Bisca）、红心、埃斯科瓦（Escova）
+- **棋类：** 双陆棋、黑白棋、西洋跳棋、国际象棋、中国象棋、韩国象棋、日本将棋、围棋、五子棋、四子棋、鲁多、九子棋、播棋、海战棋
+- **益智：** 数独、麻将连连看、填字游戏、接水管、颜色连线、点点消除、魔方、方块拼图、彩色水滴、孔明棋、翻牌配对、跟着颜色、数织、数和、杀手数独、找词游戏、词语重组、每日一词、猜词、密码谜题、迷宫、关灯、搬箱子、数字合并、七巧板、停车场
+- **轻松动作：** 贪吃蛇、弹球
+- **休闲：** 小宠物、农场、人生之路、旅程
+
+前十款游戏的详细介绍：
 
 | | 游戏 | 简介 | 难度如何变化 |
 |---|---|---|---|
@@ -88,7 +96,7 @@
 | 不联网，不追踪 | 清单文件**没有声明任何权限**（[AndroidManifest.xml](app/src/main/AndroidManifest.xml)）；没有 `INTERNET` 权限，安卓会阻止一切网络连接。 |
 | 没有隐藏代码 | 100% 开源；只使用官方的 AndroidX/Kotlin 库（[libs.versions.toml](gradle/libs.versions.toml)）。没有任何广告或统计 SDK。 |
 | CI 构建的就是你安装的 | 每次推送都会在 GitHub Actions 上构建、测试和检查；APK 附带 SHA-256 校验和发布。已关闭 Google 的“依赖信息”区块，APK 的全部内容都可检查。 |
-| 运行可靠 | 每次构建运行 50 个自动化测试：游戏规则、题目生成（每道题都有解）、AI、翻译、自动保存以及界面流程（缩放、单手模式、导航）。Lint 把警告当作错误处理。 |
+| 运行可靠 | 每次构建运行 1,100 多个自动化测试：游戏规则、题目生成（每道题都有解）、AI、翻译、自动保存以及界面流程（缩放、单手模式、导航）。Lint 把警告当作错误处理。 |
 | 构建工具安全 | Gradle wrapper 的校验和已固定，并在 CI 中验证；Dependabot 负责保持依赖更新。 |
 
 详情：**[信任、隐私与安全](docs/zh-CN/trust.md)** · [SECURITY.md](SECURITY.md)

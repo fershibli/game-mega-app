@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**Dix jeux classiques dans une petite application Android respectueuse de la vie privée, pensée pour les personnes âgées.**
+**57 jeux classiques dans une petite application Android respectueuse de la vie privée, pensée pour les personnes âgées.**
 
-Sudoku · Solitaire · Buraco · Backgammon · Mahjong · Reversi · Mots croisés · Tuyaux · Relie les couleurs · Points
+Cartes (11) · Jeux de plateau (14) · Casse-tête (26) · Action tranquille (2) · Passe-temps (4)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · **Français** · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -12,7 +12,7 @@ Sudoku · Solitaire · Buraco · Backgammon · Mahjong · Reversi · Mots crois�
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![Licence : MIT](https://img.shields.io/badge/licence-MIT-green)
 ![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
-![APK environ 1,3 Mo](https://img.shields.io/badge/APK-~1%2C3%20Mo-blue)
+![APK environ 4,5 Mo](https://img.shields.io/badge/APK-~4%2C5%20Mo-blue)
 ![Aucune autorisation](https://img.shields.io/badge/autorisations-aucune-brightgreen)
 
 <img src="docs/screenshots/home.png" width="220" alt="Écran d’accueil avec les vignettes des jeux"> <img src="docs/screenshots/game_mahjong_easy.png" width="220" alt="Mahjong"> <img src="docs/screenshots/game_sudoku_fr_left.png" width="220" alt="Sudoku en français, mode gaucher">
@@ -37,15 +37,23 @@ Sudoku · Solitaire · Buraco · Backgammon · Mahjong · Reversi · Mots crois�
 
 ## Points forts
 
-- **10 jeux**, chacun en **Facile / Moyen / Difficile**.
+- **57 jeux** en cinq catégories, la plupart en **Facile / Moyen / Difficile**.
 - **Les grilles sont générées à la volée** (Sudoku, Mahjong, Tuyaux, Relie les couleurs, Mots croisés…) : elles ne se répètent jamais, et chacune **a une solution garantie**.
-- **De vrais adversaires** : l’ordinateur joue avec des stratégies écrites spécialement pour le Backgammon, le Buraco et le Reversi.
+- **Des adversaires à l’ordinateur** dans tous les jeux de cartes et de plateau à plusieurs, ou **passez-vous le téléphone** pour jouer avec d’autres personnes.
 - **Zoom à deux doigts dans tous les jeux**, et zoom à un doigt en mode une main.
 - **Sauvegarde automatique** : si l’application se ferme par accident, elle propose de reprendre exactement là où vous en étiez (activez **Ouvrir sur le dernier jeu** dans Réglages pour le voir dès l’ouverture).
 - **10 langues** : anglais, portugais du Brésil, espagnol, français, italien, allemand, russe, japonais, chinois simplifié et arabe — l’interface *et* les dictionnaires des mots croisés.
-- **Petite et légère** : environ **1,3 Mo**, Kotlin natif + Jetpack Compose, sans moteur de jeu ni images — tous les dessins sont réalisés par le code.
+- **Petite et légère** : environ **4,5 Mo**, Kotlin natif + Jetpack Compose, sans moteur de jeu ni images — tous les dessins sont réalisés par le code.
 
 ## Les jeux
+
+- **Cartes :** Solitaire · Buraco · Cacheta · Truco · Araignée · Cellules libres · Pyramide · Sueca · Bisca · Cœurs · Escova
+- **Jeux de plateau :** Backgammon · Reversi · Dames · Échecs · Échecs chinois · Échecs coréens · Shōgi · Go · Gomoku · Quatre en ligne · Ludo · Jeu du moulin · Mancala · Bataille navale
+- **Casse-tête :** Sudoku · Mahjong · Mots croisés · Tuyaux · Relie les couleurs · Points · Cube magique · Puzzle de blocs · Gouttes de couleur · Solitaire à billes · Jeu des paires · Suis les couleurs · Nonogramme · Kakuro · Sudoku des sommes · Mots mêlés · Anagrammes · Mot du jour · Devine le mot · Cryptogramme · Labyrinthe · Éteins les lumières · Pousse-caisses · Fusion de nombres · Tangram · Parking
+- **Action tranquille :** Serpent · Flipper
+- **Passe-temps :** Petit compagnon · Ferme · Chemin de vie · Périple
+
+Les dix premiers jeux, en détail :
 
 | | Jeu | Ce que c’est | Ce qui change avec la difficulté |
 |---|---|---|---|
@@ -88,7 +96,7 @@ Nécessite Android 7.0 ou plus récent. Pas à pas : [Guide → Installation](do
 | Pas d’Internet, pas de pistage | Le manifeste **ne déclare aucune autorisation** ([AndroidManifest.xml](app/src/main/AndroidManifest.xml)) ; sans `INTERNET`, Android bloque toute connexion. |
 | Pas de code caché | 100 % open source ; uniquement des bibliothèques officielles AndroidX/Kotlin ([libs.versions.toml](gradle/libs.versions.toml)). Aucun SDK de publicité ou de statistiques. |
 | Ce que la CI compile est ce que vous installez | Chaque push est compilé, testé et analysé sur GitHub Actions ; les APK sont publiés avec leurs sommes SHA-256. Le bloc « informations de dépendances » de Google est désactivé : tout le contenu de l’APK est inspectable. |
-| Ça fonctionne | 50 tests automatiques à chaque compilation : règles, générateurs (chaque grille a une solution), IA, traductions, sauvegarde automatique et parcours de l’interface (zoom, mode une main, navigation). Lint traite les avertissements comme des erreurs. |
+| Ça fonctionne | Plus de 1 100 tests automatiques à chaque compilation : règles, générateurs (chaque grille a une solution), IA, traductions, sauvegarde automatique et parcours de l’interface (zoom, mode une main, navigation). Lint traite les avertissements comme des erreurs. |
 | Outils de compilation sûrs | La somme de contrôle du Gradle wrapper est figée et vérifiée en CI ; Dependabot maintient les dépendances à jour. |
 
 Détails : **[Confiance, vie privée et sécurité](docs/fr/trust.md)** · [SECURITY.md](SECURITY.md)

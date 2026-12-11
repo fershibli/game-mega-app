@@ -1,25 +1,22 @@
-Zehn klassische Spiele in einer kleinen App, so gestaltet, dass ältere Menschen bequem spielen können: große Spielsteine, klarer Kontrast, Zoom auf jedem Spielfeld und Tasten in Reichweite des Daumens.
+57 klassische Spiele in einer kleinen App, so gestaltet, dass ältere Menschen bequem spielen können: große Spielsteine, klarer Kontrast, Zoom auf jedem Spielfeld und Tasten in Reichweite des Daumens.
 
 SPIELE
-• Sudoku
-• Solitär (Klondike)
-• Buraco (gegen den Computer)
-• Backgammon (gegen den Computer)
-• Mahjong-Solitär
-• Reversi (gegen den Computer)
-• Kreuzworträtsel
-• Rohre
-• Farben verbinden
-• Punkte
+• Karten: Solitär · Buraco · Cacheta · Truco · Spider · Freie Zellen · Pyramide · Sueca · Bisca · Herzen · Escova
+• Brettspiele: Backgammon · Reversi · Dame · Schach · Chinesisches Schach · Koreanisches Schach · Shogi · Go · Gomoku · Vier in einer Reihe · Ludo · Mühle · Mancala · Schiffe versenken
+• Rätsel: Sudoku · Mahjong · Kreuzworträtsel · Rohre · Farben verbinden · Punkte · Zauberwürfel · Blockpuzzle · Farbtropfen · Brett-Solitär · Paare finden · Folge den Farben · Nonogramm · Kakuro · Summen-Sudoku · Wortsuche · Anagramme · Wort des Tages · Errate das Wort · Kryptogramm · Labyrinth · Lichter löschen · Kistenschieber · Zahlen vereinen · Tangram · Parkplatz
+• Ruhige Action: Schlange · Flipper
+• Zeitvertreib: Tierfreund · Bauernhof · Lebensweg · Reise
 
-Jedes Spiel gibt es in Leicht, Mittel und Schwer. Die Rätsel werden auf dem Telefon erzeugt, sie wiederholen sich also nie, und jedes davon ist lösbar.
+Brett- und Kartenspiele mit Gegnern spielst du gegen den Computer oder mit anderen Menschen, indem ihr das Telefon weitergebt.
+
+Die meisten Spiele gibt es in Leicht, Mittel und Schwer. Viele Rätsel werden auf dem Telefon erzeugt, sie wiederholen sich also nie, und jedes davon ist lösbar.
 
 SCHONEND FÜR AUGEN UND HÄNDE
 • Mit zwei Fingern zoomen und jedes Spielfeld verschieben (oder mit einer Hand: doppeltippen bzw. drücken und kreisen)
 • Größere Schrift und größere Spielsteine, von 80 % bis 160 %
 • Normale Farben, hoher Kontrast und Farben für Farbenblinde, jeweils mit dunklem Modus
 • Linkshänder-Modus und Einhand-Modus
-• Keine Zeitbegrenzung und keine Eile
+• Zeitbegrenzung nur, wenn du eine willst
 
 DEIN SPIEL WIRD IMMER GESPEICHERT
 App aus Versehen geschlossen? Sie fragt, ob du dort weiterspielen möchtest, wo du aufgehört hast.

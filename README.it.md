@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**Dieci giochi classici in una piccola app Android che rispetta la tua privacy, pensata per le persone anziane.**
+**57 giochi classici in una piccola app Android che rispetta la tua privacy, pensata per le persone anziane.**
 
-Sudoku · Solitario · Buraco · Backgammon · Mahjong · Reversi · Cruciverba · Tubi · Unisci i colori · Puntini
+Carte (11) · Giochi da tavolo (14) · Rompicapo (26) · Azione tranquilla (2) · Passatempi (4)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · **Italiano** · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -12,7 +12,7 @@ Sudoku · Solitario · Buraco · Backgammon · Mahjong · Reversi · Cruciverba 
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![Licenza: MIT](https://img.shields.io/badge/licenza-MIT-green)
 ![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
-![APK circa 1,3 MB](https://img.shields.io/badge/APK-~1%2C3%20MB-blue)
+![APK circa 4,5 MB](https://img.shields.io/badge/APK-~4%2C5%20MB-blue)
 ![Nessuna autorizzazione](https://img.shields.io/badge/autorizzazioni-nessuna-brightgreen)
 
 <img src="docs/screenshots/home.png" width="220" alt="Schermata iniziale con le immagini dei giochi"> <img src="docs/screenshots/game_mahjong_easy.png" width="220" alt="Mahjong"> <img src="docs/screenshots/game_backgammon.png" width="220" alt="Backgammon">
@@ -37,15 +37,23 @@ Sudoku · Solitario · Buraco · Backgammon · Mahjong · Reversi · Cruciverba 
 
 ## In evidenza
 
-- **10 giochi**, ognuno con i livelli **Facile / Medio / Difficile**.
+- **57 giochi** in cinque categorie, quasi tutti con i livelli **Facile / Medio / Difficile**.
 - **I rompicapi vengono creati sul momento** (Sudoku, Mahjong, Tubi, Unisci i colori, Cruciverba…), quindi non si ripetono mai, e ognuno di essi **si può sempre risolvere**.
-- **Veri avversari al computer**, scritti apposta per Backgammon, Buraco e Reversi.
+- **Avversari al computer** in tutti i giochi di carte e da tavolo con avversari, oppure **passatevi il telefono** per giocare con altre persone.
 - **Zoom con due dita in ogni gioco**, più lo zoom con un dito solo nella modalità una mano.
 - **Salvataggio automatico**: se chiudi l’app per sbaglio, ti propone di riprendere esattamente da dove avevi lasciato (attiva **Apri sull’ultimo gioco** in Impostazioni per vederlo appena apri l’app).
 - **10 lingue**: inglese, portoghese (Brasile), spagnolo, francese, italiano, tedesco, russo, giapponese, cinese semplificato e arabo. Sono tradotti sia l’app *sia* i dizionari dei cruciverba.
-- **Piccola e leggera**: circa **1,3 MB**, scritta in Kotlin nativo con Jetpack Compose, senza motore di gioco e senza immagini: tutta la grafica è disegnata dal codice.
+- **Piccola e leggera**: circa **4,5 MB**, scritta in Kotlin nativo con Jetpack Compose, senza motore di gioco e senza immagini: tutta la grafica è disegnata dal codice.
 
 ## I giochi
+
+- **Carte:** Solitario · Buraco · Cacheta · Truco · Spider · Celle libere · Piramide · Sueca · Bisca · Cuori · Scopa a 15
+- **Giochi da tavolo:** Backgammon · Reversi · Dama · Scacchi · Scacchi cinesi · Scacchi coreani · Shogi · Go · Gomoku · Quattro in fila · Ludo · Mulino · Mancala · Battaglia navale
+- **Rompicapo:** Sudoku · Mahjong · Cruciverba · Tubi · Unisci i colori · Puntini · Cubo magico · Puzzle di blocchi · Gocce di colore · Solitario della Bastiglia · Trova le coppie · Segui i colori · Nonogramma · Kakuro · Sudoku delle somme · Cerca parole · Anagrammi · Parola del giorno · Indovina la parola · Crittogramma · Labirinto · Spegni le luci · Spingi casse · Unisci numeri · Tangram · Parcheggio
+- **Azione tranquilla:** Serpente · Flipper
+- **Passatempi:** Cucciolo · Fattoria · Sentiero della vita · Viaggio
+
+I primi dieci giochi, più nel dettaglio:
 
 | | Gioco | Che cos’è | Come cambia la difficoltà |
 |---|---|---|---|
@@ -88,7 +96,7 @@ Serve Android 7.0 o più recente. Istruzioni passo passo con le immagini: [Guida
 | Niente internet, nessun tracciamento | Il manifest non dichiara **nessuna autorizzazione** ([AndroidManifest.xml](app/src/main/AndroidManifest.xml)); senza `INTERNET` Android blocca ogni accesso alla rete. |
 | Nessun codice nascosto | Codice sorgente aperto al 100 %; solo librerie ufficiali AndroidX/Kotlin ([libs.versions.toml](gradle/libs.versions.toml)). Nessun SDK di pubblicità o di statistiche. |
 | Ricevi esattamente ciò che la CI compila | Ogni modifica viene compilata, testata e controllata con lint su GitHub Actions; gli APK vengono pubblicati con i checksum SHA-256. Il blocco “dependency info” di Google è disattivato, così il contenuto dell’APK si può ispezionare per intero. |
-| Funziona | 50 test automatici a ogni compilazione: regole, generatori (ogni rompicapo è risolvibile), avversari al computer, traduzioni, salvataggio automatico e il percorso nell’interfaccia (zoom con due dita, zoom con una mano, navigazione). Lint tratta gli avvisi come errori. |
+| Funziona | Oltre 1.100 test automatici a ogni compilazione: regole, generatori (ogni rompicapo è risolvibile), avversari al computer, traduzioni, salvataggio automatico e il percorso nell’interfaccia (zoom con due dita, zoom con una mano, navigazione). Lint tratta gli avvisi come errori. |
 | Strumenti di compilazione sicuri | Il checksum del Gradle wrapper è fissato e verificato nella CI; Dependabot tiene aggiornate le dipendenze. |
 
 Dettagli: **[Fiducia, privacy e sicurezza](docs/it/trust.md)** · [SECURITY.md](SECURITY.md)
