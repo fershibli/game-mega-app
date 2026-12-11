@@ -207,15 +207,48 @@ object Blocks {
     fun weights(d: Difficulty, groups: Int): IntArray =
         WEIGHTS.getValue(d).let { all -> IntArray(all.size) { if (GROUP_OF[it] < groups) all[it] else 0 } }
 
+    /** Groups of [GROUPS] that count as easy (the first two) and the first one that counts as hard. */
+    private const val EASY_GROUPS = 2
+    private const val HARD_GROUP = 3
+
+    /** The diagonal cross, the last piece to come. */
+    const val CROSS = 28
+
+    /** True for a piece of the easy groups, and for one of the hard groups (stairs, diagonals, big square...). */
+    fun isEasy(shape: Int) = GROUP_OF[shape] < EASY_GROUPS
+    fun isHard(shape: Int) = GROUP_OF[shape] >= HARD_GROUP
+
     private fun randomTray(d: Difficulty, random: Random, groups: Int): List<BlocksPiece?> {
         val weights = weights(d, groups)
-        val total = weights.sum()
-        return List(3) {
-            var pick = random.nextInt(total)
-            var shape = 0
-            while (pick >= weights[shape]) { pick -= weights[shape]; shape++ }
-            BlocksPiece(shape, random.nextInt(4), random.nextInt(COLORS))
+        val tray = MutableList(3) { BlocksPiece(draw(weights, random), random.nextInt(4), random.nextInt(COLORS)) }
+        if (d == Difficulty.VERY_HARD && groups > HARD_GROUP) balance(tray, random)
+        return tray
+    }
+
+    /**
+     * Very hard, once the hard pieces have come: the diagonal cross never comes with another hard
+     * piece, and every tray has at least one piece of the easy groups, so a tray of hard pieces
+     * always leaves the player something to work with.
+     */
+    private fun balance(tray: MutableList<BlocksPiece>, random: Random) {
+        val notHard = weights(Difficulty.VERY_HARD, HARD_GROUP)
+        val easy = weights(Difficulty.VERY_HARD, EASY_GROUPS)
+        val cross = tray.indexOfFirst { it.shape == CROSS }
+        if (cross >= 0) {
+            for (i in tray.indices) if (i != cross && isHard(tray[i].shape)) tray[i] = tray[i].copy(shape = draw(notHard, random))
         }
+        if (tray.none { isEasy(it.shape) }) {
+            val slots = tray.indices.filter { it != cross }
+            val i = slots[random.nextInt(slots.size)]
+            tray[i] = tray[i].copy(shape = draw(easy, random))
+        }
+    }
+
+    private fun draw(weights: IntArray, random: Random): Int {
+        var pick = random.nextInt(weights.sum())
+        var shape = 0
+        while (pick >= weights[shape]) { pick -= weights[shape]; shape++ }
+        return shape
     }
 
     /** A Very hard tray: tricky about [TRICKY_SHARE] of the time, otherwise at random. */

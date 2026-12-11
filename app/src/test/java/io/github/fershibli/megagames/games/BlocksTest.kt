@@ -229,6 +229,44 @@ class BlocksTest {
     }
 
     @Test
+    fun veryHardDealsAnEasyPieceInEveryTrayOnceTheHardPiecesCome() {
+        // From the 10th tray, when stairs, diagonals and the rest of the hard groups open, every
+        // Very hard tray has at least one piece of the two easy groups. Before it, no such rule.
+        for (round in listOf(9, 10, 14, 15, 30, 80)) for (seed in 1L..200L) {
+            val tray = dealAt(Difficulty.VERY_HARD, seed, round).tray.filterNotNull()
+            assertTrue("round ${round + 1}, seed $seed: ${tray.map { it.shape }}", tray.any { Blocks.isEasy(it.shape) })
+        }
+        // Old saves (no rounds) have every group open, and get the same rule.
+        for (seed in 1L..200L) assertTrue(dealAt(Difficulty.VERY_HARD, seed, null).tray.filterNotNull().any { Blocks.isEasy(it.shape) })
+        // A whole game played by the hint keeps to it, tricky trays included.
+        var s = Blocks.newGame(Difficulty.VERY_HARD, 21)
+        var moves = 0
+        while (!s.over && moves < 400) {
+            val move = Blocks.bestMove(s) ?: break
+            s = Blocks.place(s, move.slot, move.row, move.col)!!
+            moves++
+            if (s.tray.count { it != null } == 3 && s.round!! >= 10) assertTrue("round ${s.round}", s.tray.any { Blocks.isEasy(it!!.shape) })
+        }
+        // The other levels are dealt as before: Hard's opening trays still need no easy piece.
+        assertTrue((1L..200L).any { seed -> dealAt(Difficulty.HARD, seed, 30).tray.none { Blocks.isEasy(it!!.shape) } })
+    }
+
+    @Test
+    fun theDiagonalCrossNeverComesWithAnotherHardPiece() {
+        var crosses = 0
+        for (round in listOf(14, 15, 20, 40, 99)) for (seed in 1L..400L) {
+            val tray = dealAt(Difficulty.VERY_HARD, seed, round).tray.filterNotNull()
+            if (tray.none { it.shape == Blocks.CROSS }) continue
+            crosses++
+            assertEquals("round ${round + 1}, seed $seed", 1, tray.count { Blocks.isHard(it.shape) })
+            assertTrue(tray.any { Blocks.isEasy(it.shape) })
+        }
+        assertTrue("the cross came $crosses times", crosses > 50)
+        // Without the cross, hard pieces still come together.
+        assertTrue((1L..400L).any { seed -> dealAt(Difficulty.VERY_HARD, seed, 20).tray.count { Blocks.isHard(it!!.shape) } >= 2 })
+    }
+
+    @Test
     fun theFirstRoundsAreGentlerThanTheLaterOnes() {
         // Played by the hint, a game gets through more trays than the opening one on every level,
         // and the pieces it is dealt grow as it goes.
