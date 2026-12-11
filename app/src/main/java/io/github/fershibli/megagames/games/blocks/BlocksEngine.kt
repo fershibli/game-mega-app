@@ -92,12 +92,14 @@ object Blocks {
      * How often each shape is dealt on each level. Easy keeps to small, friendly pieces; Medium and
      * Hard add the four-block shapes and the long hooks to the original set; Very hard deals every
      * piece, with the awkward ones (stairs, diagonals, the rectangle and the big square) often.
+     * The plus is the rarest piece wherever it is dealt (Medium and Hard: half as often as the next
+     * rarest).
      */
     private val WEIGHTS = mapOf(
         //                              0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
         Difficulty.EASY to intArrayOf(6, 6, 5, 2, 0, 6, 5, 0, 2, 0, 0, 0, 2, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-        Difficulty.MEDIUM to intArrayOf(3, 4, 4, 3, 2, 4, 4, 2, 3, 1, 1, 2, 2, 1, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-        Difficulty.HARD to intArrayOf(1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 2, 3, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0),
+        Difficulty.MEDIUM to intArrayOf(6, 8, 8, 6, 4, 8, 8, 4, 6, 1, 2, 4, 4, 2, 2, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+        Difficulty.HARD to intArrayOf(2, 4, 6, 6, 6, 6, 6, 6, 6, 1, 4, 6, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0),
         Difficulty.VERY_HARD to intArrayOf(1, 1, 1, 2, 3, 1, 2, 3, 2, 1, 2, 2, 3, 3, 3, 2, 2, 3, 3, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2),
     )
 

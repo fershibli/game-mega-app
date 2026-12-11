@@ -270,9 +270,15 @@ class BlocksTest {
 
     @Test
     fun thePlusIsRareOnVeryHardAndNeverComesWithTheCrossOrAnotherPlus() {
-        // On Very hard the plus is among the rarest pieces.
+        // On Very hard the plus is among the rarest pieces; on Medium and Hard it is the rarest of all.
         val weights = Blocks.weights(Difficulty.VERY_HARD, Blocks.GROUPS.size)
         assertEquals(weights.min(), weights[Blocks.PLUS])
+        for (d in listOf(Difficulty.MEDIUM, Difficulty.HARD)) {
+            val w = Blocks.weights(d, Blocks.GROUPS.size)
+            val others = w.indices.filter { it != Blocks.PLUS && w[it] > 0 }.map { w[it] }
+            assertTrue("$d", w[Blocks.PLUS] in 1 until others.min())
+            assertTrue("$d plus share", w[Blocks.PLUS] * 50 < w.sum()) // under 2 %
+        }
         var pluses = 0
         var withCross = 0
         for (d in Difficulty.entries) for (round in listOf(9, 14, 19, 29, 49, 99, null)) for (seed in 1L..300L) {
