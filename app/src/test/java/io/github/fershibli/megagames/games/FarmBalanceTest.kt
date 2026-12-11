@@ -4,10 +4,12 @@ import io.github.fershibli.megagames.games.farm.Animal
 import io.github.fershibli.megagames.games.farm.Building
 import io.github.fershibli.megagames.games.farm.Crop
 import io.github.fershibli.megagames.games.farm.FarmRules
+import io.github.fershibli.megagames.games.farm.FarmUpgradeValues
 import io.github.fershibli.megagames.games.farm.FarmWorld
 import io.github.fershibli.megagames.games.farm.Fish
 import io.github.fershibli.megagames.games.farm.Item
 import io.github.fershibli.megagames.games.farm.Recipe
+import io.github.fershibli.megagames.games.farm.UpgradeTrack
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -38,20 +40,49 @@ class FarmBalanceTest {
     /** Relaxed play: a look every hour, from 8 in the morning to 10 at night. */
     private val relaxed = Habit(60, 8, 22)
 
-    /** Plays until every achievement is open or [days] pass; returns the minute each achievement opened. */
-    private fun play(habit: Habit, days: Int): Map<String, Long> {
+    /**
+     * What a game gave: the minute each achievement opened, the minute each upgrade step was bought
+     * ("lake-12" is the lake's 12th step) and the coins each day brought.
+     */
+    private class Played(val opened: Map<String, Long>, val upgraded: Map<String, Long>, val coinsEarned: Map<Int, Int>)
+
+    /**
+     * Plays until every achievement is open and every upgrade is bought, or [days] pass; returns
+     * the minute each achievement opened and each upgrade step was bought.
+     */
+    private fun play(habit: Habit, days: Int): Played {
         val random = Random(7)
         var w = FarmRules.newFarm()
         val opened = LinkedHashMap<String, Long>()
+        val upgraded = LinkedHashMap<String, Long>()
+        val earned = LinkedHashMap<Int, Int>()
         val all = FarmRules.achievements()
+        val steps = UpgradeTrack.entries.sumOf { it.steps.size }
         var t = t0
-        while (t < t0 + days * day && opened.size < all.size) {
+        while (t < t0 + days * day && (opened.size < all.size || upgraded.size < steps)) {
             val hour = ((t - t0) % day) / (60 * min)
-            if (hour >= habit.fromHour && hour < habit.toHour) w = visit(w, t, random)
-            all.filter { it.key !in opened && FarmRules.isUnlocked(w, it) }.forEach { opened[it.key] = (t - t0) / min }
+            if (hour >= habit.fromHour && hour < habit.toHour) {
+                val before = w
+                w = visit(w, t, random)
+                val dayIndex = ((t - t0) / day).toInt() + 1
+                earned[dayIndex] = (earned[dayIndex] ?: 0) + income(before, w)
+            }
+            val m = (t - t0) / min
+            all.filter { it.key !in opened && FarmRules.isUnlocked(w, it) }.forEach { opened[it.key] = m }
+            UpgradeTrack.entries.forEach { track ->
+                for (k in 1..FarmRules.stepsDone(w, track)) upgraded.putIfAbsent("${track.key}-$k", m)
+            }
             t += habit.everyMinutes * min
         }
-        return opened
+        return Played(opened, upgraded, earned)
+    }
+
+    /** Coins a visit brought: what the purse gained, counting back what went into upgrades. */
+    private fun income(before: FarmWorld, after: FarmWorld): Int {
+        val spentOnUpgrades = UpgradeTrack.entries.sumOf { track ->
+            (FarmRules.stepsDone(before, track) until FarmRules.stepsDone(after, track)).sumOf { track.cost(it) }
+        }
+        return maxOf(0, after.coins - before.coins + spentOnUpgrades)
     }
 
     /** One visit: collect, deliver, sell the rest, then sow, grind, fish and buy for what is asked. */
@@ -91,8 +122,8 @@ class FarmBalanceTest {
             if (w.plots[i].sown != null) return@forEach
             val growing = w.plots.mapNotNull { it.sown }.groupingBy { it.item }.eachCount()
             val open = FarmRules.unlocked(w).filter { it.seedCost <= w.coins }
-            val wanted = open.filter { (need[it.item] ?: 0) - w.count(it.item) - (growing[it.item] ?: 0) * FarmRules.YIELD > 0 }
-            val crop = wanted.maxByOrNull { it.item.price } ?: open.maxByOrNull { (it.item.price * FarmRules.YIELD - it.seedCost).toDouble() / it.minutes }
+            val wanted = open.filter { (need[it.item] ?: 0) - w.count(it.item) - (growing[it.item] ?: 0) * FarmRules.yieldOf(w) > 0 }
+            val crop = wanted.maxByOrNull { it.item.price } ?: open.maxByOrNull { (it.item.price * FarmRules.yieldOf(w) - it.seedCost).toDouble() / it.minutes }
             if (crop != null) w = FarmRules.plant(w, i, crop, now)
         }
         w = if (FarmRules.canWaterAll(w, now)) FarmRules.waterAll(w, now) else w.plots.indices.fold(w) { acc, i -> FarmRules.water(acc, i, now) }
@@ -101,9 +132,28 @@ class FarmBalanceTest {
         val nextBuilding = Building.entries.firstOrNull { !FarmRules.isBuilt(w, it) && it.cost > 0 }
         val saving = if (nextBuilding != null && w.stars >= nextBuilding.stars - 3) nextBuilding.cost else 0
         val kind = Animal.entries.filter { it.stars <= w.stars }.minByOrNull { a -> w.pens.count { it.kind == a } * 10 - a.ordinal }
-        if (kind != null && w.pens.size < FarmRules.MAX_PENS && w.coins >= kind.cost + 30 + saving) w = FarmRules.buyAnimal(w, kind, now)
+        if (kind != null && w.pens.size < FarmRules.maxPens(w) && w.coins >= kind.cost + 30 + saving) w = FarmRules.buyAnimal(w, kind, now)
         if (FarmRules.canBuyPlot(w) && w.coins >= FarmRules.plotCost(w) + 30 + saving) w = FarmRules.buyPlot(w)
-        return w
+        return buyUpgrades(w, now, saving)
+    }
+
+    /**
+     * Upgrades with what is left: the cheapest step that helps, keeping the same margin as for
+     * animals and beds. More beds and a bigger paddock only once the field or the paddock is full.
+     */
+    private fun buyUpgrades(start: FarmWorld, now: Long, saving: Int): FarmWorld {
+        var w = start
+        while (true) {
+            val step = UpgradeTrack.entries.filter { FarmRules.isOpen(w, it) }.mapNotNull { FarmRules.nextStep(w, it) }.filter {
+                when (it.track) {
+                    UpgradeTrack.BEDS -> w.plots.size >= FarmRules.maxPlots(w)
+                    UpgradeTrack.PENS -> w.pens.size >= FarmRules.maxPens(w)
+                    else -> true
+                }
+            }.minByOrNull { it.cost } ?: return w
+            if (w.coins < step.cost + 30 + saving) return w
+            w = FarmRules.upgrade(w, step.track, now)
+        }
     }
 
     /** Every bed, animal, the mill and the net tapped one at a time: free. */
@@ -113,12 +163,19 @@ class FarmBalanceTest {
         return FarmRules.collectNet(FarmRules.collectMill(w, now), now)
     }
 
-    private fun report(name: String, opened: Map<String, Long>) {
+    private fun at(m: Long?) = m?.let { "%6d min = %6.1f h (day %d, %02d:%02d)".format(it, it / 60.0, it / (24 * 60) + 1, it % (24 * 60) / 60, it % 60) } ?: "never"
+
+    private fun report(name: String, played: Played) {
         println("Farm balance, $name:")
         FarmRules.achievements().forEach { a ->
-            val m = opened[a.key]
-            println("  ${a.key.padEnd(18)} ${a.stars.toString().padStart(3)} stars  " + (m?.let { "%5d min = %5.1f h (day %d, %02d:%02d)".format(it, it / 60.0, it / (24 * 60) + 1, it % (24 * 60) / 60, it % 60) } ?: "never"))
+            println("  ${a.key.padEnd(18)} ${a.stars.toString().padStart(3)} stars  " + at(played.opened[a.key]))
         }
+        UpgradeTrack.entries.forEach { track ->
+            // The first step, each level of the look (item 27) and the last step.
+            val marks = (listOf(1) + (1..FarmUpgradeValues.TIERS).map { q -> (track.steps.size * q + FarmUpgradeValues.TIERS - 1) / FarmUpgradeValues.TIERS }).distinct()
+            marks.forEach { k -> println("  upgrade ${track.key.padEnd(8)} ${"$k/${track.steps.size}".padEnd(6)} " + at(played.upgraded["${track.key}-$k"])) }
+        }
+        println("  coins earned per day: " + played.coinsEarned.entries.joinToString { "day ${it.key}: ${it.value}" })
     }
 
     private val minutesPerDay = 24 * 60L
@@ -132,8 +189,9 @@ class FarmBalanceTest {
 
     @Test
     fun nonstopPlayReachesEveryAchievement() {
-        val opened = play(nonstop, 60)
-        report("a look every 2 minutes, day and night", opened)
+        val played = play(nonstop, 60)
+        val opened = played.opened
+        report("a look every 2 minutes, day and night", played)
         assertAllInOrder(opened)
         // Even without ever stopping, the net takes more than two days (the first table: under an hour).
         assertTrue("${opened["building-net"]} min", opened.getValue("building-net") >= 2 * minutesPerDay)
@@ -141,8 +199,9 @@ class FarmBalanceTest {
 
     @Test
     fun anAvidPlayerTakesDaysToTheNetButGetsTheFirstAwardsInTheFirstHour() {
-        val opened = play(avid, 60)
-        report("a look every 5 minutes from 7 to 23", opened)
+        val played = play(avid, 60)
+        val opened = played.opened
+        report("a look every 5 minutes from 7 to 23", played)
         assertAllInOrder(opened)
         // Carrot, hens and corn come within the first hour of play (play starts at 7:00).
         listOf("crop-carrot", "animal-chicken", "crop-corn").forEach { assertTrue("$it ${opened[it]}", opened.getValue(it) <= 8 * 60) }
@@ -152,8 +211,9 @@ class FarmBalanceTest {
 
     @Test
     fun relaxedPlayReachesEveryAchievementToo() {
-        val opened = play(relaxed, 120)
-        report("a look every hour from 8 to 22", opened)
+        val played = play(relaxed, 120)
+        val opened = played.opened
+        report("a look every hour from 8 to 22", played)
         assertAllInOrder(opened)
         // More than a week, not one afternoon.
         assertTrue("${opened["building-net"]} min", opened.getValue("building-net") >= 7 * minutesPerDay)

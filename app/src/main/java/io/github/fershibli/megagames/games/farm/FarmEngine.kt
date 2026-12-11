@@ -195,7 +195,7 @@ data class Mill(val jobs: List<MillJob> = emptyList())
 
 /**
  * The lake once built. [baits] were in the tin at [baitSince]; one more comes back every
- * [FarmRules.BAIT_MINUTES] up to [FarmRules.BAITS]. [net] is when the fish the net is catching
+ * [FarmRules.baitMinutes] up to [FarmRules.baitMax]. [net] is when the fish the net is catching
  * started (null while the lake has no net).
  */
 @Serializable
@@ -248,6 +248,8 @@ data class FarmWorld(
     val version: Int = 0,
     /** Special orders for animals an old farm already had (see [SpecialOrder]). */
     val specials: List<SpecialOrder> = emptyList(),
+    /** How far each upgrade went (all 0 in older saves: the farm works as before). */
+    val upgrades: FarmUpgrades = FarmUpgrades(),
 ) {
     fun count(item: Item): Int = barn[item.key] ?: 0
 }
@@ -276,16 +278,18 @@ object FarmRules {
     private const val DAY_MS = 24 * 60 * MINUTE
 
     /** The format of the farm's save written by this version (see [migrate]). */
-    const val SAVE_VERSION = 1
+    const val SAVE_VERSION = 2
 
-    /** The mill grinds one thing at a time and holds up to this many jobs, finished or not. */
+    /**
+     * Before any upgrade the mill grinds one thing at a time and holds up to this many jobs,
+     * finished or not; each mill upgrade grinds one more at once and holds one more.
+     */
     const val MILL_QUEUE = 3
 
-    /** The lake's bait tin holds this many; one comes back every [BAIT_MINUTES]. */
+    /** Before any upgrade the lake's bait tin holds this many; see [baitMinutes] for how fast they come back. */
     const val BAITS = 5
-    const val BAIT_MINUTES = 10
 
-    /** The net catches one fish every [NET_MINUTES] and keeps up to [MAX_WAITING] of them. */
+    /** Before any upgrade the net catches one fish every [NET_MINUTES] and keeps up to [MAX_WAITING] of them. */
     const val NET_MINUTES = 20
 
     /** A fish bites between these many milliseconds after the cast (scaled by the pace). */
@@ -295,8 +299,6 @@ object FarmRules {
     /** Time to pull once a fish bites, at the normal pace (longer with a calmer one). */
     const val PULL_MS = 4_000L
 
-    private const val BAIT_MS = BAIT_MINUTES * MINUTE
-    private const val NET_MS = NET_MINUTES * MINUTE
 
     /**
      * Prices of "Collect all" and "Water all", in coins (chosen values, kept here so they are easy to review).
@@ -376,7 +378,7 @@ object FarmRules {
         val plot = world.plots.getOrNull(index) ?: return world
         val crop = plot.sown ?: return world
         if (stage(plot, now) != Stage.RIPE) return world
-        return world.copy(plots = world.plots.replace(index, Plot()), barn = world.barn.add(crop.item, YIELD))
+        return world.copy(plots = world.plots.replace(index, Plot()), barn = world.barn.add(crop.item, yieldOf(world)))
     }
 
     fun harvestAll(world: FarmWorld, now: Long): FarmWorld =
@@ -392,7 +394,7 @@ object FarmRules {
      * field could leave the farm with nothing to sow and nothing to sell.
      */
     fun canBuyPlot(world: FarmWorld): Boolean =
-        world.plots.size < MAX_PLOTS && world.coins >= plotCost(world) && somethingGrowing(world)
+        world.plots.size < maxPlots(world) && world.coins >= plotCost(world) && somethingGrowing(world)
 
     fun buyPlot(world: FarmWorld): FarmWorld {
         if (!canBuyPlot(world)) return world
@@ -424,7 +426,7 @@ object FarmRules {
     }
 
     fun buyAnimal(world: FarmWorld, animal: Animal, now: Long): FarmWorld {
-        if (world.pens.size >= MAX_PENS || world.coins < animal.cost || animal.stars > world.stars) return world
+        if (world.pens.size >= maxPens(world) || world.coins < animal.cost || animal.stars > world.stars) return world
         return world.copy(coins = world.coins - animal.cost, pens = world.pens + Pen(animal.key, now, adopted = now))
     }
 
@@ -438,8 +440,11 @@ object FarmRules {
      * one point and each day owned is [FarmProgress.POINTS_PER_DAY]; every [POINTS_PER_HEART]
      * points give a heart. It only grows.
      */
-    fun affection(pen: Pen, now: Long): Int =
-        (1 + (pen.pats + daysOwned(pen, now) * FarmProgress.POINTS_PER_DAY) / POINTS_PER_HEART).coerceIn(1, MAX_HEARTS)
+    fun affection(pen: Pen, now: Long, perDay: Int = FarmProgress.POINTS_PER_DAY): Int =
+        (1 + (pen.pats + daysOwned(pen, now) * perDay) / POINTS_PER_HEART).coerceIn(1, MAX_HEARTS)
+
+    /** The affection of [pen] on this farm: a better pasture adds points for every day on the farm (see [pointsPerDay]). */
+    fun affection(world: FarmWorld, pen: Pen, now: Long): Int = affection(pen, now, pointsPerDay(world))
 
     /** Whether a pat on [pen] at [now] counts: the first one, or one after the cooldown. */
     fun canPat(pen: Pen, now: Long): Boolean =
@@ -526,7 +531,7 @@ object FarmRules {
         val paid = world.copy(coins = world.coins - building.cost)
         return when (building) {
             Building.MILL -> paid.copy(mill = Mill())
-            Building.LAKE -> paid.copy(lake = Lake(BAITS, now))
+            Building.LAKE -> paid.copy(lake = Lake(baitMax(paid), now))
             Building.NET -> paid.copy(lake = paid.lake?.copy(net = now))
         }
     }
@@ -543,8 +548,17 @@ object FarmRules {
     /** Jobs in the queue, finished or not. */
     fun millJobs(world: FarmWorld): Int = world.mill?.jobs?.size ?: 0
 
-    /** The job being ground at [now] (the first one not finished), or null when the mill is idle. */
-    fun millCurrent(world: FarmWorld, now: Long): MillJob? = world.mill?.jobs?.firstOrNull { it.end > now }
+    /**
+     * The job being ground at [now] that finishes first (with one at a time, the first one not
+     * finished), or null when the mill is idle.
+     */
+    fun millCurrent(world: FarmWorld, now: Long): MillJob? {
+        val jobs = world.mill?.jobs ?: return null
+        return jobs.filter { it.start <= now && it.end > now }.minByOrNull { it.end } ?: jobs.firstOrNull { it.end > now }
+    }
+
+    /** How many jobs are being ground at [now] (up to [millAtOnce]). */
+    fun millGrinding(world: FarmWorld, now: Long): Int = world.mill?.jobs?.count { it.start <= now && it.end > now } ?: 0
 
     /** Whether the sails turn: a job is not finished yet. */
     fun millWorking(world: FarmWorld, now: Long): Boolean = millCurrent(world, now) != null
@@ -562,16 +576,37 @@ object FarmRules {
     fun missing(world: FarmWorld, recipe: Recipe): Int = (recipe.amount - world.count(recipe.input)).coerceAtLeast(0)
 
     fun canGrind(world: FarmWorld, recipe: Recipe): Boolean =
-        world.mill != null && millJobs(world) < MILL_QUEUE && missing(world, recipe) == 0
+        world.mill != null && millJobs(world) < millQueue(world) && missing(world, recipe) == 0
+
+    /**
+     * When a new job would start in a mill that grinds [atOnce] jobs at a time: now, if a place is
+     * free, or else when the first place frees up. The places free up as the latest jobs end, so
+     * the [atOnce]-th latest end among the jobs not finished is when one becomes free.
+     */
+    private fun nextStart(jobs: List<MillJob>, atOnce: Int, now: Long): Long {
+        val ends = jobs.map { it.end }.filter { it > now }.sortedDescending()
+        return if (ends.size < atOnce) now else maxOf(now, ends[atOnce - 1])
+    }
+
+    /**
+     * The queue planned again for [atOnce] places (after a mill upgrade): what already started goes
+     * on, and what waits starts as soon as a place is free, in the same order.
+     */
+    private fun replan(mill: Mill, atOnce: Int, now: Long): Mill {
+        val (started, waiting) = mill.jobs.partition { it.start <= now }
+        val jobs = started.toMutableList()
+        for (job in waiting) jobs += job.copy(start = nextStart(jobs, atOnce, now))
+        return mill.copy(jobs = jobs)
+    }
 
     /**
      * Takes the ingredients from the barn and puts the recipe at the end of the queue. It starts
-     * now, or when the job before it ends.
+     * now if the mill has a free place (see [millAtOnce]), or when one frees up.
      */
     fun grind(world: FarmWorld, recipe: Recipe, now: Long): FarmWorld {
         val mill = world.mill ?: return world
         if (!canGrind(world, recipe)) return world
-        val start = maxOf(now, mill.jobs.maxOfOrNull { it.end } ?: now)
+        val start = nextStart(mill.jobs, millAtOnce(world), now)
         return world.copy(
             barn = world.barn.add(recipe.input, -recipe.amount),
             mill = mill.copy(jobs = mill.jobs + MillJob(recipe.key, start)),
@@ -588,28 +623,33 @@ object FarmRules {
 
     // The lake: fishing with the rod.
 
-    /** Baits in the tin of [lake] at [now], counting the ones that came back. */
-    private fun baitsAt(lake: Lake, now: Long): Int =
-        if (lake.baits >= BAITS) BAITS else (lake.baits + (now - lake.baitSince).coerceAtLeast(0L) / BAIT_MS).toInt().coerceAtMost(BAITS)
+    /** Baits in the tin of [lake] at [now], counting the ones that came back (one every [ms], up to [max]). */
+    private fun baitsAt(lake: Lake, now: Long, max: Int, ms: Long): Int =
+        if (lake.baits >= max) max else (lake.baits + (now - lake.baitSince).coerceAtLeast(0L) / ms).toInt().coerceAtMost(max)
+
+    private fun baitsAt(world: FarmWorld, lake: Lake, now: Long): Int = baitsAt(lake, now, baitMax(world), baitMs(world))
 
     /** Baits ready at [now] (0 without a lake). */
-    fun baits(world: FarmWorld, now: Long): Int = world.lake?.let { baitsAt(it, now) } ?: 0
+    fun baits(world: FarmWorld, now: Long): Int = world.lake?.let { baitsAt(world, it, now) } ?: 0
 
     /** Milliseconds until the next bait comes back (0 with a full tin or no lake). */
     fun nextBaitMs(world: FarmWorld, now: Long): Long {
         val lake = world.lake ?: return 0L
-        if (baitsAt(lake, now) >= BAITS) return 0L
-        return BAIT_MS - (now - lake.baitSince).coerceAtLeast(0L) % BAIT_MS
+        if (baitsAt(world, lake, now) >= baitMax(world)) return 0L
+        val ms = baitMs(world)
+        return ms - (now - lake.baitSince).coerceAtLeast(0L) % ms
     }
 
     /**
      * The tin with [n] baits at [now]. A full tin starts its clock afresh; otherwise the bait on
      * its way keeps its progress.
      */
-    private fun withBaits(lake: Lake, n: Int, now: Long): Lake {
-        val have = baitsAt(lake, now)
-        if (n >= BAITS || have >= BAITS) return lake.copy(baits = n.coerceAtMost(BAITS), baitSince = now)
-        val since = lake.baitSince + (have - lake.baits).coerceAtLeast(0) * BAIT_MS
+    private fun withBaits(world: FarmWorld, lake: Lake, n: Int, now: Long): Lake {
+        val max = baitMax(world)
+        val ms = baitMs(world)
+        val have = baitsAt(lake, now, max, ms)
+        if (n >= max || have >= max) return lake.copy(baits = n.coerceAtMost(max), baitSince = now)
+        val since = lake.baitSince + (have - lake.baits).coerceAtLeast(0) * ms
         return lake.copy(baits = n, baitSince = since)
     }
 
@@ -631,19 +671,19 @@ object FarmRules {
      */
     fun cast(world: FarmWorld, now: Long, random: Random, pace: Float = 1f): Pair<FarmWorld, Cast>? {
         val lake = world.lake ?: return null
-        val n = baitsAt(lake, now)
+        val n = baitsAt(world, lake, now)
         if (n <= 0) return null
         val wait = BITE_MIN_MS + random.nextLong(BITE_MAX_MS - BITE_MIN_MS + 1)
         val cast = Cast(now, now + (wait * pace).toLong(), pickFish(random))
-        return world.copy(lake = withBaits(lake, n - 1, now)) to cast
+        return world.copy(lake = withBaits(world, lake, n - 1, now)) to cast
     }
 
     /** Gives a bait back, when the card is closed before anything was caught. */
     fun returnBait(world: FarmWorld, now: Long): FarmWorld {
         val lake = world.lake ?: return world
-        val n = baitsAt(lake, now)
-        if (n >= BAITS) return world
-        return world.copy(lake = withBaits(lake, n + 1, now))
+        val n = baitsAt(world, lake, now)
+        if (n >= baitMax(world)) return world
+        return world.copy(lake = withBaits(world, lake, n + 1, now))
     }
 
     /** Milliseconds to pull once a fish bites, with the time [window] times longer. */
@@ -667,17 +707,18 @@ object FarmRules {
 
     // The lake: the net.
 
-    /** Fish waiting in the net at [now], from 0 to [MAX_WAITING]. */
+    /** Fish waiting in the net at [now], from 0 to [netMax]. */
     fun netWaiting(world: FarmWorld, now: Long): Int {
         val since = world.lake?.net ?: return 0
-        return ((now - since).coerceAtLeast(0L) / NET_MS).toInt().coerceIn(0, MAX_WAITING)
+        return ((now - since).coerceAtLeast(0L) / netMs(world)).toInt().coerceIn(0, netMax(world))
     }
 
     /** Milliseconds until the net catches its next fish (0 when it is full or there is none). */
     fun netRemainingMs(world: FarmWorld, now: Long): Long {
         val since = world.lake?.net ?: return 0L
-        if (netWaiting(world, now) >= MAX_WAITING) return 0L
-        return NET_MS - (now - since).coerceAtLeast(0L) % NET_MS
+        if (netWaiting(world, now) >= netMax(world)) return 0L
+        val ms = netMs(world)
+        return ms - (now - since).coerceAtLeast(0L) % ms
     }
 
     /** Which fish the net caught at the moment [at]: chosen from the moment itself, so it never changes. */
@@ -686,7 +727,8 @@ object FarmRules {
     /** What the net holds at [now], by item. */
     fun netReady(world: FarmWorld, now: Long): Map<Item, Int> {
         val since = world.lake?.net ?: return emptyMap()
-        return (1..netWaiting(world, now)).map { netFish(since + it * NET_MS).item }.groupingBy { it }.eachCount()
+        val ms = netMs(world)
+        return (1..netWaiting(world, now)).map { netFish(since + it * ms).item }.groupingBy { it }.eachCount()
     }
 
     /** Takes the net's fish to the barn; a full net starts afresh, otherwise the next fish keeps its progress. */
@@ -696,9 +738,129 @@ object FarmRules {
         val n = netWaiting(world, now)
         if (n == 0) return world
         val barn = netReady(world, now).entries.fold(world.barn) { b, (item, k) -> b.add(item, k) }
-        val next = if (n >= MAX_WAITING) now else since + n * NET_MS
+        val next = if (n >= netMax(world)) now else since + n * netMs(world)
         return world.copy(barn = barn, lake = lake.copy(net = next))
     }
+
+    // Upgrades (backlog item 26): what each level does. Level 0 is the farm as it was before.
+
+    /** What a ripe bed gives: [YIELD], and one more per soil upgrade (up to three times as much). */
+    fun yieldOf(world: FarmWorld): Int = YIELD + world.upgrades.soil
+
+    /** How many beds the field may have: [MAX_PLOTS], and more with each field upgrade. */
+    fun maxPlots(world: FarmWorld): Int = MAX_PLOTS + FarmUpgradeValues.BEDS_PER_STEP * world.upgrades.beds
+
+    /** How many animals the paddock may have: [MAX_PENS], and more with each paddock upgrade. */
+    fun maxPens(world: FarmWorld): Int = MAX_PENS + FarmUpgradeValues.PENS_PER_STEP * world.upgrades.pens
+
+    /** Points of affection each day on the farm gives: a better pasture adds one per step. */
+    fun pointsPerDay(world: FarmWorld): Int = FarmProgress.POINTS_PER_DAY + world.upgrades.pasture
+
+    /** How many jobs the mill grinds at the same time. */
+    fun millAtOnce(world: FarmWorld): Int = FarmUpgradeValues.MILL_AT_ONCE + world.upgrades.mill
+
+    /** How many jobs the mill holds, finished or not: those it grinds at once and two more waiting. */
+    fun millQueue(world: FarmWorld): Int = MILL_QUEUE + world.upgrades.mill
+
+    /**
+     * How many different ingredients a recipe of the mill may have. Each step of the mill brings a
+     * step of the recipes with it, as an award (the recipes with more ingredients come with the
+     * feed and secret recipes of backlog item 24; today's recipes all have one).
+     */
+    fun recipeIngredients(world: FarmWorld): Int = 1 + world.upgrades.mill
+
+    /** How many baits the lake's tin holds. */
+    fun baitMax(world: FarmWorld): Int = BAITS + world.upgrades.baitTin
+
+    /** Minutes for one bait to come back: [FarmUpgradeValues.BAIT_START_MINUTES], one less per speed upgrade. */
+    fun baitMinutes(world: FarmWorld): Int =
+        (FarmUpgradeValues.BAIT_START_MINUTES - world.upgrades.baitSpeed).coerceAtLeast(FarmUpgradeValues.BAIT_MIN_MINUTES)
+
+    private fun baitMs(world: FarmWorld): Long = baitMinutes(world) * MINUTE
+
+    /** How many lines can be in the water at once. */
+    fun lines(world: FarmWorld): Int = (1 + world.upgrades.lines).coerceAtMost(FarmUpgradeValues.MAX_LINES)
+
+    /** Minutes for the net to catch a fish: [NET_MINUTES], less with each speed upgrade. */
+    fun netMinutes(world: FarmWorld): Int =
+        (NET_MINUTES - FarmUpgradeValues.NET_SPEED_STEP * world.upgrades.netSpeed).coerceAtLeast(FarmUpgradeValues.NET_MIN_MINUTES)
+
+    private fun netMs(world: FarmWorld): Long = netMinutes(world) * MINUTE
+
+    /** How many fish the net keeps waiting. */
+    fun netMax(world: FarmWorld): Int = MAX_WAITING + world.upgrades.netSize
+
+    /**
+     * Whether [track] shows up: its building stands (if it belongs to one) and the farm has the
+     * stars it asks for. Stars are never spent.
+     */
+    fun isOpen(world: FarmWorld, track: UpgradeTrack): Boolean =
+        world.stars >= track.price.stars && (track.needs == null || isBuilt(world, track.needs))
+
+    /** Steps of [track] already bought. */
+    fun stepsDone(world: FarmWorld, track: UpgradeTrack): Int = track.steps.distinct().sumOf { world.upgrades.level(it) }
+
+    /**
+     * The next step of [track]: the first one in its order not bought yet (null once it is all
+     * done). A step is bought when its kind has reached it: the n-th step of a kind is done when
+     * that kind's level is at least n.
+     */
+    fun nextStep(world: FarmWorld, track: UpgradeTrack): UpgradeStep? {
+        val seen = HashMap<UpgradeKind, Int>()
+        track.steps.forEachIndexed { i, kind ->
+            val n = (seen[kind] ?: 0) + 1
+            seen[kind] = n
+            if (world.upgrades.level(kind) < n) return UpgradeStep(track, i, kind, track.cost(i))
+        }
+        return null
+    }
+
+    /** The value [kind] gives now (or with [extra] more steps): what the upgrade list shows. */
+    fun upgradeValue(world: FarmWorld, kind: UpgradeKind, extra: Int = 0): Int {
+        val w = if (extra == 0) world else world.copy(upgrades = (1..extra).fold(world.upgrades) { u, _ -> u.plus(kind) })
+        return when (kind) {
+            UpgradeKind.MILL_AT_ONCE -> millAtOnce(w)
+            UpgradeKind.SOIL_YIELD -> yieldOf(w)
+            UpgradeKind.MORE_BEDS -> maxPlots(w)
+            UpgradeKind.PASTURE -> w.upgrades.pasture
+            UpgradeKind.MORE_PENS -> maxPens(w)
+            UpgradeKind.BAIT_SPEED -> baitMinutes(w)
+            UpgradeKind.BAIT_TIN -> baitMax(w)
+            UpgradeKind.LINES -> lines(w)
+            UpgradeKind.NET_SPEED -> netMinutes(w)
+            UpgradeKind.NET_SIZE -> netMax(w)
+        }
+    }
+
+    /** Coins still missing for the next step of [track] (0 when the farm has enough or nothing is left). */
+    fun upgradeCoinsMissing(world: FarmWorld, track: UpgradeTrack): Int =
+        nextStep(world, track)?.let { (it.cost - world.coins).coerceAtLeast(0) } ?: 0
+
+    fun canUpgrade(world: FarmWorld, track: UpgradeTrack): Boolean {
+        val step = nextStep(world, track) ?: return false
+        return isOpen(world, track) && world.coins >= step.cost
+    }
+
+    /**
+     * Buys the next step of [track] at [now]. What is on its way keeps its progress: the bait
+     * coming back and the jobs already grinding go on, and the mill plans what waits again with
+     * its new places. Without the coins or the stars nothing changes and nothing is charged.
+     */
+    fun upgrade(world: FarmWorld, track: UpgradeTrack, now: Long): FarmWorld {
+        if (!canUpgrade(world, track)) return world
+        val step = nextStep(world, track) ?: return world
+        // The tin as it is now, counted with the old speed, before the new one applies.
+        val lake = world.lake?.let { withBaits(world, it, baitsAt(world, it, now), now) }
+        val up = world.copy(coins = world.coins - step.cost, upgrades = world.upgrades.plus(step.kind), lake = lake)
+        val mill = up.mill?.let { replan(it, millAtOnce(up), now) }
+        return up.copy(mill = mill)
+    }
+
+    /** The level of the look of [track] (backlog item 27): from 0 to [FarmUpgradeValues.TIERS], as its steps are bought. */
+    fun tier(world: FarmWorld, track: UpgradeTrack): Int = stepsDone(world, track) * FarmUpgradeValues.TIERS / track.steps.size
+
+    /** The level every upgrade has reached (the lowest [tier]): the truck's look follows it (backlog item 27). */
+    fun farmTier(world: FarmWorld): Int = UpgradeTrack.entries.minOf { tier(world, it) }
 
     // Gathering everything at once.
 
@@ -785,8 +947,8 @@ object FarmRules {
 
     /** The pens [order] would sell: that kind with at least its hearts, the least fond first (the ones the person likes most stay), up to its count. */
     private fun penIndicesToSell(world: FarmWorld, order: SpecialOrder, now: Long): List<Int> =
-        world.pens.indices.filter { world.pens[it].kind == order.kind && affection(world.pens[it], now) >= order.hearts }
-            .sortedBy { affection(world.pens[it], now) }.take(order.count)
+        world.pens.indices.filter { world.pens[it].kind == order.kind && affection(world, world.pens[it], now) >= order.hearts }
+            .sortedBy { affection(world, world.pens[it], now) }.take(order.count)
 
     /**
      * Whether the farm still has the animals [order] names, with its hearts. Animals only leave
@@ -835,7 +997,21 @@ object FarmRules {
     fun migrate(world: FarmWorld, now: Long): FarmWorld {
         var w = world
         if (w.version < 1) w = fromV0(w, now)
+        if (w.version < 2) w = fromV1(w)
         return w
+    }
+
+    /**
+     * Version 1 to 2 (the upgrades of backlog item 26). Every upgrade starts at level 0, which is
+     * the farm as it was, except for one thing: a new lake now brings a bait back every
+     * [FarmUpgradeValues.BAIT_START_MINUTES] minutes, so a farm that already had its lake keeps the
+     * speed it had ([FarmUpgradeValues.OLD_LAKE_BAIT_MINUTES] minutes) as speed upgrades already
+     * bought. Nothing else changes.
+     */
+    private fun fromV1(old: FarmWorld): FarmWorld {
+        val speed = FarmUpgradeValues.BAIT_START_MINUTES - FarmUpgradeValues.OLD_LAKE_BAIT_MINUTES
+        val upgrades = if (old.lake != null && old.upgrades.baitSpeed < speed) old.upgrades.copy(baitSpeed = speed) else old.upgrades
+        return old.copy(version = 2, upgrades = upgrades)
     }
 
     /**

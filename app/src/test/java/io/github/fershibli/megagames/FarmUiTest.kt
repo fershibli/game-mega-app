@@ -32,6 +32,7 @@ import io.github.fershibli.megagames.games.farm.Crop
 import io.github.fershibli.megagames.games.farm.FARM_WORLD_KEY
 import io.github.fershibli.megagames.games.farm.FarmClock
 import io.github.fershibli.megagames.games.farm.FarmRules
+import io.github.fershibli.megagames.games.farm.FarmUpgrades
 import io.github.fershibli.megagames.games.farm.FarmWorld
 import io.github.fershibli.megagames.games.farm.Item
 import io.github.fershibli.megagames.games.farm.Fish
@@ -315,11 +316,19 @@ class FarmUiTest {
     }
 
     @Test
-    fun theBuildButtonGoesAwayOnceTheMillTheLakeAndTheNetAreBuilt() {
-        seed(FarmWorld(coins = 0, stars = Building.NET.stars + 5, mill = Mill(), lake = Lake(FarmRules.BAITS, clock.time, net = clock.time)))
+    fun theBuildButtonGoesAwayWhenNothingIsLeftToBuildOrUpgrade() {
+        val built = FarmWorld(coins = 0, stars = Building.NET.stars + 5, mill = Mill(), lake = Lake(FarmRules.BAITS, clock.time, net = clock.time))
+        seed(built.copy(upgrades = FarmUpgrades(mill = 4, soil = 4, beds = 3, pasture = 3, pens = 3, baitSpeed = 25, baitTin = 25, lines = 3, netSpeed = 3, netSize = 1)))
         show()
         rule.onNodeWithTag("farm-lake").assertExists()
         rule.onNodeWithTag("farm-build").assertDoesNotExist()
+    }
+
+    @Test
+    fun withEverythingBuiltTheButtonSaysUpgrades() {
+        seed(FarmWorld(coins = 0, stars = Building.NET.stars + 5, mill = Mill(), lake = Lake(FarmRules.BAITS, clock.time, net = clock.time)))
+        show()
+        rule.onNodeWithTag("farm-build").assertTextEquals("Upgrades")
     }
 
     // The lake.
@@ -410,10 +419,10 @@ class FarmUiTest {
         rule.onNodeWithTag("farm-lake").performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-fishing-baits").assertTextEquals("Bait: 0/5")
-        rule.onNodeWithTag("farm-fishing-button").assertTextEquals("Next bait: 7 min").assertIsNotEnabled()
-        rule.onNodeWithTag("farm-fishing-status").assertTextEquals("No bait for now. One comes back every 10 min.")
-        // Seven minutes later it is back.
-        clock.time += 7 * minute
+        rule.onNodeWithTag("farm-fishing-button").assertTextEquals("Next bait: 27 min").assertIsNotEnabled()
+        rule.onNodeWithTag("farm-fishing-status").assertTextEquals("No bait for now. One comes back every 30 min.")
+        // A new lake brings a bait back every 30 minutes (sooner with its upgrades): 27 minutes later it is back.
+        clock.time += 27 * minute
         rule.mainClock.advanceTimeBy(1_500)
         rule.waitForIdle()
         rule.onNodeWithTag("farm-fishing-baits").assertTextEquals("Bait: 1/5")
@@ -467,7 +476,8 @@ class FarmUiTest {
         assertEquals(clock.time, stored().lake!!.net)
         assertEquals(7, stored().coins)
         rule.onNodeWithText("The net is in the lake!", substring = true).assertExists()
-        rule.onNodeWithTag("farm-build").assertDoesNotExist()
+        // Everything is built: the button now leads to the upgrades.
+        rule.onNodeWithTag("farm-build").assertTextEquals("Upgrades")
     }
 
     @Test

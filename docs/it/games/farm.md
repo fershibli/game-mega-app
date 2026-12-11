@@ -16,7 +16,7 @@ Quando tocchi un'aiuola o un animale, ciò che dice (il nome, il tempo che manca
 - **Annaffiare** (tocca un’aiuola con una goccia blu, o **Annaffia tutto**) fa crescere il resto due volte più in fretta. Basta una volta per pianta.
 - Tocca un’aiuola matura: dà **due** del suo raccolto, che vanno subito nel fienile. **Prendi tutto** lo fa con tutte le aiuole mature insieme e porta anche ciò che hanno prodotto gli animali. Il pulsante si accende quando c’è qualcosa di pronto e dice cosa è andato nel fienile, per esempio «Nel fienile: Lattuga ×4, Uovo ×2».
 - **Prendi tutto** e **Annaffia tutto** costano qualche moneta, e il prezzo è sul pulsante, accanto alla moneta. **Prendi tutto** costa 1 moneta più 1 per aiuola e 2 per animale; **Annaffia tutto** costa 1 moneta più 1 per aiuola (gli animali non contano). Più la fattoria è grande, più costa, ma mai più di un’aiuola nuova. Se mancano monete, il pulsante riposa e una riga lo spiega: toccare le aiuole e gli animali uno alla volta è sempre gratis, quindi non si perde nulla.
-- **Nuova aiuola** allarga l’orto, fino a dodici aiuole. Prima chiede, con il disegno di un’aiuola che cresce, e serve aver già seminato qualcosa: così c’è sempre un raccolto da vendere. L’aiuola nuova lampeggia per un momento, per vedere dove si trova.
+- **Nuova aiuola** allarga l’orto, fino a dodici aiuole (fino a diciotto con le migliorie dell’orto). Prima chiede, con il disegno di un’aiuola che cresce, e serve aver già seminato qualcosa: così c’è sempre un raccolto da vendere. L’aiuola nuova lampeggia per un momento, per vedere dove si trova.
 
 | Pianta | Tempo | Semi | Si vende a (l’uno) | Stelle |
 |---|---|---|---|---|
@@ -40,7 +40,7 @@ Compra gli animali con **Compra un animale**. Ognuno produce da solo e tiene fin
 **Affetto.** Tocca un’aiuola seminata o un animale: risponde con un saltello o una dondolata, e un cuoricino sale fluttuando sopra di lui. Ogni animale ha da **1 a 5 cuori** di affetto («Affetto: 3 su 5» nella descrizione, per i lettori di schermo), e un tocco mostra insieme tanti cuori quanti ne ha. Cresce quando lo accarezzi (una carezza conta una volta ogni **2 ore** per animale, quindi toccare di continuo non lo riempie in un colpo) e con il passare dei giorni. Non cala mai, e non si perde né manca nulla in nessun caso: è solo per le coccole. Il tocco fa sempre ciò che faceva (raccogliere, mietere, leggere la scheda). Con le animazioni spente nulla si muove e il cuore resta fermo un momento. Ogni cuore richiede **10** punti: uno per ogni carezza che conta e uno per ogni giorno nella fattoria, quindi i cinque cuori richiedono giorni di cure. Quando tocchi un animale, la scheda sopra la fattoria mostra i suoi cuori allo stesso modo.
 
 ## Costruire e il mulino
-Il pulsante **Costruisci** (accanto a **Nuova aiuola** e **Compra un animale**) apre l’elenco di ciò che si può costruire, ognuno con il suo disegno, il prezzo accanto alla moneta e quante stelle mancano ancora. Ciò che non è ancora disponibile appare sbiadito; tocca ciò che è pronto per costruirlo. Il pulsante sparisce quando è tutto costruito.
+Il pulsante **Costruisci** (accanto a **Nuova aiuola** e **Compra un animale**) apre l’elenco di ciò che si può costruire, ognuno con il suo disegno, il prezzo accanto alla moneta e quante stelle mancano ancora. Ciò che non è ancora disponibile appare sbiadito; tocca ciò che è pronto per costruirlo. Dopo le costruzioni vengono le **migliorie** (vedi sotto); quando è tutto costruito il pulsante dice **Migliorie**, e sparisce quando non resta più niente.
 
 Il **mulino** richiede **126 stelle** e costa **120** monete. Sorge nel prato in fondo, a sinistra della fattoria, accanto all’orto. Le pale girano piano mentre lavora e si fermano quando riposa (restano ferme se le animazioni sono disattivate). Una volta costruito, il grano entra tra i semi e i vicini cominciano a chiedere anche farina di mais e farina di grano.
 
@@ -61,7 +61,7 @@ Il **lago** richiede **244 stelle** e costa **200** monete (da **Costruisci**). 
 
 Tocca il lago per aprire la scheda della pesca e tocca il grande pulsante **Lancia la lenza**. Il galleggiante resta sull’acqua per qualche secondo. Quando un pesce abbocca, il galleggiante affonda, gli compare intorno un cerchio luminoso, il telefono vibra leggermente, la scheda lo dice (il lettore dello schermo lo legge) e il pulsante diventa **Tira!**. C’è tutto il tempo per tirare: circa 4 secondi, di più con un tempo di attesa calmo. Se il pesce scappa non si perde niente: basta lanciare di nuovo. Il pesce pescato compare con il disegno e il nome e va nel fienile.
 
-Il lago ha **5 esche** ("Esche: 3/5"). Ogni lancio ne usa una, e ne torna una ogni **10 minuti**. Senza esche, il pulsante dice quando torna la prossima. Chiudere la scheda prima di pescare restituisce l’esca. Con il lago costruito, i vicini chiedono anche pesci.
+Il lago ha **5 esche** ("Esche: 3/5"). Ogni lancio ne usa una, e ne torna una ogni **30 minuti** (prima con le migliorie del lago; un lago costruito in una versione vecchia dell’app tiene i suoi 10 minuti). Senza esche, il pulsante dice quando torna la prossima. Chiudere la scheda prima di pescare restituisce l’esca. Con il lago costruito, i vicini chiedono anche pesci.
 
 | Pesce | Frequenza | Si vende a |
 |---|---|---|
@@ -70,6 +70,22 @@ Il lago ha **5 esche** ("Esche: 3/5"). Ogni lancio ne usa una, e ne torna una og
 | Tucunaré | più raro | 30 |
 
 La **Rete del lago** è una conquista: con **330 stelle** e il lago costruito compare pronta in **Costruisci**, gratis (prima è sbiadita nella lista). Una volta messa, prende da sola un pesce ogni **20 minuti** e ne tiene fino a **3**, mostrati in un fumetto sopra il lago. Tocca il lago o **Prendi tutto** per portarli nel fienile. La lenza continua a funzionare come prima.
+
+## Migliorie
+
+Quando la fattoria è cresciuta, le monete comprano **migliorie**. Sono nell’elenco di **Costruisci**, dopo le costruzioni (quando è tutto costruito, il pulsante dice **Migliorie**); quelle del mulino sono anche in fondo alla scheda del mulino, e quelle del lago e della rete in fondo alla scheda della pesca. Ogni miglioria mostra cosa fa ora e cosa porta il passo successivo («Ora: Un'esca ogni 30 min», «Poi: Un'esca ogni 29 min»), il prezzo accanto alla moneta e, se mancano monete, quante («Monete mancanti: 40»); toccala per comprare il passo successivo. Le migliorie costano solo monete: le stelle non si spendono mai, ma alcune migliorie compaiono solo quando la fattoria ha abbastanza stelle. Migliorando non si perde niente: ciò che cresce, si macina o torna continua.
+
+| Miglioria | Dove | Compare | Ogni passo | Passi | Primo prezzo | Ultimo prezzo |
+|---|---|---|---|---|---|---|
+| Terreno | **Costruisci** | 56 stelle | ogni aiuola matura dà uno in più (2 → 6) | 4 | 1500 | 23400 |
+| Orto | **Costruisci** | 86 stelle | spazio per 2 aiuole in più (12 → 18) | 3 | 3000 | 18800 |
+| Pascolo | **Costruisci** | 56 stelle | un punto di affetto in più al giorno nella fattoria | 3 | 1200 | 7500 |
+| Recinto | **Costruisci** | 86 stelle | spazio per un animale in più (6 → 9) | 3 | 4000 | 25000 |
+| Mulino | scheda del mulino, **Costruisci** | con il mulino | macina uno in più insieme (1 → 5) e ne tiene uno in più in coda | 4 | 5000 | 40000 |
+| Lago | scheda della pesca, **Costruisci** | con il lago | un’esca un minuto prima (30 → 5 min) o un’esca in più nel barattolo (5 → 30), a turno; una canna in più ogni 6 coppie (fino a 4) | 53 | 400 | 35300 |
+| Rete del lago | scheda della pesca, **Costruisci** | con la rete | più veloce (20 → 15 → 10 → 5 min) o tiene un pesce in più (3 → 4), a turno | 4 | 20000 | 82000 |
+
+Ogni passo costa un po’ più del precedente. Con più canne, ogni canna ha il suo disegno, il suo testo e il suo pulsante; con quattro, il disegno di ogni canna è il suo pulsante (toccalo per lanciare, e di nuovo per tirare). Ogni passo del mulino apre anche un passo delle ricette (ricette con più ingredienti), per le nuove ricette che arriveranno.
 
 ## Il fienile
 Tutto ciò che raccogli aspetta nel fienile, con il suo prezzo. **Vendi 1** o **Vendi tutto** lo trasforma in monete. Se resti senza monete, c’è sempre qualcosa da vendere, o una lattuga da seminare per due monete.
