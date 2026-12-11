@@ -1136,22 +1136,49 @@ class FarmTest {
     }
 
     @Test
-    fun deliveringASpecialOrderPaysLikeAnOrderAndTheAnimalsStay() {
+    fun deliveringASpecialOrderSellsTheAnimalsItListsAndPays() {
         val w = FarmRules.migrate(oldFarm(), t0)
         val cow = w.specials[0]
-        val after = FarmRules.deliverSpecial(w, 0, t0 + min)
+        val now = t0 + 60 * min
+        val after = FarmRules.deliverSpecial(w, 0, now)
         assertEquals(w.coins + cow.coins, after.coins)
         assertEquals(w.stars + 1, after.stars)
-        assertEquals(w.pens, after.pens)
-        assertEquals(w.barn, after.barn)
+        // The cow is gone and its pen is free; the hens and the sheep stay as they were.
+        assertEquals(w.pens.filter { it.kind != Animal.COW }, after.pens)
+        assertEquals(0, after.pens.count { it.kind == Animal.COW })
         assertEquals(w.orders, after.orders)
         assertEquals(listOf("sheep"), after.specials.map { it.animal })
-        // Delivering does not open the cow early: more cows wait for their stars, as for anyone.
-        val rich = after.copy(coins = 500, pens = after.pens.take(3))
-        assertEquals(rich, FarmRules.buyAnimal(rich, Animal.COW, t0))
-        assertEquals(4, FarmRules.buyAnimal(rich.copy(stars = Animal.COW.stars), Animal.COW, t0).pens.size)
+        // What the cow had ready went to the barn first.
+        val ready = FarmRules.waiting(w.pens.first { it.kind == Animal.COW }, now)
+        assertTrue(ready > 0)
+        assertEquals(w.count(Animal.COW.item) + ready, after.count(Animal.COW.item))
+        // Nothing else in the barn changed.
+        assertEquals(w.barn.filterKeys { it != Animal.COW.item.key }, after.barn.filterKeys { it != Animal.COW.item.key })
+        // The pen is free again: a cow can be bought once its stars are there.
+        val rich = after.copy(coins = 500, stars = Animal.COW.stars)
+        assertEquals(after.pens.size + 1, FarmRules.buyAnimal(rich, Animal.COW, now).pens.size)
         // Nothing happens for an order that is not there.
         assertEquals(after, FarmRules.deliverSpecial(after, 5, t0))
+    }
+
+    @Test
+    fun aSpecialOrderForSeveralAnimalsSellsExactlyThatManyAndKeepsTheRest() {
+        val w = FarmRules.migrate(oldFarm().copy(stars = Animal.CHICKEN.stars - 1), t0)
+        val hens = w.specials.first { it.animal == "chicken" }
+        assertEquals(2, hens.count)
+        val idx = w.specials.indexOf(hens)
+        val after = FarmRules.deliverSpecial(w, idx, t0 + min)
+        assertEquals(0, after.pens.count { it.kind == Animal.CHICKEN })
+        assertEquals(w.pens.filter { it.kind != Animal.CHICKEN }, after.pens)
+        // A third hen bought later is not part of the order: only two go, the fondest stays.
+        val three = w.copy(pens = w.pens + Pen("chicken", t0, adopted = t0 - 30 * day, pats = 60))
+        val sold = FarmRules.deliverSpecial(three, idx, t0 + min)
+        assertEquals(1, sold.pens.count { it.kind == Animal.CHICKEN })
+        assertEquals(FarmRules.MAX_HEARTS, FarmRules.affection(sold.pens.first { it.kind == Animal.CHICKEN }, t0 + min))
+        // If the farm has fewer than the order lists (cannot happen today), nothing is sold or paid.
+        val fewer = w.copy(pens = w.pens.filter { it.kind != Animal.CHICKEN }.plus(w.pens.first { it.kind == Animal.CHICKEN }))
+        assertTrue(!FarmRules.canDeliver(fewer, hens, t0))
+        assertEquals(fewer, FarmRules.deliverSpecial(fewer, idx, t0))
     }
 
     @Test

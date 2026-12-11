@@ -113,8 +113,9 @@
     <string name="farm_truck_button">Camionnette, touchez pour voir les commandes</string>
     <string name="farm_special_label">Commande spéciale</string>
     <string name="farm_special_count">%1$s : %2$d</string>
-    <string name="farm_special_note">Ces animaux sont déjà à vous et restent à la ferme.</string>
-    <string name="farm_special_delivered">Commande spéciale livrée ! Vos animaux restent avec vous. +%1$d pièces et une étoile.</string>
+    <string name="farm_special_note">À la livraison, ces animaux partent chez l\'acheteur.</string>
+    <string name="farm_special_delivered">Commande spéciale livrée ! Les animaux sont partis chez l\'acheteur. +%1$d pièces et une étoile.</string>
+    <string name="farm_special_sell">Vendre</string>
     <string name="farm_achievement_already">Déjà à votre ferme</string>
     <string name="farm_collect_all_shown">Tout ramasser (%1$s)</string>
     <string name="farm_collect_all_cost">Tout ramasser (%1$d pièces)</string>

@@ -13,7 +13,7 @@
 [![CI](https://github.com/fershibli/game-mega-app/actions/workflows/ci.yml/badge.svg)](https://github.com/fershibli/game-mega-app/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
-![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-3DDC84)
+![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
 ![APK about 1.3 MB](https://img.shields.io/badge/APK-~1.3%20MB-blue)
 ![No permissions](https://img.shields.io/badge/permissions-none-brightgreen)
 
@@ -81,7 +81,7 @@
 2. افتح الملف. إذا طلب أندرويد ذلك، فاسمح للمتصفح أو لتطبيق الملفات بـ«تثبيت التطبيقات غير المعروفة».
 3. اختياري: قارن بصمة SHA-256 للملف مع الملف `SHA256SUMS.txt` في الإصدار نفسه.
 
-يحتاج إلى أندرويد 6.0 أو أحدث. تعليمات خطوة بخطوة مع الصور: [دليل الاستخدام ← التثبيت](docs/ar/user-guide.md#التثبيت).
+يحتاج إلى أندرويد 7.0 أو أحدث. تعليمات خطوة بخطوة مع الصور: [دليل الاستخدام ← التثبيت](docs/ar/user-guide.md#التثبيت).
 
 ## لماذا يمكنك الوثوق به
 

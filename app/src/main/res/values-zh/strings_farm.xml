@@ -113,8 +113,9 @@
     <string name="farm_truck_button">皮卡，点按查看订单</string>
     <string name="farm_special_label">特别订单</string>
     <string name="farm_special_count">%1$s：%2$d</string>
-    <string name="farm_special_note">这些动物已经是你的了，会一直留在农场。</string>
-    <string name="farm_special_delivered">特别订单完成！你的动物仍然留在你身边。+%1$d 金币和一颗星。</string>
+    <string name="farm_special_note">交货后，这些动物会卖给买家。</string>
+    <string name="farm_special_delivered">特别订单完成！动物已卖给买家。+%1$d 金币和一颗星。</string>
+    <string name="farm_special_sell">出售</string>
     <string name="farm_achievement_already">已在你的农场</string>
     <string name="farm_collect_all_shown">全部收集（%1$s）</string>
     <string name="farm_collect_all_cost">全部收集（%1$d 金币）</string>

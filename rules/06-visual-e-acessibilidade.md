@@ -13,7 +13,7 @@
 - **Tamanho da miniatura:** desenhe para qualquer proporção.
 
 ## Estilo
-- **Estilo pedido pela dona do produto:** pixel art com cenário e apelo visual nos jogos de passatempo e de ação (Fazenda isométrica, tabuleiro de verdade na Trilha, Pinball temático). Quebra-cabeças e tabuleiros clássicos podem continuar em vetor, desde que caprichados (o papel cartográfico da Batalha naval).
+- **Estilo pedido por quem decide o produto:** pixel art com cenário e apelo visual nos jogos de passatempo e de ação (Fazenda isométrica, tabuleiro de verdade na Trilha, Pinball temático). Quebra-cabeças e tabuleiros clássicos podem continuar em vetor, desde que caprichados (o papel cartográfico da Batalha naval).
 - **Nada de visual "painel de botões"** em jogos de tabuleiro: precisa parecer um tabuleiro.
 - **Animações curtas e calmas**, que respeitam a configuração de movimento reduzido.
 - **Visual original:** nada de imitar a arte de jogos comerciais.

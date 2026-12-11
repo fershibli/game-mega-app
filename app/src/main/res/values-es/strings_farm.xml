@@ -113,8 +113,9 @@
     <string name="farm_truck_button">Camioneta, toca para ver los pedidos</string>
     <string name="farm_special_label">Pedido especial</string>
     <string name="farm_special_count">%1$s: %2$d</string>
-    <string name="farm_special_note">Estos animales ya son tuyos y se quedan en la granja.</string>
-    <string name="farm_special_delivered">¡Pedido especial entregado! Tus animales se quedan contigo. +%1$d monedas y una estrella.</string>
+    <string name="farm_special_note">Al entregar, estos animales van al comprador.</string>
+    <string name="farm_special_delivered">¡Pedido especial entregado! Los animales fueron al comprador. +%1$d monedas y una estrella.</string>
+    <string name="farm_special_sell">Vender</string>
     <string name="farm_achievement_already">Ya está en tu granja</string>
     <string name="farm_collect_all_shown">Recoger todo (%1$s)</string>
     <string name="farm_collect_all_cost">Recoger todo (%1$d monedas)</string>

@@ -11,7 +11,7 @@
 [![CI](https://github.com/fershibli/game-mega-app/actions/workflows/ci.yml/badge.svg)](https://github.com/fershibli/game-mega-app/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![ライセンス：MIT](https://img.shields.io/badge/license-MIT-green)
-![Android 6.0以上](https://img.shields.io/badge/Android-6.0%2B-3DDC84)
+![Android 7.0以上](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
 ![APK 約1.3 MB](https://img.shields.io/badge/APK-~1.3%20MB-blue)
 ![権限なし](https://img.shields.io/badge/permissions-none-brightgreen)
 
@@ -79,7 +79,7 @@
 2. ファイルを開きます。Android にたずねられたら、ブラウザやファイルアプリに「不明なアプリのインストール」を許可してください。
 3. 必要なら：ファイルの SHA-256 を、同じページにある `SHA256SUMS.txt` とくらべてください。
 
-Android 6.0 以降が必要です。絵つきの手順はこちら：[使い方ガイド → インストール](docs/ja/user-guide.md#インストール)
+Android 7.0 以降が必要です。絵つきの手順はこちら：[使い方ガイド → インストール](docs/ja/user-guide.md#インストール)
 
 ## 安心して使える理由
 

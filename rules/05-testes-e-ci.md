@@ -2,10 +2,11 @@
 
 ## Comandos
 ```bash
-G="./gradlew --no-daemon -Pkotlin.compiler.execution.strategy=in-process -q"
-$G :app:lintDebug :app:testDebugUnitTest; echo "EXIT=$?"
+./gradlew lintDebug testDebugUnitTest; echo "EXIT=$?"
 ```
-- **Antes de todo push para um PR:** lint e a suíte completa com `EXIT=0`. Rodar só os testes do jogo novo não basta: um jogo novo já fez falhar testes antigos (as listas comuns, o tempo total da suíte).
+- A suíte completa leva de 6 a 10 minutos. É o mesmo que o CI roda.
+- **Em máquina com pouca memória** (por exemplo, o contêiner de um agente na nuvem), o daemon do Gradle pode estourar a memória. Nesse caso, use `./gradlew --no-daemon -Pkotlin.compiler.execution.strategy=in-process -q lintDebug testDebugUnitTest`.
+- **Antes de abrir o PR e antes de pedir o merge:** lint e a suíte completa com `EXIT=0`. Rodar só os testes do jogo novo não basta: um jogo novo já fez falhar testes antigos (as listas comuns, o tempo total da suíte).
 - **Confira o código de saída.** `comando | tail` devolve o código do `tail`, e um lint vermelho já passou despercebido assim. Grave a saída num arquivo e veja o `EXIT`.
 - **Falhas:** `grep -l "<failure" app/build/test-results/testDebugUnitTest/*.xml` mostra quais testes quebraram. O motivo fica dentro de cada XML.
 
@@ -24,7 +25,7 @@ Todas as regras abaixo vieram de testes que passavam sozinhos e falhavam na suí
 - **Repita um teste novo de tela 3 vezes seguidas** antes do push.
 
 ## Capturas de tela
-- Gere com `-Pscreenshots=true --tests '*ScreenshotTest.<nome>*'`. A anotação `@GraphicsMode(NATIVE)` é obrigatória; sem ela a imagem sai preta.
+- Gere com `./gradlew testDebugUnitTest -Pscreenshots=true --tests '*ScreenshotTest.<nome>*'` (as capturas vão para `docs/screenshots/`). A anotação `@GraphicsMode(NATIVE)` é obrigatória; sem ela a imagem sai preta.
 - `python3 scripts/optimize_screenshots.py` reescreve **todos** os PNGs. Depois dele, reverta os que não são do seu PR.
 - **Olhe cada captura antes de publicar:** textos cortados, sobreposições e o idioma certo. Foi olhando que se descobriu o status cortado da Batalha naval e a aba miúda da Fazenda.
 
