@@ -11,7 +11,7 @@ Este arquivo vale para pessoas e para qualquer agente de IA (Cursor, Copilot, Co
 
 ## Quem decide
 
-- **Decisões de produto** (o que a pessoa que joga vê, ganha ou perde; jogos novos; estilo visual): **[a definir antes do merge deste PR]**. Nas regras, "quem decide o produto" quer dizer essa pessoa.
+- **Decisões de produto** (o que a pessoa que joga vê, ganha ou perde; jogos novos; estilo visual): **@fershibli e @isabelmaito, juntos.** Nas regras, "quem decide o produto" quer dizer os dois.
 - Pergunta de produto sem resposta vai para [`backlog/items/17-decisoes.md`](backlog/items/17-decisoes.md). Não implemente antes da resposta.
 - Dúvida técnica que dá para resolver fazendo (um nome, uma estrutura, um teste) não precisa de pergunta: decida, siga o padrão do código e explique no PR.
 

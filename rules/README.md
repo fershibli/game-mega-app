@@ -18,7 +18,7 @@ Cada regra existe porque algo deu errado (ou quase) na história do projeto. O "
 
 ## Termos usados nas regras
 
-- **Quem decide o produto:** a pessoa indicada no [`AGENTS.md`](../AGENTS.md#quem-decide).
+- **Quem decide o produto:** as pessoas indicadas no [`AGENTS.md`](../AGENTS.md#quem-decide).
 - **`stag`:** a branch de integração. Todo PR entra nela; a `main` só recebe a `stag` quando sai uma versão estável.
 - **Listas comuns:** os lugares onde todo jogo novo acrescenta uma linha (`GameId`, os `when` de `GameContent.kt` e `Thumbnails.kt`, `ScreenshotTest.kt`, `CHANGELOG.md`). Veja [`03-codigo.md`](03-codigo.md#listas-comuns).
 - **Mundo duradouro:** jogo sem nível e sem fim (Pet, Fazenda, Jornada), guardado no `WorldStore`. "Novo jogo" nunca apaga um mundo.
