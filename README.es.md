@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**Diez juegos clásicos en una aplicación Android pequeña y privada, pensada para personas mayores.**
+**57 juegos clásicos en una aplicación Android pequeña y privada, pensada para personas mayores.**
 
-Sudoku · Solitario · Buraco · Backgammon · Mahjong · Reversi · Crucigrama · Tuberías · Une los colores · Puntos
+Cartas (11) · Juegos de mesa (14) · Rompecabezas (26) · Acción tranquila (2) · Pasatiempos (4)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · **Español** · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -37,15 +37,23 @@ Sudoku · Solitario · Buraco · Backgammon · Mahjong · Reversi · Crucigrama 
 
 ## Lo más destacado
 
-- **10 juegos**, cada uno con **Fácil / Medio / Difícil**.
+- **57 juegos** en cinco categorías, la mayoría con **Fácil / Medio / Difícil**.
 - **Los retos se generan al momento** (Sudoku, Mahjong, Tuberías, Une los colores, Crucigrama…), así que nunca se repiten, y todos **tienen solución garantizada**.
-- **Rivales de verdad**: el ordenador juega con estrategias escritas especialmente para Backgammon, Buraco y Reversi.
+- **Rivales en el ordenador** en todos los juegos de cartas y de tablero con rival, o **pasa el teléfono** para jugar con otras personas.
 - **Zoom con dos dedos en todos los juegos**, y zoom con un dedo en el modo una mano.
 - **Guardado automático**: si la aplicación se cierra sin querer, ofrece seguir justo donde lo dejaste (activa **Abrir en el último juego** en Ajustes para verlo en cuanto se abra la aplicación).
 - **10 idiomas**: inglés, portugués de Brasil, español, francés, italiano, alemán, ruso, japonés, chino simplificado y árabe, tanto la interfaz *como* los diccionarios del crucigrama.
 - **Pequeña y ligera**: unos **1,3 MB**, Kotlin nativo + Jetpack Compose, sin motor de juego y sin imágenes: todo el arte se dibuja con código.
 
 ## Los juegos
+
+- **Cartas:** Solitario · Buraco · Cacheta · Truco · Solitario Spider · Celdas libres · Pirámide · Sueca · Bisca · Corazones · Escoba
+- **Juegos de mesa:** Backgammon · Reversi · Damas · Ajedrez · Ajedrez chino · Ajedrez coreano · Shogi · Go · Cinco en raya · Cuatro en línea · Parchís · Juego del molino · Mancala · Batalla naval
+- **Rompecabezas:** Sudoku · Mahjong · Crucigrama · Tuberías · Une los colores · Puntos · Cubo mágico · Puzle de bloques · Gotas de color · Senku · Parejas · Sigue los colores · Nonograma · Kakuro · Sudoku de sumas · Sopa de letras · Anagramas · Palabra del día · Adivina la palabra · Criptograma · Laberinto · Apaga las luces · Empuja cajas · Une números · Tangram · Aparcamiento
+- **Acción tranquila:** Serpiente · Pinball
+- **Pasatiempos:** Mascotita · Granja · Camino de la vida · Travesía
+
+Los diez primeros juegos, con más detalle:
 
 | | Juego | Qué es | Cómo cambia la dificultad |
 |---|---|---|---|

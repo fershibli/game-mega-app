@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**Dieci giochi classici in una piccola app Android che rispetta la tua privacy, pensata per le persone anziane.**
+**57 giochi classici in una piccola app Android che rispetta la tua privacy, pensata per le persone anziane.**
 
-Sudoku · Solitario · Buraco · Backgammon · Mahjong · Reversi · Cruciverba · Tubi · Unisci i colori · Puntini
+Carte (11) · Giochi da tavolo (14) · Rompicapo (26) · Azione tranquilla (2) · Passatempi (4)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · **Italiano** · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -37,15 +37,23 @@ Sudoku · Solitario · Buraco · Backgammon · Mahjong · Reversi · Cruciverba 
 
 ## In evidenza
 
-- **10 giochi**, ognuno con i livelli **Facile / Medio / Difficile**.
+- **57 giochi** in cinque categorie, quasi tutti con i livelli **Facile / Medio / Difficile**.
 - **I rompicapi vengono creati sul momento** (Sudoku, Mahjong, Tubi, Unisci i colori, Cruciverba…), quindi non si ripetono mai, e ognuno di essi **si può sempre risolvere**.
-- **Veri avversari al computer**, scritti apposta per Backgammon, Buraco e Reversi.
+- **Avversari al computer** in tutti i giochi di carte e da tavolo con avversari, oppure **passatevi il telefono** per giocare con altre persone.
 - **Zoom con due dita in ogni gioco**, più lo zoom con un dito solo nella modalità una mano.
 - **Salvataggio automatico**: se chiudi l’app per sbaglio, ti propone di riprendere esattamente da dove avevi lasciato (attiva **Apri sull’ultimo gioco** in Impostazioni per vederlo appena apri l’app).
 - **10 lingue**: inglese, portoghese (Brasile), spagnolo, francese, italiano, tedesco, russo, giapponese, cinese semplificato e arabo. Sono tradotti sia l’app *sia* i dizionari dei cruciverba.
 - **Piccola e leggera**: circa **1,3 MB**, scritta in Kotlin nativo con Jetpack Compose, senza motore di gioco e senza immagini: tutta la grafica è disegnata dal codice.
 
 ## I giochi
+
+- **Carte:** Solitario · Buraco · Cacheta · Truco · Spider · Celle libere · Piramide · Sueca · Bisca · Cuori · Scopa a 15
+- **Giochi da tavolo:** Backgammon · Reversi · Dama · Scacchi · Scacchi cinesi · Scacchi coreani · Shogi · Go · Gomoku · Quattro in fila · Ludo · Mulino · Mancala · Battaglia navale
+- **Rompicapo:** Sudoku · Mahjong · Cruciverba · Tubi · Unisci i colori · Puntini · Cubo magico · Puzzle di blocchi · Gocce di colore · Solitario della Bastiglia · Trova le coppie · Segui i colori · Nonogramma · Kakuro · Sudoku delle somme · Cerca parole · Anagrammi · Parola del giorno · Indovina la parola · Crittogramma · Labirinto · Spegni le luci · Spingi casse · Unisci numeri · Tangram · Parcheggio
+- **Azione tranquilla:** Serpente · Flipper
+- **Passatempi:** Cucciolo · Fattoria · Sentiero della vita · Viaggio
+
+I primi dieci giochi, più nel dettaglio:
 
 | | Gioco | Che cos’è | Come cambia la difficoltà |
 |---|---|---|---|

@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**Dez jogos clássicos num app Android pequeno e privado — pensado para pessoas idosas.**
+**57 jogos clássicos num app Android pequeno e privado — pensado para pessoas idosas.**
 
-Sudoku · Paciência · Buraco · Gamão · Mahjong · Reversi · Palavras cruzadas · Encanamento · Ligue as cores · Pontinhos
+Cartas (11) · Tabuleiro (14) · Quebra-cabeças (26) · Ação tranquila (2) · Passatempos (4)
 
 🌐 [English](README.md) · **Português** · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -37,15 +37,23 @@ Sudoku · Paciência · Buraco · Gamão · Mahjong · Reversi · Palavras cruza
 
 ## Destaques
 
-- **10 jogos**, cada um com **Fácil / Médio / Difícil**.
+- **57 jogos** em cinco categorias, a maioria com **Fácil / Médio / Difícil**.
 - **Os desafios são gerados na hora** (Sudoku, Mahjong, Encanamento, Ligue as cores, Palavras cruzadas…), então nunca se repetem — e todo desafio gerado **tem solução garantida**.
-- **Adversários de verdade no computador**, escritos especialmente para Gamão, Buraco e Reversi.
+- **Adversários no computador** em todos os jogos de cartas e de tabuleiro com adversário, ou **passe o celular** para jogar com outras pessoas.
 - **Zoom com pinça em todos os jogos**, e zoom com um dedo no modo uma mão.
 - **Salvamento automático**: se o app fechar sem querer, ele oferece continuar exatamente de onde parou (ligue **Abrir no último jogo** em Configurações para isso aparecer assim que o app abrir).
 - **10 idiomas**: inglês, português do Brasil, espanhol, francês, italiano, alemão, russo, japonês, chinês simplificado e árabe — a interface *e* os dicionários das palavras cruzadas.
 - **Pequeno e leve**: cerca de **1,3 MB**, Kotlin nativo + Jetpack Compose, sem motor de jogo e sem imagens — toda a arte é desenhada em código.
 
 ## Os jogos
+
+- **Cartas:** Paciência · Buraco · Cacheta · Truco · Paciência Spider · Células livres · Pirâmide · Sueca · Bisca · Copas · Escova
+- **Tabuleiro:** Gamão · Reversi · Damas · Xadrez · Xadrez chinês · Xadrez coreano · Shogi · Go · Cinco em linha · Quatro em linha · Ludo · Trilha · Mancala · Batalha naval
+- **Quebra-cabeças:** Sudoku · Mahjong · Palavras cruzadas · Encanamento · Ligue as cores · Pontinhos · Cubo mágico · Quebra-cabeça de blocos · Gotas de cor · Resta um · Jogo da memória · Siga as cores · Nonograma · Kakuro · Sudoku de somas · Caça-palavras · Anagramas · Palavra do dia · Adivinhe a palavra · Criptograma · Labirinto · Apague as luzes · Empurra-caixas · Junta números · Tangram · Estacionamento
+- **Ação tranquila:** Cobrinha · Pinball
+- **Passatempos:** Bichinho · Fazenda · Trilha da vida · Jornada
+
+Os dez primeiros jogos, em mais detalhes:
 
 | | Jogo | O que é | Como a dificuldade muda |
 |---|---|---|---|

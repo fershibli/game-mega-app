@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**Zehn klassische Spiele in einer kleinen, privaten Android-App — gemacht für ältere Menschen.**
+**57 klassische Spiele in einer kleinen, privaten Android-App — gemacht für ältere Menschen.**
 
-Sudoku · Solitär · Buraco · Backgammon · Mahjong · Reversi · Kreuzworträtsel · Rohre · Farben verbinden · Punkte
+Karten (11) · Brettspiele (14) · Rätsel (26) · Ruhige Action (2) · Zeitvertreib (4)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Deutsch** · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -37,15 +37,23 @@ Sudoku · Solitär · Buraco · Backgammon · Mahjong · Reversi · Kreuzworträ
 
 ## Das Wichtigste
 
-- **10 Spiele**, jedes in **Leicht / Mittel / Schwer**.
+- **57 Spiele** in fünf Kategorien, die meisten in **Leicht / Mittel / Schwer**.
 - **Rätsel werden jedes Mal neu erzeugt** (Sudoku, Mahjong, Rohre, Farben verbinden, Kreuzworträtsel…), sie wiederholen sich also nie — und jedes erzeugte Rätsel ist **garantiert lösbar**.
-- **Echte Computergegner**, eigens für Backgammon, Buraco und Reversi geschrieben.
+- **Computergegner** in allen Karten- und Brettspielen mit Gegnern, oder ihr **gebt das Telefon weiter** und spielt mit anderen Menschen.
 - **Zoomen mit zwei Fingern in jedem Spiel**, dazu Zoom mit einem Finger im Einhand-Modus.
 - **Automatisches Speichern**: Wird die App aus Versehen geschlossen, bietet sie an, genau dort weiterzuspielen, wo du aufgehört hast (schalte in den Einstellungen **Mit dem letzten Spiel starten** ein, um das gleich beim Öffnen zu sehen).
 - **10 Sprachen**: Englisch, Portugiesisch, Spanisch, Französisch, Italienisch, Deutsch, Russisch, Japanisch, Chinesisch und Arabisch — die Oberfläche *und* die Wörter im Kreuzworträtsel.
 - **Klein und leicht**: etwa **1,3 MB**, natives Kotlin + Jetpack Compose, keine Spiele-Engine, keine Bilddateien — alle Grafiken werden im Code gezeichnet.
 
 ## Die Spiele
+
+- **Karten:** Solitär · Buraco · Cacheta · Truco · Spider · Freie Zellen · Pyramide · Sueca · Bisca · Herzen · Escova
+- **Brettspiele:** Backgammon · Reversi · Dame · Schach · Chinesisches Schach · Koreanisches Schach · Shogi · Go · Gomoku · Vier in einer Reihe · Ludo · Mühle · Mancala · Schiffe versenken
+- **Rätsel:** Sudoku · Mahjong · Kreuzworträtsel · Rohre · Farben verbinden · Punkte · Zauberwürfel · Blockpuzzle · Farbtropfen · Brett-Solitär · Paare finden · Folge den Farben · Nonogramm · Kakuro · Summen-Sudoku · Wortsuche · Anagramme · Wort des Tages · Errate das Wort · Kryptogramm · Labyrinth · Lichter löschen · Kistenschieber · Zahlen vereinen · Tangram · Parkplatz
+- **Ruhige Action:** Schlange · Flipper
+- **Zeitvertreib:** Tierfreund · Bauernhof · Lebensweg · Reise
+
+Die ersten zehn Spiele im Detail:
 
 | | Spiel | Worum es geht | Was sich mit dem Schwierigkeitsgrad ändert |
 |---|---|---|---|
