@@ -155,6 +155,5 @@
     <string name="farm_up_done">Всё улучшено</string>
     <string name="farm_up_bought">Улучшено! %1$s</string>
     <string name="farm_mill_at_once">Мелет сейчас: %1$d из %2$d</string>
-    <string name="farm_fishing_rod">Удочка %1$d</string>
     <string name="farm_fishing_rod_state">Удочка %1$d: %2$s</string>
 </resources>

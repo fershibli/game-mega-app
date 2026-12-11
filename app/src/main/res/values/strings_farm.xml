@@ -155,6 +155,5 @@
     <string name="farm_up_done">All upgraded</string>
     <string name="farm_up_bought">Upgraded! %1$s</string>
     <string name="farm_mill_at_once">Grinding now: %1$d of %2$d</string>
-    <string name="farm_fishing_rod">Rod %1$d</string>
     <string name="farm_fishing_rod_state">Rod %1$d: %2$s</string>
 </resources>
