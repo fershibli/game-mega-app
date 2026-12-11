@@ -11,7 +11,7 @@ Sudoku · Solitaire · Buraco · Backgammon · Mahjong · Reversi · Crossword �
 [![CI](https://github.com/fershibli/game-mega-app/actions/workflows/ci.yml/badge.svg)](https://github.com/fershibli/game-mega-app/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
-![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-3DDC84)
+![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
 ![APK about 1.3 MB](https://img.shields.io/badge/APK-~1.3%20MB-blue)
 ![No permissions](https://img.shields.io/badge/permissions-none-brightgreen)
 
@@ -79,7 +79,7 @@ More: **[Accessibility section of the user guide](docs/en/user-guide.md#accessib
 2. Open the file. If Android asks, allow your browser/files app to "install unknown apps".
 3. Optional: compare the file's SHA-256 with `SHA256SUMS.txt` in the same release.
 
-Requires Android 6.0 or newer. Step-by-step instructions with pictures: [User guide → Installing](docs/en/user-guide.md#installing).
+Requires Android 7.0 or newer. Step-by-step instructions with pictures: [User guide → Installing](docs/en/user-guide.md#installing).
 
 ## Why you can trust it
 

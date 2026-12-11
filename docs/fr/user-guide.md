@@ -34,7 +34,7 @@ Mili Games n’est pas dans une boutique d’applications ; on l’installe depu
 
 **Vérification facultative :** chaque version contient un `SHA256SUMS.txt`. Un proche à l’aise avec l’informatique peut le comparer au fichier (`sha256sum MiliGames-*.apk`) pour s’assurer qu’il n’a pas été modifié.
 
-Configuration requise : Android 6.0 ou plus récent, environ 5 Mo libres. L’application n’a jamais besoin d’Internet.
+Configuration requise : Android 7.0 ou plus récent, environ 5 Mo libres. L’application n’a jamais besoin d’Internet.
 
 ## Se déplacer dans l’application
 

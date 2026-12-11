@@ -11,7 +11,7 @@
 [![CI](https://github.com/fershibli/game-mega-app/actions/workflows/ci.yml/badge.svg)](https://github.com/fershibli/game-mega-app/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![Лицензия: MIT](https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-green)
-![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-3DDC84)
+![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
 ![APK около 1,3 МБ](https://img.shields.io/badge/APK-~1%2C3%20%D0%9C%D0%91-blue)
 ![Без разрешений](https://img.shields.io/badge/%D1%80%D0%B0%D0%B7%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D1%8F-%D0%BD%D0%B5%D1%82-brightgreen)
 
@@ -79,7 +79,7 @@
 2. Откройте этот файл. Если Android спросит, разрешите браузеру или приложению «Файлы» «устанавливать неизвестные приложения».
 3. По желанию: сравните контрольную сумму SHA-256 файла с файлом `SHA256SUMS.txt` из того же выпуска.
 
-Нужен Android 6.0 или новее. Пошаговая инструкция: [Руководство → Установка](docs/ru/user-guide.md#установка).
+Нужен Android 7.0 или новее. Пошаговая инструкция: [Руководство → Установка](docs/ru/user-guide.md#установка).
 
 ## Почему ему можно доверять
 

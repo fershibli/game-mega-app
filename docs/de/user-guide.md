@@ -34,7 +34,7 @@ Mili Games gibt es in keinem App-Store; die App wird von ihrer GitHub-Seite inst
 
 **Freiwillige Prüfung:** Zu jedem Release gibt es eine Datei `SHA256SUMS.txt`. Ein Angehöriger, der sich mit Computern auskennt, kann sie mit der Datei vergleichen (`sha256sum MiliGames-*.apk`), um sicherzugehen, dass die Datei nicht verändert wurde.
 
-Voraussetzungen: Android 6.0 oder neuer, etwa 5 MB freier Speicher. Die App braucht nie Internet.
+Voraussetzungen: Android 7.0 oder neuer, etwa 5 MB freier Speicher. Die App braucht nie Internet.
 
 ## So findest du dich zurecht
 

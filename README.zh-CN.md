@@ -11,7 +11,7 @@
 [![CI](https://github.com/fershibli/game-mega-app/actions/workflows/ci.yml/badge.svg)](https://github.com/fershibli/game-mega-app/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![许可证：MIT](https://img.shields.io/badge/license-MIT-green)
-![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-3DDC84)
+![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
 ![APK 约 1.3 MB](https://img.shields.io/badge/APK-~1.3%20MB-blue)
 ![无任何权限](https://img.shields.io/badge/permissions-none-brightgreen)
 
@@ -79,7 +79,7 @@
 2. 打开这个文件。如果系统提示，请允许浏览器或文件管理器“安装未知应用”。
 3. 可选：把文件的 SHA-256 与同一版本中的 `SHA256SUMS.txt` 对比。
 
-需要 Android 6.0 或更高版本。详细步骤：[用户指南 → 安装](docs/zh-CN/user-guide.md#安装)。
+需要 Android 7.0 或更高版本。详细步骤：[用户指南 → 安装](docs/zh-CN/user-guide.md#安装)。
 
 ## 为什么可以信任它
 
