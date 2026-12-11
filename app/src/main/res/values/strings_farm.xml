@@ -110,7 +110,7 @@
     <string name="farm_achievement_needs_mill">Build the mill first</string>
     <string name="farm_house_button">House, tap to see the awards</string>
     <string name="farm_barn_button">Barn, tap to open the barn</string>
-    <string name="farm_truck_button">Pickup truck and mailbox, tap to see the orders</string>
+    <string name="farm_truck_button">Pickup truck, tap to see the orders</string>
     <string name="farm_special_label">Special order</string>
     <string name="farm_special_count">%1$s: %2$d</string>
     <string name="farm_special_note">When you deliver, these animals go to the buyer.</string>
