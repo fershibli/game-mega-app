@@ -209,10 +209,13 @@ jobs:
           path: dist/
 
       # Optional: only when the Google Play service account is configured, and never with the debug key.
-      # Release candidates go to the testing track (internal testing by default: the owner promotes a
-      # tested one to the closed "alpha" track by hand, so closed testers don't get every rc); stable versions
-      # go to production once the repository variable PLAY_PRODUCTION is "true" (after Google grants
-      # production access), otherwise to the testing track too. While the app has never been reviewed,
+      # Each branch has its own Google Play track:
+      #   stag (release candidates) -> internal testing (PLAY_TESTING_TRACK). The owner promotes a tested
+      #                                rc to the closed test by hand, so closed testers don't get every rc.
+      #   main (stable versions)    -> production once the repository variable PLAY_PRODUCTION is "true"
+      #                                (after Google grants production access); until then, the closed
+      #                                test (PLAY_CLOSED_TRACK), so every stable version reaches the testers.
+      # While the app has never been reviewed,
       # Google only accepts draft releases: keep PLAY_RELEASE_STATUS unset ("draft") until then.
       - name: Upload the AAB to Google Play
         env:
@@ -221,6 +224,7 @@ jobs:
           PRERELEASE: ${{ steps.v.outputs.prerelease }}
           VERSION: ${{ steps.v.outputs.version }}
           TESTING_TRACK: ${{ vars.PLAY_TESTING_TRACK || 'internal' }}
+          CLOSED_TRACK: ${{ vars.PLAY_CLOSED_TRACK || 'alpha' }}
           PRODUCTION: ${{ vars.PLAY_PRODUCTION }}
           STATUS: ${{ vars.PLAY_RELEASE_STATUS || 'draft' }}
         run: |
@@ -231,7 +235,8 @@ jobs:
           tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
           PACKAGE_NAME=$("$tools/aapt2" dump badging "dist/MiliGames-v$VERSION.apk" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
           export PACKAGE_NAME
-          track=$TESTING_TRACK
-          if [ "$PRERELEASE" != true ] && [ "$PRODUCTION" = true ]; then track=production; fi
+          if [ "$PRERELEASE" = true ]; then track=$TESTING_TRACK
+          elif [ "$PRODUCTION" = true ]; then track=production
+          else track=$CLOSED_TRACK; fi
           AAB="dist/MiliGames-v$VERSION.aab" TRACK="$track" ./scripts/play-upload.sh
           echo "- Google Play: uploaded to the **$track** track ($STATUS)" >> "$GITHUB_STEP_SUMMARY"

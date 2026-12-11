@@ -107,12 +107,18 @@ With a service account, [`deploy.yml`](../../.github/workflows/deploy.yml) uploa
 3. Play Console → *Users and permissions* → **Invite new users** → the service account's e-mail, with permission to release to testing tracks (and production, later).
 4. Save the whole JSON as the secret `PLAY_SERVICE_ACCOUNT_JSON`: [new repository secret](https://github.com/fershibli/game-mega-app/settings/secrets/actions/new).
 
-Release candidates then go to the testing track and stable versions follow these [repository variables](https://github.com/fershibli/game-mega-app/settings/variables/actions):
+Each branch then has its own track, set by these [repository variables](https://github.com/fershibli/game-mega-app/settings/variables/actions):
+
+| Branch | Version | Google Play track |
+|---|---|---|
+| `stag` | release candidate (`vX.Y.Z-rc.N`) | internal testing |
+| `main` | stable (`vX.Y.Z`) | closed test (Alpha) until `PLAY_PRODUCTION` is `true`, then production |
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `PLAY_TESTING_TRACK` | `internal` | track for release candidates (and stable versions until production is enabled); `alpha` sends them straight to the closed test |
+| `PLAY_TESTING_TRACK` | `internal` | track for release candidates; `alpha` sends them straight to the closed test |
 | `PLAY_RELEASE_STATUS` | `draft` | set to `completed` once the app has passed its first review (Google only accepts drafts before that) |
+| `PLAY_CLOSED_TRACK` | `alpha` | track for stable versions until production is enabled |
 | `PLAY_PRODUCTION` | — | set to `true` after Google grants production access: stable versions then go to production |
 
 Uploads never happen with the debug key.

@@ -107,12 +107,18 @@ Com uma conta de serviço, o [`deploy.yml`](../../.github/workflows/deploy.yml) 
 3. Play Console → *Usuários e permissões* → **Convidar novos usuários** → o e-mail da conta de serviço, com permissão para lançar em faixas de teste (e em produção, mais tarde).
 4. Salve o JSON inteiro como o secret `PLAY_SERVICE_ACCOUNT_JSON`: [novo secret do repositório](https://github.com/fershibli/game-mega-app/settings/secrets/actions/new).
 
-Assim as versões candidatas vão para a faixa de teste, e as estáveis seguem estas [variáveis do repositório](https://github.com/fershibli/game-mega-app/settings/variables/actions):
+Assim cada branch tem a sua faixa, definida por estas [variáveis do repositório](https://github.com/fershibli/game-mega-app/settings/variables/actions):
+
+| Branch | Versão | Faixa da Google Play |
+|---|---|---|
+| `stag` | candidata (`vX.Y.Z-rc.N`) | teste interno |
+| `main` | estável (`vX.Y.Z`) | teste fechado (Alpha) até `PLAY_PRODUCTION` ser `true`, depois produção |
 
 | Variável | Padrão | Significado |
 |---|---|---|
-| `PLAY_TESTING_TRACK` | `internal` | faixa das versões candidatas (e das estáveis até liberar a produção); `alpha` manda direto para o teste fechado |
+| `PLAY_TESTING_TRACK` | `internal` | faixa das versões candidatas; `alpha` manda direto para o teste fechado |
 | `PLAY_RELEASE_STATUS` | `draft` | troque para `completed` depois que o app passar pela primeira revisão (antes disso o Google só aceita rascunhos) |
+| `PLAY_CLOSED_TRACK` | `alpha` | faixa das versões estáveis até liberar a produção |
 | `PLAY_PRODUCTION` | — | coloque `true` quando o Google liberar a produção: as versões estáveis passam a ir para produção |
 
 Nunca há envio com a chave de debug.
