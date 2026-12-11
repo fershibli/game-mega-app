@@ -207,15 +207,17 @@ object Blocks {
     fun weights(d: Difficulty, groups: Int): IntArray =
         WEIGHTS.getValue(d).let { all -> IntArray(all.size) { if (GROUP_OF[it] < groups) all[it] else 0 } }
 
-    /** Groups of [GROUPS] that count as easy (the first two) and the first one that counts as hard. */
-    private const val EASY_GROUPS = 2
+    /** The pieces the game had before the new ones came: [SHAPES] 0 to 11, the easy ones. */
+    private const val ORIGINAL_SHAPES = 12
+
+    /** The first group of [GROUPS] that counts as hard. */
     private const val HARD_GROUP = 3
 
     /** The diagonal cross, the last piece to come. */
     const val CROSS = 28
 
-    /** True for a piece of the easy groups, and for one of the hard groups (stairs, diagonals, big square...). */
-    fun isEasy(shape: Int) = GROUP_OF[shape] < EASY_GROUPS
+    /** True for one of the original pieces, and for one of the hard groups (stairs, diagonals, big square...). */
+    fun isEasy(shape: Int) = shape < ORIGINAL_SHAPES
     fun isHard(shape: Int) = GROUP_OF[shape] >= HARD_GROUP
 
     private fun randomTray(d: Difficulty, random: Random, groups: Int): List<BlocksPiece?> {
@@ -227,12 +229,12 @@ object Blocks {
 
     /**
      * Very hard, once the hard pieces have come: the diagonal cross never comes with another hard
-     * piece, and every tray has at least one piece of the easy groups, so a tray of hard pieces
+     * piece, and every tray has at least one of the original pieces, so a tray of hard pieces
      * always leaves the player something to work with.
      */
     private fun balance(tray: MutableList<BlocksPiece>, random: Random) {
         val notHard = weights(Difficulty.VERY_HARD, HARD_GROUP)
-        val easy = weights(Difficulty.VERY_HARD, EASY_GROUPS)
+        val easy = weights(Difficulty.VERY_HARD, GROUPS.size).also { w -> for (i in w.indices) if (!isEasy(i)) w[i] = 0 }
         val cross = tray.indexOfFirst { it.shape == CROSS }
         if (cross >= 0) {
             for (i in tray.indices) if (i != cross && isHard(tray[i].shape)) tray[i] = tray[i].copy(shape = draw(notHard, random))

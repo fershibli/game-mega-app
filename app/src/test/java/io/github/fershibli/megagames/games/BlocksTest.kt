@@ -230,8 +230,10 @@ class BlocksTest {
 
     @Test
     fun veryHardDealsAnEasyPieceInEveryTrayOnceTheHardPiecesCome() {
+        // The easy pieces are the twelve the game had before the new ones.
+        assertEquals((0..11).toList(), Blocks.SHAPES.indices.filter { Blocks.isEasy(it) })
         // From the 10th tray, when stairs, diagonals and the rest of the hard groups open, every
-        // Very hard tray has at least one piece of the two easy groups. Before it, no such rule.
+        // Very hard tray has at least one of them. Before it, no such rule.
         for (round in listOf(9, 10, 14, 15, 30, 80)) for (seed in 1L..200L) {
             val tray = dealAt(Difficulty.VERY_HARD, seed, round).tray.filterNotNull()
             assertTrue("round ${round + 1}, seed $seed: ${tray.map { it.shape }}", tray.any { Blocks.isEasy(it.shape) })
