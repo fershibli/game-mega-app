@@ -1,25 +1,22 @@
-Dieci giochi classici in una piccola app, pensata perché le persone anziane possano giocare comodamente: pezzi grandi, contrasto chiaro, zoom su ogni tabellone e pulsanti a portata di pollice.
+57 giochi classici in una piccola app, pensata perché le persone anziane possano giocare comodamente: pezzi grandi, contrasto chiaro, zoom su ogni tabellone e pulsanti a portata di pollice.
 
 GIOCHI
-• Sudoku
-• Solitario (Klondike)
-• Buraco (contro il computer)
-• Backgammon (contro il computer)
-• Mahjong solitario
-• Reversi (contro il computer)
-• Cruciverba
-• Tubi
-• Unisci i colori
-• Puntini
+• Carte: Solitario · Buraco · Cacheta · Truco · Spider · Celle libere · Piramide · Sueca · Bisca · Cuori · Scopa a 15
+• Giochi da tavolo: Backgammon · Reversi · Dama · Scacchi · Scacchi cinesi · Scacchi coreani · Shogi · Go · Gomoku · Quattro in fila · Ludo · Mulino · Mancala · Battaglia navale
+• Rompicapo: Sudoku · Mahjong · Cruciverba · Tubi · Unisci i colori · Puntini · Cubo magico · Puzzle di blocchi · Gocce di colore · Solitario della Bastiglia · Trova le coppie · Segui i colori · Nonogramma · Kakuro · Sudoku delle somme · Cerca parole · Anagrammi · Parola del giorno · Indovina la parola · Crittogramma · Labirinto · Spegni le luci · Spingi casse · Unisci numeri · Tangram · Parcheggio
+• Azione tranquilla: Serpente · Flipper
+• Passatempi: Cucciolo · Fattoria · Sentiero della vita · Viaggio
 
-Ogni gioco ha i livelli Facile, Medio e Difficile. I rompicapi vengono creati sul telefono, quindi non si ripetono mai, e si possono sempre risolvere.
+Nei giochi da tavolo e di carte con avversari, giochi contro il computer o con altre persone passandovi il telefono.
+
+Quasi tutti i giochi hanno i livelli Facile, Medio e Difficile. Molti rompicapi vengono creati sul telefono, quindi non si ripetono mai, e si possono sempre risolvere.
 
 COMODA PER GLI OCCHI E PER LE MANI
 • Zoom con due dita per ingrandire e spostarsi su ogni tabellone (oppure doppio tocco / premi e gira con una mano sola)
 • Testo e pezzi più grandi, dall’80 % al 160 %
 • Colori normali, ad alto contrasto e adatti ai daltonici, ognuno con la sua modalità scura
 • Modalità mancini e modalità una mano
-• Nessun timer e nessuna fretta
+• Il timer solo se lo vuoi
 
 LA PARTITA È SEMPRE SALVATA
 Hai chiuso l’app per sbaglio? Ti chiede se vuoi continuare da dove avevi interrotto.
