@@ -35,7 +35,7 @@ Other choices that keep the app small and auditable:
 - No navigation library: navigation is a four-state sealed interface.
 - No DataStore/Room: settings use `SharedPreferences`; the single saved game is one JSON file written atomically.
 - No icon fonts/images: icons and all game art are drawn in `DrawScope`.
-- Minimum Android 6.0 (API 23) to support older phones that older adults often inherit.
+- Minimum Android 7.0 (API 24) to support older phones that older adults often inherit.
 
 ## Architecture
 

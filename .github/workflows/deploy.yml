@@ -163,7 +163,7 @@ jobs:
           {
             echo
             echo "### 📲 Install"
-            echo "Download **MiliGames-v$VERSION.apk** on your Android phone (6.0 or newer) and open it. Details: [user guide](https://github.com/$GITHUB_REPOSITORY/blob/v$VERSION/docs/en/user-guide.md#installing)."
+            echo "Download **MiliGames-v$VERSION.apk** on your Android phone (7.0 or newer) and open it. Details: [user guide](https://github.com/$GITHUB_REPOSITORY/blob/v$VERSION/docs/en/user-guide.md#installing)."
             echo
             echo "| | |"
             echo "|---|---|"

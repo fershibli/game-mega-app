@@ -34,7 +34,7 @@ Mili Games is not in an app store; it is installed from its GitHub page. This is
 
 **Optional check:** each release has a `SHA256SUMS.txt`. A computer-savvy relative can compare it with the file (`sha256sum MiliGames-*.apk`) to be sure the file was not altered.
 
-Requirements: Android 6.0 or newer, about 5 MB of free space. The app never needs internet.
+Requirements: Android 7.0 or newer, about 5 MB of free space. The app never needs internet.
 
 ## Getting around
 

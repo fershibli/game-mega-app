@@ -31,7 +31,7 @@ android {
 
     defaultConfig {
         applicationId = "io.github.fershibli.miligames"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 37
         versionCode = appVersionCode
         versionName = appVersion
