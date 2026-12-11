@@ -139,13 +139,13 @@
     <string name="farm_up_pens">مكان لحيوانات أكثر</string>
     <string name="farm_up_pens_value">الحيوانات، بحد أقصى: %1$d</string>
     <string name="farm_up_bait_speed">الطُّعم يعود أسرع</string>
-    <string name="farm_up_bait_speed_value">طُعم كل %1$d دقيقة</string>
+    <string name="farm_up_bait_speed_value">طُعم كل %1$d\u00A0دقيقة</string>
     <string name="farm_up_bait_tin">علبة طُعم أكبر</string>
     <string name="farm_up_bait_tin_value">الطُّعم، بحد أقصى: %1$d</string>
     <string name="farm_up_lines">صنارة أخرى</string>
     <string name="farm_up_lines_value">الصنانير معًا: %1$d</string>
     <string name="farm_up_net_speed">شبكة أسرع</string>
-    <string name="farm_up_net_speed_value">سمكة كل %1$d دقيقة</string>
+    <string name="farm_up_net_speed_value">سمكة كل %1$d\u00A0دقيقة</string>
     <string name="farm_up_net_size">شبكة أكبر</string>
     <string name="farm_up_net_size_value">السمك المحفوظ، بحد أقصى: %1$d</string>
     <string name="farm_up_now">الآن: %1$s</string>

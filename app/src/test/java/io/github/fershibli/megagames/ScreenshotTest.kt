@@ -1092,7 +1092,13 @@ class ScreenshotTest {
     }
     @Test fun farmUpgradesPt() = upgradesShot("game_farm_upgrades_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun farmUpgradesDarkPt() = upgradesShot("game_farm_upgrades_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
-    @Test fun farmUpgradesBigTextPt() = upgradesShot("game_farm_upgrades_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+    /** At the largest text, everything built: the third button of the first row now says Melhorias and still fits. */
+    @Test fun farmUpgradesBigTextPt() {
+        seedUpgradedFarm(coins = 1_250, upgrades = someUpgrades)
+        farmOnClock(Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+        rule.onNodeWithTag("farm-build").assertExists()
+        save("game_farm_upgrades_big_text_pt")
+    }
 
     /** The mill's card with its own upgrade at the end, grinding two at once. */
     @Test fun farmMillUpgradePt() {

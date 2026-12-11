@@ -139,13 +139,13 @@
     <string name="farm_up_pens">Spazio per più animali</string>
     <string name="farm_up_pens_value">Animali, al massimo: %1$d</string>
     <string name="farm_up_bait_speed">L\'esca torna prima</string>
-    <string name="farm_up_bait_speed_value">Un\'esca ogni %1$d min</string>
+    <string name="farm_up_bait_speed_value">Un\'esca ogni %1$d\u00A0min</string>
     <string name="farm_up_bait_tin">Barattolo di esche più grande</string>
     <string name="farm_up_bait_tin_value">Esche, al massimo: %1$d</string>
     <string name="farm_up_lines">Una canna in più</string>
     <string name="farm_up_lines_value">Canne insieme: %1$d</string>
     <string name="farm_up_net_speed">Rete più veloce</string>
-    <string name="farm_up_net_speed_value">Un pesce ogni %1$d min</string>
+    <string name="farm_up_net_speed_value">Un pesce ogni %1$d\u00A0min</string>
     <string name="farm_up_net_size">Rete più grande</string>
     <string name="farm_up_net_size_value">Pesci tenuti, al massimo: %1$d</string>
     <string name="farm_up_now">Ora: %1$s</string>

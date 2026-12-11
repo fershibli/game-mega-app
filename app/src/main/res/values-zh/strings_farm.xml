@@ -139,13 +139,13 @@
     <string name="farm_up_pens">容纳更多动物</string>
     <string name="farm_up_pens_value">动物最多：%1$d</string>
     <string name="farm_up_bait_speed">鱼饵回来得更快</string>
-    <string name="farm_up_bait_speed_value">每 %1$d 分钟一个鱼饵</string>
+    <string name="farm_up_bait_speed_value">每 %1$d\u00A0分钟一个鱼饵</string>
     <string name="farm_up_bait_tin">更大的鱼饵罐</string>
     <string name="farm_up_bait_tin_value">鱼饵最多：%1$d</string>
     <string name="farm_up_lines">再加一根鱼竿</string>
     <string name="farm_up_lines_value">同时使用的鱼竿：%1$d</string>
     <string name="farm_up_net_speed">更快的渔网</string>
-    <string name="farm_up_net_speed_value">每 %1$d 分钟一条鱼</string>
+    <string name="farm_up_net_speed_value">每 %1$d\u00A0分钟一条鱼</string>
     <string name="farm_up_net_size">更大的渔网</string>
     <string name="farm_up_net_size_value">网里的鱼最多：%1$d</string>
     <string name="farm_up_now">现在：%1$s</string>
