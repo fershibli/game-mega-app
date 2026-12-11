@@ -15,3 +15,5 @@ On Easy and Medium, tiles that are **not free are dimmed**. **Hint** outlines a 
 Every deal is built so that it **can always be solved**.
 
 With a bigger **Piece and button size** in Settings, the board opens already zoomed in, on the middle of the board. Drag with one finger to see the rest (a tap still plays); the **Reset zoom** button shows the whole board.
+
+The symbols on the tiles also grow with that setting: the bigger it is, the more of each tile the picture fills (up to about 13 % more at 160 %), so tiles are easier to read even before you zoom. At 100 % or less they look as before.

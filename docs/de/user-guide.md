@@ -34,7 +34,7 @@ Mili Games gibt es in keinem App-Store; die App wird von ihrer GitHub-Seite inst
 
 **Freiwillige Prüfung:** Zu jedem Release gibt es eine Datei `SHA256SUMS.txt`. Ein Angehöriger, der sich mit Computern auskennt, kann sie mit der Datei vergleichen (`sha256sum MiliGames-*.apk`), um sicherzugehen, dass die Datei nicht verändert wurde.
 
-Voraussetzungen: Android 6.0 oder neuer, etwa 5 MB freier Speicher. Die App braucht nie Internet.
+Voraussetzungen: Android 7.0 oder neuer, etwa 5 MB freier Speicher. Die App braucht nie Internet.
 
 ## So findest du dich zurecht
 
@@ -85,7 +85,7 @@ Jedes Spielfeld lässt sich vergrößern.
 |---|---|
 | **Sprache** | English, Português, Español, Français, Italiano, Deutsch, Русский, 日本語, 中文, العربية oder „Sprache des Telefons“. Ändert die ganze App, auch die Wörter im Kreuzworträtsel. |
 | **Textgröße** | 80 % bis 160 % der normalen Größe. |
-| **Größe von Spielsteinen und Tasten** | 80 % bis 160 %. Vergrößert Zahlenfelder, Tastaturen, die Karten in deiner Hand und andere Bedienelemente. Spielfelder füllen immer den Bildschirm aus; mit dem Zoom kannst du sie noch weiter vergrößern. Kakuro, Summen-Sudoku, Nonogramm und Mahjong öffnen sich bei dieser Größe schon vergrößert. |
+| **Größe von Spielsteinen und Tasten** | 80 % bis 160 %. Vergrößert Zahlenfelder, Tastaturen, die Karten in deiner Hand und andere Bedienelemente. Spielfelder füllen immer den Bildschirm aus; mit dem Zoom kannst du sie noch weiter vergrößern. Kakuro, Summen-Sudoku, Nonogramm und Mahjong öffnen sich bei dieser Größe schon vergrößert. Beim Mahjong wächst mit dieser Größe auch das Bild auf jedem Stein. |
 | **Farben** | *Normal* (sanft, mittlerer Kontrast) · *Hoher Kontrast* (kräftige Farben, dicke Umrisse) · *Für Farbenblinde* (Farben, die unterscheidbar bleiben, mit Formen auf den Spielsteinen und Karten in vier Farben). |
 | **Dunkler Modus** | Dunkler Hintergrund. Jeder Farbmodus hat seine eigene dunkle Version. |
 | **Mit zwei Fingern zoomen** | Schaltet das Zoomen und Verschieben mit zwei Fingern ein oder aus. |

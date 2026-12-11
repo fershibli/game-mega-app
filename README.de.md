@@ -11,7 +11,7 @@ Sudoku · Solitär · Buraco · Backgammon · Mahjong · Reversi · Kreuzworträ
 [![CI](https://github.com/fershibli/game-mega-app/actions/workflows/ci.yml/badge.svg)](https://github.com/fershibli/game-mega-app/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-green)
-![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-3DDC84)
+![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
 ![APK etwa 1,3 MB](https://img.shields.io/badge/APK-~1%2C3%20MB-blue)
 ![Keine Berechtigungen](https://img.shields.io/badge/Berechtigungen-keine-brightgreen)
 
@@ -79,7 +79,7 @@ Mehr dazu: **[Abschnitt Barrierefreiheit in der Anleitung](docs/de/user-guide.md
 2. Öffne die Datei. Wenn Android fragt, erlaube deinem Browser bzw. deiner Dateien-App, „unbekannte Apps zu installieren“.
 3. Freiwillig: Vergleiche die SHA-256-Prüfsumme der Datei mit `SHA256SUMS.txt` aus demselben Release.
 
-Benötigt Android 6.0 oder neuer. Schritt-für-Schritt-Anleitung mit Bildern: [Anleitung → Installation](docs/de/user-guide.md#installation).
+Benötigt Android 7.0 oder neuer. Schritt-für-Schritt-Anleitung mit Bildern: [Anleitung → Installation](docs/de/user-guide.md#installation).
 
 ## Warum du der App vertrauen kannst
 

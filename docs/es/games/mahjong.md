@@ -15,3 +15,5 @@ En Fácil y Medio, las fichas **que no están libres se oscurecen**. **Pista** m
 Cada reparto se construye para que **siempre tenga solución**.
 
 Con un **Tamaño de piezas y botones** mayor en Ajustes, el tablero se abre ya ampliado, por el centro del tablero. Arrastra con un dedo para ver el resto (un toque sigue jugando); el botón **Volver al tamaño normal** muestra el tablero entero.
+
+Los dibujos de las fichas también crecen con este ajuste: cuanto mayor es, más espacio de la cara de la ficha ocupa el dibujo (hasta un 13 % más al 160 %), y las fichas se leen mejor incluso antes de ampliar. Al 100 % o menos se ven como antes.

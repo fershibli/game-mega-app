@@ -34,7 +34,7 @@ O Mili Games não está numa loja de apps; ele é instalado a partir da página 
 
 **Verificação opcional:** cada versão tem um `SHA256SUMS.txt`. Um parente que entenda de computador pode comparar com o arquivo (`sha256sum MiliGames-*.apk`) para ter certeza de que ele não foi alterado.
 
-Requisitos: Android 6.0 ou mais novo, cerca de 5 MB livres. O app nunca precisa de internet.
+Requisitos: Android 7.0 ou mais novo, cerca de 5 MB livres. O app nunca precisa de internet.
 
 ## Como navegar
 
@@ -97,7 +97,7 @@ Todo tabuleiro pode ser ampliado.
 |---|---|
 | **Idioma** | English, Português, Español, Français, Italiano, Deutsch, Русский, 日本語, 中文, العربية, ou "Igual ao do celular". Muda o app inteiro, inclusive as palavras cruzadas. |
 | **Tamanho do texto** | De 80 % a 160 % do tamanho normal. |
-| **Tamanho das peças e botões** | De 80 % a 160 %. Aumenta teclados numéricos, teclados de letras, as cartas da sua mão e outros controles. Os tabuleiros sempre ocupam a tela; use o zoom para ampliá-los mais. Kakuro, Sudoku de somas, Nonograma e Mahjong já abrem ampliados nesse tamanho. |
+| **Tamanho das peças e botões** | De 80 % a 160 %. Aumenta teclados numéricos, teclados de letras, as cartas da sua mão e outros controles. Os tabuleiros sempre ocupam a tela; use o zoom para ampliá-los mais. Kakuro, Sudoku de somas, Nonograma e Mahjong já abrem ampliados nesse tamanho. No Mahjong, o desenho de cada peça também cresce com esse tamanho. |
 | **Cores** | *Normal* (suave, contraste médio) · *Alto contraste* (cores fortes, contornos grossos) · *Para daltônicos* (cores que continuam diferentes, com formas desenhadas nas peças e baralho de quatro cores). |
 | **Modo escuro** | Fundo escuro. Cada modo de cor tem sua própria versão escura. |
 | **Zoom com pinça** | Liga ou desliga o zoom e o movimento com dois dedos. |

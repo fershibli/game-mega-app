@@ -11,7 +11,7 @@ Sudoku · Paciência · Buraco · Gamão · Mahjong · Reversi · Palavras cruza
 [![CI](https://github.com/fershibli/game-mega-app/actions/workflows/ci.yml/badge.svg)](https://github.com/fershibli/game-mega-app/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
-![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-3DDC84)
+![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
 ![APK cerca de 1,3 MB](https://img.shields.io/badge/APK-~1%2C3%20MB-blue)
 ![Nenhuma permissão](https://img.shields.io/badge/permiss%C3%B5es-nenhuma-brightgreen)
 
@@ -79,7 +79,7 @@ Mais: **[Seção de acessibilidade do guia](docs/pt-BR/user-guide.md#acessibilid
 2. Abra o arquivo. Se o Android pedir, permita que o navegador/gerenciador de arquivos "instale apps desconhecidos".
 3. Opcional: compare o SHA-256 do arquivo com o `SHA256SUMS.txt` da mesma versão.
 
-Precisa de Android 6.0 ou mais novo. Passo a passo detalhado: [Guia → Instalação](docs/pt-BR/user-guide.md#instalação).
+Precisa de Android 7.0 ou mais novo. Passo a passo detalhado: [Guia → Instalação](docs/pt-BR/user-guide.md#instalação).
 
 ## Por que você pode confiar
 
