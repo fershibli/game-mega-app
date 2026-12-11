@@ -209,7 +209,8 @@ jobs:
           path: dist/
 
       # Optional: only when the Google Play service account is configured, and never with the debug key.
-      # Release candidates go to the testing track (closed testing "alpha" by default); stable versions
+      # Release candidates go to the testing track (internal testing by default: the owner promotes a
+      # tested one to the closed "alpha" track by hand, so closed testers don't get every rc); stable versions
       # go to production once the repository variable PLAY_PRODUCTION is "true" (after Google grants
       # production access), otherwise to the testing track too. While the app has never been reviewed,
       # Google only accepts draft releases: keep PLAY_RELEASE_STATUS unset ("draft") until then.
@@ -219,7 +220,7 @@ jobs:
           SIGN_MODE: ${{ steps.sign.outputs.mode }}
           PRERELEASE: ${{ steps.v.outputs.prerelease }}
           VERSION: ${{ steps.v.outputs.version }}
-          TESTING_TRACK: ${{ vars.PLAY_TESTING_TRACK || 'alpha' }}
+          TESTING_TRACK: ${{ vars.PLAY_TESTING_TRACK || 'internal' }}
           PRODUCTION: ${{ vars.PLAY_PRODUCTION }}
           STATUS: ${{ vars.PLAY_RELEASE_STATUS || 'draft' }}
         run: |

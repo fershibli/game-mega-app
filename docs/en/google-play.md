@@ -96,6 +96,8 @@ Personal accounts created after November 2023 must [run a closed test](https://s
 3. *Testers*: create an e-mail list with 12+ Google accounts (family and friends with Android), copy the opt-in link and send it to them. Each one must open it, accept and install the app.
 4. Send the release for review. After 14 days with 12+ testers, *Dashboard → Apply for production* and answer the questions about the test.
 
+Every release candidate goes to **internal testing** (up to 100 testers added by e-mail, no long review; it does not count for the 14 days). Add the people who follow every build there (*Test and release → Internal testing → Testers*). When one has been good for a few days, promote it to the closed test: *Internal testing → Releases → Promote release → Closed testing (Alpha)*. So the closed testers get a tested build about once a week instead of every rc.
+
 ## 8. Automatic uploads (optional)
 
 With a service account, [`deploy.yml`](../../.github/workflows/deploy.yml) uploads every new AAB itself (script: [`scripts/play-upload.sh`](../../scripts/play-upload.sh), plain `curl` + `openssl`).
@@ -109,7 +111,7 @@ Release candidates then go to the testing track and stable versions follow these
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `PLAY_TESTING_TRACK` | `alpha` | track for release candidates (and stable versions until production is enabled) |
+| `PLAY_TESTING_TRACK` | `internal` | track for release candidates (and stable versions until production is enabled); `alpha` sends them straight to the closed test |
 | `PLAY_RELEASE_STATUS` | `draft` | set to `completed` once the app has passed its first review (Google only accepts drafts before that) |
 | `PLAY_PRODUCTION` | — | set to `true` after Google grants production access: stable versions then go to production |
 

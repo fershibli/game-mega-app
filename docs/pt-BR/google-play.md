@@ -96,6 +96,8 @@ Contas pessoais criadas depois de novembro de 2023 precisam [fazer um teste fech
 3. *Testadores*: crie uma lista de e-mails com 12 ou mais contas Google (família e amigos com Android), copie o link de participação e envie para eles. Cada um precisa abrir o link, aceitar e instalar o app.
 4. Envie a versão para revisão. Depois de 14 dias com 12 ou mais testadores, vá em *Painel → Solicitar acesso à produção* e responda às perguntas sobre o teste.
 
+Cada versão candidata vai para o **teste interno** (até 100 testadores por e-mail, sem revisão demorada; não conta para os 14 dias). Coloque lá quem acompanha cada build (*Testar e lançar → Teste interno → Testadores*). Quando uma estiver boa há alguns dias, promova-a para o teste fechado: *Teste interno → Versões → Promover versão → Teste fechado (Alpha)*. Assim os testadores do teste fechado recebem uma versão testada mais ou menos uma vez por semana, e não cada rc.
+
 ## 8. Envio automático (opcional)
 
 Com uma conta de serviço, o [`deploy.yml`](../../.github/workflows/deploy.yml) envia sozinho cada novo AAB (script: [`scripts/play-upload.sh`](../../scripts/play-upload.sh), só `curl` e `openssl`).
@@ -109,7 +111,7 @@ Assim as versões candidatas vão para a faixa de teste, e as estáveis seguem e
 
 | Variável | Padrão | Significado |
 |---|---|---|
-| `PLAY_TESTING_TRACK` | `alpha` | faixa das versões candidatas (e das estáveis até liberar a produção) |
+| `PLAY_TESTING_TRACK` | `internal` | faixa das versões candidatas (e das estáveis até liberar a produção); `alpha` manda direto para o teste fechado |
 | `PLAY_RELEASE_STATUS` | `draft` | troque para `completed` depois que o app passar pela primeira revisão (antes disso o Google só aceita rascunhos) |
 | `PLAY_PRODUCTION` | — | coloque `true` quando o Google liberar a produção: as versões estáveis passam a ir para produção |
 
