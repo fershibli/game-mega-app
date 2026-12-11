@@ -12,7 +12,7 @@ Karten (11) · Brettspiele (14) · Rätsel (26) · Ruhige Action (2) · Zeitvert
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-green)
 ![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
-![APK etwa 1,3 MB](https://img.shields.io/badge/APK-~1%2C3%20MB-blue)
+![APK etwa 4,5 MB](https://img.shields.io/badge/APK-~4%2C5%20MB-blue)
 ![Keine Berechtigungen](https://img.shields.io/badge/Berechtigungen-keine-brightgreen)
 
 <img src="docs/screenshots/home.png" width="220" alt="Startbildschirm mit Bildern der Spiele"> <img src="docs/screenshots/game_mahjong_easy.png" width="220" alt="Mahjong"> <img src="docs/screenshots/game_backgammon.png" width="220" alt="Backgammon">
@@ -43,7 +43,7 @@ Karten (11) · Brettspiele (14) · Rätsel (26) · Ruhige Action (2) · Zeitvert
 - **Zoomen mit zwei Fingern in jedem Spiel**, dazu Zoom mit einem Finger im Einhand-Modus.
 - **Automatisches Speichern**: Wird die App aus Versehen geschlossen, bietet sie an, genau dort weiterzuspielen, wo du aufgehört hast (schalte in den Einstellungen **Mit dem letzten Spiel starten** ein, um das gleich beim Öffnen zu sehen).
 - **10 Sprachen**: Englisch, Portugiesisch, Spanisch, Französisch, Italienisch, Deutsch, Russisch, Japanisch, Chinesisch und Arabisch — die Oberfläche *und* die Wörter im Kreuzworträtsel.
-- **Klein und leicht**: etwa **1,3 MB**, natives Kotlin + Jetpack Compose, keine Spiele-Engine, keine Bilddateien — alle Grafiken werden im Code gezeichnet.
+- **Klein und leicht**: etwa **4,5 MB**, natives Kotlin + Jetpack Compose, keine Spiele-Engine, keine Bilddateien — alle Grafiken werden im Code gezeichnet.
 
 ## Die Spiele
 
@@ -96,7 +96,7 @@ Benötigt Android 7.0 oder neuer. Schritt-für-Schritt-Anleitung mit Bildern: [A
 | Kein Internet, keine Überwachung | Das Manifest fordert **überhaupt keine Berechtigungen** an ([AndroidManifest.xml](app/src/main/AndroidManifest.xml)); ohne `INTERNET` sperrt Android jeden Netzwerkzugriff. |
 | Kein versteckter Code | 100 % quelloffen; nur offizielle AndroidX-/Kotlin-Bibliotheken ([libs.versions.toml](gradle/libs.versions.toml)). Keine Werbe- oder Analyse-SDKs. |
 | Du bekommst genau das, was CI baut | Jeder Push wird auf GitHub Actions gebaut, getestet und mit Lint geprüft; die APKs werden mit SHA-256-Prüfsummen veröffentlicht. Der „Dependency Info“-Block von Google ist abgeschaltet, sodass der Inhalt der APK vollständig prüfbar ist. |
-| Es funktioniert | 50 automatische Tests bei jedem Build: Regeln, Generatoren (jedes Rätsel lösbar), Computergegner, Übersetzungen, automatisches Speichern und die Bedienung (Zoom mit zwei Fingern, Einhand-Zoom, Navigation). Lint läuft mit Warnungen als Fehler. |
+| Es funktioniert | Über 1.100 automatische Tests bei jedem Build: Regeln, Generatoren (jedes Rätsel lösbar), Computergegner, Übersetzungen, automatisches Speichern und die Bedienung (Zoom mit zwei Fingern, Einhand-Zoom, Navigation). Lint läuft mit Warnungen als Fehler. |
 | Sichere Build-Werkzeuge | Die Prüfsumme des Gradle-Wrappers ist festgelegt und wird in CI geprüft; Dependabot hält die Abhängigkeiten aktuell. |
 
 Einzelheiten: **[Vertrauen, Datenschutz und Sicherheit](docs/de/trust.md)** · [SECURITY.md](SECURITY.md)

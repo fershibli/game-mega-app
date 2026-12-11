@@ -14,7 +14,7 @@
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
-![APK about 1.3 MB](https://img.shields.io/badge/APK-~1.3%20MB-blue)
+![APK about 4.5 MB](https://img.shields.io/badge/APK-~4.5%20MB-blue)
 ![No permissions](https://img.shields.io/badge/permissions-none-brightgreen)
 
 <img src="docs/screenshots/home.png" width="220" alt="الشاشة الرئيسية مع صور الألعاب"> <img src="docs/screenshots/game_mahjong_easy.png" width="220" alt="ماهجونغ"> <img src="docs/screenshots/game_backgammon.png" width="220" alt="طاولة الزهر">
@@ -45,7 +45,7 @@
 - **التكبير بإصبعين في كل لعبة**، والتكبير بإصبع واحد في وضع اليد الواحدة.
 - **حفظ تلقائي**: إذا أغلقت التطبيق عن طريق الخطأ، يعرض عليك المتابعة من النقطة نفسها التي توقفت عندها (فعّل **فتح آخر لعبة عند البدء** في الإعدادات ليظهر ذلك فور فتح التطبيق).
 - **10 لغات**: الإنجليزية، والبرتغالية (البرازيل)، والإسبانية، والفرنسية، والإيطالية، والألمانية، والروسية، واليابانية، والصينية المبسطة، والعربية. الترجمة تشمل الواجهة *و*قواميس الكلمات المتقاطعة.
-- **صغير وخفيف**: نحو **1.3 ميغابايت**، مكتوب بلغة Kotlin الأصلية مع Jetpack Compose، بلا محرك ألعاب وبلا صور: كل الرسوم مرسومة بالشيفرة.
+- **صغير وخفيف**: نحو **4.5 ميغابايت**، مكتوب بلغة Kotlin الأصلية مع Jetpack Compose، بلا محرك ألعاب وبلا صور: كل الرسوم مرسومة بالشيفرة.
 
 ## الألعاب
 
@@ -98,7 +98,7 @@
 | لا إنترنت ولا تتبع | ملف manifest **لا يطلب أي إذن على الإطلاق** ([AndroidManifest.xml](app/src/main/AndroidManifest.xml))؛ ومن دون إذن `INTERNET` يمنع أندرويد أي اتصال بالشبكة. |
 | لا شيفرة مخفية | مفتوح المصدر 100 %؛ يستخدم فقط مكتبات AndroidX وKotlin الرسمية ([libs.versions.toml](gradle/libs.versions.toml)). لا أدوات للإعلانات أو الإحصاءات. |
 | ما تبنيه CI هو ما تحصل عليه | كل تعديل يُبنى ويُختبر ويُفحص بـ lint على GitHub Actions؛ وتُنشر ملفات APK مع بصمات SHA-256. كتلة «dependency info» من Google معطلة، لذلك يمكن فحص محتوى ملف APK بالكامل. |
-| إنه يعمل | 50 اختبارًا آليًّا في كل بناء: القواعد، والمولّدات (كل لغز قابل للحل)، ومنافسو الكمبيوتر، والترجمات، والحفظ التلقائي، ومسار الواجهة (التكبير بإصبعين، والتكبير بيد واحدة، والتنقل). ويعامل lint التحذيرات كأخطاء. |
+| إنه يعمل | أكثر من 1100 اختبار آلي في كل بناء: القواعد، والمولّدات (كل لغز قابل للحل)، ومنافسو الكمبيوتر، والترجمات، والحفظ التلقائي، ومسار الواجهة (التكبير بإصبعين، والتكبير بيد واحدة، والتنقل). ويعامل lint التحذيرات كأخطاء. |
 | أدوات بناء آمنة | بصمة Gradle wrapper مثبتة ويُتحقق منها في CI؛ وDependabot يُبقي المكتبات محدّثة. |
 
 التفاصيل: **[الثقة والخصوصية والأمان](docs/ar/trust.md)** · [SECURITY.md](SECURITY.md)

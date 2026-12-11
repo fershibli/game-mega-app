@@ -12,7 +12,7 @@ Cartas (11) · Tabuleiro (14) · Quebra-cabeças (26) · Ação tranquila (2) ·
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 ![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
-![APK cerca de 1,3 MB](https://img.shields.io/badge/APK-~1%2C3%20MB-blue)
+![APK cerca de 4,5 MB](https://img.shields.io/badge/APK-~4%2C5%20MB-blue)
 ![Nenhuma permissão](https://img.shields.io/badge/permiss%C3%B5es-nenhuma-brightgreen)
 
 <img src="docs/screenshots/home.png" width="220" alt="Tela inicial com as miniaturas dos jogos"> <img src="docs/screenshots/game_mahjong_easy.png" width="220" alt="Mahjong"> <img src="docs/screenshots/game_buraco_pt.png" width="220" alt="Buraco">
@@ -43,7 +43,7 @@ Cartas (11) · Tabuleiro (14) · Quebra-cabeças (26) · Ação tranquila (2) ·
 - **Zoom com pinça em todos os jogos**, e zoom com um dedo no modo uma mão.
 - **Salvamento automático**: se o app fechar sem querer, ele oferece continuar exatamente de onde parou (ligue **Abrir no último jogo** em Configurações para isso aparecer assim que o app abrir).
 - **10 idiomas**: inglês, português do Brasil, espanhol, francês, italiano, alemão, russo, japonês, chinês simplificado e árabe — a interface *e* os dicionários das palavras cruzadas.
-- **Pequeno e leve**: cerca de **1,3 MB**, Kotlin nativo + Jetpack Compose, sem motor de jogo e sem imagens — toda a arte é desenhada em código.
+- **Pequeno e leve**: cerca de **4,5 MB**, Kotlin nativo + Jetpack Compose, sem motor de jogo e sem imagens — toda a arte é desenhada em código.
 
 ## Os jogos
 
@@ -96,7 +96,7 @@ Precisa de Android 7.0 ou mais novo. Passo a passo detalhado: [Guia → Instala�
 | Sem internet, sem rastreamento | O manifesto **não declara nenhuma permissão** ([AndroidManifest.xml](app/src/main/AndroidManifest.xml)); sem `INTERNET`, o Android bloqueia qualquer conexão. |
 | Sem código escondido | 100 % código aberto; só bibliotecas oficiais AndroidX/Kotlin ([libs.versions.toml](gradle/libs.versions.toml)). Nenhum SDK de anúncios ou estatísticas. |
 | O que o CI compila é o que você instala | Todo push é compilado, testado e analisado no GitHub Actions; os APKs saem com somas SHA-256. O bloco de "informações de dependências" do Google está desativado, então todo o conteúdo do APK pode ser inspecionado. |
-| Funciona | 50 testes automáticos em toda compilação: regras, geradores (todo desafio tem solução), IA, traduções, salvamento automático e o fluxo da interface (pinça, zoom de uma mão, navegação). O lint roda tratando avisos como erros. |
+| Funciona | Mais de 1.100 testes automáticos em toda compilação: regras, geradores (todo desafio tem solução), IA, traduções, salvamento automático e o fluxo da interface (pinça, zoom de uma mão, navegação). O lint roda tratando avisos como erros. |
 | Ferramentas de build seguras | O checksum do Gradle wrapper é fixado e validado no CI; o Dependabot mantém as dependências em dia. |
 
 Detalhes: **[Confiança, privacidade e segurança](docs/pt-BR/trust.md)** · [SECURITY.md](SECURITY.md)

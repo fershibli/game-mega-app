@@ -12,7 +12,7 @@ Cartas (11) · Juegos de mesa (14) · Rompecabezas (26) · Acción tranquila (2)
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-green)
 ![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
-![APK unos 1,3 MB](https://img.shields.io/badge/APK-~1%2C3%20MB-blue)
+![APK unos 4,5 MB](https://img.shields.io/badge/APK-~4%2C5%20MB-blue)
 ![Sin permisos](https://img.shields.io/badge/permisos-ninguno-brightgreen)
 
 <img src="docs/screenshots/home.png" width="220" alt="Pantalla de inicio con miniaturas de los juegos"> <img src="docs/screenshots/game_mahjong_easy.png" width="220" alt="Mahjong"> <img src="docs/screenshots/game_backgammon.png" width="220" alt="Backgammon">
@@ -43,7 +43,7 @@ Cartas (11) · Juegos de mesa (14) · Rompecabezas (26) · Acción tranquila (2)
 - **Zoom con dos dedos en todos los juegos**, y zoom con un dedo en el modo una mano.
 - **Guardado automático**: si la aplicación se cierra sin querer, ofrece seguir justo donde lo dejaste (activa **Abrir en el último juego** en Ajustes para verlo en cuanto se abra la aplicación).
 - **10 idiomas**: inglés, portugués de Brasil, español, francés, italiano, alemán, ruso, japonés, chino simplificado y árabe, tanto la interfaz *como* los diccionarios del crucigrama.
-- **Pequeña y ligera**: unos **1,3 MB**, Kotlin nativo + Jetpack Compose, sin motor de juego y sin imágenes: todo el arte se dibuja con código.
+- **Pequeña y ligera**: unos **4,5 MB**, Kotlin nativo + Jetpack Compose, sin motor de juego y sin imágenes: todo el arte se dibuja con código.
 
 ## Los juegos
 
@@ -96,7 +96,7 @@ Necesita Android 7.0 o posterior. Paso a paso: [Guía → Instalación](docs/es/
 | Sin internet ni rastreo | El manifiesto **no declara ningún permiso** ([AndroidManifest.xml](app/src/main/AndroidManifest.xml)); sin `INTERNET`, Android bloquea cualquier conexión. |
 | Sin código oculto | 100 % código abierto; solo bibliotecas oficiales AndroidX/Kotlin ([libs.versions.toml](gradle/libs.versions.toml)). Ningún SDK de publicidad ni de analítica. |
 | Lo que compila el CI es lo que instalas | Cada push se compila, se prueba y se analiza en GitHub Actions; los APK se publican con sumas SHA-256. El bloque de "información de dependencias" de Google está desactivado, así que todo el contenido del APK se puede inspeccionar. |
-| Funciona | 50 pruebas automáticas en cada compilación: reglas, generadores (todo reto tiene solución), IA, traducciones, guardado automático y el flujo de la interfaz (zoom, una mano, navegación). Lint trata las advertencias como errores. |
+| Funciona | Más de 1.100 pruebas automáticas en cada compilación: reglas, generadores (todo reto tiene solución), IA, traducciones, guardado automático y el flujo de la interfaz (zoom, una mano, navegación). Lint trata las advertencias como errores. |
 | Herramientas de compilación seguras | El checksum del Gradle wrapper está fijado y se valida en el CI; Dependabot mantiene las dependencias al día. |
 
 Detalles: **[Confianza, privacidad y seguridad](docs/es/trust.md)** · [SECURITY.md](SECURITY.md)

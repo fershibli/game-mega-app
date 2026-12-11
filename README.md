@@ -12,7 +12,7 @@ Cards (11) · Board games (14) · Puzzles (26) · Calm action (2) · Pastimes (4
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
-![APK about 1.3 MB](https://img.shields.io/badge/APK-~1.3%20MB-blue)
+![APK about 4.5 MB](https://img.shields.io/badge/APK-~4.5%20MB-blue)
 ![No permissions](https://img.shields.io/badge/permissions-none-brightgreen)
 
 <img src="docs/screenshots/home.png" width="220" alt="Home screen with game thumbnails"> <img src="docs/screenshots/game_mahjong_easy.png" width="220" alt="Mahjong"> <img src="docs/screenshots/game_backgammon.png" width="220" alt="Backgammon">
@@ -43,7 +43,7 @@ Cards (11) · Board games (14) · Puzzles (26) · Calm action (2) · Pastimes (4
 - **Pinch to zoom on every game**, plus one-finger zoom for one-hand mode.
 - **Automatic save**: close the app by accident and it offers to pick up exactly where you left off (turn on **Open the last game on start** in Settings to see it as soon as the app opens).
 - **10 languages**: English, Portuguese (Brazil), Spanish, French, Italian, German, Russian, Japanese, Simplified Chinese and Arabic — the interface *and* the crossword dictionaries.
-- **Tiny and light**: about **1.3 MB**, native Kotlin + Jetpack Compose, no game engine, no images — all art is vector-drawn in code.
+- **Tiny and light**: about **4.5 MB**, native Kotlin + Jetpack Compose, no game engine, no images — all art is vector-drawn in code.
 
 ## The games
 
@@ -96,7 +96,7 @@ Requires Android 7.0 or newer. Step-by-step instructions with pictures: [User gu
 | No internet, no tracking | The manifest declares **no permissions at all** ([AndroidManifest.xml](app/src/main/AndroidManifest.xml)); without `INTERNET` Android blocks all network access. |
 | No hidden code | 100 % open source; only official AndroidX/Kotlin libraries ([libs.versions.toml](gradle/libs.versions.toml)). No ads/analytics SDKs. |
 | What CI builds is what you get | Every push is built, tested and linted on GitHub Actions; APKs are published with SHA-256 checksums. The Google "dependency info" blob is disabled so the APK contents are fully inspectable. |
-| It works | 50 automated tests on every build: rules, generators (every puzzle solvable), AI, translations, autosave and the UI flow (pinch, one-hand zoom, navigation). Lint runs with warnings as errors. |
+| It works | More than 1,100 automated tests on every build: rules, generators (every puzzle solvable), AI, translations, autosave and the UI flow (pinch, one-hand zoom, navigation). Lint runs with warnings as errors. |
 | Safe build tooling | Gradle wrapper checksum is pinned and validated in CI; Dependabot keeps dependencies current. |
 
 Details: **[Trust, privacy and security](docs/en/trust.md)** · [SECURITY.md](SECURITY.md)

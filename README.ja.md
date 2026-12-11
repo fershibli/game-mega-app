@@ -12,7 +12,7 @@
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![ライセンス：MIT](https://img.shields.io/badge/license-MIT-green)
 ![Android 7.0以上](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
-![APK 約1.3 MB](https://img.shields.io/badge/APK-~1.3%20MB-blue)
+![APK 約4.5 MB](https://img.shields.io/badge/APK-~4.5%20MB-blue)
 ![権限なし](https://img.shields.io/badge/permissions-none-brightgreen)
 
 <img src="docs/screenshots/home.png" width="220" alt="ゲームの絵がならぶホーム画面"> <img src="docs/screenshots/game_mahjong_easy.png" width="220" alt="麻雀ソリティア"> <img src="docs/screenshots/game_backgammon.png" width="220" alt="バックギャモン">
@@ -43,7 +43,7 @@
 - **すべてのゲームで2本指の拡大**ができます。片手モードでは1本指でも拡大できます。
 - **自動で保存**：うっかりアプリを閉じてしまっても、やめたところからそのまま続けられます（設定で「最後のゲームから始める」をオンにすると、アプリを開いてすぐにたずねます）。
 - **10の言語**：英語、ポルトガル語（ブラジル）、スペイン語、フランス語、イタリア語、ドイツ語、ロシア語、日本語、中国語（簡体字）、アラビア語。画面の表示だけでなく、クロスワードの辞書もそれぞれの言語で用意しています。
-- **小さくて軽い**：約 **1.3 MB**。Kotlin と Jetpack Compose で作ったネイティブアプリで、ゲームエンジンも画像ファイルも使っていません。絵はすべてプログラムでえがいています。
+- **小さくて軽い**：約 **4.5 MB**。Kotlin と Jetpack Compose で作ったネイティブアプリで、ゲームエンジンも画像ファイルも使っていません。絵はすべてプログラムでえがいています。
 
 ## ゲームの紹介
 
@@ -96,7 +96,7 @@ Android 7.0 以降が必要です。絵つきの手順はこちら：[使い方�
 | インターネットを使わず、追跡もしない | マニフェストで**権限を1つも宣言していません**（[AndroidManifest.xml](app/src/main/AndroidManifest.xml)）。`INTERNET` の権限がないと、Android はすべての通信をさえぎります。 |
 | かくれたプログラムはない | 100 % オープンソースです。使っているのは AndroidX と Kotlin の公式ライブラリだけです（[libs.versions.toml](gradle/libs.versions.toml)）。広告や分析のための部品は入っていません。 |
 | CI が作ったものが、そのまま届く | 変更のたびに GitHub Actions で組み立て、テスト、チェックを行い、APK は SHA-256 のチェックサムといっしょに公開されます。Google の「依存関係情報」のデータは入れていないので、APK の中身はすべて確かめられます。 |
-| きちんと動く | 組み立てのたびに 50 の自動テストを行います：ルール、問題作り（どの問題も解けること）、コンピューターの相手、翻訳、自動保存、画面の操作（2本指の拡大、片手での拡大、画面の移動）。Lint の警告もエラーとしてあつかいます。 |
+| きちんと動く | 組み立てのたびに 1,100 以上の自動テストを行います：ルール、問題作り（どの問題も解けること）、コンピューターの相手、翻訳、自動保存、画面の操作（2本指の拡大、片手での拡大、画面の移動）。Lint の警告もエラーとしてあつかいます。 |
 | 組み立ての道具も安全 | Gradle wrapper のチェックサムを固定し、CI で確かめています。Dependabot が依存ライブラリを最新に保ちます。 |
 
 くわしくは：**[信頼・プライバシー・セキュリティ](docs/ja/trust.md)** · [SECURITY.md](SECURITY.md)

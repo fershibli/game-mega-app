@@ -12,7 +12,7 @@ Cartes (11) · Jeux de plateau (14) · Casse-tête (26) · Action tranquille (2)
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![Licence : MIT](https://img.shields.io/badge/licence-MIT-green)
 ![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
-![APK environ 1,3 Mo](https://img.shields.io/badge/APK-~1%2C3%20Mo-blue)
+![APK environ 4,5 Mo](https://img.shields.io/badge/APK-~4%2C5%20Mo-blue)
 ![Aucune autorisation](https://img.shields.io/badge/autorisations-aucune-brightgreen)
 
 <img src="docs/screenshots/home.png" width="220" alt="Écran d’accueil avec les vignettes des jeux"> <img src="docs/screenshots/game_mahjong_easy.png" width="220" alt="Mahjong"> <img src="docs/screenshots/game_sudoku_fr_left.png" width="220" alt="Sudoku en français, mode gaucher">
@@ -43,7 +43,7 @@ Cartes (11) · Jeux de plateau (14) · Casse-tête (26) · Action tranquille (2)
 - **Zoom à deux doigts dans tous les jeux**, et zoom à un doigt en mode une main.
 - **Sauvegarde automatique** : si l’application se ferme par accident, elle propose de reprendre exactement là où vous en étiez (activez **Ouvrir sur le dernier jeu** dans Réglages pour le voir dès l’ouverture).
 - **10 langues** : anglais, portugais du Brésil, espagnol, français, italien, allemand, russe, japonais, chinois simplifié et arabe — l’interface *et* les dictionnaires des mots croisés.
-- **Petite et légère** : environ **1,3 Mo**, Kotlin natif + Jetpack Compose, sans moteur de jeu ni images — tous les dessins sont réalisés par le code.
+- **Petite et légère** : environ **4,5 Mo**, Kotlin natif + Jetpack Compose, sans moteur de jeu ni images — tous les dessins sont réalisés par le code.
 
 ## Les jeux
 
@@ -96,7 +96,7 @@ Nécessite Android 7.0 ou plus récent. Pas à pas : [Guide → Installation](do
 | Pas d’Internet, pas de pistage | Le manifeste **ne déclare aucune autorisation** ([AndroidManifest.xml](app/src/main/AndroidManifest.xml)) ; sans `INTERNET`, Android bloque toute connexion. |
 | Pas de code caché | 100 % open source ; uniquement des bibliothèques officielles AndroidX/Kotlin ([libs.versions.toml](gradle/libs.versions.toml)). Aucun SDK de publicité ou de statistiques. |
 | Ce que la CI compile est ce que vous installez | Chaque push est compilé, testé et analysé sur GitHub Actions ; les APK sont publiés avec leurs sommes SHA-256. Le bloc « informations de dépendances » de Google est désactivé : tout le contenu de l’APK est inspectable. |
-| Ça fonctionne | 50 tests automatiques à chaque compilation : règles, générateurs (chaque grille a une solution), IA, traductions, sauvegarde automatique et parcours de l’interface (zoom, mode une main, navigation). Lint traite les avertissements comme des erreurs. |
+| Ça fonctionne | Plus de 1 100 tests automatiques à chaque compilation : règles, générateurs (chaque grille a une solution), IA, traductions, sauvegarde automatique et parcours de l’interface (zoom, mode une main, navigation). Lint traite les avertissements comme des erreurs. |
 | Outils de compilation sûrs | La somme de contrôle du Gradle wrapper est figée et vérifiée en CI ; Dependabot maintient les dépendances à jour. |
 
 Détails : **[Confiance, vie privée et sécurité](docs/fr/trust.md)** · [SECURITY.md](SECURITY.md)
