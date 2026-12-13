@@ -267,7 +267,7 @@ class FarmUiTest {
         rule.waitForIdle()
         // The animals.
         rule.onNodeWithTag("farm-buy-animal").performClick()
-        rule.onNodeWithContentDescription("Chicken · coins: ${Animal.CHICKEN.cost}").assertExists()
+        rule.onNodeWithContentDescription("Chicken · coins: ${Animal.CHICKEN.cost} · Eats: Lettuce").assertExists()
         rule.onNodeWithText("Cancel").performClick()
         rule.waitForIdle()
         // The order reward and the barn.

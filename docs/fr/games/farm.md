@@ -2,7 +2,7 @@
 
 🌐 [English](../../en/games/farm.md) · [Português](../../pt-BR/games/farm.md) · [Español](../../es/games/farm.md) · **Français** · [Italiano](../../it/games/farm.md) · [Deutsch](../../de/games/farm.md) · [Русский](../../ru/games/farm.md) · [日本語](../../ja/games/farm.md) · [中文](../../zh-CN/games/farm.md) · [العربية](../../ar/games/farm.md)
 
-Une petite ferme qui vit dans votre téléphone. Semez, arrosez et récoltez, occupez-vous des poules, de la vache et des moutons, vendez à la grange et honorez les commandes des voisins. Rien ne presse et rien ne se perd : les cultures ne fanent jamais, les animaux n’ont jamais faim et la ferme continue de pousser quand l’application est fermée.
+Une petite ferme qui vit dans votre téléphone. Semez, arrosez et récoltez, occupez-vous des poules, de la vache et des moutons, vendez à la grange et honorez les commandes des voisins. Rien ne presse et rien ne se perd : les cultures ne fanent jamais, un animal qui a faim attend simplement sa nourriture (il ne tombe jamais malade et ne perd aucun cœur) et la ferme continue de pousser quand l’application est fermée.
 
 Quatre boutons en haut ouvrent la **Ferme**, les **Commandes**, la **Grange** et les **Succès**. Avec un texte plus grand, ils se placent sur deux lignes de deux, pour que les mots restent grands. Au-dessus, une **pièce** dorée et une **étoile** montrent combien de pièces et d’étoiles vous avez. La ferme est un seul dessin : le potager et ses carrés, l’enclos avec les animaux, la maison et la grange. Pincez pour l’agrandir ; le bouton rond la remet comme avant. Quand elle est agrandie, faites glisser un doigt pour vous déplacer.
 
@@ -37,6 +37,14 @@ Achetez des animaux avec **Acheter un animal**. Chacun produit tout seul et gard
 | Vache | Lait | 30 min | 120 | 22 | 19 |
 | Mouton | Laine | 60 min | 200 | 40 | 56 |
 
+**Nourrir.** Un animal ne produit que tant qu’il est nourri. Chacun mange sa propre nourriture, une culture débloquée avant lui, ou son aliment du moulin, qui dure plus longtemps : une portion de sa nourriture le nourrit pendant **4 heures**, une portion d’aliment pendant **12 heures**. Quand son repas est fini, une bulle avec ce qu’il mange apparaît au-dessus de lui. Touchez l’animal et il mange une portion de la grange (son aliment s’il y en a, sinon sa nourriture) ; **Tout ramasser** nourrit aussi tous les animaux qui ont faim. Un animal qui a faim attend simplement : il ne tombe jamais malade, ne perd aucun cœur et garde ce qu’il avait produit ; une fois nourri, il reprend là où il s’était arrêté. Un nouvel animal arrive nourri pour 4 heures, et les animaux d’une ferme d’une ancienne version de l’application commencent nourris pour 12 heures.
+
+| Animal | Mange | Pour | Aliment du moulin | Pour |
+|---|---|---|---|---|
+| Poule | Salade | 4 h | Aliment pour poules | 12 h |
+| Vache | Maïs | 4 h | Aliment pour vaches | 12 h |
+| Mouton | Carotte | 4 h | Aliment pour moutons | 12 h |
+
 **Affection.** Touchez un carré planté ou un animal : il répond par un petit saut ou un petit balancement, et un petit cœur monte en flottant au-dessus de lui. Chaque animal a de **1 à 5 cœurs** d’affection (« Affection : 3 sur 5 » dans sa description, pour les lecteurs d’écran), et un toucher montre ensemble autant de cœurs qu’il en a. Elle grandit quand vous le caressez (une caresse compte une fois toutes les **2 heures** par animal, donc toucher sans arrêt ne la remplit pas d’un coup) et avec les jours qui passent. Elle ne baisse jamais, et rien ne se perd ni ne manque : c’est seulement pour les câlins. Le toucher fait toujours ce qu’il faisait (ramasser, récolter, lire la carte). Sans animations, rien ne bouge et le cœur reste immobile un instant. Chaque cœur demande **10** points : un par caresse qui compte et un par jour à la ferme ; les cinq cœurs prennent donc des jours de soins. Quand vous touchez un animal, la carte au-dessus de la ferme montre ses cœurs de la même façon.
 
 ## Construire et le moulin
@@ -50,6 +58,13 @@ Touchez le moulin pour ouvrir sa carte : chaque recette montre ses ingrédients 
 |---|---|---|---|
 | Farine de maïs | 2 Maïs | 10 min | 22 |
 | Farine de blé | 2 Blé | 12 min | 26 |
+| Aliment pour poules | 1 Maïs, 1 Blé | 8 min | 20 |
+| Aliment pour vaches | 1 Maïs, 1 Carotte | 8 min | 16 |
+| Aliment pour moutons | 1 Blé, 1 Carotte | 8 min | 18 |
+
+L’aliment demande deux ingrédients différents, il faut donc la première amélioration du moulin (jusque-là son bouton dit « Améliorez le moulin »). Chaque amélioration du moulin permet à une recette d’avoir un ingrédient différent de plus, jusqu’à cinq.
+
+**Recettes secrètes.** Le moulin connaît aussi **5 recettes secrètes**, qu’aucun écran ne montre avant que vous les trouviez. Touchez **Essayer un mélange** sur la carte du moulin : chaque article de la grange devient un grand bouton. Choisissez-en autant que le moulin peut en mélanger et touchez **Moudre le mélange**. Si le mélange est une recette, elle commence aussitôt ; une recette secrète est trouvée (« Découverte ! Nouvelle recette : … ») et apparaît ensuite sur la carte avec ses ingrédients, prête à moudre d’un toucher. Un mélange qui ne donne rien n’utilise rien : les ingrédients restent dans la grange et vous pouvez en essayer un autre. Les recettes secrètes demandent de un à cinq ingrédients différents (un de chaque), donc les plus grandes demandent des améliorations du moulin, et chacune est la précédente avec un ingrédient de plus. Ce qu’elles donnent se vend bien plus cher que ce qu’elles utilisent.
 
 ## Commandes et étoiles
 Les voisins demandent quelques produits à la fois et paient **moitié plus** que le marché, avec une **étoile** en prime. **Livrer** s’allume quand la grange a tout. **Autre commande** remplace une commande par une nouvelle, gratuitement. Les étoiles débloquent de nouvelles graines et de nouveaux animaux, comme le montrent les tableaux.
@@ -85,7 +100,7 @@ Quand la ferme a grandi, les pièces achètent des **améliorations**. Elles son
 | Lac | menu du lac, **Construire** | avec le lac | chaque étape fait revenir l’appât quelques minutes plus tôt (30 → 5 min) et la boîte en garde quelques-uns de plus (5 → 30) ; les 2e, 5e et 8e étapes ajoutent une canne (jusqu’à 4) | 9 | 5000 | 142500 |
 | Filet du lac | menu du lac, **Construire** | avec le filet | plus rapide (20 → 15 → 10 → 5 min) ou garde un poisson de plus (3 → 4), à tour de rôle | 4 | 20000 | 82000 |
 
-Chaque étape coûte un peu plus que la précédente. Chaque étape du moulin ouvre aussi une étape des recettes (des recettes avec plus d’ingrédients), pour les nouvelles recettes à venir.
+Chaque étape coûte un peu plus que la précédente. Chaque étape du moulin ouvre aussi une étape des recettes : des recettes avec un ingrédient différent de plus (l’aliment en demande deux, les recettes secrètes jusqu’à cinq).
 
 **Les bâtiments grandissent avec les améliorations.** Chaque amélioration change aussi l’aspect de la ferme, sans que rien ne bouge ni ne gêne : chaque bâtiment reste à sa place et ne fait que grandir vers le haut. Le **moulin** passe d’un moulin de pierre à un moulin blanc aux ailes de métal, puis à un moulin de briques avec un silo, et enfin à un moulin moderne, avec des bandes de verre et deux silos. La **grange** suit le sol et le potager : d’abord elle grandit, puis elle est repeinte en rouge vif avec des bordures blanches, puis elle reçoit un toit de métal avec une tour d’aération et, pour finir, plus de portes. La **maison** suit le pâturage et l’enclos : elle gagne des volets et un auvent, un étage, une façade coloniale à colonnes et, pour finir, une grande maison coloniale avec un belvédère. La **camionnette** des commandes suit les améliorations arrivées au même niveau (le plus bas de tous) : une vieille charrette, une camionnette des années 70, une camionnette moderne, puis deux et enfin trois camions de route. Le **lac** reçoit un vieux ponton en bois, puis un ponton moderne avec garde-corps et lampadaire, puis devient plus grand et plus géométrique, aux côtés droits, et reçoit enfin un petit bateau de pêche ; le filet du lac est une autre amélioration et reste dans l’eau.
 

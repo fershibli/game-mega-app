@@ -121,7 +121,7 @@
     <string name="farm_up_track_pasture">牧草</string>
     <string name="farm_up_track_pens">围栏</string>
     <string name="farm_up_mill">一次磨更多</string>
-    <string name="farm_up_mill_value">同时：%1$d</string>
+    <string name="farm_up_mill_value">同时：%1$d · 原料：%1$d</string>
     <string name="farm_up_soil">更肥沃的土</string>
     <string name="farm_up_soil_value">每次收获：%1$d</string>
     <string name="farm_up_beds">容纳更多菜地</string>
@@ -156,4 +156,34 @@
     <string name="farm_fishing_scene_caught">钓到了：%1$s，点一下再抛竿</string>
     <string name="farm_fishing_scene_gone">鱼游走了，点一下再抛竿</string>
     <string name="farm_fishing_scene_no_bait">没有鱼饵，下一个还要 %1$s</string>
+    <!-- Feeding the animals and the mill's recipes (backlog item 24). -->
+    <string name="farm_item_chickenfeed">鸡饲料</string>
+    <string name="farm_item_cowfeed">牛饲料</string>
+    <string name="farm_item_sheepfeed">羊饲料</string>
+    <string name="farm_item_cheese">奶酪</string>
+    <string name="farm_item_pudding">布丁</string>
+    <string name="farm_item_cake">蛋糕</string>
+    <string name="farm_item_strawberrypie">草莓派</string>
+    <string name="farm_item_partycake">节日蛋糕</string>
+    <string name="farm_hungry">饿了，吃：%1$s</string>
+    <string name="farm_fed">吃了：%1$s · 下一顿：%2$s后</string>
+    <string name="farm_hours">%1$d 小时</string>
+    <string name="farm_no_food">谷仓里还没有：先种一些，再点一下这只动物。</string>
+    <string name="farm_fed_count">喂过的动物：%1$d</string>
+    <string name="farm_eats">吃：%1$s</string>
+    <string name="farm_recipe_secret">秘密配方</string>
+    <string name="farm_secrets_found">已发现的秘密配方：%1$d / %2$d</string>
+    <string name="farm_mix_open">试一试混合</string>
+    <string name="farm_mix_title">试一试混合</string>
+    <string name="farm_mix_hint">从谷仓选择原料（最多：%1$d），然后磨。混合不出东西时，什么都不会用掉。</string>
+    <string name="farm_mix_tip">提示：每个秘密配方都是前一个再加一种原料。</string>
+    <string name="farm_mix_chosen">已选：%1$d / %2$d</string>
+    <string name="farm_mix_grind">磨这个混合</string>
+    <string name="farm_mix_nothing">这个混合做不出东西。什么都没用掉：再试试别的吧！</string>
+    <string name="farm_mix_found">新发现！新配方：%1$s</string>
+    <string name="farm_mix_started">放进磨坊：%1$s</string>
+    <string name="farm_mix_full">磨坊的队列满了。请先收取做好的东西。</string>
+    <string name="farm_mix_limit">磨坊最多混合：%1$d。升级后可以更多。</string>
+    <string name="farm_mix_item">%1$s，谷仓里：%2$d</string>
+    <string name="farm_mill_too_small">需要升级磨坊</string>
 </resources>

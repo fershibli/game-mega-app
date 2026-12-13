@@ -2,7 +2,7 @@
 
 🌐 [English](../../en/games/farm.md) · [Português](../../pt-BR/games/farm.md) · **Español** · [Français](../../fr/games/farm.md) · [Italiano](../../it/games/farm.md) · [Deutsch](../../de/games/farm.md) · [Русский](../../ru/games/farm.md) · [日本語](../../ja/games/farm.md) · [中文](../../zh-CN/games/farm.md) · [العربية](../../ar/games/farm.md)
 
-Una pequeña granja que vive en tu teléfono. Siembra, riega y cosecha, cuida de las gallinas, la vaca y las ovejas, vende en el granero y atiende los pedidos de los vecinos. No hay prisa y nada se pierde: las plantas nunca se marchitan, los animales nunca pasan hambre y la granja sigue creciendo con la app cerrada.
+Una pequeña granja que vive en tu teléfono. Siembra, riega y cosecha, cuida de las gallinas, la vaca y las ovejas, vende en el granero y atiende los pedidos de los vecinos. No hay prisa y nada se pierde: las plantas nunca se marchitan, un animal con hambre solo espera su comida (nunca enferma ni pierde corazones) y la granja sigue creciendo con la app cerrada.
 
 Cuatro botones arriba abren la **Granja**, los **Pedidos**, el **Granero** y los **Logros**. Con un texto más grande quedan en dos filas de dos, para que las palabras sigan grandes. Encima, una **moneda** dorada y una **estrella** muestran cuántas monedas y estrellas tienes. La granja es un solo dibujo: el huerto con los bancales, el corral con los animales, la casa y el granero. Pellizca para verla más grande; el botón redondo la deja como estaba. Con la granja ampliada, arrastra con un dedo para moverte.
 
@@ -37,6 +37,14 @@ Compra animales con **Comprar un animal**. Cada uno produce solo y guarda hasta 
 | Vaca | Leche | 30 min | 120 | 22 | 19 |
 | Oveja | Lana | 60 min | 200 | 40 | 56 |
 
+**Alimentar.** Un animal solo produce mientras está alimentado. Cada uno come su propia comida, una planta que se desbloquea antes que él, o su pienso del molino, que dura más: una porción de su comida lo alimenta durante **4 horas**, una porción de pienso durante **12 horas**. Cuando se le acaba la comida, aparece encima un globo con lo que come. Toca el animal y come una porción del granero (su pienso si hay, si no su comida); **Recoger todo** también alimenta a todos los animales con hambre. Un animal con hambre solo espera: nunca enferma, nunca pierde corazones y guarda lo que ya había hecho; alimentado, sigue donde se quedó. Un animal nuevo llega alimentado para 4 horas, y los animales de una granja de una versión antigua de la app empiezan alimentados para 12 horas.
+
+| Animal | Come | Dura | Pienso del molino | Dura |
+|---|---|---|---|---|
+| Gallina | Lechuga | 4 h | Pienso para gallinas | 12 h |
+| Vaca | Maíz | 4 h | Pienso para vacas | 12 h |
+| Oveja | Zanahoria | 4 h | Pienso para ovejas | 12 h |
+
 **Cariño.** Toca un bancal sembrado o un animal y responde con un saltito o un meneo, y un corazoncito sube flotando sobre él. Cada animal tiene de **1 a 5 corazones** de cariño ("Cariño: 3 de 5" en su descripción, para lectores de pantalla), y al tocarlo se ven juntos tantos corazones como tenga. Crece cuando lo acaricias (una caricia cuenta una vez cada **2 horas** por animal, así que tocar sin parar no lo llena de golpe) y con el paso de los días. Nunca baja, y no se pierde ni falta nada de ningún modo: es solo para mimar. El toque sigue haciendo lo de siempre (recoger, cosechar, leer la tarjeta). Con las animaciones desactivadas nada se mueve y el corazón se queda quieto un momento. Cada corazón necesita **10** puntos: uno por cada caricia que cuenta y uno por cada día en la granja, así que los cinco corazones llevan días de cuidado. Al tocar un animal, la tarjeta sobre la granja muestra sus corazones de la misma forma.
 
 ## Construir y el molino
@@ -50,6 +58,13 @@ Toca el molino para abrir su tarjeta: cada receta muestra sus ingredientes y cu�
 |---|---|---|---|
 | Harina de maíz | 2 Maíz | 10 min | 22 |
 | Harina de trigo | 2 Trigo | 12 min | 26 |
+| Pienso para gallinas | 1 Maíz, 1 Trigo | 8 min | 20 |
+| Pienso para vacas | 1 Maíz, 1 Zanahoria | 8 min | 16 |
+| Pienso para ovejas | 1 Trigo, 1 Zanahoria | 8 min | 18 |
+
+El pienso lleva dos ingredientes distintos, así que necesita la primera mejora del molino (hasta entonces su botón dice "Hay que mejorar el molino"). Cada mejora del molino deja que una receta tenga un ingrediente distinto más, hasta cinco.
+
+**Recetas secretas.** El molino también conoce **5 recetas secretas**, que ninguna pantalla muestra hasta que las descubres. Toca **Probar una mezcla** en la tarjeta del molino: cada cosa del granero es un botón grande. Elige hasta tantas como el molino pueda mezclar y toca **Moler la mezcla**. Si la mezcla es una receta, empieza enseguida; una receta secreta queda descubierta ("¡Descubrimiento! Receta nueva: …") y desde entonces aparece en la tarjeta con sus ingredientes, lista para moler con un toque. Una mezcla que no da nada no gasta nada: los ingredientes siguen en el granero y puedes probar otra. Las recetas secretas llevan de uno a cinco ingredientes distintos (uno de cada), así que las más grandes necesitan mejoras del molino, y cada una es la anterior con un ingrediente más. Lo que hacen se vende por mucho más de lo que lleva.
 
 ## Pedidos y estrellas
 Los vecinos piden unas cuantas cosas cada vez y pagan **la mitad más** que el mercado, y además una **estrella**. **Entregar** se activa cuando el granero lo tiene todo. **Otro pedido** cambia el pedido por uno nuevo, gratis. Las estrellas traen nuevas semillas y animales, como muestran las tablas.
@@ -85,7 +100,7 @@ Cuando la granja ha crecido, las monedas compran **mejoras**. Están en la lista
 | Lago | menú del lago, **Construir** | con el lago | cada paso hace que el cebo vuelva unos minutos antes (30 → 5 min) y que la lata guarde unos cuantos más (5 → 30); los pasos 2.º, 5.º y 8.º añaden una caña (hasta 4) | 9 | 5000 | 142500 |
 | Red del lago | menú del lago, **Construir** | con la red | más rápida (20 → 15 → 10 → 5 min) o guarda un pez más (3 → 4), por turnos | 4 | 20000 | 82000 |
 
-Cada paso cuesta un poco más que el anterior. Cada paso del molino también abre un paso de las recetas (recetas con más ingredientes), para las recetas nuevas que aún llegarán.
+Cada paso cuesta un poco más que el anterior. Cada paso del molino también abre un paso de las recetas: recetas con un ingrediente distinto más (el pienso lleva dos, las recetas secretas hasta cinco).
 
 **Los edificios crecen con las mejoras.** Cada mejora también cambia el aspecto de la granja, y nada se mueve ni estorba: cada edificio sigue en su sitio y solo crece hacia arriba. El **molino** pasa de molino de piedra a molino blanco con aspas de metal, luego a uno de ladrillo con un silo y por fin a uno moderno, con franjas de cristal y dos silos. El **granero** sigue el suelo y el huerto: primero crece, luego se pinta de un rojo nuevo con bordes blancos, luego recibe un techo de metal con una torre de ventilación y por último más portones. La **casa** sigue el pasto y el corral: gana contraventanas y un porche, un segundo piso, una fachada colonial con columnas y, por fin, una gran casa colonial con un mirador. La **camioneta** de los pedidos sigue las mejoras que llegaron al mismo nivel (la más baja de todas): una carreta vieja, una camioneta de los años 70, una camioneta moderna, y después dos y por fin tres camiones de carretera. El **lago** gana un muelle de madera viejo, luego uno moderno con barandilla y farol, luego se hace más grande y geométrico, de lados rectos, y por fin gana un pequeño bote de pesca; la red del lago es otra mejora y sigue en el agua.
 

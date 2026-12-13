@@ -20,12 +20,14 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -155,7 +157,7 @@ fun FarmGame(host: GameHost) {
         val loaded = store.load(FARM_WORLD_KEY, FarmWorld.serializer())
         val saved = loaded?.let { FarmRules.migrate(it, clock.now()) }
         if (saved != null && saved != loaded) store.save(FARM_WORLD_KEY, FarmWorld.serializer(), saved)
-        mutableStateOf(FarmRules.adoptUnknown(FarmRules.rescue(FarmRules.fillOrders(saved ?: FarmRules.newFarm())), clock.now()))
+        mutableStateOf(FarmRules.adoptUnknown(FarmRules.rescue(FarmRules.fillOrders(saved ?: FarmRules.newFarm()), clock.now()), clock.now()))
     }
     // Every change applies to the latest farm, so quick taps in a row all count.
     val change: ((FarmWorld) -> FarmWorld) -> Unit = { f ->
@@ -273,6 +275,7 @@ private fun SceneTab(
     var planning by remember { mutableStateOf(false) }
     var building by remember { mutableStateOf(false) }
     var milling by remember { mutableStateOf(false) }
+    var mixing by remember { mutableStateOf(false) }
     var fishing by remember { mutableStateOf(false) }
     var lakeMenu by remember { mutableStateOf(false) }
     var lakeUpgrades by remember { mutableStateOf(false) }
@@ -344,6 +347,11 @@ private fun SceneTab(
     val houseLabel = stringResource(R.string.farm_house_button)
     val barnLabel = stringResource(R.string.farm_barn_button)
     val truckLabel = stringResource(R.string.farm_truck_button)
+    val hungryText = stringResource(R.string.farm_hungry)
+    val ateText = stringResource(R.string.farm_fed)
+    val noFood = stringResource(R.string.farm_no_food)
+    val fedCount = stringResource(R.string.farm_fed_count)
+    val hoursText = stringResource(R.string.farm_hours)
     fun left(ms: Long): String {
         val minutes = (ms + 59_999L) / 60_000L
         return if (minutes <= 1) lessMinute else minutesLeft.format(minutes.toInt())
@@ -361,14 +369,23 @@ private fun SceneTab(
         }
     }
 
-    /** What an animal says; its affection in words too, unless [withHearts] is false (the card then shows the hearts). */
+    /**
+     * What an animal says: what it has ready, that it is hungry and what it eats, or the time to
+     * its next product; its affection in words too, unless [withHearts] is false (the card then
+     * shows the hearts).
+     */
     fun penText(i: Int, at: Long, hearts: Int = FarmRules.affection(w, w.pens[i], at), withHearts: Boolean = true): String {
         val pen = w.pens[i]
         val name = animalNames.getValue(pen.kind)
         val n = FarmRules.waiting(pen, at)
         val love = if (withHearts) ", " + affectionLabel.format(hearts, FarmRules.MAX_HEARTS) else ""
-        return if (n > 0) "$name, ${penReady.format(itemNames.getValue(pen.kind.item), n)}$love"
-        else "$name, ${left(((1f - FarmRules.penProgress(pen, at)) * pen.kind.periodMs).toLong())}$love"
+        val hungry = FarmRules.isHungry(pen, at)
+        val hunger = if (hungry) ", " + hungryText.format(itemNames.getValue(FarmRules.wants(w, pen))) else ""
+        return when {
+            n > 0 -> "$name, ${penReady.format(itemNames.getValue(pen.kind.item), n)}$hunger$love"
+            hungry -> "$name$hunger$love"
+            else -> "$name, ${left(((1f - FarmRules.penProgress(pen, at)) * pen.kind.periodMs).toLong())}$love"
+        }
     }
 
     /** What the mill says: ready sacks, the job being ground and the time left, or that it waits for work. */
@@ -435,15 +452,27 @@ private fun SceneTab(
         }
     }
 
+    /**
+     * A tap on an animal does everything at once: it takes what is ready to the barn, feeds it
+     * when it is hungry (with its feed or its own food from the barn) and pats it.
+     */
     fun tapPen(i: Int) {
         val t = time()
         val pen = w.pens.getOrNull(i) ?: return
         if (FarmRules.waiting(pen, t) > 0) change { FarmRules.collect(it, i, t) }
+        val meal = if (FarmRules.isHungry(pen, t)) FarmRules.mealFor(w, pen) else null
+        if (meal != null) change { FarmRules.feed(it, i, t) }
         // The pat counts once in a while; the hearts show every time, as many as the animal's affection.
         change { FarmRules.pat(it, i, t) }
         val hearts = FarmRules.affection(w, FarmRules.pat(w, i, t).pens[i], t)
         touched = Touched(false, i, hearts)
-        sayWithHearts(penText(i, time(), hearts, withHearts = false), hearts)
+        val said = when {
+            meal != null -> "${animalNames.getValue(pen.kind)}, " +
+                ateText.format(itemNames.getValue(meal), hoursText.format(FarmRules.mealMinutes(pen.kind, meal) / 60))
+            FarmRules.isHungry(pen, t) -> "${penText(i, t, hearts, withHearts = false)}. $noFood"
+            else -> penText(i, time(), hearts, withHearts = false)
+        }
+        sayWithHearts(said, hearts)
     }
 
     val gatherable = FarmRules.readyCount(w, now)
@@ -594,9 +623,15 @@ private fun SceneTab(
             ActionBar {
                 BigButton(
                     {
-                        val brought = FarmRules.gatherAll(w, time()).second
-                        change { FarmRules.gatherAll(it, time()).first }
-                        if (brought.isNotEmpty()) say(inBarn.format(brought.entries.joinToString(", ") { "${itemNames.getValue(it.key)} ×${it.value}" }))
+                        val t = time()
+                        val (after, brought) = FarmRules.gatherAll(w, t)
+                        val fed = FarmRules.hungryCount(w, t) - FarmRules.hungryCount(after, t)
+                        change { FarmRules.gatherAll(it, t).first }
+                        val parts = listOfNotNull(
+                            if (brought.isNotEmpty()) inBarn.format(brought.entries.joinToString(", ") { "${itemNames.getValue(it.key)} ×${it.value}" }) else null,
+                            if (fed > 0) fedCount.format(fed) else null,
+                        )
+                        if (parts.isNotEmpty()) say(parts.joinToString(" · "))
                     },
                     Modifier.testTag("farm-collect-all"), style = if (canGather) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, enabled = canGather, compact = true,
                 ) { st, fg ->
@@ -671,6 +706,7 @@ private fun SceneTab(
             w, now, p,
             onGrind = { r -> change { FarmRules.grind(it, r, time()) } },
             onUpgrade = { buyUpgrade(it) },
+            onMix = { milling = false; mixing = true },
             onCollect = {
                 val t = time()
                 val ready = FarmRules.millReady(w, t)
@@ -679,6 +715,14 @@ private fun SceneTab(
                 if (ready.isNotEmpty()) say(inBarn.format(ready.entries.joinToString(", ") { "${itemNames.getValue(it.key)} ×${it.value}" }))
             },
         ) { milling = false }
+    }
+    if (mixing && w.mill != null) {
+        MixDialog(w, p, onMix = { items ->
+            val t = time()
+            val result = FarmRules.tryMix(w, items, t).second
+            change { FarmRules.tryMix(it, items, t).first }
+            result
+        }) { mixing = false; milling = true }
     }
     if (lakeMenu && w.lake != null) {
         LakeMenu(
@@ -697,8 +741,10 @@ private fun SceneTab(
     if (buying) {
         val choices = Animal.entries.filter { it.stars <= w.stars && it.cost <= w.coins }
         val options = choices.map { a ->
-            val shown = stringResource(R.string.farm_animal_shown, animalNames.getValue(a), price(a.cost))
-            val spoken = stringResource(R.string.farm_animal_option, animalNames.getValue(a), a.cost)
+            // Each animal says what it eats, so the food can be sown before it gets hungry.
+            val eats = stringResource(R.string.farm_eats, itemNames.getValue(a.food))
+            val shown = stringResource(R.string.farm_animal_shown, animalNames.getValue(a), price(a.cost)) + " · " + eats
+            val spoken = stringResource(R.string.farm_animal_option, animalNames.getValue(a), a.cost) + " · " + eats
             DialogButton({
                 change { FarmRules.buyAnimal(it, a, time()) }
                 buying = false
@@ -896,11 +942,17 @@ private fun DrawScope.drawBuilding(b: Building) {
 }
 
 /**
- * The mill's card: what it is doing and its queue, and each recipe with the ingredients and how
- * many the barn has. A recipe that can't be ground says what is missing on its own button.
+ * The mill's card: what it is doing and its queue, then every recipe the farm knows (the basic
+ * ones, the feed for the animals and the secret recipes already found) with its ingredients and
+ * how many the barn has. A recipe that can't be made says why on its own button (an ingredient
+ * missing, a full queue, or a recipe too big for the mill yet). Below, how many secret recipes
+ * were found (never what they need) and the button to try a mix.
  */
 @Composable
-private fun MillDialog(w: FarmWorld, now: Long, p: Palette, onGrind: (Recipe) -> Unit, onUpgrade: (UpgradeTrack) -> Unit, onCollect: () -> Unit, onClose: () -> Unit) {
+private fun MillDialog(
+    w: FarmWorld, now: Long, p: Palette, onGrind: (Recipe) -> Unit, onUpgrade: (UpgradeTrack) -> Unit, onMix: () -> Unit,
+    onCollect: () -> Unit, onClose: () -> Unit,
+) {
     val itemNames = Item.entries.associateWith { stringResource(it.label) }
     val job = FarmRules.millCurrent(w, now)
     val done = FarmRules.millReady(w, now)
@@ -913,7 +965,7 @@ private fun MillDialog(w: FarmWorld, now: Long, p: Palette, onGrind: (Recipe) ->
         job != null -> stringResource(R.string.farm_mill_working, itemNames.getValue(job.kind.output), left)
         else -> stringResource(R.string.farm_mill_idle)
     }
-    val full = FarmRules.millJobs(w) >= FarmRules.millQueue(w)
+    val full = !FarmRules.millHasRoom(w)
     AlertDialog(
         onDismissRequest = onClose,
         containerColor = p.surface,
@@ -939,45 +991,170 @@ private fun MillDialog(w: FarmWorld, now: Long, p: Palette, onGrind: (Recipe) ->
                         Modifier.testTag("farm-mill-at-once"), style = MaterialTheme.typography.bodyLarge, color = p.text,
                     )
                 }
-                Recipe.entries.forEach { r ->
-                    val have = w.count(r.input)
-                    val missing = FarmRules.missing(w, r)
-                    val can = FarmRules.canGrind(w, r)
-                    Card(Modifier.testTag("farm-recipe-${r.key}")) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            ItemIcon(r.output, p)
-                            Spacer(Modifier.width(10.dp))
-                            Column {
-                                Text(itemNames.getValue(r.output), style = MaterialTheme.typography.titleMedium, color = p.text)
-                                Text(stringResource(R.string.farm_minutes_left, r.minutes), style = MaterialTheme.typography.bodyLarge, color = p.text)
-                            }
-                        }
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            ItemIcon(r.input, p)
-                            Spacer(Modifier.width(10.dp))
-                            Column {
-                                Text(stringResource(R.string.farm_mill_need, itemNames.getValue(r.input), r.amount), style = MaterialTheme.typography.titleMedium, color = p.text)
-                                Text(
-                                    stringResource(R.string.farm_in_barn, have.toString()),
-                                    Modifier.testTag("farm-recipe-${r.key}-have"), style = MaterialTheme.typography.bodyLarge, color = if (missing == 0) p.success else p.text,
-                                )
-                            }
-                        }
-                        // The button stays in view and says what is missing, instead of just fading.
-                        val label = when {
-                            full -> stringResource(R.string.farm_mill_full)
-                            missing > 0 -> stringResource(R.string.farm_mill_missing, itemNames.getValue(r.input), missing)
-                            else -> stringResource(R.string.farm_mill_grind)
-                        }
-                        BigButton(label, { onGrind(r) }, Modifier.fillMaxWidth().testTag("farm-grind-${r.key}"), style = if (can) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, enabled = can, compact = true)
-                    }
-                }
+                // Trying a mix comes first: it is how the secret recipes are found.
+                val found = FarmRules.secretRecipes.count { FarmRules.isKnown(w, it) }
+                Text(
+                    stringResource(R.string.farm_secrets_found, found, FarmRules.secretRecipes.size),
+                    Modifier.testTag("farm-mill-secrets"), style = MaterialTheme.typography.titleMedium, color = p.text,
+                )
+                MenuButton(stringResource(R.string.farm_mix_open), null, onMix, Modifier.testTag("farm-mill-mix"))
+                FarmRules.knownRecipes(w).forEach { r -> RecipeCard(r, w, p, full, itemNames) { onGrind(r) } }
                 // The mill's own upgrade, at the end of its card (it is also in the Build list).
                 if (UpgradeTrack.MILL in openUpgrades(w)) UpgradeRow(UpgradeTrack.MILL, w, p) { onUpgrade(UpgradeTrack.MILL) }
             }
         },
         confirmButton = { BigButton(stringResource(R.string.close), onClose, Modifier.fillMaxWidth().testTag("farm-mill-close"), style = ButtonStyle.SECONDARY) },
     )
+}
+
+/** One recipe the farm knows, in the mill's card: what it makes, each ingredient with how many the barn has, and its button. */
+@Composable
+private fun RecipeCard(r: Recipe, w: FarmWorld, p: Palette, full: Boolean, itemNames: Map<Item, String>, onGrind: () -> Unit) {
+    val missing = FarmRules.missingItems(w, r)
+    val can = FarmRules.canGrind(w, r)
+    Card(Modifier.testTag("farm-recipe-${r.key}")) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            ItemIcon(r.output, p)
+            Spacer(Modifier.width(10.dp))
+            Column {
+                Text(itemNames.getValue(r.output), style = MaterialTheme.typography.titleMedium, color = p.text)
+                if (r.kind == RecipeKind.SECRET) {
+                    Text(stringResource(R.string.farm_recipe_secret), style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold), color = p.text)
+                }
+                Text(stringResource(R.string.farm_minutes_left, r.minutes), style = MaterialTheme.typography.bodyLarge, color = p.text)
+            }
+        }
+        r.ingredients.entries.forEachIndexed { k, (item, n) ->
+            val have = w.count(item)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                ItemIcon(item, p)
+                Spacer(Modifier.width(10.dp))
+                Column {
+                    Text(stringResource(R.string.farm_mill_need, itemNames.getValue(item), n), style = MaterialTheme.typography.titleMedium, color = p.text)
+                    Text(
+                        stringResource(R.string.farm_in_barn, have.toString()),
+                        Modifier.testTag(if (k == 0) "farm-recipe-${r.key}-have" else "farm-recipe-${r.key}-have-${item.key}"),
+                        style = MaterialTheme.typography.bodyLarge, color = if (have >= n) p.success else p.text,
+                    )
+                }
+            }
+        }
+        // The button stays in view and says what is missing, instead of just fading.
+        val first = missing.entries.firstOrNull()
+        val label = when {
+            !FarmRules.fitsMill(w, r) -> stringResource(R.string.farm_mill_too_small)
+            full -> stringResource(R.string.farm_mill_full)
+            first != null -> stringResource(R.string.farm_mill_missing, itemNames.getValue(first.key), first.value)
+            else -> stringResource(R.string.farm_mill_grind)
+        }
+        BigButton(label, onGrind, Modifier.fillMaxWidth().testTag("farm-grind-${r.key}"), style = if (can) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, enabled = can, compact = true)
+    }
+}
+
+/**
+ * Trying a mix in the mill, the way the secret recipes are found: every item in the barn is a big
+ * button to choose (up to as many as the mill can mix), and "Grind the mix" tries them. A mix that
+ * is a recipe starts at once (a secret one is found: "Discovery!"); anything else uses nothing and
+ * says so kindly, so trying never costs anything. The ingredients of a secret recipe are never shown.
+ */
+@Composable
+private fun MixDialog(w: FarmWorld, p: Palette, onMix: (Set<Item>) -> MixResult, onClose: () -> Unit) {
+    val itemNames = Item.entries.associateWith { stringResource(it.label) }
+    val max = FarmRules.recipeIngredients(w)
+    var chosen by remember { mutableStateOf(emptySet<Item>()) }
+    var result by remember { mutableStateOf<String?>(null) }
+    val stock = Item.entries.filter { w.count(it) > 0 }
+    // What ran out of the barn can't stay chosen.
+    val picked = chosen.filter { w.count(it) > 0 }.toSet()
+    val nothing = stringResource(R.string.farm_mix_nothing)
+    val foundText = stringResource(R.string.farm_mix_found)
+    val startedText = stringResource(R.string.farm_mix_started)
+    val missingText = stringResource(R.string.farm_mill_missing)
+    val fullText = stringResource(R.string.farm_mix_full)
+    val limitText = stringResource(R.string.farm_mix_limit, max)
+    AlertDialog(
+        onDismissRequest = onClose,
+        containerColor = p.surface,
+        title = { Text(stringResource(R.string.farm_mix_title), style = MaterialTheme.typography.headlineSmall, color = p.text) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()).testTag("farm-mix-card"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(stringResource(R.string.farm_mix_hint, max), style = MaterialTheme.typography.bodyLarge, color = p.text)
+                Text(stringResource(R.string.farm_mix_tip), style = MaterialTheme.typography.bodyLarge, color = p.text)
+                result?.let {
+                    Text(
+                        it, Modifier.fillMaxWidth().testTag("farm-mix-result").semantics { liveRegion = LiveRegionMode.Polite },
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = p.text,
+                    )
+                }
+                Text(stringResource(R.string.farm_mix_chosen, picked.size, max), Modifier.testTag("farm-mix-chosen"), style = MaterialTheme.typography.titleMedium, color = p.text)
+                if (picked.size >= max) Text(limitText, style = MaterialTheme.typography.bodyLarge, color = p.text)
+                if (stock.isEmpty()) Text(stringResource(R.string.farm_barn_empty), style = MaterialTheme.typography.bodyLarge, color = p.text)
+                stock.chunked(2).forEach { row ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        row.forEach { item ->
+                            val on = item in picked
+                            MixChoice(item, itemNames.getValue(item), w.count(item), on, on || picked.size < max, p, Modifier.weight(1f)) {
+                                chosen = if (on) picked - item else picked + item
+                            }
+                        }
+                        if (row.size == 1) Spacer(Modifier.weight(1f))
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                BigButton(
+                    stringResource(R.string.farm_mix_grind),
+                    {
+                        result = when (val r = onMix(picked)) {
+                            is MixResult.Started -> {
+                                chosen = emptySet()
+                                if (r.found) foundText.format(itemNames.getValue(r.recipe.output)) else startedText.format(itemNames.getValue(r.recipe.output))
+                            }
+                            is MixResult.Missing -> r.items.entries.first().let { missingText.format(itemNames.getValue(it.key), it.value) }
+                            MixResult.Full -> fullText
+                            MixResult.TooMany -> limitText
+                            MixResult.NoRecipe, MixResult.NoMill -> nothing
+                        }
+                    },
+                    Modifier.fillMaxWidth().testTag("farm-mix-grind"), enabled = picked.isNotEmpty(),
+                )
+                BigButton(stringResource(R.string.close), onClose, Modifier.fillMaxWidth().testTag("farm-mix-close"), style = ButtonStyle.SECONDARY)
+            }
+        },
+    )
+}
+
+/**
+ * One item of the barn to choose for a mix: its picture, name and how many there are. Chosen, it
+ * gets a thick frame and a check mark (never only a colour); it says so to screen readers too.
+ */
+@Composable
+private fun MixChoice(item: Item, name: String, count: Int, on: Boolean, enabled: Boolean, p: Palette, modifier: Modifier, onToggle: () -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    val spoken = stringResource(R.string.farm_mix_item, name, count)
+    Row(
+        modifier
+            .heightIn(min = 56.dp)
+            .testTag("farm-mix-${item.key}")
+            .clip(shape)
+            .background(if (on) p.highlight else p.surfaceAlt)
+            .border(BorderStroke(if (on) 4.dp else if (p.strongOutlines) 2.dp else 1.dp, if (on) p.primary else p.outline), shape)
+            .alpha(if (enabled) 1f else 0.45f)
+            .toggleable(value = on, enabled = enabled, role = Role.Checkbox) { onToggle() }
+            .semantics { contentDescription = spoken }
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        ItemIcon(item, p)
+        Spacer(Modifier.width(6.dp))
+        Column(Modifier.weight(1f)) {
+            Text(name, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = if (on) FontWeight.Bold else FontWeight.Normal), color = p.text, maxLines = 2)
+            Text("×$count", style = MaterialTheme.typography.bodyLarge, color = p.text)
+        }
+        if (on) Text("✓", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = p.text)
+    }
 }
 
 /**
@@ -1409,6 +1586,8 @@ private fun AchievementRow(a: Achievement, w: FarmWorld, p: Palette) {
         else -> stringResource(R.string.farm_build_needs_lake)
     }
     val star = if (p.mode == ColorMode.HIGH_CONTRAST && !p.isDark) FarmSprites.star.adaptedTo(p) else FarmSprites.star
+    // An animal also says what it eats: its food always opens before it does.
+    val eats = (a as? Achievement.ForAnimal)?.let { stringResource(R.string.farm_eats, stringResource(it.animal.food.label)) }
     val shape = RoundedCornerShape(16.dp)
     Row(
         Modifier
@@ -1416,7 +1595,7 @@ private fun AchievementRow(a: Achievement, w: FarmWorld, p: Palette) {
             .testTag("farm-achievement-${a.key}")
             .clip(shape).background(p.surfaceAlt)
             .border(BorderStroke(if (p.strongOutlines) 2.dp else 1.dp, p.outline), shape)
-            .clearAndSetSemantics { contentDescription = "$name · $needed · $status" }
+            .clearAndSetSemantics { contentDescription = listOfNotNull(name, eats, needed, status).joinToString(" · ") }
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -1426,6 +1605,7 @@ private fun AchievementRow(a: Achievement, w: FarmWorld, p: Palette) {
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(name, style = MaterialTheme.typography.titleLarge, color = p.text, maxLines = 2)
+            if (eats != null) Text(eats, style = MaterialTheme.typography.bodyLarge, color = p.text)
             Text(status, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = if (open) FontWeight.Bold else FontWeight.Normal), color = if (open) p.success else p.text)
         }
         Spacer(Modifier.width(8.dp))

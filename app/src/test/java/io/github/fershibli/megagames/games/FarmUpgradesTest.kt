@@ -329,7 +329,9 @@ class FarmUpgradesTest {
         val w = FarmRules.migrate(old, t0)
         assertEquals(FarmRules.SAVE_VERSION, w.version)
         // Everything the person has stays exactly as it was.
-        assertEquals(old.copy(version = w.version, upgrades = w.upgrades), w)
+        assertEquals(old.copy(version = w.version, upgrades = w.upgrades, pens = w.pens), w)
+        // The animals only start fed (backlog item 24); the rest of each one stays.
+        assertEquals(old.pens, w.pens.map { it.copy(fedUntil = null) })
         // The lake still brings a bait back every 10 minutes, as before, and holds 5.
         assertEquals(FarmUpgradeValues.OLD_LAKE_BAIT_MINUTES, FarmRules.baitMinutes(w))
         assertEquals(FarmUpgrades(baitSpeed = 20), w.upgrades)

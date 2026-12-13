@@ -2,7 +2,7 @@
 
 🌐 **English** · [Português](../../pt-BR/games/farm.md) · [Español](../../es/games/farm.md) · [Français](../../fr/games/farm.md) · [Italiano](../../it/games/farm.md) · [Deutsch](../../de/games/farm.md) · [Русский](../../ru/games/farm.md) · [日本語](../../ja/games/farm.md) · [中文](../../zh-CN/games/farm.md) · [العربية](../../ar/games/farm.md)
 
-A small farm that lives on your phone. Sow, water and harvest, look after hens, a cow and sheep, sell in the barn and fill the neighbours' orders. There is no hurry and nothing is ever lost: crops never wilt, animals never go hungry and the farm keeps growing while the app is closed.
+A small farm that lives on your phone. Sow, water and harvest, look after hens, a cow and sheep, sell in the barn and fill the neighbours' orders. There is no hurry and nothing is ever lost: crops never wilt, a hungry animal just waits for its food (it never gets ill nor loses hearts) and the farm keeps growing while the app is closed.
 
 Four buttons at the top open the **Farm**, the **Orders**, the **Barn** and the **Awards**. With a larger text size they sit in two rows of two, so the words stay big. Above them, a gold **coin** and a **star** show how many coins and stars you have. The farm is one picture: the field of beds, the paddock with the animals, the house and the barn. Pinch to see it bigger, and the round button brings it back. When zoomed in, drag with one finger to move around.
 
@@ -37,6 +37,14 @@ Buy animals with **Buy an animal**. Each one makes its product on its own and ke
 | Cow | Milk | 30 min | 120 | 22 | 19 |
 | Sheep | Wool | 60 min | 200 | 40 | 56 |
 
+**Feeding.** An animal makes its product only while it is fed. Each one eats its own food, a crop that opens before the animal does, or its feed from the mill, which lasts longer: one portion of its food keeps it fed for **4 hours**, one portion of feed for **12 hours**. When its meal runs out, a bubble with its food appears above it. Tap the animal and it eats one portion from the barn (its feed if there is some, otherwise its food); **Collect all** feeds every hungry animal too. A hungry animal only waits: it never gets ill, never loses hearts and keeps what it had made, and once fed it goes on from where it stopped. A new animal arrives fed for 4 hours, and the animals of a farm from an older version of the app start fed for 12 hours.
+
+| Animal | Eats | For | Feed from the mill | For |
+|---|---|---|---|---|
+| Chicken | Lettuce | 4 h | Chicken feed | 12 h |
+| Cow | Corn | 4 h | Cow feed | 12 h |
+| Sheep | Carrot | 4 h | Sheep feed | 12 h |
+
 **Affection.** Tap a planted bed or an animal and it answers with a little hop or wiggle, and a small heart floats up above it. Every animal has **1 to 5 hearts** of affection ("Affection: 3 of 5" in its description for screen readers), and a tap shows as many hearts together as it has. It grows when you pet it (a pat counts once every **2 hours** per animal, so tapping again and again does not fill it at once) and as the days go by. It never goes down, and nothing is lost or lacking either way: it is only for cuddles. The tap still does what it did before (collect, harvest, read the card). With animations off nothing moves and the heart just stays still for a moment. Each heart takes **10** points: one for every pat that counts and one for every day on the farm, so five hearts take days of care. When you tap an animal, the card over the farm shows its hearts the same way.
 
 ## Building and the mill
@@ -50,6 +58,13 @@ Tap the mill to open its card: each recipe shows its ingredients and how many th
 |---|---|---|---|
 | Corn meal | 2 Corn | 10 min | 22 |
 | Flour | 2 Wheat | 12 min | 26 |
+| Chicken feed | 1 Corn, 1 Wheat | 8 min | 20 |
+| Cow feed | 1 Corn, 1 Carrot | 8 min | 16 |
+| Sheep feed | 1 Wheat, 1 Carrot | 8 min | 18 |
+
+The feed takes two different ingredients, so it needs the first mill upgrade (until then its button says "Needs a mill upgrade"). Each mill upgrade lets a recipe have one more different ingredient, up to five.
+
+**Secret recipes.** The mill also knows **5 secret recipes**, which no screen shows until you find them. Tap **Try a mix** on the mill's card: every item in the barn is a big button. Choose up to as many as the mill can mix and tap **Grind the mix**. If the mix is a recipe, it starts at once; a secret recipe is found ("Discovery! A new recipe: …") and is listed on the card from then on with its ingredients, ready to grind with one tap. A mix that makes nothing uses nothing: the ingredients stay in the barn and you can try another. The secret recipes take one to five different ingredients (one of each), so the bigger ones need mill upgrades, and each one is the one before it with one more ingredient. What they make sells for much more than what goes into it.
 
 ## Orders and stars
 Neighbours ask for a few things at a time and pay **half as much again** as the market, plus a **star**. **Deliver** lights up when the barn has everything. **Another order** swaps an order for a new one, free. Stars bring new seeds and animals, as the tables show.
@@ -85,7 +100,7 @@ Once the farm has grown, coins buy **upgrades**. They are listed under the build
 | Lake | lake menu, **Build** | with the lake | each step makes the bait come back a few minutes sooner (30 → 5 min) and the tin hold a few more (5 → 30); the 2nd, 5th and 8th steps add a rod (up to 4) | 9 | 5000 | 142500 |
 | Lake net | lake menu, **Build** | with the net | faster (20 → 15 → 10 → 5 min) or keeps one more fish (3 → 4), taking turns | 4 | 20000 | 82000 |
 
-Each step costs a little more than the one before. Each mill step also opens a recipe step (recipes with more ingredients), for the new recipes still to come.
+Each step costs a little more than the one before. Each mill step also opens a recipe step: recipes with one more different ingredient (the feed takes two, the secret recipes up to five).
 
 **The buildings grow with the upgrades.** Every upgrade also changes how the farm looks, and nothing moves or gets in the way: each building stays where it was and only grows taller. The **mill** turns from a stone windmill into a white mill with metal sails, then a brick mill with a silo, and finally a modern one with bands of glass and two silos. The **barn** follows the soil and the field: first it grows, then it is repainted bright red with white trim, then it gets a metal roof with a ventilation tower, and last it gets more gates. The **house** follows the pasture and the paddock: it gets shutters and a porch roof, a second floor, a colonial front with columns, and finally a grand colonial house with a cupola. The **truck** at the orders follows the upgrades that reached the same level (the lowest of them all): an old cart, a pickup of the seventies, a modern pickup, then two and finally three road trucks. The **lake** gets an old wooden pier, then a modern pier with a railing and a lamp, then becomes bigger and more geometric with straight sides, and finally has a small fishing boat; the lake net is a separate upgrade and stays in the water.
 

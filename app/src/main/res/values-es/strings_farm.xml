@@ -121,7 +121,7 @@
     <string name="farm_up_track_pasture">Pasto</string>
     <string name="farm_up_track_pens">Corral</string>
     <string name="farm_up_mill">Moler más a la vez</string>
-    <string name="farm_up_mill_value">A la vez: %1$d</string>
+    <string name="farm_up_mill_value">A la vez: %1$d · Ingredientes: %1$d</string>
     <string name="farm_up_soil">Tierra más fértil</string>
     <string name="farm_up_soil_value">Cada cosecha: %1$d</string>
     <string name="farm_up_beds">Sitio para más bancales</string>
@@ -156,4 +156,34 @@
     <string name="farm_fishing_scene_caught">pescado: %1$s, toca para lanzar otra vez</string>
     <string name="farm_fishing_scene_gone">el pez se fue, toca para lanzar otra vez</string>
     <string name="farm_fishing_scene_no_bait">sin cebo, el siguiente en %1$s</string>
+    <!-- Feeding the animals and the mill's recipes (backlog item 24). -->
+    <string name="farm_item_chickenfeed">Pienso para gallinas</string>
+    <string name="farm_item_cowfeed">Pienso para vacas</string>
+    <string name="farm_item_sheepfeed">Pienso para ovejas</string>
+    <string name="farm_item_cheese">Queso</string>
+    <string name="farm_item_pudding">Flan</string>
+    <string name="farm_item_cake">Bizcocho</string>
+    <string name="farm_item_strawberrypie">Tarta de fresa</string>
+    <string name="farm_item_partycake">Pastel de fiesta</string>
+    <string name="farm_hungry">con hambre, come: %1$s</string>
+    <string name="farm_fed">comió: %1$s · próxima comida en: %2$s</string>
+    <string name="farm_hours">%1$d h</string>
+    <string name="farm_no_food">Todavía no hay en el granero: siémbralo y toca el animal otra vez.</string>
+    <string name="farm_fed_count">Animales alimentados: %1$d</string>
+    <string name="farm_eats">Come: %1$s</string>
+    <string name="farm_recipe_secret">Receta secreta</string>
+    <string name="farm_secrets_found">Recetas secretas descubiertas: %1$d de %2$d</string>
+    <string name="farm_mix_open">Probar una mezcla</string>
+    <string name="farm_mix_title">Probar una mezcla</string>
+    <string name="farm_mix_hint">Elige ingredientes del granero (como máximo: %1$d) y muélelos. Si la mezcla no da nada, no se gasta nada.</string>
+    <string name="farm_mix_tip">Pista: cada receta secreta es la anterior con un ingrediente más.</string>
+    <string name="farm_mix_chosen">Elegidos: %1$d de %2$d</string>
+    <string name="farm_mix_grind">Moler la mezcla</string>
+    <string name="farm_mix_nothing">Esta mezcla no da nada. No se gastó nada: ¡prueba otra!</string>
+    <string name="farm_mix_found">¡Descubrimiento! Receta nueva: %1$s</string>
+    <string name="farm_mix_started">En el molino: %1$s</string>
+    <string name="farm_mix_full">La cola del molino está llena. Recoge primero lo que está listo.</string>
+    <string name="farm_mix_limit">El molino mezcla como máximo: %1$d. Sus mejoras dan lugar a más.</string>
+    <string name="farm_mix_item">%1$s, en el granero: %2$d</string>
+    <string name="farm_mill_too_small">Hay que mejorar el molino</string>
 </resources>

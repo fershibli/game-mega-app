@@ -121,7 +121,7 @@
     <string name="farm_up_track_pasture">Пастбище</string>
     <string name="farm_up_track_pens">Загон</string>
     <string name="farm_up_mill">Молоть больше сразу</string>
-    <string name="farm_up_mill_value">Сразу: %1$d</string>
+    <string name="farm_up_mill_value">Сразу: %1$d · Продуктов в рецепте: %1$d</string>
     <string name="farm_up_soil">Плодородная земля</string>
     <string name="farm_up_soil_value">Каждый урожай: %1$d</string>
     <string name="farm_up_beds">Место для новых грядок</string>
@@ -156,4 +156,34 @@
     <string name="farm_fishing_scene_caught">поймано: %1$s, коснитесь, чтобы закинуть снова</string>
     <string name="farm_fishing_scene_gone">рыба уплыла, коснитесь, чтобы закинуть снова</string>
     <string name="farm_fishing_scene_no_bait">нет наживки, следующая через %1$s</string>
+    <!-- Feeding the animals and the mill's recipes (backlog item 24). -->
+    <string name="farm_item_chickenfeed">Корм для кур</string>
+    <string name="farm_item_cowfeed">Корм для коров</string>
+    <string name="farm_item_sheepfeed">Корм для овец</string>
+    <string name="farm_item_cheese">Сыр</string>
+    <string name="farm_item_pudding">Пудинг</string>
+    <string name="farm_item_cake">Торт</string>
+    <string name="farm_item_strawberrypie">Клубничный пирог</string>
+    <string name="farm_item_partycake">Праздничный торт</string>
+    <string name="farm_hungry">хочет есть: %1$s</string>
+    <string name="farm_fed">съедено: %1$s · следующая еда через: %2$s</string>
+    <string name="farm_hours">%1$d ч</string>
+    <string name="farm_no_food">В амбаре этого пока нет: посадите и снова коснитесь животного.</string>
+    <string name="farm_fed_count">Накормлено животных: %1$d</string>
+    <string name="farm_eats">Ест: %1$s</string>
+    <string name="farm_recipe_secret">Секретный рецепт</string>
+    <string name="farm_secrets_found">Найдено секретных рецептов: %1$d из %2$d</string>
+    <string name="farm_mix_open">Попробовать смесь</string>
+    <string name="farm_mix_title">Попробовать смесь</string>
+    <string name="farm_mix_hint">Выберите продукты из амбара (не больше: %1$d) и смелите. Если из смеси ничего не выйдет, ничего не потратится.</string>
+    <string name="farm_mix_tip">Подсказка: каждый секретный рецепт — это предыдущий плюс ещё один продукт.</string>
+    <string name="farm_mix_chosen">Выбрано: %1$d из %2$d</string>
+    <string name="farm_mix_grind">Смолоть смесь</string>
+    <string name="farm_mix_nothing">Из этой смеси ничего не выходит. Ничего не потрачено: попробуйте другую!</string>
+    <string name="farm_mix_found">Открытие! Новый рецепт: %1$s</string>
+    <string name="farm_mix_started">На мельнице: %1$s</string>
+    <string name="farm_mix_full">Очередь мельницы заполнена. Сначала заберите готовое.</string>
+    <string name="farm_mix_limit">Мельница смешивает не больше: %1$d. Улучшения мельницы позволят больше.</string>
+    <string name="farm_mix_item">%1$s, в амбаре: %2$d</string>
+    <string name="farm_mill_too_small">Нужно улучшить мельницу</string>
 </resources>

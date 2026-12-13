@@ -394,6 +394,64 @@ class ScreenshotTest {
         rule.onNodeWithTag("farm-mill-card").assertExists()
         save("game_farm_mill_card_pt")
     }
+    /** Feeding the animals (backlog item 24): hungry animals ask for their food in a bubble, and a tap says what is missing. */
+    @Test fun farmHungryPt() = hungryShot("game_farm_hungry_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun farmHungryDarkPt() = hungryShot("game_farm_hungry_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    private fun hungryShot(name: String, settings: Settings) {
+        seedFarm(full = true, stars = 60, hungry = setOf(0, 1, 4), barn = mapOf("egg" to 3, "carrot" to 2))
+        gameShot(name, GameId.FARM, settings = settings)
+        rule.onNodeWithTag("farm-pen-0").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-note").assertExists()
+        save(name)
+    }
+    /** A tap on a hungry hen with lettuce in the barn: she eats and says when she eats next. */
+    @Test fun farmFedPt() {
+        seedFarm(full = true, stars = 60, hungry = setOf(0, 1), barn = mapOf("lettuce" to 3, "corn" to 1))
+        gameShot("game_farm_fed_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+        rule.onNodeWithTag("farm-pen-0").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-note").assertExists()
+        save("game_farm_fed_pt")
+    }
+    /** Trying a mix in the mill: the barn's items as big buttons, two of them chosen. */
+    @Test fun farmMixPt() = mixShot("game_farm_mix_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun farmMixDarkPt() = mixShot("game_farm_mix_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    private fun mixShot(name: String, settings: Settings, grind: Boolean = false) {
+        seedFarm(
+            stars = 130, mill = io.github.fershibli.megagames.games.farm.Mill(), millLevel = 1, discovered = listOf("cheese"),
+            barn = mapOf("egg" to 4, "milk" to 2, "corn" to 3, "wheat" to 2, "carrot" to 2, "flour" to 1),
+        )
+        gameShot(name, GameId.FARM, settings = settings)
+        rule.onNodeWithTag("farm-mill").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-mill-mix").performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-mix-egg").performClick()
+        rule.onNodeWithTag("farm-mix-milk").performClick()
+        rule.waitForIdle()
+        if (grind) {
+            rule.onNodeWithTag("farm-mix-grind").performClick()
+            rule.waitForIdle()
+            rule.onNodeWithTag("farm-mix-result").assertExists()
+        }
+        save(name)
+    }
+    /** The right mix: "Discovery! New recipe: Pudding". */
+    @Test fun farmDiscoveredPt() = mixShot("game_farm_discovered_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), grind = true)
+    /** The mill's card with the feed and a secret recipe found, listed with its ingredients. */
+    @Test fun farmRecipesPt() {
+        seedFarm(
+            stars = 130, mill = io.github.fershibli.megagames.games.farm.Mill(), millLevel = 1, discovered = listOf("cheese"),
+            barn = mapOf("egg" to 4, "milk" to 2, "corn" to 3, "wheat" to 2, "carrot" to 2),
+        )
+        gameShot("game_farm_recipes_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+        rule.onNodeWithTag("farm-mill").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-recipe-cheese").performScrollTo()
+        rule.waitForIdle()
+        save("game_farm_recipes_pt")
+    }
     @Test fun farmOrders() {
         seedFarm()
         gameShot("game_farm_orders", GameId.FARM, tab = "orders")
@@ -541,6 +599,10 @@ class ScreenshotTest {
         pats: Int = 0,
         version: Int = io.github.fershibli.megagames.games.farm.FarmRules.SAVE_VERSION,
         upgrades: io.github.fershibli.megagames.games.farm.FarmUpgrades = io.github.fershibli.megagames.games.farm.FarmUpgrades(),
+        /** The animals (by index) whose meal ran out half an hour ago; the others are fed for hours. */
+        hungry: Set<Int> = emptySet(),
+        millLevel: Int = 0,
+        discovered: List<String> = emptyList(),
     ) {
         val now = System.currentTimeMillis()
         val m = 60_000L
@@ -569,9 +631,15 @@ class ScreenshotTest {
             io.github.fershibli.megagames.games.farm.Pen("sheep", now - 10 * m),
             io.github.fershibli.megagames.games.farm.Pen("cow", now - 40 * m),
         ) else emptyList()
-        val fond = pens.map { it.copy(adopted = now - 5 * m, pats = pats, lastPat = now - 3 * 60 * m) }
+        val fond = pens.mapIndexed { i, pen ->
+            val fed = if (hungry.isEmpty()) null else if (i in hungry) now - 30 * m else now + 3 * 60 * m
+            pen.copy(adopted = now - 5 * m, pats = pats, lastPat = now - 3 * 60 * m, fedUntil = fed)
+        }
         val world = io.github.fershibli.megagames.games.farm.FarmRules.fillOrders(
-            io.github.fershibli.megagames.games.farm.FarmWorld(coins = coins, stars = stars, plots = if (full) first + more else first, pens = fond, barn = barn, orderSerial = 11, mill = mill, lake = lake, version = version, upgrades = upgrades),
+            io.github.fershibli.megagames.games.farm.FarmWorld(
+                coins = coins, stars = stars, plots = if (full) first + more else first, pens = fond, barn = barn, orderSerial = 11, mill = mill, lake = lake, version = version,
+                upgrades = if (millLevel > 0) upgrades.copy(mill = millLevel) else upgrades, discovered = discovered,
+            ),
         )
         WorldStore(RuntimeEnvironment.getApplication()).run {
             save(io.github.fershibli.megagames.games.farm.FARM_WORLD_KEY, io.github.fershibli.megagames.games.farm.FarmWorld.serializer(), world)
