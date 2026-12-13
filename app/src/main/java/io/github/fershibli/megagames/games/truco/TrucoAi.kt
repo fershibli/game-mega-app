@@ -91,7 +91,7 @@ object TrucoAi {
     private fun samples(d: Difficulty) = when (d) {
         Difficulty.EASY -> 30
         Difficulty.MEDIUM -> 120
-        Difficulty.HARD -> 200
+        Difficulty.HARD, Difficulty.VERY_HARD -> 200
     }
 
     fun chooseCard(s: TrucoState, d: Difficulty, random: Random): Card {
@@ -100,7 +100,7 @@ object TrucoAi {
         return when (d) {
             Difficulty.EASY -> if (random.nextFloat() < 0.35f) hand.random(random) else greedyCard(s, seat)
             Difficulty.MEDIUM -> greedyCard(s, seat)
-            Difficulty.HARD -> if (hand.size == 1) hand[0] else hand.maxBy { winChance(s, seat, 70, random, first = it) + if (it == greedyCard(s, seat)) 0.02 else 0.0 }
+            Difficulty.HARD, Difficulty.VERY_HARD -> if (hand.size == 1) hand[0] else hand.maxBy { winChance(s, seat, 70, random, first = it) + if (it == greedyCard(s, seat)) 0.02 else 0.0 }
         }
     }
 
@@ -111,7 +111,7 @@ object TrucoAi {
         return when (d) {
             Difficulty.EASY -> (p > 0.8 && random.nextFloat() < 0.5f) || random.nextFloat() < 0.04f
             Difficulty.MEDIUM -> p > 0.75 || (p > 0.25 && random.nextFloat() < 0.07f)
-            Difficulty.HARD -> p > 0.68 || ((wonFirst || s.tricks.isEmpty()) && p > 0.35 && random.nextFloat() < 0.12f)
+            Difficulty.HARD, Difficulty.VERY_HARD -> p > 0.68 || ((wonFirst || s.tricks.isEmpty()) && p > 0.35 && random.nextFloat() < 0.12f)
         }
     }
 
@@ -135,7 +135,7 @@ object TrucoAi {
                 p > 0.45 || runningLoses -> Truco.Answer.ACCEPT
                 else -> Truco.Answer.RUN
             }
-            Difficulty.HARD -> when {
+            Difficulty.HARD, Difficulty.VERY_HARD -> when {
                 canRaise && (p > 0.8 || (p > 0.55 && random.nextFloat() < 0.06f)) -> Truco.Answer.RAISE
                 p > 0.42 || runningLoses -> Truco.Answer.ACCEPT
                 else -> Truco.Answer.RUN
@@ -149,7 +149,7 @@ object TrucoAi {
         return when (d) {
             Difficulty.EASY -> p > 0.3 + random.nextDouble() * 0.4
             Difficulty.MEDIUM -> p > 0.5
-            Difficulty.HARD -> p > 0.45
+            Difficulty.HARD, Difficulty.VERY_HARD -> p > 0.45
         }
     }
 

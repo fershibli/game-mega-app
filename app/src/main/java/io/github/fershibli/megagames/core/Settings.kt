@@ -280,6 +280,13 @@ class ChoiceStore(context: Context) {
         }.apply()
     }
 
+    /** How many times the "drag to see the rest of the board" hint was shown for [key] (a game's key). */
+    fun zoomHintsShown(key: String): Int = prefs.getInt("zoomHint.$key", 0)
+
+    fun countZoomHint(key: String) {
+        prefs.edit().putInt("zoomHint.$key", zoomHintsShown(key) + 1).apply()
+    }
+
     /** Language picked last time for a game that is not available in the app language. */
     fun lastLanguage(game: GameId): AppLanguage? = GameLanguages.fromName(prefs.getString("language.${game.key}", null))
 

@@ -108,7 +108,7 @@ class BuracoTest {
 
     @Test
     fun computerVsComputerGamesFinishWithoutLosingCards() {
-        for (d in Difficulty.entries) for (seed in 1..4) {
+        for (d in Difficulty.STANDARD) for (seed in 1..4) {
             val r = Random(seed)
             var st = Buraco.deal(r)
             var turns = 0
@@ -246,7 +246,7 @@ class BuracoTest {
     @Test
     fun fourComputerPlayersFinishQuicklyWithoutLosingCards() {
         var slowest = 0L
-        for (d in Difficulty.entries) for (seed in 1..3) {
+        for (d in Difficulty.STANDARD) for (seed in 1..3) {
             val r = Random(seed * 11)
             var st = Buraco.deal(r, players = 4)
             var turns = 0

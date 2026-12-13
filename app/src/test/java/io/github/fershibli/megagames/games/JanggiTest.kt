@@ -140,7 +140,7 @@ class JanggiTest {
 
     @Test
     fun everyLevelAnswersQuickly() {
-        for (d in Difficulty.entries) {
+        for (d in Difficulty.STANDARD) {
             val r = Random(7)
             val j = Janggi.start()
             var slowest = 0L

@@ -1,6 +1,7 @@
 package io.github.fershibli.megagames
 
 import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
@@ -23,6 +24,8 @@ import io.github.fershibli.megagames.ui.components.LoadGame
 import io.github.fershibli.megagames.ui.screens.GameScreen
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonObject
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -46,16 +49,16 @@ class ClockAndRestartUiTest {
     @After fun after() { store.clear() }
 
     /** A car and a truck, with the truck already slid once (one move to take back with Restart). */
-    private fun movedLot(): SavedGame {
+    private fun movedLot(secondsLeft: Int? = null): SavedGame {
         val s = ParkingState(listOf(Vehicle(true, 2, 2), Vehicle(false, 4, 3)), listOf(0, 1), par = 2)
-        return SavedGame(GameId.PARKING.key, Difficulty.EASY, AppJson.encodeToJsonElement(ParkingState.serializer(), Parking.move(s, 1, 2)))
+        return SavedGame(GameId.PARKING.key, Difficulty.EASY, AppJson.encodeToJsonElement(ParkingState.serializer(), Parking.move(s, 1, 2)), secondsLeft = secondsLeft)
     }
 
-    private fun showParking(minutes: Int) {
+    private fun showParking(minutes: Int, saved: SavedGame = movedLot()) {
         rule.setContent {
             MegaGamesTheme(english) {
                 GameScreen(
-                    GameId.PARKING, Difficulty.EASY, movedLot(), store, english, {}, askResume = false, onResumeAnswered = {}, onExit = {},
+                    GameId.PARKING, Difficulty.EASY, saved, store, english, {}, askResume = false, onResumeAnswered = {}, onExit = {},
                     setup = PlaySetup(minutes = minutes),
                 )
             }
@@ -157,6 +160,100 @@ class ClockAndRestartUiTest {
         clock("5:00").assertExists()
         seconds(10_000)
         rule.onNode(hasText("⏱ 4:5", substring = true)).assertExists()
+    }
+
+    /** What the game has on disk right now. */
+    private fun onDisk(): SavedGame {
+        store.flush()
+        return store.load(GameId.PARKING)!!
+    }
+
+    @Test
+    fun continuingASavedGameResumesFromTheTimeItHadLeft() {
+        showParking(minutes = 5, saved = movedLot(secondsLeft = 90))
+        clock("1:30").assertExists()
+        seconds(10_000)
+        rule.onNode(hasText("⏱ 1:2", substring = true)).assertExists()
+        rule.onNode(hasText("⏱ 5:00")).assertDoesNotExist()
+    }
+
+    @Test
+    fun theTimeLeftIsSavedEveryFewSecondsWhileCounting() {
+        showParking(minutes = 5)
+        seconds(7_000)
+        // 5 seconds went by: the save holds 4:55 (it is not written again on every tick).
+        org.junit.Assert.assertEquals(295, onDisk().secondsLeft)
+    }
+
+    @Test
+    fun pausingSavesTheExactTimeLeftAndOutsideTimeNeverCounts() {
+        showParking(minutes = 5)
+        seconds(12_000)
+        tapRestart()
+        val left = onDisk().secondsLeft!!
+        org.junit.Assert.assertTrue("saved $left", left in 285..289)
+        rule.onNode(hasText("⏱ 4:%02d".format(left - 240))).assertExists()
+        // The question stays open: nothing counts and the save doesn't move.
+        seconds(30_000)
+        org.junit.Assert.assertEquals(left, onDisk().secondsLeft)
+    }
+
+    @Test
+    fun aSaveWithoutTheFieldLoadsWithTheFullTime() {
+        // A save written before the time left was kept: the key is simply not there.
+        val old = AppJson.parseToJsonElement(AppJson.encodeToString(SavedGame.serializer(), movedLot())).jsonObject.filterKeys { it != "secondsLeft" }
+        val saved = AppJson.decodeFromJsonElement(SavedGame.serializer(), JsonObject(old))
+        org.junit.Assert.assertNull(saved.secondsLeft)
+        showParking(minutes = 5, saved = saved)
+        clock("5:00").assertExists()
+    }
+
+    @Test
+    fun restartingOnlyThePositionsKeepsTheSavedTimeLeft() {
+        showParking(minutes = 5, saved = movedLot(secondsLeft = 100))
+        seconds(10_000)
+        tapRestart()
+        choose("Restart positions")
+        rule.waitForIdle()
+        val kept = onDisk()
+        org.junit.Assert.assertTrue("saved ${kept.secondsLeft}", kept.secondsLeft in 85..90)
+    }
+
+    @Test
+    fun restartingPositionsAndTimeSavesTheFullTime() {
+        showParking(minutes = 5, saved = movedLot(secondsLeft = 100))
+        seconds(10_000)
+        tapRestart()
+        choose("Restart positions and time")
+        rule.waitForIdle()
+        org.junit.Assert.assertEquals(300, onDisk().secondsLeft)
+    }
+
+    @Test
+    fun aContinuedGameDoesNotCountTimeWhileItLoads() {
+        val gate = CompletableDeferred<Unit>()
+        rule.setContent {
+            MegaGamesTheme(english) {
+                GameScreen(
+                    GameId.PARKING, Difficulty.EASY, movedLot(secondsLeft = 100), store, english, {}, askResume = false, onResumeAnswered = {}, onExit = {},
+                    setup = PlaySetup(minutes = 5),
+                    // The game takes its time to be ready, even though it has a saved state to restore.
+                    gameContent = { _, host ->
+                        LaunchedEffect(Unit) { gate.await(); host.markReady() }
+                        if (host.ready) Text("Loaded game")
+                    },
+                )
+            }
+        }
+        rule.mainClock.autoAdvance = false
+        seconds(20_000)
+        clock("1:40").assertExists()
+        gate.complete(Unit)
+        rule.mainClock.autoAdvance = true
+        rule.waitUntil(10_000) { rule.onAllNodes(hasText("Loaded game")).fetchSemanticsNodes().isNotEmpty() }
+        rule.mainClock.autoAdvance = false
+        seconds(10_000)
+        rule.onNode(hasText("⏱ 1:3", substring = true)).assertExists()
     }
 
     @Test

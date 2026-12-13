@@ -9,15 +9,20 @@ plugins {
 
 // Semantic version of the app. CI passes it with -PappVersion=X.Y.Z (or X.Y.Z-rc.N for test
 // builds); local builds use the default. The versionCode is derived from it so every release is
-// always higher than the previous one: MAJOR*1_000_000 + MINOR*10_000 + PATCH*100 + (rc number, or 99).
+// always higher than the previous one: MAJOR*10_000_000 + MINOR*100_000 + PATCH*1_000 + (rc number,
+// or 999 for the stable version). stag can publish hundreds of release candidates before the next
+// stable version, so the rc number has three digits. Every code of this scheme is above every code
+// of the old two-digit one (MAJOR*1_000_000 + MINOR*10_000 + PATCH*100 + rc or 99), so phones and
+// Google Play keep accepting the updates. Google Play's ceiling is 2_100_000_000, hence MAJOR < 210.
 val appVersion: String = (findProperty("appVersion") as String?)?.removePrefix("v") ?: "1.0.0"
 val appVersionCode: Int = run {
     val match = Regex("""^(\d+)\.(\d+)\.(\d+)(?:-rc\.(\d+))?$""").matchEntire(appVersion)
         ?: error("appVersion must look like 1.2.3 or 1.2.3-rc.4, got '$appVersion'")
     val (major, minor, patch, rc) = match.destructured
+    require(major.toInt() < 210) { "major must be below 210" }
     require(minor.toInt() < 100 && patch.toInt() < 100) { "minor and patch must be below 100" }
-    val suffix = if (rc.isEmpty()) 99 else rc.toInt().also { require(it in 1..98) { "rc number must be 1..98" } }
-    major.toInt() * 1_000_000 + minor.toInt() * 10_000 + patch.toInt() * 100 + suffix
+    val suffix = if (rc.isEmpty()) 999 else rc.toInt().also { require(it in 1..998) { "rc number must be 1..998" } }
+    major.toInt() * 10_000_000 + minor.toInt() * 100_000 + patch.toInt() * 1_000 + suffix
 }
 
 android {
@@ -26,7 +31,7 @@ android {
 
     defaultConfig {
         applicationId = "io.github.fershibli.miligames"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 37
         versionCode = appVersionCode
         versionName = appVersion

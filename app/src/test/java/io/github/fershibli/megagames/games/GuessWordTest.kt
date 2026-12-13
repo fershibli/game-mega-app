@@ -27,9 +27,9 @@ class GuessWordTest {
 
     @Test
     fun levelsHaveFewerPetalsAndLessHelp() {
-        assertEquals(listOf(8, 6, 5), Difficulty.entries.map { GuessWord.petals(it) })
-        assertEquals(listOf(true, true, false), Difficulty.entries.map { GuessWord.clueShown(it) })
-        assertEquals(listOf(1, 0, 0), Difficulty.entries.map { GuessWord.givenLetters(it) })
+        assertEquals(listOf(8, 6, 5), Difficulty.STANDARD.map { GuessWord.petals(it) })
+        assertEquals(listOf(true, true, false), Difficulty.STANDARD.map { GuessWord.clueShown(it) })
+        assertEquals(listOf(1, 0, 0), Difficulty.STANDARD.map { GuessWord.givenLetters(it) })
     }
 
     @Test
@@ -117,7 +117,7 @@ class GuessWordTest {
     fun everyLanguageMakesARoundThatCanBeTypedOrPicked() {
         for (lang in GuessWord.supportedLanguages) {
             val entries = dictionary(lang)
-            for (d in Difficulty.entries) {
+            for (d in Difficulty.STANDARD) {
                 val round = GuessWord.round(entries, d, lang, Random(d.ordinal + 11 * lang.ordinal))
                 assertEquals("$lang $d", GuessWord.ROUND, round.size)
                 assertEquals("$lang $d distinct", GuessWord.ROUND, round.map { it.letters }.distinct().size)
@@ -141,7 +141,7 @@ class GuessWordTest {
     fun everyDictionaryWordOfEveryLevelCanBeTyped() {
         for (lang in GuessWord.supportedLanguages.filter { !GuessWord.usesBank(it) }) {
             val keys = WordKit.keyboard(lang).flatten().toSet()
-            for (d in Difficulty.entries) for (e in GuessWord.pool(dictionary(lang), d, lang)) {
+            for (d in Difficulty.STANDARD) for (e in GuessWord.pool(dictionary(lang), d, lang)) {
                 assertTrue("$lang ${e.letters}", keys.containsAll(e.letters))
             }
         }

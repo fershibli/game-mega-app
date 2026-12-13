@@ -113,14 +113,14 @@ object Crossword {
     fun sizeFor(d: Difficulty, syllabic: Boolean) = when (d) {
         Difficulty.EASY -> if (syllabic) 8 else 9
         Difficulty.MEDIUM -> if (syllabic) 10 else 11
-        Difficulty.HARD -> if (syllabic) 12 else 13
+        Difficulty.HARD, Difficulty.VERY_HARD -> if (syllabic) 12 else 13
     }
 
     /** Chinese and Japanese words are only a few squares long and cross less often, so fewer are asked. */
     fun targetWords(d: Difficulty, syllabic: Boolean = false) = when (d) {
         Difficulty.EASY -> if (syllabic) 6 else 7
         Difficulty.MEDIUM -> if (syllabic) 9 else 11
-        Difficulty.HARD -> if (syllabic) 12 else 16
+        Difficulty.HARD, Difficulty.VERY_HARD -> if (syllabic) 12 else 16
     }
 
     private class Grid(val size: Int) {
@@ -188,7 +188,7 @@ object Crossword {
     /** How much a word suits [difficulty]: Easy prefers easy words, Hard the hard ones. */
     private fun fit(e: WordEntry, difficulty: Difficulty?) = when (difficulty) {
         Difficulty.EASY -> if (e.level == 1) 1.5f else 0f
-        Difficulty.HARD -> if (e.level == 3) 1.5f else 0f
+        Difficulty.HARD, Difficulty.VERY_HARD -> if (e.level == 3) 1.5f else 0f
         Difficulty.MEDIUM -> if (e.level == 2) 1f else 0f
         null -> 0f
     }

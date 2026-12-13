@@ -34,7 +34,7 @@ O Mili Games não está numa loja de apps; ele é instalado a partir da página 
 
 **Verificação opcional:** cada versão tem um `SHA256SUMS.txt`. Um parente que entenda de computador pode comparar com o arquivo (`sha256sum MiliGames-*.apk`) para ter certeza de que ele não foi alterado.
 
-Requisitos: Android 6.0 ou mais novo, cerca de 5 MB livres. O app nunca precisa de internet.
+Requisitos: Android 7.0 ou mais novo, cerca de 5 MB livres. O app nunca precisa de internet.
 
 ## Como navegar
 
@@ -43,7 +43,7 @@ Na primeira vez que abre depois de instalado do zero (não depois de uma atualiz
 Depois disso, o app tem só três tipos de tela.
 
 1. **Escolha seu jogo.** Uma grade de imagens, duas por linha. Não há texto de propósito: cada imagem *é* o jogo (um sudoku, cartas, um tabuleiro de gamão…). A lista rola sem fim nos dois sentidos — continue rolando e os jogos voltam a aparecer. Toque numa imagem para escolher.
-2. **Algumas perguntas curtas, uma por tela.** Primeiro a figura do jogo com uma frase sobre ele: **Aprenda a jogar** abre a página completa de regras (nos jogos que têm lição, como a Paciência, primeiro ensina no próprio tabuleiro: uma mão mostra cada jogada e depois é a sua vez de tentar), e **Seguir para o jogo** continua. Depois, só quando o jogo tem: com quais regras jogar, **Como você quer jogar?** (com o computador, ou pessoas revezando o celular) e a dificuldade, numa roleta com **Fácil / Médio / Difícil**. O que você escolheu da última vez, e a sua dificuldade padrão, já vêm selecionados: basta apertar **Confirmar**. **Voltar** retorna uma tela.
+2. **Algumas perguntas curtas, uma por tela.** Primeiro a figura do jogo com uma frase sobre ele: **Aprenda a jogar** abre a página completa de regras (nos jogos que têm lição, como a Paciência, primeiro ensina no próprio tabuleiro: uma mão mostra cada jogada e depois é a sua vez de tentar), e **Seguir para o jogo** continua. Depois, só quando o jogo tem: com quais regras jogar, **Como você quer jogar?** (com o computador, ou pessoas revezando o celular) e a dificuldade, numa roleta com **Fácil / Médio / Difícil** (o quebra-cabeça de blocos tem também **Muito difícil**). O que você escolheu da última vez, e a sua dificuldade padrão, já vêm selecionados: basta apertar **Confirmar**. **Voltar** retorna uma tela.
 3. **O jogo.** O nome do jogo fica no alto e a **engrenagem ⚙** no canto superior direito, exatamente onde estava na primeira tela. Os botões do jogo (desfazer, dica…) ficam embaixo, perto do polegar.
 
 A **engrenagem** abre as configurações. Dentro de um jogo, as configurações também mostram três botões grandes embaixo:
@@ -68,7 +68,7 @@ Os jogos que aceitam um número diferente de pessoas perguntam antes **Quantos �
 
 Na tela de nível, os jogos contra o computador (gamão, damas, xadrez, buraco, truco...) mostram **Partida: Jogo único / Melhor de 3 / Melhor de 5**. Numa série, o placar aparece no fim de cada jogo e o botão **Próxima partida** continua a série; ganha quem vencer a maioria dos jogos. Se o app for fechado no meio, o placar volta junto com o jogo salvo.
 
-Os jogos de jogar sozinho (sudoku, paciência, palavras cruzadas...) mostram **Tempo: Sem limite / 5 / 10 / 20 / 30 min**, em qualquer nível. Com tempo, um relógio no alto conta para trás (fica vermelho no último minuto) e para enquanto as configurações estão abertas ou o app está em segundo plano; se o tempo acabar, a partida é perdida. O app lembra a última escolha de cada jogo. O relógio só começa depois que o jogo termina de carregar. Nos jogos com botão de recomeçar, ele sempre pergunta antes, com o relógio parado: você pode reiniciar as posições e o tempo, reiniciar só as posições ou voltar.
+Os jogos de jogar sozinho (sudoku, paciência, palavras cruzadas...) mostram **Tempo: Sem limite / 5 / 10 / 20 / 30 min**, em qualquer nível. Com tempo, um relógio no alto conta para trás (fica vermelho no último minuto) e para enquanto as configurações estão abertas ou o app está em segundo plano; se o tempo acabar, a partida é perdida. O app lembra a última escolha de cada jogo. O relógio só começa depois que o jogo termina de carregar. Se você largar uma partida com tempo e voltar depois, o relógio continua de onde parou, e não do tempo cheio; o tempo fora do jogo (app fechado, menu principal, configurações) nunca conta, e um jogo novo começa com o tempo cheio. Nos jogos com botão de recomeçar, ele sempre pergunta antes, com o relógio parado: você pode reiniciar as posições e o tempo (o relógio volta ao tempo cheio), reiniciar só as posições (o tempo que sobrou continua) ou voltar.
 
 ## Salvamento automático e "continuar?"
 
@@ -87,7 +87,9 @@ Todo tabuleiro pode ser ampliado.
 
 - **Zoom com pinça** (ligado de fábrica): coloque dois dedos no tabuleiro e afaste-os para ampliar; aproxime-os para diminuir. Arraste com dois dedos para mover o tabuleiro ampliado. Um dedo sempre joga normalmente.
 - Enquanto estiver ampliado, aparece no canto de baixo um botão (quatro cantinhos) para **voltar ao tamanho normal**.
-- No **modo uma mão** não é preciso usar dois dedos — veja abaixo.
+- **Um dedo também move.** No Kakuro, no Sudoku de somas e no Mahjong, que se jogam só com toques, arraste um dedo para mover o tabuleiro ampliado; um toque continua jogando. No Nonograma, em que arrastar pinta os quadrados, arraste um dedo começando pelos números das pistas ou fora da grade para mover o tabuleiro; arrastar sobre a grade continua pintando.
+- Alguns jogos abrem **já ampliados** quando o **Tamanho das peças e botões** passa de 100 % (Kakuro, Sudoku de somas, Nonograma e Mahjong), cada um olhando para o lugar onde é melhor começar. Nas três primeiras vezes em que cada um abre assim, a tela escurece por alguns segundos e uma mãozinha mostra como mover o tabuleiro, com um dedo (Kakuro, Sudoku de somas e Mahjong) ou com dois dedos (Nonograma); com o zoom com pinça desligado, a mãozinha do Nonograma arrasta um dedo pelos números das pistas. Toque na tela para tirar o aviso.
+- No **modo uma mão** não é preciso usar dois dedos — veja abaixo; o aviso também aparece nele, com um dedo.
 
 ## Configurações
 
@@ -95,7 +97,7 @@ Todo tabuleiro pode ser ampliado.
 |---|---|
 | **Idioma** | English, Português, Español, Français, Italiano, Deutsch, Русский, 日本語, 中文, العربية, ou "Igual ao do celular". Muda o app inteiro, inclusive as palavras cruzadas. |
 | **Tamanho do texto** | De 80 % a 160 % do tamanho normal. |
-| **Tamanho das peças e botões** | De 80 % a 160 %. Aumenta teclados numéricos, teclados de letras, as cartas da sua mão e outros controles. Os tabuleiros sempre ocupam a tela; use o zoom para ampliá-los mais. |
+| **Tamanho das peças e botões** | De 80 % a 160 %. Aumenta teclados numéricos, teclados de letras, as cartas da sua mão e outros controles. Os tabuleiros sempre ocupam a tela; use o zoom para ampliá-los mais. Kakuro, Sudoku de somas, Nonograma e Mahjong já abrem ampliados nesse tamanho. No Mahjong, o desenho de cada peça também cresce com esse tamanho. |
 | **Cores** | *Normal* (suave, contraste médio) · *Alto contraste* (cores fortes, contornos grossos) · *Para daltônicos* (cores que continuam diferentes, com formas desenhadas nas peças e baralho de quatro cores). |
 | **Modo escuro** | Fundo escuro. Cada modo de cor tem sua própria versão escura. |
 | **Zoom com pinça** | Liga ou desliga o zoom e o movimento com dois dedos. |

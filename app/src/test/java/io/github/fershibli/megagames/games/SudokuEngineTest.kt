@@ -20,7 +20,7 @@ class SudokuEngineTest {
 
     @Test
     fun everyDifficultyHasAUniqueSolutionConsistentWithTheGivens() {
-        for (d in Difficulty.entries) for (seed in 1..5) {
+        for (d in Difficulty.STANDARD) for (seed in 1..5) {
             val p = SudokuEngine.generate(d, Random(seed))
             assertEquals(1, SudokuEngine.countSolutions(p.givens.copyOf(), 2))
             for (i in 0 until 81) if (p.givens[i] != 0) assertEquals(p.solution[i], p.givens[i])

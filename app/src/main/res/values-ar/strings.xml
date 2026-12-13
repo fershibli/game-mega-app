@@ -13,11 +13,15 @@
     <string name="decrease">تقليل</string>
     <string name="increase">زيادة</string>
     <string name="zoom_reset">إلغاء التكبير</string>
+    <string name="zoom_hint">اسحب بإصبعين لرؤية بقية اللوحة</string>
+    <string name="zoom_hint_one">اسحب لرؤية بقية اللوحة</string>
+    <string name="zoom_hint_clues">اسحب الأرقام لرؤية بقية اللوحة</string>
 
     <!-- Difficulty -->
     <string name="difficulty_easy">سهل</string>
     <string name="difficulty_medium">متوسط</string>
     <string name="difficulty_hard">صعب</string>
+    <string name="difficulty_very_hard">صعب جدًا</string>
 
     <!-- Games -->
     <string name="game_sudoku">سودوكو</string>

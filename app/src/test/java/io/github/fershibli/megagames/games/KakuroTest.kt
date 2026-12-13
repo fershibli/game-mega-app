@@ -66,7 +66,7 @@ class KakuroTest {
 
     @Test
     fun everyLevelGivesAWellFormedPuzzleWithOneSolutionFoundByLogic() {
-        for (d in Difficulty.entries) for (seed in 1..6) {
+        for (d in Difficulty.STANDARD) for (seed in 1..6) {
             val p = Kakuro.generate(d, Random(seed))
             val level = Kakuro.level(d)
             assertEquals(level.width, p.width)
@@ -99,7 +99,7 @@ class KakuroTest {
 
     @Test
     fun generatingIsFast() {
-        for (d in Difficulty.entries) {
+        for (d in Difficulty.STANDARD) {
             val start = System.nanoTime()
             var worst = 0L
             repeat(10) {

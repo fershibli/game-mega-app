@@ -55,14 +55,14 @@ object Snake {
     fun sizeFor(d: Difficulty) = when (d) {
         Difficulty.EASY -> 11
         Difficulty.MEDIUM -> 13
-        Difficulty.HARD -> 15
+        Difficulty.HARD, Difficulty.VERY_HARD -> 15
     }
 
     /** Milliseconds per step: gentle on every level. */
     fun stepMillis(d: Difficulty): Long = when (d) {
         Difficulty.EASY -> 650L
         Difficulty.MEDIUM -> 480L
-        Difficulty.HARD -> 340L
+        Difficulty.HARD, Difficulty.VERY_HARD -> 340L
     }
 
     fun newGame(d: Difficulty, seed: Long, recordToBeat: Int = 0): SnakeState {
