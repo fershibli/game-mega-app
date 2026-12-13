@@ -72,10 +72,10 @@ object FarmMap {
     /** Foot of the mill (the middle of its base) on the screen. */
     fun millFoot(grid: IsoGrid): Offset = grid.toScreen(MILL_COL + 0.5f, MILL_ROW + 0.5f)
 
-    /** The mill's picture on the screen, as a rectangle: where a tap counts as a tap on the mill. */
-    fun millBounds(grid: IsoGrid): Rect {
+    /** The mill's picture at level [tier] on the screen, as a rectangle: where a tap counts as a tap on the mill. */
+    fun millBounds(grid: IsoGrid, tier: Int = 0): Rect {
         val px = farmPixel(grid)
-        val art = FarmSprites.mill[0]
+        val art = FarmBuildingArt.mills[FarmLook.clamp(tier)][0]
         val foot = millFoot(grid)
         val half = art.width * px / 2
         return Rect(foot.x - half, foot.y - art.height * px, foot.x + half, foot.y)
@@ -92,14 +92,19 @@ object FarmMap {
     /** Middle of the lake on the screen, for a farm of [columns] columns. */
     fun lakeCenter(grid: IsoGrid, columns: Int): Offset = grid.toScreen(columns + LAKE_BEYOND, LAKE_ROW)
 
-    /** The lake's picture on the screen: where a tap counts as a tap on the lake. */
-    fun lakeBounds(grid: IsoGrid, columns: Int): Rect {
+    /**
+     * The lake's picture at level [tier] on the screen: where a tap counts as a tap on the lake.
+     * Every level keeps the left and top of the first oval (centered on [lakeCenter]) and grows
+     * to the right and down, where the scene has room.
+     */
+    fun lakeBounds(grid: IsoGrid, columns: Int, tier: Int = 0): Rect {
         val px = farmPixel(grid)
-        val art = FarmSprites.pond
+        val first = FarmSprites.pond
+        val art = FarmBuildingArt.lakes[FarmLook.clamp(tier)].pond
         val c = lakeCenter(grid, columns)
-        val halfW = art.width * px / 2
-        val halfH = art.height * px / 2
-        return Rect(c.x - halfW, c.y - halfH, c.x + halfW, c.y + halfH)
+        val left = c.x - first.width * px / 2
+        val top = c.y - first.height * px / 2
+        return Rect(left, top, left + art.width * px, top + art.height * px)
     }
 
     /**
@@ -138,9 +143,10 @@ object FarmMap {
         return Rect(left, top, left + art.width * px, top + art.height * px)
     }
 
-    fun houseBounds(grid: IsoGrid): Rect = pictureBounds(FarmSprites.house, houseFoot(grid), farmPixel(grid))
-    fun barnBounds(grid: IsoGrid): Rect = pictureBounds(FarmSprites.barn, barnFoot(grid), farmPixel(grid))
-    fun truckBounds(grid: IsoGrid): Rect = pictureBounds(FarmSprites.truck, truckFoot(grid), farmPixel(grid))
+    /** The pictures of the house, the barn and the truck at level [tier]: they keep their feet and grow upward. */
+    fun houseBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.houses[FarmLook.clamp(tier)], houseFoot(grid), farmPixel(grid))
+    fun barnBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.barns[FarmLook.clamp(tier)], barnFoot(grid), farmPixel(grid))
+    fun truckBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.trucks[FarmLook.clamp(tier)], truckFoot(grid), farmPixel(grid))
 
     /**
      * [picture] grown around its middle to at least [minSize] in each direction: the touch target
@@ -668,21 +674,10 @@ object FarmSprites {
     )
 
     /**
-     * The pickup truck, small enough for one tile between the house and the barn: it faces the
-     * house (cab on the left, cargo bed with a crate on the right). Tapping it opens the orders.
-     * Its look will grow with the farm.
+     * The truck at its first level: an old farm cart, small enough for one tile between the house and
+     * the barn. Tapping it opens the orders. Its later levels are in [FarmBuildingArt.trucks].
      */
-    val truck = pixelArt(
-        "$OUTLINE b=3F7FBF B=2A588F l=7FB5E8 g=A8D8F5 c=E6B455 C=A9742A k=2B2B2B h=BDBDBD y=FFE082 r=D84315",
-        ".oooo.....",
-        ".obgbo.oo.",
-        ".ogggbocco",
-        ".obbbbbCCo",
-        "oylllllllo",
-        "obbbbbbbro",
-        "obkkbbkkbo",
-        ".okkoookko",
-    )
+    val truck: PixelArt get() = FarmBuildingArt.trucks[0]
 
     /**
      * The mill: a round tower with a red cap and four sails, drawn in [MILL_FRAMES] turns of a
@@ -1039,18 +1034,21 @@ private val nightCache = HashMap<PixelArt, PixelArt>()
 private fun PixelArt.forPalette(p: Palette): PixelArt =
     if (!p.isDark) this else nightCache.getOrPut(this) { recolored(night(p)) }
 
-private val sharpCache = HashMap<Triple<PixelArt, Boolean, ColorMode>, PixelArt>()
+private val sharpCache = HashMap<PixelArt, Array<PixelArt?>>()
 
 /**
- * A new picture (the truck) for [p]: dimmed at night and stronger in high contrast, with the
- * outline black there, like [PixelColors].
+ * A new picture (a building) for [p]: dimmed at night and stronger in high contrast, with the
+ * outline black there, like [PixelColors]. Made once per picture and palette (nothing is
+ * allocated when it is drawn again).
  */
 private fun PixelArt.sharp(p: Palette): PixelArt {
     if (!p.isDark && p.mode != ColorMode.HIGH_CONTRAST) return this
-    return sharpCache.getOrPut(Triple(this, p.isDark, p.mode)) {
+    val slot = (if (p.isDark) 1 else 0) + 2 * p.mode.ordinal
+    val made = sharpCache.getOrPut(this) { arrayOfNulls(2 * ColorMode.entries.size) }
+    return made[slot] ?: run {
         val outline = PixelColors.adapt(PixelColors.Day.outline, p)
         recolored { c -> PixelColors.adapt(c, p).let { if (it == outline && p.mode == ColorMode.HIGH_CONTRAST) Color.Black else it } }
-    }
+    }.also { made[slot] = it }
 }
 
 /**
@@ -1247,16 +1245,20 @@ fun DrawScope.drawFarmScene(
     val things = ArrayList<Thing>()
     var heartAnchor: Offset? = null
     fun foot(col: Float, row: Float) = grid.toScreen(col + 0.5f, row + 0.5f)
-    things += Thing(1f) { stand(FarmSprites.house.forPalette(p), FarmMap.houseFoot(grid), px) }
-    things += Thing(4f) { stand(FarmSprites.barn.forPalette(p), FarmMap.barnFoot(grid), px) }
-    things += Thing(FarmMap.TRUCK_COL + FarmMap.TRUCK_ROW + 0.1f) { stand(FarmSprites.truck.sharp(p), FarmMap.truckFoot(grid), px) }
+    // The buildings grow with the upgrades (item 27): each keeps its foot, and only the picture changes.
+    val houseTier = FarmLook.clamp(FarmLook.house(w))
+    val barnTier = FarmLook.clamp(FarmLook.barn(w))
+    val truckTier = FarmLook.clamp(FarmLook.truck(w))
+    things += Thing(1f) { stand(FarmBuildingArt.houses[houseTier].sharp(p), FarmMap.houseFoot(grid), px) }
+    things += Thing(4f) { stand(FarmBuildingArt.barns[barnTier].sharp(p), FarmMap.barnFoot(grid), px) }
+    things += Thing(FarmMap.TRUCK_COL + FarmMap.TRUCK_ROW + 0.1f) { stand(FarmBuildingArt.trucks[truckTier].sharp(p), FarmMap.truckFoot(grid), px) }
     val trees = listOf(0 to 0, 6 to 0, 0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }
     for ((tc, tr) in trees) things += Thing(tc + tr + 0.1f) { stand(FarmSprites.tree.forPalette(p), foot(tc.toFloat(), tr.toFloat()), px) }
     val bushes = listOf(6 to 2, 3 to 2, 8 to 2, 11 to 2).filter { it.first < columns }
     for ((bc, br) in bushes) things += Thing(bc + br + 0.1f) { stand(FarmSprites.bush.forPalette(p), foot(bc.toFloat(), br.toFloat()), px) }
 
-    if (w.mill != null) things += Thing(FarmMap.MILL_COL + FarmMap.MILL_ROW + 0.2f) { drawMill(scene, p, grid, px, c.outline, c.sun) }
-    if (w.lake != null) things += Thing(columns + FarmMap.LAKE_BEYOND + FarmMap.LAKE_ROW) { drawLake(scene, p, grid, px, columns, c.outline) }
+    if (w.mill != null) things += Thing(FarmMap.MILL_COL + FarmMap.MILL_ROW + 0.2f) { drawMill(scene, p, grid, px, c.outline, c.sun, FarmLook.clamp(FarmLook.mill(w))) }
+    if (w.lake != null) things += Thing(columns + FarmMap.LAKE_BEYOND + FarmMap.LAKE_ROW) { drawLake(scene, p, grid, px, columns, c.outline, FarmLook.clamp(FarmLook.lake(w))) }
 
     w.plots.forEachIndexed { i, plot ->
         val (col, r) = FarmMap.plots.getOrNull(i) ?: return@forEachIndexed
@@ -1328,11 +1330,11 @@ fun DrawScope.drawFarmScene(
  * The mill at its place: the tower with its sails (the frame [FarmScene.sail]), a bar under it
  * for the job being ground, and a bubble with the sack when something is ready.
  */
-private fun DrawScope.drawMill(scene: FarmScene, p: Palette, grid: IsoGrid, px: Float, outline: Color, fill: Color) {
+private fun DrawScope.drawMill(scene: FarmScene, p: Palette, grid: IsoGrid, px: Float, outline: Color, fill: Color, tier: Int) {
     val w = scene.world
     val foot = FarmMap.millFoot(grid)
-    val frames = FarmSprites.mill
-    val art = frames[scene.sail.mod(frames.size)].forPalette(p)
+    val frames = FarmBuildingArt.mills[tier]
+    val art = frames[scene.sail.mod(frames.size)].sharp(p)
     stand(art, foot + Offset(0f, px), px)
     val job = FarmRules.millCurrent(w, scene.now)
     if (job != null) {
@@ -1365,15 +1367,16 @@ private val GLINTS = listOf(11 to 5, 21 to 8, 14 to 11)
  * The lake at its place: the water with reeds, glints that come and go, now and then a fish
  * passing under the surface, the net once placed, and a bubble with a fish when the net has some.
  */
-private fun DrawScope.drawLake(scene: FarmScene, p: Palette, grid: IsoGrid, px: Float, columns: Int, outline: Color) {
+private fun DrawScope.drawLake(scene: FarmScene, p: Palette, grid: IsoGrid, px: Float, columns: Int, outline: Color, tier: Int) {
     val w = scene.world
-    val pond = FarmSprites.pond
+    val look = FarmBuildingArt.lakes[tier]
+    val pond = look.pond
     val center = FarmMap.lakeCenter(grid, columns)
-    val left = floor(center.x - pond.width * px / 2)
-    val top = floor(center.y - pond.height * px / 2)
-    pond.forPalette(p).draw(this, left, top, px)
-    stand(FarmSprites.reeds.forPalette(p), Offset(left + px * 3, top + px * 9), px)
-    stand(FarmSprites.reeds.forPalette(p), Offset(left + px * 30, top + px * 12), px, flip = true)
+    // Every level starts at the left and top of the first oval and grows to the right and down.
+    val left = floor(center.x - FarmSprites.pond.width * px / 2)
+    val top = floor(center.y - FarmSprites.pond.height * px / 2)
+    pond.sharp(p).draw(this, left, top, px)
+    for (reed in look.reeds) stand(FarmSprites.reeds.sharp(p), Offset(left + px * reed.x, top + px * reed.y), px, flip = reed.flip)
     GLINTS.forEachIndexed { k, (gx, gy) ->
         val glint = FarmSprites.shimmer[(scene.ripple + k) % FarmSprites.shimmer.size]
         glint.draw(this, left + gx * px, top + gy * px, px, alpha = if (p.isDark) 0.5f else 0.85f)
@@ -1385,12 +1388,18 @@ private fun DrawScope.drawLake(scene: FarmScene, p: Palette, grid: IsoGrid, px: 
         val x = (pond.width - shadow.width - 6) - (pond.width - shadow.width - 12) * turn / (FISH_STEPS - 1f)
         shadow.draw(this, floor(left + x * px), top + px * 9, px, alpha = 0.55f)
     }
-    if (w.lake?.net != null) stand(FarmSprites.net.forPalette(p), Offset(left + px * 24, top + px * 8), px)
+    // The pier over the water, then the net, then the boat (which rocks a little unless movement is off).
+    look.pier?.let { it.sharp(p).draw(this, left + px * look.pierX, top + px * look.pierY, px) }
+    if (w.lake?.net != null) stand(FarmSprites.net.sharp(p), Offset(left + px * look.netX, top + px * look.netY), px)
+    look.boat?.let {
+        val rock = if (scene.swim && (scene.ripple / 3) % 2 == 1) px else 0f
+        it.sharp(p).draw(this, left + px * look.boatX, top + px * look.boatY + rock, px)
+    }
     val ready = FarmRules.netWaiting(w, scene.now)
     if (ready > 0) {
         val fish = FarmSprites.products.getValue(FarmRules.netReady(w, scene.now).keys.first())
         // Above the net, like the animals' bubbles above their heads.
-        val tip = Offset(left + px * 24, top - px)
+        val tip = Offset(left + px * look.netX, top - px)
         val bw = px * (fish.width + 4)
         val bh = px * (fish.height + 4)
         drawRoundRect(Color.White, Offset(tip.x - bw / 2, tip.y - bh), Size(bw, bh), CornerRadius(px * 2))

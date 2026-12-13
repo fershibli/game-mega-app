@@ -470,19 +470,22 @@ private fun SceneTab(
                 val grid = FarmMap.grid(wPx, hPx, columns)
                 // The house, the barn and the truck are buttons: at least this big, whatever their picture.
                 val minTargetPx = with(density) { BUILDING_TARGET.toPx() }
-                val house = FarmMap.touchTarget(FarmMap.houseBounds(grid), minTargetPx)
-                val barn = FarmMap.touchTarget(FarmMap.barnBounds(grid), minTargetPx)
-                val truck = FarmMap.touchTarget(FarmMap.truckBounds(grid), minTargetPx)
+                // Their pictures grow with the upgrades (item 27), and the targets follow the pictures.
+                val house = FarmMap.touchTarget(FarmMap.houseBounds(grid, FarmLook.house(w)), minTargetPx)
+                val barn = FarmMap.touchTarget(FarmMap.barnBounds(grid, FarmLook.barn(w)), minTargetPx)
+                val truck = FarmMap.touchTarget(FarmMap.truckBounds(grid, FarmLook.truck(w)), minTargetPx)
+                val mill = FarmMap.touchTarget(FarmMap.millBounds(grid, FarmLook.mill(w)), minTargetPx)
+                val lake = FarmMap.touchTarget(FarmMap.lakeBounds(grid, columns, FarmLook.lake(w)), minTargetPx)
                 val description = stringResource(R.string.farm_scene, w.plots.size, w.pens.size)
                 Canvas(
                     Modifier
                         .fillMaxSize()
                         .testTag("farm-scene")
                         .semantics { contentDescription = description }
-                        .pointerInput(w.plots.size, w.pens.size, w.mill != null, w.lake != null, wPx, hPx) {
+                        .pointerInput(w.plots.size, w.pens.size, w.mill != null, w.lake != null, wPx, hPx, house, barn, truck, mill, lake) {
                             detectTapGestures { pos ->
-                                if (w.mill != null && FarmMap.millBounds(grid).contains(pos)) return@detectTapGestures onMill()
-                                if (w.lake != null && FarmMap.lakeBounds(grid, columns).contains(pos)) return@detectTapGestures onLake()
+                                if (w.mill != null && mill.contains(pos)) return@detectTapGestures onMill()
+                                if (w.lake != null && lake.contains(pos)) return@detectTapGestures onLake()
                                 // The buildings stand close together, so their grown targets can touch: the one
                                 // whose middle is nearest to the tap wins.
                                 listOf(house to Tab.ACHIEVEMENTS, truck to Tab.ORDERS, barn to Tab.BARN)
@@ -537,7 +540,7 @@ private fun SceneTab(
                     )
                 }
                 if (w.mill != null) {
-                    val bounds = FarmMap.millBounds(grid)
+                    val bounds = mill
                     val label = millText(now)
                     Box(
                         Modifier
@@ -552,7 +555,7 @@ private fun SceneTab(
                     )
                 }
                 if (w.lake != null) {
-                    val bounds = FarmMap.lakeBounds(grid, columns)
+                    val bounds = lake
                     val label = lakeText(now)
                     Box(
                         Modifier
