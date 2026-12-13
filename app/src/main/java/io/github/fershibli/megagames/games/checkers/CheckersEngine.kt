@@ -307,7 +307,7 @@ object Checkers {
     private fun limits(difficulty: Difficulty, rules: CheckersRules): Pair<Int, Long> = when (difficulty) {
         Difficulty.EASY -> 2 to 200L
         Difficulty.MEDIUM -> 4 to 350L
-        Difficulty.HARD -> (if (rules.size == 10) 8 else 10) to 650L
+        Difficulty.HARD, Difficulty.VERY_HARD -> (if (rules.size == 10) 8 else 10) to 650L
     }
 
     /**

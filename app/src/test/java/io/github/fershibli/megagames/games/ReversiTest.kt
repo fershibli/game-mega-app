@@ -42,7 +42,7 @@ class ReversiTest {
 
     @Test
     fun fullGamesFinishQuicklyOnEveryLevel() {
-        for (d in Difficulty.entries) {
+        for (d in Difficulty.STANDARD) {
             val random = Random(42)
             var b = Reversi.initial()
             var side = Reversi.PLAYER

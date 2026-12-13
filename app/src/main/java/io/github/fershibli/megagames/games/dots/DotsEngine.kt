@@ -30,13 +30,13 @@ object Dots {
         val (size, colors, moves) = when (d) {
             Difficulty.EASY -> Triple(6, 4, 22)
             Difficulty.MEDIUM -> Triple(7, 5, 20)
-            Difficulty.HARD -> Triple(8, 5, 18)
+            Difficulty.HARD, Difficulty.VERY_HARD -> Triple(8, 5, 18)
         }
         val goalCount = if (d == Difficulty.HARD) 4 else 3
         val target = when (d) {
             Difficulty.EASY -> 15
             Difficulty.MEDIUM -> 22
-            Difficulty.HARD -> 26
+            Difficulty.HARD, Difficulty.VERY_HARD -> 26
         }
         val goalColors = (0 until colors).shuffled(random).take(goalCount).toSet()
         val grid = List(size * size) { random.nextInt(colors) }

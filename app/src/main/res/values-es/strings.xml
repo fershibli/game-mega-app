@@ -13,10 +13,14 @@
     <string name="decrease">Disminuir</string>
     <string name="increase">Aumentar</string>
     <string name="zoom_reset">Volver al tamaño normal</string>
+    <string name="zoom_hint">Arrastra con dos dedos para ver el resto del tablero</string>
+    <string name="zoom_hint_one">Arrastra para ver el resto del tablero</string>
+    <string name="zoom_hint_clues">Arrastra los números para ver el resto del tablero</string>
 
     <string name="difficulty_easy">Fácil</string>
     <string name="difficulty_medium">Medio</string>
     <string name="difficulty_hard">Difícil</string>
+    <string name="difficulty_very_hard">Muy difícil</string>
 
     <string name="game_sudoku">Sudoku</string>
     <string name="game_solitaire">Solitario</string>

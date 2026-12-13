@@ -15,11 +15,15 @@
     <string name="decrease">Decrease</string>
     <string name="increase">Increase</string>
     <string name="zoom_reset">Reset zoom</string>
+    <string name="zoom_hint">Drag with two fingers to see the rest of the board</string>
+    <string name="zoom_hint_one">Drag to see the rest of the board</string>
+    <string name="zoom_hint_clues">Drag the numbers to see the rest of the board</string>
 
     <!-- Difficulty -->
     <string name="difficulty_easy">Easy</string>
     <string name="difficulty_medium">Medium</string>
     <string name="difficulty_hard">Hard</string>
+    <string name="difficulty_very_hard">Very hard</string>
 
     <!-- Games -->
     <string name="game_sudoku">Sudoku</string>

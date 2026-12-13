@@ -34,7 +34,7 @@ Mili Games gibt es in keinem App-Store; die App wird von ihrer GitHub-Seite inst
 
 **Freiwillige Prüfung:** Zu jedem Release gibt es eine Datei `SHA256SUMS.txt`. Ein Angehöriger, der sich mit Computern auskennt, kann sie mit der Datei vergleichen (`sha256sum MiliGames-*.apk`), um sicherzugehen, dass die Datei nicht verändert wurde.
 
-Voraussetzungen: Android 6.0 oder neuer, etwa 5 MB freier Speicher. Die App braucht nie Internet.
+Voraussetzungen: Android 7.0 oder neuer, etwa 5 MB freier Speicher. Die App braucht nie Internet.
 
 ## So findest du dich zurecht
 
@@ -43,7 +43,7 @@ Beim ersten Öffnen nach einer Neuinstallation (nicht nach einem Update) stellt 
 Danach hat die App nur drei Arten von Bildschirmen.
 
 1. **Wähle ein Spiel.** Ein Raster mit Bildern, zwei pro Reihe. Text gibt es dort mit Absicht nicht: Jedes Bild *ist* das Spiel (ein Sudoku-Gitter, Karten, ein Backgammon-Brett…). Die Liste lässt sich endlos in beide Richtungen scrollen — scrolle einfach weiter, dann kommen die Spiele wieder. Tippe auf ein Bild, um es zu wählen.
-2. **Ein paar kurze Fragen, eine pro Bildschirm.** Zuerst das Bild des Spiels mit einem Satz dazu: **So wird gespielt** öffnet die ganze Seite mit den Regeln (in Spielen mit einer Lektion, etwa Solitär, wird zuerst direkt auf dem Spielfeld erklärt: Eine Hand zeigt jeden Zug, dann probierst du es selbst), und **Weiter zum Spiel** geht weiter. Danach, nur wenn das Spiel es anbietet: nach welchen Regeln, **Wie möchtest du spielen?** (mit dem Computer oder mit Menschen abwechselnd an diesem Telefon) und der Schwierigkeitsgrad auf einem Drehrad mit **Leicht / Mittel / Schwer**. Was du beim letzten Mal gewählt hast und dein Standard-Schwierigkeitsgrad sind schon ausgewählt: **Bestätigen** genügt. **Zurück** geht einen Schritt zurück.
+2. **Ein paar kurze Fragen, eine pro Bildschirm.** Zuerst das Bild des Spiels mit einem Satz dazu: **So wird gespielt** öffnet die ganze Seite mit den Regeln (in Spielen mit einer Lektion, etwa Solitär, wird zuerst direkt auf dem Spielfeld erklärt: Eine Hand zeigt jeden Zug, dann probierst du es selbst), und **Weiter zum Spiel** geht weiter. Danach, nur wenn das Spiel es anbietet: nach welchen Regeln, **Wie möchtest du spielen?** (mit dem Computer oder mit Menschen abwechselnd an diesem Telefon) und der Schwierigkeitsgrad auf einem Drehrad mit **Leicht / Mittel / Schwer** (das Blockpuzzle hat zusätzlich **Sehr schwer**). Was du beim letzten Mal gewählt hast und dein Standard-Schwierigkeitsgrad sind schon ausgewählt: **Bestätigen** genügt. **Zurück** geht einen Schritt zurück.
 3. **Das Spiel.** Oben steht der Name des Spiels, und das **Zahnrad ⚙** ist in der oberen rechten Ecke, genau dort, wo es auch auf dem ersten Bildschirm war. Die Tasten des Spiels (Rückgängig, Tipp…) sind unten, nahe an deinem Daumen.
 
 Das **Zahnrad** öffnet die Einstellungen. Während eines Spiels zeigen die Einstellungen unten außerdem drei große Tasten:
@@ -75,7 +75,9 @@ Jedes Spielfeld lässt sich vergrößern.
 
 - **Mit zwei Fingern zoomen** (von Anfang an eingeschaltet): Lege zwei Finger auf das Spielfeld und ziehe sie auseinander, um zu vergrößern; schiebe sie zusammen, um zu verkleinern. Mit zwei Fingern verschiebst du das vergrößerte Spielfeld. Mit einem Finger spielst du immer ganz normal.
 - Solange vergrößert ist, erscheint in der unteren Ecke eine Taste **Zoom zurücksetzen** (vier Ecken); tippe darauf, um zur normalen Größe zurückzukehren.
-- Im **Einhand-Modus** brauchst du keine zwei Finger, siehe unten.
+- **Auch ein Finger kann es verschieben.** Bei Kakuro, Summen-Sudoku und Mahjong, die nur mit Tippen gespielt werden, ziehst du mit einem Finger das vergrößerte Spielfeld; ein Tippen spielt weiterhin. Beim Nonogramm, wo Ziehen Felder ausmalt, ziehst du mit einem Finger, der bei den Hinweiszahlen oder außerhalb des Gitters beginnt, um das Spielfeld zu verschieben; Ziehen auf dem Gitter malt weiterhin.
+- Manche Spiele öffnen sich **schon vergrößert**, wenn die **Größe von Spielsteinen und Tasten** über 100 % liegt (Kakuro, Summen-Sudoku, Nonogramm und Mahjong); jedes schaut dorthin, wo man am besten beginnt. Bei den ersten drei Malen, in denen sich ein Spiel so öffnet, wird der Bildschirm für ein paar Sekunden abgedunkelt, und eine kleine Hand zeigt, wie man das Spielfeld verschiebt: mit einem Finger (Kakuro, Summen-Sudoku und Mahjong) oder mit zwei Fingern (Nonogramm); bei ausgeschaltetem Zoomen mit zwei Fingern zieht die Hand beim Nonogramm mit einem Finger über die Hinweiszahlen. Tippe auf den Bildschirm, um sie wegzuschicken.
+- Im **Einhand-Modus** brauchst du keine zwei Finger, siehe unten; der Hinweis erscheint dort auch, mit einem Finger.
 
 ## Einstellungen
 
@@ -83,7 +85,7 @@ Jedes Spielfeld lässt sich vergrößern.
 |---|---|
 | **Sprache** | English, Português, Español, Français, Italiano, Deutsch, Русский, 日本語, 中文, العربية oder „Sprache des Telefons“. Ändert die ganze App, auch die Wörter im Kreuzworträtsel. |
 | **Textgröße** | 80 % bis 160 % der normalen Größe. |
-| **Größe von Spielsteinen und Tasten** | 80 % bis 160 %. Vergrößert Zahlenfelder, Tastaturen, die Karten in deiner Hand und andere Bedienelemente. Spielfelder füllen immer den Bildschirm aus; mit dem Zoom kannst du sie noch weiter vergrößern. |
+| **Größe von Spielsteinen und Tasten** | 80 % bis 160 %. Vergrößert Zahlenfelder, Tastaturen, die Karten in deiner Hand und andere Bedienelemente. Spielfelder füllen immer den Bildschirm aus; mit dem Zoom kannst du sie noch weiter vergrößern. Kakuro, Summen-Sudoku, Nonogramm und Mahjong öffnen sich bei dieser Größe schon vergrößert. Beim Mahjong wächst mit dieser Größe auch das Bild auf jedem Stein. |
 | **Farben** | *Normal* (sanft, mittlerer Kontrast) · *Hoher Kontrast* (kräftige Farben, dicke Umrisse) · *Für Farbenblinde* (Farben, die unterscheidbar bleiben, mit Formen auf den Spielsteinen und Karten in vier Farben). |
 | **Dunkler Modus** | Dunkler Hintergrund. Jeder Farbmodus hat seine eigene dunkle Version. |
 | **Mit zwei Fingern zoomen** | Schaltet das Zoomen und Verschieben mit zwei Fingern ein oder aus. |

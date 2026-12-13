@@ -88,7 +88,7 @@ class FreeCellTest {
 
     @Test
     fun everyLevelDealsAWinnableGameOfThatLevel() {
-        for (d in Difficulty.entries) {
+        for (d in Difficulty.STANDARD) {
             repeat(3) { k ->
                 val s = FreeCellDeals.deal(d, Random(100L * d.ordinal + k))
                 assertEquals("level of a $d deal", d, FreeCellDeals.grade(s))

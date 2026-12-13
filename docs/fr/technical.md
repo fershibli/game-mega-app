@@ -35,7 +35,7 @@ D’autres choix gardent l’application petite et vérifiable :
 - Pas de bibliothèque de navigation : la navigation est une interface scellée à quatre états.
 - Pas de DataStore/Room : les réglages utilisent `SharedPreferences` ; l’unique partie enregistrée est un fichier JSON écrit de façon atomique.
 - Pas de police d’icônes ni d’images : les icônes et toutes les illustrations des jeux sont dessinées avec `DrawScope`.
-- Android 6.0 minimum (API 23), pour les anciens téléphones dont héritent souvent les personnes âgées.
+- Android 7.0 minimum (API 24), pour les anciens téléphones dont héritent souvent les personnes âgées.
 
 ## Architecture
 

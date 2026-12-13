@@ -17,6 +17,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.rememberTextMeasurer
 import io.github.fershibli.megagames.R
@@ -32,6 +33,8 @@ import io.github.fershibli.megagames.ui.components.ButtonStyle
 import io.github.fershibli.megagames.ui.components.GameLayout
 import io.github.fershibli.megagames.ui.components.LoadGame
 import io.github.fershibli.megagames.ui.components.StatusPill
+import io.github.fershibli.megagames.ui.components.OneFingerPan
+import io.github.fershibli.megagames.ui.components.ZoomAnchor
 import io.github.fershibli.megagames.ui.components.rememberZoomState
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.LocalSettings
@@ -53,7 +56,7 @@ const val UNLIMITED = 99
 
 fun newMahjong(d: Difficulty, random: Random = Random.Default): MahjongState {
     val tiles = Mahjong.newGame(d, random)
-    return MahjongState(tiles, tiles.size, shufflesLeft = when (d) { Difficulty.EASY -> UNLIMITED; Difficulty.MEDIUM -> 3; Difficulty.HARD -> 1 })
+    return MahjongState(tiles, tiles.size, shufflesLeft = when (d) { Difficulty.EASY -> UNLIMITED; Difficulty.MEDIUM -> 3; Difficulty.HARD, Difficulty.VERY_HARD -> 1 })
 }
 
 @Composable
@@ -119,9 +122,10 @@ private fun MahjongScreen(state: MutableState<MahjongState>, host: GameHost) {
     }
 
     GameLayout(
-        // The layout always fits the screen, so a bigger piece size starts the board zoomed in
-        // (centered); the reset button or a pinch shows the whole layout again.
-        zoom = rememberZoomState(LocalSettings.current.pieceScale),
+        // The layout always fits the screen, so a bigger piece size starts the board zoomed in.
+        // Its tiles pile up around the middle, so it looks at the center; the reset button or a
+        // pinch shows the whole layout again.
+        zoom = rememberZoomState(LocalSettings.current.pieceScale, ZoomAnchor.CENTER, hintKey = "mahjong", onePan = OneFingerPan.ANYWHERE),
         status = {
             val text = if (pairs.isEmpty() && s.tiles.isNotEmpty()) stringResource(R.string.mahjong_stuck)
             else stringResource(R.string.mahjong_status, s.tiles.size, pairs.size)
@@ -141,9 +145,11 @@ private fun MahjongScreen(state: MutableState<MahjongState>, host: GameHost) {
     ) {
         val p = LocalPalette.current
         val measurer = rememberTextMeasurer()
+        val pieceScale = LocalSettings.current.pieceScale
         Canvas(
             Modifier
                 .fillMaxSize()
+                .testTag("mahjong-board")
                 .pointerInput(s) {
                     detectTapGestures { pos -> tap(MahjongGeometry(s.tiles, initialTiles, size.width.toFloat(), size.height.toFloat()).hit(pos)) }
                 },
@@ -156,7 +162,7 @@ private fun MahjongScreen(state: MutableState<MahjongState>, host: GameHost) {
                 drawMahjongTile(
                     t.face, r.topLeft, r.size, g.depth, p, measurer,
                     selected = t.id == s.selected, hinted = t.id in hint,
-                    dimmed = dimBlocked && t.id !in free,
+                    dimmed = dimBlocked && t.id !in free, pieceScale = pieceScale,
                 )
             }
         }

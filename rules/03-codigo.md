@@ -24,6 +24,6 @@
 Todo jogo novo acrescenta uma linha a `GameId` (`core/Model.kt`), ao `when` de `GameContent.kt`, ao `when` de `Thumbnails.kt`, ao `ScreenshotTest.kt` e ao `CHANGELOG.md`, sempre **no fim de cada lista**. Isso facilita o merge automático do robô.
 
 ## Dependências
-- **Atualização de dependência é um PR à parte** (`build(deps): …`). Nunca misture com funcionalidade.
-- **Ao atualizar o AGP, o Kotlin ou o Compose, rode o lint completo.** No AGP 9.5 foi preciso fixar o `lifecycle-runtime` em 2.11.0 para o lint carregar.
+- **Atualização de dependência é um PR à parte** (`build(deps): …`). Nunca misture com funcionalidade. O Dependabot já abre esses PRs sozinho.
+- **Ao atualizar o AGP, o Kotlin ou o Compose, rode o lint completo.** Atualizações assim já quebraram o próprio lint; quando uma versão precisar ficar fixa, explique o motivo num comentário em `gradle/libs.versions.toml`, como o do `lifecycle`.
 - **Não adicione bibliotecas de jogo, de imagem ou de rede.** Tudo é desenhado em Canvas e o app funciona sem internet.

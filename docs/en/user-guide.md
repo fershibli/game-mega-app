@@ -34,7 +34,7 @@ Mili Games is not in an app store; it is installed from its GitHub page. This is
 
 **Optional check:** each release has a `SHA256SUMS.txt`. A computer-savvy relative can compare it with the file (`sha256sum MiliGames-*.apk`) to be sure the file was not altered.
 
-Requirements: Android 6.0 or newer, about 5 MB of free space. The app never needs internet.
+Requirements: Android 7.0 or newer, about 5 MB of free space. The app never needs internet.
 
 ## Getting around
 
@@ -43,7 +43,7 @@ The first time it opens on a fresh install (not after an update), the app asks a
 After that, the app has only three kinds of screens.
 
 1. **Choose your game.** A grid of pictures, two per row. There is no text on purpose: each picture *is* the game (a sudoku grid, cards, a backgammon board…). The list scrolls endlessly in both directions — keep scrolling and the games come round again. Tap a picture to choose it.
-2. **A few short questions, one per screen.** First the game's picture with a sentence about it: **Learn to play** opens the whole page of rules (in games that have a lesson, such as Solitaire, it first teaches on the board itself: a hand shows each move, then it is your turn to try), and **Go to the game** moves on. Then, only when the game has them: which rules to play, **How do you want to play?** (with the computer, or people taking turns on this phone) and the difficulty, on a scroll wheel with **Easy / Medium / Hard**. What you chose last time, and your default difficulty, are already selected, so **Confirm** is enough. **Back** returns one step.
+2. **A few short questions, one per screen.** First the game's picture with a sentence about it: **Learn to play** opens the whole page of rules (in games that have a lesson, such as Solitaire, it first teaches on the board itself: a hand shows each move, then it is your turn to try), and **Go to the game** moves on. Then, only when the game has them: which rules to play, **How do you want to play?** (with the computer, or people taking turns on this phone) and the difficulty, on a scroll wheel with **Easy / Medium / Hard** (the block puzzle also has **Very hard**). What you chose last time, and your default difficulty, are already selected, so **Confirm** is enough. **Back** returns one step.
 3. **The game.** The game name is at the top and the **gear ⚙** is in the top-right corner, exactly where it was on the first screen. Game buttons (undo, hint…) are at the bottom, near your thumb.
 
 The **gear** opens the settings. Inside a game, settings also show three big buttons at the bottom:
@@ -68,7 +68,7 @@ Games that can be played with different numbers of people ask **How many at the 
 
 On the level screen, games against the computer (backgammon, checkers, chess, buraco, truco...) show **Match: Single game / Best of 3 / Best of 5**. In a match the score is shown at the end of each game and **Next game** carries on; whoever wins most of the games takes the match. If the app is closed halfway, the score comes back with the saved game.
 
-Games played alone (sudoku, solitaire, crossword...) show **Time: No limit / 5 / 10 / 20 / 30 min**, at any level. With a limit a clock counts down at the top (red in the last minute) and stops while the settings are open or the app is in the background; when the time runs out the game is lost. The app remembers the last choice of each game. The clock only starts once the game has finished loading. In games with a Restart button, Restart always asks first, with the clock paused: you can restart the positions and the time, restart only the positions, or go back.
+Games played alone (sudoku, solitaire, crossword...) show **Time: No limit / 5 / 10 / 20 / 30 min**, at any level. With a limit a clock counts down at the top (red in the last minute) and stops while the settings are open or the app is in the background; when the time runs out the game is lost. The app remembers the last choice of each game. The clock only starts once the game has finished loading. If you leave a game with a time limit and come back to it later, the clock goes on from the time that was left, not from the full time; time outside the game (the app closed, the main menu, the settings) never counts, and a new game starts with the full time. In games with a Restart button, Restart always asks first, with the clock paused: you can restart the positions and the time (the clock goes back to the full time), restart only the positions (the time left stays), or go back.
 
 ## Automatic save and "continue?"
 
@@ -87,7 +87,9 @@ Every game board can be enlarged.
 
 - **Pinch to zoom** (on by default): put two fingers on the board and spread them apart to enlarge, pinch to shrink. Move the enlarged board with two fingers. One finger always plays normally.
 - A **reset** button (four corners) appears in the lower corner while zoomed; tap it to go back to the normal size.
-- In **one-hand mode** two fingers are not needed, see below.
+- **One finger can move it too.** In Kakuro, Killer sudoku and Mahjong, which are played by taps, drag one finger to move the zoomed-in board; a tap still plays. In the Nonogram, where dragging paints squares, drag one finger starting on the clue numbers or outside the grid to move the board; a drag on the grid still paints.
+- Some games open **already zoomed in** when **Piece and button size** is above 100 % (Kakuro, Killer sudoku, Nonogram and Mahjong), each looking at the place where it is best to start. The first three times each of them opens like that, the screen dims for a few seconds and a little hand shows how to move the board, with one finger (Kakuro, Killer sudoku and Mahjong) or with two fingers (Nonogram); with pinch to zoom off, the Nonogram's hand drags one finger over the clue numbers. Touch the screen to put it away.
+- In **one-hand mode** two fingers are not needed, see below; the hint appears there too, with one finger.
 
 ## Settings
 
@@ -95,7 +97,7 @@ Every game board can be enlarged.
 |---|---|
 | **Language** | English, Português, Español, Français, Italiano, Deutsch, Русский, 日本語, 中文, العربية, or "Same as the phone". Changes the whole app, including the crossword words. |
 | **Text size** | 80 % to 160 % of the normal size. |
-| **Piece and button size** | 80 % to 160 %. Enlarges number pads, keyboards, cards in your hand and other controls. Boards always fill the screen; use zoom to enlarge them further. |
+| **Piece and button size** | 80 % to 160 %. Enlarges number pads, keyboards, cards in your hand and other controls. Boards always fill the screen; use zoom to enlarge them further. Kakuro, Killer sudoku, Nonogram and Mahjong open already zoomed in at this size. In Mahjong the picture on each tile also grows with this size. |
 | **Colors** | *Normal* (soft, medium contrast) · *High contrast* (strong colors, thick outlines) · *Color blind friendly* (colors that stay distinct, with shapes drawn on pieces and a four-color card deck). |
 | **Dark mode** | Dark background. Each color mode has its own dark version. |
 | **Pinch to zoom** | Turns two-finger zoom and two-finger panning on or off. |

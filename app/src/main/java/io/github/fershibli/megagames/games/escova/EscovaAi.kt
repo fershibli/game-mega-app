@@ -85,7 +85,7 @@ object EscovaAi {
             if (random.nextFloat() < 0.8f) (takes.ifEmpty { moves }).random(random) else best(s, careful = false)
         }
         Difficulty.MEDIUM -> best(s, careful = false)
-        Difficulty.HARD -> best(s, careful = true)
+        Difficulty.HARD, Difficulty.VERY_HARD -> best(s, careful = true)
     }
 
     fun step(s: EscovaState, d: Difficulty, random: Random): EscovaState {

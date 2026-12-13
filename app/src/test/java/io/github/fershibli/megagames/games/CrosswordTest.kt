@@ -95,7 +95,7 @@ class CrosswordTest {
 
     @Test
     fun generatedGridsAreConsistent() {
-        for (lang in AppLanguage.entries.filter { it != AppLanguage.SYSTEM }) for (d in Difficulty.entries) for (seed in 1..3) {
+        for (lang in AppLanguage.entries.filter { it != AppLanguage.SYSTEM }) for (d in Difficulty.STANDARD) for (seed in 1..3) {
             val size = Crossword.sizeFor(d, lang.syllabic)
             val words = Crossword.generate(dictionary(lang), size, Crossword.targetWords(d, lang.syllabic), Random(seed))
             assertTrue("$lang $d seed $seed: only ${words.size} words", words.size >= Crossword.targetWords(d, lang.syllabic) - 2)

@@ -76,7 +76,7 @@ class CubeTest {
 
     @Test
     fun scrambleUndoAndWinDetection() {
-        for (n in sizes) for (d in Difficulty.entries) {
+        for (n in sizes) for (d in Difficulty.STANDARD) {
             val s = newCube(n, d, Random(n * 10 + d.ordinal))
             val stickers = s.stickers.toIntArray()
             assertFalse(Cube.isSolved(stickers, n))
