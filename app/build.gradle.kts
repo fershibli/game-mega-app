@@ -27,7 +27,12 @@ val appVersionCode: Int = run {
 
 android {
     namespace = "io.github.fershibli.megagames"
-    compileSdk = 37
+    // Compose 1.13 (BOM 2026.11) needs to compile against Android 37.1 or later; targetSdk stays 37.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "io.github.fershibli.miligames"
