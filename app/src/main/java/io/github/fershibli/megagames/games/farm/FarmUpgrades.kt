@@ -31,16 +31,34 @@ object FarmUpgradeValues {
     const val PENS_PER_STEP = 1
     const val PENS_STEPS = 3
 
-    /** Lake: a bait comes back every [BAIT_START_MINUTES] at first, one minute less per step, down to [BAIT_MIN_MINUTES]. */
+    /** Lake: a bait comes back every [BAIT_START_MINUTES] at first, and every [BAIT_MIN_MINUTES] at the last step. */
     const val BAIT_START_MINUTES = 30
     const val BAIT_MIN_MINUTES = 5
 
-    /** Lake: the tin holds one more bait per step, taking turns with the speed, as many times as the speed steps. */
-    const val BAIT_TIN_STEPS = BAIT_START_MINUTES - BAIT_MIN_MINUTES
+    /** Lake: the tin holds up to [MAX_BAITS] at the last step (it starts with [FarmRules.BAITS]). */
+    const val MAX_BAITS = 30
 
-    /** Lake: up to this many lines in the water at once; one more after each [LINE_EVERY_PAIRS] pairs of speed and tin. */
+    /** Lake: up to this many rods in the water at once. */
     const val MAX_LINES = 4
-    const val LINE_EVERY_PAIRS = 6
+
+    /**
+     * The lake's steps, as what the lake has once each one is bought: a bait every so many minutes,
+     * baits in the tin and rods. Each step is a little faster and holds a few more baits; the
+     * second, third and fourth rods come with the 2nd, 5th and 8th steps.
+     */
+    class LakeStep(val minutes: Int, val baits: Int, val rods: Int)
+
+    val LAKE_STEPS = listOf(
+        LakeStep(26, 7, 1),
+        LakeStep(22, 10, 2),
+        LakeStep(19, 13, 2),
+        LakeStep(16, 16, 2),
+        LakeStep(13, 19, 3),
+        LakeStep(11, 22, 3),
+        LakeStep(9, 25, 3),
+        LakeStep(7, 28, 4),
+        LakeStep(BAIT_MIN_MINUTES, MAX_BAITS, MAX_LINES),
+    )
 
     /** Net: a fish every [FarmRules.NET_MINUTES], [NET_SPEED_STEP] minutes less per step, down to [NET_MIN_MINUTES]. */
     const val NET_SPEED_STEP = 5
@@ -64,7 +82,7 @@ object FarmUpgradeValues {
     val PASTURE_PRICE = Price(first = 1_200, growthPercent = 150, stars = FarmProgress.SHEEP_STARS)
     val PENS_PRICE = Price(first = 4_000, growthPercent = 150, stars = FarmProgress.STRAWBERRY_STARS)
     val MILL_PRICE = Price(first = 5_000, growthPercent = 100)
-    val LAKE_PRICE = Price(first = 400, growthPercent = 9)
+    val LAKE_PRICE = Price(first = 5_000, growthPercent = 52)
     val NET_PRICE = Price(first = 20_000, growthPercent = 60)
 
     /** How many steps make one level of the scene's look (backlog item 27): every upgrade goes through the same [TIERS] levels. */
@@ -86,17 +104,18 @@ enum class UpgradeKind(@StringRes val label: Int, @StringRes val value: Int) {
 }
 
 /**
- * One upgrade of the farm: its [steps] in the order they are bought (the lake and the net take
- * turns between two kinds) and its [price]. [needs] is the building it belongs to, if any; it shows
- * up once that building stands (and the farm has [FarmUpgradeValues.Price.stars]). The [key] is
- * only for tags and is never saved.
+ * One upgrade of the farm: its [steps] in the order they are bought and its [price]. Each step says
+ * the level each kind it touches has once it is bought (a lake step makes the bait faster, the tin
+ * bigger and sometimes adds a rod; the net takes turns between faster and bigger). [needs] is the
+ * building it belongs to, if any; it shows up once that building stands (and the farm has
+ * [FarmUpgradeValues.Price.stars]). The [key] is only for tags and is never saved.
  */
-enum class UpgradeTrack(val key: String, @StringRes val label: Int, val steps: List<UpgradeKind>, val price: FarmUpgradeValues.Price, val needs: Building? = null) {
-    SOIL("soil", R.string.farm_up_track_soil, List(FarmUpgradeValues.SOIL_MAX_YIELD - FarmRules.YIELD) { UpgradeKind.SOIL_YIELD }, FarmUpgradeValues.SOIL_PRICE),
-    BEDS("beds", R.string.farm_up_track_beds, List(FarmUpgradeValues.BEDS_STEPS) { UpgradeKind.MORE_BEDS }, FarmUpgradeValues.BEDS_PRICE),
-    PASTURE("pasture", R.string.farm_up_track_pasture, List(FarmUpgradeValues.PASTURE_STEPS) { UpgradeKind.PASTURE }, FarmUpgradeValues.PASTURE_PRICE),
-    PENS("pens", R.string.farm_up_track_pens, List(FarmUpgradeValues.PENS_STEPS) { UpgradeKind.MORE_PENS }, FarmUpgradeValues.PENS_PRICE),
-    MILL("mill", R.string.farm_building_mill, List(FarmUpgradeValues.MILL_MAX_AT_ONCE - FarmUpgradeValues.MILL_AT_ONCE) { UpgradeKind.MILL_AT_ONCE }, FarmUpgradeValues.MILL_PRICE, Building.MILL),
+enum class UpgradeTrack(val key: String, @StringRes val label: Int, val steps: List<Map<UpgradeKind, Int>>, val price: FarmUpgradeValues.Price, val needs: Building? = null) {
+    SOIL("soil", R.string.farm_up_track_soil, oneKind(UpgradeKind.SOIL_YIELD, FarmUpgradeValues.SOIL_MAX_YIELD - FarmRules.YIELD), FarmUpgradeValues.SOIL_PRICE),
+    BEDS("beds", R.string.farm_up_track_beds, oneKind(UpgradeKind.MORE_BEDS, FarmUpgradeValues.BEDS_STEPS), FarmUpgradeValues.BEDS_PRICE),
+    PASTURE("pasture", R.string.farm_up_track_pasture, oneKind(UpgradeKind.PASTURE, FarmUpgradeValues.PASTURE_STEPS), FarmUpgradeValues.PASTURE_PRICE),
+    PENS("pens", R.string.farm_up_track_pens, oneKind(UpgradeKind.MORE_PENS, FarmUpgradeValues.PENS_STEPS), FarmUpgradeValues.PENS_PRICE),
+    MILL("mill", R.string.farm_building_mill, oneKind(UpgradeKind.MILL_AT_ONCE, FarmUpgradeValues.MILL_MAX_AT_ONCE - FarmUpgradeValues.MILL_AT_ONCE), FarmUpgradeValues.MILL_PRICE, Building.MILL),
     LAKE("lake", R.string.farm_building_lake, lakeSteps(), FarmUpgradeValues.LAKE_PRICE, Building.LAKE),
     NET("net", R.string.farm_building_net, netSteps(), FarmUpgradeValues.NET_PRICE, Building.NET),
     ;
@@ -109,26 +128,28 @@ enum class UpgradeTrack(val key: String, @StringRes val label: Int, val steps: L
     }
 }
 
-/** The lake takes turns: a faster bait, then one more in the tin; every few pairs, one more line. */
-private fun lakeSteps(): List<UpgradeKind> = buildList {
-    val linesToAdd = FarmUpgradeValues.MAX_LINES - 1
-    for (pair in 1..FarmUpgradeValues.BAIT_TIN_STEPS) {
-        add(UpgradeKind.BAIT_SPEED)
-        add(UpgradeKind.BAIT_TIN)
-        if (pair % FarmUpgradeValues.LINE_EVERY_PAIRS == 0 && pair / FarmUpgradeValues.LINE_EVERY_PAIRS <= linesToAdd) add(UpgradeKind.LINES)
-    }
+/** [n] steps of one [kind], one level each. */
+private fun oneKind(kind: UpgradeKind, n: Int): List<Map<UpgradeKind, Int>> = (1..n).map { mapOf(kind to it) }
+
+/** The lake's steps from [FarmUpgradeValues.LAKE_STEPS], as levels: minutes saved, baits added and rods added. */
+private fun lakeSteps(): List<Map<UpgradeKind, Int>> = FarmUpgradeValues.LAKE_STEPS.map {
+    mapOf(
+        UpgradeKind.BAIT_SPEED to FarmUpgradeValues.BAIT_START_MINUTES - it.minutes,
+        UpgradeKind.BAIT_TIN to it.baits - FarmRules.BAITS,
+        UpgradeKind.LINES to it.rods - 1,
+    )
 }
 
 /** The net takes turns between faster and bigger while both have room; then only faster. */
-private fun netSteps(): List<UpgradeKind> {
+private fun netSteps(): List<Map<UpgradeKind, Int>> {
     val speed = (FarmRules.NET_MINUTES - FarmUpgradeValues.NET_MIN_MINUTES) / FarmUpgradeValues.NET_SPEED_STEP
     val size = FarmUpgradeValues.NET_MAX_WAITING - FarmRules.MAX_WAITING
     return buildList {
         var s = 0
         var q = 0
         while (s < speed || q < size) {
-            if (s < speed) { add(UpgradeKind.NET_SPEED); s++ }
-            if (q < size) { add(UpgradeKind.NET_SIZE); q++ }
+            if (s < speed) { s++; add(mapOf(UpgradeKind.NET_SPEED to s)) }
+            if (q < size) { q++; add(mapOf(UpgradeKind.NET_SIZE to q)) }
         }
     }
 }
@@ -190,20 +211,35 @@ data class FarmUpgrades(
         UpgradeKind.NET_SIZE -> netSize
     }
 
-    /** The same upgrades with one more step of [kind]. */
-    fun plus(kind: UpgradeKind): FarmUpgrades = when (kind) {
-        UpgradeKind.MILL_AT_ONCE -> copy(mill = mill + 1)
-        UpgradeKind.SOIL_YIELD -> copy(soil = soil + 1)
-        UpgradeKind.MORE_BEDS -> copy(beds = beds + 1)
-        UpgradeKind.PASTURE -> copy(pasture = pasture + 1)
-        UpgradeKind.MORE_PENS -> copy(pens = pens + 1)
-        UpgradeKind.BAIT_SPEED -> copy(baitSpeed = baitSpeed + 1)
-        UpgradeKind.BAIT_TIN -> copy(baitTin = baitTin + 1)
-        UpgradeKind.LINES -> copy(lines = lines + 1)
-        UpgradeKind.NET_SPEED -> copy(netSpeed = netSpeed + 1)
-        UpgradeKind.NET_SIZE -> copy(netSize = netSize + 1)
+    /** The same upgrades with [kind] at [level] at least (a level never goes down). */
+    fun atLeast(kind: UpgradeKind, level: Int): FarmUpgrades {
+        val n = maxOf(level(kind), level)
+        return when (kind) {
+            UpgradeKind.MILL_AT_ONCE -> copy(mill = n)
+            UpgradeKind.SOIL_YIELD -> copy(soil = n)
+            UpgradeKind.MORE_BEDS -> copy(beds = n)
+            UpgradeKind.PASTURE -> copy(pasture = n)
+            UpgradeKind.MORE_PENS -> copy(pens = n)
+            UpgradeKind.BAIT_SPEED -> copy(baitSpeed = n)
+            UpgradeKind.BAIT_TIN -> copy(baitTin = n)
+            UpgradeKind.LINES -> copy(lines = n)
+            UpgradeKind.NET_SPEED -> copy(netSpeed = n)
+            UpgradeKind.NET_SIZE -> copy(netSize = n)
+        }
     }
+
+    /** The same upgrades with every level of [step] reached. */
+    fun with(step: Map<UpgradeKind, Int>): FarmUpgrades = step.entries.fold(this) { u, (k, n) -> u.atLeast(k, n) }
+
+    /** Whether every level of [step] is reached. */
+    fun has(step: Map<UpgradeKind, Int>): Boolean = step.all { (k, n) -> level(k) >= n }
 }
 
-/** The next step of an upgrade: its place in the track, what it changes and its price. */
-data class UpgradeStep(val track: UpgradeTrack, val index: Int, val kind: UpgradeKind, val cost: Int)
+/**
+ * The next step of an upgrade: its place in the track, the levels it brings ([levels]), the kinds
+ * it actually changes on this farm ([changes], in a fixed order) and its price.
+ */
+data class UpgradeStep(val track: UpgradeTrack, val index: Int, val levels: Map<UpgradeKind, Int>, val changes: List<UpgradeKind>, val cost: Int) {
+    /** The first kind it changes (the only one, for most upgrades). */
+    val kind: UpgradeKind get() = changes.first()
+}

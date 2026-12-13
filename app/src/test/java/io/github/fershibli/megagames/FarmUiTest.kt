@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.hasAnyAncestor
@@ -333,6 +334,14 @@ class FarmUiTest {
 
     // The lake.
 
+    /** A tap on the lake opens its menu; Fish opens the fishing card. */
+    private fun openFishing() {
+        rule.onNodeWithTag("farm-lake").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-lake-fish").performClick()
+        rule.waitForIdle()
+    }
+
     private fun lakeFarm(baits: Int = FarmRules.BAITS, since: Long = clock.time, stars: Int = Building.LAKE.stars) =
         FarmWorld(coins = 7, stars = stars, barn = mapOf("egg" to 2), lake = Lake(baits, since))
 
@@ -351,8 +360,8 @@ class FarmUiTest {
     fun castWaitForTheBiteAndPullCatchesAFishForTheBarn() {
         seed(lakeFarm())
         show()
-        rule.onNodeWithTag("farm-lake").assertContentDescriptionEquals("Lake, tap to fish").performClick()
-        rule.waitForIdle()
+        rule.onNodeWithTag("farm-lake").assertContentDescriptionEquals("Lake, tap to fish")
+        openFishing()
         rule.onNodeWithTag("farm-fishing-card").assertExists()
         rule.onNodeWithTag("farm-fishing-baits").assertTextEquals("Bait: 5/5")
         rule.onNodeWithTag("farm-fishing-button").assertTextEquals("Cast the rod").performClick()
@@ -380,8 +389,7 @@ class FarmUiTest {
     fun aLatePullLetsTheFishGoAndNothingIsLost() {
         seed(lakeFarm())
         show()
-        rule.onNodeWithTag("farm-lake").performClick()
-        rule.waitForIdle()
+        openFishing()
         rule.onNodeWithTag("farm-fishing-button").performClick()
         rule.waitForIdle()
         waitForTheBite()
@@ -401,8 +409,7 @@ class FarmUiTest {
     fun closingTheCardBeforeACatchGivesTheBaitBack() {
         seed(lakeFarm())
         show()
-        rule.onNodeWithTag("farm-lake").performClick()
-        rule.waitForIdle()
+        openFishing()
         rule.onNodeWithTag("farm-fishing-button").performClick()
         rule.waitForIdle()
         assertEquals(4, FarmRules.baits(stored(), clock.time))
@@ -416,8 +423,7 @@ class FarmUiTest {
     fun withNoBaitTheButtonSaysWhenTheNextOneComesBack() {
         seed(lakeFarm(baits = 0, since = clock.time - 3 * minute))
         show()
-        rule.onNodeWithTag("farm-lake").performClick()
-        rule.waitForIdle()
+        openFishing()
         rule.onNodeWithTag("farm-fishing-baits").assertTextEquals("Bait: 0/5")
         rule.onNodeWithTag("farm-fishing-button").assertTextEquals("Next bait: 27 min").assertIsNotEnabled()
         rule.onNodeWithTag("farm-fishing-status").assertTextEquals("No bait for now. One comes back every 30 min.")
@@ -488,11 +494,14 @@ class FarmUiTest {
         rule.onNodeWithTag("farm-collect-all").assertIsEnabled().performClick()
         rule.waitForIdle()
         assertEquals(2, Fish.entries.sumOf { stored().count(it.item) })
-        // Two more, then a tap on the lake takes them instead of opening the card.
+        // Two more: a tap on the lake opens its menu, whose net button shows them and takes them to the barn.
         clock.time += 40 * minute
         rule.onNodeWithTag("farm-lake").performClick()
         rule.waitForIdle()
+        rule.onNodeWithTag("farm-lake-net").assertIsEnabled().assertTextContains("Fish in the net: 2", substring = true).performClick()
+        rule.waitForIdle()
         assertEquals(4, Fish.entries.sumOf { stored().count(it.item) })
+        rule.onNodeWithTag("farm-lake-menu").assertDoesNotExist()
         rule.onNodeWithTag("farm-fishing-card").assertDoesNotExist()
         rule.onNodeWithText("In the barn:", substring = true).assertExists()
     }

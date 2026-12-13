@@ -156,4 +156,6 @@
     <string name="farm_up_bought">Verbessert! %1$s</string>
     <string name="farm_mill_at_once">Mahlt gerade: %1$d von %2$d</string>
     <string name="farm_fishing_rod_state">Angel %1$d: %2$s</string>
+    <string name="farm_lake_fish">Angeln</string>
+    <string name="farm_lake_upgrades">Verbesserungen des Teichs</string>
 </resources>

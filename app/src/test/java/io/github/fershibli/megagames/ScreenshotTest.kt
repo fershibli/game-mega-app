@@ -498,6 +498,8 @@ class ScreenshotTest {
         rule.waitForIdle()
         rule.onNodeWithTag("farm-lake").performClick()
         rule.waitForIdle()
+        rule.onNodeWithTag("farm-lake-fish").performClick()
+        rule.waitForIdle()
         rule.onNodeWithTag("farm-fishing-card").assertExists()
     }
 
@@ -1082,8 +1084,8 @@ class ScreenshotTest {
         rule.waitForIdle()
     }
 
-    /** Some upgrades bought along the way: the soil once, the mill twice, the lake a few steps, the pasture once. */
-    private val someUpgrades = io.github.fershibli.megagames.games.farm.FarmUpgrades(soil = 1, mill = 2, baitSpeed = 3, baitTin = 2, pasture = 1)
+    /** Some upgrades bought along the way: the soil once, the mill twice, the lake's first step, the pasture once. */
+    private val someUpgrades = io.github.fershibli.megagames.games.farm.FarmUpgrades(soil = 1, mill = 2, baitSpeed = 4, baitTin = 2, pasture = 1)
 
     /** The upgrade list (the button says "Melhorias" once everything is built): what each one does now and next, its price and whether the coins cover it. */
     private fun upgradesShot(name: String, settings: Settings) {
@@ -1127,17 +1129,42 @@ class ScreenshotTest {
         save("game_farm_upgraded_pt")
     }
 
-    /** The fishing card with four rods: each picture is its own button, one rod waiting for a bite. */
-    @Test fun farmFishingFourRodsPt() {
-        seedUpgradedFarm(coins = 400, upgrades = io.github.fershibli.megagames.games.farm.FarmUpgrades(baitSpeed = 18, baitTin = 18, lines = 3))
+    /** Four rods (the lake's 8th step): one full-width row per rod, each with its own button; the second rod waits for a bite. */
+    private fun fourRodsShot(name: String, settings: Settings) {
+        seedUpgradedFarm(coins = 400, upgrades = io.github.fershibli.megagames.games.farm.FarmUpgrades(baitSpeed = 23, baitTin = 23, lines = 3))
+        farmOnClock(settings)
+        rule.onNodeWithTag("farm-lake").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-lake-fish").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-fishing-button-1").performClick()
+        rule.waitForIdle()
+        save(name)
+    }
+    @Test fun farmFishingFourRodsPt() = fourRodsShot("game_farm_fishing_rods_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun farmFishingFourRodsDarkPt() = fourRodsShot("game_farm_fishing_rods_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+
+    /** What a tap on the lake opens: Fish (with the baits), the net with its fish, the lake's upgrades and Close. */
+    private fun lakeMenuShot(name: String, settings: Settings) {
+        seedUpgradedFarm(coins = 1_250, upgrades = someUpgrades)
+        farmOnClock(settings)
+        rule.onNodeWithTag("farm-lake").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-lake-menu").assertExists()
+        save(name)
+    }
+    @Test fun farmLakeMenuPt() = lakeMenuShot("game_farm_lake_menu_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun farmLakeMenuDarkPt() = lakeMenuShot("game_farm_lake_menu_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+
+    /** The lake's upgrades from its menu: the lake's 2nd step (faster bait, more baits and a second rod) and the net's. */
+    @Test fun farmLakeUpgradesPt() {
+        seedUpgradedFarm(coins = 1_250, upgrades = someUpgrades)
         farmOnClock(Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
-        // The first tap takes the net's fish to the barn; the second opens the fishing card.
         rule.onNodeWithTag("farm-lake").performClick()
         rule.waitForIdle()
-        rule.onNodeWithTag("farm-lake").performClick()
+        rule.onNodeWithTag("farm-lake-upgrades").performClick()
         rule.waitForIdle()
-        rule.onNodeWithTag("farm-fishing-line-1").performClick()
-        rule.waitForIdle()
-        save("game_farm_fishing_rods_pt")
+        rule.onNodeWithTag("farm-upgrade-lake").assertExists()
+        save("game_farm_lake_upgrades_pt")
     }
 }

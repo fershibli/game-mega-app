@@ -4,6 +4,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertContentDescriptionContains
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -123,52 +124,83 @@ class FarmUpgradeUiTest {
         rule.onNodeWithTag("farm-mill-at-once").performScrollTo().assertTextEquals("Grinding now: 2 of 2")
     }
 
-    @Test
-    fun theFishingCardSellsTheLakesUpgradesAndTwoRodsFishOnTheirOwn() {
-        // One step short of the second rod (after six pairs of speed and tin).
-        val upgrades = FarmUpgrades(baitSpeed = 6, baitTin = 6)
-        val cost = FarmRules.nextStep(FarmWorld(upgrades = upgrades, lake = Lake()), UpgradeTrack.LAKE)!!.cost
-        seed(FarmWorld(coins = cost, stars = Building.LAKE.stars, lake = Lake(11, t), upgrades = upgrades))
-        show()
+    /** A tap on the lake opens its menu. */
+    private fun openLakeMenu() {
         rule.onNodeWithTag("farm-lake").performClick()
         rule.waitForIdle()
-        rule.onNodeWithTag("farm-fishing-button").assertExists()
-        rule.onNodeWithTag("farm-upgrade-lake").performScrollTo()
-        rule.onNodeWithTag("farm-upgrade-lake-next", useUnmergedTree = true).assertTextEquals("Next: Rods at once: 2")
+        rule.onNodeWithTag("farm-lake-menu").assertExists()
+    }
+
+    @Test
+    fun theLakesMenuLeadsToItsUpgradesAndThenTwoRodsFishOnTheirOwn() {
+        // One step done: the second brings the second rod.
+        val upgrades = FarmUpgrades(baitSpeed = 4, baitTin = 2)
+        val cost = FarmRules.nextStep(FarmWorld(upgrades = upgrades, lake = Lake()), UpgradeTrack.LAKE)!!.cost
+        seed(FarmWorld(coins = cost, stars = Building.LAKE.stars, lake = Lake(7, t), upgrades = upgrades))
+        show()
+        openLakeMenu()
+        // No net yet: Fish, the upgrades and Close.
+        rule.onNodeWithTag("farm-lake-net").assertDoesNotExist()
+        rule.onNodeWithTag("farm-lake-fish").assertTextContains("Bait: 7/7", substring = true)
+        rule.onNodeWithTag("farm-lake-upgrades").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-upgrade-lake-next", useUnmergedTree = true).assertTextEquals("Next: A bait every 22\u00A0min · Baits, at most: 10 · Rods at once: 2")
         rule.onNodeWithTag("farm-upgrade-lake").performClick()
         rule.waitForIdle()
-        assertEquals(1, stored().upgrades.lines)
-        // Two rods, each with its own words and button.
+        assertEquals(FarmUpgrades(baitSpeed = 8, baitTin = 5, lines = 1), stored().upgrades)
+        rule.onNodeWithTag("farm-lake-upgrades-close").performClick()
+        rule.waitForIdle()
+        openLakeMenu()
+        rule.onNodeWithTag("farm-lake-fish").performClick()
+        rule.waitForIdle()
+        // Two rods, one row each with its words and its own big button; the tin is at the top.
+        rule.onNodeWithTag("farm-fishing-baits").assertTextEquals("Bait: 7/10")
         rule.onNodeWithTag("farm-fishing-button").assertDoesNotExist()
+        rule.onNodeWithTag("farm-upgrade-lake").assertDoesNotExist()
         rule.onNodeWithTag("farm-fishing-status-1").performScrollTo().assertTextEquals("Rod 2: Cast the rod and wait calmly for a bite.")
         rule.onNodeWithTag("farm-fishing-button-0").performScrollTo().performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-fishing-button-0").assertIsNotEnabled()
+        rule.onNodeWithTag("farm-fishing-status-0").assertTextEquals("Rod 1: The float rests on the water. Wait for a bite.")
         rule.onNodeWithTag("farm-fishing-button-1").performScrollTo().assertIsEnabled().performClick()
         rule.waitForIdle()
-        assertEquals(9, FarmRules.baits(stored(), t))
+        assertEquals(5, FarmRules.baits(stored(), t))
         // Closing before a bite gives both baits back.
         rule.onNodeWithTag("farm-fishing-close").performClick()
         rule.waitForIdle()
-        assertEquals(11, FarmRules.baits(stored(), t))
+        assertEquals(7, FarmRules.baits(stored(), t))
     }
 
     @Test
-    fun withFourRodsEachPictureIsItsOwnButton() {
-        seed(FarmWorld(coins = 0, stars = Building.LAKE.stars, lake = Lake(8, t), upgrades = FarmUpgrades(baitSpeed = 18, baitTin = 18, lines = 3)))
+    fun withFourRodsEachRodHasItsOwnRowAndButton() {
+        seed(FarmWorld(coins = 0, stars = Building.LAKE.stars, lake = Lake(8, t), upgrades = FarmUpgrades(baitSpeed = 23, baitTin = 23, lines = 3)))
         show()
-        rule.onNodeWithTag("farm-lake").performClick()
+        openLakeMenu()
+        rule.onNodeWithTag("farm-lake-fish").performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-fishing-button").assertDoesNotExist()
-        rule.onNodeWithTag("farm-fishing-button-0").assertDoesNotExist()
-        rule.onNodeWithTag("farm-fishing-line-3").performScrollTo().assertContentDescriptionContains("Rod 4", substring = true)
-        rule.onNodeWithTag("farm-fishing-line-3").performClick()
+        rule.onNodeWithTag("farm-fishing-status-3").performScrollTo().assertTextEquals("Rod 4: Cast the rod and wait calmly for a bite.")
+        rule.onNodeWithTag("farm-fishing-button-3").performScrollTo().assertTextEquals("Cast the rod").performClick()
         rule.waitForIdle()
         assertEquals(7, FarmRules.baits(stored(), t))
-        rule.onNodeWithTag("farm-fishing-line-3").assertContentDescriptionContains("Waiting for a bite", substring = true)
-        rule.onNodeWithTag("farm-fishing-line-0").performClick()
+        rule.onNodeWithTag("farm-fishing-button-3").assertTextEquals("Waiting for a bite").assertIsNotEnabled()
+        rule.onNodeWithTag("farm-fishing-button-0").performScrollTo().performClick()
         rule.waitForIdle()
         assertEquals(6, FarmRules.baits(stored(), t))
+    }
+
+    @Test
+    fun theLakesMenuShowsTheNetsFishAndTakesThemToTheBarn() {
+        seed(FarmWorld(coins = 0, stars = Building.NET.stars, lake = Lake(5, t, net = t - 45 * 60_000L)))
+        show()
+        openLakeMenu()
+        rule.onNodeWithTag("farm-lake-net").assertTextContains("Fish in the net: 2", substring = true).performClick()
+        rule.waitForIdle()
+        assertEquals(0, FarmRules.netWaiting(stored(), t))
+        rule.onNodeWithTag("farm-lake-menu").assertDoesNotExist()
+        // With the net empty, its button rests and says when the next fish comes.
+        openLakeMenu()
+        rule.onNodeWithTag("farm-lake-net").assertIsNotEnabled().assertTextContains("Next fish:", substring = true)
     }
 
     @Test

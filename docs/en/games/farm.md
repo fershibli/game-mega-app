@@ -59,7 +59,7 @@ Neighbours ask for a few things at a time and pay **half as much again** as the 
 ## The lake and fishing
 The **lake** needs **244 stars** and costs **200** coins (from **Build**). It lies in the grass corner to the right of the paddock. The water glints softly and now and then a small fish passes (all still if animations are off).
 
-Tap the lake to open the fishing card and touch the big **Cast the rod** button. The float rests on the water for a few seconds. When a fish bites, the float dips, a bright circle appears around it, the phone vibrates gently, the card says so (screen readers read it out) and the button becomes **Pull!**. There is plenty of time to pull: about 4 seconds, longer with a calmer waiting time. If the fish swims away, nothing is lost: just cast again. The fish caught appears with its picture and name and goes to the barn.
+Tap the lake to open its menu, with big buttons: **Fish**, **Lake net** (once the net is placed: it shows the fish waiting and a tap takes them to the barn), **Lake upgrades** (while there is one to buy) and **Close**. **Fish** opens the fishing card: touch the big **Cast the rod** button. The float rests on the water for a few seconds. When a fish bites, the float dips, a bright circle appears around it, the phone vibrates gently, the card says so (screen readers read it out) and the button becomes **Pull!**. There is plenty of time to pull: about 4 seconds, longer with a calmer waiting time. If the fish swims away, nothing is lost: just cast again. The fish caught appears with its picture and name and goes to the barn.
 
 The lake has **5 baits** ("Bait: 3/5"). Each cast uses one, and one comes back every **30 minutes** (sooner with the lake upgrades; a lake built in an older version of the app keeps its 10 minutes). With no bait, the button says when the next one comes back. Closing the card before a catch gives the bait back. Once the lake is built, the neighbours also ask for fish.
 
@@ -73,7 +73,7 @@ The **Lake net** is an achievement: with **330 stars** and the lake built it sho
 
 ## Upgrades
 
-Once the farm has grown, coins buy **upgrades**. They are listed under the buildings in **Build** (the button says **Upgrades** once everything is built); the mill's are also at the end of the mill's card, and the lake's and the net's at the end of the fishing card. Each upgrade shows what it does now and what its next step brings ("Now: A bait every 30 min", "Next: A bait every 29 min"), the price next to the coin and, when the coins are short, how many are missing ("Coins missing: 40"); tap it to buy the next step. Upgrades cost coins only: stars are never spent, but some upgrades only show up once the farm has enough stars. Nothing is lost by upgrading: what grows, grinds or comes back keeps going.
+Once the farm has grown, coins buy **upgrades**. They are listed under the buildings in **Build** (the button says **Upgrades** once everything is built); the mill's are also at the end of the mill's card, and the lake's and the net's in the lake's menu (**Lake upgrades**). Each upgrade shows what it does now and what its next step brings ("Now: A bait every 30 min", "Next: A bait every 29 min"), the price next to the coin and, when the coins are short, how many are missing ("Coins missing: 40"); tap it to buy the next step. Upgrades cost coins only: stars are never spent, but some upgrades only show up once the farm has enough stars. Nothing is lost by upgrading: what grows, grinds or comes back keeps going.
 
 | Upgrade | Where | Shows up | Each step | Steps | First price | Last price |
 |---|---|---|---|---|---|---|
@@ -82,10 +82,10 @@ Once the farm has grown, coins buy **upgrades**. They are listed under the build
 | Pasture | **Build** | 56 stars | one more point of affection per day on the farm | 3 | 1200 | 7500 |
 | Paddock | **Build** | 86 stars | room for one more animal (6 → 9) | 3 | 4000 | 25000 |
 | Mill | mill card, **Build** | with the mill | grinds one more at once (1 → 5) and holds one more in its queue | 4 | 5000 | 40000 |
-| Lake | fishing card, **Build** | with the lake | a bait one minute sooner (30 → 5 min) or one more bait in the tin (5 → 30), taking turns; one more rod after every 6 pairs (up to 4) | 53 | 400 | 35300 |
-| Lake net | fishing card, **Build** | with the net | faster (20 → 15 → 10 → 5 min) or keeps one more fish (3 → 4), taking turns | 4 | 20000 | 82000 |
+| Lake | lake menu, **Build** | with the lake | each step makes the bait come back a few minutes sooner (30 → 5 min) and the tin hold a few more (5 → 30); the 2nd, 5th and 8th steps add a rod (up to 4) | 9 | 5000 | 142500 |
+| Lake net | lake menu, **Build** | with the net | faster (20 → 15 → 10 → 5 min) or keeps one more fish (3 → 4), taking turns | 4 | 20000 | 82000 |
 
-Each step costs a little more than the one before. With more rods, each rod has its own picture, words and button; with four, each picture is itself the rod's button (tap it to cast, and again to pull). Each mill step also opens a recipe step (recipes with more ingredients), for the new recipes still to come.
+Each step costs a little more than the one before. The fishing card shows only fishing: the baits and when the next one comes at the top, then one row per rod, one under the other, each with its picture, what is happening (read out to screen readers, the bite too) and its own big button (**Cast the rod**, then **Pull!**); with one rod it is one big picture, as before. Each mill step also opens a recipe step (recipes with more ingredients), for the new recipes still to come.
 
 ## The barn
 Everything you harvest and collect waits in the barn, with its price. **Sell 1** or **Sell all** turns it into coins. If you ever run out of coins, there is always something to sell, or a lettuce to sow for two coins.

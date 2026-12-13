@@ -103,9 +103,10 @@ class FarmUpgradesTest {
             val after = FarmRules.upgrade(base, track, t0)
             assertEquals(base.coins - step.cost, after.coins)
             UpgradeKind.entries.forEach { kind ->
-                val expected = base.upgrades.level(kind) + if (kind == step.kind) 1 else 0
+                val expected = maxOf(base.upgrades.level(kind), step.levels[kind] ?: 0)
                 assertEquals("$track $kind", expected, after.upgrades.level(kind))
             }
+            assertTrue(step.changes.all { (step.levels.getValue(it)) > base.upgrades.level(it) })
             assertEquals(base.copy(coins = after.coins, upgrades = after.upgrades, lake = after.lake), after)
             assertEquals(base.stars, after.stars)
         }
@@ -180,68 +181,63 @@ class FarmUpgradesTest {
     }
 
     @Test
-    fun baitsComeBackFromThirtyMinutesDownToFive() {
-        val random = Random(3)
-        var w = rich()
-        for (minutes in 30 downTo 5) {
-            assertEquals(minutes, FarmRules.baitMinutes(w))
-            // An empty tin at t0 gets its first bait back after exactly that long.
-            var empty = w.copy(lake = Lake(0, t0, w.lake!!.net))
-            assertEquals(minutes * min, FarmRules.nextBaitMs(empty, t0))
-            assertEquals(0, FarmRules.baits(empty, t0 + minutes * min - 1))
-            assertEquals(1, FarmRules.baits(empty, t0 + minutes * min))
-            empty = FarmRules.returnBait(empty, t0)
-            assertEquals(1, FarmRules.baits(empty, t0))
-            // The next step: one minute sooner, or one more bait (taking turns).
-            while (FarmRules.nextStep(w, UpgradeTrack.LAKE)?.kind?.let { it != UpgradeKind.BAIT_SPEED } == true) w = FarmRules.upgrade(w, UpgradeTrack.LAKE, t0)
-            if (minutes > 5) w = FarmRules.upgrade(w, UpgradeTrack.LAKE, t0)
+    fun theLakeGoesFromThirtyMinutesToFiveInNineStepsThatMixSpeedTinAndRods() {
+        val table = FarmUpgradeValues.LAKE_STEPS
+        assertEquals(9, UpgradeTrack.LAKE.steps.size)
+        assertEquals(table.size, UpgradeTrack.LAKE.steps.size)
+        // Each step is faster and holds more; the rods come with a few of them; it ends at 5 minutes, 30 baits and 4 rods.
+        table.zipWithNext().forEach { (x, y) ->
+            assertTrue(y.minutes < x.minutes)
+            assertTrue(y.baits > x.baits)
+            assertTrue(y.rods >= x.rods)
         }
-        assertNotNull(FarmRules.cast(w, t0, random))
-    }
-
-    @Test
-    fun theLakeTakesTurnsBetweenSpeedAndTinAndAddsRodsUpToFour() {
-        val steps = UpgradeTrack.LAKE.steps
-        assertEquals(25, steps.count { it == UpgradeKind.BAIT_SPEED })
-        assertEquals(25, steps.count { it == UpgradeKind.BAIT_TIN })
-        assertEquals(3, steps.count { it == UpgradeKind.LINES })
-        val pairs = steps.filter { it != UpgradeKind.LINES }
-        pairs.forEachIndexed { i, k -> assertEquals(if (i % 2 == 0) UpgradeKind.BAIT_SPEED else UpgradeKind.BAIT_TIN, k) }
-        // The tin holds more, and a full tin with room for one more starts filling at once.
+        assertEquals(listOf(2, 5, 8), table.indices.filter { table[it].rods > (table.getOrNull(it - 1)?.rods ?: 1) }.map { it + 1 })
+        assertEquals(5, table.last().minutes)
+        assertEquals(30, table.last().baits)
+        assertEquals(4, table.last().rods)
         var w = rich()
-        w = FarmRules.upgrade(w, UpgradeTrack.LAKE, t0)
-        assertEquals(29, FarmRules.baitMinutes(w))
-        w = FarmRules.upgrade(w, UpgradeTrack.LAKE, t0)
-        assertEquals(FarmRules.BAITS + 1, FarmRules.baitMax(w))
+        for (step in table) {
+            w = FarmRules.upgrade(w, UpgradeTrack.LAKE, t0)
+            assertEquals(step.minutes, FarmRules.baitMinutes(w))
+            assertEquals(step.baits, FarmRules.baitMax(w))
+            assertEquals(step.rods, FarmRules.lines(w))
+            // An empty tin gets its first bait back after exactly that long.
+            val empty = w.copy(lake = Lake(0, t0, w.lake!!.net))
+            assertEquals(step.minutes * min, FarmRules.nextBaitMs(empty, t0))
+            assertEquals(0, FarmRules.baits(empty, t0 + step.minutes * min - 1))
+            assertEquals(1, FarmRules.baits(empty, t0 + step.minutes * min))
+        }
+        assertNull(FarmRules.nextStep(w, UpgradeTrack.LAKE))
+        // A bigger tin is not filled at once: its baits come back with time.
         assertEquals(FarmRules.BAITS, FarmRules.baits(w, t0))
-        assertEquals(FarmRules.BAITS + 1, FarmRules.baits(w, t0 + 29 * min))
-        // Rods: one more after every six pairs, up to four.
-        val rods = generateSequence(rich()) { FarmRules.upgrade(it, UpgradeTrack.LAKE, t0).takeIf { n -> n != it } }.map { FarmRules.lines(it) }.toList()
-        assertEquals(listOf(1, 2, 3, 4), rods.distinct())
-        // A bigger tin is not filled at once: its baits come back with time. Each rod casts on its own: four lines use four baits.
-        var four = maxed(rich(), UpgradeTrack.LAKE)
-        assertEquals(FarmRules.BAITS, FarmRules.baits(four, t0))
         val t1 = t0 + day
-        assertEquals(30, FarmRules.baits(four, t1))
+        assertEquals(30, FarmRules.baits(w, t1))
+        // Each rod casts on its own: four lines use four baits.
+        var four = w
         val casts = (1..4).map { val (next, c) = FarmRules.cast(four, t1, Random(it))!!; four = next; c }
         assertEquals(30 - 4, FarmRules.baits(four, t1))
         casts.forEach { c -> four = FarmRules.pull(four, c, c.biteAt).first }
         assertEquals(4, listOf(Item.LAMBARI, Item.TILAPIA, Item.TUCUNARE).sumOf { four.count(it) })
+        // The first step names the three things it changes... and the second one too, with its rod.
+        val first = FarmRules.nextStep(rich(), UpgradeTrack.LAKE)!!
+        assertEquals(listOf(UpgradeKind.BAIT_SPEED, UpgradeKind.BAIT_TIN), first.changes)
+        val second = FarmRules.nextStep(FarmRules.upgrade(rich(), UpgradeTrack.LAKE, t0), UpgradeTrack.LAKE)!!
+        assertEquals(listOf(UpgradeKind.BAIT_SPEED, UpgradeKind.BAIT_TIN, UpgradeKind.LINES), second.changes)
     }
 
     @Test
     fun aLakeUpgradeKeepsTheBaitOnItsWay() {
-        // 2 baits at t0, 20 minutes into the next one: after the speed step (29 min) it comes at 29 minutes, not later.
+        // 2 baits at t0, 20 minutes into the next one: after the first step (26 min) it comes at 26 minutes, not later.
         val w = rich().copy(lake = Lake(2, t0 - 20 * min, t0))
         assertEquals(10 * min, FarmRules.nextBaitMs(w, t0))
         val up = FarmRules.upgrade(w, UpgradeTrack.LAKE, t0)
         assertEquals(2, FarmRules.baits(up, t0))
-        assertEquals(9 * min, FarmRules.nextBaitMs(up, t0))
+        assertEquals(6 * min, FarmRules.nextBaitMs(up, t0))
     }
 
     @Test
     fun theNetTakesTurnsBetweenFasterAndBigger() {
-        assertEquals(listOf(UpgradeKind.NET_SPEED, UpgradeKind.NET_SIZE, UpgradeKind.NET_SPEED, UpgradeKind.NET_SPEED), UpgradeTrack.NET.steps)
+        assertEquals(listOf(UpgradeKind.NET_SPEED, UpgradeKind.NET_SIZE, UpgradeKind.NET_SPEED, UpgradeKind.NET_SPEED), UpgradeTrack.NET.steps.map { it.keys.single() })
         var w = rich()
         assertEquals(1, FarmRules.netWaiting(w, t0 + 20 * min))
         w = FarmRules.upgrade(w, UpgradeTrack.NET, t0)
@@ -346,6 +342,17 @@ class FarmUpgradesTest {
         assertEquals(FarmRules.netWaiting(old.copy(version = 2), t0), FarmRules.netWaiting(w, t0))
         // The next lake step is the tin's: the speed steps it already has are not sold again.
         assertEquals(UpgradeKind.BAIT_TIN, FarmRules.nextStep(w, UpgradeTrack.LAKE)!!.kind)
+        assertEquals(listOf(UpgradeKind.BAIT_TIN), FarmRules.nextStep(w, UpgradeTrack.LAKE)!!.changes)
+        // Its speed already beats the first six steps: they only bring baits and rods, and the seventh is faster (9 min).
+        var kept = w.copy(coins = 9_000_000)
+        repeat(6) {
+            kept = FarmRules.upgrade(kept, UpgradeTrack.LAKE, t0)
+            assertEquals(FarmUpgradeValues.OLD_LAKE_BAIT_MINUTES, FarmRules.baitMinutes(kept))
+        }
+        assertEquals(FarmUpgradeValues.LAKE_STEPS[5].baits, FarmRules.baitMax(kept))
+        assertEquals(3, FarmRules.lines(kept))
+        kept = FarmRules.upgrade(kept, UpgradeTrack.LAKE, t0)
+        assertEquals(9, FarmRules.baitMinutes(kept))
         // Migrating again changes nothing, and it round-trips through the save.
         assertEquals(w, FarmRules.migrate(w, t0 + day))
         assertEquals(w, AppJson.decodeFromString(FarmWorld.serializer(), AppJson.encodeToString(FarmWorld.serializer(), w)))
@@ -363,6 +370,6 @@ class FarmUpgradesTest {
             val costs = track.steps.indices.map { track.cost(it) }
             println("| ${track.key} | ${track.steps.size} | ${track.price.stars} | ${costs.first()} | ${costs.last()} | ${costs.sum()} |")
         }
-        UpgradeTrack.entries.forEach { track -> println("${track.key}: " + track.steps.indices.joinToString(" ") { "${track.steps[it].name.lowercase()}=${track.cost(it)}" }) }
+        UpgradeTrack.entries.forEach { track -> println("${track.key}: " + track.steps.indices.joinToString(" ") { "${track.cost(it)}" }) }
     }
 }

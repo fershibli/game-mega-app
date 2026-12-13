@@ -59,7 +59,7 @@ Los vecinos piden unas cuantas cosas cada vez y pagan **la mitad más** que el m
 ## El lago y la pesca
 El **lago** necesita **244 estrellas** y cuesta **200** monedas (desde **Construir**). Está en el rincón de hierba a la derecha del corral. El agua brilla suavemente y de vez en cuando pasa un pececito (todo quieto si las animaciones están apagadas).
 
-Toca el lago para abrir la tarjeta de pesca y toca el botón grande **Lanzar la caña**. El flotador descansa en el agua unos segundos. Cuando un pez pica, el flotador se hunde, aparece un círculo brillante a su alrededor, el teléfono vibra suavemente, la tarjeta lo dice (el lector de pantalla lo lee en voz alta) y el botón pasa a ser **¡Tirar!**. Hay tiempo de sobra para tirar: unos 4 segundos, más con un tiempo de espera tranquilo. Si el pez se va, no se pierde nada: basta con lanzar otra vez. El pez pescado aparece con su dibujo y su nombre y va al granero.
+Toca el lago para abrir su menú, con botones grandes: **Pescar**, **Red del lago** (cuando la red está puesta: muestra los peces que esperan y un toque los lleva al granero), **Mejoras del lago** (mientras quede una por comprar) y **Cerrar**. **Pescar** abre la tarjeta de pesca: toca el botón grande **Lanzar la caña**. El flotador descansa en el agua unos segundos. Cuando un pez pica, el flotador se hunde, aparece un círculo brillante a su alrededor, el teléfono vibra suavemente, la tarjeta lo dice (el lector de pantalla lo lee en voz alta) y el botón pasa a ser **¡Tirar!**. Hay tiempo de sobra para tirar: unos 4 segundos, más con un tiempo de espera tranquilo. Si el pez se va, no se pierde nada: basta con lanzar otra vez. El pez pescado aparece con su dibujo y su nombre y va al granero.
 
 El lago tiene **5 cebos** ("Cebos: 3/5"). Cada lanzamiento usa uno, y vuelve uno cada **30 minutos** (antes con las mejoras del lago; un lago construido en una versión antigua de la app conserva sus 10 minutos). Sin cebos, el botón dice cuándo vuelve el siguiente. Cerrar la tarjeta antes de pescar devuelve el cebo. Con el lago construido, los vecinos también piden peces.
 
@@ -73,7 +73,7 @@ La **Red del lago** es un logro: con **330 estrellas** y el lago construido apar
 
 ## Mejoras
 
-Cuando la granja ha crecido, las monedas compran **mejoras**. Están en la lista de **Construir**, después de las construcciones (cuando todo está construido, el botón dice **Mejoras**); las del molino también están al final de la tarjeta del molino, y las del lago y la red al final de la tarjeta de pesca. Cada mejora muestra lo que hace ahora y lo que trae el siguiente paso ("Ahora: Un cebo cada 30 min", "Después: Un cebo cada 29 min"), el precio junto a la moneda y, si faltan monedas, cuántas faltan ("Monedas que faltan: 40"); tócala para comprar el siguiente paso. Las mejoras solo cuestan monedas: las estrellas nunca se gastan, pero algunas mejoras solo aparecen cuando la granja tiene suficientes estrellas. Nada se pierde al mejorar: lo que crece, se muele o vuelve sigue su curso.
+Cuando la granja ha crecido, las monedas compran **mejoras**. Están en la lista de **Construir**, después de las construcciones (cuando todo está construido, el botón dice **Mejoras**); las del molino también están al final de la tarjeta del molino, y las del lago y la red en el menú del lago (**Mejoras del lago**). Cada mejora muestra lo que hace ahora y lo que trae el siguiente paso ("Ahora: Un cebo cada 30 min", "Después: Un cebo cada 29 min"), el precio junto a la moneda y, si faltan monedas, cuántas faltan ("Monedas que faltan: 40"); tócala para comprar el siguiente paso. Las mejoras solo cuestan monedas: las estrellas nunca se gastan, pero algunas mejoras solo aparecen cuando la granja tiene suficientes estrellas. Nada se pierde al mejorar: lo que crece, se muele o vuelve sigue su curso.
 
 | Mejora | Dónde | Aparece | Cada paso | Pasos | Primer precio | Último precio |
 |---|---|---|---|---|---|---|
@@ -82,10 +82,10 @@ Cuando la granja ha crecido, las monedas compran **mejoras**. Están en la lista
 | Pasto | **Construir** | 56 estrellas | un punto más de cariño por día en la granja | 3 | 1200 | 7500 |
 | Corral | **Construir** | 86 estrellas | sitio para un animal más (6 → 9) | 3 | 4000 | 25000 |
 | Molino | tarjeta del molino, **Construir** | con el molino | muele uno más a la vez (1 → 5) y guarda uno más en la cola | 4 | 5000 | 40000 |
-| Lago | tarjeta de pesca, **Construir** | con el lago | un cebo un minuto antes (30 → 5 min) o un cebo más en la lata (5 → 30), por turnos; una caña más cada 6 pares (hasta 4) | 53 | 400 | 35300 |
-| Red del lago | tarjeta de pesca, **Construir** | con la red | más rápida (20 → 15 → 10 → 5 min) o guarda un pez más (3 → 4), por turnos | 4 | 20000 | 82000 |
+| Lago | menú del lago, **Construir** | con el lago | cada paso hace que el cebo vuelva unos minutos antes (30 → 5 min) y que la lata guarde unos cuantos más (5 → 30); los pasos 2.º, 5.º y 8.º añaden una caña (hasta 4) | 9 | 5000 | 142500 |
+| Red del lago | menú del lago, **Construir** | con la red | más rápida (20 → 15 → 10 → 5 min) o guarda un pez más (3 → 4), por turnos | 4 | 20000 | 82000 |
 
-Cada paso cuesta un poco más que el anterior. Con más cañas, cada caña tiene su dibujo, su texto y su botón; con cuatro, el dibujo de cada caña es su propio botón (tócalo para lanzar y otra vez para tirar). Cada paso del molino también abre un paso de las recetas (recetas con más ingredientes), para las recetas nuevas que aún llegarán.
+Cada paso cuesta un poco más que el anterior. La tarjeta de pesca muestra solo la pesca: arriba los cebos y cuándo vuelve el siguiente, y luego una fila por caña, una debajo de otra, cada una con su dibujo, lo que pasa (lo leen los lectores de pantalla, también la picada) y su propio botón grande (**Lanzar la caña**, luego **¡Tirar!**); con una caña es un dibujo grande, como antes. Cada paso del molino también abre un paso de las recetas (recetas con más ingredientes), para las recetas nuevas que aún llegarán.
 
 ## El granero
 Todo lo que cosechas y recoges espera en el granero, con su precio. **Vender 1** o **Vender todo** lo convierte en monedas. Si te quedas sin monedas, siempre hay algo que vender, o una lechuga que sembrar por dos monedas.

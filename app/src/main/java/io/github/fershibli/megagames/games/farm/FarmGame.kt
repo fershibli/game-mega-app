@@ -272,6 +272,8 @@ private fun SceneTab(
     var building by remember { mutableStateOf(false) }
     var milling by remember { mutableStateOf(false) }
     var fishing by remember { mutableStateOf(false) }
+    var lakeMenu by remember { mutableStateOf(false) }
+    var lakeUpgrades by remember { mutableStateOf(false) }
     // The sails turn only while the mill works, and stand still when movement is switched off.
     var sail by remember { mutableIntStateOf(0) }
     val motion = currentMotion
@@ -393,11 +395,17 @@ private fun SceneTab(
         return if (ready != null) "$lakeName, ${penReady.format(itemNames.getValue(ready.key), FarmRules.netWaiting(w, at))}" else "$lakeName, $lakeTap"
     }
 
-    /** A tap on the lake takes the net's fish to the barn, and otherwise opens the fishing card. */
+    /** A tap on the lake always opens its menu: fishing, the net (with its fish) and the lake's upgrades. */
     fun tapLake() {
+        time()
+        lakeMenu = true
+    }
+
+    /** Takes the net's fish to the barn and says what came. */
+    fun collectNet() {
         val t = time()
         val ready = FarmRules.netReady(w, t)
-        if (ready.isEmpty()) { fishing = true; return }
+        if (ready.isEmpty()) return
         change { FarmRules.collectNet(it, t) }
         say(inBarn.format(ready.entries.joinToString(", ") { "${itemNames.getValue(it.key)} ×${it.value}" }))
     }
@@ -408,7 +416,8 @@ private fun SceneTab(
         val t = time()
         if (!FarmRules.canUpgrade(w, track)) return
         change { FarmRules.upgrade(it, track, t) }
-        say(upgraded.format(upgradeValues.getValue(step.kind).format(FarmRules.upgradeValue(w, step.kind, 1))))
+        val after = FarmRules.withStep(w, step)
+        say(upgraded.format(step.changes.joinToString(" · ") { upgradeValues.getValue(it).format(FarmRules.upgradeValue(after, it)) }))
     }
 
     fun tapPlot(i: Int) {
@@ -666,8 +675,19 @@ private fun SceneTab(
             },
         ) { milling = false }
     }
+    if (lakeMenu && w.lake != null) {
+        LakeMenu(
+            w, now, p,
+            onFish = { lakeMenu = false; fishing = true },
+            onNet = { collectNet(); lakeMenu = false },
+            onUpgrades = { lakeMenu = false; lakeUpgrades = true },
+        ) { lakeMenu = false }
+    }
+    if (lakeUpgrades && w.lake != null) {
+        LakeUpgradesDialog(w, p, onUpgrade = { buyUpgrade(it) }) { lakeUpgrades = false }
+    }
     if (fishing && w.lake != null) {
-        LakeDialog(w, now, p, change, onUpgrade = { buyUpgrade(it) }) { fishing = false }
+        LakeDialog(w, now, p, change) { fishing = false }
     }
     if (buying) {
         val choices = Animal.entries.filter { it.stars <= w.stars && it.cost <= w.coins }
@@ -807,9 +827,13 @@ fun UpgradeRow(track: UpgradeTrack, w: FarmWorld, p: Palette, onClick: () -> Uni
     val name = stringResource(track.label)
     val shape = RoundedCornerShape(16.dp)
     val can = FarmRules.canUpgrade(w, track)
-    val what = step?.let { stringResource(it.kind.label) }
-    val now = step?.let { stringResource(R.string.farm_up_now, stringResource(it.kind.value, FarmRules.upgradeValue(w, it.kind))) }
-    val next = step?.let { stringResource(R.string.farm_up_next, stringResource(it.kind.value, FarmRules.upgradeValue(w, it.kind, 1))) }
+    // A lake step changes a few things at once: each is named, with its value now and after.
+    val labels = UpgradeKind.entries.associateWith { stringResource(it.label) }
+    val values = UpgradeKind.entries.associateWith { stringResource(it.value) }
+    val after = step?.let { FarmRules.withStep(w, it) }
+    val what = step?.changes?.joinToString(" · ") { labels.getValue(it) }
+    val now = step?.let { st -> stringResource(R.string.farm_up_now, st.changes.joinToString(" · ") { values.getValue(it).format(FarmRules.upgradeValue(w, it)) }) }
+    val next = step?.let { st -> stringResource(R.string.farm_up_next, st.changes.joinToString(" · ") { values.getValue(it).format(FarmRules.upgradeValue(after!!, it)) }) }
     val status = when {
         step == null -> stringResource(R.string.farm_up_done)
         !can -> stringResource(R.string.farm_build_coins, FarmRules.upgradeCoinsMissing(w, track))
@@ -847,9 +871,9 @@ fun UpgradeRow(track: UpgradeTrack, w: FarmWorld, p: Palette, onClick: () -> Uni
 /** The picture of an upgrade in the list. */
 private fun DrawScope.drawUpgrade(track: UpgradeTrack, p: Palette) {
     when (track) {
-        UpgradeTrack.SOIL -> drawFitted(FarmSprites.products.getValue(Item.PUMPKIN).adaptedTo(p))
+        UpgradeTrack.SOIL -> drawFitted(FarmSprites.earthworm.adaptedTo(p))
         UpgradeTrack.BEDS -> drawBedPreview(p, BED_FRAMES - 1)
-        UpgradeTrack.PASTURE -> drawFitted(heartArt(p, true))
+        UpgradeTrack.PASTURE -> drawFitted(FarmSprites.grassTuft.adaptedTo(p))
         UpgradeTrack.PENS -> drawFitted(FarmSprites.animals.getValue(Animal.SHEEP)[0].adaptedTo(p))
         UpgradeTrack.MILL -> drawFitted(FarmSprites.mill[0])
         UpgradeTrack.LAKE -> drawFitted(FarmSprites.rod.adaptedTo(p))
@@ -952,21 +976,82 @@ private fun MillDialog(w: FarmWorld, now: Long, p: Palette, onGrind: (Recipe) ->
 }
 
 /**
- * One line in the water while the fishing card is open: its [cast] (null while the rod rests), the
- * fish just [caught] on it, or whether the last fish [escaped].
+ * What a tap on the lake opens: a short list of big buttons, one per thing the lake does. Fish
+ * (with the baits in the tin), the net with its fish (a tap takes them to the barn; only once the
+ * net is placed) and the lake's upgrades (only while one is left), then Close.
+ */
+@Composable
+private fun LakeMenu(w: FarmWorld, now: Long, p: Palette, onFish: () -> Unit, onNet: () -> Unit, onUpgrades: () -> Unit, onClose: () -> Unit) {
+    val lessMinute = stringResource(R.string.farm_less_minute)
+    val minutesLeft = stringResource(R.string.farm_minutes_left)
+    fun left(ms: Long): String = ((ms + 59_999L) / 60_000L).toInt().let { if (it <= 1) lessMinute else minutesLeft.format(it) }.replace(' ', ' ')
+    val baits = stringResource(R.string.farm_fishing_baits, FarmRules.baits(w, now), FarmRules.baitMax(w))
+    val upgrades = openUpgrades(w).filter { it == UpgradeTrack.LAKE || it == UpgradeTrack.NET }
+    AlertDialog(
+        onDismissRequest = onClose,
+        containerColor = p.surface,
+        title = { Text(stringResource(R.string.farm_building_lake), style = MaterialTheme.typography.headlineSmall, color = p.text) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()).testTag("farm-lake-menu"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                MenuButton(stringResource(R.string.farm_lake_fish), baits, onFish, Modifier.testTag("farm-lake-fish"), primary = true)
+                if (w.lake?.net != null) {
+                    val inNet = FarmRules.netWaiting(w, now)
+                    val status = if (inNet > 0) stringResource(R.string.farm_net_waiting, inNet) else stringResource(R.string.farm_net_next, left(FarmRules.netRemainingMs(w, now)))
+                    // Resting (but in view) while the net is still fishing: it says when the next fish comes.
+                    MenuButton(stringResource(R.string.farm_building_net), status, onNet, Modifier.testTag("farm-lake-net"), enabled = inNet > 0)
+                }
+                if (upgrades.isNotEmpty()) MenuButton(stringResource(R.string.farm_lake_upgrades), null, onUpgrades, Modifier.testTag("farm-lake-upgrades"))
+            }
+        },
+        confirmButton = { BigButton(stringResource(R.string.close), onClose, Modifier.fillMaxWidth().testTag("farm-lake-close"), style = ButtonStyle.SECONDARY) },
+    )
+}
+
+/** A big full-width button with its name and, below it, a line saying how things are (the baits, the fish in the net). */
+@Composable
+private fun MenuButton(title: String, detail: String?, onClick: () -> Unit, modifier: Modifier = Modifier, primary: Boolean = false, enabled: Boolean = true) {
+    BigButton(onClick, modifier.fillMaxWidth(), style = if (primary && enabled) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, enabled = enabled) { st, fg ->
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(title, style = st, color = fg, textAlign = TextAlign.Center)
+            if (detail != null) Text(detail, style = MaterialTheme.typography.bodyLarge, color = fg, textAlign = TextAlign.Center)
+        }
+    }
+}
+
+/** The lake's and the net's upgrades, from the lake's menu (they are also in the Build list). */
+@Composable
+private fun LakeUpgradesDialog(w: FarmWorld, p: Palette, onUpgrade: (UpgradeTrack) -> Unit, onClose: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onClose,
+        containerColor = p.surface,
+        title = { Text(stringResource(R.string.farm_lake_upgrades), style = MaterialTheme.typography.headlineSmall, color = p.text) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()).testTag("farm-lake-upgrade-list"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                val open = openUpgrades(w)
+                for (track in listOf(UpgradeTrack.LAKE, UpgradeTrack.NET)) if (track in open) UpgradeRow(track, w, p) { onUpgrade(track) }
+                if (UpgradeTrack.LAKE !in open && UpgradeTrack.NET !in open) Text(stringResource(R.string.farm_up_done), style = MaterialTheme.typography.titleMedium, color = p.text)
+            }
+        },
+        confirmButton = { BigButton(stringResource(R.string.close), onClose, Modifier.fillMaxWidth().testTag("farm-lake-upgrades-close"), style = ButtonStyle.SECONDARY) },
+    )
+}
+
+/**
+ * One rod while the fishing card is open: its [cast] (null while the rod rests), the fish just
+ * [caught] on it, or whether the last fish [escaped].
  */
 private data class FishingLine(val cast: Cast? = null, val caught: Fish? = null, val escaped: Boolean = false)
 
 /**
- * The fishing card: a picture of the rod and the float, what is happening (read out politely to
- * screen readers), the bait tin, the net, and one big button: Cast the rod, then Pull! when a
- * fish bites. A fish that is not pulled in time just swims away; nothing is ever lost, and
- * closing the card before a catch gives the bait back. With more rods (a lake upgrade) each rod
- * has its own picture, words and button; with four, each picture is itself the rod's button, so
- * they fit in two rows of two. The lake's and the net's upgrades come at the end of the card.
+ * The fishing card, only for fishing. At the top the bait tin and when the next bait comes. With one
+ * rod: a big picture of the rod and the float, what is happening (read out politely) and one big
+ * button at the bottom, Cast the rod, then Pull! when a fish bites. With more rods (a lake upgrade):
+ * one full-width row per rod, one under the other, each with its picture, its words and its own big
+ * button; the card scrolls when they do not all fit. A fish that is not pulled in time just swims
+ * away; nothing is ever lost, and closing the card gives back every bait still in the water.
  */
 @Composable
-private fun LakeDialog(w: FarmWorld, now: Long, p: Palette, change: ((FarmWorld) -> FarmWorld) -> Unit, onUpgrade: (UpgradeTrack) -> Unit, onClose: () -> Unit) {
+private fun LakeDialog(w: FarmWorld, now: Long, p: Palette, change: ((FarmWorld) -> FarmWorld) -> Unit, onClose: () -> Unit) {
     val clock = LocalFarmClock.current
     val random = LocalFarmRandom.current
     val haptics = currentHaptics
@@ -1034,7 +1119,8 @@ private fun LakeDialog(w: FarmWorld, now: Long, p: Palette, change: ((FarmWorld)
     val castLabel = stringResource(R.string.farm_fishing_cast)
     val pullLabel = stringResource(R.string.farm_fishing_pull)
     val waitLabel = stringResource(R.string.farm_fishing_wait)
-    val nextBait = stringResource(R.string.farm_fishing_next_bait, left(FarmRules.nextBaitMs(w, t)))
+    val nextBaitMs = FarmRules.nextBaitMs(w, t)
+    val nextBait = stringResource(R.string.farm_fishing_next_bait, left(nextBaitMs))
 
     /** What rod [i]'s button says and does now: Pull!, Waiting, Cast the rod, or when the next bait comes (resting). */
     class Action(val label: String, val enabled: Boolean, val primary: Boolean, val run: () -> Unit)
@@ -1078,20 +1164,25 @@ private fun LakeDialog(w: FarmWorld, now: Long, p: Palette, change: ((FarmWorld)
         title = { Text(stringResource(R.string.farm_fishing_title), style = MaterialTheme.typography.headlineSmall, color = p.text) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()).testTag("farm-fishing-card"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                when {
-                    count == 1 -> {
-                        Canvas(Modifier.fillMaxWidth().height(150.dp).testTag("farm-fishing-picture").clearAndSetSemantics { }) {
-                            drawFishing(p, viewOf(0), if (motion == Motion.NONE) 0 else bob, lines[0].caught?.item)
-                        }
-                        Text(
-                            statusOf(0), Modifier.fillMaxWidth().testTag("farm-fishing-status").semantics { liveRegion = LiveRegionMode.Polite },
-                            style = MaterialTheme.typography.titleMedium, color = p.text,
-                        )
+                // The tin first, so it is in view whatever the number of rods.
+                Text(
+                    stringResource(R.string.farm_fishing_baits, baits, FarmRules.baitMax(w)),
+                    Modifier.testTag("farm-fishing-baits"), style = MaterialTheme.typography.titleMedium, color = p.text,
+                )
+                if (nextBaitMs > 0) Text(nextBait, Modifier.testTag("farm-fishing-next-bait"), style = MaterialTheme.typography.bodyLarge, color = p.text)
+                if (count == 1) {
+                    Canvas(Modifier.fillMaxWidth().height(150.dp).testTag("farm-fishing-picture").clearAndSetSemantics { }) {
+                        drawFishing(p, viewOf(0), if (motion == Motion.NONE) 0 else bob, lines[0].caught?.item)
                     }
-                    count < FarmUpgradeValues.MAX_LINES -> (0 until count).forEach { i ->
-                        // Each rod with its own picture, words and button, one under the other.
+                    Text(
+                        statusOf(0), Modifier.fillMaxWidth().testTag("farm-fishing-status").semantics { liveRegion = LiveRegionMode.Polite },
+                        style = MaterialTheme.typography.titleMedium, color = p.text,
+                    )
+                } else {
+                    // One full-width row per rod, one under the other: its picture, its words and its own big button.
+                    (0 until count).forEach { i ->
                         Card(Modifier.testTag("farm-fishing-line-$i")) {
-                            Canvas(Modifier.fillMaxWidth().height(110.dp).clearAndSetSemantics { }) {
+                            Canvas(Modifier.fillMaxWidth().height(96.dp).clearAndSetSemantics { }) {
                                 drawFishing(p, viewOf(i), if (motion == Motion.NONE) 0 else bob + i, lines[i].caught?.item)
                             }
                             Text(
@@ -1099,63 +1190,10 @@ private fun LakeDialog(w: FarmWorld, now: Long, p: Palette, change: ((FarmWorld)
                                 style = MaterialTheme.typography.titleMedium, color = p.text,
                             )
                             val a = actionOf(i)
-                            BigButton(a.label, a.run, Modifier.fillMaxWidth().testTag("farm-fishing-button-$i"), style = if (a.primary) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, enabled = a.enabled, compact = true)
-                        }
-                    }
-                    else -> (0 until count).chunked(2).forEach { pair ->
-                        // Four rods: each picture is its own button, with what a tap does written under it.
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            pair.forEach { i ->
-                                val a = actionOf(i)
-                                val shape = RoundedCornerShape(12.dp)
-                                val said = rodState.format(i + 1, statusOf(i)) + " · " + a.label
-                                Column(
-                                    Modifier
-                                        .weight(1f)
-                                        .testTag("farm-fishing-line-$i")
-                                        .clip(shape)
-                                        .background(if (a.primary) p.primary.copy(alpha = 0.18f) else p.surfaceAlt)
-                                        .border(BorderStroke(if (a.primary) 3.dp else if (p.strongOutlines) 2.dp else 1.dp, if (a.primary) p.primary else p.outline), shape)
-                                        .clickable(enabled = a.enabled, role = Role.Button, onClick = a.run)
-                                        .clearAndSetSemantics {
-                                            contentDescription = said
-                                            liveRegion = LiveRegionMode.Polite
-                                            if (a.enabled) onClick { a.run(); true }
-                                        }
-                                        .padding(6.dp),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                ) {
-                                    Canvas(Modifier.fillMaxWidth().height(96.dp)) {
-                                        drawFishing(p, viewOf(i), if (motion == Motion.NONE) 0 else bob + i, lines[i].caught?.item)
-                                    }
-                                    Text(
-                                        a.label, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = p.text, textAlign = TextAlign.Center, maxLines = 2,
-                                    )
-                                }
-                            }
+                            BigButton(a.label, a.run, Modifier.fillMaxWidth().testTag("farm-fishing-button-$i"), style = if (a.primary) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, enabled = a.enabled)
                         }
                     }
                 }
-                Text(
-                    stringResource(R.string.farm_fishing_baits, baits, FarmRules.baitMax(w)),
-                    Modifier.testTag("farm-fishing-baits"), style = MaterialTheme.typography.titleMedium, color = p.text,
-                )
-                if (w.lake?.net != null) {
-                    val inNet = FarmRules.netWaiting(w, t)
-                    if (inNet > 0) {
-                        Text(stringResource(R.string.farm_net_waiting, inNet), Modifier.testTag("farm-net-status"), style = MaterialTheme.typography.bodyLarge, color = p.text)
-                        BigButton(
-                            stringResource(R.string.farm_collect_all), { val now2 = clock.now(); change { FarmRules.collectNet(it, now2) } },
-                            Modifier.fillMaxWidth().testTag("farm-net-collect"), style = ButtonStyle.SECONDARY, compact = true,
-                        )
-                    } else {
-                        Text(stringResource(R.string.farm_net_next, left(FarmRules.netRemainingMs(w, t))), Modifier.testTag("farm-net-status"), style = MaterialTheme.typography.bodyLarge, color = p.text)
-                    }
-                }
-                // The lake's and the net's upgrades, at the end of the card (they are also in the Build list).
-                val open = openUpgrades(w)
-                for (track in listOf(UpgradeTrack.LAKE, UpgradeTrack.NET)) if (track in open) UpgradeRow(track, w, p) { onUpgrade(track) }
             }
         },
         confirmButton = {

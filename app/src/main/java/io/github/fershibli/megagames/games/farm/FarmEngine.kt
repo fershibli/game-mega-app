@@ -797,27 +797,28 @@ object FarmRules {
     fun isOpen(world: FarmWorld, track: UpgradeTrack): Boolean =
         world.stars >= track.price.stars && (track.needs == null || isBuilt(world, track.needs))
 
-    /** Steps of [track] already bought. */
-    fun stepsDone(world: FarmWorld, track: UpgradeTrack): Int = track.steps.distinct().sumOf { world.upgrades.level(it) }
+    /** Steps of [track] already bought: those whose levels the farm has. */
+    fun stepsDone(world: FarmWorld, track: UpgradeTrack): Int = track.steps.count { world.upgrades.has(it) }
 
     /**
-     * The next step of [track]: the first one in its order not bought yet (null once it is all
-     * done). A step is bought when its kind has reached it: the n-th step of a kind is done when
-     * that kind's level is at least n.
+     * The next step of [track]: the first one in its order whose levels the farm does not have yet
+     * (null once it is all done). A farm that already has part of a step (an old lake keeps its
+     * bait speed) only gets what it still lacks from it.
      */
     fun nextStep(world: FarmWorld, track: UpgradeTrack): UpgradeStep? {
-        val seen = HashMap<UpgradeKind, Int>()
-        track.steps.forEachIndexed { i, kind ->
-            val n = (seen[kind] ?: 0) + 1
-            seen[kind] = n
-            if (world.upgrades.level(kind) < n) return UpgradeStep(track, i, kind, track.cost(i))
-        }
-        return null
+        val i = track.steps.indexOfFirst { !world.upgrades.has(it) }
+        if (i < 0) return null
+        val levels = track.steps[i]
+        val changes = UpgradeKind.entries.filter { k -> levels[k]?.let { world.upgrades.level(k) < it } == true }
+        return UpgradeStep(track, i, levels, changes, track.cost(i))
     }
 
-    /** The value [kind] gives now (or with [extra] more steps): what the upgrade list shows. */
-    fun upgradeValue(world: FarmWorld, kind: UpgradeKind, extra: Int = 0): Int {
-        val w = if (extra == 0) world else world.copy(upgrades = (1..extra).fold(world.upgrades) { u, _ -> u.plus(kind) })
+    /** [world] as it will be once [step] is bought (without paying): to show what the step brings. */
+    fun withStep(world: FarmWorld, step: UpgradeStep): FarmWorld = world.copy(upgrades = world.upgrades.with(step.levels))
+
+    /** The value [kind] gives on [world]: what the upgrade list shows ("A bait every 30 min"). */
+    fun upgradeValue(world: FarmWorld, kind: UpgradeKind): Int {
+        val w = world
         return when (kind) {
             UpgradeKind.MILL_AT_ONCE -> millAtOnce(w)
             UpgradeKind.SOIL_YIELD -> yieldOf(w)
@@ -851,7 +852,7 @@ object FarmRules {
         val step = nextStep(world, track) ?: return world
         // The tin as it is now, counted with the old speed, before the new one applies.
         val lake = world.lake?.let { withBaits(world, it, baitsAt(world, it, now), now) }
-        val up = world.copy(coins = world.coins - step.cost, upgrades = world.upgrades.plus(step.kind), lake = lake)
+        val up = world.copy(coins = world.coins - step.cost, upgrades = world.upgrades.with(step.levels), lake = lake)
         val mill = up.mill?.let { replan(it, millAtOnce(up), now) }
         return up.copy(mill = mill)
     }

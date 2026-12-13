@@ -156,4 +156,6 @@
     <string name="farm_up_bought">改进好了！%1$s</string>
     <string name="farm_mill_at_once">正在磨：%1$d / %2$d</string>
     <string name="farm_fishing_rod_state">鱼竿 %1$d：%2$s</string>
+    <string name="farm_lake_fish">钓鱼</string>
+    <string name="farm_lake_upgrades">池塘改进</string>
 </resources>

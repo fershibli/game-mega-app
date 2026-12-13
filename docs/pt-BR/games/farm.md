@@ -59,7 +59,7 @@ Os vizinhos pedem algumas coisas de cada vez e pagam **metade a mais** que o mer
 ## O lago e a pescaria
 O **lago** precisa de **244 estrelas** e custa **200** moedas (pelo **Construir**). Ele fica no canto de grama à direita do cercado dos animais. A água brilha de leve e às vezes passa um peixinho (tudo parado se as animações estiverem desligadas).
 
-Toque no lago para abrir o cartão de pesca e toque no botão grande **Lançar a vara**. A boia fica na água por alguns segundos. Quando um peixe morde, a boia afunda, aparece um círculo brilhante em volta dela, o celular vibra de leve, o cartão avisa (o leitor de tela lê em voz alta) e o botão vira **Puxar!**. Há bastante tempo para puxar: cerca de 4 segundos, mais com o tempo de espera calmo. Se o peixe fugir, nada se perde: é só lançar de novo. O peixe pescado aparece com o desenho e o nome e vai para o celeiro.
+Toque no lago para abrir o menu dele, com botões grandes: **Pescar**, **Rede do lago** (depois de colocar a rede: mostra os peixes esperando e um toque os leva ao celeiro), **Melhorias do lago** (enquanto houver uma para comprar) e **Fechar**. **Pescar** abre o cartão de pesca: toque no botão grande **Lançar a vara**. A boia fica na água por alguns segundos. Quando um peixe morde, a boia afunda, aparece um círculo brilhante em volta dela, o celular vibra de leve, o cartão avisa (o leitor de tela lê em voz alta) e o botão vira **Puxar!**. Há bastante tempo para puxar: cerca de 4 segundos, mais com o tempo de espera calmo. Se o peixe fugir, nada se perde: é só lançar de novo. O peixe pescado aparece com o desenho e o nome e vai para o celeiro.
 
 O lago tem **5 iscas** ("Iscas: 3/5"). Cada lançada usa uma, e uma volta a cada **30 minutos** (mais rápido com as melhorias do lago; um lago construído numa versão antiga do app continua com os seus 10 minutos). Sem iscas, o botão diz quando volta a próxima. Fechar o cartão antes de pescar devolve a isca. Com o lago construído, os vizinhos também pedem peixes.
 
@@ -73,7 +73,7 @@ A **Rede do lago** é uma conquista: com **330 estrelas** e o lago construído e
 
 ## Melhorias
 
-Com a fazenda crescida, as moedas compram **melhorias**. Elas ficam na lista do **Construir**, depois das construções (quando tudo estiver construído, o botão diz **Melhorias**); as do moinho também aparecem no fim do cartão do moinho, e as do lago e da rede no fim do cartão da pescaria. Cada melhoria mostra o que faz agora e o que o próximo passo traz ("Agora: Uma isca a cada 30 min", "Depois: Uma isca a cada 29 min"), o preço ao lado da moeda e, se faltarem moedas, quantas faltam ("Faltam moedas: 40"); toque nela para comprar o próximo passo. Melhorias só custam moedas: as estrelas nunca são gastas, mas algumas melhorias só aparecem quando a fazenda tem estrelas suficientes. Nada se perde ao melhorar: o que está crescendo, moendo ou voltando continua.
+Com a fazenda crescida, as moedas compram **melhorias**. Elas ficam na lista do **Construir**, depois das construções (quando tudo estiver construído, o botão diz **Melhorias**); as do moinho também aparecem no fim do cartão do moinho, e as do lago e da rede no menu do lago (**Melhorias do lago**). Cada melhoria mostra o que faz agora e o que o próximo passo traz ("Agora: Uma isca a cada 30 min", "Depois: Uma isca a cada 29 min"), o preço ao lado da moeda e, se faltarem moedas, quantas faltam ("Faltam moedas: 40"); toque nela para comprar o próximo passo. Melhorias só custam moedas: as estrelas nunca são gastas, mas algumas melhorias só aparecem quando a fazenda tem estrelas suficientes. Nada se perde ao melhorar: o que está crescendo, moendo ou voltando continua.
 
 | Melhoria | Onde | Aparece | Cada passo | Passos | Primeiro preço | Último preço |
 |---|---|---|---|---|---|---|
@@ -82,10 +82,10 @@ Com a fazenda crescida, as moedas compram **melhorias**. Elas ficam na lista do 
 | Pasto | **Construir** | 56 estrelas | mais um ponto de afeto por dia na fazenda | 3 | 1200 | 7500 |
 | Cercado | **Construir** | 86 estrelas | lugar para mais um animal (6 → 9) | 3 | 4000 | 25000 |
 | Moinho | cartão do moinho, **Construir** | com o moinho | mói mais um ao mesmo tempo (1 → 5) e guarda mais um na fila | 4 | 5000 | 40000 |
-| Lago | cartão da pescaria, **Construir** | com o lago | uma isca um minuto mais rápido (30 → 5 min) ou mais uma isca na lata (5 → 30), alternando; mais uma vara a cada 6 pares (até 4) | 53 | 400 | 35300 |
-| Rede do lago | cartão da pescaria, **Construir** | com a rede | mais rápida (20 → 15 → 10 → 5 min) ou guarda mais um peixe (3 → 4), alternando | 4 | 20000 | 82000 |
+| Lago | menu do lago, **Construir** | com o lago | cada passo faz a isca voltar alguns minutos mais rápido (30 → 5 min) e a lata guardar algumas a mais (5 → 30); o 2º, o 5º e o 8º passos trazem mais uma vara (até 4) | 9 | 5000 | 142500 |
+| Rede do lago | menu do lago, **Construir** | com a rede | mais rápida (20 → 15 → 10 → 5 min) ou guarda mais um peixe (3 → 4), alternando | 4 | 20000 | 82000 |
 
-Cada passo custa um pouco mais que o anterior. Com mais varas, cada vara tem o seu desenho, o seu texto e o seu botão; com quatro, o próprio desenho de cada vara é o botão dela (toque para lançar, e de novo para puxar). Cada passo do moinho também libera um passo das receitas (receitas com mais ingredientes), para as receitas novas que ainda vão chegar.
+Cada passo custa um pouco mais que o anterior. O cartão de pesca mostra só a pescaria: em cima as iscas e quando volta a próxima, depois uma linha por vara, uma embaixo da outra, cada uma com o seu desenho, o que está acontecendo (lido pelos leitores de tela, a fisgada também) e o seu botão grande (**Lançar a vara**, depois **Puxar!**); com uma vara é um desenho grande, como antes. Cada passo do moinho também libera um passo das receitas (receitas com mais ingredientes), para as receitas novas que ainda vão chegar.
 
 ## O celeiro
 Tudo o que você colhe e recolhe espera no celeiro, com o preço. **Vender 1** ou **Vender tudo** transforma em moedas. Se as moedas acabarem, sempre há algo para vender, ou uma alface para plantar por duas moedas.

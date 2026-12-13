@@ -59,7 +59,7 @@ I vicini chiedono poche cose alla volta e pagano **la metà in più** del mercat
 ## Il lago e la pesca
 Il **lago** richiede **244 stelle** e costa **200** monete (da **Costruisci**). Si trova nell’angolo d’erba a destra del recinto. L’acqua luccica piano e ogni tanto passa un pesciolino (tutto fermo se le animazioni sono spente).
 
-Tocca il lago per aprire la scheda della pesca e tocca il grande pulsante **Lancia la lenza**. Il galleggiante resta sull’acqua per qualche secondo. Quando un pesce abbocca, il galleggiante affonda, gli compare intorno un cerchio luminoso, il telefono vibra leggermente, la scheda lo dice (il lettore dello schermo lo legge) e il pulsante diventa **Tira!**. C’è tutto il tempo per tirare: circa 4 secondi, di più con un tempo di attesa calmo. Se il pesce scappa non si perde niente: basta lanciare di nuovo. Il pesce pescato compare con il disegno e il nome e va nel fienile.
+Tocca il lago per aprire il suo menu, con pulsanti grandi: **Pescare**, **Rete del lago** (quando la rete è messa: mostra i pesci in attesa e un tocco li porta al fienile), **Migliorie del lago** (finché ce n’è una da comprare) e **Chiudi**. **Pescare** apre la scheda della pesca: tocca il grande pulsante **Lancia la lenza**. Il galleggiante resta sull’acqua per qualche secondo. Quando un pesce abbocca, il galleggiante affonda, gli compare intorno un cerchio luminoso, il telefono vibra leggermente, la scheda lo dice (il lettore dello schermo lo legge) e il pulsante diventa **Tira!**. C’è tutto il tempo per tirare: circa 4 secondi, di più con un tempo di attesa calmo. Se il pesce scappa non si perde niente: basta lanciare di nuovo. Il pesce pescato compare con il disegno e il nome e va nel fienile.
 
 Il lago ha **5 esche** ("Esche: 3/5"). Ogni lancio ne usa una, e ne torna una ogni **30 minuti** (prima con le migliorie del lago; un lago costruito in una versione vecchia dell’app tiene i suoi 10 minuti). Senza esche, il pulsante dice quando torna la prossima. Chiudere la scheda prima di pescare restituisce l’esca. Con il lago costruito, i vicini chiedono anche pesci.
 
@@ -73,7 +73,7 @@ La **Rete del lago** è una conquista: con **330 stelle** e il lago costruito co
 
 ## Migliorie
 
-Quando la fattoria è cresciuta, le monete comprano **migliorie**. Sono nell’elenco di **Costruisci**, dopo le costruzioni (quando è tutto costruito, il pulsante dice **Migliorie**); quelle del mulino sono anche in fondo alla scheda del mulino, e quelle del lago e della rete in fondo alla scheda della pesca. Ogni miglioria mostra cosa fa ora e cosa porta il passo successivo («Ora: Un'esca ogni 30 min», «Poi: Un'esca ogni 29 min»), il prezzo accanto alla moneta e, se mancano monete, quante («Monete mancanti: 40»); toccala per comprare il passo successivo. Le migliorie costano solo monete: le stelle non si spendono mai, ma alcune migliorie compaiono solo quando la fattoria ha abbastanza stelle. Migliorando non si perde niente: ciò che cresce, si macina o torna continua.
+Quando la fattoria è cresciuta, le monete comprano **migliorie**. Sono nell’elenco di **Costruisci**, dopo le costruzioni (quando è tutto costruito, il pulsante dice **Migliorie**); quelle del mulino sono anche in fondo alla scheda del mulino, e quelle del lago e della rete nel menu del lago (**Migliorie del lago**). Ogni miglioria mostra cosa fa ora e cosa porta il passo successivo («Ora: Un'esca ogni 30 min», «Poi: Un'esca ogni 29 min»), il prezzo accanto alla moneta e, se mancano monete, quante («Monete mancanti: 40»); toccala per comprare il passo successivo. Le migliorie costano solo monete: le stelle non si spendono mai, ma alcune migliorie compaiono solo quando la fattoria ha abbastanza stelle. Migliorando non si perde niente: ciò che cresce, si macina o torna continua.
 
 | Miglioria | Dove | Compare | Ogni passo | Passi | Primo prezzo | Ultimo prezzo |
 |---|---|---|---|---|---|---|
@@ -82,10 +82,10 @@ Quando la fattoria è cresciuta, le monete comprano **migliorie**. Sono nell’e
 | Pascolo | **Costruisci** | 56 stelle | un punto di affetto in più al giorno nella fattoria | 3 | 1200 | 7500 |
 | Recinto | **Costruisci** | 86 stelle | spazio per un animale in più (6 → 9) | 3 | 4000 | 25000 |
 | Mulino | scheda del mulino, **Costruisci** | con il mulino | macina uno in più insieme (1 → 5) e ne tiene uno in più in coda | 4 | 5000 | 40000 |
-| Lago | scheda della pesca, **Costruisci** | con il lago | un’esca un minuto prima (30 → 5 min) o un’esca in più nel barattolo (5 → 30), a turno; una canna in più ogni 6 coppie (fino a 4) | 53 | 400 | 35300 |
-| Rete del lago | scheda della pesca, **Costruisci** | con la rete | più veloce (20 → 15 → 10 → 5 min) o tiene un pesce in più (3 → 4), a turno | 4 | 20000 | 82000 |
+| Lago | menu del lago, **Costruisci** | con il lago | ogni passo fa tornare l’esca qualche minuto prima (30 → 5 min) e il barattolo ne tiene qualcuna in più (5 → 30); il 2º, il 5º e l’8º passo aggiungono una canna (fino a 4) | 9 | 5000 | 142500 |
+| Rete del lago | menu del lago, **Costruisci** | con la rete | più veloce (20 → 15 → 10 → 5 min) o tiene un pesce in più (3 → 4), a turno | 4 | 20000 | 82000 |
 
-Ogni passo costa un po’ più del precedente. Con più canne, ogni canna ha il suo disegno, il suo testo e il suo pulsante; con quattro, il disegno di ogni canna è il suo pulsante (toccalo per lanciare, e di nuovo per tirare). Ogni passo del mulino apre anche un passo delle ricette (ricette con più ingredienti), per le nuove ricette che arriveranno.
+Ogni passo costa un po’ più del precedente. La scheda della pesca mostra solo la pesca: in alto le esche e quando torna la prossima, poi una riga per canna, una sotto l’altra, ognuna con il suo disegno, ciò che succede (letto dai lettori di schermo, anche l’abboccata) e il suo grande pulsante (**Lancia la lenza**, poi **Tira!**); con una canna è un disegno grande, come prima. Ogni passo del mulino apre anche un passo delle ricette (ricette con più ingredienti), per le nuove ricette che arriveranno.
 
 ## Il fienile
 Tutto ciò che raccogli aspetta nel fienile, con il suo prezzo. **Vendi 1** o **Vendi tutto** lo trasforma in monete. Se resti senza monete, c’è sempre qualcosa da vendere, o una lattuga da seminare per due monete.
