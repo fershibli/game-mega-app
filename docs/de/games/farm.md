@@ -16,7 +16,7 @@ Wenn du ein Beet oder ein Tier antippst, erscheint das, was es sagt (sein Name, 
 - **Gießen** (tippe auf ein Beet mit einem blauen Tropfen oder auf **Alles gießen**) lässt den Rest doppelt so schnell wachsen. Einmal pro Pflanze genügt.
 - Tippe auf ein reifes Beet: Es gibt **zwei** seiner Ernte, die direkt in die Scheune kommen. **Alles einsammeln** macht das mit allen reifen Beeten auf einmal und nimmt auch mit, was die Tiere erzeugt haben. Die Taste leuchtet, wenn etwas bereit ist, und sagt, was in die Scheune kam, zum Beispiel „In der Scheune: Salat ×4, Ei ×2“.
 - **Alles einsammeln** und **Alles gießen** kosten ein paar Münzen; der Preis steht auf dem Knopf, neben der Münze. **Alles einsammeln** kostet 1 Münze plus 1 je Beet und 2 je Tier; **Alles gießen** kostet 1 Münze plus 1 je Beet (die Tiere zählen nicht). Je größer die Farm, desto teurer, aber nie mehr als ein neues Beet. Fehlen Münzen, ruht der Knopf und eine Zeile sagt es: Beete und Tiere einzeln anzutippen ist immer kostenlos, es geht also nie etwas verloren.
-- **Neues Beet** vergrößert das Feld, bis zu zwölf Beete. Vorher fragt es nach, mit einem Bild eines wachsenden Beets, und es geht nur, wenn schon etwas gesät ist: So gibt es immer eine Ernte zum Verkaufen. Das neue Beet blinkt eine Weile, damit du siehst, wo es ist.
+- **Neues Beet** vergrößert das Feld, bis zu zwölf Beete (bis zu achtzehn mit den Verbesserungen der Beete). Vorher fragt es nach, mit einem Bild eines wachsenden Beets, und es geht nur, wenn schon etwas gesät ist: So gibt es immer eine Ernte zum Verkaufen. Das neue Beet blinkt eine Weile, damit du siehst, wo es ist.
 
 | Pflanze | Zeit | Samen | Verkauf (je) | Sterne |
 |---|---|---|---|---|
@@ -40,7 +40,7 @@ Kaufe Tiere mit **Tier kaufen**. Jedes erzeugt von selbst sein Produkt und hält
 **Zuneigung.** Tippe auf ein bepflanztes Beet oder ein Tier: Es antwortet mit einem kleinen Hüpfer oder Wackeln, und ein Herzchen schwebt darüber nach oben. Jedes Tier hat **1 bis 5 Herzen** Zuneigung („Zuneigung: 3 von 5“ in der Beschreibung, für Screenreader), und beim Antippen erscheinen so viele Herzen zusammen, wie es hat. Sie wächst, wenn du das Tier streichelst (ein Streicheln zählt pro Tier einmal alle **2 Stunden**, mit ständigem Tippen ist sie also nicht sofort voll) und mit den Tagen. Sie sinkt nie, und nichts geht verloren oder fehlt, egal wie: Es ist nur zum Kuscheln. Das Tippen tut weiterhin, was es vorher tat (einsammeln, ernten, die Karte lesen). Bei ausgeschalteten Animationen bewegt sich nichts, und das Herz bleibt nur einen Moment still stehen. Jedes Herz braucht **10** Punkte: einen für jedes Streicheln, das zählt, und einen für jeden Tag auf dem Hof; die fünf Herzen brauchen also Tage der Pflege. Wenn du ein Tier antippst, zeigt die Karte über dem Hof seine Herzen genauso.
 
 ## Bauen und die Mühle
-Der Knopf **Bauen** (neben **Neues Beet** und **Tier kaufen**) öffnet eine Liste dessen, was gebaut werden kann, jeweils mit Bild, dem Preis neben der Münze und den Sternen, die noch fehlen. Was noch nicht möglich ist, erscheint blass; tippen Sie auf etwas Fertiges, um es zu bauen. Der Knopf verschwindet, sobald alles gebaut ist.
+Der Knopf **Bauen** (neben **Neues Beet** und **Tier kaufen**) öffnet eine Liste dessen, was gebaut werden kann, jeweils mit Bild, dem Preis neben der Münze und den Sternen, die noch fehlen. Was noch nicht möglich ist, erscheint blass; tippen Sie auf etwas Fertiges, um es zu bauen. Nach den Gebäuden kommen die **Verbesserungen** (siehe unten); sobald alles gebaut ist, heißt der Knopf **Verbesserungen**, und er verschwindet, wenn nichts mehr übrig ist.
 
 Die **Mühle** braucht **126 Sterne** und kostet **120** Münzen. Sie steht auf der hinteren Wiese, links von der Farm, neben dem Beet. Ihre Flügel drehen sich langsam, solange sie arbeitet, und stehen still, wenn sie ruht (sie bleiben stehen, wenn die Animationen aus sind). Nach dem Bau kommt der Weizen zu den Samen, und die Nachbarn bestellen auch Maismehl und Weizenmehl.
 
@@ -59,9 +59,9 @@ Die Nachbarn bestellen ein paar Dinge auf einmal und zahlen **anderthalbmal so v
 ## Der Teich und das Angeln
 Der **Teich** braucht **244 Sterne** und kostet **200** Münzen (über **Bauen**). Er liegt in der Grasecke rechts von der Koppel. Das Wasser glitzert sanft, und ab und zu schwimmt ein kleiner Fisch vorbei (alles steht still, wenn die Animationen aus sind).
 
-Tippen Sie auf den Teich, um die Angelkarte zu öffnen, und dann auf die große Taste **Angel auswerfen**. Der Schwimmer ruht ein paar Sekunden auf dem Wasser. Beißt ein Fisch an, taucht der Schwimmer ab, ein heller Kreis erscheint um ihn, das Handy vibriert leicht, die Karte sagt es an (der Bildschirmleser liest es vor) und die Taste wird zu **Ziehen!**. Zum Ziehen bleibt viel Zeit: etwa 4 Sekunden, mit ruhiger Wartezeit länger. Schwimmt der Fisch weg, geht nichts verloren: einfach wieder auswerfen. Der gefangene Fisch erscheint mit Bild und Namen und kommt in die Scheune.
+Tippen Sie auf den Teich, um sein Menü mit großen Tasten zu öffnen: **Angeln**, **Teichnetz** (sobald das Netz steht: zeigt die wartenden Fische, und ein Tipp bringt sie in die Scheune), **Verbesserungen des Teichs** (solange es eine zu kaufen gibt) und **Schließen**. **Angeln** öffnet die Angelkarte. Oben steht eine Zeile „Tippe auf das Bild, um die Angel auszuwerfen und einzuholen“, dazu die Köder und wann der nächste kommt. Darunter ist das Bild jeder Angel, und das Bild selbst ist die Taste: Tippen Sie darauf, um auszuwerfen. Der Schwimmer ruht ein paar Sekunden auf dem Wasser. Beißt ein Fisch, taucht der Schwimmer ab, ein heller Ring erscheint um ihn, der Rahmen des Bildes leuchtet auf und das Handy vibriert sanft (Screenreader sagen es an): Tippen Sie noch einmal auf das Bild, um zu ziehen. Es bleibt viel Zeit: etwa 4 Sekunden, mehr bei ruhigerem Tempo. Schwimmt der Fisch weg, geht nichts verloren: einfach wieder tippen und auswerfen. Der gefangene Fisch springt im Bild aus dem Wasser und kommt in die Scheune. Mit mehr Angeln (Verbesserungen des Teichs) stehen die Bilder nebeneinander: zwei in einer Reihe, drei als eines oben und zwei darunter, vier in einem Raster von zwei mal zwei; jede angelt für sich.
 
-Der Teich hat **5 Köder** („Köder: 3/5“). Jeder Wurf braucht einen, und alle **10 Minuten** kommt einer zurück. Ohne Köder sagt die Taste, wann der nächste zurückkommt. Wird die Karte vor einem Fang geschlossen, kommt der Köder zurück. Mit dem Teich bestellen die Nachbarn auch Fische.
+Der Teich hat **5 Köder** („Köder: 3/5“). Jeder Wurf braucht einen, und alle **30 Minuten** kommt einer zurück (schneller mit den Verbesserungen des Teichs; ein Teich aus einer älteren Version der App behält seine 10 Minuten). Ohne Köder ruhen die Bilder blass, und die Zeile oben sagt, wann der nächste zurückkommt. Wird die Karte vor einem Fang geschlossen, kommt der Köder zurück. Mit dem Teich bestellen die Nachbarn auch Fische.
 
 | Fisch | Wie oft | Verkauf |
 |---|---|---|
@@ -70,6 +70,22 @@ Der Teich hat **5 Köder** („Köder: 3/5“). Jeder Wurf braucht einen, und al
 | Tucunaré | seltener | 30 |
 
 Das **Teichnetz** ist eine Belohnung: mit **330 Sternen** und gebautem Teich erscheint es bereit unter **Bauen**, kostenlos (vorher ist es in der Liste blass). Einmal aufgestellt, fängt es von selbst alle **20 Minuten** einen Fisch und hält bis zu **3** bereit, gezeigt in einer Blase über dem Teich. Tippen Sie auf den Teich oder auf **Alles einsammeln**, um sie in die Scheune zu bringen. Die Angel funktioniert weiter wie bisher.
+
+## Verbesserungen
+
+Wenn der Hof gewachsen ist, kaufen die Münzen **Verbesserungen**. Sie stehen in der Liste unter **Bauen**, nach den Gebäuden (sobald alles gebaut ist, heißt der Knopf **Verbesserungen**); die der Mühle stehen auch am Ende der Karte der Mühle, die des Teichs und des Netzes im Menü des Teichs (**Verbesserungen des Teichs**). Jede Verbesserung zeigt, was sie jetzt bewirkt und was der nächste Schritt bringt („Jetzt: Ein Köder alle 30 Min.“, „Danach: Ein Köder alle 29 Min.“), den Preis neben der Münze und, wenn Münzen fehlen, wie viele („Fehlende Münzen: 40“); tippen Sie darauf, um den nächsten Schritt zu kaufen. Verbesserungen kosten nur Münzen: Sterne werden nie ausgegeben, aber manche Verbesserungen erscheinen erst, wenn der Hof genug Sterne hat. Beim Verbessern geht nichts verloren: Was wächst, gemahlen wird oder zurückkommt, läuft weiter.
+
+| Verbesserung | Wo | Erscheint | Jeder Schritt | Schritte | Erster Preis | Letzter Preis |
+|---|---|---|---|---|---|---|
+| Boden | **Bauen** | 56 Sterne | jedes reife Beet gibt eins mehr (2 → 6) | 4 | 1500 | 23400 |
+| Beete | **Bauen** | 86 Sterne | Platz für 2 Beete mehr (12 → 18) | 3 | 3000 | 18800 |
+| Weide | **Bauen** | 56 Sterne | ein Punkt Zuneigung mehr pro Tag auf dem Hof | 3 | 1200 | 7500 |
+| Gehege | **Bauen** | 86 Sterne | Platz für ein Tier mehr (6 → 9) | 3 | 4000 | 25000 |
+| Mühle | Karte der Mühle, **Bauen** | mit der Mühle | mahlt eins mehr auf einmal (1 → 5) und hält eins mehr in der Warteschlange | 4 | 5000 | 40000 |
+| Teich | Menü des Teichs, **Bauen** | mit dem Teich | jeder Schritt lässt den Köder ein paar Minuten früher zurückkommen (30 → 5 Min.) und die Dose ein paar mehr fassen (5 → 30); der 2., 5. und 8. Schritt bringen eine Angel mehr (bis 4) | 9 | 5000 | 142500 |
+| Teichnetz | Menü des Teichs, **Bauen** | mit dem Netz | schneller (20 → 15 → 10 → 5 Min.) oder hält einen Fisch mehr (3 → 4), abwechselnd | 4 | 20000 | 82000 |
+
+Jeder Schritt kostet etwas mehr als der vorige. Jeder Schritt der Mühle öffnet auch einen Schritt der Rezepte (Rezepte mit mehr Zutaten), für die neuen Rezepte, die noch kommen.
 
 ## Die Scheune
 Alles, was du erntest und einsammelst, wartet mit seinem Preis in der Scheune. **1 verkaufen** oder **Alles verkaufen** macht Münzen daraus. Wenn die Münzen ausgehen, gibt es immer etwas zu verkaufen, oder einen Salat, den man für zwei Münzen säen kann.

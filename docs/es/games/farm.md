@@ -16,7 +16,7 @@ Cuando tocas un bancal o un animal, lo que dice (su nombre, el tiempo que falta,
 - **Regar** (toca un bancal con una gota azul, o **Regar todo**) hace que el resto del crecimiento vaya el doble de rápido. Basta una vez por cultivo.
 - Toca un bancal maduro: da **dos** de su cultivo, que van directos al granero. **Recoger todo** lo hace con todos los bancales maduros a la vez y además lleva lo que han producido los animales. El botón se ilumina cuando hay algo listo y dice qué fue al granero, por ejemplo "En el granero: Lechuga ×4, Huevo ×2".
 - **Recoger todo** y **Regar todo** cuestan unas pocas monedas, y el precio aparece en el botón, junto a la moneda. **Recoger todo** cuesta 1 moneda más 1 por bancal y 2 por animal; **Regar todo** cuesta 1 moneda más 1 por bancal (los animales no cuentan). Cuanto más grande la granja, más caro, pero nunca más que un bancal nuevo. Si faltan monedas, el botón descansa y una línea lo explica: tocar los bancales y los animales uno a uno es siempre gratis, así que nada se pierde.
-- **Nuevo bancal** añade un bancal, hasta doce. Antes pregunta, con el dibujo de un bancal creciendo, y solo se puede si ya hay algo sembrado: así siempre hay una cosecha para vender. El bancal nuevo parpadea un momento para que veas dónde quedó.
+- **Nuevo bancal** añade un bancal, hasta doce (hasta dieciocho con las mejoras del huerto). Antes pregunta, con el dibujo de un bancal creciendo, y solo se puede si ya hay algo sembrado: así siempre hay una cosecha para vender. El bancal nuevo parpadea un momento para que veas dónde quedó.
 
 | Cultivo | Tiempo | Semillas | Se vende a (cada) | Estrellas |
 |---|---|---|---|---|
@@ -40,7 +40,7 @@ Compra animales con **Comprar un animal**. Cada uno produce solo y guarda hasta 
 **Cariño.** Toca un bancal sembrado o un animal y responde con un saltito o un meneo, y un corazoncito sube flotando sobre él. Cada animal tiene de **1 a 5 corazones** de cariño ("Cariño: 3 de 5" en su descripción, para lectores de pantalla), y al tocarlo se ven juntos tantos corazones como tenga. Crece cuando lo acaricias (una caricia cuenta una vez cada **2 horas** por animal, así que tocar sin parar no lo llena de golpe) y con el paso de los días. Nunca baja, y no se pierde ni falta nada de ningún modo: es solo para mimar. El toque sigue haciendo lo de siempre (recoger, cosechar, leer la tarjeta). Con las animaciones desactivadas nada se mueve y el corazón se queda quieto un momento. Cada corazón necesita **10** puntos: uno por cada caricia que cuenta y uno por cada día en la granja, así que los cinco corazones llevan días de cuidado. Al tocar un animal, la tarjeta sobre la granja muestra sus corazones de la misma forma.
 
 ## Construir y el molino
-El botón **Construir** (junto a **Nuevo bancal** y **Comprar un animal**) abre una lista de lo que se puede construir, cada cosa con su dibujo, su precio junto a la moneda y cuántas estrellas faltan todavía. Lo que aún no está disponible se ve apagado; toca lo que esté listo para construirlo. El botón desaparece cuando todo está construido.
+El botón **Construir** (junto a **Nuevo bancal** y **Comprar un animal**) abre una lista de lo que se puede construir, cada cosa con su dibujo, su precio junto a la moneda y cuántas estrellas faltan todavía. Lo que aún no está disponible se ve apagado; toca lo que esté listo para construirlo. Después de las construcciones vienen las **mejoras** (ver abajo); cuando todo está construido el botón dice **Mejoras**, y desaparece cuando ya no queda nada.
 
 El **molino** necesita **126 estrellas** y cuesta **120** monedas. Está en el prado del fondo, a la izquierda de la granja, junto al huerto. Sus aspas giran despacio mientras trabaja y se paran cuando descansa (quedan quietas si las animaciones están desactivadas). Una vez construido, el trigo se suma a las semillas y los vecinos también empiezan a pedir harina de maíz y harina de trigo.
 
@@ -59,9 +59,9 @@ Los vecinos piden unas cuantas cosas cada vez y pagan **la mitad más** que el m
 ## El lago y la pesca
 El **lago** necesita **244 estrellas** y cuesta **200** monedas (desde **Construir**). Está en el rincón de hierba a la derecha del corral. El agua brilla suavemente y de vez en cuando pasa un pececito (todo quieto si las animaciones están apagadas).
 
-Toca el lago para abrir la tarjeta de pesca y toca el botón grande **Lanzar la caña**. El flotador descansa en el agua unos segundos. Cuando un pez pica, el flotador se hunde, aparece un círculo brillante a su alrededor, el teléfono vibra suavemente, la tarjeta lo dice (el lector de pantalla lo lee en voz alta) y el botón pasa a ser **¡Tirar!**. Hay tiempo de sobra para tirar: unos 4 segundos, más con un tiempo de espera tranquilo. Si el pez se va, no se pierde nada: basta con lanzar otra vez. El pez pescado aparece con su dibujo y su nombre y va al granero.
+Toca el lago para abrir su menú, con botones grandes: **Pescar**, **Red del lago** (cuando la red está puesta: muestra los peces que esperan y un toque los lleva al granero), **Mejoras del lago** (mientras quede una por comprar) y **Cerrar**. **Pescar** abre la tarjeta de pesca. Una línea arriba dice "Toca la escena para lanzar la caña y recoger", con los cebos y cuándo vuelve el siguiente. Debajo está la escena de cada caña, y la propia escena es el botón: tócala para lanzar. El flotador descansa en el agua unos segundos. Cuando un pez pica, el flotador se hunde, aparece un anillo brillante a su alrededor, el marco de la escena se ilumina y el teléfono vibra suavemente (los lectores de pantalla lo anuncian): toca la escena otra vez para tirar. Hay tiempo de sobra: unos 4 segundos, más con un ritmo más tranquilo. Si el pez se va, no se pierde nada: basta con tocar para lanzar otra vez. El pez pescado salta del agua en la escena y va al granero. Con más cañas (mejoras del lago), las escenas quedan una al lado de otra: dos en una fila, tres con una arriba y dos abajo, cuatro en una cuadrícula de dos por dos; cada una pesca por su cuenta.
 
-El lago tiene **5 cebos** ("Cebos: 3/5"). Cada lanzamiento usa uno, y vuelve uno cada **10 minutos**. Sin cebos, el botón dice cuándo vuelve el siguiente. Cerrar la tarjeta antes de pescar devuelve el cebo. Con el lago construido, los vecinos también piden peces.
+El lago tiene **5 cebos** ("Cebos: 3/5"). Cada lanzamiento usa uno, y vuelve uno cada **30 minutos** (antes con las mejoras del lago; un lago construido en una versión antigua de la app conserva sus 10 minutos). Sin cebos, las escenas descansan, apagadas, y la línea de arriba dice cuándo vuelve el siguiente. Cerrar la tarjeta antes de pescar devuelve el cebo. Con el lago construido, los vecinos también piden peces.
 
 | Pez | Frecuencia | Se vende a |
 |---|---|---|
@@ -70,6 +70,22 @@ El lago tiene **5 cebos** ("Cebos: 3/5"). Cada lanzamiento usa uno, y vuelve uno
 | Tucunaré | más raro | 30 |
 
 La **Red del lago** es un logro: con **330 estrellas** y el lago construido aparece lista en **Construir**, gratis (antes se ve apagada en la lista). Una vez puesta, atrapa sola un pez cada **20 minutos** y guarda hasta **3**, que se ven en un globito sobre el lago. Toca el lago o **Recoger todo** para llevarlos al granero. La caña sigue funcionando como antes.
+
+## Mejoras
+
+Cuando la granja ha crecido, las monedas compran **mejoras**. Están en la lista de **Construir**, después de las construcciones (cuando todo está construido, el botón dice **Mejoras**); las del molino también están al final de la tarjeta del molino, y las del lago y la red en el menú del lago (**Mejoras del lago**). Cada mejora muestra lo que hace ahora y lo que trae el siguiente paso ("Ahora: Un cebo cada 30 min", "Después: Un cebo cada 29 min"), el precio junto a la moneda y, si faltan monedas, cuántas faltan ("Monedas que faltan: 40"); tócala para comprar el siguiente paso. Las mejoras solo cuestan monedas: las estrellas nunca se gastan, pero algunas mejoras solo aparecen cuando la granja tiene suficientes estrellas. Nada se pierde al mejorar: lo que crece, se muele o vuelve sigue su curso.
+
+| Mejora | Dónde | Aparece | Cada paso | Pasos | Primer precio | Último precio |
+|---|---|---|---|---|---|---|
+| Suelo | **Construir** | 56 estrellas | cada bancal maduro da uno más (2 → 6) | 4 | 1500 | 23400 |
+| Huerto | **Construir** | 86 estrellas | sitio para 2 bancales más (12 → 18) | 3 | 3000 | 18800 |
+| Pasto | **Construir** | 56 estrellas | un punto más de cariño por día en la granja | 3 | 1200 | 7500 |
+| Corral | **Construir** | 86 estrellas | sitio para un animal más (6 → 9) | 3 | 4000 | 25000 |
+| Molino | tarjeta del molino, **Construir** | con el molino | muele uno más a la vez (1 → 5) y guarda uno más en la cola | 4 | 5000 | 40000 |
+| Lago | menú del lago, **Construir** | con el lago | cada paso hace que el cebo vuelva unos minutos antes (30 → 5 min) y que la lata guarde unos cuantos más (5 → 30); los pasos 2.º, 5.º y 8.º añaden una caña (hasta 4) | 9 | 5000 | 142500 |
+| Red del lago | menú del lago, **Construir** | con la red | más rápida (20 → 15 → 10 → 5 min) o guarda un pez más (3 → 4), por turnos | 4 | 20000 | 82000 |
+
+Cada paso cuesta un poco más que el anterior. Cada paso del molino también abre un paso de las recetas (recetas con más ingredientes), para las recetas nuevas que aún llegarán.
 
 ## El granero
 Todo lo que cosechas y recoges espera en el granero, con su precio. **Vender 1** o **Vender todo** lo convierte en monedas. Si te quedas sin monedas, siempre hay algo que vender, o una lechuga que sembrar por dos monedas.

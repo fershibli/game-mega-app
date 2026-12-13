@@ -38,6 +38,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -73,6 +74,8 @@ import io.github.fershibli.megagames.ui.art.adaptedTo
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import io.github.fershibli.megagames.R
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.Dialog
 import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.Motion
 import io.github.fershibli.megagames.core.rememberWorldStore
@@ -271,6 +274,8 @@ private fun SceneTab(
     var building by remember { mutableStateOf(false) }
     var milling by remember { mutableStateOf(false) }
     var fishing by remember { mutableStateOf(false) }
+    var lakeMenu by remember { mutableStateOf(false) }
+    var lakeUpgrades by remember { mutableStateOf(false) }
     // The sails turn only while the mill works, and stand still when movement is switched off.
     var sail by remember { mutableIntStateOf(0) }
     val motion = currentMotion
@@ -331,9 +336,11 @@ private fun SceneTab(
     val millWorking = stringResource(R.string.farm_mill_working)
     val builtMill = stringResource(R.string.farm_built_mill)
     val builtLake = stringResource(R.string.farm_built_lake)
-    val builtNet = stringResource(R.string.farm_built_net, FarmRules.NET_MINUTES)
+    val builtNet = stringResource(R.string.farm_built_net, FarmRules.netMinutes(w))
     val lakeName = stringResource(R.string.farm_building_lake)
     val lakeTap = stringResource(R.string.farm_lake_tap)
+    val upgraded = stringResource(R.string.farm_up_bought)
+    val upgradeValues = UpgradeKind.entries.associateWith { stringResource(it.value) }
     val houseLabel = stringResource(R.string.farm_house_button)
     val barnLabel = stringResource(R.string.farm_barn_button)
     val truckLabel = stringResource(R.string.farm_truck_button)
@@ -355,7 +362,7 @@ private fun SceneTab(
     }
 
     /** What an animal says; its affection in words too, unless [withHearts] is false (the card then shows the hearts). */
-    fun penText(i: Int, at: Long, hearts: Int = FarmRules.affection(w.pens[i], at), withHearts: Boolean = true): String {
+    fun penText(i: Int, at: Long, hearts: Int = FarmRules.affection(w, w.pens[i], at), withHearts: Boolean = true): String {
         val pen = w.pens[i]
         val name = animalNames.getValue(pen.kind)
         val n = FarmRules.waiting(pen, at)
@@ -390,13 +397,29 @@ private fun SceneTab(
         return if (ready != null) "$lakeName, ${penReady.format(itemNames.getValue(ready.key), FarmRules.netWaiting(w, at))}" else "$lakeName, $lakeTap"
     }
 
-    /** A tap on the lake takes the net's fish to the barn, and otherwise opens the fishing card. */
+    /** A tap on the lake always opens its menu: fishing, the net (with its fish) and the lake's upgrades. */
     fun tapLake() {
+        time()
+        lakeMenu = true
+    }
+
+    /** Takes the net's fish to the barn and says what came. */
+    fun collectNet() {
         val t = time()
         val ready = FarmRules.netReady(w, t)
-        if (ready.isEmpty()) { fishing = true; return }
+        if (ready.isEmpty()) return
         change { FarmRules.collectNet(it, t) }
         say(inBarn.format(ready.entries.joinToString(", ") { "${itemNames.getValue(it.key)} ×${it.value}" }))
+    }
+
+    /** Buys the next step of [track] and says what it does now ("Upgraded! A bait every 29 min"). */
+    fun buyUpgrade(track: UpgradeTrack) {
+        val step = FarmRules.nextStep(w, track) ?: return
+        val t = time()
+        if (!FarmRules.canUpgrade(w, track)) return
+        change { FarmRules.upgrade(it, track, t) }
+        val after = FarmRules.withStep(w, step)
+        say(upgraded.format(step.changes.joinToString(" · ") { upgradeValues.getValue(it).format(FarmRules.upgradeValue(after, it)) }))
     }
 
     fun tapPlot(i: Int) {
@@ -418,7 +441,7 @@ private fun SceneTab(
         if (FarmRules.waiting(pen, t) > 0) change { FarmRules.collect(it, i, t) }
         // The pat counts once in a while; the hearts show every time, as many as the animal's affection.
         change { FarmRules.pat(it, i, t) }
-        val hearts = FarmRules.affection(FarmRules.pat(w, i, t).pens[i], t)
+        val hearts = FarmRules.affection(w, FarmRules.pat(w, i, t).pens[i], t)
         touched = Touched(false, i, hearts)
         sayWithHearts(penText(i, time(), hearts, withHearts = false), hearts)
     }
@@ -583,13 +606,15 @@ private fun SceneTab(
                     PricedText(stringResource(R.string.farm_water_all_shown, price(waterCost)), stringResource(R.string.farm_water_all_cost, waterCost), st, fg, maxLines = 2, shrink = true, textAlign = TextAlign.Center)
                 }
                 // Third in the first row: with three buttons in the second one, the labels did not fit at the largest text.
-                // It goes away once everything is built; the list says what is still missing for each building.
-                if (FarmRules.toBuild(w).isNotEmpty()) {
-                    BigButton(stringResource(R.string.farm_build), { building = true }, Modifier.testTag("farm-build"), style = ButtonStyle.SECONDARY, compact = true)
+                // It lists what is left to build and the upgrades open to the farm; once everything is built it says
+                // "Upgrades", and it goes away when nothing is left at all.
+                if (FarmRules.toBuild(w).isNotEmpty() || openUpgrades(w).isNotEmpty()) {
+                    val label = if (FarmRules.toBuild(w).isNotEmpty()) R.string.farm_build else R.string.farm_upgrades
+                    BigButton(stringResource(label), { building = true }, Modifier.testTag("farm-build"), style = ButtonStyle.SECONDARY, compact = true)
                 }
             }
             ActionBar {
-                if (w.plots.size < FarmRules.MAX_PLOTS) {
+                if (w.plots.size < FarmRules.maxPlots(w)) {
                     val cost = FarmRules.plotCost(w)
                     // With nothing growing, the button says why a bed can't be bought yet.
                     val shown = stringResource(R.string.farm_buy_plot_shown, price(cost))
@@ -599,7 +624,7 @@ private fun SceneTab(
                         Modifier.testTag("farm-buy-plot"), style = ButtonStyle.SECONDARY, enabled = w.coins >= cost, compact = true,
                     ) { st, fg -> PricedText(shown, spoken, st, fg, maxLines = 2, shrink = true, textAlign = TextAlign.Center) }
                 }
-                BigButton(stringResource(R.string.farm_buy_animal), { buying = true }, Modifier.testTag("farm-buy-animal"), style = ButtonStyle.SECONDARY, enabled = w.pens.size < FarmRules.MAX_PENS, compact = true)
+                BigButton(stringResource(R.string.farm_buy_animal), { buying = true }, Modifier.testTag("farm-buy-animal"), style = ButtonStyle.SECONDARY, enabled = w.pens.size < FarmRules.maxPens(w), compact = true)
             }
         }
     }
@@ -636,12 +661,13 @@ private fun SceneTab(
             change { FarmRules.build(it, b, time()) }
             building = false
             say(when (b) { Building.MILL -> builtMill; Building.LAKE -> builtLake; Building.NET -> builtNet })
-        }) { building = false }
+        }, onUpgrade = { buyUpgrade(it) }) { building = false }
     }
     if (milling && w.mill != null) {
         MillDialog(
             w, now, p,
             onGrind = { r -> change { FarmRules.grind(it, r, time()) } },
+            onUpgrade = { buyUpgrade(it) },
             onCollect = {
                 val t = time()
                 val ready = FarmRules.millReady(w, t)
@@ -650,6 +676,17 @@ private fun SceneTab(
                 if (ready.isNotEmpty()) say(inBarn.format(ready.entries.joinToString(", ") { "${itemNames.getValue(it.key)} ×${it.value}" }))
             },
         ) { milling = false }
+    }
+    if (lakeMenu && w.lake != null) {
+        LakeMenu(
+            w, now, p,
+            onFish = { lakeMenu = false; fishing = true },
+            onNet = { collectNet(); lakeMenu = false },
+            onUpgrades = { lakeMenu = false; lakeUpgrades = true },
+        ) { lakeMenu = false }
+    }
+    if (lakeUpgrades && w.lake != null) {
+        LakeUpgradesDialog(w, p, onUpgrade = { buyUpgrade(it) }) { lakeUpgrades = false }
     }
     if (fishing && w.lake != null) {
         LakeDialog(w, now, p, change) { fishing = false }
@@ -712,14 +749,24 @@ private fun PlotDialog(cost: Int, p: Palette, onBuy: () -> Unit, onCancel: () ->
  * One that needs more stars is shown faded and can't be chosen yet.
  */
 @Composable
-private fun BuildDialog(w: FarmWorld, p: Palette, onBuild: (Building) -> Unit, onClose: () -> Unit) {
+private fun BuildDialog(w: FarmWorld, p: Palette, onBuild: (Building) -> Unit, onUpgrade: (UpgradeTrack) -> Unit, onClose: () -> Unit) {
+    val upgrades = openUpgrades(w)
+    val title = when {
+        upgrades.isEmpty() -> R.string.farm_build_title
+        FarmRules.toBuild(w).isEmpty() -> R.string.farm_upgrades
+        else -> R.string.farm_build_upgrade_title
+    }
     AlertDialog(
         onDismissRequest = onClose,
         containerColor = p.surface,
-        title = { Text(stringResource(R.string.farm_build_title), style = MaterialTheme.typography.headlineSmall, color = p.text) },
+        title = { Text(stringResource(title), style = MaterialTheme.typography.headlineSmall, color = p.text) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()).testTag("farm-build-list"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 FarmRules.toBuild(w).forEach { b -> BuildRow(b, w, p) { onBuild(b) } }
+                if (upgrades.isNotEmpty() && FarmRules.toBuild(w).isNotEmpty()) {
+                    Text(stringResource(R.string.farm_upgrades), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = p.text)
+                }
+                upgrades.forEach { UpgradeRow(it, w, p) { onUpgrade(it) } }
             }
         },
         confirmButton = { BigButton(stringResource(R.string.close), onClose, Modifier.fillMaxWidth(), style = ButtonStyle.SECONDARY) },
@@ -764,6 +811,78 @@ private fun BuildRow(b: Building, w: FarmWorld, p: Palette, onClick: () -> Unit)
     }
 }
 
+/**
+ * The upgrades the farm can see now, in a fixed order: those whose building stands and whose stars
+ * the farm has, while they still have a step to buy.
+ */
+fun openUpgrades(w: FarmWorld): List<UpgradeTrack> = UpgradeTrack.entries.filter { FarmRules.isOpen(w, it) && FarmRules.nextStep(w, it) != null }
+
+/**
+ * One upgrade in a list: its picture, its name and what the next step does ("Now: A bait every
+ * 30 min", "Next: A bait every 29 min"), its price next to the coin, and in words whether it can
+ * be bought ("Coins missing: 40"). The whole row is the button; without the coins it rests and
+ * nothing is charged.
+ */
+@Composable
+fun UpgradeRow(track: UpgradeTrack, w: FarmWorld, p: Palette, onClick: () -> Unit) {
+    val step = FarmRules.nextStep(w, track)
+    val name = stringResource(track.label)
+    val shape = RoundedCornerShape(16.dp)
+    val can = FarmRules.canUpgrade(w, track)
+    // A lake step changes a few things at once: each is named, with its value now and after.
+    val labels = UpgradeKind.entries.associateWith { stringResource(it.label) }
+    val values = UpgradeKind.entries.associateWith { stringResource(it.value) }
+    val after = step?.let { FarmRules.withStep(w, it) }
+    val what = step?.changes?.joinToString(" · ") { labels.getValue(it) }
+    val now = step?.let { st -> stringResource(R.string.farm_up_now, st.changes.joinToString(" · ") { values.getValue(it).format(FarmRules.upgradeValue(w, it)) }) }
+    val next = step?.let { st -> stringResource(R.string.farm_up_next, st.changes.joinToString(" · ") { values.getValue(it).format(FarmRules.upgradeValue(after!!, it)) }) }
+    val status = when {
+        step == null -> stringResource(R.string.farm_up_done)
+        !can -> stringResource(R.string.farm_build_coins, FarmRules.upgradeCoinsMissing(w, track))
+        else -> stringResource(R.string.farm_up_tap)
+    }
+    val priceSpoken = step?.let { stringResource(R.string.farm_build_price, it.cost) }
+    val spoken = listOfNotNull(name, what, now, next, priceSpoken, status).joinToString(" · ")
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .testTag("farm-upgrade-${track.key}")
+            .clip(shape).background(p.surfaceAlt)
+            .border(BorderStroke(if (p.strongOutlines) 2.dp else 1.dp, p.outline), shape)
+            .clickable(enabled = can, role = Role.Button, onClick = onClick)
+            .clearAndSetSemantics {
+                contentDescription = spoken
+                if (can) onClick { onClick(); true }
+            }
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Canvas(Modifier.size(64.dp)) { drawUpgrade(track, p) }
+        Spacer(Modifier.width(12.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(name, style = MaterialTheme.typography.titleLarge, color = p.text, maxLines = 2)
+            if (what != null) Text(what, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = p.text)
+            if (now != null) Text(now, style = MaterialTheme.typography.bodyLarge, color = p.text)
+            if (next != null) Text(next, Modifier.testTag("farm-upgrade-${track.key}-next"), style = MaterialTheme.typography.bodyLarge, color = p.text)
+            if (step != null && priceSpoken != null) PricedText(price(step.cost), priceSpoken, MaterialTheme.typography.titleMedium, p.text, Modifier.testTag("farm-upgrade-${track.key}-price"))
+            Text(status, Modifier.testTag("farm-upgrade-${track.key}-status"), style = MaterialTheme.typography.bodyLarge, color = if (can) p.success else p.text)
+        }
+    }
+}
+
+/** The picture of an upgrade in the list. */
+private fun DrawScope.drawUpgrade(track: UpgradeTrack, p: Palette) {
+    when (track) {
+        UpgradeTrack.SOIL -> drawFitted(FarmSprites.earthworm.adaptedTo(p))
+        UpgradeTrack.BEDS -> drawBedPreview(p, BED_FRAMES - 1)
+        UpgradeTrack.PASTURE -> drawFitted(FarmSprites.grassTuft.adaptedTo(p))
+        UpgradeTrack.PENS -> drawFitted(FarmSprites.animals.getValue(Animal.SHEEP)[0].adaptedTo(p))
+        UpgradeTrack.MILL -> drawFitted(FarmSprites.mill[0])
+        UpgradeTrack.LAKE -> drawFitted(FarmSprites.rod.adaptedTo(p))
+        UpgradeTrack.NET -> drawLakeWithNet()
+    }
+}
+
 /** The picture of a building in the list. */
 private fun DrawScope.drawBuilding(b: Building) {
     when (b) {
@@ -778,7 +897,7 @@ private fun DrawScope.drawBuilding(b: Building) {
  * many the barn has. A recipe that can't be ground says what is missing on its own button.
  */
 @Composable
-private fun MillDialog(w: FarmWorld, now: Long, p: Palette, onGrind: (Recipe) -> Unit, onCollect: () -> Unit, onClose: () -> Unit) {
+private fun MillDialog(w: FarmWorld, now: Long, p: Palette, onGrind: (Recipe) -> Unit, onUpgrade: (UpgradeTrack) -> Unit, onCollect: () -> Unit, onClose: () -> Unit) {
     val itemNames = Item.entries.associateWith { stringResource(it.label) }
     val job = FarmRules.millCurrent(w, now)
     val done = FarmRules.millReady(w, now)
@@ -791,7 +910,7 @@ private fun MillDialog(w: FarmWorld, now: Long, p: Palette, onGrind: (Recipe) ->
         job != null -> stringResource(R.string.farm_mill_working, itemNames.getValue(job.kind.output), left)
         else -> stringResource(R.string.farm_mill_idle)
     }
-    val full = FarmRules.millJobs(w) >= FarmRules.MILL_QUEUE
+    val full = FarmRules.millJobs(w) >= FarmRules.millQueue(w)
     AlertDialog(
         onDismissRequest = onClose,
         containerColor = p.surface,
@@ -808,9 +927,15 @@ private fun MillDialog(w: FarmWorld, now: Long, p: Palette, onGrind: (Recipe) ->
                 }
                 if (done.isNotEmpty()) BigButton(stringResource(R.string.farm_collect_all), onCollect, Modifier.fillMaxWidth().testTag("farm-mill-collect"), compact = true)
                 Text(
-                    stringResource(R.string.farm_mill_queue, FarmRules.millJobs(w), FarmRules.MILL_QUEUE),
+                    stringResource(R.string.farm_mill_queue, FarmRules.millJobs(w), FarmRules.millQueue(w)),
                     Modifier.testTag("farm-mill-queue"), style = MaterialTheme.typography.bodyLarge, color = p.text,
                 )
+                if (FarmRules.millAtOnce(w) > 1) {
+                    Text(
+                        stringResource(R.string.farm_mill_at_once, FarmRules.millGrinding(w, now), FarmRules.millAtOnce(w)),
+                        Modifier.testTag("farm-mill-at-once"), style = MaterialTheme.typography.bodyLarge, color = p.text,
+                    )
+                }
                 Recipe.entries.forEach { r ->
                     val have = w.count(r.input)
                     val missing = FarmRules.missing(w, r)
@@ -844,6 +969,8 @@ private fun MillDialog(w: FarmWorld, now: Long, p: Palette, onGrind: (Recipe) ->
                         BigButton(label, { onGrind(r) }, Modifier.fillMaxWidth().testTag("farm-grind-${r.key}"), style = if (can) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, enabled = can, compact = true)
                     }
                 }
+                // The mill's own upgrade, at the end of its card (it is also in the Build list).
+                if (UpgradeTrack.MILL in openUpgrades(w)) UpgradeRow(UpgradeTrack.MILL, w, p) { onUpgrade(UpgradeTrack.MILL) }
             }
         },
         confirmButton = { BigButton(stringResource(R.string.close), onClose, Modifier.fillMaxWidth().testTag("farm-mill-close"), style = ButtonStyle.SECONDARY) },
@@ -851,10 +978,110 @@ private fun MillDialog(w: FarmWorld, now: Long, p: Palette, onGrind: (Recipe) ->
 }
 
 /**
- * The fishing card: a picture of the rod and the float, what is happening (read out politely to
- * screen readers), the bait tin, the net, and one big button: Cast the rod, then Pull! when a
- * fish bites. A fish that is not pulled in time just swims away; nothing is ever lost, and
- * closing the card before a catch gives the bait back.
+ * What a tap on the lake opens: a short list of big buttons, one per thing the lake does. Fish
+ * (with the baits in the tin), the net with its fish (a tap takes them to the barn; only once the
+ * net is placed) and the lake's upgrades (only while one is left), then Close. It floats in the
+ * middle of the screen, in front of the farm, where a thumb reaches all its buttons (see
+ * [CenteredCard]).
+ */
+@Composable
+private fun LakeMenu(w: FarmWorld, now: Long, p: Palette, onFish: () -> Unit, onNet: () -> Unit, onUpgrades: () -> Unit, onClose: () -> Unit) {
+    val lessMinute = stringResource(R.string.farm_less_minute)
+    val minutesLeft = stringResource(R.string.farm_minutes_left)
+    fun left(ms: Long): String = ((ms + 59_999L) / 60_000L).toInt().let { if (it <= 1) lessMinute else minutesLeft.format(it) }.replace(' ', ' ')
+    val baits = stringResource(R.string.farm_fishing_baits, FarmRules.baits(w, now), FarmRules.baitMax(w))
+    val upgrades = openUpgrades(w).filter { it == UpgradeTrack.LAKE || it == UpgradeTrack.NET }
+    CenteredCard(stringResource(R.string.farm_building_lake), p, onClose) {
+        Column(Modifier.testTag("farm-lake-menu"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            MenuButton(stringResource(R.string.farm_lake_fish), baits, onFish, Modifier.testTag("farm-lake-fish"), primary = true)
+            if (w.lake?.net != null) {
+                val inNet = FarmRules.netWaiting(w, now)
+                val status = if (inNet > 0) stringResource(R.string.farm_net_waiting, inNet) else stringResource(R.string.farm_net_next, left(FarmRules.netRemainingMs(w, now)))
+                // Resting (but in view) while the net is still fishing: it says when the next fish comes.
+                MenuButton(stringResource(R.string.farm_building_net), status, onNet, Modifier.testTag("farm-lake-net"), enabled = inNet > 0)
+            }
+            if (upgrades.isNotEmpty()) MenuButton(stringResource(R.string.farm_lake_upgrades), null, onUpgrades, Modifier.testTag("farm-lake-upgrades"))
+            Spacer(Modifier.height(4.dp))
+            BigButton(stringResource(R.string.close), onClose, Modifier.fillMaxWidth().testTag("farm-lake-close"), style = ButtonStyle.SECONDARY)
+        }
+    }
+}
+
+/**
+ * A small card of buttons that floats in the middle of the screen, in front of the farm: the
+ * dialog takes the whole window and places the card at its centre itself, so it is centred
+ * whatever the window does (and in the screenshots too). A tap outside the card closes it, like
+ * the back button. It scrolls if the text is so large that it does not fit.
+ */
+@Composable
+private fun CenteredCard(title: String, p: Palette, onClose: () -> Unit, content: @Composable () -> Unit) {
+    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Box(
+            // Plain tap detection (not clickable), so the card's buttons keep their own meaning for screen readers.
+            Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { onClose() } },
+            contentAlignment = Alignment.Center,
+        ) {
+            Surface(
+                Modifier.padding(24.dp).widthIn(max = 420.dp).fillMaxWidth()
+                    // Taps on the card itself do not close it.
+                    .pointerInput(Unit) { detectTapGestures { } },
+                shape = RoundedCornerShape(28.dp), color = p.surface, shadowElevation = 8.dp,
+                border = if (p.strongOutlines) BorderStroke(3.dp, p.outline) else null,
+            ) {
+                Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Text(title, style = MaterialTheme.typography.headlineSmall, color = p.text)
+                    content()
+                }
+            }
+        }
+    }
+}
+
+/** A big full-width button with its name and, below it, a line saying how things are (the baits, the fish in the net). */
+@Composable
+private fun MenuButton(title: String, detail: String?, onClick: () -> Unit, modifier: Modifier = Modifier, primary: Boolean = false, enabled: Boolean = true) {
+    BigButton(onClick, modifier.fillMaxWidth(), style = if (primary && enabled) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, enabled = enabled) { st, fg ->
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(title, style = st, color = fg, textAlign = TextAlign.Center)
+            if (detail != null) Text(detail, style = MaterialTheme.typography.bodyLarge, color = fg, textAlign = TextAlign.Center)
+        }
+    }
+}
+
+/** The lake's and the net's upgrades, from the lake's menu (they are also in the Build list). */
+@Composable
+private fun LakeUpgradesDialog(w: FarmWorld, p: Palette, onUpgrade: (UpgradeTrack) -> Unit, onClose: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onClose,
+        containerColor = p.surface,
+        title = { Text(stringResource(R.string.farm_lake_upgrades), style = MaterialTheme.typography.headlineSmall, color = p.text) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()).testTag("farm-lake-upgrade-list"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                val open = openUpgrades(w)
+                for (track in listOf(UpgradeTrack.LAKE, UpgradeTrack.NET)) if (track in open) UpgradeRow(track, w, p) { onUpgrade(track) }
+                if (UpgradeTrack.LAKE !in open && UpgradeTrack.NET !in open) Text(stringResource(R.string.farm_up_done), style = MaterialTheme.typography.titleMedium, color = p.text)
+            }
+        },
+        confirmButton = { BigButton(stringResource(R.string.close), onClose, Modifier.fillMaxWidth().testTag("farm-lake-upgrades-close"), style = ButtonStyle.SECONDARY) },
+    )
+}
+
+/**
+ * One rod while the fishing card is open: its [cast] (null while the rod rests), the fish just
+ * [caught] on it, or whether the last fish [escaped].
+ */
+private data class FishingLine(val cast: Cast? = null, val caught: Fish? = null, val escaped: Boolean = false)
+
+/**
+ * The fishing card, only for fishing. At the top one line says how it works (tap the scene to cast
+ * and to reel in), then the bait tin and when the next bait comes. Below, one scene per rod, and
+ * each scene is its own button: a tap casts the rod, and a tap while the fish bites pulls it in.
+ * One rod is one big scene; two sit side by side; three are one centred on top and two below; four
+ * make a 2 × 2 grid. Each scene shows its state in the picture (the float on the water, the bright
+ * ring of a bite, the fish caught, faded without bait), screen readers hear it ("Rod 2: a fish is
+ * biting, tap to pull", the bite read out politely), and a bite is also felt. A fish not pulled in
+ * time just swims away; nothing is ever lost, and closing the card gives back every bait still in
+ * the water.
  */
 @Composable
 private fun LakeDialog(w: FarmWorld, now: Long, p: Palette, change: ((FarmWorld) -> FarmWorld) -> Unit, onClose: () -> Unit) {
@@ -865,25 +1092,23 @@ private fun LakeDialog(w: FarmWorld, now: Long, p: Palette, change: ((FarmWorld)
     val motion = currentMotion
     // A calmer pace or gentler motion gives more time to pull, never less than the normal time.
     val window = maxOf(1f, pace.factor, motion.duration)
-    var cast by remember { mutableStateOf<Cast?>(null) }
-    var caught by remember { mutableStateOf<Fish?>(null) }
-    var escaped by remember { mutableStateOf(false) }
+    val count = FarmRules.lines(w)
+    // Room for every rod the lake may ever have; only the first [count] are shown.
+    val lines = remember { mutableStateListOf<FishingLine>().apply { repeat(FarmUpgradeValues.MAX_LINES) { add(FishingLine()) } } }
+    val anyCast = lines.any { it.cast != null }
     var at by remember { mutableLongStateOf(clock.now()) }
-    LaunchedEffect(cast) {
+    LaunchedEffect(anyCast) {
         while (true) {
             at = clock.now()
-            delay(if (cast != null) LOOK_MS else TICK_MS)
+            delay(if (anyCast) LOOK_MS else TICK_MS)
         }
     }
     val t = maxOf(at, now)
-    val phase = cast?.let { FarmRules.bobber(it, t, window) }
-    LaunchedEffect(phase) {
-        when (phase) {
-            // The bite is shown, read out and felt: never by sound alone.
-            Bobber.BITE -> haptics.nudge()
-            Bobber.GONE -> { escaped = true; cast = null }
-            else -> Unit
-        }
+    val phases = lines.map { line -> line.cast?.let { FarmRules.bobber(it, t, window) } }
+    LaunchedEffect(phases) {
+        // The bite is shown, read out and felt: never by sound alone.
+        if (Bobber.BITE in phases) haptics.nudge()
+        phases.forEachIndexed { i, phase -> if (phase == Bobber.GONE) lines[i] = FishingLine(escaped = true) }
     }
     var bob by remember { mutableIntStateOf(0) }
     LaunchedEffect(motion) {
@@ -899,25 +1124,98 @@ private fun LakeDialog(w: FarmWorld, now: Long, p: Palette, change: ((FarmWorld)
     // The number keeps its unit on the same line, even at the largest text.
     fun left(ms: Long): String =
         ((ms + 59_999L) / 60_000L).toInt().let { if (it <= 1) lessMinute else minutesLeft.format(it) }.replace(' ', ' ')
-    val view = when {
-        phase == Bobber.WAITING -> FishingView.WAITING
-        phase == Bobber.BITE -> FishingView.BITE
-        caught != null -> FishingView.CAUGHT
-        escaped -> FishingView.GONE
-        else -> FishingView.IDLE
-    }
     val baits = FarmRules.baits(w, t)
-    val status = when (view) {
-        FishingView.IDLE -> if (baits > 0) stringResource(R.string.farm_fishing_idle) else stringResource(R.string.farm_fishing_no_bait, FarmRules.BAIT_MINUTES)
-        FishingView.WAITING -> stringResource(R.string.farm_fishing_waiting)
-        FishingView.BITE -> stringResource(R.string.farm_fishing_bite)
-        FishingView.CAUGHT -> stringResource(R.string.farm_fishing_caught, stringResource(caught!!.item.label))
-        FishingView.GONE -> stringResource(R.string.farm_fishing_gone)
+    fun viewOf(i: Int): FishingView {
+        val line = lines[i]
+        return when {
+            phases[i] == Bobber.WAITING -> FishingView.WAITING
+            phases[i] == Bobber.BITE -> FishingView.BITE
+            line.caught != null -> FishingView.CAUGHT
+            line.escaped -> FishingView.GONE
+            else -> FishingView.IDLE
+        }
     }
+    val nextBaitMs = FarmRules.nextBaitMs(w, t)
+    val nextBait = stringResource(R.string.farm_fishing_next_bait, left(nextBaitMs))
+    val sayIdle = stringResource(R.string.farm_fishing_scene_idle)
+    val sayWaiting = stringResource(R.string.farm_fishing_scene_waiting)
+    val sayBite = stringResource(R.string.farm_fishing_scene_bite)
+    val sayCaught = stringResource(R.string.farm_fishing_scene_caught)
+    val sayGone = stringResource(R.string.farm_fishing_scene_gone)
+    val sayNoBait = stringResource(R.string.farm_fishing_scene_no_bait, left(nextBaitMs))
+    val fishNames = Fish.entries.associateWith { stringResource(it.item.label) }
+    val rodState = stringResource(R.string.farm_fishing_rod_state)
+
+    /** What a tap on scene [i] does now: pull while the fish bites, cast while the rod rests and there is bait, and otherwise nothing. */
+    fun canTap(i: Int): Boolean = phases[i] == Bobber.BITE || phases[i] == null && baits > 0
+    fun tap(i: Int) {
+        val tt = clock.now()
+        when {
+            phases[i] == Bobber.BITE -> {
+                val c = lines[i].cast ?: return
+                var fish: Fish? = null
+                change { cur -> FarmRules.pull(cur, c, tt, window).also { fish = it.second }.first }
+                val got = fish
+                lines[i] = if (got != null) FishingLine(caught = got) else FishingLine(escaped = true)
+            }
+            phases[i] == null && baits > 0 -> {
+                var made: Cast? = null
+                change { cur -> FarmRules.cast(cur, tt, random, pace.factor)?.also { made = it.second }?.first ?: cur }
+                made?.let { lines[i] = FishingLine(cast = it) }
+            }
+            else -> return
+        }
+        at = tt
+    }
+
+    /** What scene [i] says to screen readers: its rod and its state, with what a tap does. */
+    fun spokenOf(i: Int): String {
+        val state = when (viewOf(i)) {
+            FishingView.WAITING -> sayWaiting
+            FishingView.BITE -> sayBite
+            FishingView.CAUGHT -> sayCaught.format(fishNames.getValue(lines[i].caught!!))
+            FishingView.GONE -> if (baits > 0) sayGone else sayNoBait
+            FishingView.IDLE -> if (baits > 0) sayIdle else sayNoBait
+        }
+        return rodState.format(i + 1, state)
+    }
+
+    @Composable
+    fun Scene(i: Int, modifier: Modifier) {
+        val view = viewOf(i)
+        val can = canTap(i)
+        val said = spokenOf(i)
+        val shape = RoundedCornerShape(14.dp)
+        // The frame says what a tap does: bright and thick for a bite, the button colour when it can cast, thin when it waits.
+        val (frame, width) = when {
+            view == FishingView.BITE -> p.highlight to 5.dp
+            can -> p.primary to 3.dp
+            else -> p.outline to if (p.strongOutlines) 2.dp else 1.dp
+        }
+        Box(
+            modifier
+                .testTag("farm-fishing-line-$i")
+                .clip(shape)
+                .border(BorderStroke(width, frame), shape)
+                // Without bait the rod rests: its scene is faded until a bait comes back.
+                .alpha(if (view == FishingView.IDLE && baits == 0 || view == FishingView.GONE && baits == 0) 0.5f else 1f)
+                .clickable(enabled = can, role = Role.Button) { tap(i) }
+                .clearAndSetSemantics {
+                    contentDescription = said
+                    role = Role.Button
+                    liveRegion = LiveRegionMode.Polite
+                    if (can) onClick { tap(i); true }
+                },
+        ) {
+            Canvas(Modifier.fillMaxSize()) { drawFishing(p, view, if (motion == Motion.NONE) 0 else bob + i, lines[i].caught?.item) }
+        }
+    }
+
     val close = {
-        // Closed before anything was caught: the bait goes back to the tin.
-        if (cast != null) change { FarmRules.returnBait(it, clock.now()) }
-        cast = null
+        // Closed before anything was caught: each bait in the water goes back to the tin.
+        val pending = lines.count { it.cast != null }
+        if (pending > 0) change { cur -> (1..pending).fold(cur) { acc, _ -> FarmRules.returnBait(acc, clock.now()) } }
+        lines.indices.forEach { lines[it] = FishingLine() }
         onClose()
     }
     AlertDialog(
@@ -926,67 +1224,35 @@ private fun LakeDialog(w: FarmWorld, now: Long, p: Palette, change: ((FarmWorld)
         title = { Text(stringResource(R.string.farm_fishing_title), style = MaterialTheme.typography.headlineSmall, color = p.text) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()).testTag("farm-fishing-card"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Canvas(Modifier.fillMaxWidth().height(150.dp).testTag("farm-fishing-picture").clearAndSetSemantics { }) {
-                    drawFishing(p, view, if (motion == Motion.NONE) 0 else bob, caught?.item)
-                }
+                Text(stringResource(R.string.farm_fishing_tap_scene), Modifier.testTag("farm-fishing-hint"), style = MaterialTheme.typography.bodyLarge, color = p.text)
                 Text(
-                    status, Modifier.fillMaxWidth().testTag("farm-fishing-status").semantics { liveRegion = LiveRegionMode.Polite },
-                    style = MaterialTheme.typography.titleMedium, color = p.text,
-                )
-                Text(
-                    stringResource(R.string.farm_fishing_baits, baits, FarmRules.BAITS),
+                    stringResource(R.string.farm_fishing_baits, baits, FarmRules.baitMax(w)),
                     Modifier.testTag("farm-fishing-baits"), style = MaterialTheme.typography.titleMedium, color = p.text,
                 )
-                if (w.lake?.net != null) {
-                    val inNet = FarmRules.netWaiting(w, t)
-                    if (inNet > 0) {
-                        Text(stringResource(R.string.farm_net_waiting, inNet), Modifier.testTag("farm-net-status"), style = MaterialTheme.typography.bodyLarge, color = p.text)
-                        BigButton(
-                            stringResource(R.string.farm_collect_all), { val now2 = clock.now(); change { FarmRules.collectNet(it, now2) } },
-                            Modifier.fillMaxWidth().testTag("farm-net-collect"), style = ButtonStyle.SECONDARY, compact = true,
-                        )
-                    } else {
-                        Text(stringResource(R.string.farm_net_next, left(FarmRules.netRemainingMs(w, t))), Modifier.testTag("farm-net-status"), style = MaterialTheme.typography.bodyLarge, color = p.text)
+                if (nextBaitMs > 0) Text(nextBait, Modifier.testTag("farm-fishing-next-bait"), style = MaterialTheme.typography.bodyLarge, color = p.text)
+                val gap = 8.dp
+                when (count) {
+                    1 -> Scene(0, Modifier.fillMaxWidth().height(170.dp))
+                    else -> {
+                        // Rows of two; with three, the first rod has a row of its own, centred, at the same size.
+                        val rows = if (count == 3) listOf(listOf(0), listOf(1, 2)) else (0 until count).chunked(2)
+                        BoxWithConstraints(Modifier.fillMaxWidth()) {
+                            // Every scene is half the width, so a lone one in its row is centred at the same size.
+                            val side = (maxWidth - gap) / 2
+                            Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+                                rows.forEach { row ->
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally)) {
+                                        row.forEach { i -> Scene(i, Modifier.width(side).aspectRatio(1.25f)) }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
         },
         confirmButton = {
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                val tag = Modifier.fillMaxWidth().testTag("farm-fishing-button")
-                when {
-                    phase == Bobber.BITE -> BigButton(stringResource(R.string.farm_fishing_pull), {
-                        val c = cast
-                        if (c != null) {
-                            val tt = clock.now()
-                            val fish = FarmRules.pull(w, c, tt, window).second
-                            if (fish != null) {
-                                change { FarmRules.pull(it, c, tt, window).first }
-                                caught = fish
-                            } else {
-                                escaped = true
-                            }
-                            cast = null
-                            at = tt
-                        }
-                    }, tag)
-                    phase == Bobber.WAITING -> BigButton(stringResource(R.string.farm_fishing_wait), {}, tag, style = ButtonStyle.SECONDARY, enabled = false)
-                    baits > 0 -> BigButton(stringResource(R.string.farm_fishing_cast), {
-                        val tt = clock.now()
-                        val next = FarmRules.cast(w, tt, random, pace.factor)
-                        if (next != null) {
-                            change { next.first }
-                            cast = next.second
-                            caught = null
-                            escaped = false
-                            at = tt
-                        }
-                    }, tag)
-                    // No bait: the button stays in view and says when the next one comes back.
-                    else -> BigButton(stringResource(R.string.farm_fishing_next_bait, left(FarmRules.nextBaitMs(w, t))), {}, tag, style = ButtonStyle.SECONDARY, enabled = false)
-                }
-                BigButton(stringResource(R.string.close), close, Modifier.fillMaxWidth().testTag("farm-fishing-close"), style = ButtonStyle.SECONDARY)
-            }
+            BigButton(stringResource(R.string.close), close, Modifier.fillMaxWidth().testTag("farm-fishing-close"), style = ButtonStyle.SECONDARY)
         },
     )
 }

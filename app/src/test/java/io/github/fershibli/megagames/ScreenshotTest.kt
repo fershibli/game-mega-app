@@ -449,22 +449,22 @@ class ScreenshotTest {
     @Test fun farmFishingPt() {
         // The line in the water, waiting for a bite.
         fishingShot("game_farm_fishing_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
-        rule.onNodeWithTag("farm-fishing-button").performClick()
+        rule.onNodeWithTag("farm-fishing-line-0").performClick()
         rule.waitForIdle()
         save("game_farm_fishing_pt")
     }
     @Test fun farmFishingBitePt() {
-        // A fish bites: the float dips with a ring round it, and the button says Puxar!.
+        // A fish bites: the float dips with a bright ring round it, and the scene's frame lights up (a tap pulls).
         fishingShot("game_farm_fishing_bite_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
-        rule.onNodeWithTag("farm-fishing-button").performClick()
+        rule.onNodeWithTag("farm-fishing-line-0").performClick()
         waitForTheBite()
         save("game_farm_fishing_bite_pt")
     }
     @Test fun farmFishCaughtPt() {
         fishingShot("game_farm_fish_caught_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
-        rule.onNodeWithTag("farm-fishing-button").performClick()
+        rule.onNodeWithTag("farm-fishing-line-0").performClick()
         waitForTheBite()
-        rule.onNodeWithTag("farm-fishing-button").performClick()
+        rule.onNodeWithTag("farm-fishing-line-0").performClick()
         rule.waitForIdle()
         save("game_farm_fish_caught_pt")
     }
@@ -498,18 +498,20 @@ class ScreenshotTest {
         rule.waitForIdle()
         rule.onNodeWithTag("farm-lake").performClick()
         rule.waitForIdle()
+        rule.onNodeWithTag("farm-lake-fish").performClick()
+        rule.waitForIdle()
         rule.onNodeWithTag("farm-fishing-card").assertExists()
     }
 
     /** Moves the farm's clock until a fish bites. */
     private fun waitForTheBite() {
         repeat(40) {
-            if (rule.onAllNodes(androidx.compose.ui.test.hasText("Puxar!")).fetchSemanticsNodes().isNotEmpty()) return
+            if (rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("o peixe mordeu", substring = true)).fetchSemanticsNodes().isNotEmpty()) return
             farmClock.time += 500
             rule.mainClock.advanceTimeBy(300)
             rule.waitForIdle()
         }
-        rule.onNodeWithText("Puxar!").assertExists()
+        rule.onNode(androidx.compose.ui.test.hasContentDescription("o peixe mordeu", substring = true)).assertExists()
     }
 
     /** A lake with three baits and a net with two fish waiting. */
@@ -1036,4 +1038,138 @@ class ScreenshotTest {
 
     /** A game played by taps: one finger moves the board, so the hand has one finger and the text says so. */
     @Test fun zoomHintOneFingerPt() = zoomHintShot("zoom_hint_one_finger_pt", GameId.KAKURO, zoomedPt)
+
+    /** A farm with its upgrades (backlog item 26), every building and some upgrades bought, written straight to the store. */
+    private fun seedUpgradedFarm(coins: Int, upgrades: io.github.fershibli.megagames.games.farm.FarmUpgrades, full: Boolean = false) {
+        val now = farmClock.time
+        val m = 60_000L
+        val crops = listOf("pumpkin", "strawberry", "tomato", "corn", "carrot", "wheat", "lettuce")
+        val beds = if (full) io.github.fershibli.megagames.games.farm.FarmRules.MAX_PLOTS + 6 else 12
+        val plots = List(beds) { i -> io.github.fershibli.megagames.games.farm.Plot(crops[i % crops.size], now - (i * 13 % 120) * m, if (i % 3 == 0) now - m else null) }
+        val kinds = listOf("chicken", "cow", "sheep")
+        val animals = if (full) 9 else 6
+        val pens = List(animals) { i -> io.github.fershibli.megagames.games.farm.Pen(kinds[i % 3], now - (i * 17 % 70) * m, adopted = now - 6 * 24 * 60 * m, pats = 20 + i) }
+        val jobs = List(if (full) 4 else 2) { i -> io.github.fershibli.megagames.games.farm.MillJob(if (i % 2 == 0) "cornmeal" else "flour", now - (2 + i) * m) }
+        val world = io.github.fershibli.megagames.games.farm.FarmRules.fillOrders(
+            io.github.fershibli.megagames.games.farm.FarmWorld(
+                coins = coins, stars = io.github.fershibli.megagames.games.farm.Building.NET.stars + 12, plots = plots, pens = pens,
+                barn = mapOf("egg" to 6, "corn" to 8, "wheat" to 6), orderSerial = 30,
+                mill = io.github.fershibli.megagames.games.farm.Mill(jobs),
+                lake = io.github.fershibli.megagames.games.farm.Lake(9, now - 3 * m, net = now - 50 * m),
+                version = io.github.fershibli.megagames.games.farm.FarmRules.SAVE_VERSION, upgrades = upgrades,
+            ),
+        )
+        WorldStore(RuntimeEnvironment.getApplication()).run {
+            save(io.github.fershibli.megagames.games.farm.FARM_WORLD_KEY, io.github.fershibli.megagames.games.farm.FarmWorld.serializer(), world)
+            flush()
+        }
+    }
+
+    /** The farm on the test clock and a fixed luck. */
+    private fun farmOnClock(settings: Settings) {
+        rule.setContent {
+            androidx.compose.runtime.CompositionLocalProvider(
+                io.github.fershibli.megagames.games.farm.LocalFarmClock provides farmClock,
+                io.github.fershibli.megagames.games.farm.LocalFarmRandom provides kotlin.random.Random(4),
+            ) {
+                MegaGamesTheme(settings) {
+                    Column(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
+                        TopBar(stringResource(GameId.FARM.title), {})
+                        Box(Modifier.weight(1f)) { GameContent(GameId.FARM, GameHost(GameId.FARM, Difficulty.EASY, null, null) {}) }
+                    }
+                }
+            }
+        }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("farm-plot-0").fetchSemanticsNodes().isNotEmpty() }
+        rule.waitForIdle()
+    }
+
+    /** Some upgrades bought along the way: the soil once, the mill twice, the lake's first step, the pasture once. */
+    private val someUpgrades = io.github.fershibli.megagames.games.farm.FarmUpgrades(soil = 1, mill = 2, baitSpeed = 4, baitTin = 2, pasture = 1)
+
+    /** The upgrade list (the button says "Melhorias" once everything is built): what each one does now and next, its price and whether the coins cover it. */
+    private fun upgradesShot(name: String, settings: Settings) {
+        seedUpgradedFarm(coins = 1_250, upgrades = someUpgrades)
+        farmOnClock(settings)
+        rule.onNodeWithTag("farm-build").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-upgrade-soil").assertExists()
+        save(name)
+    }
+    @Test fun farmUpgradesPt() = upgradesShot("game_farm_upgrades_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun farmUpgradesDarkPt() = upgradesShot("game_farm_upgrades_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    /** At the largest text, everything built: the third button of the first row now says Melhorias and still fits. */
+    @Test fun farmUpgradesBigTextPt() {
+        seedUpgradedFarm(coins = 1_250, upgrades = someUpgrades)
+        farmOnClock(Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+        rule.onNodeWithTag("farm-build").assertExists()
+        save("game_farm_upgrades_big_text_pt")
+    }
+
+    /** The mill's card with its own upgrade at the end, grinding two at once. */
+    @Test fun farmMillUpgradePt() {
+        seedUpgradedFarm(coins = 1_250, upgrades = someUpgrades.copy(mill = 1))
+        farmOnClock(Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+        rule.onNodeWithTag("farm-mill").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-upgrade-mill").performScrollTo()
+        rule.waitForIdle()
+        save("game_farm_mill_upgrade_pt")
+    }
+
+    /** A farm with every upgrade: eighteen beds, nine animals, the mill grinding four at once and fish in the net. */
+    @Test fun farmUpgradedPt() {
+        seedUpgradedFarm(
+            coins = 4_850, full = true,
+            upgrades = io.github.fershibli.megagames.games.farm.FarmUpgrades(mill = 4, soil = 4, beds = 3, pasture = 3, pens = 3, baitSpeed = 25, baitTin = 25, lines = 3, netSpeed = 3, netSize = 1),
+        )
+        farmOnClock(Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+        rule.onNodeWithTag("farm-plot-17").assertExists()
+        rule.onNodeWithTag("farm-pen-8").assertExists()
+        save("game_farm_upgraded_pt")
+    }
+
+    /** Several rods: each scene is its own button; the second rod waits for a bite. Two side by side, three as one on top and two below, four in a 2 × 2 grid. */
+    private fun rodsShot(name: String, settings: Settings, upgrades: io.github.fershibli.megagames.games.farm.FarmUpgrades) {
+        seedUpgradedFarm(coins = 400, upgrades = upgrades)
+        farmOnClock(settings)
+        rule.onNodeWithTag("farm-lake").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-lake-fish").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-fishing-line-1").performClick()
+        rule.waitForIdle()
+        save(name)
+    }
+    private val twoRods = io.github.fershibli.megagames.games.farm.FarmUpgrades(baitSpeed = 8, baitTin = 5, lines = 1)
+    private val threeRods = io.github.fershibli.megagames.games.farm.FarmUpgrades(baitSpeed = 17, baitTin = 14, lines = 2)
+    private val fourRods = io.github.fershibli.megagames.games.farm.FarmUpgrades(baitSpeed = 23, baitTin = 23, lines = 3)
+    @Test fun farmFishingTwoRodsPt() = rodsShot("game_farm_fishing_rods2_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), twoRods)
+    @Test fun farmFishingThreeRodsPt() = rodsShot("game_farm_fishing_rods3_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), threeRods)
+    @Test fun farmFishingFourRodsPt() = rodsShot("game_farm_fishing_rods_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), fourRods)
+    @Test fun farmFishingFourRodsDarkPt() = rodsShot("game_farm_fishing_rods_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), fourRods)
+
+    /** What a tap on the lake opens: Fish (with the baits), the net with its fish, the lake's upgrades and Close. */
+    private fun lakeMenuShot(name: String, settings: Settings) {
+        seedUpgradedFarm(coins = 1_250, upgrades = someUpgrades)
+        farmOnClock(settings)
+        rule.onNodeWithTag("farm-lake").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-lake-menu").assertExists()
+        save(name)
+    }
+    @Test fun farmLakeMenuPt() = lakeMenuShot("game_farm_lake_menu_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun farmLakeMenuDarkPt() = lakeMenuShot("game_farm_lake_menu_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+
+    /** The lake's upgrades from its menu: the lake's 2nd step (faster bait, more baits and a second rod) and the net's. */
+    @Test fun farmLakeUpgradesPt() {
+        seedUpgradedFarm(coins = 1_250, upgrades = someUpgrades)
+        farmOnClock(Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+        rule.onNodeWithTag("farm-lake").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-lake-upgrades").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-upgrade-lake").assertExists()
+        save("game_farm_lake_upgrades_pt")
+    }
 }
