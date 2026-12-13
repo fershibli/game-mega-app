@@ -598,6 +598,7 @@ class ScreenshotTest {
         lake: io.github.fershibli.megagames.games.farm.Lake? = null,
         pats: Int = 0,
         version: Int = io.github.fershibli.megagames.games.farm.FarmRules.SAVE_VERSION,
+        upgrades: io.github.fershibli.megagames.games.farm.FarmUpgrades = io.github.fershibli.megagames.games.farm.FarmUpgrades(),
         /** The animals (by index) whose meal ran out half an hour ago; the others are fed for hours. */
         hungry: Set<Int> = emptySet(),
         millLevel: Int = 0,
@@ -637,13 +638,36 @@ class ScreenshotTest {
         val world = io.github.fershibli.megagames.games.farm.FarmRules.fillOrders(
             io.github.fershibli.megagames.games.farm.FarmWorld(
                 coins = coins, stars = stars, plots = if (full) first + more else first, pens = fond, barn = barn, orderSerial = 11, mill = mill, lake = lake, version = version,
-                upgrades = io.github.fershibli.megagames.games.farm.FarmUpgrades(mill = millLevel), discovered = discovered,
+                upgrades = if (millLevel > 0) upgrades.copy(mill = millLevel) else upgrades, discovered = discovered,
             ),
         )
         WorldStore(RuntimeEnvironment.getApplication()).run {
             save(io.github.fershibli.megagames.games.farm.FARM_WORLD_KEY, io.github.fershibli.megagames.games.farm.FarmWorld.serializer(), world)
             flush()
         }
+    }
+    /** Every upgrade bought up to the look level [tier]: the farm as it looks when all its buildings have grown that far. */
+    private fun upgradesAt(tier: Int): io.github.fershibli.megagames.games.farm.FarmUpgrades =
+        io.github.fershibli.megagames.games.farm.UpgradeTrack.entries.fold(io.github.fershibli.megagames.games.farm.FarmUpgrades()) { u, t ->
+            t.steps.take((0..t.steps.size).first { it * io.github.fershibli.megagames.games.farm.FarmUpgradeValues.TIERS / t.steps.size >= tier }).fold(u) { acc, step -> acc.with(step) }
+        }
+
+    /** The buildings grow with the upgrades (item 27): a farm at the first level of every upgrade, and one with everything bought, light and dark. */
+    @Test fun farmLookLowPt() {
+        seedFarm(full = true, stars = 16, mill = workingMill(), lake = lakeWithNet(), upgrades = upgradesAt(1))
+        gameShot("game_farm_look_low_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    }
+    @Test fun farmLookLowDarkPt() {
+        seedFarm(full = true, stars = 16, mill = workingMill(), lake = lakeWithNet(), upgrades = upgradesAt(1))
+        gameShot("game_farm_look_low_dark_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    }
+    @Test fun farmLookMaxPt() {
+        seedFarm(full = true, stars = 16, mill = workingMill(), lake = lakeWithNet(), upgrades = upgradesAt(io.github.fershibli.megagames.games.farm.FarmUpgradeValues.TIERS))
+        gameShot("game_farm_look_max_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    }
+    @Test fun farmLookMaxDarkPt() {
+        seedFarm(full = true, stars = 16, mill = workingMill(), lake = lakeWithNet(), upgrades = upgradesAt(io.github.fershibli.megagames.games.farm.FarmUpgradeValues.TIERS))
+        gameShot("game_farm_look_max_dark_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
     }
     @Test fun pinball() = pinballShot("game_pinball", Settings())
     @Test fun pinballPt() = pinballShot("game_pinball_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))

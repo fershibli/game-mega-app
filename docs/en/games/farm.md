@@ -6,7 +6,7 @@ A small farm that lives on your phone. Sow, water and harvest, look after hens, 
 
 Four buttons at the top open the **Farm**, the **Orders**, the **Barn** and the **Awards**. With a larger text size they sit in two rows of two, so the words stay big. Above them, a gold **coin** and a **star** show how many coins and stars you have. The farm is one picture: the field of beds, the paddock with the animals, the house and the barn. Pinch to see it bigger, and the round button brings it back. When zoomed in, drag with one finger to move around.
 
-On the farm itself, the buildings are buttons too: tap the **house** to open the **Awards**, the **barn** to open the **Barn**, and the **pickup truck** parked between the house and the barn to open the **Orders**. The tabs stay for anyone who prefers them. Each building is at least as big as a button to touch, and when you drag the zoomed-in farm with one finger, nothing opens by accident.
+On the farm itself, the buildings are buttons too: tap the **house** to open the **Awards**, the **barn** to open the **Barn**, and the **truck** parked between the house and the barn to open the **Orders**. The tabs stay for anyone who prefers them. Each building is at least as big as a button to touch, and when you drag the zoomed-in farm with one finger, nothing opens by accident.
 
 When you tap a bed or an animal, what it says (its name, the time left, "Harvested!") appears on a small card over the top of the farm. It goes away by itself after a few seconds, or when you tap it, and it never moves the buttons.
 
@@ -101,6 +101,8 @@ Once the farm has grown, coins buy **upgrades**. They are listed under the build
 | Lake net | lake menu, **Build** | with the net | faster (20 → 15 → 10 → 5 min) or keeps one more fish (3 → 4), taking turns | 4 | 20000 | 82000 |
 
 Each step costs a little more than the one before. Each mill step also opens a recipe step: recipes with one more different ingredient (the feed takes two, the secret recipes up to five).
+
+**The buildings grow with the upgrades.** Every upgrade also changes how the farm looks, and nothing moves or gets in the way: each building stays where it was and only grows taller. The **mill** turns from a stone windmill into a white mill with metal sails, then a brick mill with a silo, and finally a modern one with bands of glass and two silos. The **barn** follows the soil and the field: first it grows, then it is repainted bright red with white trim, then it gets a metal roof with a ventilation tower, and last it gets more gates. The **house** follows the pasture and the paddock: it gets shutters and a porch roof, a second floor, a colonial front with columns, and finally a grand colonial house with a cupola. The **truck** at the orders follows the upgrades that reached the same level (the lowest of them all): an old cart, a pickup of the seventies, a modern pickup, then two and finally three road trucks. The **lake** gets an old wooden pier, then a modern pier with a railing and a lamp, then becomes bigger and more geometric with straight sides, and finally has a small fishing boat; the lake net is a separate upgrade and stays in the water.
 
 ## The barn
 Everything you harvest and collect waits in the barn, with its price. **Sell 1** or **Sell all** turns it into coins. If you ever run out of coins, there is always something to sell, or a lettuce to sow for two coins.

@@ -1,0 +1,318 @@
+package io.github.fershibli.megagames.games
+
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import io.github.fershibli.megagames.games.farm.FarmBuildingArt
+import io.github.fershibli.megagames.games.farm.FarmLook
+import io.github.fershibli.megagames.games.farm.FarmMap
+import io.github.fershibli.megagames.games.farm.FarmRules
+import io.github.fershibli.megagames.games.farm.FarmSprites
+import io.github.fershibli.megagames.games.farm.FarmUpgradeValues
+import io.github.fershibli.megagames.games.farm.FarmUpgrades
+import io.github.fershibli.megagames.games.farm.FarmWorld
+import io.github.fershibli.megagames.games.farm.UpgradeTrack
+import io.github.fershibli.megagames.games.farm.farmPixel
+import io.github.fershibli.megagames.ui.art.PixelArt
+import io.github.fershibli.megagames.ui.art.IsoGrid
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import kotlin.math.floor
+
+/**
+ * The look of the buildings (backlog item 27): which picture each one shows for the levels of the
+ * upgrades, and that every picture of every level stands where the first one stood without
+ * touching more than the first one touched.
+ */
+class FarmLookTest {
+    private val top = FarmUpgradeValues.TIERS
+
+    /** A farm that bought [steps] steps of each upgrade (what is not named is at its start). */
+    private fun world(vararg steps: Pair<UpgradeTrack, Int>): FarmWorld {
+        val ups = steps.fold(FarmUpgrades()) { u, (track, n) -> track.steps.take(n).fold(u) { acc, s -> acc.with(s) } }
+        return FarmWorld(upgrades = ups)
+    }
+
+    /** A farm with every upgrade of [track]s done up to the look level [tier] (the lowest number of steps that gets there). */
+    private fun at(tier: Int, vararg tracks: UpgradeTrack): FarmWorld =
+        world(*tracks.map { t -> t to (0..t.steps.size).first { it * top / t.steps.size >= tier } }.toTypedArray())
+
+    @Test
+    fun theLookOfEachBuildingIsAFunctionOfTheLevelsOfItsUpgrades() {
+        // A new farm looks like the old one.
+        val fresh = FarmRules.newFarm()
+        listOf(FarmLook.mill(fresh), FarmLook.barn(fresh), FarmLook.house(fresh), FarmLook.truck(fresh), FarmLook.lake(fresh)).forEach { assertEquals(0, it) }
+        // The mill and the lake follow their own upgrade (step by step, so every level they have shows up); the net does not touch the lake.
+        for (track in listOf(UpgradeTrack.MILL, UpgradeTrack.LAKE)) {
+            val seen = (0..track.steps.size).map { n ->
+                val w = world(track to n)
+                val tier = FarmRules.tier(w, track)
+                assertEquals(tier, if (track == UpgradeTrack.MILL) FarmLook.mill(w) else FarmLook.lake(w))
+                tier
+            }
+            assertEquals((0..top).toList(), seen.distinct())
+            assertEquals(seen.sorted(), seen)
+        }
+        for (t in 0..top) {
+            assertEquals(0, FarmLook.lake(at(t, UpgradeTrack.NET)))
+            assertEquals(0, FarmLook.mill(at(t, UpgradeTrack.LAKE, UpgradeTrack.SOIL)))
+        }
+        // The barn follows the soil and the field, the house the pasture and the paddock: either one moves them, both finish them.
+        for ((barn, house) in listOf(UpgradeTrack.SOIL to UpgradeTrack.PASTURE, UpgradeTrack.BEDS to UpgradeTrack.PENS)) {
+            for (n in 1..barn.steps.size) {
+                assertTrue(FarmLook.barn(world(barn to n)) in 1..FarmRules.tier(world(barn to n), barn))
+                assertEquals(0, FarmLook.house(world(barn to n)))
+            }
+            for (n in 1..house.steps.size) {
+                assertTrue(FarmLook.house(world(house to n)) in 1..FarmRules.tier(world(house to n), house))
+                assertEquals(0, FarmLook.barn(world(house to n)))
+            }
+        }
+        val soilAndBeds = at(top, UpgradeTrack.SOIL, UpgradeTrack.BEDS)
+        val pastureAndPens = at(top, UpgradeTrack.PASTURE, UpgradeTrack.PENS)
+        assertEquals(top, FarmLook.barn(soilAndBeds))
+        assertEquals(top, FarmLook.house(pastureAndPens))
+        assertEquals(top / 2, FarmLook.barn(at(top, UpgradeTrack.SOIL)))
+        assertEquals(top / 2, FarmLook.house(at(top, UpgradeTrack.PENS)))
+        // The first purchase already shows.
+        assertEquals(1, FarmLook.barn(world(UpgradeTrack.SOIL to 1)))
+        assertEquals(1, FarmLook.house(world(UpgradeTrack.PASTURE to 1)))
+        // The truck needs every upgrade at the same level: it is the lowest of them all.
+        val allButNet = UpgradeTrack.entries.filter { it != UpgradeTrack.NET }.toTypedArray()
+        assertEquals(0, FarmLook.truck(at(top, *allButNet)))
+        for (t in 0..top) {
+            val all = at(t, *UpgradeTrack.entries.toTypedArray())
+            assertEquals(t, FarmLook.truck(all))
+            assertEquals(FarmRules.farmTier(all), FarmLook.truck(all))
+        }
+        val everything = at(top, *UpgradeTrack.entries.toTypedArray())
+        listOf(FarmLook.mill(everything), FarmLook.barn(everything), FarmLook.house(everything), FarmLook.truck(everything), FarmLook.lake(everything)).forEach { assertEquals(top, it) }
+        // A level out of range never breaks the lookup.
+        assertEquals(top, FarmLook.clamp(99))
+        assertEquals(0, FarmLook.clamp(-3))
+    }
+
+    /** What a picture is made of, to tell two pictures apart. */
+    private fun content(art: PixelArt): List<List<Any>> {
+        val out = ArrayList<List<Any>>()
+        art.forEachRun { x, y, len, color -> out += listOf(x, y, len, color) }
+        return out
+    }
+
+    @Test
+    fun everyBuildingHasFivePicturesThatDifferAtEveryLevelAndKeepTheirWidth() {
+        assertEquals(FarmLook.PICTURES, top + 1)
+        val sets = mapOf(
+            "house" to FarmBuildingArt.houses, "barn" to FarmBuildingArt.barns, "truck" to FarmBuildingArt.trucks,
+            "mill" to FarmBuildingArt.mills.map { it[0] }, "lake" to FarmBuildingArt.lakes.map { l -> l.pond },
+        )
+        for ((name, arts) in sets) {
+            assertEquals(name, FarmLook.PICTURES, arts.size)
+            // Each level looks different from the one before (the lake's first two levels differ by the pier, which is not the pond).
+            if (name != "lake") for (i in 1 until arts.size) assertNotEquals("$name $i", content(arts[i - 1]), content(arts[i]))
+        }
+        // The same footprint: the width never changes, and taller is only upward.
+        for (arts in listOf(FarmBuildingArt.houses, FarmBuildingArt.barns, FarmBuildingArt.mills.map { it[0] })) {
+            assertEquals(1, arts.map { it.width }.toSet().size)
+            assertTrue(arts.zipWithNext().all { (a, b) -> b.height >= a.height })
+        }
+        assertEquals(22, FarmBuildingArt.houses[0].width)
+        assertEquals(24, FarmBuildingArt.barns[0].width)
+        // The truck fits one tile (a tile is 14 squares wide), whatever the level.
+        assertTrue(FarmBuildingArt.trucks.all { it.width <= 10 })
+        // The lake: the oval for three levels, then the bigger geometric one; it never gets smaller.
+        val lakes = FarmBuildingArt.lakes
+        assertTrue(lakes.zipWithNext().all { (a, b) -> b.pond.width >= a.pond.width && b.pond.height >= a.pond.height })
+        assertTrue(lakes[3].pond.width > lakes[0].pond.width && lakes[3].pond.height > lakes[0].pond.height)
+        assertEquals(FarmSprites.pond, lakes[0].pond)
+        // The pier comes first, the boat last.
+        assertEquals(listOf(false, true, true, true, true), lakes.map { it.pier != null })
+        assertEquals(listOf(false, false, false, false, true), lakes.map { it.boat != null })
+        // The mill turns its sails at every level, in pictures of the same size.
+        for (frames in FarmBuildingArt.mills) {
+            assertTrue(frames.size >= 2)
+            assertEquals(1, frames.map { it.width to it.height }.toSet().size)
+            assertTrue(frames.map { content(it) }.toSet().size >= 2)
+        }
+        // The first pictures are the ones the farm always had.
+        assertEquals(FarmSprites.house, FarmBuildingArt.houses[0])
+        assertEquals(FarmSprites.barn, FarmBuildingArt.barns[0])
+        assertEquals(FarmSprites.mill, FarmBuildingArt.mills[0])
+    }
+
+    // Positions.
+
+    /** Every opaque square of [art] standing at [foot] as the scene draws it, as rectangles. */
+    private fun squares(art: PixelArt, foot: Offset, px: Float, dy: Float = 0f): List<Rect> {
+        val left = floor(foot.x - art.width * px / 2)
+        val top = floor(foot.y - art.height * px)
+        return squaresAt(art, left, top + dy, px)
+    }
+
+    private fun squaresAt(art: PixelArt, left: Float, top: Float, px: Float): List<Rect> {
+        val out = ArrayList<Rect>()
+        art.forEachRun { x, y, len, _ -> out += Rect(left + x * px, top + y * px, left + (x + len) * px, top + (y + 1) * px) }
+        return out
+    }
+
+    private fun List<Rect>.touches(other: List<Rect>) = any { a -> other.any { b -> a.overlaps(b) } }
+    private fun List<Rect>.count(other: List<Rect>) = count { a -> other.any { b -> a.overlaps(b) } }
+
+    /** A thing on the scene, for the overlap checks: its squares and how near the front it is drawn. */
+    private class Piece(val name: String, val depth: Float, val squares: List<Rect>)
+
+    private val sizes = listOf(800f to 1200f, 400f to 700f)
+    private val farms = listOf(
+        FarmRules.START_PLOTS to 0,
+        FarmRules.START_PLOTS to 3,
+        FarmRules.MAX_PLOTS to FarmRules.MAX_PENS,
+    )
+
+    /** The levels to try: all five equal, each building alone at its top level, and a mix. */
+    private val combos: List<List<Int>> = (0..top).map { t -> List(5) { t } } +
+        (0 until 5).map { k -> List(5) { if (it == k) top else 0 } } +
+        listOf(listOf(1, 2, 3, 4, 0), listOf(4, 3, 2, 1, 0), listOf(2, 4, 1, 3, 4), listOf(3, 1, 4, 2, 1))
+
+    private fun buildings(grid: IsoGrid, columns: Int, px: Float, levels: List<Int>): List<Piece> {
+        val (house, barn, truck, mill, lake) = levels
+        val out = ArrayList<Piece>()
+        out += Piece("house", 1f, squares(FarmBuildingArt.houses[house], FarmMap.houseFoot(grid), px))
+        out += Piece("barn", 4f, squares(FarmBuildingArt.barns[barn], FarmMap.barnFoot(grid), px))
+        out += Piece("truck", FarmMap.TRUCK_COL + FarmMap.TRUCK_ROW + 0.1f, squares(FarmBuildingArt.trucks[truck], FarmMap.truckFoot(grid), px))
+        // The sails turn: every turn counts.
+        out += Piece("mill", FarmMap.MILL_COL + FarmMap.MILL_ROW + 0.2f, FarmBuildingArt.mills[mill].flatMap { squares(it, FarmMap.millFoot(grid) + Offset(0f, px), px) })
+        val look = FarmBuildingArt.lakes[lake]
+        val center = FarmMap.lakeCenter(grid, columns)
+        val left = floor(center.x - FarmSprites.pond.width * px / 2)
+        val topLeft = floor(center.y - FarmSprites.pond.height * px / 2)
+        val water = squaresAt(look.pond, left, topLeft, px) +
+            (look.pier?.let { squaresAt(it, left + px * look.pierX, topLeft + px * look.pierY, px) } ?: emptyList()) +
+            // The boat rocks by one square.
+            (look.boat?.let { squaresAt(it, left + px * look.boatX, topLeft + px * look.boatY, px) + squaresAt(it, left + px * look.boatX, topLeft + px * look.boatY + px, px) } ?: emptyList())
+        out += Piece("lake", columns + FarmMap.LAKE_BEYOND + FarmMap.LAKE_ROW, water)
+        return out
+    }
+
+    private fun scenery(grid: IsoGrid, columns: Int, px: Float, plots: Int, pens: Int): List<Piece> {
+        val out = ArrayList<Piece>()
+        for ((i, cell) in FarmMap.plots.take(plots).withIndex()) {
+            val f = grid.center(cell.first, cell.second)
+            // The tallest ripe crop with its sparkle, and the drop.
+            out += Piece("bed$i", cell.first + cell.second + 0.5f, listOf(Rect(f.x - px * 6, f.y - px * 20, f.x + px * 10, f.y + px * 5)))
+        }
+        for ((i, cell) in FarmMap.pens.take(pens).withIndex()) {
+            val f = grid.center(cell.first, cell.second)
+            // The animal with its bubble and the dots of what is waiting.
+            out += Piece("pen$i", cell.first + cell.second + 0.5f, listOf(Rect(f.x - px * 8, f.y - px * 34, f.x + px * 8, f.y + px * 3)))
+        }
+        for ((c, r) in listOf(0 to 0, 6 to 0, 0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }) {
+            out += Piece("tree$c,$r", c + r + 0.1f, squares(FarmSprites.tree, grid.toScreen(c + 0.5f, r + 0.5f), px))
+        }
+        for ((c, r) in listOf(6 to 2, 3 to 2, 8 to 2, 11 to 2).filter { it.first < columns }) {
+            out += Piece("bush$c,$r", c + r + 0.1f, squares(FarmSprites.bush, grid.toScreen(c + 0.5f, r + 0.5f), px))
+        }
+        return out
+    }
+
+    @Test
+    fun everyLevelKeepsTheFootAndTheFootprintAndGrowsOnlyUpward() {
+        for ((w, h) in sizes) for ((plots, pens) in farms) {
+            val columns = FarmMap.columns(plots, pens)
+            val grid = FarmMap.grid(w, h, columns)
+            val px = farmPixel(grid)
+            val tile = grid.toScreen(FarmMap.TRUCK_COL, FarmMap.TRUCK_ROW)
+            for (t in 1..top) {
+                val where = "level $t at ${w}x$h, $plots beds, $pens animals"
+                // Same foot (bottom middle), same left and right.
+                for ((name, was, now) in listOf(
+                    Triple("house", FarmMap.houseBounds(grid, 0), FarmMap.houseBounds(grid, t)),
+                    Triple("barn", FarmMap.barnBounds(grid, 0), FarmMap.barnBounds(grid, t)),
+                    Triple("truck", FarmMap.truckBounds(grid, 0), FarmMap.truckBounds(grid, t)),
+                    Triple("mill", FarmMap.millBounds(grid, 0), FarmMap.millBounds(grid, t)),
+                )) {
+                    assertEquals("$name $where", was.bottom, now.bottom, 0.01f)
+                    assertEquals("$name $where", was.left, now.left, 0.01f)
+                    assertEquals("$name $where", was.right, now.right, 0.01f)
+                    // A taller picture only grows upward (the truck changes kind, so its height is its own).
+                    if (name != "truck") assertTrue("$name $where", now.top <= was.top + 0.01f)
+                    assertTrue("$name $where $now", now.left >= 0f && now.top >= 0f && now.right <= w && now.bottom <= h)
+                }
+                // The lake keeps its left and top and grows right and down, inside the screen.
+                val lake0 = FarmMap.lakeBounds(grid, columns, 0)
+                val lake = FarmMap.lakeBounds(grid, columns, t)
+                assertEquals("lake $where", lake0.left, lake.left, 0.01f)
+                assertEquals("lake $where", lake0.top, lake.top, 0.01f)
+                assertTrue("lake $where", lake.right >= lake0.right && lake.bottom >= lake0.bottom)
+                assertTrue("lake $where $lake", lake.right <= w && lake.bottom <= h)
+                // The truck stays on its one tile (a diamond tile is tileW wide).
+                val truck = FarmMap.truckBounds(grid, t)
+                assertTrue("truck $where $truck", truck.left >= tile.x - grid.tileW / 2 && truck.right <= tile.x + grid.tileW / 2)
+                assertTrue("truck $where bottom ${truck.bottom} tile ${tile.y} ${grid.tileH}", truck.bottom <= tile.y + grid.tileH + px)
+                val cellOfFoot = grid.cellAt(FarmMap.truckFoot(grid) - Offset(0f, 1f))
+                assertEquals(FarmMap.TRUCK_COL.toInt() to FarmMap.TRUCK_ROW.toInt(), cellOfFoot)
+                // Room above the mill for the bubble of what it ground (it floats above the sails).
+                assertTrue("mill bubble $where", FarmMap.millBounds(grid, t).top - px * 18 >= 0f)
+                // The lake is past the map's last column, point by point, at every level.
+                val water = buildings(grid, columns, px, listOf(0, 0, 0, 0, t)).first { it.name == "lake" }
+                for (s in water.squares) {
+                    val (c, _) = grid.toMap(Offset(s.left, s.center.y))
+                    assertTrue("lake $where: $s is at column $c of $columns", c > columns - 0.3f)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun noLevelOverlapsAnythingMoreThanTheFirstLevelDid() {
+        var sawTouch = false
+        for ((w, h) in sizes) for ((plots, pens) in farms) {
+            val columns = FarmMap.columns(plots, pens)
+            val grid = FarmMap.grid(w, h, columns)
+            val px = farmPixel(grid)
+            val around = scenery(grid, columns, px, plots, pens)
+            val firstPieces = buildings(grid, columns, px, List(5) { 0 })
+            // The check can see things touch (the tree behind the house's corner, the barn and its tree).
+            if (firstPieces.any { piece -> around.any { piece.squares.touches(it.squares) } }) sawTouch = true
+            for (levels in combos) {
+                val pieces = buildings(grid, columns, px, levels)
+                val where = "levels $levels at ${w}x$h, $plots beds, $pens animals"
+                // Buildings, the mill and the lake never touch each other (the barn eave and the truck are the old exception, kept as it was).
+                for (i in pieces.indices) for (j in i + 1 until pieces.size) {
+                    val was = firstPieces[i].squares.count(firstPieces[j].squares)
+                    val now = pieces[i].squares.count(pieces[j].squares)
+                    assertTrue("${pieces[i].name} and ${pieces[j].name}: $now squares touch, $was at the first level; $where", now <= was)
+                }
+                // Beds with ripe crops and sparkles, animals with bubbles, trees and bushes: no more than before for what stands in
+                // front of the building (a tree behind the house is simply hidden a little more, like any tree behind a bigger house).
+                for (k in pieces.indices) for (thing in around) {
+                    val was = firstPieces[k].squares.count(thing.squares)
+                    val now = pieces[k].squares.count(thing.squares)
+                    val behind = thing.depth < pieces[k].depth && (thing.name.startsWith("tree") || thing.name.startsWith("bush"))
+                    if (!behind) assertTrue("${pieces[k].name} over ${thing.name}: $now squares touch, $was at the first level; $where", now <= was)
+                }
+            }
+        }
+        assertTrue("the overlap check never saw two things touch", sawTouch)
+    }
+
+    @Test
+    fun aBuildingGrownToItsTouchTargetStillContainsItsPictureAndMeetsTheMinimum() {
+        for ((w, h) in sizes) for ((plots, pens) in farms) {
+            val columns = FarmMap.columns(plots, pens)
+            val grid = FarmMap.grid(w, h, columns)
+            for (t in 0..top) for (picture in listOf(
+                FarmMap.houseBounds(grid, t), FarmMap.barnBounds(grid, t), FarmMap.truckBounds(grid, t),
+                FarmMap.millBounds(grid, t), FarmMap.lakeBounds(grid, columns, t),
+            )) {
+                val target = FarmMap.touchTarget(picture, 48f)
+                assertTrue(target.width >= 48f && target.height >= 48f)
+                assertTrue(target.left <= picture.left && target.right >= picture.right && target.top <= picture.top && target.bottom >= picture.bottom)
+                assertEquals(picture.center.x, target.center.x, 0.01f)
+                assertEquals(picture.center.y, target.center.y, 0.01f)
+                assertFalse(picture.isEmpty)
+            }
+        }
+    }
+}

@@ -34,7 +34,7 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 24 | [Fazenda: alimentar os animais, ração e receitas secretas](items/24-fazenda-racao-e-receitas.md) | jogo | 21, 22, 26 | feito |
 | 25 | [Fazenda: construções como botões](items/25-fazenda-construcoes-como-botoes.md) | jogo + visual | — | feito |
 | 26 | [Fazenda: melhorias](items/26-fazenda-melhorias.md) | jogo | 21, 22 | feito |
-| 27 | [Fazenda: evolução visual das construções](items/27-fazenda-evolucao-visual.md) | visual | 26 | livre |
+| 27 | [Fazenda: evolução visual das construções](items/27-fazenda-evolucao-visual.md) | visual | 26 | feito |
 | 28 | [Fazenda: pedidos mais desafiadores](items/28-fazenda-pedidos-desafiadores.md) | jogo | 21, 24, 26 | livre |
 | 29 | [Fazenda: fazenda maior com rolagem](items/29-fazenda-maior-com-rolagem.md) | jogo + tela | 26 | livre |
 | 30 | [Janelas (diálogos) seguem o tamanho da letra](items/30-dialogos-tamanho-da-letra.md) | acessibilidade | — | aguardando decisão (diminuir a letra ou letreiro) |
