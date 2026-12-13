@@ -87,6 +87,8 @@ Quando la fattoria è cresciuta, le monete comprano **migliorie**. Sono nell’e
 
 Ogni passo costa un po’ più del precedente. Ogni passo del mulino apre anche un passo delle ricette (ricette con più ingredienti), per le nuove ricette che arriveranno.
 
+**Gli edifici crescono con le migliorie.** Ogni miglioria cambia anche l’aspetto della fattoria, senza che nulla si sposti o dia fastidio: ogni edificio resta al suo posto e cresce solo in altezza. Il **mulino** passa da mulino di pietra a mulino bianco con pale di metallo, poi a mulino di mattoni con un silo e infine a uno moderno, con fasce di vetro e due sili. Il **fienile** segue il terreno e l’orto: prima cresce, poi viene ridipinto di un rosso nuovo con bordi bianchi, poi riceve un tetto di metallo con una torretta di aerazione e per ultimo più portoni. La **casa** segue il pascolo e il recinto: prende persiane e una tettoia, un secondo piano, una facciata coloniale con colonne e infine una grande casa coloniale con un belvedere. Il **furgone** degli ordini segue le migliorie arrivate allo stesso livello (il più basso di tutti): un vecchio carretto, un furgone degli anni Settanta, un furgone moderno, poi due e infine tre camion da strada. Il **lago** riceve un vecchio molo di legno, poi un molo moderno con parapetto e lampione, poi diventa più grande e più geometrico, con i lati dritti, e infine riceve una piccola barca da pesca; la rete del lago è un’altra miglioria e resta nell’acqua.
+
 ## Il fienile
 Tutto ciò che raccogli aspetta nel fienile, con il suo prezzo. **Vendi 1** o **Vendi tutto** lo trasforma in monete. Se resti senza monete, c’è sempre qualcosa da vendere, o una lattuga da seminare per due monete.
 

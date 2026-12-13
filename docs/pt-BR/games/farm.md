@@ -87,6 +87,8 @@ Com a fazenda crescida, as moedas compram **melhorias**. Elas ficam na lista do 
 
 Cada passo custa um pouco mais que o anterior. Cada passo do moinho também libera um passo das receitas (receitas com mais ingredientes), para as receitas novas que ainda vão chegar.
 
+**As construções crescem com as melhorias.** Cada melhoria também muda o visual da fazenda, e nada sai do lugar nem atrapalha: cada construção fica onde estava e só cresce para cima. O **moinho** passa de moinho de pedra a moinho branco com pás de metal, depois a moinho de tijolos com um silo e, por fim, a um moderno, com faixas de vidro e dois silos. O **celeiro** acompanha o solo e os canteiros: primeiro cresce, depois ganha pintura vermelha nova com detalhes brancos, depois um telhado de metal com uma torre de ventilação e, por último, mais portões. A **casa** acompanha o pasto e o cercado: ganha venezianas e um alpendre, um segundo andar, uma fachada colonial com colunas e, por fim, um casarão colonial com mirante. A **camionete** dos pedidos acompanha as melhorias que chegaram ao mesmo nível (o menor de todos): carroça velha, camionete dos anos 70, camionete moderna, depois dois e, por fim, três caminhões de estrada. O **lago** ganha um pier de madeira velho, depois um pier moderno com guarda-corpo e lampião, depois fica maior e mais geométrico, de lados retos, e por fim ganha um pequeno barco de pesca; a rede do lago é outra melhoria e continua na água.
+
 ## O celeiro
 Tudo o que você colhe e recolhe espera no celeiro, com o preço. **Vender 1** ou **Vender tudo** transforma em moedas. Se as moedas acabarem, sempre há algo para vender, ou uma alface para plantar por duas moedas.
 

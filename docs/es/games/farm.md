@@ -87,6 +87,8 @@ Cuando la granja ha crecido, las monedas compran **mejoras**. Están en la lista
 
 Cada paso cuesta un poco más que el anterior. Cada paso del molino también abre un paso de las recetas (recetas con más ingredientes), para las recetas nuevas que aún llegarán.
 
+**Los edificios crecen con las mejoras.** Cada mejora también cambia el aspecto de la granja, y nada se mueve ni estorba: cada edificio sigue en su sitio y solo crece hacia arriba. El **molino** pasa de molino de piedra a molino blanco con aspas de metal, luego a uno de ladrillo con un silo y por fin a uno moderno, con franjas de cristal y dos silos. El **granero** sigue el suelo y el huerto: primero crece, luego se pinta de un rojo nuevo con bordes blancos, luego recibe un techo de metal con una torre de ventilación y por último más portones. La **casa** sigue el pasto y el corral: gana contraventanas y un porche, un segundo piso, una fachada colonial con columnas y, por fin, una gran casa colonial con un mirador. La **camioneta** de los pedidos sigue las mejoras que llegaron al mismo nivel (la más baja de todas): una carreta vieja, una camioneta de los años 70, una camioneta moderna, y después dos y por fin tres camiones de carretera. El **lago** gana un muelle de madera viejo, luego uno moderno con barandilla y farol, luego se hace más grande y geométrico, de lados rectos, y por fin gana un pequeño bote de pesca; la red del lago es otra mejora y sigue en el agua.
+
 ## El granero
 Todo lo que cosechas y recoges espera en el granero, con su precio. **Vender 1** o **Vender todo** lo convierte en monedas. Si te quedas sin monedas, siempre hay algo que vender, o una lechuga que sembrar por dos monedas.
 
