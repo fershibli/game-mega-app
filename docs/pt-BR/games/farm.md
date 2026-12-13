@@ -2,7 +2,7 @@
 
 🌐 [English](../../en/games/farm.md) · **Português** · [Español](../../es/games/farm.md) · [Français](../../fr/games/farm.md) · [Italiano](../../it/games/farm.md) · [Deutsch](../../de/games/farm.md) · [Русский](../../ru/games/farm.md) · [日本語](../../ja/games/farm.md) · [中文](../../zh-CN/games/farm.md) · [العربية](../../ar/games/farm.md)
 
-Uma pequena fazenda que mora no seu celular. Plante, regue e colha, cuide das galinhas, da vaca e das ovelhas, venda no celeiro e atenda os pedidos dos vizinhos. Não há pressa e nada se perde: as plantas nunca murcham, os animais nunca passam fome e a fazenda continua crescendo com o app fechado.
+Uma pequena fazenda que mora no seu celular. Plante, regue e colha, cuide das galinhas, da vaca e das ovelhas, venda no celeiro e atenda os pedidos dos vizinhos. Não há pressa e nada se perde: as plantas nunca murcham, um animal com fome só espera a comida (nunca adoece nem perde corações) e a fazenda continua crescendo com o app fechado.
 
 Quatro botões em cima abrem a **Fazenda**, os **Pedidos**, o **Celeiro** e as **Conquistas**. Com letras maiores, eles ficam em duas linhas de dois, para as palavras continuarem grandes. Acima deles, uma **moeda** dourada e uma **estrela** mostram quantas moedas e estrelas você tem. A fazenda é um desenho só: a horta com os canteiros, o cercado com os animais, a casa e o celeiro. Faça o gesto de pinça para ver maior; o botão redondo volta ao tamanho normal. Com a fazenda ampliada, arraste com um dedo para se mover.
 
@@ -37,6 +37,14 @@ Compre animais em **Comprar animal**. Cada um produz sozinho e guarda até **tr�
 | Vaca | Leite | 30 min | 120 | 22 | 19 |
 | Ovelha | Lã | 60 min | 200 | 40 | 56 |
 
+**Alimentar.** Um animal só produz enquanto está alimentado. Cada um come a sua própria comida, uma planta que é liberada antes dele, ou a sua ração do moinho, que dura mais: uma porção da comida o alimenta por **4 horas**, uma porção de ração por **12 horas**. Quando a refeição acaba, aparece acima dele um balão com a comida que ele come. Toque no animal e ele come uma porção do celeiro (a ração, se houver, senão a comida); **Coletar tudo** também alimenta todos os animais com fome. Um animal com fome só espera: nunca adoece, nunca perde corações e guarda o que já tinha produzido; alimentado, continua de onde parou. Um animal novo chega alimentado por 4 horas, e os animais de uma fazenda de uma versão antiga do app começam alimentados por 12 horas.
+
+| Animal | Come | Por | Ração do moinho | Por |
+|---|---|---|---|---|
+| Galinha | Alface | 4 h | Ração de galinha | 12 h |
+| Vaca | Milho | 4 h | Ração de vaca | 12 h |
+| Ovelha | Cenoura | 4 h | Ração de ovelha | 12 h |
+
 **Afeto.** Toque num canteiro plantado ou num animal e ele responde com um pulinho ou uma balançada, e um coraçãozinho sobe flutuando acima dele. Cada animal tem de **1 a 5 corações** de afeto ("Afeto: 3 de 5" na descrição, para leitores de tela), e o toque mostra juntos tantos corações quantos ele tem. O afeto cresce quando você faz carinho (um carinho conta uma vez a cada **2 horas** por animal, então tocar sem parar não enche tudo de uma vez) e com o passar dos dias. Ele nunca diminui, e nada se perde nem falta de nenhum jeito: é só para dar carinho. O toque continua fazendo o que fazia (recolher, colher, ler o cartão). Com as animações desligadas nada se mexe e o coração só fica parado um instante. Cada coração precisa de **10** pontos: um por carinho que conta e um por dia na fazenda; por isso os cinco corações levam dias de cuidado. Ao tocar num animal, o cartão sobre a fazenda mostra os corações dele do mesmo jeito.
 
 ## Construir e o moinho
@@ -50,6 +58,13 @@ Toque no moinho para abrir o cartão: cada receita mostra os ingredientes e quan
 |---|---|---|---|
 | Fubá | 2 Milho | 10 min | 22 |
 | Farinha | 2 Trigo | 12 min | 26 |
+| Ração de galinha | 1 Milho, 1 Trigo | 8 min | 20 |
+| Ração de vaca | 1 Milho, 1 Cenoura | 8 min | 16 |
+| Ração de ovelha | 1 Trigo, 1 Cenoura | 8 min | 18 |
+
+A ração leva dois ingredientes diferentes, por isso precisa da primeira melhoria do moinho (até lá o botão dela diz "Precisa melhorar o moinho"). Cada melhoria do moinho deixa uma receita ter mais um ingrediente diferente, até cinco.
+
+**Receitas secretas.** O moinho também conhece **5 receitas secretas**, que nenhuma tela mostra antes de você descobrir. Toque em **Experimentar uma mistura** no cartão do moinho: cada item do celeiro vira um botão grande. Escolha até quantos o moinho consegue misturar e toque em **Moer a mistura**. Se a mistura for uma receita, ela começa na hora; uma receita secreta é descoberta ("Descoberta! Receita nova: …") e passa a aparecer no cartão com os ingredientes, pronta para moer com um toque. Uma mistura que não vira nada não gasta nada: os ingredientes continuam no celeiro e você pode tentar outra. As receitas secretas levam de um a cinco ingredientes diferentes (um de cada), então as maiores precisam de melhorias do moinho, e cada uma é a anterior com mais um ingrediente. O que elas fazem vende por bem mais do que o que vai nelas.
 
 ## Pedidos e estrelas
 Os vizinhos pedem algumas coisas de cada vez e pagam **metade a mais** que o mercado, e ainda dão uma **estrela**. **Entregar** acende quando o celeiro tem tudo. **Outro pedido** troca o pedido por um novo, de graça. As estrelas liberam novas sementes e animais, como mostram as tabelas.
@@ -85,7 +100,7 @@ Com a fazenda crescida, as moedas compram **melhorias**. Elas ficam na lista do 
 | Lago | menu do lago, **Construir** | com o lago | cada passo faz a isca voltar alguns minutos mais rápido (30 → 5 min) e a lata guardar algumas a mais (5 → 30); o 2º, o 5º e o 8º passos trazem mais uma vara (até 4) | 9 | 5000 | 142500 |
 | Rede do lago | menu do lago, **Construir** | com a rede | mais rápida (20 → 15 → 10 → 5 min) ou guarda mais um peixe (3 → 4), alternando | 4 | 20000 | 82000 |
 
-Cada passo custa um pouco mais que o anterior. Cada passo do moinho também libera um passo das receitas (receitas com mais ingredientes), para as receitas novas que ainda vão chegar.
+Cada passo custa um pouco mais que o anterior. Cada passo do moinho também libera um passo das receitas: receitas com mais um ingrediente diferente (a ração leva dois, as receitas secretas até cinco).
 
 ## O celeiro
 Tudo o que você colhe e recolhe espera no celeiro, com o preço. **Vender 1** ou **Vender tudo** transforma em moedas. Se as moedas acabarem, sempre há algo para vender, ou uma alface para plantar por duas moedas.

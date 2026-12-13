@@ -2,7 +2,7 @@
 
 🌐 [English](../../en/games/farm.md) · [Português](../../pt-BR/games/farm.md) · [Español](../../es/games/farm.md) · [Français](../../fr/games/farm.md) · **Italiano** · [Deutsch](../../de/games/farm.md) · [Русский](../../ru/games/farm.md) · [日本語](../../ja/games/farm.md) · [中文](../../zh-CN/games/farm.md) · [العربية](../../ar/games/farm.md)
 
-Una piccola fattoria che vive nel tuo telefono. Semina, annaffia e raccogli, accudisci le galline, la mucca e le pecore, vendi nel fienile e soddisfa gli ordini dei vicini. Non c’è fretta e non si perde mai nulla: le piante non appassiscono, gli animali non hanno mai fame e la fattoria continua a crescere anche con l’app chiusa.
+Una piccola fattoria che vive nel tuo telefono. Semina, annaffia e raccogli, accudisci le galline, la mucca e le pecore, vendi nel fienile e soddisfa gli ordini dei vicini. Non c’è fretta e non si perde mai nulla: le piante non appassiscono, un animale affamato aspetta solo il suo cibo (non si ammala mai e non perde cuori) e la fattoria continua a crescere anche con l’app chiusa.
 
 Quattro pulsanti in alto aprono la **Fattoria**, gli **Ordini**, il **Fienile** e i **Traguardi**. Con un testo più grande stanno su due righe da due, così le parole restano grandi. Sopra, una **moneta** dorata e una **stella** mostrano quante monete e stelle hai. La fattoria è un solo disegno: l’orto con le aiuole, il recinto con gli animali, la casa e il fienile. Allarga con due dita per vederla più grande; il pulsante tondo la rimette com’era. Quando è ingrandita, trascina con un dito per spostarti.
 
@@ -37,6 +37,14 @@ Compra gli animali con **Compra un animale**. Ognuno produce da solo e tiene fin
 | Mucca | Latte | 30 min | 120 | 22 | 19 |
 | Pecora | Lana | 60 min | 200 | 40 | 56 |
 
+**Dare da mangiare.** Un animale produce solo finché è nutrito. Ognuno mangia il proprio cibo, una pianta che si sblocca prima di lui, o il suo mangime del mulino, che dura di più: una porzione del suo cibo lo nutre per **4 ore**, una porzione di mangime per **12 ore**. Quando il pasto finisce, sopra di lui appare un fumetto con ciò che mangia. Tocca l’animale e mangia una porzione dal fienile (il suo mangime se c’è, altrimenti il suo cibo); anche **Prendi tutto** nutre tutti gli animali affamati. Un animale affamato aspetta e basta: non si ammala mai, non perde cuori e tiene ciò che aveva prodotto; una volta nutrito, riprende da dove si era fermato. Un animale nuovo arriva nutrito per 4 ore, e gli animali di una fattoria di una versione precedente dell’app partono nutriti per 12 ore.
+
+| Animale | Mangia | Per | Mangime del mulino | Per |
+|---|---|---|---|---|
+| Gallina | Lattuga | 4 h | Mangime per galline | 12 h |
+| Mucca | Mais | 4 h | Mangime per mucche | 12 h |
+| Pecora | Carota | 4 h | Mangime per pecore | 12 h |
+
 **Affetto.** Tocca un’aiuola seminata o un animale: risponde con un saltello o una dondolata, e un cuoricino sale fluttuando sopra di lui. Ogni animale ha da **1 a 5 cuori** di affetto («Affetto: 3 su 5» nella descrizione, per i lettori di schermo), e un tocco mostra insieme tanti cuori quanti ne ha. Cresce quando lo accarezzi (una carezza conta una volta ogni **2 ore** per animale, quindi toccare di continuo non lo riempie in un colpo) e con il passare dei giorni. Non cala mai, e non si perde né manca nulla in nessun caso: è solo per le coccole. Il tocco fa sempre ciò che faceva (raccogliere, mietere, leggere la scheda). Con le animazioni spente nulla si muove e il cuore resta fermo un momento. Ogni cuore richiede **10** punti: uno per ogni carezza che conta e uno per ogni giorno nella fattoria, quindi i cinque cuori richiedono giorni di cure. Quando tocchi un animale, la scheda sopra la fattoria mostra i suoi cuori allo stesso modo.
 
 ## Costruire e il mulino
@@ -50,6 +58,13 @@ Tocca il mulino per aprire la sua scheda: ogni ricetta mostra gli ingredienti e 
 |---|---|---|---|
 | Farina di mais | 2 Mais | 10 min | 22 |
 | Farina di grano | 2 Grano | 12 min | 26 |
+| Mangime per galline | 1 Mais, 1 Grano | 8 min | 20 |
+| Mangime per mucche | 1 Mais, 1 Carota | 8 min | 16 |
+| Mangime per pecore | 1 Grano, 1 Carota | 8 min | 18 |
+
+Il mangime richiede due ingredienti diversi, quindi serve il primo miglioramento del mulino (fino ad allora il suo pulsante dice "Serve migliorare il mulino"). Ogni miglioramento del mulino permette a una ricetta di avere un ingrediente diverso in più, fino a cinque.
+
+**Ricette segrete.** Il mulino conosce anche **5 ricette segrete**, che nessuna schermata mostra finché non le scopri. Tocca **Prova un miscuglio** nella scheda del mulino: ogni cosa del fienile è un grande pulsante. Scegline quante il mulino riesce a mescolare e tocca **Macina il miscuglio**. Se il miscuglio è una ricetta, parte subito; una ricetta segreta viene scoperta ("Scoperta! Nuova ricetta: …") e da allora compare nella scheda con i suoi ingredienti, pronta da macinare con un tocco. Un miscuglio che non dà niente non usa niente: gli ingredienti restano nel fienile e puoi provarne un altro. Le ricette segrete richiedono da uno a cinque ingredienti diversi (uno per tipo), quindi le più grandi richiedono miglioramenti del mulino, e ognuna è la precedente con un ingrediente in più. Ciò che producono si vende molto più di ciò che serve per farle.
 
 ## Ordini e stelle
 I vicini chiedono poche cose alla volta e pagano **la metà in più** del mercato, più una **stella**. **Consegna** si accende quando il fienile ha tutto. **Altro ordine** cambia l’ordine con uno nuovo, gratis. Le stelle portano nuovi semi e animali, come mostrano le tabelle.
@@ -85,7 +100,7 @@ Quando la fattoria è cresciuta, le monete comprano **migliorie**. Sono nell’e
 | Lago | menu del lago, **Costruisci** | con il lago | ogni passo fa tornare l’esca qualche minuto prima (30 → 5 min) e il barattolo ne tiene qualcuna in più (5 → 30); il 2º, il 5º e l’8º passo aggiungono una canna (fino a 4) | 9 | 5000 | 142500 |
 | Rete del lago | menu del lago, **Costruisci** | con la rete | più veloce (20 → 15 → 10 → 5 min) o tiene un pesce in più (3 → 4), a turno | 4 | 20000 | 82000 |
 
-Ogni passo costa un po’ più del precedente. Ogni passo del mulino apre anche un passo delle ricette (ricette con più ingredienti), per le nuove ricette che arriveranno.
+Ogni passo costa un po’ più del precedente. Ogni passo del mulino apre anche un passo delle ricette: ricette con un ingrediente diverso in più (il mangime ne richiede due, le ricette segrete fino a cinque).
 
 ## Il fienile
 Tutto ciò che raccogli aspetta nel fienile, con il suo prezzo. **Vendi 1** o **Vendi tutto** lo trasforma in monete. Se resti senza monete, c’è sempre qualcosa da vendere, o una lattuga da seminare per due monete.
