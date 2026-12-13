@@ -343,10 +343,10 @@ class FarmTest {
 
     @Test
     fun grindingTakesTheIngredientsAndFinishesAfterItsTime() {
-        assertEquals(2, Recipe.CORN_MEAL.amount)
+        assertEquals(mapOf(Item.CORN to 2), Recipe.CORN_MEAL.ingredients)
         assertEquals(10, Recipe.CORN_MEAL.minutes)
         assertEquals(22, Item.CORN_MEAL.price)
-        assertEquals(2, Recipe.FLOUR.amount)
+        assertEquals(mapOf(Item.WHEAT to 2), Recipe.FLOUR.ingredients)
         assertEquals(12, Recipe.FLOUR.minutes)
         assertEquals(26, Item.FLOUR.price)
         var w = withMill(barn = mapOf("corn" to 5, "egg" to 1))
@@ -501,7 +501,8 @@ class FarmTest {
         assertEquals("flour", items["FLOUR"])
         assertEquals("wheat", Crop.WHEAT.key)
         assertEquals("mill", Building.MILL.key)
-        assertEquals(listOf("cornmeal", "flour"), Recipe.entries.map { it.key })
+        assertEquals(listOf("cornmeal", "flour"), Recipe.entries.take(2).map { it.key })
+        assertEquals(Recipe.entries.size, Recipe.entries.map { it.key }.toSet().size)
         assertEquals(Item.entries.size, Item.entries.map { it.key }.toSet().size)
         assertEquals(Crop.entries.size, Crop.entries.map { it.key }.toSet().size)
     }
@@ -1066,7 +1067,9 @@ class FarmTest {
         assertEquals(old.plots, w.plots)
         assertEquals(old.mill, w.mill)
         assertEquals(old.lake, w.lake)
-        assertEquals(old.pens.map { it.copy(pats = 0) }, w.pens.map { it.copy(pats = 0) })
+        assertEquals(old.pens.map { it.copy(pats = 0) }, w.pens.map { it.copy(pats = 0, fedUntil = null) })
+        // And every animal starts fed (backlog item 24), so nothing stops.
+        assertTrue(w.pens.all { !FarmRules.isHungry(it, t0) })
         // Every animal keeps the hearts it had.
         old.pens.zip(w.pens).forEach { (before, after) -> assertEquals(before.animal, oldHearts(before, t0), FarmRules.affection(after, t0)) }
         assertEquals(listOf(5, 1, 3, 1), w.pens.map { FarmRules.affection(it, t0) })

@@ -121,7 +121,7 @@
     <string name="farm_up_track_pasture">Pasture</string>
     <string name="farm_up_track_pens">Paddock</string>
     <string name="farm_up_mill">Grind more at once</string>
-    <string name="farm_up_mill_value">At once: %1$d</string>
+    <string name="farm_up_mill_value">At once: %1$d · Ingredients: %1$d</string>
     <string name="farm_up_soil">Richer soil</string>
     <string name="farm_up_soil_value">Each harvest: %1$d</string>
     <string name="farm_up_beds">Room for more beds</string>
@@ -156,4 +156,34 @@
     <string name="farm_fishing_scene_caught">caught: %1$s, tap to cast again</string>
     <string name="farm_fishing_scene_gone">the fish swam away, tap to cast again</string>
     <string name="farm_fishing_scene_no_bait">no bait, the next one in %1$s</string>
+    <!-- Feeding the animals and the mill's recipes (backlog item 24). -->
+    <string name="farm_item_chickenfeed">Chicken feed</string>
+    <string name="farm_item_cowfeed">Cow feed</string>
+    <string name="farm_item_sheepfeed">Sheep feed</string>
+    <string name="farm_item_cheese">Cheese</string>
+    <string name="farm_item_pudding">Pudding</string>
+    <string name="farm_item_cake">Cake</string>
+    <string name="farm_item_strawberrypie">Strawberry pie</string>
+    <string name="farm_item_partycake">Party cake</string>
+    <string name="farm_hungry">hungry, eats: %1$s</string>
+    <string name="farm_fed">ate: %1$s · next meal in: %2$s</string>
+    <string name="farm_hours">%1$d h</string>
+    <string name="farm_no_food">There is none in the barn yet: sow it, then tap the animal again.</string>
+    <string name="farm_fed_count">Animals fed: %1$d</string>
+    <string name="farm_eats">Eats: %1$s</string>
+    <string name="farm_recipe_secret">Secret recipe</string>
+    <string name="farm_secrets_found">Secret recipes found: %1$d of %2$d</string>
+    <string name="farm_mix_open">Try a mix</string>
+    <string name="farm_mix_title">Try a mix</string>
+    <string name="farm_mix_hint">Choose ingredients from the barn (at most: %1$d) and grind them. If the mix makes nothing, nothing is used.</string>
+    <string name="farm_mix_tip">Tip: each secret recipe is the one before it with one more ingredient.</string>
+    <string name="farm_mix_chosen">Chosen: %1$d of %2$d</string>
+    <string name="farm_mix_grind">Grind the mix</string>
+    <string name="farm_mix_nothing">This mix makes nothing. Nothing was used: try another one!</string>
+    <string name="farm_mix_found">Discovery! A new recipe: %1$s</string>
+    <string name="farm_mix_started">In the mill: %1$s</string>
+    <string name="farm_mix_full">The mill\'s queue is full. Collect what is ready first.</string>
+    <string name="farm_mix_limit">The mill mixes at most: %1$d. Its upgrades make room for more.</string>
+    <string name="farm_mix_item">%1$s, in the barn: %2$d</string>
+    <string name="farm_mill_too_small">Needs a mill upgrade</string>
 </resources>

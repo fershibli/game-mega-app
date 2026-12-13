@@ -49,6 +49,24 @@ object FarmProgress {
 }
 
 /**
+ * Feeding the animals (backlog item 24), in one place. An animal only makes its product while it is
+ * fed; a hungry one just waits, with a bubble showing what it eats, and never loses hearts, gets ill
+ * or leaves. One portion of its own food (a crop) keeps it fed for [FOOD_MINUTES]; one portion of
+ * its feed from the mill keeps it fed for [FEED_MINUTES], so a farm with feed is fed twice a day.
+ * The values are a suggestion for the product owner to review.
+ */
+object FarmFood {
+    const val FOOD_MINUTES = 4 * 60
+    const val FEED_MINUTES = 12 * 60
+
+    /** A farm saved before animals ate finds every animal fed for this long, so nobody comes back to a stopped farm. */
+    const val OLD_FARM_FED_MINUTES = FEED_MINUTES
+
+    /** A newly bought animal arrives fed for this long (the seller gave it one portion of its food). */
+    const val NEW_ANIMAL_FED_MINUTES = FOOD_MINUTES
+}
+
+/**
  * Everything the farm makes and keeps in the barn. The [key] is saved, so it must never change.
  * [price] is what the market pays for one.
  */
@@ -68,6 +86,18 @@ enum class Item(val key: String, @StringRes val label: Int, val price: Int) {
     LAMBARI("lambari", R.string.farm_item_lambari, 6),
     TILAPIA("tilapia", R.string.farm_item_tilapia, 14),
     TUCUNARE("tucunare", R.string.farm_item_tucunare, 30),
+
+    // Feed from the mill, one for each animal (backlog item 24).
+    CHICKEN_FEED("chickenfeed", R.string.farm_item_chickenfeed, 20),
+    COW_FEED("cowfeed", R.string.farm_item_cowfeed, 16),
+    SHEEP_FEED("sheepfeed", R.string.farm_item_sheepfeed, 18),
+
+    // What the secret recipes of the mill make: worth much more than what goes into them.
+    CHEESE("cheese", R.string.farm_item_cheese, 40),
+    PUDDING("pudding", R.string.farm_item_pudding, 60),
+    CAKE("cake", R.string.farm_item_cake, 110),
+    STRAWBERRY_PIE("strawberrypie", R.string.farm_item_strawberrypie, 150),
+    PARTY_CAKE("partycake", R.string.farm_item_partycake, 220),
     ;
 
     companion object {
@@ -99,13 +129,15 @@ enum class Crop(val key: String, val item: Item, val minutes: Int, val seedCost:
 }
 
 /**
- * Farm animals. Each one makes one [item] every [minutes] and keeps up to [MAX_WAITING] of them
- * waiting to be collected; it never needs feeding and never gets ill.
+ * Farm animals. Each one makes one [item] every [minutes] while it is fed and keeps up to
+ * [MAX_WAITING] of them waiting to be collected. Each eats its own [food], a crop the farm can sow
+ * before it can buy the animal (so the awards follow the food), or its [feed] from the mill, which
+ * lasts longer (see [FarmFood]). A hungry animal only waits: it never gets ill nor loses hearts.
  */
-enum class Animal(val key: String, @StringRes val label: Int, val item: Item, val minutes: Int, val cost: Int, val stars: Int) {
-    CHICKEN("chicken", R.string.farm_animal_chicken, Item.EGG, 10, 40, FarmProgress.CHICKEN_STARS),
-    COW("cow", R.string.farm_animal_cow, Item.MILK, 30, 120, FarmProgress.COW_STARS),
-    SHEEP("sheep", R.string.farm_animal_sheep, Item.WOOL, 60, 200, FarmProgress.SHEEP_STARS),
+enum class Animal(val key: String, @StringRes val label: Int, val item: Item, val minutes: Int, val cost: Int, val stars: Int, val food: Item, val feed: Item) {
+    CHICKEN("chicken", R.string.farm_animal_chicken, Item.EGG, 10, 40, FarmProgress.CHICKEN_STARS, Item.LETTUCE, Item.CHICKEN_FEED),
+    COW("cow", R.string.farm_animal_cow, Item.MILK, 30, 120, FarmProgress.COW_STARS, Item.CORN, Item.COW_FEED),
+    SHEEP("sheep", R.string.farm_animal_sheep, Item.WOOL, 60, 200, FarmProgress.SHEEP_STARS, Item.CARROT, Item.SHEEP_FEED),
     ;
 
     val periodMs: Long get() = minutes * MINUTE
@@ -116,19 +148,62 @@ enum class Animal(val key: String, @StringRes val label: Int, val item: Item, va
 }
 
 /**
- * What the mill grinds: [amount] of [input] from the barn become one [output] after [minutes].
- * The [key] is saved in the queue, so it must never change.
+ * What a recipe is for: [BASIC] and [FEED] recipes are always listed with their ingredients;
+ * a [SECRET] one is found by trying mixes, and its ingredients are shown only once it is found.
  */
-enum class Recipe(val key: String, val input: Item, val amount: Int, val output: Item, val minutes: Int) {
-    CORN_MEAL("cornmeal", Item.CORN, 2, Item.CORN_MEAL, 10),
-    FLOUR("flour", Item.WHEAT, 2, Item.FLOUR, 12),
+enum class RecipeKind { BASIC, FEED, SECRET }
+
+/**
+ * What the mill makes: the [ingredients] from the barn (each with how many) become one [output]
+ * after [minutes]. No two recipes share the same set of ingredients, so a mix always means one
+ * recipe at most. A recipe with more different ingredients needs mill upgrades
+ * ([FarmRules.recipeIngredients]). The [key] is saved in the queue, so it must never change.
+ *
+ * The secret recipes grow out of one another: each one is the one before with one more
+ * ingredient, so once a recipe is found the next is a single new ingredient away.
+ */
+enum class Recipe(val key: String, val ingredients: Map<Item, Int>, val output: Item, val minutes: Int, val kind: RecipeKind = RecipeKind.BASIC) {
+    CORN_MEAL("cornmeal", mapOf(Item.CORN to 2), Item.CORN_MEAL, 10),
+    FLOUR("flour", mapOf(Item.WHEAT to 2), Item.FLOUR, 12),
+    CHICKEN_FEED("chickenfeed", mapOf(Item.CORN to 1, Item.WHEAT to 1), Item.CHICKEN_FEED, 8, RecipeKind.FEED),
+    COW_FEED("cowfeed", mapOf(Item.CORN to 1, Item.CARROT to 1), Item.COW_FEED, 8, RecipeKind.FEED),
+    SHEEP_FEED("sheepfeed", mapOf(Item.WHEAT to 1, Item.CARROT to 1), Item.SHEEP_FEED, 8, RecipeKind.FEED),
+    CHEESE("cheese", mapOf(Item.MILK to 1), Item.CHEESE, 15, RecipeKind.SECRET),
+    PUDDING("pudding", mapOf(Item.MILK to 1, Item.EGG to 1), Item.PUDDING, 20, RecipeKind.SECRET),
+    CAKE("cake", mapOf(Item.MILK to 1, Item.EGG to 1, Item.FLOUR to 1), Item.CAKE, 30, RecipeKind.SECRET),
+    STRAWBERRY_PIE("strawberrypie", mapOf(Item.MILK to 1, Item.EGG to 1, Item.FLOUR to 1, Item.STRAWBERRY to 1), Item.STRAWBERRY_PIE, 40, RecipeKind.SECRET),
+    PARTY_CAKE("partycake", mapOf(Item.MILK to 1, Item.EGG to 1, Item.FLOUR to 1, Item.STRAWBERRY to 1, Item.CORN_MEAL to 1), Item.PARTY_CAKE, 60, RecipeKind.SECRET),
     ;
 
     val durationMs: Long get() = minutes * MINUTE
 
+    /** How many different ingredients it takes. */
+    val size: Int get() = ingredients.size
+
     companion object {
         fun fromKey(key: String?): Recipe? = entries.firstOrNull { it.key == key }
     }
+}
+
+/** What a mix tried in the mill gave (see [FarmRules.tryMix]). Only [Started] used anything from the barn. */
+sealed class MixResult {
+    /** The mix is [recipe] and it started; [found] when it was a secret recipe tried for the first time. */
+    data class Started(val recipe: Recipe, val found: Boolean) : MixResult()
+
+    /** The mix is a recipe the farm knows, but the barn lacks these ingredients. */
+    data class Missing(val recipe: Recipe, val items: Map<Item, Int>) : MixResult()
+
+    /** The mix makes nothing (or nothing the farm can be told about). Nothing was used. */
+    data object NoRecipe : MixResult()
+
+    /** The mill's queue is full: the mix waits until a job is collected. */
+    data object Full : MixResult()
+
+    /** More different ingredients than the mill can mix (see [FarmRules.recipeIngredients]). */
+    data object TooMany : MixResult()
+
+    /** There is no mill yet. */
+    data object NoMill : MixResult()
 }
 
 /**
@@ -175,10 +250,12 @@ data class Plot(val crop: String? = null, val plantedAt: Long = 0, val wateredAt
 /**
  * One animal and the moment its next product started being made. [adopted] is when it came to the
  * farm (null in old saves until the farm first meets it), [pats] how many pats counted so far and
- * [lastPat] when the last one did. They feed its affection, which never goes down.
+ * [lastPat] when the last one did. They feed its affection, which never goes down. [fedUntil] is
+ * when its last meal runs out: after it, it is hungry and makes nothing until it eats again. Null
+ * only in saves from before animals ate (it counts as fed; [FarmRules.migrate] fills it in).
  */
 @Serializable
-data class Pen(val animal: String, val since: Long, val adopted: Long? = null, val pats: Int = 0, val lastPat: Long = 0) {
+data class Pen(val animal: String, val since: Long, val adopted: Long? = null, val pats: Int = 0, val lastPat: Long = 0, val fedUntil: Long? = null) {
     val kind: Animal get() = Animal.fromKey(animal) ?: Animal.CHICKEN
 }
 
@@ -250,6 +327,8 @@ data class FarmWorld(
     val specials: List<SpecialOrder> = emptyList(),
     /** How far each upgrade went (all 0 in older saves: the farm works as before). */
     val upgrades: FarmUpgrades = FarmUpgrades(),
+    /** The keys of the secret recipes found so far, in the order they were found. */
+    val discovered: List<String> = emptyList(),
 ) {
     fun count(item: Item): Int = barn[item.key] ?: 0
 }
@@ -278,7 +357,7 @@ object FarmRules {
     private const val DAY_MS = 24 * 60 * MINUTE
 
     /** The format of the farm's save written by this version (see [migrate]). */
-    const val SAVE_VERSION = 2
+    const val SAVE_VERSION = 3
 
     /**
      * Before any upgrade the mill grinds one thing at a time and holds up to this many jobs,
@@ -406,28 +485,95 @@ object FarmRules {
      * for the cheapest seed) gets back just enough for it. Farms saved before beds needed a crop
      * growing could end up like that.
      */
-    fun rescue(world: FarmWorld): FarmWorld {
+    fun rescue(world: FarmWorld, now: Long = Long.MIN_VALUE): FarmWorld {
         val seed = Crop.entries.minOf { it.seedCost }
-        // A lake always gives fish again, so a farm with one is never stuck.
-        val stuck = !somethingGrowing(world) && world.pens.isEmpty() && world.mill?.jobs.isNullOrEmpty() && world.lake == null &&
+        // A lake always gives fish again, so a farm with one is never stuck. Hungry animals with
+        // nothing waiting bring nothing in until they eat, so they do not count.
+        val stuck = !somethingGrowing(world) && world.pens.none { !isHungry(it, now) || waiting(it, now) > 0 } &&
+            world.mill?.jobs.isNullOrEmpty() && world.lake == null &&
             world.barn.values.all { it <= 0 } && world.coins < seed
         return if (stuck) world.copy(coins = seed) else world
     }
 
     // Animals.
 
-    /** Products an animal has waiting, from 0 to [MAX_WAITING]. */
-    fun waiting(pen: Pen, now: Long): Int = ((now - pen.since).coerceAtLeast(0L) / pen.kind.periodMs).toInt().coerceIn(0, MAX_WAITING)
+    /** The moment up to which [pen] has made things by [now]: now while it is fed, or when its last meal ran out. */
+    private fun madeUntil(pen: Pen, now: Long): Long = pen.fedUntil?.let { minOf(now, it) } ?: now
 
-    /** Share of the next product already made, from 0 to 1 (1 when the animal is full). */
+    /** Products an animal has waiting, from 0 to [MAX_WAITING]. It makes them only while it is fed. */
+    fun waiting(pen: Pen, now: Long): Int =
+        ((madeUntil(pen, now) - pen.since).coerceAtLeast(0L) / pen.kind.periodMs).toInt().coerceIn(0, MAX_WAITING)
+
+    /** Share of the next product already made, from 0 to 1 (1 when the animal is full). It stands still while the animal is hungry. */
     fun penProgress(pen: Pen, now: Long): Float {
         if (waiting(pen, now) >= MAX_WAITING) return 1f
-        return (((now - pen.since).coerceAtLeast(0L) % pen.kind.periodMs).toDouble() / pen.kind.periodMs).toFloat()
+        return (((madeUntil(pen, now) - pen.since).coerceAtLeast(0L) % pen.kind.periodMs).toDouble() / pen.kind.periodMs).toFloat()
     }
 
     fun buyAnimal(world: FarmWorld, animal: Animal, now: Long): FarmWorld {
         if (world.pens.size >= maxPens(world) || world.coins < animal.cost || animal.stars > world.stars) return world
-        return world.copy(coins = world.coins - animal.cost, pens = world.pens + Pen(animal.key, now, adopted = now))
+        val pen = Pen(animal.key, now, adopted = now, fedUntil = now + FarmFood.NEW_ANIMAL_FED_MINUTES * MINUTE)
+        return world.copy(coins = world.coins - animal.cost, pens = world.pens + pen)
+    }
+
+    // Feeding (backlog item 24).
+
+    /** Whether [pen] is hungry at [now]: its last meal ran out. It then makes nothing and only waits for food. */
+    fun isHungry(pen: Pen, now: Long): Boolean = pen.fedUntil?.let { now >= it } ?: false
+
+    /** Milliseconds until [pen] gets hungry (0 when it already is). */
+    fun fedRemainingMs(pen: Pen, now: Long): Long = pen.fedUntil?.let { (it - now).coerceAtLeast(0L) } ?: Long.MAX_VALUE
+
+    /** How long one portion of [item] keeps [animal] fed, in minutes (0 when it does not eat it). */
+    fun mealMinutes(animal: Animal, item: Item): Int = when (item) {
+        animal.feed -> FarmFood.FEED_MINUTES
+        animal.food -> FarmFood.FOOD_MINUTES
+        else -> 0
+    }
+
+    /** What [pen] would eat from the barn now: its feed if there is some (it lasts longer), else its own food; null when the barn has neither. */
+    fun mealFor(world: FarmWorld, pen: Pen): Item? = listOf(pen.kind.feed, pen.kind.food).firstOrNull { world.count(it) > 0 }
+
+    /** What [pen] asks for in its bubble: the meal it would eat now, or its own food when the barn has nothing for it. */
+    fun wants(world: FarmWorld, pen: Pen): Item = mealFor(world, pen) ?: pen.kind.food
+
+    /** Whether the animal in [index] is hungry and the barn has something for it. */
+    fun canFeed(world: FarmWorld, index: Int, now: Long): Boolean {
+        val pen = world.pens.getOrNull(index) ?: return false
+        return isHungry(pen, now) && mealFor(world, pen) != null
+    }
+
+    /**
+     * Feeds the hungry animal in [index] at [now] with one portion from the barn (see [mealFor]).
+     * The product it was making when it got hungry goes on from where it stopped: the hungry time
+     * is simply skipped, and what it had waiting stays. A fed animal does not eat again, and
+     * without food in the barn nothing changes.
+     */
+    fun feed(world: FarmWorld, index: Int, now: Long): FarmWorld {
+        if (!canFeed(world, index, now)) return world
+        val pen = world.pens[index]
+        val meal = mealFor(world, pen) ?: return world
+        val stopped = pen.fedUntil ?: now
+        val since = if (pen.since <= stopped) pen.since + (now - stopped) else now
+        val fed = pen.copy(since = since, fedUntil = now + mealMinutes(pen.kind, meal) * MINUTE)
+        return world.copy(pens = world.pens.replace(index, fed), barn = world.barn.add(meal, -1))
+    }
+
+    /** Feeds every hungry animal the barn has food for (one portion each). */
+    fun feedAll(world: FarmWorld, now: Long): FarmWorld = world.pens.indices.fold(world) { w, i -> feed(w, i, now) }
+
+    /** How many animals are hungry at [now]. */
+    fun hungryCount(world: FarmWorld, now: Long): Int = world.pens.count { isHungry(it, now) }
+
+    /** How many hungry animals the barn has food for right now (each eats one portion). */
+    fun feedableCount(world: FarmWorld, now: Long): Int {
+        val left = HashMap<Item, Int>()
+        return world.pens.count { pen ->
+            if (!isHungry(pen, now)) return@count false
+            val meal = listOf(pen.kind.feed, pen.kind.food).firstOrNull { (left[it] ?: world.count(it)) > 0 } ?: return@count false
+            left[meal] = (left[meal] ?: world.count(meal)) - 1
+            true
+        }
     }
 
     // Affection.
@@ -572,11 +718,30 @@ object FarmRules {
     /** Milliseconds until the job being ground now is finished (0 when the mill is idle). */
     fun millRemainingMs(world: FarmWorld, now: Long): Long = millCurrent(world, now)?.let { (it.end - now).coerceAtLeast(0L) } ?: 0L
 
-    /** How many of the recipe's ingredient the barn lacks (0 when it has enough). */
-    fun missing(world: FarmWorld, recipe: Recipe): Int = (recipe.amount - world.count(recipe.input)).coerceAtLeast(0)
+    /** What of the recipe's ingredients the barn lacks, by item (empty when it has everything). */
+    fun missingItems(world: FarmWorld, recipe: Recipe): Map<Item, Int> =
+        recipe.ingredients.mapValues { (item, n) -> (n - world.count(item)).coerceAtLeast(0) }.filterValues { it > 0 }
+
+    /** How many of the recipe's ingredients the barn lacks in all (0 when it has enough). */
+    fun missing(world: FarmWorld, recipe: Recipe): Int = missingItems(world, recipe).values.sum()
+
+    /** Whether the farm knows [recipe]: the basic ones and the feeds always, a secret one once it was found. */
+    fun isKnown(world: FarmWorld, recipe: Recipe): Boolean = recipe.kind != RecipeKind.SECRET || recipe.key in world.discovered
+
+    /** Whether the mill is big enough for [recipe]: it mixes up to [recipeIngredients] different ingredients. */
+    fun fitsMill(world: FarmWorld, recipe: Recipe): Boolean = recipe.size <= recipeIngredients(world)
+
+    /** The recipes the mill's card lists with their ingredients: the basic ones, the feeds and the secret ones found. */
+    fun knownRecipes(world: FarmWorld): List<Recipe> = Recipe.entries.filter { isKnown(world, it) }
+
+    /** All the secret recipes, found or not (only how many there are is ever shown). */
+    val secretRecipes: List<Recipe> get() = Recipe.entries.filter { it.kind == RecipeKind.SECRET }
+
+    /** Whether the mill can take one more job now: it stands and its queue has room. */
+    fun millHasRoom(world: FarmWorld): Boolean = world.mill != null && millJobs(world) < millQueue(world)
 
     fun canGrind(world: FarmWorld, recipe: Recipe): Boolean =
-        world.mill != null && millJobs(world) < millQueue(world) && missing(world, recipe) == 0
+        millHasRoom(world) && isKnown(world, recipe) && fitsMill(world, recipe) && missing(world, recipe) == 0
 
     /**
      * When a new job would start in a mill that grinds [atOnce] jobs at a time: now, if a place is
@@ -606,11 +771,40 @@ object FarmRules {
     fun grind(world: FarmWorld, recipe: Recipe, now: Long): FarmWorld {
         val mill = world.mill ?: return world
         if (!canGrind(world, recipe)) return world
-        val start = nextStart(mill.jobs, millAtOnce(world), now)
-        return world.copy(
-            barn = world.barn.add(recipe.input, -recipe.amount),
-            mill = mill.copy(jobs = mill.jobs + MillJob(recipe.key, start)),
-        )
+        return start(world, mill, recipe, now)
+    }
+
+    /** Takes [recipe]'s ingredients from the barn and queues it (the checks are done by the caller). */
+    private fun start(world: FarmWorld, mill: Mill, recipe: Recipe, now: Long): FarmWorld {
+        val begin = nextStart(mill.jobs, millAtOnce(world), now)
+        val barn = recipe.ingredients.entries.fold(world.barn) { b, (item, n) -> b.add(item, -n) }
+        return world.copy(barn = barn, mill = mill.copy(jobs = mill.jobs + MillJob(recipe.key, begin)))
+    }
+
+    /** The recipe whose ingredients are exactly [items] (null when no recipe uses that mix). */
+    fun recipeFor(items: Set<Item>): Recipe? = if (items.isEmpty()) null else Recipe.entries.firstOrNull { it.ingredients.keys == items }
+
+    /**
+     * Tries a mix of [items] from the barn in the mill at [now], the way secret recipes are found.
+     * When the mix is a recipe the barn has enough for, it starts like [grind] (and a secret recipe
+     * is found and remembered). Anything else changes nothing and uses nothing: a mix that is no
+     * recipe, a full queue, a mix bigger than the mill can take or ingredients the barn lacks.
+     * The result says which, without ever telling what a secret recipe needs.
+     */
+    fun tryMix(world: FarmWorld, items: Set<Item>, now: Long): Pair<FarmWorld, MixResult> {
+        val mill = world.mill ?: return world to MixResult.NoMill
+        if (items.size > recipeIngredients(world)) return world to MixResult.TooMany
+        if (items.any { world.count(it) <= 0 }) return world to MixResult.NoRecipe
+        if (!millHasRoom(world)) return world to MixResult.Full
+        val recipe = recipeFor(items) ?: return world to MixResult.NoRecipe
+        val missing = missingItems(world, recipe)
+        if (missing.isNotEmpty()) {
+            // Only a recipe the farm already knows says what it lacks; a secret one stays secret.
+            return world to if (isKnown(world, recipe)) MixResult.Missing(recipe, missing) else MixResult.NoRecipe
+        }
+        val found = !isKnown(world, recipe)
+        val started = start(world, mill, recipe, now)
+        return (if (found) started.copy(discovered = started.discovered + recipe.key) else started) to MixResult.Started(recipe, found)
     }
 
     /** Moves everything the mill has finished into the barn; what is still grinding goes on. */
@@ -764,8 +958,8 @@ object FarmRules {
 
     /**
      * How many different ingredients a recipe of the mill may have. Each step of the mill brings a
-     * step of the recipes with it, as an award (the recipes with more ingredients come with the
-     * feed and secret recipes of backlog item 24; today's recipes all have one).
+     * step of the recipes with it, as an award: the feed takes two, and the secret recipes take
+     * from one to five (backlog item 24).
      */
     fun recipeIngredients(world: FarmWorld): Int = 1 + world.upgrades.mill
 
@@ -867,19 +1061,20 @@ object FarmRules {
 
     /**
      * Brings into the barn everything that is ready: every ripe bed, every animal's products,
-     * what the mill has ground and the fish in the lake's net. Returns the new farm and what
-     * entered the barn, by item. It costs [gatherAllCost]; without something ready or enough
-     * coins nothing changes and nothing is charged (taking things one by one is always free).
+     * what the mill has ground and the fish in the lake's net; then every hungry animal eats one
+     * portion from the barn (see [feed]), so what was just harvested can feed it. Returns the new
+     * farm and what entered the barn, by item. It costs [gatherAllCost]; without something to do
+     * or enough coins nothing changes and nothing is charged (one by one is always free).
      */
     fun gatherAll(world: FarmWorld, now: Long): Pair<FarmWorld, Map<Item, Int>> {
         if (!canGatherAll(world, now)) return world to emptyMap()
         val taken = collectNet(collectMill(collectAll(harvestAll(world, now), now), now), now)
-        val gathered = taken.copy(coins = taken.coins - gatherAllCost(world))
         val brought = Item.entries.mapNotNull { item ->
-            val n = gathered.count(item) - world.count(item)
+            val n = taken.count(item) - world.count(item)
             if (n > 0) item to n else null
         }.toMap()
-        return gathered to brought
+        val fed = feedAll(taken, now)
+        return fed.copy(coins = fed.coins - gatherAllCost(world)) to brought
     }
 
     /** What "Collect all" costs: a base plus a little per bed and per animal, so a bigger farm pays more. */
@@ -888,9 +1083,16 @@ object FarmRules {
     /** Whether "Collect all" can be used now: something is ready and the coins cover [gatherAllCost]. */
     fun canGatherAll(world: FarmWorld, now: Long): Boolean = readyCount(world, now) > 0 && world.coins >= gatherAllCost(world)
 
-    /** How many things are ready to gather: ripe beds, products waiting, jobs the mill finished and fish in the net. */
-    fun readyCount(world: FarmWorld, now: Long): Int =
-        ripeCount(world, now) + waitingCount(world, now) + millDone(world, now) + netWaiting(world, now)
+    /**
+     * How many things "Collect all" would do now: ripe beds, products waiting, jobs the mill
+     * finished, fish in the net and hungry animals the barn (or what is being gathered) can feed.
+     */
+    fun readyCount(world: FarmWorld, now: Long): Int {
+        val ready = ripeCount(world, now) + waitingCount(world, now) + millDone(world, now) + netWaiting(world, now)
+        val toFeed = if (hungryCount(world, now) == 0) 0
+        else feedableCount(collectNet(collectMill(collectAll(harvestAll(world, now), now), now), now), now)
+        return ready + toFeed
+    }
 
     // The market.
 
@@ -902,10 +1104,14 @@ object FarmRules {
 
     // Orders.
 
-    /** Items the farm can make now: unlocked crops, its animals' products, what its mill grinds and the lake's fish. */
+    /**
+     * Items the farm can make now, for the orders: unlocked crops, its animals' products, what its
+     * mill grinds (the basic recipes: the feed is for the animals, and orders for what the secret
+     * recipes make come with the harder orders of backlog item 28) and the lake's fish.
+     */
     fun available(world: FarmWorld): List<Item> =
         unlocked(world).map { it.item } + world.pens.map { it.kind.item }.distinct() +
-            (if (world.mill != null) Recipe.entries.map { it.output } else emptyList()) +
+            (if (world.mill != null) Recipe.entries.filter { it.kind == RecipeKind.BASIC }.map { it.output } else emptyList()) +
             if (world.lake != null) Fish.entries.map { it.item } else emptyList()
 
     /** Tops the board up to [ORDERS] orders. */
@@ -999,7 +1205,18 @@ object FarmRules {
         var w = world
         if (w.version < 1) w = fromV0(w, now)
         if (w.version < 2) w = fromV1(w)
+        if (w.version < 3) w = fromV2(w, now)
         return w
+    }
+
+    /**
+     * Version 2 to 3 (feeding the animals, backlog item 24). Nothing is taken away: every animal
+     * keeps its products, progress and hearts, and starts fed for [FarmFood.OLD_FARM_FED_MINUTES],
+     * so nobody comes back to a farm that stopped. The mill's queue, the barn and the rest stay.
+     */
+    private fun fromV2(old: FarmWorld, now: Long): FarmWorld {
+        val fedUntil = now + FarmFood.OLD_FARM_FED_MINUTES * MINUTE
+        return old.copy(version = 3, pens = old.pens.map { if (it.fedUntil == null) it.copy(fedUntil = fedUntil) else it })
     }
 
     /**

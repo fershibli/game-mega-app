@@ -400,7 +400,7 @@ object FarmSprites {
             "o..owwwwwwwo..",
             "....ooooooo...",
         ),
-    )
+    ) + FarmFoodSprites.products
 
     /**
      * The lake: an oval of water seen from the side, with a sandy bank, lighter water near the
@@ -1297,15 +1297,24 @@ fun DrawScope.drawFarmScene(
             val ready = FarmRules.waiting(pen, scene.now)
             val touched = scene.touch?.takeIf { !it.isPlot && it.index == i }
             stand(frame.forPalette(p), f + Offset(0f, px * 2 - (touched?.hop() ?: 0) * px), px, flip = i % 2 == 1)
-            // The hearts float above the animal, and above its bubble when it has one.
+            // A hungry animal asks for its food in a thought bubble (backlog item 24); a product
+            // waiting then sits in its own bubble beside it.
+            val hungry = FarmRules.isHungry(pen, scene.now)
+            val food = if (hungry) FarmSprites.products.getValue(FarmRules.wants(w, pen)) else null
+            // The hearts float above the animal, and above its bubbles when it has some.
             if (touched != null) {
-                val bubble = if (ready > 0) px * (FarmSprites.products.getValue(pen.kind.item).height + 7) else 0f
+                val bubble = maxOf(
+                    if (ready > 0) px * (FarmSprites.products.getValue(pen.kind.item).height + 7) else 0f,
+                    if (food != null) px * (foodBubbleHeight(food) + 2) else 0f,
+                )
                 heartAnchor = f - Offset(0f, px * (frame.height + 2) + bubble)
             }
+            val side = if (food != null && ready > 0) px * (food.width / 2 + 3) else 0f
+            if (food != null) drawFoodBubble(food, f - Offset(side, px * (frame.height + 2f)), px, c.outline, lerp(Color.White, c.sun, 0.18f))
             if (ready > 0) {
                 // A little speech bubble with the product waiting.
                 val icon = FarmSprites.products.getValue(pen.kind.item)
-                val top = f - Offset(0f, px * (frame.height + 4f))
+                val top = f - Offset(-side, px * (frame.height + 4f))
                 val bw = px * (icon.width + 4)
                 val bh = px * (icon.height + 4)
                 drawRoundRect(Color.White, Offset(top.x - bw / 2, top.y - bh), Size(bw, bh), CornerRadius(px * 2))

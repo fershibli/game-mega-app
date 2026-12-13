@@ -121,7 +121,7 @@
     <string name="farm_up_track_pasture">المرعى</string>
     <string name="farm_up_track_pens">الحظيرة</string>
     <string name="farm_up_mill">طحن المزيد معًا</string>
-    <string name="farm_up_mill_value">معًا: %1$d</string>
+    <string name="farm_up_mill_value">معًا: %1$d · المكونات: %1$d</string>
     <string name="farm_up_soil">تربة أخصب</string>
     <string name="farm_up_soil_value">كل حصاد: %1$d</string>
     <string name="farm_up_beds">مكان لأحواض أكثر</string>
@@ -156,4 +156,34 @@
     <string name="farm_fishing_scene_caught">اصطدت: %1$s، المس لترمي من جديد</string>
     <string name="farm_fishing_scene_gone">هربت السمكة، المس لترمي من جديد</string>
     <string name="farm_fishing_scene_no_bait">لا طُعم، التالي بعد %1$s</string>
+    <!-- Feeding the animals and the mill's recipes (backlog item 24). -->
+    <string name="farm_item_chickenfeed">علف الدجاج</string>
+    <string name="farm_item_cowfeed">علف البقر</string>
+    <string name="farm_item_sheepfeed">علف الخراف</string>
+    <string name="farm_item_cheese">جبن</string>
+    <string name="farm_item_pudding">مهلبية</string>
+    <string name="farm_item_cake">كعكة</string>
+    <string name="farm_item_strawberrypie">فطيرة الفراولة</string>
+    <string name="farm_item_partycake">كعكة الحفلة</string>
+    <string name="farm_hungry">الطعام المطلوب: %1$s</string>
+    <string name="farm_fed">الوجبة: %1$s · الوجبة التالية بعد: %2$s</string>
+    <string name="farm_hours">%1$d س</string>
+    <string name="farm_no_food">لا يوجد منه في الحظيرة بعد: ازرعه ثم المس الحيوان مرة أخرى.</string>
+    <string name="farm_fed_count">حيوانات أُطعمت: %1$d</string>
+    <string name="farm_eats">الطعام: %1$s</string>
+    <string name="farm_recipe_secret">وصفة سرية</string>
+    <string name="farm_secrets_found">الوصفات السرية المكتشفة: %1$d من %2$d</string>
+    <string name="farm_mix_open">جرّب خلطة</string>
+    <string name="farm_mix_title">جرّب خلطة</string>
+    <string name="farm_mix_hint">اختر مكونات من الحظيرة (بحد أقصى: %1$d) واطحنها. إن لم تصنع الخلطة شيئًا فلن يُستهلك شيء.</string>
+    <string name="farm_mix_tip">تلميح: كل وصفة سرية هي الوصفة السابقة مع مكوّن إضافي.</string>
+    <string name="farm_mix_chosen">المختار: %1$d من %2$d</string>
+    <string name="farm_mix_grind">اطحن الخلطة</string>
+    <string name="farm_mix_nothing">هذه الخلطة لا تصنع شيئًا. لم يُستهلك شيء: جرّب غيرها!</string>
+    <string name="farm_mix_found">اكتشاف! وصفة جديدة: %1$s</string>
+    <string name="farm_mix_started">في الطاحونة: %1$s</string>
+    <string name="farm_mix_full">طابور الطاحونة ممتلئ. اجمع الجاهز أولًا.</string>
+    <string name="farm_mix_limit">تخلط الطاحونة بحد أقصى: %1$d. تحسيناتها تسمح بالمزيد.</string>
+    <string name="farm_mix_item">%1$s، في الحظيرة: %2$d</string>
+    <string name="farm_mill_too_small">تحتاج إلى تحسين الطاحونة</string>
 </resources>

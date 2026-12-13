@@ -2,7 +2,7 @@
 
 🌐 [English](../../en/games/farm.md) · [Português](../../pt-BR/games/farm.md) · [Español](../../es/games/farm.md) · [Français](../../fr/games/farm.md) · [Italiano](../../it/games/farm.md) · **Deutsch** · [Русский](../../ru/games/farm.md) · [日本語](../../ja/games/farm.md) · [中文](../../zh-CN/games/farm.md) · [العربية](../../ar/games/farm.md)
 
-Ein kleiner Bauernhof, der in deinem Handy wohnt. Säe, gieße und ernte, kümmere dich um Hühner, Kuh und Schafe, verkaufe in der Scheune und erfülle die Bestellungen der Nachbarn. Es eilt nie und nichts geht verloren: Pflanzen welken nie, Tiere hungern nie, und der Hof wächst weiter, auch wenn die App geschlossen ist.
+Ein kleiner Bauernhof, der in deinem Handy wohnt. Säe, gieße und ernte, kümmere dich um Hühner, Kuh und Schafe, verkaufe in der Scheune und erfülle die Bestellungen der Nachbarn. Es eilt nie und nichts geht verloren: Pflanzen welken nie, ein hungriges Tier wartet nur auf sein Futter (es wird nie krank und verliert keine Herzen), und der Hof wächst weiter, auch wenn die App geschlossen ist.
 
 Vier Knöpfe oben öffnen den **Bauernhof**, die **Bestellungen**, die **Scheune** und die **Erfolge**. Bei größerer Schrift stehen sie in zwei Reihen zu zwei, damit die Wörter groß bleiben. Darüber zeigen eine goldene **Münze** und ein **Stern**, wie viele Münzen und Sterne du hast. Der Hof ist ein einziges Bild: das Feld mit den Beeten, die Koppel mit den Tieren, das Haus und die Scheune. Mit zwei Fingern auseinanderziehen vergrößert es; der runde Knopf stellt es zurück. Ist der Hof vergrößert, ziehe mit einem Finger, um dich zu bewegen.
 
@@ -37,6 +37,14 @@ Kaufe Tiere mit **Tier kaufen**. Jedes erzeugt von selbst sein Produkt und hält
 | Kuh | Milch | 30 Min. | 120 | 22 | 19 |
 | Schaf | Wolle | 60 Min. | 200 | 40 | 56 |
 
+**Füttern.** Ein Tier liefert nur, solange es gefüttert ist. Jedes frisst sein eigenes Futter, eine Pflanze, die vor dem Tier freigeschaltet wird, oder sein Futter aus der Mühle, das länger reicht: eine Portion seines Futters reicht für **4 Stunden**, eine Portion Mühlenfutter für **12 Stunden**. Wenn die Mahlzeit aufgebraucht ist, erscheint über dem Tier eine Blase mit dem, was es frisst. Tippe auf das Tier, und es frisst eine Portion aus der Scheune (sein Mühlenfutter, wenn es welches gibt, sonst sein eigenes Futter); auch **Alles einsammeln** füttert alle hungrigen Tiere. Ein hungriges Tier wartet nur: Es wird nie krank, verliert keine Herzen und behält, was es schon gemacht hatte; gefüttert macht es dort weiter, wo es aufgehört hat. Ein neues Tier kommt für 4 Stunden gefüttert an, und die Tiere eines Hofs aus einer älteren App-Version sind anfangs für 12 Stunden gefüttert.
+
+| Tier | Frisst | Reicht | Futter aus der Mühle | Reicht |
+|---|---|---|---|---|
+| Huhn | Salat | 4 Std. | Hühnerfutter | 12 Std. |
+| Kuh | Mais | 4 Std. | Kuhfutter | 12 Std. |
+| Schaf | Karotte | 4 Std. | Schaffutter | 12 Std. |
+
 **Zuneigung.** Tippe auf ein bepflanztes Beet oder ein Tier: Es antwortet mit einem kleinen Hüpfer oder Wackeln, und ein Herzchen schwebt darüber nach oben. Jedes Tier hat **1 bis 5 Herzen** Zuneigung („Zuneigung: 3 von 5“ in der Beschreibung, für Screenreader), und beim Antippen erscheinen so viele Herzen zusammen, wie es hat. Sie wächst, wenn du das Tier streichelst (ein Streicheln zählt pro Tier einmal alle **2 Stunden**, mit ständigem Tippen ist sie also nicht sofort voll) und mit den Tagen. Sie sinkt nie, und nichts geht verloren oder fehlt, egal wie: Es ist nur zum Kuscheln. Das Tippen tut weiterhin, was es vorher tat (einsammeln, ernten, die Karte lesen). Bei ausgeschalteten Animationen bewegt sich nichts, und das Herz bleibt nur einen Moment still stehen. Jedes Herz braucht **10** Punkte: einen für jedes Streicheln, das zählt, und einen für jeden Tag auf dem Hof; die fünf Herzen brauchen also Tage der Pflege. Wenn du ein Tier antippst, zeigt die Karte über dem Hof seine Herzen genauso.
 
 ## Bauen und die Mühle
@@ -50,6 +58,13 @@ Tippen Sie auf die Mühle, um ihre Karte zu öffnen: Jedes Rezept zeigt die Zuta
 |---|---|---|---|
 | Maismehl | 2 Mais | 10 Min. | 22 |
 | Weizenmehl | 2 Weizen | 12 Min. | 26 |
+| Hühnerfutter | 1 Mais, 1 Weizen | 8 Min. | 20 |
+| Kuhfutter | 1 Mais, 1 Karotte | 8 Min. | 16 |
+| Schaffutter | 1 Weizen, 1 Karotte | 8 Min. | 18 |
+
+Das Mühlenfutter braucht zwei verschiedene Zutaten, also die erste Verbesserung der Mühle (bis dahin sagt sein Knopf „Die Mühle verbessern“). Jede Verbesserung der Mühle erlaubt einem Rezept eine verschiedene Zutat mehr, bis zu fünf.
+
+**Geheimrezepte.** Die Mühle kennt außerdem **5 Geheimrezepte**, die kein Bildschirm zeigt, bevor du sie findest. Tippe auf der Karte der Mühle auf **Mischung probieren**: Jede Sache in der Scheune ist ein großer Knopf. Wähle bis zu so viele, wie die Mühle mischen kann, und tippe auf **Mischung mahlen**. Ist die Mischung ein Rezept, beginnt es sofort; ein Geheimrezept wird gefunden („Entdeckt! Neues Rezept: …“) und steht von da an mit seinen Zutaten auf der Karte, mit einem Tipp zu mahlen. Eine Mischung, aus der nichts wird, verbraucht nichts: Die Zutaten bleiben in der Scheune, und du kannst eine andere probieren. Die Geheimrezepte brauchen eine bis fünf verschiedene Zutaten (je eine), die großen also Verbesserungen der Mühle, und jedes ist das vorige mit einer Zutat mehr. Was sie ergeben, bringt viel mehr ein als das, was hineingeht.
 
 ## Bestellungen und Sterne
 Die Nachbarn bestellen ein paar Dinge auf einmal und zahlen **anderthalbmal so viel** wie der Markt, dazu einen **Stern**. **Liefern** leuchtet auf, wenn die Scheune alles hat. **Andere Bestellung** tauscht eine Bestellung kostenlos gegen eine neue. Sterne bringen neue Samen und Tiere, wie die Tabellen zeigen.
@@ -85,7 +100,7 @@ Wenn der Hof gewachsen ist, kaufen die Münzen **Verbesserungen**. Sie stehen in
 | Teich | Menü des Teichs, **Bauen** | mit dem Teich | jeder Schritt lässt den Köder ein paar Minuten früher zurückkommen (30 → 5 Min.) und die Dose ein paar mehr fassen (5 → 30); der 2., 5. und 8. Schritt bringen eine Angel mehr (bis 4) | 9 | 5000 | 142500 |
 | Teichnetz | Menü des Teichs, **Bauen** | mit dem Netz | schneller (20 → 15 → 10 → 5 Min.) oder hält einen Fisch mehr (3 → 4), abwechselnd | 4 | 20000 | 82000 |
 
-Jeder Schritt kostet etwas mehr als der vorige. Jeder Schritt der Mühle öffnet auch einen Schritt der Rezepte (Rezepte mit mehr Zutaten), für die neuen Rezepte, die noch kommen.
+Jeder Schritt kostet etwas mehr als der vorige. Jeder Schritt der Mühle öffnet auch einen Schritt der Rezepte: Rezepte mit einer verschiedenen Zutat mehr (das Mühlenfutter braucht zwei, die Geheimrezepte bis zu fünf).
 
 ## Die Scheune
 Alles, was du erntest und einsammelst, wartet mit seinem Preis in der Scheune. **1 verkaufen** oder **Alles verkaufen** macht Münzen daraus. Wenn die Münzen ausgehen, gibt es immer etwas zu verkaufen, oder einen Salat, den man für zwei Münzen säen kann.

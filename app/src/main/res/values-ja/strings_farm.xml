@@ -121,7 +121,7 @@
     <string name="farm_up_track_pasture">牧草</string>
     <string name="farm_up_track_pens">囲い</string>
     <string name="farm_up_mill">一度にもっと挽く</string>
-    <string name="farm_up_mill_value">一度に：%1$d</string>
+    <string name="farm_up_mill_value">一度に：%1$d・材料：%1$d</string>
     <string name="farm_up_soil">肥えた土</string>
     <string name="farm_up_soil_value">1回の収穫：%1$d</string>
     <string name="farm_up_beds">畑を広げる</string>
@@ -156,4 +156,34 @@
     <string name="farm_fishing_scene_caught">釣れた：%1$s。タップでもう一度投げる</string>
     <string name="farm_fishing_scene_gone">魚がにげました。タップでもう一度投げる</string>
     <string name="farm_fishing_scene_no_bait">えさなし。次は%1$s後</string>
+    <!-- Feeding the animals and the mill's recipes (backlog item 24). -->
+    <string name="farm_item_chickenfeed">ニワトリのえさ</string>
+    <string name="farm_item_cowfeed">ウシのえさ</string>
+    <string name="farm_item_sheepfeed">ヒツジのえさ</string>
+    <string name="farm_item_cheese">チーズ</string>
+    <string name="farm_item_pudding">プリン</string>
+    <string name="farm_item_cake">ケーキ</string>
+    <string name="farm_item_strawberrypie">いちごのタルト</string>
+    <string name="farm_item_partycake">パーティーケーキ</string>
+    <string name="farm_hungry">おなかがすいています、食べるもの：%1$s</string>
+    <string name="farm_fed">食べました：%1$s・次の食事まで：%2$s</string>
+    <string name="farm_hours">%1$d時間</string>
+    <string name="farm_no_food">納屋にまだありません。育ててから、もう一度動物をタップしてください。</string>
+    <string name="farm_fed_count">えさをあげた動物：%1$d</string>
+    <string name="farm_eats">食べるもの：%1$s</string>
+    <string name="farm_recipe_secret">ひみつのレシピ</string>
+    <string name="farm_secrets_found">見つけたひみつのレシピ：%1$d／%2$d</string>
+    <string name="farm_mix_open">まぜてみる</string>
+    <string name="farm_mix_title">まぜてみる</string>
+    <string name="farm_mix_hint">納屋から材料を選んで（最大：%1$d）ひきます。何もできないまぜ方なら、何も使われません。</string>
+    <string name="farm_mix_tip">ヒント：ひみつのレシピは、ひとつ前のレシピに材料をひとつ足したものです。</string>
+    <string name="farm_mix_chosen">選んだ数：%1$d／%2$d</string>
+    <string name="farm_mix_grind">まぜてひく</string>
+    <string name="farm_mix_nothing">このまぜ方では何もできません。何も使っていません。別のまぜ方を試しましょう！</string>
+    <string name="farm_mix_found">発見！新しいレシピ：%1$s</string>
+    <string name="farm_mix_started">風車小屋に入れました：%1$s</string>
+    <string name="farm_mix_full">順番待ちがいっぱいです。先にできあがったものを集めましょう。</string>
+    <string name="farm_mix_limit">一度にまぜられる材料：最大%1$d。改良するともっと増えます。</string>
+    <string name="farm_mix_item">%1$s、納屋に：%2$d</string>
+    <string name="farm_mill_too_small">風車小屋の改良が必要です</string>
 </resources>
