@@ -121,7 +121,7 @@
     <string name="farm_up_track_pasture">Weide</string>
     <string name="farm_up_track_pens">Gehege</string>
     <string name="farm_up_mill">Mehr auf einmal mahlen</string>
-    <string name="farm_up_mill_value">Auf einmal: %1$d</string>
+    <string name="farm_up_mill_value">Auf einmal: %1$d · Zutaten: %1$d</string>
     <string name="farm_up_soil">Fruchtbarerer Boden</string>
     <string name="farm_up_soil_value">Jede Ernte: %1$d</string>
     <string name="farm_up_beds">Platz für mehr Beete</string>
@@ -156,4 +156,34 @@
     <string name="farm_fishing_scene_caught">gefangen: %1$s, tippen zum erneuten Auswerfen</string>
     <string name="farm_fishing_scene_gone">der Fisch ist weg, tippen zum erneuten Auswerfen</string>
     <string name="farm_fishing_scene_no_bait">kein Köder, der nächste in %1$s</string>
+    <!-- Feeding the animals and the mill's recipes (backlog item 24). -->
+    <string name="farm_item_chickenfeed">Hühnerfutter</string>
+    <string name="farm_item_cowfeed">Kuhfutter</string>
+    <string name="farm_item_sheepfeed">Schaffutter</string>
+    <string name="farm_item_cheese">Käse</string>
+    <string name="farm_item_pudding">Pudding</string>
+    <string name="farm_item_cake">Kuchen</string>
+    <string name="farm_item_strawberrypie">Erdbeertorte</string>
+    <string name="farm_item_partycake">Festtorte</string>
+    <string name="farm_hungry">hungrig, frisst: %1$s</string>
+    <string name="farm_fed">hat gefressen: %1$s · nächste Mahlzeit in: %2$s</string>
+    <string name="farm_hours">%1$d Std.</string>
+    <string name="farm_no_food">In der Scheune ist noch nichts davon: säe es und tippe dann noch einmal auf das Tier.</string>
+    <string name="farm_fed_count">Gefütterte Tiere: %1$d</string>
+    <string name="farm_eats">Frisst: %1$s</string>
+    <string name="farm_recipe_secret">Geheimrezept</string>
+    <string name="farm_secrets_found">Gefundene Geheimrezepte: %1$d von %2$d</string>
+    <string name="farm_mix_open">Mischung probieren</string>
+    <string name="farm_mix_title">Mischung probieren</string>
+    <string name="farm_mix_hint">Wähle Zutaten aus der Scheune (höchstens: %1$d) und mahle sie. Wird aus der Mischung nichts, wird nichts verbraucht.</string>
+    <string name="farm_mix_tip">Tipp: Jedes Geheimrezept ist das vorige mit einer Zutat mehr.</string>
+    <string name="farm_mix_chosen">Gewählt: %1$d von %2$d</string>
+    <string name="farm_mix_grind">Mischung mahlen</string>
+    <string name="farm_mix_nothing">Aus dieser Mischung wird nichts. Nichts wurde verbraucht: probiere eine andere!</string>
+    <string name="farm_mix_found">Entdeckt! Neues Rezept: %1$s</string>
+    <string name="farm_mix_started">In der Mühle: %1$s</string>
+    <string name="farm_mix_full">Die Warteschlange der Mühle ist voll. Hole zuerst ab, was fertig ist.</string>
+    <string name="farm_mix_limit">Die Mühle mischt höchstens: %1$d. Ihre Verbesserungen schaffen Platz für mehr.</string>
+    <string name="farm_mix_item">%1$s, in der Scheune: %2$d</string>
+    <string name="farm_mill_too_small">Die Mühle verbessern</string>
 </resources>

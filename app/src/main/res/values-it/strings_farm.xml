@@ -121,7 +121,7 @@
     <string name="farm_up_track_pasture">Pascolo</string>
     <string name="farm_up_track_pens">Recinto</string>
     <string name="farm_up_mill">Macinare di più insieme</string>
-    <string name="farm_up_mill_value">Insieme: %1$d</string>
+    <string name="farm_up_mill_value">Insieme: %1$d · Ingredienti: %1$d</string>
     <string name="farm_up_soil">Terra più fertile</string>
     <string name="farm_up_soil_value">Ogni raccolto: %1$d</string>
     <string name="farm_up_beds">Spazio per più aiuole</string>
@@ -156,4 +156,34 @@
     <string name="farm_fishing_scene_caught">pescato: %1$s, tocca per lanciare di nuovo</string>
     <string name="farm_fishing_scene_gone">il pesce è scappato, tocca per lanciare di nuovo</string>
     <string name="farm_fishing_scene_no_bait">niente esca, la prossima tra %1$s</string>
+    <!-- Feeding the animals and the mill's recipes (backlog item 24). -->
+    <string name="farm_item_chickenfeed">Mangime per galline</string>
+    <string name="farm_item_cowfeed">Mangime per mucche</string>
+    <string name="farm_item_sheepfeed">Mangime per pecore</string>
+    <string name="farm_item_cheese">Formaggio</string>
+    <string name="farm_item_pudding">Budino</string>
+    <string name="farm_item_cake">Torta</string>
+    <string name="farm_item_strawberrypie">Crostata di fragole</string>
+    <string name="farm_item_partycake">Torta di festa</string>
+    <string name="farm_hungry">ha fame, mangia: %1$s</string>
+    <string name="farm_fed">ha mangiato: %1$s · prossimo pasto tra: %2$s</string>
+    <string name="farm_hours">%1$d h</string>
+    <string name="farm_no_food">Nel fienile non ce n\'è ancora: seminalo e tocca di nuovo l\'animale.</string>
+    <string name="farm_fed_count">Animali nutriti: %1$d</string>
+    <string name="farm_eats">Mangia: %1$s</string>
+    <string name="farm_recipe_secret">Ricetta segreta</string>
+    <string name="farm_secrets_found">Ricette segrete scoperte: %1$d su %2$d</string>
+    <string name="farm_mix_open">Prova un miscuglio</string>
+    <string name="farm_mix_title">Prova un miscuglio</string>
+    <string name="farm_mix_hint">Scegli gli ingredienti dal fienile (al massimo: %1$d) e macinali. Se il miscuglio non dà niente, non si usa niente.</string>
+    <string name="farm_mix_tip">Suggerimento: ogni ricetta segreta è la precedente con un ingrediente in più.</string>
+    <string name="farm_mix_chosen">Scelti: %1$d su %2$d</string>
+    <string name="farm_mix_grind">Macina il miscuglio</string>
+    <string name="farm_mix_nothing">Questo miscuglio non dà niente. Non è stato usato niente: provane un altro!</string>
+    <string name="farm_mix_found">Scoperta! Nuova ricetta: %1$s</string>
+    <string name="farm_mix_started">Nel mulino: %1$s</string>
+    <string name="farm_mix_full">La coda del mulino è piena. Prima raccogli ciò che è pronto.</string>
+    <string name="farm_mix_limit">Il mulino mescola al massimo: %1$d. I suoi miglioramenti fanno posto a più ingredienti.</string>
+    <string name="farm_mix_item">%1$s, nel fienile: %2$d</string>
+    <string name="farm_mill_too_small">Serve migliorare il mulino</string>
 </resources>
