@@ -39,7 +39,6 @@
     <string name="farm_have_need">%1$s: %2$d of %3$d</string>
     <string name="farm_order_reward">Reward: a star, coins +%1$d</string>
     <string name="farm_deliver">Deliver</string>
-    <string name="farm_skip">Another order</string>
     <string name="farm_delivered">Order delivered! A star, and coins +%1$d.</string>
     <string name="farm_barn_empty">The barn is empty. Harvest the field and collect from the animals.</string>
     <string name="farm_barn_row">%1$s: %2$d · price: %3$d</string>
@@ -186,4 +185,7 @@
     <string name="farm_mix_limit">The mill mixes at most: %1$d. Its upgrades make room for more.</string>
     <string name="farm_mix_item">%1$s, in the barn: %2$d</string>
     <string name="farm_mill_too_small">Needs a mill upgrade</string>
+    <string name="farm_skip_charges">Another order (%1$d/%2$d)</string>
+    <string name="farm_skip_next">Next “Another order”: %1$s</string>
+    <string name="farm_animals_delivered">Sold! The animals went to the buyer. A star, and coins +%1$d.</string>
 </resources>

@@ -67,7 +67,25 @@ El pienso lleva dos ingredientes distintos, así que necesita la primera mejora 
 **Recetas secretas.** El molino también conoce **5 recetas secretas**, que ninguna pantalla muestra hasta que las descubres. Toca **Probar una mezcla** en la tarjeta del molino: cada cosa del granero es un botón grande. Elige hasta tantas como el molino pueda mezclar y toca **Moler la mezcla**. Si la mezcla es una receta, empieza enseguida; una receta secreta queda descubierta ("¡Descubrimiento! Receta nueva: …") y desde entonces aparece en la tarjeta con sus ingredientes, lista para moler con un toque. Una mezcla que no da nada no gasta nada: los ingredientes siguen en el granero y puedes probar otra. Las recetas secretas llevan de uno a cinco ingredientes distintos (uno de cada), así que las más grandes necesitan mejoras del molino, y cada una es la anterior con un ingrediente más. Lo que hacen se vende por mucho más de lo que lleva.
 
 ## Pedidos y estrellas
-Los vecinos piden unas cuantas cosas cada vez y pagan **la mitad más** que el mercado, y además una **estrella**. **Entregar** se activa cuando el granero lo tiene todo. **Otro pedido** cambia el pedido por uno nuevo, gratis. Las estrellas traen nuevas semillas y animales, como muestran las tablas.
+Los vecinos piden unas cuantas cosas cada vez y pagan **la mitad más** que el mercado, y además una **estrella**. **Entregar** se activa cuando el granero lo tiene todo. Las estrellas traen nuevas semillas y animales, como muestran las tablas.
+
+**Otro pedido** cambia el pedido por uno nuevo. Tiene **3 cargas**, que se ven en el botón ("Otro pedido (2/3)"), y una vuelve **cada hora**. Mientras una está en camino, una línea encima de los pedidos dice cuándo llega; sin cargas, el botón descansa hasta entonces.
+
+**Pedidos más grandes para una granja más grande.** Cuantas más monedas tienes, más piden los vecinos, por tramos:
+
+| Monedas | Cosas distintas | De cada una (baratas / caras) | Pedidos de animales | Recetas secretas |
+|---|---|---|---|---|
+| 0 | 1 a 3 | 1–4 / 1–2 | no | no |
+| 2500 | 1 a 3 | 2–6 / 1–3 | 1 pedido de cada 6, 1 animal | sí |
+| 6000 | 2 a 3 | 3–8 / 2–4 | 1 de cada 5, hasta 2 | sí |
+| 15000 | 2 a 3 | 4–10 / 2–5 | 1 de cada 4, hasta 2 | sí |
+| 40000 | 3 | 5–12 / 3–6 | 1 de cada 4, hasta 3 | sí |
+
+Las cosas caras valen 20 monedas o más. Un pedido nunca pide más de lo que la granja hace de una vez: una cosecha de todos los bancales, una recogida de sus animales de ese tipo, toda la cola del molino, o una lata llena de cebos (y la red) para los peces.
+
+**Pedidos de animales.** Un vecino puede pedir animales con cierto cariño: "Gallina: 0 de 1", con una fila de al menos 2 corazones debajo. Solo pide animales que tienes y ya has conseguido, nunca más de los que caben en el corral, y como mucho un corazón más que tu animal más querido de ese tipo, así que las caricias y los días bastan. **Vender** vende al comprador exactamente esos animales: se van los menos queridos que tienen corazones suficientes, lo que tenían listo va antes al granero y los corrales quedan libres. Cada animal paga su precio más la mitad, y un cuarto de su precio más por cada corazón pedido (una gallina con 3 corazones: 90 monedas), y además una estrella.
+
+**Recetas secretas en los pedidos.** Los vecinos también piden lo que hacen las recetas secretas que ya descubriste (queso, flan…). Nunca piden una que no hayas descubierto, así que un pedido nunca revela una receta.
 
 **Pedidos especiales.** Una granja empezada en una versión anterior de la app puede tener animales que ahora necesitan más estrellas. Cada tipo llega como un **pedido especial**, en una tarjeta de otro color con la etiqueta **Pedido especial**, con cuántos son y sus corazones ("Vaca: 1", con una fila de corazones debajo: los ganados en color y el resto en gris). Esos animales ya son tuyos, así que **Vender** siempre está listo: vende al comprador justo los animales que lista la tarjeta. Salen de la granja y sus corrales quedan libres, lo que tuvieran listo pasa antes al granero, y paga monedas y una estrella como cualquier pedido. No se pierde nada más, y la tarjeta lo avisa antes de que toques. Los pedidos especiales no tienen **Otro pedido** y no ocupan el lugar de los pedidos de siempre.
 

@@ -157,7 +157,7 @@ fun FarmGame(host: GameHost) {
         val loaded = store.load(FARM_WORLD_KEY, FarmWorld.serializer())
         val saved = loaded?.let { FarmRules.migrate(it, clock.now()) }
         if (saved != null && saved != loaded) store.save(FARM_WORLD_KEY, FarmWorld.serializer(), saved)
-        mutableStateOf(FarmRules.adoptUnknown(FarmRules.rescue(FarmRules.fillOrders(saved ?: FarmRules.newFarm()), clock.now()), clock.now()))
+        mutableStateOf(FarmRules.adoptUnknown(FarmRules.rescue(FarmRules.fillOrders(saved ?: FarmRules.newFarm(), clock.now()), clock.now()), clock.now()))
     }
     // Every change applies to the latest farm, so quick taps in a row all count.
     val change: ((FarmWorld) -> FarmWorld) -> Unit = { f ->
@@ -1459,12 +1459,26 @@ private fun ItemIcon(item: Item, p: Palette) {
 @Composable
 private fun OrdersTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, change: ((FarmWorld) -> FarmWorld) -> Unit, say: (String?) -> Unit) {
     val scroll = rememberScrollState()
+    val skips = FarmRules.skipsLeft(w, now)
+    val lessMinute = stringResource(R.string.farm_less_minute)
+    val minutesLeft = stringResource(R.string.farm_minutes_left)
+    // The number keeps its unit on the same line, even at the largest text.
+    fun left(ms: Long): String =
+        ((ms + 59_999L) / 60_000L).toInt().let { if (it <= 1) lessMinute else minutesLeft.format(it) }.replace(' ', '\u00A0')
     Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         // Special orders first: they are few, stay until delivered and are not part of the usual three.
         w.specials.forEachIndexed { i, order -> SpecialOrderCard(i, order, w, now, time, p, change, say) }
+        // While a charge of "Another order" is on its way, when it comes back.
+        if (skips < FarmRules.SKIPS && w.orders.isNotEmpty()) {
+            Text(
+                stringResource(R.string.farm_skip_next, left(FarmRules.nextSkipMs(w, now))), Modifier.testTag("farm-skip-next"),
+                style = MaterialTheme.typography.bodyLarge, color = p.text,
+            )
+        }
         w.orders.forEachIndexed { i, order ->
-            val ok = FarmRules.canDeliver(w, order)
-            val delivered = stringResource(R.string.farm_delivered, order.coins)
+            val ok = FarmRules.canDeliver(w, order, now)
+            val kind = order.kind
+            val delivered = if (kind != null) stringResource(R.string.farm_animals_delivered, order.coins) else stringResource(R.string.farm_delivered, order.coins)
             Card(Modifier.testTag("farm-order-$i")) {
                 order.items.forEach { (key, need) ->
                     val item = Item.fromKey(key) ?: return@forEach
@@ -1478,10 +1492,33 @@ private fun OrdersTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, cha
                         )
                     }
                 }
+                if (kind != null) {
+                    // Animals with a given affection: how many the farm has like that, the hearts asked, and that they leave.
+                    val have = FarmRules.fondAnimals(w, kind, order.hearts, now)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        val art = FarmSprites.animals.getValue(kind)[0].adaptedTo(p)
+                        Canvas(Modifier.size(48.dp)) { drawFitted(art) }
+                        Spacer(Modifier.width(10.dp))
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                stringResource(R.string.farm_have_need, stringResource(kind.label), minOf(have, order.count), order.count),
+                                style = MaterialTheme.typography.titleMedium, color = if (have >= order.count) p.success else p.text,
+                            )
+                            HeartRow(order.hearts, p, Modifier.testTag("farm-order-hearts-$i"))
+                        }
+                    }
+                    Text(stringResource(R.string.farm_special_note), style = MaterialTheme.typography.bodyLarge, color = p.text)
+                }
                 PricedText(stringResource(R.string.farm_order_reward_shown, price("+${order.coins}")), stringResource(R.string.farm_order_reward, order.coins), MaterialTheme.typography.titleMedium, p.text)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    BigButton(stringResource(R.string.farm_deliver), { change { FarmRules.deliver(it, i) }; say(delivered) }, Modifier.weight(1f).testTag("farm-deliver-$i"), enabled = ok, compact = true)
-                    BigButton(stringResource(R.string.farm_skip), { change { FarmRules.skip(it, i) } }, Modifier.weight(1f), style = ButtonStyle.SECONDARY, compact = true)
+                    BigButton(
+                        stringResource(if (kind != null) R.string.farm_special_sell else R.string.farm_deliver),
+                        { change { FarmRules.deliver(it, i, time()) }; say(delivered) }, Modifier.weight(1f).testTag("farm-deliver-$i"), enabled = ok, compact = true,
+                    )
+                    BigButton(
+                        stringResource(R.string.farm_skip_charges, skips, FarmRules.SKIPS), { change { FarmRules.skip(it, i, time()) } },
+                        Modifier.weight(1f).testTag("farm-skip-$i"), style = ButtonStyle.SECONDARY, enabled = skips > 0, compact = true,
+                    )
                 }
             }
         }

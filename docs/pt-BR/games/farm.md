@@ -67,7 +67,25 @@ A ração leva dois ingredientes diferentes, por isso precisa da primeira melhor
 **Receitas secretas.** O moinho também conhece **5 receitas secretas**, que nenhuma tela mostra antes de você descobrir. Toque em **Experimentar uma mistura** no cartão do moinho: cada item do celeiro vira um botão grande. Escolha até quantos o moinho consegue misturar e toque em **Moer a mistura**. Se a mistura for uma receita, ela começa na hora; uma receita secreta é descoberta ("Descoberta! Receita nova: …") e passa a aparecer no cartão com os ingredientes, pronta para moer com um toque. Uma mistura que não vira nada não gasta nada: os ingredientes continuam no celeiro e você pode tentar outra. As receitas secretas levam de um a cinco ingredientes diferentes (um de cada), então as maiores precisam de melhorias do moinho, e cada uma é a anterior com mais um ingrediente. O que elas fazem vende por bem mais do que o que vai nelas.
 
 ## Pedidos e estrelas
-Os vizinhos pedem algumas coisas de cada vez e pagam **metade a mais** que o mercado, e ainda dão uma **estrela**. **Entregar** acende quando o celeiro tem tudo. **Outro pedido** troca o pedido por um novo, de graça. As estrelas liberam novas sementes e animais, como mostram as tabelas.
+Os vizinhos pedem algumas coisas de cada vez e pagam **metade a mais** que o mercado, e ainda dão uma **estrela**. **Entregar** acende quando o celeiro tem tudo. As estrelas liberam novas sementes e animais, como mostram as tabelas.
+
+**Outro pedido** troca o pedido por um novo. Ele tem **3 cargas**, que aparecem no botão ("Outro pedido (2/3)"), e uma volta **a cada hora**. Enquanto uma está a caminho, uma linha acima dos pedidos diz quando ela chega; sem carga, o botão descansa até lá.
+
+**Pedidos maiores para uma fazenda maior.** Quanto mais moedas você tem, mais os vizinhos pedem, em faixas:
+
+| Moedas | Coisas diferentes | De cada (baratas / caras) | Pedidos de animais | Receitas secretas |
+|---|---|---|---|---|
+| 0 | 1 a 3 | 1–4 / 1–2 | não | não |
+| 2500 | 1 a 3 | 2–6 / 1–3 | 1 pedido em 6, 1 animal | sim |
+| 6000 | 2 a 3 | 3–8 / 2–4 | 1 em 5, até 2 | sim |
+| 15000 | 2 a 3 | 4–10 / 2–5 | 1 em 4, até 2 | sim |
+| 40000 | 3 | 5–12 / 3–6 | 1 em 4, até 3 | sim |
+
+Coisas caras valem 20 moedas ou mais. Um pedido nunca pede mais do que a fazenda faz de uma vez: uma colheita de todos os canteiros, uma coleta dos animais daquele tipo, a fila inteira do moinho, ou uma lata cheia de iscas (e a rede) para os peixes.
+
+**Pedidos de animais.** Um vizinho pode pedir animais com certo carinho: "Galinha: 0 de 1", com uma fileira de pelo menos 2 corações embaixo. Ele só pede animais que você tem e já conquistou, nunca mais do que o cercado comporta, e no máximo um coração a mais que o seu animal mais querido daquele tipo, então os carinhos e os dias chegam lá. **Vender** vende para o comprador exatamente esses animais: saem os menos queridos que têm corações suficientes, o que já estava pronto vai antes para o celeiro, e os cercados ficam livres. Cada animal paga o preço dele mais a metade, e mais um quarto do preço por coração pedido (uma galinha com 3 corações: 90 moedas), e ainda uma estrela.
+
+**Receitas secretas nos pedidos.** Os vizinhos também pedem o que as receitas secretas que você já descobriu fazem (queijo, pudim…). Nunca pedem uma que você ainda não descobriu, então um pedido nunca entrega uma receita.
 
 **Pedidos especiais.** Uma fazenda começada numa versão antiga do app pode ter animais que agora precisam de mais estrelas. Cada tipo vira um **pedido especial**, num cartão de outra cor com o rótulo **Pedido especial**, com quantos são e os corações deles ("Vaca: 1", com uma fileira de corações embaixo: os conquistados coloridos, os outros cinza). Esses animais já são seus, então **Vender** está sempre pronto: vende para o comprador exatamente os animais que o cartão lista. Eles saem da fazenda e os cercados ficam livres, o que já estava pronto vai antes para o celeiro, e paga moedas e uma estrela como qualquer pedido. Nada mais se perde, e o cartão avisa antes de você tocar. Pedidos especiais não têm **Outro pedido** e não ocupam o lugar dos pedidos comuns.
 

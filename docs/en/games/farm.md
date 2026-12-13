@@ -67,7 +67,25 @@ The feed takes two different ingredients, so it needs the first mill upgrade (un
 **Secret recipes.** The mill also knows **5 secret recipes**, which no screen shows until you find them. Tap **Try a mix** on the mill's card: every item in the barn is a big button. Choose up to as many as the mill can mix and tap **Grind the mix**. If the mix is a recipe, it starts at once; a secret recipe is found ("Discovery! A new recipe: …") and is listed on the card from then on with its ingredients, ready to grind with one tap. A mix that makes nothing uses nothing: the ingredients stay in the barn and you can try another. The secret recipes take one to five different ingredients (one of each), so the bigger ones need mill upgrades, and each one is the one before it with one more ingredient. What they make sells for much more than what goes into it.
 
 ## Orders and stars
-Neighbours ask for a few things at a time and pay **half as much again** as the market, plus a **star**. **Deliver** lights up when the barn has everything. **Another order** swaps an order for a new one, free. Stars bring new seeds and animals, as the tables show.
+Neighbours ask for a few things at a time and pay **half as much again** as the market, plus a **star**. **Deliver** lights up when the barn has everything. Stars bring new seeds and animals, as the tables show.
+
+**Another order** swaps an order for a new one. It has **3 charges**, shown on the button ("Another order (2/3)"), and one comes back **every hour**. While one is on its way, a line above the orders says when it comes; with no charge left, the button rests until then.
+
+**Bigger orders for a bigger farm.** The more coins you have, the more the neighbours ask, in steps:
+
+| Coins | Different things | Of each (cheap / dear) | Orders for animals | Secret recipes |
+|---|---|---|---|---|
+| 0 | 1 to 3 | 1–4 / 1–2 | no | no |
+| 2500 | 1 to 3 | 2–6 / 1–3 | 1 order in 6, 1 animal | yes |
+| 6000 | 2 to 3 | 3–8 / 2–4 | 1 in 5, up to 2 | yes |
+| 15000 | 2 to 3 | 4–10 / 2–5 | 1 in 4, up to 2 | yes |
+| 40000 | 3 | 5–12 / 3–6 | 1 in 4, up to 3 | yes |
+
+Dear things are worth 20 coins or more. An order never asks for more than the farm makes in one go: one harvest of all its beds, one collection of its animals of that kind, the mill's whole queue, or a full bait tin (and the net) for fish.
+
+**Orders for animals.** A neighbour may ask for animals with some affection: "Chicken: 0 of 1", with a row of at least 2 hearts below. They only ask for animals you have and have earned, never more than the paddock holds, and at most one heart more than your fondest animal of that kind, so pats and days get you there. **Sell** sells exactly those animals to the buyer: the least fond ones with enough hearts go, anything they had ready goes to the barn first, and their pens are free. Each animal pays its price plus half, and a quarter of its price more for each heart asked (a chicken with 3 hearts: 90 coins), plus a star.
+
+**Secret recipes in the orders.** The neighbours also ask for what the secret recipes you have found make (cheese, pudding…). They never ask for one you have not found, so an order never gives a recipe away.
 
 **Special orders.** A farm started in an older version of the app may have animals that now need more stars. Each kind comes as a **special order**, on a card of another colour labelled **Special order**, with how many there are and their hearts ("Cow: 1", with a row of hearts below: the ones earned in colour, the rest in grey). These animals are already yours, so **Sell** is always ready: it sells exactly the animals the card lists to the buyer. They leave the farm and their pens are free, anything they had ready goes to the barn first, and it pays coins and a star like any order. Nothing else is lost, and the card says so before you press. Special orders have no **Another order** and do not take the place of the usual orders.
 

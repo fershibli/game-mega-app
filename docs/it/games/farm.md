@@ -67,7 +67,25 @@ Il mangime richiede due ingredienti diversi, quindi serve il primo miglioramento
 **Ricette segrete.** Il mulino conosce anche **5 ricette segrete**, che nessuna schermata mostra finché non le scopri. Tocca **Prova un miscuglio** nella scheda del mulino: ogni cosa del fienile è un grande pulsante. Scegline quante il mulino riesce a mescolare e tocca **Macina il miscuglio**. Se il miscuglio è una ricetta, parte subito; una ricetta segreta viene scoperta ("Scoperta! Nuova ricetta: …") e da allora compare nella scheda con i suoi ingredienti, pronta da macinare con un tocco. Un miscuglio che non dà niente non usa niente: gli ingredienti restano nel fienile e puoi provarne un altro. Le ricette segrete richiedono da uno a cinque ingredienti diversi (uno per tipo), quindi le più grandi richiedono miglioramenti del mulino, e ognuna è la precedente con un ingrediente in più. Ciò che producono si vende molto più di ciò che serve per farle.
 
 ## Ordini e stelle
-I vicini chiedono poche cose alla volta e pagano **la metà in più** del mercato, più una **stella**. **Consegna** si accende quando il fienile ha tutto. **Altro ordine** cambia l’ordine con uno nuovo, gratis. Le stelle portano nuovi semi e animali, come mostrano le tabelle.
+I vicini chiedono poche cose alla volta e pagano **la metà in più** del mercato, più una **stella**. **Consegna** si accende quando il fienile ha tutto. Le stelle portano nuovi semi e animali, come mostrano le tabelle.
+
+**Altro ordine** cambia l’ordine con uno nuovo. Ha **3 cariche**, mostrate sul pulsante ("Altro ordine (2/3)"), e una torna **ogni ora**. Mentre una è in arrivo, una riga sopra gli ordini dice quando arriva; senza cariche, il pulsante riposa fino ad allora.
+
+**Ordini più grandi per una fattoria più grande.** Più monete hai, più chiedono i vicini, a fasce:
+
+| Monete | Cose diverse | Di ognuna (economiche / care) | Ordini di animali | Ricette segrete |
+|---|---|---|---|---|
+| 0 | da 1 a 3 | 1–4 / 1–2 | no | no |
+| 2500 | da 1 a 3 | 2–6 / 1–3 | 1 ordine su 6, 1 animale | sì |
+| 6000 | da 2 a 3 | 3–8 / 2–4 | 1 su 5, fino a 2 | sì |
+| 15000 | da 2 a 3 | 4–10 / 2–5 | 1 su 4, fino a 2 | sì |
+| 40000 | 3 | 5–12 / 3–6 | 1 su 4, fino a 3 | sì |
+
+Le cose care valgono 20 monete o più. Un ordine non chiede mai più di quanto la fattoria produce in una volta: un raccolto di tutte le aiuole, una raccolta dei suoi animali di quel tipo, l’intera coda del mulino, o una scatola piena di esche (e la rete) per i pesci.
+
+**Ordini di animali.** Un vicino può chiedere animali con un certo affetto: "Gallina: 0 di 1", con una fila di almeno 2 cuori sotto. Chiede solo animali che hai e che hai già conquistato, mai più di quanti ne stanno nel recinto, e al massimo un cuore in più del tuo animale più affezionato di quel tipo, così le carezze e i giorni bastano. **Vendi** vende al compratore esattamente quegli animali: vanno via i meno affezionati che hanno abbastanza cuori, quello che avevano di pronto va prima nel fienile e i recinti si liberano. Ogni animale paga il suo prezzo più la metà, e un quarto del prezzo in più per ogni cuore chiesto (una gallina con 3 cuori: 90 monete), più una stella.
+
+**Ricette segrete negli ordini.** I vicini chiedono anche quello che fanno le ricette segrete che hai scoperto (formaggio, budino…). Mai una che non hai scoperto, quindi un ordine non svela mai una ricetta.
 
 **Ordini speciali.** Una fattoria iniziata in una versione precedente dell’app può avere animali che ora richiedono più stelle. Ogni tipo arriva come **ordine speciale**, in una scheda di un altro colore con l’etichetta **Ordine speciale**, con quanti sono e i loro cuori («Mucca: 1», con una fila di cuori sotto: quelli guadagnati a colori, gli altri in grigio). Questi animali sono già tuoi, quindi **Vendi** è sempre pronto: vende al compratore esattamente gli animali elencati nella scheda. Lasciano la fattoria e i loro recinti si liberano, ciò che avevano pronto va prima nel granaio, e paga monete e una stella come ogni ordine. Non si perde nient’altro, e la scheda lo dice prima che tocchi. Gli ordini speciali non hanno **Altro ordine** e non prendono il posto degli ordini soliti.
 

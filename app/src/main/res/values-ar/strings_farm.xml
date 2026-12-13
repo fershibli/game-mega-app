@@ -39,7 +39,6 @@
     <string name="farm_have_need">%1$s: %2$d من %3$d</string>
     <string name="farm_order_reward">المكافأة %1$d عملة ونجمة</string>
     <string name="farm_deliver">سلِّم</string>
-    <string name="farm_skip">طلب آخر</string>
     <string name="farm_delivered">تم تسليم الطلب! ‎+%1$d عملة ونجمة.</string>
     <string name="farm_barn_empty">الحظيرة فارغة. احصد الحقل واجمع ما تعطيه الحيوانات.</string>
     <string name="farm_barn_row">%1$s: %2$d · %3$d عملة للواحد</string>
@@ -186,4 +185,7 @@
     <string name="farm_mix_limit">تخلط الطاحونة بحد أقصى: %1$d. تحسيناتها تسمح بالمزيد.</string>
     <string name="farm_mix_item">%1$s، في الحظيرة: %2$d</string>
     <string name="farm_mill_too_small">تحتاج إلى تحسين الطاحونة</string>
+    <string name="farm_skip_charges">طلب آخر (%1$d/%2$d)</string>
+    <string name="farm_skip_next">«طلب آخر» التالي: %1$s</string>
+    <string name="farm_animals_delivered">تم البيع! ذهبت الحيوانات إلى المشتري. ‎+%1$d عملة ونجمة.</string>
 </resources>

@@ -39,7 +39,6 @@
     <string name="farm_have_need">%1$s: %2$d von %3$d</string>
     <string name="farm_order_reward">Bringt %1$d Münzen und einen Stern</string>
     <string name="farm_deliver">Liefern</string>
-    <string name="farm_skip">Andere Bestellung</string>
     <string name="farm_delivered">Bestellung geliefert! +%1$d Münzen und ein Stern.</string>
     <string name="farm_barn_empty">Die Scheune ist leer. Ernte das Beet und sammle ein, was die Tiere geben.</string>
     <string name="farm_barn_row">%1$s: %2$d · je %3$d Münzen</string>
@@ -186,4 +185,7 @@
     <string name="farm_mix_limit">Die Mühle mischt höchstens: %1$d. Ihre Verbesserungen schaffen Platz für mehr.</string>
     <string name="farm_mix_item">%1$s, in der Scheune: %2$d</string>
     <string name="farm_mill_too_small">Die Mühle verbessern</string>
+    <string name="farm_skip_charges">Andere Bestellung (%1$d/%2$d)</string>
+    <string name="farm_skip_next">Nächste „Andere Bestellung“: %1$s</string>
+    <string name="farm_animals_delivered">Verkauft! Die Tiere gingen an den Käufer. +%1$d Münzen und ein Stern.</string>
 </resources>

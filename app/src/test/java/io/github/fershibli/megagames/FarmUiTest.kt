@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -225,6 +226,59 @@ class FarmUiTest {
         assertEquals(1, after.stars)
         assertEquals(0, after.count(Item.EGG))
         assertEquals(FarmRules.ORDERS, after.orders.size)
+    }
+
+    @Test
+    fun anotherOrderSpendsAChargeAndTurnsOffWithoutCharges() {
+        val t = clock.time
+        seed(FarmRules.fillOrders(FarmWorld(skips = 1, skipSince = t)))
+        show()
+        rule.onNodeWithTag("farm-tab-orders").performClick()
+        rule.waitForIdle()
+        // The charge shows on every "Another order", and when the next one comes back.
+        for (i in 0 until FarmRules.ORDERS) rule.onNodeWithTag("farm-skip-$i").performScrollTo().assertTextContains("Another order (1/3)").assertIsEnabled()
+        rule.onNodeWithTag("farm-skip-next").assertTextContains("Next “Another order”:", substring = true)
+        val before = stored()
+        rule.onNodeWithTag("farm-skip-0").performScrollTo().performClick()
+        rule.waitForIdle()
+        val after = stored()
+        assertEquals(0, after.skips)
+        assertEquals(before.orderSerial + 1, after.orderSerial)
+        assertEquals(before.orders.drop(1), after.orders.drop(1))
+        // No charge left: every "Another order" is off and a tap changes nothing.
+        for (i in 0 until FarmRules.ORDERS) rule.onNodeWithTag("farm-skip-$i").performScrollTo().assertTextContains("Another order (0/3)").assertIsNotEnabled()
+        rule.onNodeWithTag("farm-skip-1").performClick()
+        rule.waitForIdle()
+        assertEquals(after, stored())
+    }
+
+    @Test
+    fun anOrderForAHenWithThreeHeartsSellsTheHen() {
+        val t = clock.time
+        val fond = Pen("chicken", t - 25 * minute, adopted = t, pats = 2 * FarmRules.POINTS_PER_HEART)
+        val shy = Pen("chicken", t, adopted = t)
+        seed(
+            FarmWorld(
+                coins = 10, stars = Animal.CHICKEN.stars, pens = listOf(shy, fond),
+                orders = listOf(Order(emptyMap(), 90, animal = "chicken", count = 1, hearts = 3), Order(mapOf("milk" to 9), 999), Order(mapOf("wool" to 9), 999)),
+            ),
+        )
+        show()
+        rule.onNodeWithTag("farm-tab-orders").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("Chicken: 1 of 1").assertExists()
+        rule.onNodeWithTag("farm-order-hearts-0").assertContentDescriptionEquals("Affection: 3 of 5")
+        rule.onNode(hasText("When you deliver, these animals go to the buyer.") and hasAnyAncestor(hasTestTag("farm-order-0"))).assertExists()
+        rule.onNodeWithTag("farm-deliver-0").assertTextContains("Sell").assertIsEnabled().performClick()
+        rule.waitForIdle()
+        val after = stored()
+        // The fond hen went to the buyer (her eggs first to the barn); the other one stays.
+        assertEquals(listOf(shy), after.pens)
+        assertEquals(2, after.count(Item.EGG))
+        assertEquals(100, after.coins)
+        assertEquals(Animal.CHICKEN.stars + 1, after.stars)
+        assertEquals(FarmRules.ORDERS, after.orders.size)
+        rule.onNodeWithText("Sold! The animals went to the buyer.", substring = true).assertExists()
     }
 
     @Test

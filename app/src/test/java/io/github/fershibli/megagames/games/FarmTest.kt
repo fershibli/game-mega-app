@@ -9,6 +9,8 @@ import io.github.fershibli.megagames.games.farm.Building
 import io.github.fershibli.megagames.games.farm.Crop
 import io.github.fershibli.megagames.games.farm.FarmMap
 import io.github.fershibli.megagames.games.farm.FarmProgress
+import io.github.fershibli.megagames.games.farm.FarmOrderBands
+import io.github.fershibli.megagames.games.farm.SpecialOrder
 import io.github.fershibli.megagames.games.farm.FarmUpgrades
 import io.github.fershibli.megagames.games.farm.FarmRules
 import io.github.fershibli.megagames.games.farm.Pen
@@ -225,8 +227,8 @@ class FarmTest {
         w = FarmRules.sell(w, Item.EGG, 5)
         assertEquals(Item.EGG.price, w.coins)
         assertEquals(0, w.count(Item.EGG))
-        assertTrue(FarmRules.canDeliver(w, w.orders[0]))
-        w = FarmRules.deliver(w, 0)
+        assertTrue(FarmRules.canDeliver(w, w.orders[0], t0))
+        w = FarmRules.deliver(w, 0, t0)
         assertEquals(Item.EGG.price + 30, w.coins)
         assertEquals(1, w.stars)
         assertEquals(1, w.count(Item.CARROT))
@@ -242,7 +244,7 @@ class FarmTest {
             assertTrue(order.coins > value)
             order.items.keys.forEach { assertTrue(it, Item.fromKey(it) in FarmRules.available(w)) }
         }
-        w = FarmRules.skip(w, 0)
+        w = FarmRules.skip(w, 0, t0)
         assertEquals(FarmRules.ORDERS, w.orders.size)
     }
 
@@ -464,8 +466,8 @@ class FarmTest {
         repeat(120) { i -> FarmRules.newOrder(plain, i).items.keys.forEach { assertTrue(it, it != "cornmeal" && it != "flour" && it != "wheat") } }
         // And they can be delivered like anything else.
         var w = milled.copy(barn = mapOf("flour" to 2), orders = listOf(Order(mapOf("flour" to 2), 90)))
-        assertTrue(FarmRules.canDeliver(w, w.orders[0]))
-        w = FarmRules.deliver(w, 0)
+        assertTrue(FarmRules.canDeliver(w, w.orders[0], t0))
+        w = FarmRules.deliver(w, 0, t0)
         assertEquals(milled.stars + 1, w.stars)
         assertEquals(0, w.count(Item.FLOUR))
     }
@@ -718,7 +720,7 @@ class FarmTest {
         assertTrue(asked.toString(), fish.all { it.key in asked })
         repeat(150) { i -> FarmRules.newOrder(plain, i).items.keys.forEach { k -> assertTrue(k, fish.none { it.key == k }) } }
         var w = lake.copy(barn = mapOf("tucunare" to 1), orders = listOf(Order(mapOf("tucunare" to 1), 50)))
-        w = FarmRules.deliver(w, 0)
+        w = FarmRules.deliver(w, 0, t0)
         assertEquals(lake.stars + 1, w.stars)
         assertEquals(0, w.count(Item.TUCUNARE))
     }
@@ -1209,5 +1211,215 @@ class FarmTest {
         assertEquals(listOf("cow"), w.specials.map { it.animal })
         assertEquals(1, w.specials.single().hearts)
         assertEquals(FarmRules.ORDERS, w.orders.size)
+    }
+
+    // Harder orders (backlog item 28).
+
+    /** A big farm: every crop and building open, all beds, two of each animal (two hearts at most), the mill with every secret recipe found. */
+    private fun bigFarm(coins: Int, discovered: List<String> = FarmRules.secretRecipes.map { it.key }): FarmWorld = FarmWorld(
+        coins = coins, stars = Building.NET.stars, version = FarmRules.SAVE_VERSION,
+        plots = List(FarmRules.MAX_PLOTS) { Plot() },
+        pens = Animal.entries.flatMap { a -> List(2) { Pen(a.key, t0, adopted = t0, pats = FarmRules.POINTS_PER_HEART) } },
+        mill = Mill(), lake = Lake(net = t0), discovered = discovered,
+    )
+
+    /** Every order the board could get from [world], one per serial. */
+    private fun ordersOf(world: FarmWorld, n: Int = 300) = (0 until n).map { FarmRules.newOrder(world, it, t0) }
+
+    @Test
+    fun theOrdersTableHasBandsOfCoinsThatOnlyGrow() {
+        val bands = FarmOrderBands.BANDS
+        assertEquals(0, bands.first().fromCoins)
+        bands.zipWithNext().forEach { (a, b) ->
+            assertTrue(b.fromCoins > a.fromCoins)
+            assertTrue(b.minKinds >= a.minKinds && b.maxKinds >= a.maxKinds)
+            assertTrue(b.cheapMin >= a.cheapMin && b.cheapMax >= a.cheapMax && b.dearMin >= a.dearMin && b.dearMax >= a.dearMax)
+            assertTrue(b.animalMax >= a.animalMax)
+        }
+        bands.forEach { b ->
+            assertEquals(b, FarmOrderBands.bandFor(b.fromCoins))
+            if (b.fromCoins > 0) assertTrue(FarmOrderBands.bandFor(b.fromCoins - 1) != b)
+        }
+        // The first band is the orders as they were: no animals and no secret recipes.
+        val first = bands.first()
+        assertEquals(listOf(1, 3, 1, 4, 1, 2, 0, false), listOf(first.minKinds, first.maxKinds, first.cheapMin, first.cheapMax, first.dearMin, first.dearMax, first.animalOneIn, first.recipes))
+    }
+
+    @Test
+    fun ordersAskForMoreAsTheCoinsGrowBandByBand() {
+        var before = 0.0
+        FarmOrderBands.BANDS.forEach { band ->
+            val w = bigFarm(band.fromCoins)
+            val orders = ordersOf(w)
+            orders.filter { it.kind == null }.forEach { o ->
+                assertTrue(o.items.size <= band.maxKinds)
+                o.items.forEach { (k, n) ->
+                    val item = Item.fromKey(k)!!
+                    val (lo, hi) = if (item.price >= FarmOrderBands.DEAR_PRICE) band.dearMin to band.dearMax else band.cheapMin to band.cheapMax
+                    val cap = FarmRules.orderLimit(w, item)
+                    assertTrue("$k $n in $band", n in minOf(lo, cap)..minOf(hi, cap))
+                }
+                val value = o.items.entries.sumOf { (k, n) -> Item.fromKey(k)!!.price * n }
+                assertTrue(o.coins > value)
+            }
+            val average = orders.sumOf { o -> o.items.values.sum() }.toDouble() / orders.count { it.kind == null }
+            assertTrue("band ${band.fromCoins}: $average after $before", average > before)
+            before = average
+        }
+    }
+
+    @Test
+    fun ordersNeverAskForMoreThanTheFarmCanMakeOrHold() {
+        // A rich farm that is still small: one hen, six beds, no mill, no lake.
+        val small = FarmWorld(coins = FarmOrderBands.BANDS.last().fromCoins, stars = Animal.CHICKEN.stars, version = FarmRules.SAVE_VERSION, pens = listOf(Pen("chicken", t0, adopted = t0)))
+        ordersOf(small).forEach { o ->
+            o.items.forEach { (k, n) ->
+                val item = Item.fromKey(k)!!
+                assertTrue(k, item in FarmRules.available(small))
+                assertTrue("$k $n", n <= FarmRules.orderLimit(small, item))
+            }
+            o.kind?.let { assertTrue(o.count <= FarmRules.maxPens(small)) }
+        }
+        // One hen makes up to three eggs at a time, and six beds give twelve of a crop: never more than the first band would ask below that.
+        assertEquals(FarmRules.MAX_WAITING.coerceAtLeast(FarmOrderBands.BANDS.first().cheapMax), FarmRules.orderLimit(small, Item.EGG))
+        assertEquals(small.plots.size * FarmRules.YIELD, FarmRules.orderLimit(small, Item.LETTUCE))
+        // A full paddock: an order never asks for more animals than the paddock holds.
+        val full = bigFarm(FarmOrderBands.BANDS.last().fromCoins).let { it.copy(pens = List(FarmRules.maxPens(it)) { Pen("chicken", t0, adopted = t0, pats = 40) }) }
+        val animals = ordersOf(full).filter { it.kind != null }
+        assertTrue(animals.isNotEmpty())
+        animals.forEach { o ->
+            assertTrue(o.count in 1..minOf(FarmOrderBands.BANDS.last().animalMax, FarmRules.maxPens(full)))
+            assertTrue(o.hearts in FarmOrderBands.ANIMAL_MIN_HEARTS..FarmRules.MAX_HEARTS)
+        }
+    }
+
+    @Test
+    fun animalOrdersAskForASpecificAffectionOnlyForAnimalsTheFarmHas() {
+        val rich = FarmOrderBands.BANDS.last().fromCoins
+        // No animals, or the first band: never an order for animals.
+        assertTrue(ordersOf(bigFarm(rich).copy(pens = emptyList())).none { it.kind != null })
+        assertTrue(ordersOf(bigFarm(0)).none { it.kind != null })
+        // Hens only (two of them, two hearts): orders for hens, never cows or sheep, and at most one heart more than the fondest.
+        val hens = bigFarm(rich).let { w -> w.copy(pens = w.pens.filter { it.kind == Animal.CHICKEN }) }
+        val asked = ordersOf(hens).filter { it.kind != null }
+        assertTrue(asked.isNotEmpty())
+        asked.forEach { o ->
+            assertEquals(Animal.CHICKEN, o.kind)
+            assertTrue(o.items.isEmpty())
+            assertTrue(o.hearts in FarmOrderBands.ANIMAL_MIN_HEARTS..3)
+            assertEquals(FarmOrderBands.animalCoins(Animal.CHICKEN, o.count, o.hearts), o.coins)
+            // Selling an animal pays more than buying it.
+            assertTrue(o.coins > o.count * Animal.CHICKEN.cost)
+        }
+        // A kind the farm has not earned yet, or one with a special order waiting, is never asked.
+        val notEarned = hens.copy(stars = Animal.CHICKEN.stars - 1)
+        assertTrue(ordersOf(notEarned).none { it.kind != null })
+        val special = hens.copy(specials = listOf(SpecialOrder("chicken", 1, 1, 20)))
+        assertTrue(ordersOf(special).none { it.kind != null })
+    }
+
+    @Test
+    fun deliveringAnAnimalOrderSellsTheLeastFondAnimalsWithThoseHearts() {
+        val now = t0 + 25 * min
+        val world = bigFarm(0).copy(
+            pens = listOf(
+                Pen("chicken", t0, adopted = t0, pats = 0),
+                Pen("chicken", t0, adopted = t0, pats = 2 * FarmRules.POINTS_PER_HEART),
+                Pen("chicken", t0, adopted = t0, pats = 4 * FarmRules.POINTS_PER_HEART),
+                Pen("cow", t0, adopted = t0),
+            ),
+            orders = listOf(Order(emptyMap(), 90, animal = "chicken", count = 1, hearts = 3)),
+        )
+        assertEquals(2, FarmRules.fondAnimals(world, Animal.CHICKEN, 3, now))
+        assertTrue(FarmRules.canDeliver(world, world.orders[0], now))
+        val after = FarmRules.deliver(world, 0, now)
+        // The hen with three hearts goes; the one with five (the best loved) and the one with one stay.
+        assertEquals(listOf(world.pens[0], world.pens[2], world.pens[3]).map { it.pats }, after.pens.map { it.pats })
+        assertEquals(world.coins + 90, after.coins)
+        assertEquals(world.stars + 1, after.stars)
+        // What she had ready went to the barn first.
+        assertEquals(FarmRules.waiting(world.pens[1], now), after.count(Item.EGG))
+        assertEquals(FarmRules.ORDERS, after.orders.size)
+        // Without hens that fond, nothing is sold or paid.
+        val shy = world.copy(pens = world.pens.take(1))
+        assertFalse(FarmRules.canDeliver(shy, shy.orders[0], now))
+        assertEquals(shy, FarmRules.deliver(shy, 0, now))
+    }
+
+    @Test
+    fun recipeOrdersAskOnlyForRecipesAlreadyFound() {
+        val rich = FarmOrderBands.BANDS.last().fromCoins
+        val secret = FarmRules.secretRecipes.map { it.output.key }.toSet()
+        // Only the cheese found: the orders ask for cheese, never for what a recipe not found yet makes.
+        val cheese = bigFarm(rich, discovered = listOf("cheese"))
+        val asked = ordersOf(cheese).flatMap { it.items.keys }.toSet()
+        assertTrue("cheese" in asked)
+        assertTrue((asked intersect secret) == setOf("cheese"))
+        // Nothing found, or the first band: no secret recipe at all.
+        assertTrue(ordersOf(bigFarm(rich, discovered = emptyList())).none { o -> o.items.keys.any { it in secret } })
+        assertTrue(ordersOf(bigFarm(0)).none { o -> o.items.keys.any { it in secret } })
+        // Every recipe found: all of them come up, never more than the mill's queue holds.
+        val all = bigFarm(rich)
+        val everything = ordersOf(all, 600).flatMap { it.items.entries }
+        assertEquals(secret, everything.map { it.key }.filter { it in secret }.toSet())
+        everything.filter { it.key in secret }.forEach { (k, n) -> assertTrue("$k $n", n <= maxOf(FarmRules.millQueue(all), FarmOrderBands.BANDS.first().dearMax)) }
+    }
+
+    @Test
+    fun anotherOrderHasThreeChargesAndOneComesBackEveryHour() {
+        val hour = FarmRules.SKIP_MINUTES * min
+        var w = FarmRules.newFarm()
+        assertEquals(FarmRules.SKIPS, FarmRules.skipsLeft(w, t0))
+        assertEquals(0L, FarmRules.nextSkipMs(w, t0))
+        repeat(FarmRules.SKIPS) { k ->
+            val before = w
+            w = FarmRules.skip(w, 0, t0)
+            assertEquals(before.orderSerial + 1, w.orderSerial)
+            assertEquals(before.orders.drop(1), w.orders.drop(1))
+            assertEquals(FarmRules.SKIPS - k - 1, FarmRules.skipsLeft(w, t0))
+        }
+        // Without a charge, nothing changes.
+        assertFalse(FarmRules.canSkip(w, t0))
+        assertEquals(w, FarmRules.skip(w, 0, t0))
+        assertEquals(hour, FarmRules.nextSkipMs(w, t0))
+        // One comes back after an hour, the next one an hour later.
+        assertEquals(0, FarmRules.skipsLeft(w, t0 + hour - 1))
+        assertEquals(1, FarmRules.skipsLeft(w, t0 + hour))
+        assertEquals(hour / 2, FarmRules.nextSkipMs(w, t0 + hour + hour / 2))
+        // Spending it at 1h30 keeps the half hour already gone towards the next one.
+        w = FarmRules.skip(w, 1, t0 + hour + hour / 2)
+        assertEquals(0, FarmRules.skipsLeft(w, t0 + hour + hour / 2))
+        assertEquals(1, FarmRules.skipsLeft(w, t0 + 2 * hour))
+        // Never more than three, however long the farm waits.
+        assertEquals(FarmRules.SKIPS, FarmRules.skipsLeft(w, t0 + 50 * hour))
+        val full = FarmRules.skip(w, 0, t0 + 50 * hour)
+        assertEquals(FarmRules.SKIPS - 1, FarmRules.skipsLeft(full, t0 + 50 * hour))
+        assertEquals(hour, FarmRules.nextSkipMs(full, t0 + 50 * hour))
+    }
+
+    @Test
+    fun specialOrdersStayOutsideTheListAndAreNeverSwapped() {
+        val special = SpecialOrder("cow", 1, 2, 38)
+        val w = FarmRules.newFarm().copy(specials = listOf(special))
+        val after = FarmRules.skip(w, 0, t0)
+        assertEquals(listOf(special), after.specials)
+        assertEquals(FarmRules.ORDERS, after.orders.size)
+        assertEquals(FarmRules.ORDERS, FarmRules.fillOrders(w.copy(orders = emptyList())).orders.size)
+    }
+
+    @Test
+    fun anOldSaveWithoutTheChargesStartsWithAllOfThem() {
+        val v3 = """{"coins":300,"stars":40,"version":3,"plots":[{}],"pens":[{"animal":"chicken","since":5,"adopted":5,"fedUntil":9}],"orders":[{"items":{"egg":2},"coins":35}],"orderSerial":12}"""
+        val w = AppJson.decodeFromString(FarmWorld.serializer(), v3)
+        assertEquals(w, FarmRules.migrate(w, t0))
+        assertEquals(FarmRules.SKIPS, FarmRules.skipsLeft(w, t0))
+        assertEquals(Order(mapOf("egg" to 2), 35), w.orders.single())
+        assertNull(w.orders.single().kind)
+        // The order for items still delivers as before, and an order for animals goes through the save and back.
+        val animals = w.copy(orders = listOf(Order(emptyMap(), 90, animal = "chicken", count = 1, hearts = 3)))
+        assertEquals(animals, AppJson.decodeFromString(FarmWorld.serializer(), AppJson.encodeToString(FarmWorld.serializer(), animals)))
+        // So does a farm in the middle of a recharge.
+        val spent = FarmRules.skip(FarmRules.fillOrders(w), 0, t0)
+        assertEquals(spent, AppJson.decodeFromString(FarmWorld.serializer(), AppJson.encodeToString(FarmWorld.serializer(), spent)))
     }
 }
