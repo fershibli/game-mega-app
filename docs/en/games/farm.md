@@ -6,7 +6,7 @@ A small farm that lives on your phone. Sow, water and harvest, look after hens, 
 
 Four buttons at the top open the **Farm**, the **Orders**, the **Barn** and the **Awards**. With a larger text size they sit in two rows of two, so the words stay big. Above them, a gold **coin** and a **star** show how many coins and stars you have. The farm is one picture: the field of beds, the paddock with the animals, the house and the barn. Pinch to see it bigger, and the round button brings it back. When zoomed in, drag with one finger to move around.
 
-On the farm itself, the buildings are buttons too: tap the **house** to open the **Awards**, the **barn** to open the **Barn**, and the **pickup truck parked beside the mailbox**, next to the house, to open the **Orders**. The tabs stay for anyone who prefers them. Each building is at least as big as a button to touch, and when you drag the zoomed-in farm with one finger, nothing opens by accident.
+On the farm itself, the buildings are buttons too: tap the **house** to open the **Awards**, the **barn** to open the **Barn**, and the **pickup truck** parked between the house and the barn to open the **Orders**. The tabs stay for anyone who prefers them. Each building is at least as big as a button to touch, and when you drag the zoomed-in farm with one finger, nothing opens by accident.
 
 When you tap a bed or an animal, what it says (its name, the time left, "Harvested!") appears on a small card over the top of the farm. It goes away by itself after a few seconds, or when you tap it, and it never moves the buttons.
 

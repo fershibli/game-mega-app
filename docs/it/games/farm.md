@@ -6,7 +6,7 @@ Una piccola fattoria che vive nel tuo telefono. Semina, annaffia e raccogli, acc
 
 Quattro pulsanti in alto aprono la **Fattoria**, gli **Ordini**, il **Fienile** e i **Traguardi**. Con un testo più grande stanno su due righe da due, così le parole restano grandi. Sopra, una **moneta** dorata e una **stella** mostrano quante monete e stelle hai. La fattoria è un solo disegno: l’orto con le aiuole, il recinto con gli animali, la casa e il fienile. Allarga con due dita per vederla più grande; il pulsante tondo la rimette com’era. Quando è ingrandita, trascina con un dito per spostarti.
 
-Sulla fattoria stessa anche gli edifici sono pulsanti: tocca la **casa** per aprire i **Traguardi**, il **fienile** per aprire il **Fienile** e il **furgone parcheggiato accanto alla cassetta della posta**, vicino alla casa, per aprire gli **Ordini**. Le schede restano per chi le preferisce. Ogni edificio è grande almeno quanto un pulsante da toccare e, trascinando con un dito la fattoria ingrandita, non si apre nulla per sbaglio.
+Sulla fattoria stessa anche gli edifici sono pulsanti: tocca la **casa** per aprire i **Traguardi**, il **fienile** per aprire il **Fienile** e il **furgone** parcheggiato tra la casa e il fienile per aprire gli **Ordini**. Le schede restano per chi le preferisce. Ogni edificio è grande almeno quanto un pulsante da toccare e, trascinando con un dito la fattoria ingrandita, non si apre nulla per sbaglio.
 
 Quando tocchi un'aiuola o un animale, ciò che dice (il nome, il tempo che manca, «Raccolto!») compare su una piccola scheda sopra la parte alta della fattoria. Sparisce da sola dopo qualche secondo, oppure quando la tocchi, e non sposta mai i pulsanti.
 

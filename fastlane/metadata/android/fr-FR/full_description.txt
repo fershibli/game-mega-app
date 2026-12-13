@@ -1,25 +1,22 @@
-Dix jeux classiques dans une petite application, pensée pour que les seniors jouent confortablement : grandes pièces, contraste net, zoom sur tous les plateaux et boutons à portée du pouce.
+57 jeux classiques dans une petite application, pensée pour que les seniors jouent confortablement : grandes pièces, contraste net, zoom sur tous les plateaux et boutons à portée du pouce.
 
 JEUX
-• Sudoku
-• Solitaire
-• Buraco (contre l’ordinateur)
-• Backgammon (contre l’ordinateur)
-• Mahjong
-• Reversi (contre l’ordinateur)
-• Mots croisés
-• Tuyaux
-• Relie les couleurs
-• Points
+• Cartes : Solitaire · Buraco · Cacheta · Truco · Araignée · Cellules libres · Pyramide · Sueca · Bisca · Cœurs · Escova
+• Jeux de plateau : Backgammon · Reversi · Dames · Échecs · Échecs chinois · Échecs coréens · Shōgi · Go · Gomoku · Quatre en ligne · Ludo · Jeu du moulin · Mancala · Bataille navale
+• Casse-tête : Sudoku · Mahjong · Mots croisés · Tuyaux · Relie les couleurs · Points · Cube magique · Puzzle de blocs · Gouttes de couleur · Solitaire à billes · Jeu des paires · Suis les couleurs · Nonogramme · Kakuro · Sudoku des sommes · Mots mêlés · Anagrammes · Mot du jour · Devine le mot · Cryptogramme · Labyrinthe · Éteins les lumières · Pousse-caisses · Fusion de nombres · Tangram · Parking
+• Action tranquille : Serpent · Flipper
+• Passe-temps : Petit compagnon · Ferme · Chemin de vie · Périple
 
-Chaque jeu propose Facile, Moyen et Difficile. Les grilles sont créées sur le téléphone : elles ne se répètent jamais et ont toutes une solution.
+Dans les jeux de plateau et de cartes avec adversaire, vous jouez contre l’ordinateur ou avec d’autres personnes en vous passant le téléphone.
+
+La plupart des jeux proposent Facile, Moyen et Difficile. Beaucoup de grilles sont créées sur le téléphone : elles ne se répètent jamais et ont toutes une solution.
 
 AGRÉABLE POUR LES YEUX ET LES MAINS
 • Pincez pour zoomer et vous déplacer sur n’importe quel plateau (ou double-touchez / appuyez et tournez d’une seule main)
 • Texte et pièces plus grands, de 80 % à 160 %
 • Couleurs normales, à contraste élevé et adaptées au daltonisme, chacune avec un mode sombre
 • Mode gaucher et mode une main
-• Pas de chronomètre, pas de pression
+• Un chronomètre seulement si vous le voulez
 
 VOTRE PARTIE EST TOUJOURS SAUVEGARDÉE
 Application fermée par erreur ? Elle vous propose de reprendre là où vous en étiez.

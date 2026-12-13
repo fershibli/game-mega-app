@@ -1,25 +1,22 @@
-Diez juegos clásicos en una app pequeña, pensada para que las personas mayores jueguen con comodidad: piezas grandes, buen contraste, zoom en todos los tableros y botones al alcance del pulgar.
+57 juegos clásicos en una app pequeña, pensada para que las personas mayores jueguen con comodidad: piezas grandes, buen contraste, zoom en todos los tableros y botones al alcance del pulgar.
 
 JUEGOS
-• Sudoku
-• Solitario
-• Buraco (contra la computadora)
-• Backgammon (contra la computadora)
-• Mahjong
-• Reversi (contra la computadora)
-• Crucigrama
-• Tuberías
-• Une los colores
-• Puntos
+• Cartas: Solitario · Buraco · Cacheta · Truco · Solitario Spider · Celdas libres · Pirámide · Sueca · Bisca · Corazones · Escoba
+• Juegos de mesa: Backgammon · Reversi · Damas · Ajedrez · Ajedrez chino · Ajedrez coreano · Shogi · Go · Cinco en raya · Cuatro en línea · Parchís · Juego del molino · Mancala · Batalla naval
+• Rompecabezas: Sudoku · Mahjong · Crucigrama · Tuberías · Une los colores · Puntos · Cubo mágico · Puzle de bloques · Gotas de color · Senku · Parejas · Sigue los colores · Nonograma · Kakuro · Sudoku de sumas · Sopa de letras · Anagramas · Palabra del día · Adivina la palabra · Criptograma · Laberinto · Apaga las luces · Empuja cajas · Une números · Tangram · Aparcamiento
+• Acción tranquila: Serpiente · Pinball
+• Pasatiempos: Mascotita · Granja · Camino de la vida · Travesía
 
-Cada juego tiene Fácil, Medio y Difícil. Los desafíos se crean en el propio teléfono, así que nunca se repiten, y todos tienen solución.
+En los juegos de tablero y de cartas con rival, juegas contra la computadora o con otras personas, pasándose el teléfono.
+
+La mayoría de los juegos tiene Fácil, Medio y Difícil. Muchos desafíos se crean en el propio teléfono, así que nunca se repiten, y todos tienen solución.
 
 CÓMODO PARA LA VISTA Y LAS MANOS
 • Pellizca para ampliar y moverte por cualquier tablero (o toca dos veces / mantén y gira con una sola mano)
 • Texto y piezas más grandes, del 80 % al 160 %
 • Colores normales, de alto contraste y aptos para daltónicos, cada uno con modo oscuro
 • Modo zurdo y modo una mano
-• Sin reloj y sin prisa
+• Reloj solo si lo quieres
 
 TU PARTIDA SIEMPRE SE GUARDA
 ¿Cerraste la app sin querer? Te pregunta si quieres seguir donde te quedaste.

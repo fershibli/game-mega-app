@@ -6,7 +6,7 @@ Uma pequena fazenda que mora no seu celular. Plante, regue e colha, cuide das ga
 
 Quatro botões em cima abrem a **Fazenda**, os **Pedidos**, o **Celeiro** e as **Conquistas**. Com letras maiores, eles ficam em duas linhas de dois, para as palavras continuarem grandes. Acima deles, uma **moeda** dourada e uma **estrela** mostram quantas moedas e estrelas você tem. A fazenda é um desenho só: a horta com os canteiros, o cercado com os animais, a casa e o celeiro. Faça o gesto de pinça para ver maior; o botão redondo volta ao tamanho normal. Com a fazenda ampliada, arraste com um dedo para se mover.
 
-Na própria fazenda, as construções também são botões: toque na **casa** para abrir as **Conquistas**, no **celeiro** para abrir o **Celeiro** e na **camionete estacionada ao lado da caixa postal**, junto da casa, para abrir os **Pedidos**. As abas continuam para quem prefere usá-las. Cada construção tem pelo menos o tamanho de um botão para tocar, e ao arrastar a fazenda ampliada com um dedo nada abre sem querer.
+Na própria fazenda, as construções também são botões: toque na **casa** para abrir as **Conquistas**, no **celeiro** para abrir o **Celeiro** e na **camionete** estacionada entre a casa e o celeiro para abrir os **Pedidos**. As abas continuam para quem prefere usá-las. Cada construção tem pelo menos o tamanho de um botão para tocar, e ao arrastar a fazenda ampliada com um dedo nada abre sem querer.
 
 Quando você toca num canteiro ou num animal, o que ele diz (o nome, o tempo que falta, "Colhido!") aparece num cartãozinho sobre o alto da fazenda. Ele some sozinho depois de alguns segundos, ou quando você toca nele, e nunca empurra os botões.
 

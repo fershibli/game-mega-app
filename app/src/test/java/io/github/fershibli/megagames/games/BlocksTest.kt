@@ -229,6 +229,82 @@ class BlocksTest {
     }
 
     @Test
+    fun veryHardDealsAnEasyPieceInEveryTrayOnceTheHardPiecesCome() {
+        // The easy pieces are the twelve the game had before the new ones.
+        assertEquals((0..11).toList(), Blocks.SHAPES.indices.filter { Blocks.isEasy(it) })
+        // From the 10th tray, when stairs, diagonals and the rest of the hard groups open, every
+        // Very hard tray has at least one of them. Before it, no such rule.
+        for (round in listOf(9, 10, 14, 15, 30, 80)) for (seed in 1L..200L) {
+            val tray = dealAt(Difficulty.VERY_HARD, seed, round).tray.filterNotNull()
+            assertTrue("round ${round + 1}, seed $seed: ${tray.map { it.shape }}", tray.any { Blocks.isEasy(it.shape) })
+        }
+        // Old saves (no rounds) have every group open, and get the same rule.
+        for (seed in 1L..200L) assertTrue(dealAt(Difficulty.VERY_HARD, seed, null).tray.filterNotNull().any { Blocks.isEasy(it.shape) })
+        // A whole game played by the hint keeps to it, tricky trays included.
+        var s = Blocks.newGame(Difficulty.VERY_HARD, 21)
+        var moves = 0
+        while (!s.over && moves < 400) {
+            val move = Blocks.bestMove(s) ?: break
+            s = Blocks.place(s, move.slot, move.row, move.col)!!
+            moves++
+            if (s.tray.count { it != null } == 3 && s.round!! >= 10) assertTrue("round ${s.round}", s.tray.any { Blocks.isEasy(it!!.shape) })
+        }
+        // The other levels are dealt as before: Hard's opening trays still need no easy piece.
+        assertTrue((1L..200L).any { seed -> dealAt(Difficulty.HARD, seed, 30).tray.none { Blocks.isEasy(it!!.shape) } })
+    }
+
+    @Test
+    fun theDiagonalCrossNeverComesWithAnotherHardPiece() {
+        var crosses = 0
+        for (round in listOf(14, 15, 20, 40, 99)) for (seed in 1L..400L) {
+            val tray = dealAt(Difficulty.VERY_HARD, seed, round).tray.filterNotNull()
+            if (tray.none { it.shape == Blocks.CROSS }) continue
+            crosses++
+            assertEquals("round ${round + 1}, seed $seed", 1, tray.count { Blocks.isHard(it.shape) })
+            assertTrue(tray.any { Blocks.isEasy(it.shape) })
+        }
+        assertTrue("the cross came $crosses times", crosses > 50)
+        // Without the cross, hard pieces still come together.
+        assertTrue((1L..400L).any { seed -> dealAt(Difficulty.VERY_HARD, seed, 20).tray.count { Blocks.isHard(it!!.shape) } >= 2 })
+    }
+
+    @Test
+    fun thePlusIsRareOnVeryHardAndNeverComesWithTheCrossOrAnotherPlus() {
+        // On Very hard the plus is among the rarest pieces; on Medium and Hard it is the rarest of all.
+        val weights = Blocks.weights(Difficulty.VERY_HARD, Blocks.GROUPS.size)
+        assertEquals(weights.min(), weights[Blocks.PLUS])
+        for (d in listOf(Difficulty.MEDIUM, Difficulty.HARD)) {
+            val w = Blocks.weights(d, Blocks.GROUPS.size)
+            val others = w.indices.filter { it != Blocks.PLUS && w[it] > 0 }.map { w[it] }
+            assertTrue("$d", w[Blocks.PLUS] in 1 until others.min())
+            assertTrue("$d plus share", w[Blocks.PLUS] * 50 < w.sum()) // under 2 %
+        }
+        var pluses = 0
+        var withCross = 0
+        for (d in Difficulty.entries) for (round in listOf(9, 14, 19, 29, 49, 99, null)) for (seed in 1L..300L) {
+            val tray = dealAt(d, seed, round).tray.filterNotNull().map { it.shape }
+            if (Blocks.PLUS in tray) pluses++
+            assertTrue("$d, round $round, seed $seed: $tray", tray.count { it == Blocks.PLUS } <= 1)
+            if (Blocks.CROSS in tray) { withCross++; assertFalse("$d, round $round, seed $seed: $tray", Blocks.PLUS in tray) }
+        }
+        assertTrue("pluses $pluses", pluses > 100)
+        assertTrue("crosses $withCross", withCross > 20)
+        // A whole Very hard game played by the hint keeps to it.
+        var s = Blocks.newGame(Difficulty.VERY_HARD, 8)
+        var moves = 0
+        while (!s.over && moves < 400) {
+            val move = Blocks.bestMove(s) ?: break
+            s = Blocks.place(s, move.slot, move.row, move.col)!!
+            moves++
+            val tray = s.tray.filterNotNull().map { it.shape }
+            if (tray.size == 3) {
+                assertTrue(tray.count { it == Blocks.PLUS } <= 1)
+                assertFalse(Blocks.PLUS in tray && Blocks.CROSS in tray)
+            }
+        }
+    }
+
+    @Test
     fun theFirstRoundsAreGentlerThanTheLaterOnes() {
         // Played by the hint, a game gets through more trays than the opening one on every level,
         // and the pieces it is dealt grow as it goes.
