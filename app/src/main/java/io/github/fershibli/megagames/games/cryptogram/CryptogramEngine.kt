@@ -99,7 +99,7 @@ object Cryptogram {
     fun revealed(d: Difficulty) = when (d) {
         Difficulty.EASY -> 3
         Difficulty.MEDIUM -> 1
-        Difficulty.HARD -> 0
+        Difficulty.HARD, Difficulty.VERY_HARD -> 0
     }
 
     /** The saying written in symbols: letters swapped through [cipher], other cells kept. */

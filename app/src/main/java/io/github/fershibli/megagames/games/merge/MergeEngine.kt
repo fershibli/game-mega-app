@@ -59,7 +59,7 @@ object MergeRules {
     fun goalFor(d: Difficulty) = when (d) {
         Difficulty.EASY -> 256
         Difficulty.MEDIUM -> 512
-        Difficulty.HARD -> 1024
+        Difficulty.HARD, Difficulty.VERY_HARD -> 1024
     }
 
     /** Easy can undo as far back as wanted (kept to a generous limit); the others one move. */

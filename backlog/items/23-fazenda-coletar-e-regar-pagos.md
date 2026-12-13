@@ -31,3 +31,16 @@ A fórmula e os valores ficam **a definir**. Sugestão: custo base mais um valor
 - `games/farm/FarmEngine.kt` (`harvestAll`, `collectAll`, `waterAll`, uma função de custo)
 - `games/farm/FarmPrice.kt` (se os preços ficarem ali)
 - `games/farm/FarmGame.kt` (os botões grandes de baixo)
+
+## Valores escolhidos
+Decisões da dona do produto: só moedas (estrelas nunca são gastas), uma única moeda. Os valores são constantes em `FarmRules` (`GATHER_ALL_*` e `WATER_ALL_*`), num só lugar, para ela revisar.
+
+| Botão | Fórmula | Fazenda inicial (6 canteiros, 0 animais) | Fazenda cheia (12 canteiros, 6 animais) |
+|---|---|---|---|
+| Coletar tudo | 1 + 1 por canteiro + 2 por animal | 7 moedas | 25 moedas |
+| Regar tudo | 1 + 1 por canteiro (animais não contam) | 7 moedas | 13 moedas |
+
+- Referência: o primeiro canteiro novo custa 25 moedas, e uma semente custa de 2 a 20. Mesmo a fazenda cheia paga no máximo o preço de um canteiro novo, então um toque nunca arruína ninguém.
+- Só cobra se há algo para coletar (ou regar). Sem moedas suficientes, nada é cobrado nem some: o botão fica inativo e uma linha diz que tocar um a um é de graça.
+- Os toques individuais (um canteiro, um animal, o moinho, o lago) continuam de graça, e o "Coletar tudo" de dentro do cartão do moinho também.
+- O custo usa o total de canteiros e animais da fazenda (não só os prontos), para o preço ser previsível antes do toque.

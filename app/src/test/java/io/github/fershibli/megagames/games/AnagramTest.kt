@@ -28,7 +28,7 @@ class AnagramTest {
 
     @Test
     fun everyLanguageAndLevelMakesARoundOfScrambledWords() {
-        for (lang in languages) for (d in Difficulty.entries) for (seed in 1..3) {
+        for (lang in languages) for (d in Difficulty.STANDARD) for (seed in 1..3) {
             val round = Anagram.round(dictionary(lang), d, lang, Random(seed))
             assertEquals("$lang $d", Anagram.ROUND, round.size)
             assertEquals(Anagram.ROUND, round.map { it.letters }.toSet().size)
@@ -45,7 +45,7 @@ class AnagramTest {
 
     @Test
     fun chineseAndJapaneseWordsHaveAtLeastThreeUnits() {
-        for (lang in listOf(AppLanguage.CHINESE, AppLanguage.JAPANESE)) for (d in Difficulty.entries) {
+        for (lang in listOf(AppLanguage.CHINESE, AppLanguage.JAPANESE)) for (d in Difficulty.STANDARD) {
             assertTrue(Anagram.pool(dictionary(lang), d, lang).all { it.letters.size >= 3 })
             assertTrue("$lang $d", Anagram.pool(dictionary(lang), d, lang).size >= Anagram.ROUND)
         }

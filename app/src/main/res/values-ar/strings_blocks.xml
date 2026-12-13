@@ -7,4 +7,5 @@
     <string name="blocks_no_fit">لم تعد أي قطعة تتسع</string>
     <string name="blocks_final">النقاط: %1$d\nأفضل نتيجة: %2$d</string>
     <string name="blocks_new_best">رقم قياسي جديد!</string>
+    <string name="blocks_combo">سلسلة\u00A0×%1$d</string>
 </resources>

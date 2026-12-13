@@ -62,7 +62,7 @@ object MahjongLayouts {
     fun forDifficulty(d: Difficulty) = when (d) {
         Difficulty.EASY -> tower
         Difficulty.MEDIUM -> fortress
-        Difficulty.HARD -> turtle
+        Difficulty.HARD, Difficulty.VERY_HARD -> turtle
     }
 }
 

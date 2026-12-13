@@ -59,7 +59,7 @@ object GoAi {
         return when (difficulty) {
             Difficulty.EASY -> easy(root, toMove, candidates, random)
             Difficulty.MEDIUM -> search(root, toMove, komi, candidates, MEDIUM_MS, MEDIUM_PLAYOUTS, random)
-            Difficulty.HARD -> search(root, toMove, komi, candidates, HARD_MS, HARD_PLAYOUTS, random)
+            Difficulty.HARD, Difficulty.VERY_HARD -> search(root, toMove, komi, candidates, HARD_MS, HARD_PLAYOUTS, random)
         }
     }
 

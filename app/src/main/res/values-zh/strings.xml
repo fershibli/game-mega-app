@@ -13,10 +13,14 @@
     <string name="decrease">减小</string>
     <string name="increase">增大</string>
     <string name="zoom_reset">恢复正常大小</string>
+    <string name="zoom_hint">用两根手指拖动，查看棋盘的其余部分</string>
+    <string name="zoom_hint_one">拖动即可查看棋盘的其余部分</string>
+    <string name="zoom_hint_clues">拖动数字，查看棋盘的其余部分</string>
 
     <string name="difficulty_easy">简单</string>
     <string name="difficulty_medium">中等</string>
     <string name="difficulty_hard">困难</string>
+    <string name="difficulty_very_hard">非常困难</string>
 
     <string name="game_sudoku">数独</string>
     <string name="game_solitaire">纸牌接龙</string>

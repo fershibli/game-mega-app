@@ -38,7 +38,7 @@ object BiscaAi {
         return when (d) {
             Difficulty.EASY -> AceTenSense.casual(k, random)
             Difficulty.MEDIUM -> AceTenSense.choose(k)
-            Difficulty.HARD -> if (k.legal.size == 1) k.legal[0] else search(s, k, random)
+            Difficulty.HARD, Difficulty.VERY_HARD -> if (k.legal.size == 1) k.legal[0] else search(s, k, random)
         }
     }
 

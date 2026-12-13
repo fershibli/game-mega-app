@@ -53,7 +53,7 @@ class FourInRowTest {
     fun computerTakesAWinAndBlocksALoss() {
         // The second player has three on column 6 and can win on top of them.
         val win = FourInRow.board(listOf(0, 6, 1, 6, 0, 6, 3))
-        for (d in Difficulty.entries) assertEquals(d.name, 6, FourInRowAi.bestMove(win, SECOND, d, Random(1)))
+        for (d in Difficulty.STANDARD) assertEquals(d.name, 6, FourInRowAi.bestMove(win, SECOND, d, Random(1)))
         // The first player has three on the bottom row and threatens column 3.
         val block = FourInRow.board(listOf(0, 6, 1, 6, 2))
         for (d in listOf(Difficulty.MEDIUM, Difficulty.HARD)) assertEquals(d.name, 3, FourInRowAi.bestMove(block, SECOND, d, Random(2)))
@@ -66,7 +66,7 @@ class FourInRowTest {
         // whoever drops a disc into column 0 or 4 first hands that hole over.
         val b = FourInRow.board(listOf(3, 1, 1, 2, 2, 6, 3))
         assertEquals(FIRST, b[cell(4, 3)])
-        for (d in Difficulty.entries) {
+        for (d in Difficulty.STANDARD) {
             val col = FourInRowAi.bestMove(b, SECOND, d, Random(3))
             assertTrue("$d played $col", col != 0 && col != 4)
         }
@@ -77,7 +77,7 @@ class FourInRowTest {
         for (moves in listOf(emptyList(), listOf(3, 3, 2, 4, 4, 2), listOf(3, 2, 3, 3, 2, 4, 4, 1, 5, 5, 1, 0))) {
             val b = FourInRow.board(moves)
             val side = FourInRow.sideOf(moves.size)
-            for (d in Difficulty.entries) {
+            for (d in Difficulty.STANDARD) {
                 val t = System.nanoTime()
                 val col = FourInRowAi.bestMove(b, side, d, Random(4))
                 val ms = (System.nanoTime() - t) / 1_000_000

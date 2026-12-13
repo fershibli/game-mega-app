@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icon for Android 6 and 7 (before adaptive icons). -->
+<!-- Icon for Android 7 (before adaptive icons). -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="oval">

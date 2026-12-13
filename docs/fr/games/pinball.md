@@ -25,6 +25,8 @@ Une table de flipper tranquille : la bille roule lentement et on a le temps de l
 
 Le meilleur score de chaque niveau est gardé.
 
+Le panneau au-dessus de la table tient sur une seule ligne qui ne change jamais de taille, même avec un score énorme : une étoile et vos points, un petit ×2 tant que les points comptent double, une bille et les billes restantes. Quand vous dépassez le meilleur score gardé pour ce niveau, un petit trophée apparaît à côté de vos points ; le meilleur score lui-même n’est affiché qu’à la fin de la partie.
+
 ## Niveaux
 | Niveau | Billes | Vitesse | Sauve-bille |
 |---|---|---|---|

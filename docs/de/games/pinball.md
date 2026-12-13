@@ -25,6 +25,8 @@ Ein gemütlicher Flippertisch: Die Kugel rollt langsam, und man sieht sie rechtz
 
 Der Bestwert jeder Stufe wird gespeichert.
 
+Die Anzeige über dem Tisch ist eine einzige Zeile, die nie ihre Größe ändert, auch bei einem riesigen Punktestand: ein Stern und deine Punkte, ein kleines ×2, solange die Punkte doppelt zählen, eine Kugel und die übrigen Kugeln. Sobald du den gespeicherten Bestwert dieser Stufe übertriffst, erscheint ein kleiner Pokal neben deinen Punkten; der Bestwert selbst wird nur am Ende des Spiels gezeigt.
+
 ## Stufen
 | Stufe | Kugeln | Tempo | Kugelretter |
 |---|---|---|---|

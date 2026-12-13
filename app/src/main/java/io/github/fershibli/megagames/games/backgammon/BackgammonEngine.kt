@@ -252,7 +252,7 @@ object Backgammon {
                 else opts.maxBy { (_, end) -> (end.oppPip() - end.pip()) + end.oppBar * 6.0 + random.nextDouble() * 4 }.first
             }
             Difficulty.MEDIUM -> opts.maxBy { evaluate(it.second) + random.nextDouble() * 0.5 }.first
-            Difficulty.HARD -> {
+            Difficulty.HARD, Difficulty.VERY_HARD -> {
                 val shortlist = opts.sortedByDescending { evaluate(it.second) }.take(5)
                 shortlist.maxBy { (_, end) ->
                     // Look one roll ahead: average over the opponent's 21 possible rolls of their best reply.

@@ -34,7 +34,7 @@ Mili Games no está en una tienda de aplicaciones; se instala desde su página d
 
 **Comprobación opcional:** cada versión incluye un `SHA256SUMS.txt`. Un familiar que sepa de informática puede compararlo con el archivo (`sha256sum MiliGames-*.apk`) para asegurarse de que no se ha modificado.
 
-Requisitos: Android 6.0 o posterior, unos 5 MB libres. La aplicación nunca necesita internet.
+Requisitos: Android 7.0 o posterior, unos 5 MB libres. La aplicación nunca necesita internet.
 
 ## Cómo moverse por la aplicación
 
@@ -43,7 +43,7 @@ La primera vez que se abre tras una instalación nueva (no tras una actualizaci�
 Después, la aplicación solo tiene tres tipos de pantalla.
 
 1. **Elige tu juego.** Una cuadrícula de imágenes, dos por fila. No hay texto a propósito: cada imagen *es* el juego (un sudoku, cartas, un tablero de backgammon…). La lista se desplaza sin fin en ambos sentidos: si sigues bajando, los juegos vuelven a aparecer. Toca una imagen para elegirla.
-2. **Unas pocas preguntas cortas, una por pantalla.** Primero la imagen del juego con una frase sobre él: **Aprende a jugar** abre la página completa de reglas (en los juegos que tienen lección, como el Solitario, primero enseña en el propio tablero: una mano muestra cada jugada y luego te toca probar), y **Ir al juego** continúa. Después, solo cuando el juego lo tiene: con qué reglas jugar, **¿Cómo quieres jugar?** (con el ordenador, o personas por turnos en este teléfono) y la dificultad, en una rueda con **Fácil / Medio / Difícil**. Lo que elegiste la última vez, y tu dificultad predeterminada, ya están seleccionados: basta con pulsar **Confirmar**. **Volver** regresa una pantalla.
+2. **Unas pocas preguntas cortas, una por pantalla.** Primero la imagen del juego con una frase sobre él: **Aprende a jugar** abre la página completa de reglas (en los juegos que tienen lección, como el Solitario, primero enseña en el propio tablero: una mano muestra cada jugada y luego te toca probar), y **Ir al juego** continúa. Después, solo cuando el juego lo tiene: con qué reglas jugar, **¿Cómo quieres jugar?** (con el ordenador, o personas por turnos en este teléfono) y la dificultad, en una rueda con **Fácil / Medio / Difícil** (el puzle de bloques tiene además **Muy difícil**). Lo que elegiste la última vez, y tu dificultad predeterminada, ya están seleccionados: basta con pulsar **Confirmar**. **Volver** regresa una pantalla.
 3. **El juego.** El nombre del juego está arriba y el **engranaje ⚙** en la esquina superior derecha, exactamente donde estaba en la primera pantalla. Los botones del juego (deshacer, pista…) están abajo, cerca del pulgar.
 
 El **engranaje** abre los ajustes. Dentro de un juego, los ajustes muestran además tres botones grandes abajo:
@@ -75,7 +75,9 @@ Todos los tableros se pueden ampliar.
 
 - **Zoom con dos dedos** (activado de serie): pon dos dedos sobre el tablero y sepáralos para ampliar; júntalos para reducir. Mueve el tablero ampliado con dos dedos. Un dedo siempre juega con normalidad.
 - Mientras hay zoom aparece en la esquina inferior un botón (cuatro esquinas) para **volver al tamaño normal**.
-- En el **modo una mano** no hacen falta dos dedos; ver más abajo.
+- **Un dedo también lo mueve.** En Kakuro, Sudoku de sumas y Mahjong, que se juegan solo con toques, arrastra un dedo para mover el tablero ampliado; un toque sigue jugando. En el Nonograma, donde arrastrar pinta casillas, arrastra un dedo empezando por los números de las pistas o fuera de la cuadrícula para mover el tablero; arrastrar sobre la cuadrícula sigue pintando.
+- Algunos juegos se abren **ya ampliados** cuando el **Tamaño de piezas y botones** pasa del 100 % (Kakuro, Sudoku de sumas, Nonograma y Mahjong), cada uno mirando el lugar donde conviene empezar. Las tres primeras veces que cada uno se abre así, la pantalla se oscurece unos segundos y una manita muestra cómo mover el tablero, con un dedo (Kakuro, Sudoku de sumas y Mahjong) o con dos dedos (Nonograma); con el zoom con dos dedos desactivado, la manita del Nonograma arrastra un dedo sobre los números de las pistas. Toca la pantalla para quitar el aviso.
+- En el **modo una mano** no hacen falta dos dedos; ver más abajo. El aviso también aparece ahí, con un dedo.
 
 ## Ajustes
 
@@ -83,7 +85,7 @@ Todos los tableros se pueden ampliar.
 |---|---|
 | **Idioma** | English, Português, Español, Français, Italiano, Deutsch, Русский, 日本語, 中文, العربية, o "El mismo del teléfono". Cambia toda la aplicación, también las palabras del crucigrama. |
 | **Tamaño del texto** | Del 80 % al 160 % del tamaño normal. |
-| **Tamaño de piezas y botones** | Del 80 % al 160 %. Agranda teclados numéricos, teclados de letras, las cartas de tu mano y otros controles. Los tableros siempre ocupan la pantalla; usa el zoom para agrandarlos más. |
+| **Tamaño de piezas y botones** | Del 80 % al 160 %. Agranda teclados numéricos, teclados de letras, las cartas de tu mano y otros controles. Los tableros siempre ocupan la pantalla; usa el zoom para agrandarlos más. Kakuro, Sudoku de sumas, Nonograma y Mahjong se abren ya ampliados con este tamaño. En el Mahjong, el dibujo de cada ficha también crece con este tamaño. |
 | **Colores** | *Normal* (suave, contraste medio) · *Alto contraste* (colores fuertes, bordes gruesos) · *Para daltonismo* (colores que se siguen distinguiendo, con formas dibujadas en las piezas y baraja de cuatro colores). |
 | **Modo oscuro** | Fondo oscuro. Cada modo de color tiene su propia versión oscura. |
 | **Zoom con dos dedos** | Activa o desactiva el zoom y el desplazamiento con dos dedos. |

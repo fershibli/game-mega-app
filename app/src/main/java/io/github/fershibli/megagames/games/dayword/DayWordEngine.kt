@@ -21,7 +21,7 @@ object DayWord {
     fun tries(d: Difficulty) = when (d) {
         Difficulty.EASY -> 8
         Difficulty.MEDIUM -> 7
-        Difficulty.HARD -> 6
+        Difficulty.HARD, Difficulty.VERY_HARD -> 6
     }
 
     /**
@@ -33,22 +33,22 @@ object DayWord {
         AppLanguage.CHINESE -> when (d) {
             Difficulty.EASY -> 2..2
             Difficulty.MEDIUM -> 3..3
-            Difficulty.HARD -> 4..4
+            Difficulty.HARD, Difficulty.VERY_HARD -> 4..4
         }
         AppLanguage.JAPANESE -> when (d) {
             Difficulty.EASY -> 3..3
             Difficulty.MEDIUM -> 4..4
-            Difficulty.HARD -> 5..5
+            Difficulty.HARD, Difficulty.VERY_HARD -> 5..5
         }
         AppLanguage.ARABIC -> when (d) {
             Difficulty.EASY -> 3..4
             Difficulty.MEDIUM -> 4..4
-            Difficulty.HARD -> 5..5
+            Difficulty.HARD, Difficulty.VERY_HARD -> 5..5
         }
         else -> when (d) {
             Difficulty.EASY -> 4..5
             Difficulty.MEDIUM -> 5..5
-            Difficulty.HARD -> 6..6
+            Difficulty.HARD, Difficulty.VERY_HARD -> 6..6
         }
     }
 
@@ -121,7 +121,7 @@ object DayWord {
     fun distractors(d: Difficulty) = when (d) {
         Difficulty.EASY -> 3
         Difficulty.MEDIUM -> 5
-        Difficulty.HARD -> 7
+        Difficulty.HARD, Difficulty.VERY_HARD -> 7
     }
 
     /** The bank for Japanese and Chinese: the answer's units and a few others from the dictionary. */

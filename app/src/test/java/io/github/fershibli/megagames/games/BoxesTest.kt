@@ -111,7 +111,7 @@ class BoxesTest {
 
     @Test
     fun everyRoomIsSolvableAndGradedByItsLevel() {
-        for (d in Difficulty.entries) {
+        for (d in Difficulty.STANDARD) {
             val recipe = Boxes.recipe(d)
             repeat(6) { seed ->
                 val s = Boxes.newGame(d, Random(seed * 31 + d.ordinal))
