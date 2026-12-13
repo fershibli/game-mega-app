@@ -22,9 +22,10 @@ private const val LINE = "o=3B2A20"
 /** The pictures of the feed and of what the secret recipes make, as products of the barn. */
 object FarmFoodSprites {
     val products: Map<Item, PixelArt> = mapOf(
-        // Three sacks of feed: each has its own pattern (grains, cow spots, curls of wool), so the colour is never the only sign.
+        // Three sacks of feed, each with its own colour and pattern (grains, cow spots, curls of wool), so the colour is never the only sign
+        // and the hens' red sack is not taken for the corn meal.
         Item.CHICKEN_FEED to pixelArt(
-            "$LINE b=D2AE6D d=A9803F y=F4C430 r=E07B24",
+            "$LINE b=D9734E d=A84F30 y=FFD54F r=FFF3C4",
             "...oo..oo...",
             "....oooo....",
             "...obbbbo...",
