@@ -76,7 +76,7 @@ object Cube {
     fun scrambleLength(n: Int, difficulty: Difficulty): Int = when (difficulty) {
         Difficulty.EASY -> when (n) { 2 -> 3; 3 -> 4; 4 -> 4; else -> 5 }
         Difficulty.MEDIUM -> when (n) { 2 -> 6; 3 -> 10; 4 -> 14; else -> 18 }
-        Difficulty.HARD -> when (n) { 2 -> 20; 3 -> 30; 4 -> 45; else -> 60 }
+        Difficulty.HARD, Difficulty.VERY_HARD -> when (n) { 2 -> 20; 3 -> 30; 4 -> 45; else -> 60 }
     }
 
     /**

@@ -37,14 +37,14 @@ object Lights {
     fun sizeFor(d: Difficulty) = when (d) {
         Difficulty.EASY -> 3
         Difficulty.MEDIUM -> 5
-        Difficulty.HARD -> 6
+        Difficulty.HARD, Difficulty.VERY_HARD -> 6
     }
 
     /** Random taps used to make a grid: about the number of taps needed to solve it. */
     fun tapsFor(d: Difficulty) = when (d) {
         Difficulty.EASY -> 3
         Difficulty.MEDIUM -> 6
-        Difficulty.HARD -> 10
+        Difficulty.HARD, Difficulty.VERY_HARD -> 10
     }
 
     /** The lamps switched by a tap on [cell]: the lamp itself and its neighbours. */

@@ -97,7 +97,12 @@ private fun BlocksScreen(state: MutableState<BlocksState>, host: GameHost, store
 
     GameLayout(
         status = {
-            StatusPill(if (s.over) stringResource(R.string.blocks_no_fit) else stringResource(R.string.blocks_score, s.score, best), emphasized = s.over)
+            val text = when {
+                s.over -> stringResource(R.string.blocks_no_fit)
+                s.combo >= 2 -> stringResource(R.string.blocks_score, s.score, best) + " · " + stringResource(R.string.blocks_combo, s.combo)
+                else -> stringResource(R.string.blocks_score, s.score, best)
+            }
+            StatusPill(text, emphasized = s.over)
         },
         controls = {
             ActionBar {

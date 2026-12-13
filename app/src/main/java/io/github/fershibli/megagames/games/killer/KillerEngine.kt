@@ -27,7 +27,7 @@ object Killer {
     fun level(difficulty: Difficulty) = when (difficulty) {
         Difficulty.EASY -> Level(10, 2, 3, Technique.BASIC)
         Difficulty.MEDIUM -> Level(3, 2, 4, Technique.LOCKED)
-        Difficulty.HARD -> Level(0, 2, 5, Technique.ADVANCED)
+        Difficulty.HARD, Difficulty.VERY_HARD -> Level(0, 2, 5, Technique.ADVANCED)
     }
 
     /** [cage] gives the cage number of every square; [sums] the total of every cage. */

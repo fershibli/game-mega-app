@@ -40,7 +40,7 @@ object Parking {
     fun range(d: Difficulty): IntRange = when (d) {
         Difficulty.EASY -> 3..7
         Difficulty.MEDIUM -> 8..14
-        Difficulty.HARD -> 15..60
+        Difficulty.HARD, Difficulty.VERY_HARD -> 15..60
     }
 
     fun cells(v: Vehicle, pos: Int): List<Int> = (0 until v.length).map { k ->

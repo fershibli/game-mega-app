@@ -236,7 +236,7 @@ object Tangram {
         val lines = when (d) {
             Difficulty.EASY -> (0 until 7).toList()
             Difficulty.MEDIUM -> (0 until 7).shuffled(random).take(3).sorted()
-            Difficulty.HARD -> emptyList()
+            Difficulty.HARD, Difficulty.VERY_HARD -> emptyList()
         }
         return TangramState(shape, List(7) { t.home(it) }, lines)
     }

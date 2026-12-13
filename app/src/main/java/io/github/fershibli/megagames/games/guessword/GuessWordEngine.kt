@@ -32,7 +32,7 @@ object GuessWord {
     fun petals(d: Difficulty) = when (d) {
         Difficulty.EASY -> 8
         Difficulty.MEDIUM -> 6
-        Difficulty.HARD -> 5
+        Difficulty.HARD, Difficulty.VERY_HARD -> 5
     }
 
     /** Easy and Medium show the clue from the start; Hard shows it only after a Hint. */
@@ -49,22 +49,22 @@ object GuessWord {
         AppLanguage.CHINESE -> when (d) {
             Difficulty.EASY -> 2..2
             Difficulty.MEDIUM -> 2..3
-            Difficulty.HARD -> 3..4
+            Difficulty.HARD, Difficulty.VERY_HARD -> 3..4
         }
         AppLanguage.JAPANESE -> when (d) {
             Difficulty.EASY -> 3..4
             Difficulty.MEDIUM -> 3..5
-            Difficulty.HARD -> 4..6
+            Difficulty.HARD, Difficulty.VERY_HARD -> 4..6
         }
         AppLanguage.ARABIC -> when (d) {
             Difficulty.EASY -> 3..4
             Difficulty.MEDIUM -> 4..5
-            Difficulty.HARD -> 4..6
+            Difficulty.HARD, Difficulty.VERY_HARD -> 4..6
         }
         else -> when (d) {
             Difficulty.EASY -> 4..6
             Difficulty.MEDIUM -> 5..7
-            Difficulty.HARD -> 6..9
+            Difficulty.HARD, Difficulty.VERY_HARD -> 6..9
         }
     }
 

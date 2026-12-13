@@ -13,11 +13,15 @@
     <string name="decrease">Уменьшить</string>
     <string name="increase">Увеличить</string>
     <string name="zoom_reset">Сбросить масштаб</string>
+    <string name="zoom_hint">Проведите двумя пальцами, чтобы увидеть остальную часть поля</string>
+    <string name="zoom_hint_one">Проведите пальцем, чтобы увидеть остальную часть поля</string>
+    <string name="zoom_hint_clues">Проведите пальцем по числам, чтобы увидеть остальную часть поля</string>
 
     <!-- Difficulty -->
     <string name="difficulty_easy">Легко</string>
     <string name="difficulty_medium">Средне</string>
     <string name="difficulty_hard">Сложно</string>
+    <string name="difficulty_very_hard">Очень сложно</string>
 
     <!-- Games -->
     <string name="game_sudoku">Судоку</string>

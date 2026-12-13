@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.lerp
+import io.github.fershibli.megagames.core.ColorMode
 import io.github.fershibli.megagames.ui.art.IsoGrid
 import io.github.fershibli.megagames.ui.art.PixelArt
 import io.github.fershibli.megagames.ui.art.PixelColors
@@ -99,13 +100,66 @@ object FarmMap {
         return Rect(c.x - halfW, c.y - halfH, c.x + halfW, c.y + halfH)
     }
 
+    /**
+     * Where the house and the barn stand, in map cells (fractions: they sit between cells), off the
+     * map on the meadow at the back, along the lane. They are buttons: the house leads to the awards
+     * and the barn to the barn.
+     */
+    const val HOUSE_COL = 1.2f
+    const val HOUSE_ROW = -0.3f
+    const val BARN_COL = 4.6f
+    const val BARN_ROW = -0.6f
+
+    /**
+     * The tile of the pickup truck: on the same strip behind the lane, between
+     * the house and the barn, on one gravel tile ([driveway]). It opens the orders.
+     */
+    const val TRUCK_COL = 3f
+    const val TRUCK_ROW = 0f
+
+    /** The gravel tile under the truck. */
+    val driveway: List<Pair<Int, Int>> = listOf(TRUCK_COL.toInt() to TRUCK_ROW.toInt())
+
+    fun houseFoot(grid: IsoGrid): Offset = grid.toScreen(HOUSE_COL + 0.5f, HOUSE_ROW + 0.5f)
+    fun barnFoot(grid: IsoGrid): Offset = grid.toScreen(BARN_COL + 0.5f, BARN_ROW + 0.5f)
+
+    /**
+     * Foot of the truck: on its tile, a little toward the barn so the ripe crop of the bed in
+     * front never touches it.
+     */
+    fun truckFoot(grid: IsoGrid): Offset = grid.toScreen(TRUCK_COL + 0.6f, TRUCK_ROW + 0.4f)
+
+    /** The picture of [art] standing at [foot], as [stand] draws it. */
+    private fun pictureBounds(art: PixelArt, foot: Offset, px: Float): Rect {
+        val left = floor(foot.x - art.width * px / 2)
+        val top = floor(foot.y - art.height * px)
+        return Rect(left, top, left + art.width * px, top + art.height * px)
+    }
+
+    fun houseBounds(grid: IsoGrid): Rect = pictureBounds(FarmSprites.house, houseFoot(grid), farmPixel(grid))
+    fun barnBounds(grid: IsoGrid): Rect = pictureBounds(FarmSprites.barn, barnFoot(grid), farmPixel(grid))
+    fun truckBounds(grid: IsoGrid): Rect = pictureBounds(FarmSprites.truck, truckFoot(grid), farmPixel(grid))
+
+    /**
+     * [picture] grown around its middle to at least [minSize] in each direction: the touch target
+     * of a building, which must be easy to hit even when its picture is small.
+     */
+    fun touchTarget(picture: Rect, minSize: Float): Rect {
+        val dx = max(0f, (minSize - picture.width) / 2)
+        val dy = max(0f, (minSize - picture.height) / 2)
+        return Rect(picture.left - dx, picture.top - dy, picture.right + dx, picture.bottom + dy)
+    }
+
     /** The lane at the back of the farm. */
     fun isLane(c: Int, r: Int) = r == 1
+
+    /** The fewest columns of the map: the beds of the first field need seven. */
+    const val MIN_COLUMNS = 7
 
     /** Columns shown for a farm with [plots] beds and [pens] animals: the farm grows to the right. */
     fun columns(plots: Int, pens: Int): Int {
         val used = (this.plots.take(plots) + this.pens.take(pens)).maxOfOrNull { it.first } ?: 0
-        return maxOf(7, used + 2)
+        return maxOf(MIN_COLUMNS, used + 2)
     }
 
     /** Fraction of the drawing kept above the map for the buildings, the sky and its clouds. */
@@ -612,6 +666,23 @@ object FarmSprites {
     )
 
     /**
+     * The pickup truck, small enough for one tile between the house and the barn: it faces the
+     * house (cab on the left, cargo bed with a crate on the right). Tapping it opens the orders.
+     * Its look will grow with the farm.
+     */
+    val truck = pixelArt(
+        "$OUTLINE b=3F7FBF B=2A588F l=7FB5E8 g=A8D8F5 c=E6B455 C=A9742A k=2B2B2B h=BDBDBD y=FFE082 r=D84315",
+        ".oooo.....",
+        ".obgbo.oo.",
+        ".ogggbocco",
+        ".obbbbbCCo",
+        "oylllllllo",
+        "obbbbbbbro",
+        "obkkbbkkbo",
+        ".okkoookko",
+    )
+
+    /**
      * The mill: a round tower with a red cap and four sails, drawn in [MILL_FRAMES] turns of a
      * quarter of a circle (the sails look the same every quarter turn). The first frame is the
      * mill at rest; the others follow it while the mill works.
@@ -927,6 +998,20 @@ private val nightCache = HashMap<PixelArt, PixelArt>()
 private fun PixelArt.forPalette(p: Palette): PixelArt =
     if (!p.isDark) this else nightCache.getOrPut(this) { recolored(night(p)) }
 
+private val sharpCache = HashMap<Triple<PixelArt, Boolean, ColorMode>, PixelArt>()
+
+/**
+ * A new picture (the truck) for [p]: dimmed at night and stronger in high contrast, with the
+ * outline black there, like [PixelColors].
+ */
+private fun PixelArt.sharp(p: Palette): PixelArt {
+    if (!p.isDark && p.mode != ColorMode.HIGH_CONTRAST) return this
+    return sharpCache.getOrPut(Triple(this, p.isDark, p.mode)) {
+        val outline = PixelColors.adapt(PixelColors.Day.outline, p)
+        recolored { c -> PixelColors.adapt(c, p).let { if (it == outline && p.mode == ColorMode.HIGH_CONTRAST) Color.Black else it } }
+    }
+}
+
 /**
  * What one moment of the farm looks like on the scene; [glow] rings a bed just bought, [sail] is
  * the mill's turn, [ripple] the lake's glints and [swim] whether a fish may pass in the lake.
@@ -973,6 +1058,19 @@ private val heartCache = HashMap<Int, PixelArt>()
 
 private fun heartFor(p: Palette): PixelArt =
     heartCache.getOrPut((if (p.isDark) 1 else 0) + 2 * p.mode.ordinal) { FarmSprites.heart.recolored { PixelColors.adapt(it, p) } }
+
+/** The same heart in grey, for a heart not earned yet in a row of hearts. */
+private val greyHeartCache = HashMap<Int, PixelArt>()
+
+/** The heart for a row of hearts: in colour when [earned], grey when not (the outline stays, so its shape is always clear). */
+fun heartArt(p: Palette, earned: Boolean): PixelArt = if (earned) heartFor(p) else
+    greyHeartCache.getOrPut((if (p.isDark) 1 else 0) + 2 * p.mode.ordinal) {
+        heartFor(p).recolored { c ->
+            val l = 0.3f * c.red + 0.59f * c.green + 0.11f * c.blue
+            val g = if (p.isDark) 0.35f + l * 0.4f else 0.55f + l * 0.4f
+            androidx.compose.ui.graphics.Color(g, g, g, c.alpha)
+        }
+    }
 
 /**
  * [n] hearts in a tight group (up to three in a row, more in a second row below), floating above
@@ -1072,6 +1170,8 @@ fun DrawScope.drawFarmScene(
             drawLine(c.soilDark, t, u, max(1f, px * 0.6f))
         }
     }
+    // The gravel driveway under the truck.
+    for ((dc, dr) in FarmMap.driveway) diamond(grid, dc, dr, lerp(c.soil, c.cream, if ((dc + dr) % 2 == 0) 0.45f else 0.55f), edge)
     // A bed just bought blinks a bright ring, so it is easy to see where it went.
     val glow = scene.glow?.let { FarmMap.plots.getOrNull(it) }
     if (glow != null && scene.tick % 2 == 0) {
@@ -1106,9 +1206,10 @@ fun DrawScope.drawFarmScene(
     val things = ArrayList<Thing>()
     var heartAnchor: Offset? = null
     fun foot(col: Float, row: Float) = grid.toScreen(col + 0.5f, row + 0.5f)
-    things += Thing(1f) { stand(FarmSprites.house.forPalette(p), foot(1.2f, -0.3f), px) }
-    things += Thing(4f) { stand(FarmSprites.barn.forPalette(p), foot(4.6f, -0.6f), px) }
-    val trees = listOf(0 to 0, 3 to 0, 6 to 0, 0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }
+    things += Thing(1f) { stand(FarmSprites.house.forPalette(p), FarmMap.houseFoot(grid), px) }
+    things += Thing(4f) { stand(FarmSprites.barn.forPalette(p), FarmMap.barnFoot(grid), px) }
+    things += Thing(FarmMap.TRUCK_COL + FarmMap.TRUCK_ROW + 0.1f) { stand(FarmSprites.truck.sharp(p), FarmMap.truckFoot(grid), px) }
+    val trees = listOf(0 to 0, 6 to 0, 0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }
     for ((tc, tr) in trees) things += Thing(tc + tr + 0.1f) { stand(FarmSprites.tree.forPalette(p), foot(tc.toFloat(), tr.toFloat()), px) }
     val bushes = listOf(6 to 2, 3 to 2, 8 to 2, 11 to 2).filter { it.first < columns }
     for ((bc, br) in bushes) things += Thing(bc + br + 0.1f) { stand(FarmSprites.bush.forPalette(p), foot(bc.toFloat(), br.toFloat()), px) }

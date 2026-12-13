@@ -65,7 +65,7 @@ class DayWordTest {
     fun everyLanguageAndLevelHasEnoughWordsOfTheRightLength() {
         for (lang in languages) {
             val words = dictionary(lang)
-            for (d in Difficulty.entries) {
+            for (d in Difficulty.STANDARD) {
                 val pool = DayWord.pool(words, d, lang)
                 assertTrue("$lang $d has ${pool.size}", pool.size >= DayWord.MIN_POOL)
                 assertTrue(pool.all { it.letters.size <= DayWord.lengths(d, lang).last && it.letters.size >= 2 })

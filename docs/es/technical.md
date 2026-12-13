@@ -35,7 +35,7 @@ Otras decisiones que mantienen la aplicación pequeña y auditable:
 - Sin biblioteca de navegación: la navegación es una interfaz sellada con cuatro estados.
 - Sin DataStore/Room: los ajustes usan `SharedPreferences`; la única partida guardada es un archivo JSON escrito de forma atómica.
 - Sin fuentes de iconos ni imágenes: los iconos y todo el arte de los juegos se dibujan con `DrawScope`.
-- Android mínimo 6.0 (API 23), para funcionar en los teléfonos antiguos que a menudo heredan las personas mayores.
+- Android mínimo 7.0 (API 24), para funcionar en los teléfonos antiguos que a menudo heredan las personas mayores.
 
 ## Arquitectura
 

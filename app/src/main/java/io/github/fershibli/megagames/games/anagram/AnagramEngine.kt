@@ -39,17 +39,17 @@ object Anagram {
         AppLanguage.CHINESE -> when (d) {
             Difficulty.EASY -> 3..3
             Difficulty.MEDIUM -> 3..4
-            Difficulty.HARD -> 4..4
+            Difficulty.HARD, Difficulty.VERY_HARD -> 4..4
         }
         AppLanguage.JAPANESE, AppLanguage.ARABIC -> when (d) {
             Difficulty.EASY -> 3..3
             Difficulty.MEDIUM -> 4..4
-            Difficulty.HARD -> 5..6
+            Difficulty.HARD, Difficulty.VERY_HARD -> 5..6
         }
         else -> when (d) {
             Difficulty.EASY -> 4..5
             Difficulty.MEDIUM -> 6..7
-            Difficulty.HARD -> 8..12
+            Difficulty.HARD, Difficulty.VERY_HARD -> 8..12
         }
     }
 

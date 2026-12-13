@@ -232,7 +232,7 @@ object ChessAi {
     private fun limits(difficulty: Difficulty): Pair<Int, Long> = when (difficulty) {
         Difficulty.EASY -> 1 to 300L
         Difficulty.MEDIUM -> 3 to 600L
-        Difficulty.HARD -> 5 to 700L
+        Difficulty.HARD, Difficulty.VERY_HARD -> 5 to 700L
     }
 
     /**

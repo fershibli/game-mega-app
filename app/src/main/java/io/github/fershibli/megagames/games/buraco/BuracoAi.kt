@@ -63,7 +63,7 @@ object BuracoAi {
         return when (difficulty) {
             Difficulty.EASY -> topUseful && random.nextFloat() < 0.4f
             Difficulty.MEDIUM -> topUseful
-            Difficulty.HARD -> {
+            Difficulty.HARD, Difficulty.VERY_HARD -> {
                 var value = 0.0
                 for (c in pile) {
                     value += when {
@@ -162,7 +162,7 @@ object BuracoAi {
                 val allowed = when (difficulty) {
                     Difficulty.EASY -> true
                     Difficulty.MEDIUM -> m.size >= 5 && !(BuracoRules.isCanasta(m) && clean)
-                    Difficulty.HARD -> (m.size >= 4 && !clean) || (m.size >= 4 && !BuracoRules.isCanasta(m)) || (completes && BuracoRules.hasCleanCanasta(melds))
+                    Difficulty.HARD, Difficulty.VERY_HARD -> (m.size >= 4 && !clean) || (m.size >= 4 && !BuracoRules.isCanasta(m)) || (completes && BuracoRules.hasCleanCanasta(melds))
                 }
                 allowed && BuracoRules.arrange(m + wild) != null
             }

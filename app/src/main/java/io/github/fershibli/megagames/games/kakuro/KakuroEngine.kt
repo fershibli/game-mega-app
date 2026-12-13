@@ -29,7 +29,7 @@ object Kakuro {
     fun level(difficulty: Difficulty) = when (difficulty) {
         Difficulty.EASY -> Level(6, 6, 4, 0.16f)
         Difficulty.MEDIUM -> Level(8, 8, 5, 0.18f)
-        Difficulty.HARD -> Level(10, 10, 5, 0.2f)
+        Difficulty.HARD, Difficulty.VERY_HARD -> Level(10, 10, 5, 0.2f)
     }
 
     /** A finished puzzle: [solution] holds 0 in the black squares. */
