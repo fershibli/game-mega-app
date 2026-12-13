@@ -45,6 +45,11 @@ class PixelArt internal constructor(val width: Int, val height: Int, private val
 
     /** Number of one-color runs (each one rectangle drawn). */
     val runCount: Int get() = runs.size
+
+    /** Calls [block] for every run: a row of [length] squares of [color] starting at ([x], [y]). Nothing is allocated here. */
+    fun forEachRun(block: (x: Int, y: Int, length: Int, color: Color) -> Unit) {
+        for (r in runs) block(r and 127, (r shr 7) and 127, (r shr 14) and 127, colors[r ushr 21])
+    }
 }
 
 /** Builds a [PixelArt] from rows of characters; '.' and ' ' are transparent. */
