@@ -2,6 +2,7 @@ package io.github.fershibli.megagames
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertContentDescriptionContains
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
@@ -32,6 +33,7 @@ import io.github.fershibli.megagames.games.farm.Plot
 import io.github.fershibli.megagames.games.farm.UpgradeTrack
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -153,18 +155,21 @@ class FarmUpgradeUiTest {
         openLakeMenu()
         rule.onNodeWithTag("farm-lake-fish").performClick()
         rule.waitForIdle()
-        // Two rods, one row each with its words and its own big button; the tin is at the top.
+        // Two rods side by side; each scene is its own button; the tin is at the top.
         rule.onNodeWithTag("farm-fishing-baits").assertTextEquals("Bait: 7/10")
-        rule.onNodeWithTag("farm-fishing-button").assertDoesNotExist()
         rule.onNodeWithTag("farm-upgrade-lake").assertDoesNotExist()
-        rule.onNodeWithTag("farm-fishing-status-1").performScrollTo().assertTextEquals("Rod 2: Cast the rod and wait calmly for a bite.")
-        rule.onNodeWithTag("farm-fishing-button-0").performScrollTo().performClick()
+        rule.onNodeWithTag("farm-fishing-line-2").assertDoesNotExist()
+        rule.onNodeWithTag("farm-fishing-line-1").assertContentDescriptionEquals("Rod 2: tap to cast")
+        rule.onNodeWithTag("farm-fishing-line-0").performClick()
         rule.waitForIdle()
-        rule.onNodeWithTag("farm-fishing-button-0").assertIsNotEnabled()
-        rule.onNodeWithTag("farm-fishing-status-0").assertTextEquals("Rod 1: The float rests on the water. Wait for a bite.")
-        rule.onNodeWithTag("farm-fishing-button-1").performScrollTo().assertIsEnabled().performClick()
+        rule.onNodeWithTag("farm-fishing-line-0").assertIsNotEnabled().assertContentDescriptionEquals("Rod 1: the float is on the water, wait for a bite")
+        rule.onNodeWithTag("farm-fishing-line-1").assertIsEnabled().performClick()
         rule.waitForIdle()
         assertEquals(5, FarmRules.baits(stored(), t))
+        // The two scenes sit in one row.
+        val a = rule.onNodeWithTag("farm-fishing-line-0").fetchSemanticsNode().boundsInRoot
+        val b = rule.onNodeWithTag("farm-fishing-line-1").fetchSemanticsNode().boundsInRoot
+        assertEquals(a.top, b.top, 1f)
         // Closing before a bite gives both baits back.
         rule.onNodeWithTag("farm-fishing-close").performClick()
         rule.waitForIdle()
@@ -172,21 +177,42 @@ class FarmUpgradeUiTest {
     }
 
     @Test
-    fun withFourRodsEachRodHasItsOwnRowAndButton() {
+    fun withFourRodsTheScenesMakeATwoByTwoGridAndEachIsAButton() {
         seed(FarmWorld(coins = 0, stars = Building.LAKE.stars, lake = Lake(8, t), upgrades = FarmUpgrades(baitSpeed = 23, baitTin = 23, lines = 3)))
         show()
         openLakeMenu()
         rule.onNodeWithTag("farm-lake-fish").performClick()
         rule.waitForIdle()
-        rule.onNodeWithTag("farm-fishing-button").assertDoesNotExist()
-        rule.onNodeWithTag("farm-fishing-status-3").performScrollTo().assertTextEquals("Rod 4: Cast the rod and wait calmly for a bite.")
-        rule.onNodeWithTag("farm-fishing-button-3").performScrollTo().assertTextEquals("Cast the rod").performClick()
+        val bounds = (0..3).map { rule.onNodeWithTag("farm-fishing-line-$it").fetchSemanticsNode().boundsInRoot }
+        assertEquals(bounds[0].top, bounds[1].top, 1f)
+        assertEquals(bounds[2].top, bounds[3].top, 1f)
+        assertTrue(bounds[2].top > bounds[0].bottom - 1f)
+        // Big enough for a thumb: at least 48 dp each way.
+        val density = rule.density.density
+        bounds.forEach { assertTrue(it.toString(), it.width >= 48 * density && it.height >= 48 * density) }
+        rule.onNodeWithTag("farm-fishing-line-3").performScrollTo().assertContentDescriptionEquals("Rod 4: tap to cast").performClick()
         rule.waitForIdle()
         assertEquals(7, FarmRules.baits(stored(), t))
-        rule.onNodeWithTag("farm-fishing-button-3").assertTextEquals("Waiting for a bite").assertIsNotEnabled()
-        rule.onNodeWithTag("farm-fishing-button-0").performScrollTo().performClick()
+        rule.onNodeWithTag("farm-fishing-line-3").assertIsNotEnabled()
+        rule.onNodeWithTag("farm-fishing-line-0").performScrollTo().performClick()
         rule.waitForIdle()
         assertEquals(6, FarmRules.baits(stored(), t))
+    }
+
+    @Test
+    fun withThreeRodsTheFirstHasARowOfItsOwnCentredAndTheOtherTwoShareTheNext() {
+        seed(FarmWorld(coins = 0, stars = Building.LAKE.stars, lake = Lake(8, t), upgrades = FarmUpgrades(baitSpeed = 17, baitTin = 14, lines = 2)))
+        show()
+        openLakeMenu()
+        rule.onNodeWithTag("farm-lake-fish").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-fishing-line-3").assertDoesNotExist()
+        val (one, two, three) = (0..2).map { rule.onNodeWithTag("farm-fishing-line-$it").fetchSemanticsNode().boundsInRoot }
+        assertEquals(two.top, three.top, 1f)
+        assertTrue(two.top > one.bottom - 1f)
+        // The first is centred above the other two, at the same size.
+        assertEquals((two.left + three.right) / 2, (one.left + one.right) / 2, 2f)
+        assertEquals(two.width, one.width, 2f)
     }
 
     @Test

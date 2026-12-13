@@ -449,22 +449,22 @@ class ScreenshotTest {
     @Test fun farmFishingPt() {
         // The line in the water, waiting for a bite.
         fishingShot("game_farm_fishing_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
-        rule.onNodeWithTag("farm-fishing-button").performClick()
+        rule.onNodeWithTag("farm-fishing-line-0").performClick()
         rule.waitForIdle()
         save("game_farm_fishing_pt")
     }
     @Test fun farmFishingBitePt() {
-        // A fish bites: the float dips with a ring round it, and the button says Puxar!.
+        // A fish bites: the float dips with a bright ring round it, and the scene's frame lights up (a tap pulls).
         fishingShot("game_farm_fishing_bite_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
-        rule.onNodeWithTag("farm-fishing-button").performClick()
+        rule.onNodeWithTag("farm-fishing-line-0").performClick()
         waitForTheBite()
         save("game_farm_fishing_bite_pt")
     }
     @Test fun farmFishCaughtPt() {
         fishingShot("game_farm_fish_caught_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
-        rule.onNodeWithTag("farm-fishing-button").performClick()
+        rule.onNodeWithTag("farm-fishing-line-0").performClick()
         waitForTheBite()
-        rule.onNodeWithTag("farm-fishing-button").performClick()
+        rule.onNodeWithTag("farm-fishing-line-0").performClick()
         rule.waitForIdle()
         save("game_farm_fish_caught_pt")
     }
@@ -506,12 +506,12 @@ class ScreenshotTest {
     /** Moves the farm's clock until a fish bites. */
     private fun waitForTheBite() {
         repeat(40) {
-            if (rule.onAllNodes(androidx.compose.ui.test.hasText("Puxar!")).fetchSemanticsNodes().isNotEmpty()) return
+            if (rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("o peixe mordeu", substring = true)).fetchSemanticsNodes().isNotEmpty()) return
             farmClock.time += 500
             rule.mainClock.advanceTimeBy(300)
             rule.waitForIdle()
         }
-        rule.onNodeWithText("Puxar!").assertExists()
+        rule.onNode(androidx.compose.ui.test.hasContentDescription("o peixe mordeu", substring = true)).assertExists()
     }
 
     /** A lake with three baits and a net with two fish waiting. */
@@ -1129,20 +1129,25 @@ class ScreenshotTest {
         save("game_farm_upgraded_pt")
     }
 
-    /** Four rods (the lake's 8th step): one full-width row per rod, each with its own button; the second rod waits for a bite. */
-    private fun fourRodsShot(name: String, settings: Settings) {
-        seedUpgradedFarm(coins = 400, upgrades = io.github.fershibli.megagames.games.farm.FarmUpgrades(baitSpeed = 23, baitTin = 23, lines = 3))
+    /** Several rods: each scene is its own button; the second rod waits for a bite. Two side by side, three as one on top and two below, four in a 2 × 2 grid. */
+    private fun rodsShot(name: String, settings: Settings, upgrades: io.github.fershibli.megagames.games.farm.FarmUpgrades) {
+        seedUpgradedFarm(coins = 400, upgrades = upgrades)
         farmOnClock(settings)
         rule.onNodeWithTag("farm-lake").performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-lake-fish").performClick()
         rule.waitForIdle()
-        rule.onNodeWithTag("farm-fishing-button-1").performClick()
+        rule.onNodeWithTag("farm-fishing-line-1").performClick()
         rule.waitForIdle()
         save(name)
     }
-    @Test fun farmFishingFourRodsPt() = fourRodsShot("game_farm_fishing_rods_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
-    @Test fun farmFishingFourRodsDarkPt() = fourRodsShot("game_farm_fishing_rods_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    private val twoRods = io.github.fershibli.megagames.games.farm.FarmUpgrades(baitSpeed = 8, baitTin = 5, lines = 1)
+    private val threeRods = io.github.fershibli.megagames.games.farm.FarmUpgrades(baitSpeed = 17, baitTin = 14, lines = 2)
+    private val fourRods = io.github.fershibli.megagames.games.farm.FarmUpgrades(baitSpeed = 23, baitTin = 23, lines = 3)
+    @Test fun farmFishingTwoRodsPt() = rodsShot("game_farm_fishing_rods2_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), twoRods)
+    @Test fun farmFishingThreeRodsPt() = rodsShot("game_farm_fishing_rods3_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), threeRods)
+    @Test fun farmFishingFourRodsPt() = rodsShot("game_farm_fishing_rods_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), fourRods)
+    @Test fun farmFishingFourRodsDarkPt() = rodsShot("game_farm_fishing_rods_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), fourRods)
 
     /** What a tap on the lake opens: Fish (with the baits), the net with its fish, the lake's upgrades and Close. */
     private fun lakeMenuShot(name: String, settings: Settings) {

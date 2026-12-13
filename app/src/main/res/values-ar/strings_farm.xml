@@ -91,17 +91,8 @@
     <string name="farm_build_free">مجانًا</string>
     <string name="farm_lake_tap">اضغط لتصطاد</string>
     <string name="farm_fishing_title">الصيد</string>
-    <string name="farm_fishing_cast">ارمِ الصنارة</string>
-    <string name="farm_fishing_wait">بانتظار أن تعض سمكة</string>
-    <string name="farm_fishing_pull">اسحب!</string>
     <string name="farm_fishing_baits">الطُّعم: %1$d/%2$d</string>
     <string name="farm_fishing_next_bait">الطُّعم التالي: %1$s</string>
-    <string name="farm_fishing_idle">ارمِ الصنارة وانتظر بهدوء أن تعض سمكة.</string>
-    <string name="farm_fishing_no_bait">لا يوجد طُعم الآن. يعود واحد كل %1$d دقيقة.</string>
-    <string name="farm_fishing_waiting">العوامة على الماء. انتظر أن تعض سمكة.</string>
-    <string name="farm_fishing_bite">سمكة تعض! اضغط «اسحب!»</string>
-    <string name="farm_fishing_caught">اصطدت: %1$s! إنها في الحظيرة.</string>
-    <string name="farm_fishing_gone">ابتعدت السمكة. ارمِ الصنارة مجددًا متى شئت.</string>
     <string name="farm_net_waiting">سمك في الشبكة: %1$d</string>
     <string name="farm_net_next">الشبكة تصطاد. السمكة التالية: %1$s</string>
     <string name="farm_tab_achievements">الإنجازات</string>
@@ -158,4 +149,11 @@
     <string name="farm_fishing_rod_state">الصنارة %1$d: %2$s</string>
     <string name="farm_lake_fish">اصطد</string>
     <string name="farm_lake_upgrades">تحسينات البحيرة</string>
+    <string name="farm_fishing_tap_scene">المس المشهد لترمي الصنارة وتسحبها</string>
+    <string name="farm_fishing_scene_idle">المس لترمي</string>
+    <string name="farm_fishing_scene_waiting">العوامة على الماء، انتظر أن تعضّ سمكة</string>
+    <string name="farm_fishing_scene_bite">سمكة تعضّ، المس لتسحب</string>
+    <string name="farm_fishing_scene_caught">اصطدت: %1$s، المس لترمي من جديد</string>
+    <string name="farm_fishing_scene_gone">هربت السمكة، المس لترمي من جديد</string>
+    <string name="farm_fishing_scene_no_bait">لا طُعم، التالي بعد %1$s</string>
 </resources>

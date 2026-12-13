@@ -933,19 +933,24 @@ object FarmSprites {
         "...o...",
     )
 
-    /** The soil upgrade: a little earthworm crawling over the soil, arched in an upside-down U, its head on the right. */
+    /**
+     * The soil upgrade: a long earthworm crawling over the soil, its body along the ground, arched
+     * in an upside-down U in the middle and on along the ground to its head on the right. Light and
+     * dark rings alternate along the body, like a real earthworm's segments.
+     */
     val earthworm = pixelArt(
-        "$OUTLINE h=FFC2CC p=EC8FA0 d=C9667A e=1A1A1A s=8B5A2B S=6B4220",
-        "....oooooo......",
-        "...ohhhhppo.....",
-        "..ohppppppdo....",
-        "..opdoooopdo....",
-        ".ohpo....opdo...",
-        ".opdo....opdoo..",
-        ".opdo....oppeo..",
-        ".opdo....opppo..",
-        "sSoooSsSsSooooSs",
-        "SsSsSsSsSsSsSsSs",
+        "$OUTLINE h=FFC9D2 p=F09AAD d=B5546A e=1A1A1A s=8B5A2B S=6B4220",
+        ".......ooooooooo.........",
+        "......odddhhddhho........",
+        ".....ohpddppddppdo.......",
+        ".....oppoooooooddo.......",
+        ".....oddo.....oddo.......",
+        ".oooooddo.....oppooooooo.",
+        "ohhhddppo.....oppdhhddeho",
+        "opppddppo.....odddppddppo",
+        ".ooooooo.......ooooooooo.",
+        "sSsSsSsSsSsSsSsSsSsSsSsSs",
+        "SsSsSsSsSsSsSsSsSsSsSsSsS",
     )
 
     /** The pasture upgrade: a tuft of grass in front of a small wooden fence. */

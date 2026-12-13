@@ -91,17 +91,8 @@
     <string name="farm_build_free">Бесплатно</string>
     <string name="farm_lake_tap">коснитесь, чтобы рыбачить</string>
     <string name="farm_fishing_title">Рыбалка</string>
-    <string name="farm_fishing_cast">Закинуть удочку</string>
-    <string name="farm_fishing_wait">Ждём поклёвку</string>
-    <string name="farm_fishing_pull">Тянуть!</string>
     <string name="farm_fishing_baits">Наживка: %1$d/%2$d</string>
     <string name="farm_fishing_next_bait">Следующая наживка: %1$s</string>
-    <string name="farm_fishing_idle">Закиньте удочку и спокойно ждите поклёвку.</string>
-    <string name="farm_fishing_no_bait">Наживки пока нет. Одна возвращается каждые %1$d мин.</string>
-    <string name="farm_fishing_waiting">Поплавок лежит на воде. Ждите поклёвку.</string>
-    <string name="farm_fishing_bite">Клюёт! Коснитесь «Тянуть!»</string>
-    <string name="farm_fishing_caught">Поймана рыба: %1$s! Она в амбаре.</string>
-    <string name="farm_fishing_gone">Рыба уплыла. Закиньте снова, когда захотите.</string>
     <string name="farm_net_waiting">Рыб в сети: %1$d</string>
     <string name="farm_net_next">Сеть ловит. Следующая рыба: %1$s</string>
     <string name="farm_tab_achievements">Награды</string>
@@ -158,4 +149,11 @@
     <string name="farm_fishing_rod_state">Удочка %1$d: %2$s</string>
     <string name="farm_lake_fish">Ловить рыбу</string>
     <string name="farm_lake_upgrades">Улучшения пруда</string>
+    <string name="farm_fishing_tap_scene">Коснитесь картинки, чтобы закинуть удочку и вытащить</string>
+    <string name="farm_fishing_scene_idle">коснитесь, чтобы закинуть</string>
+    <string name="farm_fishing_scene_waiting">поплавок на воде, ждите поклёвки</string>
+    <string name="farm_fishing_scene_bite">клюёт, коснитесь, чтобы тянуть</string>
+    <string name="farm_fishing_scene_caught">поймано: %1$s, коснитесь, чтобы закинуть снова</string>
+    <string name="farm_fishing_scene_gone">рыба уплыла, коснитесь, чтобы закинуть снова</string>
+    <string name="farm_fishing_scene_no_bait">нет наживки, следующая через %1$s</string>
 </resources>

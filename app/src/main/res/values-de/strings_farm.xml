@@ -91,17 +91,8 @@
     <string name="farm_build_free">Kostenlos</string>
     <string name="farm_lake_tap">zum Angeln tippen</string>
     <string name="farm_fishing_title">Angeln</string>
-    <string name="farm_fishing_cast">Angel auswerfen</string>
-    <string name="farm_fishing_wait">Warten auf einen Biss</string>
-    <string name="farm_fishing_pull">Ziehen!</string>
     <string name="farm_fishing_baits">Köder: %1$d/%2$d</string>
     <string name="farm_fishing_next_bait">Nächster Köder: %1$s</string>
-    <string name="farm_fishing_idle">Werfen Sie die Angel aus und warten Sie in Ruhe auf einen Biss.</string>
-    <string name="farm_fishing_no_bait">Gerade kein Köder. Alle %1$d Min. kommt einer zurück.</string>
-    <string name="farm_fishing_waiting">Der Schwimmer ruht auf dem Wasser. Warten Sie auf einen Biss.</string>
-    <string name="farm_fishing_bite">Ein Fisch beißt an! Tippen Sie auf Ziehen!</string>
-    <string name="farm_fishing_caught">Gefangen: %1$s! Er ist in der Scheune.</string>
-    <string name="farm_fishing_gone">Der Fisch ist weggeschwommen. Werfen Sie wieder aus, wann Sie möchten.</string>
     <string name="farm_net_waiting">Fische im Netz: %1$d</string>
     <string name="farm_net_next">Das Netz fischt. Nächster Fisch: %1$s</string>
     <string name="farm_tab_achievements">Erfolge</string>
@@ -158,4 +149,11 @@
     <string name="farm_fishing_rod_state">Angel %1$d: %2$s</string>
     <string name="farm_lake_fish">Angeln</string>
     <string name="farm_lake_upgrades">Verbesserungen des Teichs</string>
+    <string name="farm_fishing_tap_scene">Tippe auf das Bild, um die Angel auszuwerfen und einzuholen</string>
+    <string name="farm_fishing_scene_idle">tippen zum Auswerfen</string>
+    <string name="farm_fishing_scene_waiting">der Schwimmer liegt auf dem Wasser, warte auf einen Biss</string>
+    <string name="farm_fishing_scene_bite">ein Fisch beißt, tippen zum Ziehen</string>
+    <string name="farm_fishing_scene_caught">gefangen: %1$s, tippen zum erneuten Auswerfen</string>
+    <string name="farm_fishing_scene_gone">der Fisch ist weg, tippen zum erneuten Auswerfen</string>
+    <string name="farm_fishing_scene_no_bait">kein Köder, der nächste in %1$s</string>
 </resources>

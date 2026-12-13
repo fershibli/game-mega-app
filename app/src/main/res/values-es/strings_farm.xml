@@ -91,17 +91,8 @@
     <string name="farm_build_free">Gratis</string>
     <string name="farm_lake_tap">toca para pescar</string>
     <string name="farm_fishing_title">Pescar</string>
-    <string name="farm_fishing_cast">Lanzar la caña</string>
-    <string name="farm_fishing_wait">Esperando al pez</string>
-    <string name="farm_fishing_pull">¡Tirar!</string>
     <string name="farm_fishing_baits">Cebos: %1$d/%2$d</string>
     <string name="farm_fishing_next_bait">Próximo cebo: %1$s</string>
-    <string name="farm_fishing_idle">Lanza la caña y espera con calma a que pique un pez.</string>
-    <string name="farm_fishing_no_bait">Sin cebos por ahora. Vuelve uno cada %1$d min.</string>
-    <string name="farm_fishing_waiting">El flotador descansa en el agua. Espera a que pique.</string>
-    <string name="farm_fishing_bite">¡Un pez ha picado! Toca ¡Tirar!</string>
-    <string name="farm_fishing_caught">Pescado: %1$s. Ya está en el granero.</string>
-    <string name="farm_fishing_gone">El pez se fue nadando. Lanza otra vez cuando quieras.</string>
     <string name="farm_net_waiting">Peces en la red: %1$d</string>
     <string name="farm_net_next">La red está pescando. Próximo pez: %1$s</string>
     <string name="farm_tab_achievements">Logros</string>
@@ -158,4 +149,11 @@
     <string name="farm_fishing_rod_state">Caña %1$d: %2$s</string>
     <string name="farm_lake_fish">Pescar</string>
     <string name="farm_lake_upgrades">Mejoras del lago</string>
+    <string name="farm_fishing_tap_scene">Toca la escena para lanzar la caña y recoger</string>
+    <string name="farm_fishing_scene_idle">toca para lanzar</string>
+    <string name="farm_fishing_scene_waiting">el flotador está en el agua, espera a que pique</string>
+    <string name="farm_fishing_scene_bite">un pez está picando, toca para tirar</string>
+    <string name="farm_fishing_scene_caught">pescado: %1$s, toca para lanzar otra vez</string>
+    <string name="farm_fishing_scene_gone">el pez se fue, toca para lanzar otra vez</string>
+    <string name="farm_fishing_scene_no_bait">sin cebo, el siguiente en %1$s</string>
 </resources>

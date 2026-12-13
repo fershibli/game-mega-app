@@ -91,17 +91,8 @@
     <string name="farm_build_free">無料</string>
     <string name="farm_lake_tap">タップして釣る</string>
     <string name="farm_fishing_title">釣り</string>
-    <string name="farm_fishing_cast">さおを投げる</string>
-    <string name="farm_fishing_wait">当たりを待っています</string>
-    <string name="farm_fishing_pull">引く！</string>
     <string name="farm_fishing_baits">えさ：%1$d/%2$d</string>
     <string name="farm_fishing_next_bait">次のえさ：%1$s</string>
-    <string name="farm_fishing_idle">さおを投げて、のんびり当たりを待ちましょう。</string>
-    <string name="farm_fishing_no_bait">いまはえさがありません。%1$d分ごとに1つもどります。</string>
-    <string name="farm_fishing_waiting">うきが水に浮かんでいます。当たりを待ちましょう。</string>
-    <string name="farm_fishing_bite">魚がかかりました！「引く！」をタップ</string>
-    <string name="farm_fishing_caught">釣れました：%1$s！納屋に入れました。</string>
-    <string name="farm_fishing_gone">魚はにげました。いつでもまた投げられます。</string>
     <string name="farm_net_waiting">あみの魚：%1$d</string>
     <string name="farm_net_next">あみで漁をしています。次の魚：%1$s</string>
     <string name="farm_tab_achievements">実績</string>
@@ -158,4 +149,11 @@
     <string name="farm_fishing_rod_state">釣りざお%1$d：%2$s</string>
     <string name="farm_lake_fish">釣る</string>
     <string name="farm_lake_upgrades">池の改良</string>
+    <string name="farm_fishing_tap_scene">場面をタップして、さおを投げたり引いたりします</string>
+    <string name="farm_fishing_scene_idle">タップで投げる</string>
+    <string name="farm_fishing_scene_waiting">うきが水に浮かんでいます。魚がかかるのを待ちましょう</string>
+    <string name="farm_fishing_scene_bite">魚がかかった！タップで引く</string>
+    <string name="farm_fishing_scene_caught">釣れた：%1$s。タップでもう一度投げる</string>
+    <string name="farm_fishing_scene_gone">魚がにげました。タップでもう一度投げる</string>
+    <string name="farm_fishing_scene_no_bait">えさなし。次は%1$s後</string>
 </resources>

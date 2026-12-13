@@ -345,15 +345,22 @@ class FarmUiTest {
     private fun lakeFarm(baits: Int = FarmRules.BAITS, since: Long = clock.time, stars: Int = Building.LAKE.stars) =
         FarmWorld(coins = 7, stars = stars, barn = mapOf("egg" to 2), lake = Lake(baits, since))
 
-    /** Moves the farm's clock half a second at a time until the button says Pull!. */
+    /** The scene of the rod (one rod: the only one), which is its own button. */
+    private fun scene(i: Int = 0) = rule.onNodeWithTag("farm-fishing-line-$i")
+
+    /** What the scene of rod [i] says to screen readers. */
+    private fun said(i: Int = 0): String =
+        scene(i).fetchSemanticsNode().config[SemanticsProperties.ContentDescription].joinToString()
+
+    /** Moves the farm's clock half a second at a time until the scene says a fish is biting. */
     private fun waitForTheBite() {
         repeat(40) {
-            if (rule.onAllNodesWithText("Pull!").fetchSemanticsNodes().isNotEmpty()) return
+            if (said().contains("a fish is biting")) return
             clock.time += 500
             rule.mainClock.advanceTimeBy(300)
             rule.waitForIdle()
         }
-        rule.onNodeWithText("Pull!").assertExists()
+        assertEquals("Rod 1: a fish is biting, tap to pull", said())
     }
 
     @Test
@@ -363,26 +370,24 @@ class FarmUiTest {
         rule.onNodeWithTag("farm-lake").assertContentDescriptionEquals("Lake, tap to fish")
         openFishing()
         rule.onNodeWithTag("farm-fishing-card").assertExists()
+        rule.onNodeWithTag("farm-fishing-hint").assertTextEquals("Tap the scene to cast the rod and to reel in")
         rule.onNodeWithTag("farm-fishing-baits").assertTextEquals("Bait: 5/5")
-        rule.onNodeWithTag("farm-fishing-button").assertTextEquals("Cast the rod").performClick()
+        // The scene is the button: no Cast or Pull button below it.
+        rule.onNodeWithText("Cast the rod").assertDoesNotExist()
+        scene().assertContentDescriptionEquals("Rod 1: tap to cast").assertIsEnabled().performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-fishing-baits").assertTextEquals("Bait: 4/5")
-        rule.onNodeWithTag("farm-fishing-status").assertTextEquals("The float rests on the water. Wait for a bite.")
-        rule.onNodeWithTag("farm-fishing-button").assertIsNotEnabled()
+        scene().assertContentDescriptionEquals("Rod 1: the float is on the water, wait for a bite").assertIsNotEnabled()
         assertEquals(4, FarmRules.baits(stored(), clock.time))
         waitForTheBite()
-        // The bite is written and read out politely, not only felt.
-        rule.onNodeWithTag("farm-fishing-status").assertTextEquals("A fish is biting! Tap Pull!")
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
-        rule.onNodeWithTag("farm-fishing-button").assertIsEnabled().performClick()
+        // The bite is read out politely, not only felt and seen.
+        scene().assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite)).assertIsEnabled().performClick()
         rule.waitForIdle()
         val after = stored()
         val fish = Fish.entries.single { after.count(it.item) == 1 }
-        rule.onNodeWithText("Caught: ${app.getString(fish.item.label)}! It is in the barn.").assertExists()
+        scene().assertContentDescriptionEquals("Rod 1: caught: ${app.getString(fish.item.label)}, tap to cast again").assertIsEnabled()
         assertEquals(2, after.count(Item.EGG))
         assertEquals(7, after.coins)
-        // Ready to cast again.
-        rule.onNodeWithTag("farm-fishing-button").assertTextEquals("Cast the rod").assertIsEnabled()
     }
 
     @Test
@@ -390,15 +395,14 @@ class FarmUiTest {
         seed(lakeFarm())
         show()
         openFishing()
-        rule.onNodeWithTag("farm-fishing-button").performClick()
+        scene().performClick()
         rule.waitForIdle()
         waitForTheBite()
         // Long past the time to pull.
         clock.time += 20_000
         rule.mainClock.advanceTimeBy(600)
         rule.waitForIdle()
-        rule.onNodeWithTag("farm-fishing-status").assertTextEquals("The fish swam away. Cast again whenever you like.")
-        rule.onNodeWithTag("farm-fishing-button").assertTextEquals("Cast the rod").assertIsEnabled()
+        scene().assertContentDescriptionEquals("Rod 1: the fish swam away, tap to cast again").assertIsEnabled()
         val after = stored()
         assertEquals(7, after.coins)
         assertEquals(mapOf("egg" to 2), after.barn)
@@ -410,7 +414,7 @@ class FarmUiTest {
         seed(lakeFarm())
         show()
         openFishing()
-        rule.onNodeWithTag("farm-fishing-button").performClick()
+        scene().performClick()
         rule.waitForIdle()
         assertEquals(4, FarmRules.baits(stored(), clock.time))
         rule.onNodeWithTag("farm-fishing-close").performClick()
@@ -420,19 +424,20 @@ class FarmUiTest {
     }
 
     @Test
-    fun withNoBaitTheButtonSaysWhenTheNextOneComesBack() {
+    fun withNoBaitTheSceneRestsAndSaysWhenTheNextOneComesBack() {
         seed(lakeFarm(baits = 0, since = clock.time - 3 * minute))
         show()
         openFishing()
         rule.onNodeWithTag("farm-fishing-baits").assertTextEquals("Bait: 0/5")
-        rule.onNodeWithTag("farm-fishing-button").assertTextEquals("Next bait: 27 min").assertIsNotEnabled()
-        rule.onNodeWithTag("farm-fishing-status").assertTextEquals("No bait for now. One comes back every 30 min.")
-        // A new lake brings a bait back every 30 minutes (sooner with its upgrades): 27 minutes later it is back.
+        // A new lake brings a bait back every 30 minutes (sooner with its upgrades).
+        rule.onNodeWithTag("farm-fishing-next-bait").assertTextEquals("Next bait: 27\u00A0min")
+        scene().assertContentDescriptionEquals("Rod 1: no bait, the next one in 27\u00A0min").assertIsNotEnabled()
+        // Twenty-seven minutes later it is back.
         clock.time += 27 * minute
         rule.mainClock.advanceTimeBy(1_500)
         rule.waitForIdle()
         rule.onNodeWithTag("farm-fishing-baits").assertTextEquals("Bait: 1/5")
-        rule.onNodeWithTag("farm-fishing-button").assertTextEquals("Cast the rod").assertIsEnabled()
+        scene().assertContentDescriptionEquals("Rod 1: tap to cast").assertIsEnabled()
     }
 
     @Test
