@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dots_variant_goals">مع أهداف</string>
+    <string name="dots_variant_goals_desc">اجمع النقاط المطلوبة قبل أن تنفد حركاتك.</string>
+    <string name="dots_variant_free">لعب حر</string>
+    <string name="dots_variant_free_desc">بلا حدّ للحركات: كل خط يمنحك نتيجة. الخط المكوّن من 5 نقاط أو أكثر يترك نجمة؛ المسها لتزيل النقاط من حولها.</string>
+    <string name="dots_points">النتيجة: %1$d</string>
+</resources>

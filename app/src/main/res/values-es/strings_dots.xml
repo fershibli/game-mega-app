@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dots_variant_goals">Con objetivos</string>
+    <string name="dots_variant_goals_desc">Reúne los puntos pedidos antes de quedarte sin movimientos.</string>
+    <string name="dots_variant_free">Juego libre</string>
+    <string name="dots_variant_free_desc">Sin límite de movimientos: cada línea suma puntuación. Una línea de 5 puntos o más deja una estrella; tócala para quitar los puntos de alrededor.</string>
+    <string name="dots_points">Puntuación: %1$d</string>
+</resources>

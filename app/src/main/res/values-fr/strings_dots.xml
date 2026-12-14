@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dots_variant_goals">Avec objectifs</string>
+    <string name="dots_variant_goals_desc">Ramassez les points demandés avant d’épuiser vos coups.</string>
+    <string name="dots_variant_free">Jeu libre</string>
+    <string name="dots_variant_free_desc">Pas de limite de coups : chaque ligne rapporte au score. Une ligne de 5 points ou plus laisse une étoile ; touchez-la pour effacer les points autour.</string>
+    <string name="dots_points">Score : %1$d</string>
+</resources>
