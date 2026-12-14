@@ -2,8 +2,13 @@
 # together with their SHA-256 checksums so anyone can verify what CI produced.
 name: CI
 
+# Once per change: a push to a pull request's branch already starts the pull_request run, so
+# pushes only start CI on stag and main. Running both doubled the downloads from Maven Central
+# and made "429 Too Many Requests" more likely. The robot that updates open pull requests
+# (sync-prs.yml) starts CI on their branches with workflow_dispatch.
 on:
   push:
+    branches: [main, stag]
   pull_request:
   workflow_dispatch:
 
@@ -29,10 +34,38 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      # By default only the default branch (main) saves the Gradle cache, and main is rarely
+      # pushed: no run found a cache to restore, so every run downloaded everything again. stag
+      # saves it too, and pull requests to stag restore stag's cache.
       - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/stag' }}
+
+      # Robolectric downloads the Android it runs the UI tests on (one jar of about 200 MB) by
+      # itself, outside Gradle, so the Gradle cache doesn't keep it. It is kept here, one entry
+      # per Robolectric version, saved by stag and main like the Gradle cache.
+      - name: Robolectric version
+        id: robolectric
+        run: echo "version=$(sed -n 's/^robolectric = "\(.*\)"$/\1/p' gradle/libs.versions.toml)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore Robolectric's Android jars
+        id: robolectric-jars
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-jars-${{ steps.robolectric.outputs.version }}
 
       - name: Unit tests, UI tests (Robolectric) and lint
         run: ./gradlew --no-daemon testDebugUnitTest lintDebug
+
+      - name: Save Robolectric's Android jars
+        if: >-
+          !cancelled() && steps.robolectric-jars.outputs.cache-hit != 'true'
+          && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/stag')
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-jars-${{ steps.robolectric.outputs.version }}
 
       - name: Build APKs
         run: ./gradlew --no-daemon assembleDebug assembleRelease
