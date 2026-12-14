@@ -50,6 +50,7 @@ import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.rememberWorldStore
 import io.github.fershibli.megagames.ui.components.LocalTutorial
 import io.github.fershibli.megagames.ui.components.TutorialGuide
+import io.github.fershibli.megagames.ui.components.lets
 import io.github.fershibli.megagames.ui.components.tutorialSpot
 import io.github.fershibli.megagames.ui.components.BigButton
 import io.github.fershibli.megagames.ui.components.ButtonStyle
@@ -74,9 +75,6 @@ private sealed interface Picking {
     data class Target(val action: Action) : Picking
     data object Swap : Picking
 }
-
-/** In a lesson, whether the button for [place] may be touched now; always true in a normal game. */
-private fun TutorialGuide?.lets(place: String): Boolean = this == null || expected == place
 
 /**
  * The journey, a lasting world like the farm: no autosave and no end. It is kept in the
