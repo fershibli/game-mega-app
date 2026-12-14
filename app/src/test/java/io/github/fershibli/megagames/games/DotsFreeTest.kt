@@ -138,7 +138,7 @@ class DotsFreeTest {
     fun thePointsNeverShowTheNumberOneThousand() {
         assertEquals(1001, Dots.addPoints(991, 9))
         assertEquals(999, Dots.addPoints(990, 9))
-        assertEquals(10100, Dots.addPoints(9990, 10))
+        assertEquals(10010, Dots.addPoints(9990, 10))
         assertNotEquals(1000, Dots.addPoints(975, 25))
     }
 }
