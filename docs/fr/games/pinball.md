@@ -27,6 +27,8 @@ Le meilleur score de chaque niveau est gardé.
 
 Le panneau au-dessus de la table tient sur une seule ligne qui ne change jamais de taille, même avec un score énorme : une étoile et vos points, un petit ×2 tant que les points comptent double, une bille et les billes restantes. Quand vous dépassez le meilleur score gardé pour ce niveau, un petit trophée apparaît à côté de vos points ; le meilleur score lui-même n’est affiché qu’à la fin de la partie.
 
+Juste sous le panneau, une bande magenta affiche les nouvelles de la table (les quatre étoiles, les trois couloirs, les trois cibles) pendant quelques secondes, pour que rien ne cache jamais la bille qui roule.
+
 ## Niveaux
 | Niveau | Billes | Vitesse | Sauve-bille |
 |---|---|---|---|

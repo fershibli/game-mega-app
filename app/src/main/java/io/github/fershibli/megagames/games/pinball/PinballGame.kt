@@ -146,8 +146,9 @@ private fun PinballScreen(state: MutableState<PinballState>, host: GameHost, sto
                 note = Note.NONE
             }
             Note.STARS, Note.LANES, Note.TARGETS -> {
+                // The strip covers nothing, so the news stays long enough to read it calmly.
                 val shown = note
-                pace.wait(1500)
+                pace.wait(3000)
                 if (note == shown) note = Note.NONE
             }
             else -> Unit
@@ -191,12 +192,24 @@ private fun PinballScreen(state: MutableState<PinballState>, host: GameHost, sto
         frame++
     }
 
+    val news = when {
+        s.over -> null
+        note == Note.STARS -> stringResource(R.string.pinball_all_stars)
+        note == Note.LANES -> stringResource(R.string.pinball_all_lanes)
+        note == Note.TARGETS -> stringResource(R.string.pinball_all_targets)
+        else -> null
+    }
+
     GameLayout(
         status = {
-            ScorePanel(
-                ScoreInfo(s.score, s.balls, newBest && s.recordToBeat > 0, s.multiplier > 1),
-                Modifier.testTag("pinball-status"),
-            )
+            // The news goes in a strip under the score, never over the table where the ball keeps rolling.
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                ScorePanel(
+                    ScoreInfo(s.score, s.balls, newBest && s.recordToBeat > 0, s.multiplier > 1),
+                    Modifier.testTag("pinball-status"),
+                )
+                NewsStrip(news, Modifier.testTag("pinball-news-strip"))
+            }
         },
         controlsPadding = PaddingValues(0.dp),
         controls = {
@@ -253,9 +266,6 @@ private fun PinballScreen(state: MutableState<PinballState>, host: GameHost, sto
                 val message = when {
                     s.over -> null
                     note == Note.SAVED -> stringResource(R.string.pinball_saved)
-                    note == Note.STARS -> stringResource(R.string.pinball_all_stars)
-                    note == Note.LANES -> stringResource(R.string.pinball_all_lanes)
-                    note == Note.TARGETS -> stringResource(R.string.pinball_all_targets)
                     !running && table.inPlay -> stringResource(R.string.pinball_paused)
                     !table.inPlay && note == Note.LOST -> stringResource(R.string.pinball_lost, s.balls)
                     !table.inPlay -> if (s.served == 0) stringResource(R.string.pinball_ready) else stringResource(R.string.pinball_next)

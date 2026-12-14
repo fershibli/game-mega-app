@@ -27,6 +27,8 @@ Il miglior punteggio di ogni livello viene conservato.
 
 Il pannello sopra il tavolo è una sola riga che non cambia mai dimensione, nemmeno con un punteggio enorme: una stella e i tuoi punti, un piccolo ×2 finché i punti valgono il doppio, una pallina e le palline rimaste. Quando superi il miglior punteggio conservato per quel livello, accanto ai punti compare un piccolo trofeo; il miglior punteggio in sé si vede solo alla fine della partita.
 
+Subito sotto il pannello, una striscia magenta mostra per qualche secondo le novità del tavolo (le quattro stelle, le tre corsie, i tre bersagli), così niente copre mai la pallina mentre rotola.
+
 ## Livelli
 | Livello | Palline | Velocità | Salva-pallina |
 |---|---|---|---|

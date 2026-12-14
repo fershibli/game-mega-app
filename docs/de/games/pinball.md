@@ -27,6 +27,8 @@ Der Bestwert jeder Stufe wird gespeichert.
 
 Die Anzeige über dem Tisch ist eine einzige Zeile, die nie ihre Größe ändert, auch bei einem riesigen Punktestand: ein Stern und deine Punkte, ein kleines ×2, solange die Punkte doppelt zählen, eine Kugel und die übrigen Kugeln. Sobald du den gespeicherten Bestwert dieser Stufe übertriffst, erscheint ein kleiner Pokal neben deinen Punkten; der Bestwert selbst wird nur am Ende des Spiels gezeigt.
 
+Direkt unter der Anzeige zeigt ein magentafarbener Streifen für ein paar Sekunden die Neuigkeiten des Tisches (alle vier Sterne, die drei Bahnen, die drei Ziele), damit nichts die rollende Kugel verdeckt.
+
 ## Stufen
 | Stufe | Kugeln | Tempo | Kugelretter |
 |---|---|---|---|

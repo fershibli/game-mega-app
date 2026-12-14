@@ -53,6 +53,9 @@ data class ScoreInfo(
 private val PANEL_BACK = Color(0xFF1A1030)
 private val PANEL_EDGE = Color(0xFFFFB300)
 private val PANEL_INK = Color(0xFFFFD54F)
+/** The news strip under the panel: a fairground magenta with white letters, so it never reads as the score. */
+private val NEWS_BACK = Color(0xFF8E1F63)
+private val NEWS_INK = Color.White
 
 /** Groups the digits by three with a narrow no-break space (the same in every language): 9 876 543. */
 fun groupDigits(n: Int): String {
@@ -154,6 +157,34 @@ private fun DoubleSlot(show: Boolean, size: Dp) {
                 contentAlignment = Alignment.Center,
             ) {
                 FitText("×2", style = numberStyle.copy(color = PANEL_BACK))
+            }
+        }
+    }
+}
+
+/**
+ * The strip under the score panel where the table's news shows (all the stars lit, the lanes, the
+ * targets): it used to sit in the middle of the table, over the ball that keeps rolling. Its room is
+ * always kept, two lines tall, so the table never changes size when a message comes or goes; with no
+ * message it stays empty. The words shrink to fit instead of growing past the two lines.
+ */
+@Composable
+fun NewsStrip(text: String?, modifier: Modifier = Modifier) {
+    val style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, color = NEWS_INK, textAlign = TextAlign.Center)
+    val shape = RoundedCornerShape(12.dp)
+    val padding = 6.dp
+    Box(modifier.fillMaxWidth().height(lineHeight(style) * 2 + padding * 2), contentAlignment = Alignment.Center) {
+        if (text != null) {
+            Box(
+                Modifier.fillMaxSize().testTag("pinball-news").clip(shape).background(NEWS_BACK).border(2.dp, PANEL_EDGE, shape)
+                    .padding(horizontal = 10.dp, vertical = padding)
+                    .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+                contentAlignment = Alignment.Center,
+            ) {
+                BasicText(
+                    text, style = style, maxLines = 2,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
+                )
             }
         }
     }

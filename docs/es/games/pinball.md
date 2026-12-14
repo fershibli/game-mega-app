@@ -27,6 +27,8 @@ Se guarda la mejor puntuación de cada nivel.
 
 El panel sobre la mesa es una sola línea que nunca cambia de tamaño, ni siquiera con una puntuación enorme: una estrella y tus puntos, un pequeño ×2 mientras los puntos valen doble, una bola y las bolas que quedan. Cuando superas la mejor puntuación guardada de ese nivel, aparece un pequeño trofeo junto a tus puntos; la mejor puntuación en sí solo se muestra al terminar la partida.
 
+Justo debajo del panel, una franja magenta muestra las novedades de la mesa (las cuatro estrellas, los tres carriles, las tres dianas) durante unos segundos, así nada tapa la bola mientras rueda.
+
 ## Niveles
 | Nivel | Bolas | Velocidad | Salvabolas |
 |---|---|---|---|

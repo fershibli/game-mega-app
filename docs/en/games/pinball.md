@@ -27,6 +27,8 @@ The best score of each level is kept.
 
 The panel over the table is a single line that never changes size, even with a huge score: a star and your points, a small ×2 while points count double, a ball and the balls left. Once you pass the best score kept for that level, a small trophy appears next to your points; the best score itself is shown only when the game ends.
 
+Just below the panel, a magenta strip shows the table's news (all the stars lit, the three lanes, the three targets) for a few seconds, so nothing ever covers the ball while it rolls.
+
 ## Levels
 | Level | Balls | Speed | Ball saver |
 |---|---|---|---|
