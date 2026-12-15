@@ -1,5 +1,6 @@
 package io.github.fershibli.megagames.ui.screens
 
+import io.github.fershibli.megagames.ui.theme.currentPace
 import io.github.fershibli.megagames.core.catalogOrder
 import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.core.ChoiceStore
@@ -117,7 +118,8 @@ fun HomeScreen(onGame: (GameId) -> Unit, onSettings: () -> Unit, order: HomeOrde
     val settings = LocalSettings.current
     val nameScroll = settings.nameScroll
     if (showNames && nameScroll != NameScroll.ON_HOLD && settings.motion != Motion.NONE) {
-        LaunchedEffect(state, ticker, nameScroll) { scrollNamesInTurn(state, ticker, always = nameScroll == NameScroll.ALWAYS) }
+        val pace = currentPace.factor
+        LaunchedEffect(state, ticker, nameScroll, pace) { scrollNamesInTurn(state, ticker, always = nameScroll == NameScroll.ALWAYS, pace) }
     }
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
@@ -218,9 +220,10 @@ private const val ROUND_PAUSE = 2_500L
  * reading order (the grid's own order, which also follows right-to-left languages). In the
  * [always] mode the rounds go on until the list moves again; otherwise there is one round after
  * each scroll. A round with no long name on screen ends the loop, so a still screen with only
- * short names does no work at all. Moving the list stops the name scrolling at once.
+ * short names does no work at all. Moving the list stops the name scrolling at once. The pauses
+ * follow the waiting time setting ([pace]).
  */
-private suspend fun scrollNamesInTurn(state: LazyGridState, ticker: NameTicker, always: Boolean) {
+private suspend fun scrollNamesInTurn(state: LazyGridState, ticker: NameTicker, always: Boolean, pace: Float) {
     var scrolled = false
     snapshotFlow { state.isScrollInProgress }.collectLatest { moving ->
         if (moving) {
@@ -228,15 +231,15 @@ private suspend fun scrollNamesInTurn(state: LazyGridState, ticker: NameTicker, 
             return@collectLatest
         }
         if (!always && !scrolled) return@collectLatest
-        delay(AUTO_PAUSE)
+        delay((AUTO_PAUSE * pace).toLong())
         while (true) {
             val names = longNamesOnScreen(state, ticker)
             for (index in names) {
                 ticker.play(index)
-                delay(AUTO_GAP)
+                delay((AUTO_GAP * pace).toLong())
             }
             if (!always || names.isEmpty()) break
-            delay(ROUND_PAUSE)
+            delay((ROUND_PAUSE * pace).toLong())
         }
     }
 }
