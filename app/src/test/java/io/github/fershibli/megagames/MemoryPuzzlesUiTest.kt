@@ -64,7 +64,7 @@ class MemoryPuzzlesUiTest {
         var last: T? = null
         repeat(100) {
             last = store.load()?.let { AppJson.decodeFromJsonElement(serializer, it.state) }
-            if (last != null && done(last!!)) return last!!
+            if (last != null && done(last)) return last
             Thread.sleep(20)
         }
         error("autosave never reached the expected state, last: $last")

@@ -35,6 +35,7 @@ import io.github.fershibli.megagames.ui.screens.SettingsScreen
 import io.github.fershibli.megagames.ui.screens.TableScreen
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
 import io.github.fershibli.megagames.ui.theme.wait
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonObject
@@ -147,6 +148,7 @@ class TakeTurnsTest {
         assertEquals(PlaySetup(), AppJson.decodeFromString(SavedGame.serializer(), """{"game":"sudoku","difficulty":"EASY","state":{}}""").setup)
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun paceAndMotionAreRememberedAndScaleTheWaits() = runTest {
         val app = RuntimeEnvironment.getApplication()

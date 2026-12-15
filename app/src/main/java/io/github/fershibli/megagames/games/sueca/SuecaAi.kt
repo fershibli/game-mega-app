@@ -62,7 +62,7 @@ object SuecaAi {
         // Everyone saw the turned card: while unplayed it is in the dealer's hand.
         val trumpCard = s.trumpCard
         val fixed = trumpCard != null && s.dealer != seat && trumpCard !in seen
-        if (fixed) seen += trumpCard!!
+        if (fixed) seen += trumpCard
         val unseen = AceTen.CARDS.filter { it !in seen }
         val sizes = IntArray(Sueca.SEATS) { i -> if (i == seat) 0 else s.hands[i].size - if (fixed && i == s.dealer) 1 else 0 }
         val voids = Tricks.voids(Sueca.SEATS, s.tricks + listOf(s.trick))
@@ -70,7 +70,7 @@ object SuecaAi {
         val hands = List(Sueca.SEATS) { i ->
             when {
                 i == seat -> s.hands[i]
-                fixed && i == s.dealer -> dealt[i] + trumpCard!!
+                fixed && i == s.dealer -> dealt[i] + trumpCard
                 else -> dealt[i]
             }
         }

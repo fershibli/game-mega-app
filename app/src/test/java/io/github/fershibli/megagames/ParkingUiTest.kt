@@ -50,6 +50,6 @@ class ParkingUiTest {
         rule.mainClock.advanceTimeBy(3_000)
         rule.waitUntil(10_000) { outcome != null }
         assertTrue(outcome!!.won)
-        assertTrue(outcome!!.detail!!.contains("Out with moves: 2"))
+        assertTrue(outcome.detail!!.contains("Out with moves: 2"))
     }
 }

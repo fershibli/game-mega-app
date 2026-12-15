@@ -122,7 +122,7 @@ class TrickCardsTest {
         // Aces and sevens (84) and nothing else: 1 game.
         var r = Sueca.collect(suecaEnd(listOf(0, 0, 1, 1, 1, 1, 1, 1, 1, 1)))
         assertEquals(listOf(84, 36), r.result!!.points)
-        assertEquals(0, r.result!!.team)
+        assertEquals(0, r.result.team)
         assertEquals(listOf(1, 0), r.games)
         // Aces, sevens and jacks (96): 2 games.
         r = Sueca.collect(suecaEnd(listOf(0, 0, 1, 0, 1, 1, 1, 1, 1, 1)))
@@ -131,7 +131,7 @@ class TrickCardsTest {
         // Every point but one empty trick lost: 2 games, no bandeira.
         r = Sueca.collect(suecaEnd(listOf(0, 0, 0, 0, 0, 1, 0, 0, 0, 0)))
         assertEquals(120, r.result!!.points[0])
-        assertFalse(r.result!!.bandeira)
+        assertFalse(r.result.bandeira)
         assertEquals(listOf(2, 0), r.games)
         // Every trick: bandeira, 4 games and the match.
         r = Sueca.collect(suecaEnd(List(10) { 2 }))
@@ -144,11 +144,11 @@ class TrickCardsTest {
         // Aces and kings (60) against the rest (60).
         val tie = Sueca.collect(suecaEnd(listOf(0, 1, 0, 1, 1, 1, 1, 1, 1, 1)))
         assertEquals(listOf(60, 60), tie.result!!.points)
-        assertEquals(-1, tie.result!!.team)
+        assertEquals(-1, tie.result.team)
         assertEquals(1, tie.carry)
         val next = Sueca.collect(suecaEnd(listOf(1, 1, 0, 0, 0, 0, 0, 0, 0, 0), carry = tie.carry))
         assertEquals(1, next.result!!.team)
-        assertEquals(2, next.result!!.games)
+        assertEquals(2, next.result.games)
         assertEquals(0, next.carry)
         // Four games end the match.
         val end = Sueca.collect(suecaEnd(listOf(0, 0, 1, 1, 1, 1, 1, 1, 1, 1), games = listOf(3, 2)))
@@ -411,7 +411,7 @@ class TrickCardsTest {
         assertNotNull(end.result)
         // You took 7, 5, 3 and the leftovers A♥ and 6♣.
         assertEquals(5, end.result!!.tallies[0].cards)
-        assertEquals(0, end.result!!.tallies[1].cards)
+        assertEquals(0, end.result.tallies[1].cards)
         // Refill: three new cards each from the stock.
         val refill = escovaWith(listOf(listOf(s(2)), emptyList()), listOf(d(6)), stock = AceTen.CARDS.filter { it.rank == 4 || it.rank == 6 }.take(6))
         val after = Escova.play(refill, s(2), emptyList())!!
@@ -537,10 +537,10 @@ class TrickCardsTest {
                 var he = Hearts.newGame(r)
                 val me = g % 4
                 while (!he.handOver) he = HeartsAi.step(he, if (Hearts.actor(he).let { if (it < 0) he.turn else it } == me) a else b, r)
-                hearts += he.handPoints!![me] - (he.handPoints!!.sum() - he.handPoints!![me]) / 3.0
+                hearts += he.handPoints!![me] - (he.handPoints.sum() - he.handPoints[me]) / 3.0
                 var es = Escova.newGame(2, r)
                 while (!es.handOver) es = EscovaAi.step(es, if (es.turn == g % 2) a else b, r)
-                escova += es.result!!.points[g % 2] - es.result!!.points[1 - g % 2]
+                escova += es.result!!.points[g % 2] - es.result.points[1 - g % 2]
             }
             println("BENCHMARK $a vs $b: sueca ${sueca / n} of 120, bisca ${bisca / n} of 120, hearts ${"%.1f".format(hearts / n)} points vs others, escova ${"%.2f".format(escova.toDouble() / n)} margin")
         }
