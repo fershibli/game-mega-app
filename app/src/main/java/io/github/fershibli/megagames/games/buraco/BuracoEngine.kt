@@ -271,7 +271,10 @@ object Buraco {
     }
 
     private fun tableBonus(s: BuracoState, side: Int) =
-        s.melds[side].filter { BuracoRules.isCanasta(it) }.sumOf { if (BuracoRules.isClean(it)) 200 else 100 as Int }
+        s.melds[side].filter { BuracoRules.isCanasta(it) }.sumOf { m ->
+            val points: Int = if (BuracoRules.isClean(m)) 200 else 100
+            points
+        }
 
     /** Points [side] already has on the table (its cards and canastas), shown during the game. */
     fun tablePoints(s: BuracoState, side: Int): Int =

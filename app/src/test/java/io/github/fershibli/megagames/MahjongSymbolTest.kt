@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.font.createFontFamilyResolver
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.core.app.ApplicationProvider
@@ -55,7 +56,7 @@ class MahjongSymbolTest {
     private fun ink(face: Int, scale: Float, p: Palette): Pair<Rect, Int> {
         val bitmap = ImageBitmap(canvasW, canvasH)
         val density = Density(1f)
-        val measurer = TextMeasurer(createFontFamilyResolver(ApplicationProvider.getApplicationContext()), density, LayoutDirection.Ltr)
+        val measurer = TextMeasurer(createFontFamilyResolver(ApplicationProvider.getApplicationContext()), LocaleList("en-US"), density, LayoutDirection.Ltr)
         CanvasDrawScope().draw(density, LayoutDirection.Ltr, Canvas(bitmap), Size(canvasW.toFloat(), canvasH.toFloat())) {
             drawMahjongFace(face, mahjongSymbolRect(origin, tileSize, scale), p, measurer, mahjongSymbolFill(scale))
         }

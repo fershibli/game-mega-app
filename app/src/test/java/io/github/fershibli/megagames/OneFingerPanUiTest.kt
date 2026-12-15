@@ -28,7 +28,6 @@ import io.github.fershibli.megagames.games.nonogram.NonogramState
 import io.github.fershibli.megagames.ui.components.ZOOM_HINT_STARTS
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
 import kotlinx.serialization.KSerializer
-import kotlinx.serialization.json.JsonElement
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -57,7 +56,7 @@ class OneFingerPanUiTest {
     private fun <T> open(game: GameId, serializer: KSerializer<T>, initial: T, store: SaveStore, pinch: Boolean = true, key: String) {
         // The hint would take the first touch: these tests are about the board, so it was seen already.
         ChoiceStore(app).also { repeat(ZOOM_HINT_STARTS) { _ -> it.countZoomHint(key) } }
-        val host = GameHost(game, Difficulty.EASY, AppJson.encodeToJsonElement(serializer, initial) as JsonElement, store) {}
+        val host = GameHost(game, Difficulty.EASY, AppJson.encodeToJsonElement(serializer, initial), store) {}
         rule.setContent { MegaGamesTheme(settings(pinch)) { GameContent(game, host) } }
         rule.waitUntil(30_000) { rule.onAllNodesWithTag("zoom-board").fetchSemanticsNodes().isNotEmpty() }
         rule.waitForIdle()
@@ -77,7 +76,7 @@ class OneFingerPanUiTest {
         repeat(100) {
             Thread.sleep(20)
             now = saved(store, serializer)
-            if (now != null && done(now!!)) return now
+            if (now != null && done(now)) return now
         }
         return now
     }

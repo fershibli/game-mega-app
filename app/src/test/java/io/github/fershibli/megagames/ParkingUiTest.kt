@@ -2,7 +2,7 @@ package io.github.fershibli.megagames
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
@@ -50,6 +50,6 @@ class ParkingUiTest {
         rule.mainClock.advanceTimeBy(3_000)
         rule.waitUntil(10_000) { outcome != null }
         assertTrue(outcome!!.won)
-        assertTrue(outcome!!.detail!!.contains("Out with moves: 2"))
+        assertTrue(outcome.detail!!.contains("Out with moves: 2"))
     }
 }

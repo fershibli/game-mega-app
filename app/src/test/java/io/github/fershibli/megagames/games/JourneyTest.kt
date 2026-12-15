@@ -158,7 +158,7 @@ class JourneyTest {
     fun losingWakesTheGroupRestedAtTheInnWithNothingLost() {
         var w = world().copy(gold = 50, potions = 2)
         w = Journey.visit(w, 0)
-        val lost = w.battle!!.copy(fighters = w.battle!!.fighters.map { if (it.ally) it.copy(hp = 0) else it }, outcome = Outcome.LOST)
+        val lost = w.battle!!.copy(fighters = w.battle.fighters.map { if (it.ally) it.copy(hp = 0) else it }, outcome = Outcome.LOST)
         w = Journey.finish(w.copy(battle = lost))
         assertNull(w.battle)
         assertEquals(50, w.gold)
