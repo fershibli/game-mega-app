@@ -510,6 +510,42 @@ class ScreenshotTest {
         seedFarm(full = true, pats = 5, version = 0)
         gameShot("game_farm_special_orders_dark_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), tab = "orders")
     }
+    /**
+     * The harder orders (backlog item 28) of a rich farm: a hen with three hearts, what a secret
+     * recipe makes and bigger amounts, with one "Another order" charge left and the next one on its way.
+     */
+    @Test fun farmHarderOrdersPt() {
+        seedHarderOrders()
+        gameShot("game_farm_harder_orders_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), tab = "orders")
+    }
+    @Test fun farmHarderOrdersDarkPt() {
+        seedHarderOrders()
+        gameShot("game_farm_harder_orders_dark_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), tab = "orders")
+    }
+    private fun seedHarderOrders() {
+        val now = System.currentTimeMillis()
+        val m = 60_000L
+        val pens = listOf(
+            io.github.fershibli.megagames.games.farm.Pen("chicken", now - 4 * m, adopted = now - 5 * m, pats = 25, fedUntil = now + 3 * 60 * m),
+            io.github.fershibli.megagames.games.farm.Pen("chicken", now - 7 * m, adopted = now - 5 * m, pats = 6, fedUntil = now + 3 * 60 * m),
+            io.github.fershibli.megagames.games.farm.Pen("cow", now - 12 * m, adopted = now - 5 * m, pats = 12, fedUntil = now + 3 * 60 * m),
+        )
+        val orders = listOf(
+            io.github.fershibli.megagames.games.farm.Order(emptyMap(), io.github.fershibli.megagames.games.farm.FarmOrderBands.animalCoins(io.github.fershibli.megagames.games.farm.Animal.CHICKEN, 1, 3), animal = "chicken", count = 1, hearts = 3),
+            io.github.fershibli.megagames.games.farm.Order(mapOf("cheese" to 2, "egg" to 5, "tomato" to 6), 308),
+            io.github.fershibli.megagames.games.farm.Order(mapOf("flour" to 3, "milk" to 4), 254),
+        )
+        val world = io.github.fershibli.megagames.games.farm.FarmWorld(
+            coins = 6_400, stars = 140, plots = List(6) { io.github.fershibli.megagames.games.farm.Plot() }, pens = pens,
+            barn = mapOf("cheese" to 2, "egg" to 3, "tomato" to 6, "milk" to 1), orders = orders, orderSerial = 40,
+            mill = io.github.fershibli.megagames.games.farm.Mill(), version = io.github.fershibli.megagames.games.farm.FarmRules.SAVE_VERSION,
+            discovered = listOf("cheese"), skips = 1, skipSince = now - 20 * m,
+        )
+        WorldStore(RuntimeEnvironment.getApplication()).run {
+            save(io.github.fershibli.megagames.games.farm.FARM_WORLD_KEY, io.github.fershibli.megagames.games.farm.FarmWorld.serializer(), world)
+            flush()
+        }
+    }
     @Test fun farmLakePt() {
         // The lake beside the paddock with its net and two fish waiting, and the mill at work.
         seedFarm(stars = 16, mill = workingMill(), lake = lakeWithNet())

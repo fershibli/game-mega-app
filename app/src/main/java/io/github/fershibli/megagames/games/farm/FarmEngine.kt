@@ -287,9 +287,17 @@ data class Cast(val at: Long, val biteAt: Long, val fish: Fish)
 /** The float on the water: waiting for a bite, a fish biting (pull now), or the fish swam away. */
 enum class Bobber { WAITING, BITE, GONE }
 
-/** A neighbour's order: these items, for [coins] and one star. */
+/**
+ * A neighbour's order: these items, for [coins] and one star. An order for animals (backlog item
+ * 28) has no items: it names [count] animals of the kind [animal] with at least [hearts] of
+ * affection, and delivering it sells them to the buyer, like a [SpecialOrder]. The animal fields
+ * are absent in older saves (every order there was for items).
+ */
 @Serializable
-data class Order(val items: Map<String, Int>, val coins: Int)
+data class Order(val items: Map<String, Int>, val coins: Int, val animal: String? = null, val count: Int = 0, val hearts: Int = 0) {
+    /** The kind of animal this order asks for, or null for an order of items. */
+    val kind: Animal? get() = animal?.let { Animal.fromKey(it) }
+}
 
 /**
  * A special order, made once when an old farm is brought up to date: it names [count] animals of
@@ -329,6 +337,12 @@ data class FarmWorld(
     val upgrades: FarmUpgrades = FarmUpgrades(),
     /** The keys of the secret recipes found so far, in the order they were found. */
     val discovered: List<String> = emptyList(),
+    /**
+     * "Another order" charges at [skipSince]; one more comes back every [FarmRules.SKIP_MINUTES]
+     * up to [FarmRules.SKIPS]. Older saves have neither field and start full.
+     */
+    val skips: Int = FarmRules.SKIPS,
+    val skipSince: Long = 0,
 ) {
     fun count(item: Item): Int = barn[item.key] ?: 0
 }
@@ -345,6 +359,10 @@ object FarmRules {
     const val MAX_WAITING = 3
     const val YIELD = 2
     const val ORDERS = 3
+
+    /** "Another order" holds this many charges, and one comes back every [SKIP_MINUTES] (backlog item 28). */
+    const val SKIPS = 3
+    const val SKIP_MINUTES = 60
 
     /** Affection of an animal runs from 1 to this many hearts. */
     const val MAX_HEARTS = 5
@@ -1106,56 +1124,162 @@ object FarmRules {
 
     /**
      * Items the farm can make now, for the orders: unlocked crops, its animals' products, what its
-     * mill grinds (the basic recipes: the feed is for the animals, and orders for what the secret
-     * recipes make come with the harder orders of backlog item 28) and the lake's fish.
+     * mill grinds (the basic recipes: the feed is for the animals, and what the secret recipes make
+     * is asked only from the second band of [FarmOrderBands], see [recipeProducts]) and the lake's fish.
      */
     fun available(world: FarmWorld): List<Item> =
         unlocked(world).map { it.item } + world.pens.map { it.kind.item }.distinct() +
             (if (world.mill != null) Recipe.entries.filter { it.kind == RecipeKind.BASIC }.map { it.output } else emptyList()) +
             if (world.lake != null) Fish.entries.map { it.item } else emptyList()
 
-    /** Tops the board up to [ORDERS] orders. */
-    fun fillOrders(world: FarmWorld): FarmWorld {
+    /** What the secret recipes already found make, once the mill stands: the orders may ask for them, never for one not found yet. */
+    fun recipeProducts(world: FarmWorld): List<Item> =
+        if (world.mill == null) emptyList() else secretRecipes.filter { isKnown(world, it) }.map { it.output }
+
+    /**
+     * The most of [item] an order may ask for: what the farm makes of it in one round. A whole
+     * harvest of its beds for a crop, one full collection of its animals of that kind, the mill's
+     * whole queue and a full bait tin (plus a full net) for fish. The orders never ask for less than
+     * the first band of [FarmOrderBands] allows, as before.
+     */
+    fun orderLimit(world: FarmWorld, item: Item): Int {
+        val crop = Crop.entries.firstOrNull { it.item == item }
+        val animal = Animal.entries.firstOrNull { it.item == item }
+        val recipe = Recipe.entries.firstOrNull { it.output == item }
+        val fish = Fish.entries.firstOrNull { it.item == item }
+        val round = when {
+            crop != null -> world.plots.size * yieldOf(world)
+            animal != null -> world.pens.count { it.kind == animal } * MAX_WAITING
+            recipe != null -> millQueue(world)
+            fish != null -> baitMax(world) + (if (world.lake?.net != null) netMax(world) else 0)
+            else -> 0
+        }
+        val first = FarmOrderBands.BANDS.first()
+        return maxOf(round, if (item.price >= FarmOrderBands.DEAR_PRICE) first.dearMax else first.cheapMax)
+    }
+
+    /**
+     * The animals an order may ask for: kinds the farm has and has earned (with no special order
+     * for them waiting), each up to what it has plus the free pens, never more than the paddock
+     * holds. The hearts asked go at most one past its fondest animal of that kind, so they can be
+     * reached with pats and days.
+     */
+    private fun animalChoices(world: FarmWorld): List<Pair<Animal, Int>> {
+        val free = (maxPens(world) - world.pens.size).coerceAtLeast(0)
+        return Animal.entries.filter { kind ->
+            kind.stars <= world.stars && world.pens.any { it.kind == kind } && world.specials.none { it.kind == kind }
+        }.map { kind -> kind to minOf(world.pens.count { it.kind == kind } + free, maxPens(world)) }
+    }
+
+    /** Tops the board up to [ORDERS] orders. [now] only sets how many hearts an order for animals may ask (see [newOrder]). */
+    fun fillOrders(world: FarmWorld, now: Long = 0L): FarmWorld {
         var w = world
-        while (w.orders.size < ORDERS) w = w.copy(orders = w.orders + newOrder(w, w.orderSerial), orderSerial = w.orderSerial + 1)
+        while (w.orders.size < ORDERS) w = w.copy(orders = w.orders + newOrder(w, w.orderSerial, now), orderSerial = w.orderSerial + 1)
         return w
     }
 
-    /** An order of one to three kinds of item the farm can make, paying more than the market. */
-    fun newOrder(world: FarmWorld, serial: Int): Order {
+    /**
+     * A new order, from the band of [FarmOrderBands] the purse is in: some kinds of item the farm
+     * can make, paying more than the market, or (from the second band) animals with a given
+     * affection. The quantities grow with the band but never pass [orderLimit].
+     */
+    fun newOrder(world: FarmWorld, serial: Int, now: Long = 0L): Order {
         val random = Random(serial * 7919 + 17)
-        val pool = available(world).shuffled(random)
-        val kinds = (1 + random.nextInt(minOf(3, pool.size))).coerceAtMost(pool.size)
-        val items = pool.take(kinds).associate { it.key to (1 + random.nextInt(if (it.price >= 20) 2 else 4)) }
+        val band = FarmOrderBands.bandFor(world.coins)
+        if (band.animalOneIn > 0 && random.nextInt(band.animalOneIn) == 0) animalOrder(world, band, random, now)?.let { return it }
+        val pool = (available(world) + (if (band.recipes) recipeProducts(world) else emptyList())).distinct().shuffled(random)
+        val top = minOf(band.maxKinds, pool.size)
+        val low = minOf(band.minKinds, top)
+        val kinds = low + random.nextInt(top - low + 1)
+        val items = pool.take(kinds).associate {
+            val (lo, hi) = if (it.price >= FarmOrderBands.DEAR_PRICE) band.dearMin to band.dearMax else band.cheapMin to band.cheapMax
+            it.key to (lo + random.nextInt(hi - lo + 1)).coerceAtMost(orderLimit(world, it))
+        }
         val value = items.entries.sumOf { (k, n) -> (Item.fromKey(k)?.price ?: 0) * n }
         return Order(items, value + value / 2 + 5)
     }
 
-    fun canDeliver(world: FarmWorld, order: Order): Boolean =
-        order.items.all { (k, n) -> (world.barn[k] ?: 0) >= n }
-
-    fun deliver(world: FarmWorld, index: Int): FarmWorld {
-        val order = world.orders.getOrNull(index) ?: return world
-        if (!canDeliver(world, order)) return world
-        var barn = world.barn
-        order.items.forEach { (k, n) -> Item.fromKey(k)?.let { barn = barn.add(it, -n) } }
-        val after = world.copy(coins = world.coins + order.coins, stars = world.stars + 1, barn = barn, orders = world.orders.filterIndexed { i, _ -> i != index })
-        return fillOrders(after)
+    /** An order for animals the farm has (or can have) with a given affection, or null when there are none to ask for. */
+    private fun animalOrder(world: FarmWorld, band: OrderBand, random: Random, now: Long): Order? {
+        val choices = animalChoices(world)
+        if (choices.isEmpty()) return null
+        val (kind, most) = choices[random.nextInt(choices.size)]
+        val count = 1 + random.nextInt(minOf(band.animalMax, most).coerceAtLeast(1))
+        val best = world.pens.filter { it.kind == kind }.maxOf { affection(world, it, now) }
+        val top = (best + 1).coerceIn(FarmOrderBands.ANIMAL_MIN_HEARTS, MAX_HEARTS)
+        val hearts = FarmOrderBands.ANIMAL_MIN_HEARTS + random.nextInt(top - FarmOrderBands.ANIMAL_MIN_HEARTS + 1)
+        return Order(emptyMap(), FarmOrderBands.animalCoins(kind, count, hearts), animal = kind.key, count = count, hearts = hearts)
     }
 
-    /** Swaps an order for another one, free of charge. */
-    fun skip(world: FarmWorld, index: Int): FarmWorld {
+    /** The animals of [kind] with at least [hearts] the farm has at [now]. */
+    fun fondAnimals(world: FarmWorld, kind: Animal, hearts: Int, now: Long): Int =
+        world.pens.count { it.kind == kind && affection(world, it, now) >= hearts }
+
+    /** Whether the barn has the items of [order] and, for an order of animals, the farm has them with their hearts at [now]. */
+    fun canDeliver(world: FarmWorld, order: Order, now: Long): Boolean {
+        if (!order.items.all { (k, n) -> (world.barn[k] ?: 0) >= n }) return false
+        val kind = order.kind ?: return true
+        return fondAnimals(world, kind, order.hearts, now) >= order.count
+    }
+
+    /**
+     * Delivers the order in [index] for its coins and a star. An order for animals sells them,
+     * like a special order: what they have ready goes to the barn first and their pens are freed
+     * (the least fond go, so the best loved stay).
+     */
+    fun deliver(world: FarmWorld, index: Int, now: Long): FarmWorld {
+        val order = world.orders.getOrNull(index) ?: return world
+        if (!canDeliver(world, order, now)) return world
+        var w = world
+        order.kind?.let { kind ->
+            val sold = penIndicesToSell(world, kind, order.hearts, order.count, now).toSet()
+            w = sold.fold(w) { acc, i -> collect(acc, i, now) }
+            w = w.copy(pens = w.pens.filterIndexed { i, _ -> i !in sold })
+        }
+        var barn = w.barn
+        order.items.forEach { (k, n) -> Item.fromKey(k)?.let { barn = barn.add(it, -n) } }
+        val after = w.copy(coins = w.coins + order.coins, stars = w.stars + 1, barn = barn, orders = w.orders.filterIndexed { i, _ -> i != index })
+        return fillOrders(after, now)
+    }
+
+    // "Another order", with charges (backlog item 28).
+
+    private const val SKIP_MS = SKIP_MINUTES * MINUTE
+
+    /** "Another order" charges at [now]: the saved ones plus one every [SKIP_MINUTES] since [FarmWorld.skipSince], up to [SKIPS]. */
+    fun skipsLeft(world: FarmWorld, now: Long): Int =
+        if (world.skips >= SKIPS) SKIPS else (world.skips + (now - world.skipSince).coerceAtLeast(0L) / SKIP_MS).coerceAtMost(SKIPS.toLong()).toInt()
+
+    /** Milliseconds until the next charge comes back (0 when they are all there). */
+    fun nextSkipMs(world: FarmWorld, now: Long): Long {
+        if (skipsLeft(world, now) >= SKIPS) return 0L
+        return SKIP_MS - (now - world.skipSince).coerceAtLeast(0L) % SKIP_MS
+    }
+
+    fun canSkip(world: FarmWorld, now: Long): Boolean = skipsLeft(world, now) > 0
+
+    /**
+     * Swaps an order for another one, for one charge. With all charges there the clock starts
+     * afresh; otherwise the charge on its way keeps its progress. Without a charge nothing changes.
+     */
+    fun skip(world: FarmWorld, index: Int, now: Long): FarmWorld {
         if (index !in world.orders.indices) return world
-        val fresh = newOrder(world, world.orderSerial)
-        return world.copy(orders = world.orders.replace(index, fresh), orderSerial = world.orderSerial + 1)
+        val have = skipsLeft(world, now)
+        if (have <= 0) return world
+        val since = if (have >= SKIPS) now else world.skipSince + (have - world.skips).coerceAtLeast(0) * SKIP_MS
+        val fresh = newOrder(world, world.orderSerial, now)
+        return world.copy(orders = world.orders.replace(index, fresh), orderSerial = world.orderSerial + 1, skips = have - 1, skipSince = since)
     }
 
     // Special orders (from bringing an old farm up to date).
 
-    /** The pens [order] would sell: that kind with at least its hearts, the least fond first (the ones the person likes most stay), up to its count. */
+    /** The pens an order for [count] of [kind] with [hearts] would sell: the least fond first (the ones the person likes most stay). */
+    private fun penIndicesToSell(world: FarmWorld, kind: Animal, hearts: Int, count: Int, now: Long): List<Int> =
+        world.pens.indices.filter { world.pens[it].kind == kind && affection(world, world.pens[it], now) >= hearts }
+            .sortedBy { affection(world, world.pens[it], now) }.take(count)
+
     private fun penIndicesToSell(world: FarmWorld, order: SpecialOrder, now: Long): List<Int> =
-        world.pens.indices.filter { world.pens[it].kind == order.kind && affection(world, world.pens[it], now) >= order.hearts }
-            .sortedBy { affection(world, world.pens[it], now) }.take(order.count)
+        penIndicesToSell(world, order.kind, order.hearts, order.count, now)
 
     /**
      * Whether the farm still has the animals [order] names, with its hearts. Animals only leave
@@ -1249,7 +1373,7 @@ object FarmRules {
             val mine = pens.filter { it.kind == kind }
             if (mine.isEmpty()) null else SpecialOrder(kind.key, mine.size, mine.minOf { affection(it, now) }, specialCoins(kind, mine.size))
         }
-        return fillOrders(old.copy(version = 1, pens = pens, orders = emptyList(), specials = old.specials + specials))
+        return fillOrders(old.copy(version = 1, pens = pens, orders = emptyList(), specials = old.specials + specials), now)
     }
 
     /** A brand-new farm with its first orders on the board. */

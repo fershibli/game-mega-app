@@ -109,10 +109,18 @@ class FarmBalanceTest {
     private fun visit(start: FarmWorld, now: Long, random: Random): FarmWorld {
         // "Collect all" and "Water all" cost coins: the player uses them when the coins cover them, and taps one by one (free) otherwise.
         var w = if (FarmRules.canGatherAll(start, now)) FarmRules.gatherAll(start, now).first else gatherOneByOne(start, now)
+        // A pat for every animal (free; it only grows their hearts, for the orders of animals).
+        w = w.pens.indices.fold(w) { acc, i -> FarmRules.pat(acc, i, now) }
         while (true) {
-            val i = w.orders.indexOfFirst { FarmRules.canDeliver(w, it) }
+            val i = w.orders.indexOfFirst { FarmRules.canDeliver(w, it, now) }
             if (i < 0) break
-            w = FarmRules.deliver(w, i)
+            w = FarmRules.deliver(w, i, now)
+        }
+        // An order for animals the farm does not have like that yet is swapped while there is a charge.
+        while (true) {
+            val i = w.orders.indexOfFirst { it.kind != null && !FarmRules.canDeliver(w, it, now) }
+            if (i < 0 || !FarmRules.canSkip(w, now)) break
+            w = FarmRules.skip(w, i, now)
         }
         // What the orders still need, by item.
         val need = HashMap<Item, Int>()

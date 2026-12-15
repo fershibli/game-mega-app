@@ -67,7 +67,25 @@ Das Mühlenfutter braucht zwei verschiedene Zutaten, also die erste Verbesserung
 **Geheimrezepte.** Die Mühle kennt außerdem **5 Geheimrezepte**, die kein Bildschirm zeigt, bevor du sie findest. Tippe auf der Karte der Mühle auf **Mischung probieren**: Jede Sache in der Scheune ist ein großer Knopf. Wähle bis zu so viele, wie die Mühle mischen kann, und tippe auf **Mischung mahlen**. Ist die Mischung ein Rezept, beginnt es sofort; ein Geheimrezept wird gefunden („Entdeckt! Neues Rezept: …“) und steht von da an mit seinen Zutaten auf der Karte, mit einem Tipp zu mahlen. Eine Mischung, aus der nichts wird, verbraucht nichts: Die Zutaten bleiben in der Scheune, und du kannst eine andere probieren. Die Geheimrezepte brauchen eine bis fünf verschiedene Zutaten (je eine), die großen also Verbesserungen der Mühle, und jedes ist das vorige mit einer Zutat mehr. Was sie ergeben, bringt viel mehr ein als das, was hineingeht.
 
 ## Bestellungen und Sterne
-Die Nachbarn bestellen ein paar Dinge auf einmal und zahlen **anderthalbmal so viel** wie der Markt, dazu einen **Stern**. **Liefern** leuchtet auf, wenn die Scheune alles hat. **Andere Bestellung** tauscht eine Bestellung kostenlos gegen eine neue. Sterne bringen neue Samen und Tiere, wie die Tabellen zeigen.
+Die Nachbarn bestellen ein paar Dinge auf einmal und zahlen **anderthalbmal so viel** wie der Markt, dazu einen **Stern**. **Liefern** leuchtet auf, wenn die Scheune alles hat. Sterne bringen neue Samen und Tiere, wie die Tabellen zeigen.
+
+**Andere Bestellung** tauscht eine Bestellung gegen eine neue. Sie hat **3 Ladungen**, die auf dem Knopf stehen („Andere Bestellung (2/3)“), und **jede Stunde** kommt eine zurück. Solange eine unterwegs ist, sagt eine Zeile über den Bestellungen, wann sie kommt; ohne Ladung ruht der Knopf bis dahin.
+
+**Größere Bestellungen für einen größeren Hof.** Je mehr Münzen du hast, desto mehr bestellen die Nachbarn, in Stufen:
+
+| Münzen | Verschiedene Dinge | Von jedem (günstig / teuer) | Bestellungen von Tieren | Geheimrezepte |
+|---|---|---|---|---|
+| 0 | 1 bis 3 | 1–4 / 1–2 | nein | nein |
+| 2500 | 1 bis 3 | 2–6 / 1–3 | 1 von 6 Bestellungen, 1 Tier | ja |
+| 6000 | 2 bis 3 | 3–8 / 2–4 | 1 von 5, bis zu 2 | ja |
+| 15000 | 2 bis 3 | 4–10 / 2–5 | 1 von 4, bis zu 2 | ja |
+| 40000 | 3 | 5–12 / 3–6 | 1 von 4, bis zu 3 | ja |
+
+Teure Dinge sind 20 Münzen oder mehr wert. Eine Bestellung verlangt nie mehr, als der Hof auf einmal macht: eine Ernte aller Beete, ein Einsammeln seiner Tiere dieser Art, die ganze Warteschlange der Mühle oder eine volle Köderdose (und das Netz) für Fische.
+
+**Bestellungen von Tieren.** Ein Nachbar kann Tiere mit etwas Zuneigung bestellen: „Huhn: 0 von 1“, darunter eine Reihe von mindestens 2 Herzen. Er bestellt nur Tiere, die du hast und schon verdient hast, nie mehr, als die Weide fasst, und höchstens ein Herz mehr als dein liebstes Tier dieser Art, so dass Streicheln und Tage dorthin führen. **Verkaufen** verkauft genau diese Tiere an den Käufer: Es gehen die am wenigsten anhänglichen mit genug Herzen, was sie fertig hatten, kommt zuerst in die Scheune, und ihre Plätze werden frei. Jedes Tier bringt seinen Preis plus die Hälfte und ein Viertel seines Preises mehr für jedes verlangte Herz (ein Huhn mit 3 Herzen: 90 Münzen), dazu einen Stern.
+
+**Geheimrezepte in den Bestellungen.** Die Nachbarn bestellen auch, was die Geheimrezepte machen, die du gefunden hast (Käse, Pudding …). Nie eines, das du noch nicht gefunden hast, also verrät eine Bestellung nie ein Rezept.
 
 **Sonderbestellungen.** Ein Hof, der in einer älteren Version der App begonnen wurde, kann Tiere haben, die jetzt mehr Sterne brauchen. Jede Tierart kommt als **Sonderbestellung** auf einer Karte in einer anderen Farbe mit der Aufschrift **Sonderbestellung**, mit ihrer Anzahl und ihren Herzen („Kuh: 1“, darunter eine Reihe Herzen: die verdienten bunt, die übrigen grau). Diese Tiere gehören dir schon, daher ist **Verkaufen** immer bereit: Es verkauft genau die Tiere, die die Karte nennt, an den Käufer. Sie verlassen den Hof und ihre Gehege werden frei, was sie bereit hatten, kommt vorher in die Scheune, und es bringt Münzen und einen Stern wie jede Bestellung. Sonst geht nichts verloren, und die Karte sagt es vor dem Tippen. Sonderbestellungen haben kein **Andere Bestellung** und nehmen nicht den Platz der üblichen Bestellungen ein.
 

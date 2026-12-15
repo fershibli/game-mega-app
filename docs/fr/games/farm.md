@@ -67,7 +67,25 @@ L’aliment demande deux ingrédients différents, il faut donc la première am�
 **Recettes secrètes.** Le moulin connaît aussi **5 recettes secrètes**, qu’aucun écran ne montre avant que vous les trouviez. Touchez **Essayer un mélange** sur la carte du moulin : chaque article de la grange devient un grand bouton. Choisissez-en autant que le moulin peut en mélanger et touchez **Moudre le mélange**. Si le mélange est une recette, elle commence aussitôt ; une recette secrète est trouvée (« Découverte ! Nouvelle recette : … ») et apparaît ensuite sur la carte avec ses ingrédients, prête à moudre d’un toucher. Un mélange qui ne donne rien n’utilise rien : les ingrédients restent dans la grange et vous pouvez en essayer un autre. Les recettes secrètes demandent de un à cinq ingrédients différents (un de chaque), donc les plus grandes demandent des améliorations du moulin, et chacune est la précédente avec un ingrédient de plus. Ce qu’elles donnent se vend bien plus cher que ce qu’elles utilisent.
 
 ## Commandes et étoiles
-Les voisins demandent quelques produits à la fois et paient **moitié plus** que le marché, avec une **étoile** en prime. **Livrer** s’allume quand la grange a tout. **Autre commande** remplace une commande par une nouvelle, gratuitement. Les étoiles débloquent de nouvelles graines et de nouveaux animaux, comme le montrent les tableaux.
+Les voisins demandent quelques produits à la fois et paient **moitié plus** que le marché, avec une **étoile** en prime. **Livrer** s’allume quand la grange a tout. Les étoiles débloquent de nouvelles graines et de nouveaux animaux, comme le montrent les tableaux.
+
+**Autre commande** remplace une commande par une nouvelle. Elle a **3 charges**, affichées sur le bouton (« Autre commande (2/3) »), et une revient **toutes les heures**. Pendant qu’une est en route, une ligne au-dessus des commandes dit quand elle arrive ; sans charge, le bouton se repose jusque-là.
+
+**De plus grosses commandes pour une plus grande ferme.** Plus vous avez de pièces, plus les voisins demandent, par paliers :
+
+| Pièces | Produits différents | De chaque (bon marché / chers) | Commandes d’animaux | Recettes secrètes |
+|---|---|---|---|---|
+| 0 | 1 à 3 | 1–4 / 1–2 | non | non |
+| 2500 | 1 à 3 | 2–6 / 1–3 | 1 commande sur 6, 1 animal | oui |
+| 6000 | 2 à 3 | 3–8 / 2–4 | 1 sur 5, jusqu’à 2 | oui |
+| 15000 | 2 à 3 | 4–10 / 2–5 | 1 sur 4, jusqu’à 2 | oui |
+| 40000 | 3 | 5–12 / 3–6 | 1 sur 4, jusqu’à 3 | oui |
+
+Les produits chers valent 20 pièces ou plus. Une commande ne demande jamais plus que ce que la ferme produit en une fois : une récolte de toutes ses planches, une collecte de ses animaux de cette espèce, toute la file du moulin, ou une boîte pleine d’appâts (et le filet) pour les poissons.
+
+**Commandes d’animaux.** Un voisin peut demander des animaux avec une certaine affection : « Poule : 0 sur 1 », avec une rangée d’au moins 2 cœurs en dessous. Il ne demande que des animaux que vous avez et avez déjà gagnés, jamais plus que l’enclos n’en contient, et au plus un cœur de plus que votre animal le plus attaché de cette espèce : les caresses et les jours suffisent. **Vendre** vend à l’acheteur exactement ces animaux : partent les moins attachés qui ont assez de cœurs, ce qu’ils avaient de prêt va d’abord à la grange, et leurs enclos se libèrent. Chaque animal rapporte son prix plus la moitié, et un quart de son prix en plus par cœur demandé (une poule à 3 cœurs : 90 pièces), plus une étoile.
+
+**Recettes secrètes dans les commandes.** Les voisins demandent aussi ce que font les recettes secrètes que vous avez trouvées (fromage, flan…). Jamais une que vous n’avez pas trouvée : une commande ne dévoile donc jamais une recette.
 
 **Commandes spéciales.** Une ferme commencée dans une ancienne version de l’application peut avoir des animaux qui demandent maintenant plus d’étoiles. Chaque espèce arrive comme une **commande spéciale**, sur une carte d’une autre couleur marquée **Commande spéciale**, avec leur nombre et leurs cœurs (« Vache : 1 », avec une rangée de cœurs dessous : ceux gagnés en couleur, les autres en gris). Ces animaux sont déjà à vous, donc **Vendre** est toujours prêt : cela vend à l’acheteur exactement les animaux listés sur la carte. Ils quittent la ferme et leurs enclos sont libres, ce qu’ils avaient de prêt va d’abord à la grange, et cela rapporte des pièces et une étoile comme toute commande. Rien d’autre n’est perdu, et la carte le dit avant que vous appuyiez. Les commandes spéciales n’ont pas **Autre commande** et ne prennent pas la place des commandes habituelles.
 

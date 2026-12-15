@@ -120,9 +120,9 @@ class FarmSpecialOrderUiTest {
         rule.onNodeWithTag("farm-order-${FarmRules.ORDERS - 1}").performScrollTo().assertExists()
         // The old order is gone, and the special cards have no "Another order".
         rule.onNodeWithText("Pumpkin: 0 of 9").assertDoesNotExist()
-        rule.onAllNodesWithText("Another order").assertCountEquals(FarmRules.ORDERS)
-        rule.onNode(hasText("Another order") and hasAnyAncestor(hasTestTag("farm-special-0"))).assertDoesNotExist()
-        rule.onNode(hasText("Another order") and hasAnyAncestor(hasTestTag("farm-special-1"))).assertDoesNotExist()
+        rule.onAllNodesWithText("Another order (3/3)").assertCountEquals(FarmRules.ORDERS)
+        rule.onNode(hasText("Another order", substring = true) and hasAnyAncestor(hasTestTag("farm-special-0"))).assertDoesNotExist()
+        rule.onNode(hasText("Another order", substring = true) and hasAnyAncestor(hasTestTag("farm-special-1"))).assertDoesNotExist()
         // A card of another colour than the usual ones.
         rule.onNodeWithTag("farm-special-0").performScrollTo()
         rule.waitForIdle()

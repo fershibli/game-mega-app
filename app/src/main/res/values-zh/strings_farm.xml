@@ -39,7 +39,6 @@
     <string name="farm_have_need">%1$s：%2$d / %3$d</string>
     <string name="farm_order_reward">报酬：%1$d 金币和一颗星</string>
     <string name="farm_deliver">交货</string>
-    <string name="farm_skip">换一个订单</string>
     <string name="farm_delivered">订单完成！+%1$d 金币和一颗星。</string>
     <string name="farm_barn_empty">谷仓是空的。去菜地收获，再收集动物的产品吧。</string>
     <string name="farm_barn_row">%1$s：%2$d · 每个 %3$d 金币</string>
@@ -186,4 +185,7 @@
     <string name="farm_mix_limit">磨坊最多混合：%1$d。升级后可以更多。</string>
     <string name="farm_mix_item">%1$s，谷仓里：%2$d</string>
     <string name="farm_mill_too_small">需要升级磨坊</string>
+    <string name="farm_skip_charges">换一个订单（%1$d/%2$d）</string>
+    <string name="farm_skip_next">下一次“换一个订单”：%1$s</string>
+    <string name="farm_animals_delivered">已卖出！动物已卖给买家。+%1$d 金币和一颗星。</string>
 </resources>

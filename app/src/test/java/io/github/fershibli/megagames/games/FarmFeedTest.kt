@@ -263,7 +263,7 @@ class FarmFeedTest {
         assertEquals(FarmRules.grind(corn, Recipe.CORN_MEAL, t0) to MixResult.Started(Recipe.CORN_MEAL, false), FarmRules.tryMix(corn, setOf(Item.CORN), t0))
     }
 
-    /** Orders ask for the mill's corn meal and flour as before: never for feed, and the secret recipes come with the orders of backlog item 28. */
+    /** Orders ask for the mill's corn meal and flour as before: never for feed; what the secret recipes make comes only with the harder orders (see FarmTest). */
     @Test
     fun ordersStillAskForTheSameThingsFromTheMill() {
         val w = farm(mill = Mill(), millLevel = 4).copy(discovered = listOf("cheese"))

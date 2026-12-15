@@ -39,7 +39,6 @@
     <string name="farm_have_need">%1$s：%2$d／%3$d</string>
     <string name="farm_order_reward">お礼：%1$dコインと星1つ</string>
     <string name="farm_deliver">届ける</string>
-    <string name="farm_skip">別の注文</string>
     <string name="farm_delivered">注文を届けました！+%1$dコインと星1つ。</string>
     <string name="farm_barn_empty">納屋は空っぽです。畑で収穫し、動物から集めましょう。</string>
     <string name="farm_barn_row">%1$s：%2$d・1つ%3$dコイン</string>
@@ -186,4 +185,7 @@
     <string name="farm_mix_limit">一度にまぜられる材料：最大%1$d。改良するともっと増えます。</string>
     <string name="farm_mix_item">%1$s、納屋に：%2$d</string>
     <string name="farm_mill_too_small">風車小屋の改良が必要です</string>
+    <string name="farm_skip_charges">別の注文（%1$d/%2$d）</string>
+    <string name="farm_skip_next">次の「別の注文」：%1$s</string>
+    <string name="farm_animals_delivered">売れました！動物たちは買い手のもとへ行きました。+%1$dコインと星1つ。</string>
 </resources>

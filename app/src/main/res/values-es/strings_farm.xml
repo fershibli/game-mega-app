@@ -39,7 +39,6 @@
     <string name="farm_have_need">%1$s: %2$d de %3$d</string>
     <string name="farm_order_reward">Paga %1$d monedas y una estrella</string>
     <string name="farm_deliver">Entregar</string>
-    <string name="farm_skip">Otro pedido</string>
     <string name="farm_delivered">¡Pedido entregado! +%1$d monedas y una estrella.</string>
     <string name="farm_barn_empty">El granero está vacío. Cosecha el huerto y recoge lo que dan los animales.</string>
     <string name="farm_barn_row">%1$s: %2$d · %3$d monedas cada uno</string>
@@ -186,4 +185,7 @@
     <string name="farm_mix_limit">El molino mezcla como máximo: %1$d. Sus mejoras dan lugar a más.</string>
     <string name="farm_mix_item">%1$s, en el granero: %2$d</string>
     <string name="farm_mill_too_small">Hay que mejorar el molino</string>
+    <string name="farm_skip_charges">Otro pedido (%1$d/%2$d)</string>
+    <string name="farm_skip_next">Próximo «Otro pedido»: %1$s</string>
+    <string name="farm_animals_delivered">¡Vendido! Los animales fueron al comprador. +%1$d monedas y una estrella.</string>
 </resources>
