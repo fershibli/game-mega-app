@@ -85,15 +85,15 @@ enum class OneHandZoom(@StringRes val label: Int, @StringRes val description: In
 }
 
 /** When a game name that does not fit on its strip, on the home screen, scrolls to show the rest. */
-enum class NameScroll {
+enum class NameScroll(@StringRes val label: Int, @StringRes val description: Int) {
     /** When the person taps and holds the game. */
-    ON_HOLD,
+    ON_HOLD(R.string.name_scroll_hold, R.string.name_scroll_hold_desc),
 
     /** When the list stops scrolling: the long names on screen scroll once, one after the other. */
-    AFTER_SCROLL,
+    AFTER_SCROLL(R.string.name_scroll_after, R.string.name_scroll_after_desc),
 
     /** All the time while the list is still: the long names on screen take turns, one at a time. */
-    ALWAYS,
+    ALWAYS(R.string.name_scroll_always, R.string.name_scroll_always_desc),
 }
 
 @Immutable

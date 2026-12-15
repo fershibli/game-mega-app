@@ -11,6 +11,15 @@
     <string name="section_game_list">Lista de jogos</string>
     <string name="show_categories">Separar por categoria</string>
     <string name="show_categories_desc">Os jogos aparecem em grupos: cartas, tabuleiro, quebra-cabeças… Desligue para ver uma lista única.</string>
+    <string name="show_game_names">Mostrar o nome dos jogos</string>
+    <string name="show_game_names_desc">Cada imagem tem o nome do jogo numa faixa embaixo. Um nome comprido demais termina em \"…\".</string>
+    <string name="name_scroll_title">Quando os nomes longos rolam</string>
+    <string name="name_scroll_hold">Ao tocar e segurar</string>
+    <string name="name_scroll_hold_desc">Toque e segure um jogo para ler o nome inteiro.</string>
+    <string name="name_scroll_after">Ao parar de rolar a tela</string>
+    <string name="name_scroll_after_desc">Quando você para de rolar, os nomes longos na tela rolam uma vez, um depois do outro.</string>
+    <string name="name_scroll_always">Sempre</string>
+    <string name="name_scroll_always_desc">Os nomes longos na tela rolam um de cada vez enquanto a lista está parada.</string>
     <string name="recent_first">Últimos jogados primeiro</string>
     <string name="recent_first_desc">O jogo que você abre sobe para o começo do grupo dele, e o grupo sobe para o começo da lista. O resto mantém a ordem, então os seus preferidos ficam lá em cima.</string>
     <string name="open_last_game">Abrir no último jogo</string>

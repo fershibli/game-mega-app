@@ -11,6 +11,15 @@
     <string name="section_game_list">Elenco dei giochi</string>
     <string name="show_categories">Raggruppa per categoria</string>
     <string name="show_categories_desc">I giochi sono divisi in gruppi: carte, giochi da tavolo, rompicapo… Disattiva per un unico elenco.</string>
+    <string name="show_game_names">Mostra il nome dei giochi</string>
+    <string name="show_game_names_desc">Ogni immagine ha il nome del gioco su una striscia in basso. Un nome troppo lungo finisce con \"…\".</string>
+    <string name="name_scroll_title">Quando scorrono i nomi lunghi</string>
+    <string name="name_scroll_hold">Tenendo premuto</string>
+    <string name="name_scroll_hold_desc">Tieni premuto un gioco per leggerne il nome intero.</string>
+    <string name="name_scroll_after">Quando l’elenco si ferma</string>
+    <string name="name_scroll_after_desc">Quando smetti di scorrere, i nomi lunghi sullo schermo scorrono una volta, uno dopo l’altro.</string>
+    <string name="name_scroll_always">Sempre</string>
+    <string name="name_scroll_always_desc">I nomi lunghi sullo schermo scorrono a turno mentre l’elenco è fermo.</string>
     <string name="recent_first">Ultimi giocati per primi</string>
     <string name="recent_first_desc">Il gioco che apri sale in cima al suo gruppo, e il gruppo sale in cima all’elenco. Il resto mantiene il suo ordine, così i tuoi preferiti restano in alto.</string>
     <string name="open_last_game">Apri sull’ultimo gioco</string>
