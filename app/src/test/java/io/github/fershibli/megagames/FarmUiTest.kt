@@ -828,4 +828,61 @@ class FarmUiTest {
         rule.waitForIdle()
         rule.onNodeWithTag("farm-barn-egg").assertExists()
     }
+    /** Drags one finger on the scene from [from] (scene coordinates) by [by], in small steps. */
+    private fun dragScene(from: Offset, by: Offset) {
+        rule.onNodeWithTag("farm-scene").performTouchInput {
+            down(from)
+            repeat(8) { moveTo(from + by * ((it + 1) / 8f)) }
+            up()
+        }
+        rule.waitForIdle()
+    }
+
+    /** A real tap (through the scene, not the screen reader's node) on the middle of [tag]. */
+    private fun tapOn(tag: String) {
+        val scene = buildingTarget("farm-scene")
+        val target = buildingTarget(tag)
+        assertTrue("$tag $target is on the screen $scene", scene.contains(target.center))
+        rule.onNodeWithTag("farm-scene").performTouchInput { click(target.center - scene.topLeft) }
+        rule.waitForIdle()
+    }
+
+    @Test
+    fun plantWaterHarvestAndCollectStillHitTheRightBedAndAnimalAfterScrolling() {
+        // Backlog item 29: eighteen beds and nine animals do not fit the screen; scrolled to the front left, the taps
+        // still reach the bed and the animal under the finger.
+        val t = clock.time
+        seed(
+            FarmWorld(
+                coins = 100, stars = 120,
+                plots = List(18) { Plot() },
+                pens = List(9) { Pen(listOf("chicken", "cow", "sheep")[it % 3], if (it == 6) t - 25 * minute else t, adopted = t) },
+                upgrades = FarmUpgrades(beds = 3, pens = 3),
+            ),
+        )
+        show()
+        rule.waitUntil(10_000) { rule.onAllNodes(hasTestTag("farm-plot-0")).fetchSemanticsNodes().isNotEmpty() }
+        dragScene(Offset(300f, 500f), Offset(450f, -300f))
+        rule.onNodeWithTag("zoom-home").assertExists()
+        tapOn("farm-plot-15")
+        rule.onNodeWithContentDescription("Lettuce · coins: 2 · 2 min").performClick()
+        rule.waitForIdle()
+        assertEquals("lettuce", stored().plots[15].crop)
+        assertEquals(17, stored().plots.count { it.crop == null })
+        tapOn("farm-plot-15")
+        assertEquals(clock.time, stored().plots[15].wateredAt)
+        clock.time += minute
+        tapOn("farm-plot-15")
+        assertEquals(2, stored().count(Item.LETTUCE))
+        // The chicken at the front left lays: a tap takes its eggs, and no other animal is touched.
+        tapOn("farm-pen-6")
+        val after = stored()
+        assertTrue(after.count(Item.EGG) > 0)
+        assertTrue(after.pens.withIndex().all { (i, pen) -> i == 6 || pen.since == t })
+        // Back home, the house still opens the awards with a real tap.
+        rule.onNodeWithTag("zoom-home").performClick()
+        rule.waitForIdle()
+        tapOn("farm-house")
+        rule.onNodeWithTag("farm-achievements").assertExists()
+    }
 }

@@ -74,6 +74,7 @@ import androidx.compose.ui.text.style.TextAlign
 import io.github.fershibli.megagames.core.ColorMode
 import io.github.fershibli.megagames.ui.art.adaptedTo
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import io.github.fershibli.megagames.R
 import androidx.compose.ui.window.DialogProperties
@@ -95,6 +96,7 @@ import io.github.fershibli.megagames.ui.theme.currentMotion
 import io.github.fershibli.megagames.ui.theme.currentPace
 import io.github.fershibli.megagames.ui.theme.spec
 import io.github.fershibli.megagames.ui.theme.wait
+import kotlin.math.ceil
 import kotlin.math.roundToInt
 import io.github.fershibli.megagames.ui.theme.currentHaptics
 import kotlinx.coroutines.delay
@@ -490,129 +492,134 @@ private fun SceneTab(
     val onLake by rememberUpdatedState<() -> Unit> { tapLake() }
     val onOpen by rememberUpdatedState(open)
     Column(Modifier.fillMaxSize()) {
-        ZoomableBoard(Modifier.weight(1f).fillMaxWidth(), rememberZoomState(), panWithOneFinger = true) {
-            BoxWithConstraints(Modifier.fillMaxSize()) {
-                val density = LocalDensity.current
-                val wPx = with(density) { maxWidth.toPx() }
-                val hPx = with(density) { maxHeight.toPx() }
-                val columns = FarmMap.columns(w.plots.size, w.pens.size)
-                val grid = FarmMap.grid(wPx, hPx, columns)
-                // The house, the barn and the truck are buttons: at least this big, whatever their picture.
-                val minTargetPx = with(density) { BUILDING_TARGET.toPx() }
-                // Their pictures grow with the upgrades (item 27), and the targets follow the pictures.
-                val house = FarmMap.touchTarget(FarmMap.houseBounds(grid, FarmLook.house(w)), minTargetPx)
-                val barn = FarmMap.touchTarget(FarmMap.barnBounds(grid, FarmLook.barn(w)), minTargetPx)
-                val truck = FarmMap.touchTarget(FarmMap.truckBounds(grid, FarmLook.truck(w)), minTargetPx)
-                val mill = FarmMap.touchTarget(FarmMap.millBounds(grid, FarmLook.mill(w)), minTargetPx)
-                val lake = FarmMap.touchTarget(FarmMap.lakeBounds(grid, columns, FarmLook.lake(w)), minTargetPx)
-                val description = stringResource(R.string.farm_scene, w.plots.size, w.pens.size)
-                Canvas(
-                    Modifier
-                        .fillMaxSize()
-                        .testTag("farm-scene")
-                        .semantics { contentDescription = description }
-                        .pointerInput(w.plots.size, w.pens.size, w.mill != null, w.lake != null, wPx, hPx, house, barn, truck, mill, lake) {
-                            detectTapGestures { pos ->
-                                if (w.mill != null && mill.contains(pos)) return@detectTapGestures onMill()
-                                if (w.lake != null && lake.contains(pos)) return@detectTapGestures onLake()
-                                // The buildings stand close together, so their grown targets can touch: the one
-                                // whose middle is nearest to the tap wins.
-                                listOf(house to Tab.ACHIEVEMENTS, truck to Tab.ORDERS, barn to Tab.BARN)
-                                    .filter { it.first.contains(pos) }
-                                    .minByOrNull { (it.first.center - pos).getDistanceSquared() }
-                                    ?.let { return@detectTapGestures onOpen(it.second) }
-                                val hit = FarmMap.hit(grid, pos, w.plots.size, w.pens.size) ?: return@detectTapGestures
-                                if (hit.first) onPlot(hit.second) else onPen(hit.second)
-                            }
-                        },
-                ) { drawFarmScene(FarmScene(w, now, (now / TICK_MS).toInt(), fresh, if (working && motion != Motion.NONE) sail else 0, ripple, motion != Motion.NONE, touched?.let { FarmTouch(it.isPlot, it.index, touchAnim.value, it.hearts, motion.amplitude) }), p, grid) }
-                // One node per bed and animal for screen readers and tests. Touches go through
-                // them to the scene, which picks the nearest bed or animal.
-                val spot = 40.dp
-                val spotPx = with(density) { spot.toPx() }
-                // Says what the touch shows, for screen readers and tests, for as long as the hearts are there.
-                touched?.let {
-                    val said = if (it.isPlot) heartLabel else affectionLabel.format(it.hearts, FarmRules.MAX_HEARTS)
-                    Box(Modifier.size(1.dp).testTag("farm-hearts").semantics { contentDescription = said; liveRegion = LiveRegionMode.Polite })
-                }
-                w.plots.indices.forEach { i ->
-                    val (col, row) = FarmMap.plots.getOrNull(i) ?: return@forEach
-                    val center = grid.center(col, row)
-                    val label = plotText(i, now)
-                    Box(
+        // The scene is fitted to the small farm; a bigger farm keeps the same size and scrolls (it
+        // grows to the left and down, and opens on its back right, where the house and the first beds are).
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+            val density = LocalDensity.current
+            val wPx = with(density) { maxWidth.toPx() }
+            val hPx = with(density) { maxHeight.toPx() }
+            val board = FarmMap.board(wPx, hPx, w.plots.size, w.pens.size)
+            val boardSize = IntSize(constraints.maxWidth + ceil(board.left).toInt(), constraints.maxHeight + ceil(board.height - hPx).toInt())
+            ZoomableBoard(Modifier.fillMaxSize(), rememberZoomState(), panWithOneFinger = true, board = boardSize, restAtRight = true) {
+                Box(Modifier.fillMaxSize()) {
+                    val grid = board.grid
+                    // The house, the barn and the truck are buttons: at least this big, whatever their picture.
+                    val minTargetPx = with(density) { BUILDING_TARGET.toPx() }
+                    // Their pictures grow with the upgrades (item 27), and the targets follow the pictures.
+                    val house = FarmMap.touchTarget(FarmMap.houseBounds(grid, FarmLook.house(w)), minTargetPx)
+                    val barn = FarmMap.touchTarget(FarmMap.barnBounds(grid, FarmLook.barn(w)), minTargetPx)
+                    val truck = FarmMap.touchTarget(FarmMap.truckBounds(grid, FarmLook.truck(w)), minTargetPx)
+                    val mill = FarmMap.touchTarget(FarmMap.millBounds(grid, FarmLook.mill(w)), minTargetPx)
+                    val lake = FarmMap.touchTarget(FarmMap.lakeBounds(grid, FarmLook.lake(w)), minTargetPx)
+                    val description = stringResource(R.string.farm_scene, w.plots.size, w.pens.size)
+                    Canvas(
                         Modifier
-                            .offset { IntOffset((center.x - spotPx / 2).roundToInt(), (center.y - spotPx / 2).roundToInt()) }
-                            .size(spot)
-                            .testTag("farm-plot-$i")
-                            .semantics {
-                                contentDescription = label
-                                role = Role.Button
-                                onClick { tapPlot(i); true }
+                            .fillMaxSize()
+                            .testTag("farm-scene")
+                            .semantics { contentDescription = description }
+                            .pointerInput(w.plots.size, w.pens.size, w.mill != null, w.lake != null, grid.origin, grid.tileW, house, barn, truck, mill, lake) {
+                                detectTapGestures { pos ->
+                                    if (w.mill != null && mill.contains(pos)) return@detectTapGestures onMill()
+                                    if (w.lake != null && lake.contains(pos)) return@detectTapGestures onLake()
+                                    // The buildings stand close together, so their grown targets can touch: the one
+                                    // whose middle is nearest to the tap wins.
+                                    listOf(house to Tab.ACHIEVEMENTS, truck to Tab.ORDERS, barn to Tab.BARN)
+                                        .filter { it.first.contains(pos) }
+                                        .minByOrNull { (it.first.center - pos).getDistanceSquared() }
+                                        ?.let { return@detectTapGestures onOpen(it.second) }
+                                    val hit = FarmMap.hit(grid, pos, w.plots.size, w.pens.size) ?: return@detectTapGestures
+                                    if (hit.first) onPlot(hit.second) else onPen(hit.second)
+                                }
                             },
-                    )
-                }
-                for ((tag, bounds, label, tab) in listOf(
-                    Spot("farm-house", house, houseLabel, Tab.ACHIEVEMENTS),
-                    Spot("farm-barn", barn, barnLabel, Tab.BARN),
-                    Spot("farm-orders-truck", truck, truckLabel, Tab.ORDERS),
-                )) {
-                    Box(
-                        Modifier
-                            .offset { IntOffset(bounds.left.roundToInt(), bounds.top.roundToInt()) }
-                            .size(with(density) { bounds.width.toDp() }, with(density) { bounds.height.toDp() })
-                            .testTag(tag)
-                            .semantics {
-                                contentDescription = label
-                                role = Role.Button
-                                onClick { onOpen(tab); true }
-                            },
-                    )
-                }
-                if (w.mill != null) {
-                    val bounds = mill
-                    val label = millText(now)
-                    Box(
-                        Modifier
-                            .offset { IntOffset(bounds.left.roundToInt(), bounds.top.roundToInt()) }
-                            .size(with(density) { bounds.width.toDp() }, with(density) { bounds.height.toDp() })
-                            .testTag("farm-mill")
-                            .semantics {
-                                contentDescription = label
-                                role = Role.Button
-                                onClick { tapMill(); true }
-                            },
-                    )
-                }
-                if (w.lake != null) {
-                    val bounds = lake
-                    val label = lakeText(now)
-                    Box(
-                        Modifier
-                            .offset { IntOffset(bounds.left.roundToInt(), bounds.top.roundToInt()) }
-                            .size(with(density) { bounds.width.toDp() }, with(density) { bounds.height.toDp() })
-                            .testTag("farm-lake")
-                            .semantics {
-                                contentDescription = label
-                                role = Role.Button
-                                onClick { tapLake(); true }
-                            },
-                    )
-                }
-                w.pens.indices.forEach { i ->
-                    val (col, row) = FarmMap.pens.getOrNull(i) ?: return@forEach
-                    val center = grid.center(col, row)
-                    val label = penText(i, now)
-                    Box(
-                        Modifier
-                            .offset { IntOffset((center.x - spotPx / 2).roundToInt(), (center.y - spotPx / 2).roundToInt()) }
-                            .size(spot)
-                            .testTag("farm-pen-$i")
-                            .semantics {
-                                contentDescription = label
-                                role = Role.Button
-                                onClick { tapPen(i); true }
-                            },
-                    )
+                    ) { drawFarmScene(FarmScene(w, now, (now / TICK_MS).toInt(), fresh, if (working && motion != Motion.NONE) sail else 0, ripple, motion != Motion.NONE, touched?.let { FarmTouch(it.isPlot, it.index, touchAnim.value, it.hearts, motion.amplitude) }), p, grid) }
+                    // One node per bed and animal for screen readers and tests. Touches go through
+                    // them to the scene, which picks the nearest bed or animal.
+                    val spot = 40.dp
+                    val spotPx = with(density) { spot.toPx() }
+                    // Says what the touch shows, for screen readers and tests, for as long as the hearts are there.
+                    touched?.let {
+                        val said = if (it.isPlot) heartLabel else affectionLabel.format(it.hearts, FarmRules.MAX_HEARTS)
+                        Box(Modifier.size(1.dp).testTag("farm-hearts").semantics { contentDescription = said; liveRegion = LiveRegionMode.Polite })
+                    }
+                    w.plots.indices.forEach { i ->
+                        val (col, row) = FarmMap.plots.getOrNull(i) ?: return@forEach
+                        val center = grid.center(col, row)
+                        val label = plotText(i, now)
+                        Box(
+                            Modifier
+                                .offset { IntOffset((center.x - spotPx / 2).roundToInt(), (center.y - spotPx / 2).roundToInt()) }
+                                .size(spot)
+                                .testTag("farm-plot-$i")
+                                .semantics {
+                                    contentDescription = label
+                                    role = Role.Button
+                                    onClick { tapPlot(i); true }
+                                },
+                        )
+                    }
+                    for ((tag, bounds, label, tab) in listOf(
+                        Spot("farm-house", house, houseLabel, Tab.ACHIEVEMENTS),
+                        Spot("farm-barn", barn, barnLabel, Tab.BARN),
+                        Spot("farm-orders-truck", truck, truckLabel, Tab.ORDERS),
+                    )) {
+                        Box(
+                            Modifier
+                                .offset { IntOffset(bounds.left.roundToInt(), bounds.top.roundToInt()) }
+                                .size(with(density) { bounds.width.toDp() }, with(density) { bounds.height.toDp() })
+                                .testTag(tag)
+                                .semantics {
+                                    contentDescription = label
+                                    role = Role.Button
+                                    onClick { onOpen(tab); true }
+                                },
+                        )
+                    }
+                    if (w.mill != null) {
+                        val bounds = mill
+                        val label = millText(now)
+                        Box(
+                            Modifier
+                                .offset { IntOffset(bounds.left.roundToInt(), bounds.top.roundToInt()) }
+                                .size(with(density) { bounds.width.toDp() }, with(density) { bounds.height.toDp() })
+                                .testTag("farm-mill")
+                                .semantics {
+                                    contentDescription = label
+                                    role = Role.Button
+                                    onClick { tapMill(); true }
+                                },
+                        )
+                    }
+                    if (w.lake != null) {
+                        val bounds = lake
+                        val label = lakeText(now)
+                        Box(
+                            Modifier
+                                .offset { IntOffset(bounds.left.roundToInt(), bounds.top.roundToInt()) }
+                                .size(with(density) { bounds.width.toDp() }, with(density) { bounds.height.toDp() })
+                                .testTag("farm-lake")
+                                .semantics {
+                                    contentDescription = label
+                                    role = Role.Button
+                                    onClick { tapLake(); true }
+                                },
+                        )
+                    }
+                    w.pens.indices.forEach { i ->
+                        val (col, row) = FarmMap.pens.getOrNull(i) ?: return@forEach
+                        val center = grid.center(col, row)
+                        val label = penText(i, now)
+                        Box(
+                            Modifier
+                                .offset { IntOffset((center.x - spotPx / 2).roundToInt(), (center.y - spotPx / 2).roundToInt()) }
+                                .size(spot)
+                                .testTag("farm-pen-$i")
+                                .semantics {
+                                    contentDescription = label
+                                    role = Role.Button
+                                    onClick { tapPen(i); true }
+                                },
+                        )
+                    }
                 }
             }
         }

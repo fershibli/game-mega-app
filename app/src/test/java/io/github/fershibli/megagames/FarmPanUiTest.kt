@@ -8,6 +8,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.pinch
 import androidx.compose.ui.test.performTouchInput
@@ -16,8 +17,17 @@ import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.GameId
 import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.games.GameContent
+import io.github.fershibli.megagames.core.WorldStore
+import io.github.fershibli.megagames.games.farm.FARM_WORLD_KEY
 import io.github.fershibli.megagames.games.farm.FarmClock
+import io.github.fershibli.megagames.games.farm.FarmMap
+import io.github.fershibli.megagames.games.farm.FarmRules
+import io.github.fershibli.megagames.games.farm.FarmUpgrades
+import io.github.fershibli.megagames.games.farm.FarmWorld
 import io.github.fershibli.megagames.games.farm.LocalFarmClock
+import io.github.fershibli.megagames.games.farm.Pen
+import io.github.fershibli.megagames.games.farm.Plot
+import org.robolectric.RuntimeEnvironment
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -28,7 +38,10 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Moving the zoomed-in farm with one finger, without ever turning a drag into a tap. */
+/**
+ * Moving the zoomed-in farm with one finger, without ever turning a drag into a tap; and scrolling a
+ * farm that grew past the screen (backlog item 29), with the button that brings it back.
+ */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w400dp-h860dp-xhdpi")
 class FarmPanUiTest {
@@ -75,6 +88,89 @@ class FarmPanUiTest {
 
     /** The middle of bed [i] in the scene's own coordinates, where a touch lands on it. */
     private fun bedCenterInScene(i: Int): Offset = bounds("farm-plot-$i").center - bounds("farm-scene").topLeft
+
+    /** Saves a farm with every bed and animal the upgrades allow (eighteen and nine): it is larger than the screen. */
+    private fun seedBigFarm() = WorldStore(RuntimeEnvironment.getApplication()).run {
+        val now = clock.now()
+        val world = FarmWorld(
+            coins = 500, stars = 120, version = FarmRules.SAVE_VERSION,
+            plots = List(FarmMap.plots.size) { Plot() },
+            pens = List(FarmMap.pens.size) { Pen(listOf("chicken", "cow", "sheep")[it % 3], now, adopted = now) },
+            upgrades = FarmUpgrades(beds = 3, pens = 3),
+        )
+        save(FARM_WORLD_KEY, FarmWorld.serializer(), world)
+        flush()
+    }
+
+    private fun homeButtonShown() = rule.onAllNodes(hasTestTag("zoom-home")).fetchSemanticsNodes().isNotEmpty()
+
+    @Test
+    fun aBigFarmScrollsAtItsNormalSizeAndTheButtonBringsItBack() {
+        seedBigFarm()
+        show()
+        // It opens on its back right: the house, the truck and the barn whole on the screen, no button yet.
+        val scene = bounds("farm-scene")
+        val house = bounds("farm-house")
+        val barn = bounds("farm-barn")
+        assertTrue("$house in $scene", house.left >= scene.left && house.top >= scene.top)
+        assertTrue("$barn in $scene", barn.right <= scene.right)
+        assertFalse(homeButtonShown())
+        val bed = bounds("farm-plot-0")
+        // One finger toward the top right brings the front left of the farm (the last animals) into view.
+        drag(Offset(200f, 600f), Offset(120f, -160f))
+        val moved = bounds("farm-plot-0")
+        assertEquals(120f, moved.left - bed.left, 3f)
+        assertEquals(-160f, moved.top - bed.top, 3f)
+        assertEquals("the size did not change", bed.width, moved.width, 0.5f)
+        assertFalse("a drag is never also a tap", sowMenuShown())
+        assertTrue(homeButtonShown())
+        rule.onNodeWithTag("zoom-home").assertHasClickAction()
+        // At least 48 dp high.
+        assertTrue(bounds("zoom-home").height >= 48f * 2 - 0.5f)
+        rule.onNodeWithTag("zoom-home").performClick()
+        rule.waitForIdle()
+        assertEquals(bed, bounds("farm-plot-0"))
+        assertEquals(house, bounds("farm-house"))
+        assertFalse(homeButtonShown())
+    }
+
+    @Test
+    fun theFarmNeverZoomsOutPastHowItOpens() {
+        seedBigFarm()
+        show()
+        val normal = bounds("farm-plot-0")
+        val focus = bedCenterInScene(0)
+        // Pinching closed at the start does nothing.
+        rule.onNodeWithTag("farm-scene").performTouchInput {
+            pinch(focus - Offset(150f, 0f), focus - Offset(20f, 0f), focus + Offset(150f, 0f), focus + Offset(20f, 0f))
+        }
+        rule.waitForIdle()
+        assertEquals(normal.width, bounds("farm-plot-0").width, 0.5f)
+        assertFalse(homeButtonShown())
+        // Zoomed in and then pinched closed a lot, it stops at the size it opened with.
+        zoomIn()
+        assertTrue(bounds("farm-plot-0").width > normal.width * 1.5f)
+        val again = bedCenterInScene(0)
+        repeat(3) {
+            rule.onNodeWithTag("farm-scene").performTouchInput {
+                pinch(again - Offset(200f, 0f), again - Offset(10f, 0f), again + Offset(200f, 0f), again + Offset(10f, 0f))
+            }
+            rule.waitForIdle()
+        }
+        assertEquals(normal.width, bounds("farm-plot-0").width, 0.5f)
+    }
+
+    @Test
+    fun aSmallFarmFitsTheScreenAndShowsNoButton() {
+        show()
+        val scene = bounds("farm-scene")
+        for (tag in listOf("farm-house", "farm-barn", "farm-orders-truck", "farm-plot-0", "farm-plot-5")) {
+            val b = bounds(tag)
+            assertTrue("$tag $b in $scene", b.left >= scene.left && b.right <= scene.right && b.top >= scene.top && b.bottom <= scene.bottom)
+        }
+        drag(Offset(300f, 500f), Offset(120f, -160f))
+        assertFalse(homeButtonShown())
+    }
 
     @Test
     fun zoomedInOneFingerMovesTheMap() {

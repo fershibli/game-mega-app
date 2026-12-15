@@ -3,6 +3,7 @@ package io.github.fershibli.megagames.games
 import androidx.compose.ui.geometry.Rect
 import io.github.fershibli.megagames.core.AppJson
 import io.github.fershibli.megagames.games.farm.farmPixel
+import io.github.fershibli.megagames.games.farm.FarmUpgradeValues
 import io.github.fershibli.megagames.games.farm.Achievement
 import io.github.fershibli.megagames.games.farm.Animal
 import io.github.fershibli.megagames.games.farm.Building
@@ -282,14 +283,25 @@ class FarmTest {
     }
 
     @Test
-    fun theAnimalsStandOnTheirOwnGroundAwayFromTheBeds() {
-        val lastBedRow = FarmMap.plots.maxOf { it.second }
-        // A strip of grass lies between the field and the paddock, which holds every animal.
-        assertTrue(FarmMap.paddockRows.first > lastBedRow + 1)
-        FarmMap.pens.forEach { assertTrue(it.second in FarmMap.paddockRows) }
-        assertTrue(FarmMap.plots.none { it.second in FarmMap.paddockRows })
+    fun theAnimalsStandOnTheirOwnGroundBesideTheFieldAndBothGrowToTheFront() {
+        // The paddock on the left, a strip of grass, the field on the right (backlog item 29).
+        val firstBedColumn = FarmMap.plots.minOf { it.first }
+        assertTrue(FarmMap.PADDOCK_RIGHT + 2 < firstBedColumn)
+        assertTrue(FarmMap.plots.all { it.first < FarmMap.COLUMNS })
+        // Every animal is inside the paddock of its farm, and no bed ever is.
+        for (n in 1..FarmMap.pens.size) {
+            FarmMap.pens.take(n).forEach { (c, r) -> assertTrue("$c,$r with $n animals", FarmMap.inPaddock(c, r, n)) }
+            assertTrue(FarmMap.plots.none { (c, r) -> FarmMap.inPaddock(c, r, n) })
+        }
+        // Both grow toward the front only: each new bed or animal stands in the same row as the one before or in front of it,
+        // and the farm never gets wider.
+        assertTrue(FarmMap.plots.zipWithNext().all { (a, b) -> b.second >= a.second })
+        assertTrue(FarmMap.pens.zipWithNext().all { (a, b) -> b.second >= a.second })
+        assertEquals(FarmMap.BASE_ROWS, FarmMap.rows(FarmRules.START_PLOTS, 3))
+        assertTrue(FarmMap.rows(FarmMap.plots.size, 0) > FarmMap.BASE_ROWS)
+        assertTrue(FarmMap.rows(FarmRules.START_PLOTS, FarmMap.pens.size) > FarmMap.BASE_ROWS)
         // A tap on a bed or an animal always finds that one, never a neighbour of the other kind.
-        val grid = FarmMap.grid(800f, 1200f, FarmMap.columns(FarmMap.plots.size, FarmMap.pens.size))
+        val grid = FarmMap.board(800f, 1200f, FarmMap.plots.size, FarmMap.pens.size).grid
         FarmMap.plots.forEachIndexed { i, (c, r) -> assertEquals(true to i, FarmMap.hit(grid, grid.center(c, r), FarmMap.plots.size, FarmMap.pens.size)) }
         FarmMap.pens.forEachIndexed { i, (c, r) -> assertEquals(false to i, FarmMap.hit(grid, grid.center(c, r), FarmMap.plots.size, FarmMap.pens.size)) }
     }
@@ -518,16 +530,25 @@ class FarmTest {
 
     @Test
     fun theMillStandsInAnEmptySpotWithoutGrowingTheFarmAndItsPictureTurns() {
-        // The farm is as wide as before, whatever is built.
-        assertEquals(FarmMap.MIN_COLUMNS, FarmMap.columns(FarmRules.START_PLOTS, 0))
-        val grid = FarmMap.grid(800f, 1200f, FarmMap.columns(FarmRules.START_PLOTS, 0))
-        val bounds = FarmMap.millBounds(grid)
-        assertTrue("$bounds", bounds.left >= 0f)
-        assertTrue("$bounds", bounds.right <= 800f)
-        assertTrue("$bounds", bounds.top >= 0f)
-        // It stands clear of every bed and animal (a bed's picture is about one tile wide).
-        val cells = FarmMap.plots + FarmMap.pens
-        assertTrue(cells.all { (c, r) -> grid.center(c, r).x - grid.tileW / 2 >= bounds.right || grid.center(c, r).y - grid.tileW > bounds.bottom })
+        // The farm is as big as before, whatever is built: the mill stands off the map.
+        assertEquals(FarmMap.BASE_ROWS, FarmMap.rows(FarmRules.START_PLOTS, 0))
+        for ((w, h) in listOf(800f to 1200f, 400f to 700f)) {
+            val grid = FarmMap.grid(w, h)
+            val px = farmPixel(grid)
+            val bounds = FarmMap.millBounds(grid, FarmUpgradeValues.TIERS)
+            assertTrue("$bounds", bounds.left >= 0f && bounds.right <= w && bounds.top - px * 18 >= 0f)
+            // It stands clear of every bed with its ripe crop and every animal with its bubbles, at any farm size.
+            val big = FarmMap.board(w, h, FarmMap.plots.size, FarmMap.pens.size).grid
+            val mill = FarmMap.millBounds(big, FarmUpgradeValues.TIERS)
+            for ((c, r) in FarmMap.plots) {
+                val f = big.center(c, r)
+                assertFalse("$c,$r", mill.overlaps(Rect(f.x - px * 6, f.y - px * 20, f.x + px * 10, f.y + px * 5)))
+            }
+            for ((c, r) in FarmMap.pens) {
+                val f = big.center(c, r)
+                assertFalse("$c,$r", mill.overlaps(Rect(f.x - px * 8, f.y - px * 34, f.x + px * 8, f.y + px * 3)))
+            }
+        }
         // At least two sail frames, all the same size.
         val frames = FarmSprites.mill
         assertTrue(frames.size >= 2)
@@ -751,27 +772,36 @@ class FarmTest {
     }
 
     @Test
-    fun theLakeLiesInTheGrassBesideThePaddockAndTheFarmDoesNotGrow() {
-        for ((plots, pens) in listOf(FarmRules.START_PLOTS to 0, FarmRules.START_PLOTS to 3, FarmRules.MAX_PLOTS to FarmRules.MAX_PENS)) {
-            val columns = FarmMap.columns(plots, pens)
-            val grid = FarmMap.grid(800f, 1200f, columns)
-            val lake = FarmMap.lakeBounds(grid, columns)
-            assertTrue("$lake", lake.left >= 0f && lake.right <= 800f && lake.top >= 0f && lake.bottom <= 1200f)
-            // Beyond the paddock's right-hand fence: every point of the water's edge is past the map's last column.
-            for (k in 0 until 36) {
-                val a = k * Math.PI / 18
-                val edge = androidx.compose.ui.geometry.Offset(
-                    (lake.center.x + Math.cos(a) * lake.width / 2).toFloat(),
-                    (lake.center.y + Math.sin(a) * lake.height / 2).toFloat(),
-                )
-                val (c, _) = grid.toMap(edge)
-                assertTrue("$edge → $c of $columns", c > columns)
+    fun theLakeLiesBehindTheHouseAndTheMillBetweenTheTwoAndTheFarmDoesNotGrow() {
+        val top = FarmUpgradeValues.TIERS
+        for ((w, h) in listOf(800f to 1200f, 400f to 700f)) {
+            for ((plots, pens) in listOf(FarmRules.START_PLOTS to 0, FarmRules.START_PLOTS to 3, FarmRules.MAX_PLOTS to FarmRules.MAX_PENS, FarmMap.plots.size to FarmMap.pens.size)) {
+                val board = FarmMap.board(w, h, plots, pens)
+                val grid = board.grid
+                val where = "$plots beds, $pens animals, ${w}x$h"
+                for (t in 0..top) {
+                    val lake = FarmMap.lakeBounds(grid, t)
+                    assertTrue("$lake $where", lake.left >= 0f && lake.right <= board.width && lake.top >= 0f && lake.bottom <= board.height)
+                    // Behind both: above the feet of the house and the mill, and on the diagonal between them.
+                    val house = FarmMap.houseFoot(grid)
+                    val mill = FarmMap.millFoot(grid)
+                    assertTrue("$lake $where", lake.bottom < house.y && lake.bottom < mill.y)
+                    assertTrue("$lake $where", lake.center.x > mill.x && lake.center.x < house.x)
+                    // Off the map: every corner is behind one of its back edges.
+                    for (corner in listOf(lake.topLeft, lake.topRight, lake.bottomLeft, lake.bottomRight)) {
+                        val (c, r) = grid.toMap(corner)
+                        assertTrue("$corner → $c, $r; $where", c < 0f || r < 0f)
+                    }
+                    // Clear of the house and the mill at every level, and of every bed and animal.
+                    for (u in 0..top) {
+                        assertFalse("lake $t, house $u; $where", lake.overlaps(FarmMap.houseBounds(grid, u)))
+                        assertFalse("lake $t, mill $u; $where", lake.overlaps(FarmMap.millBounds(grid, u)))
+                    }
+                    for ((c, r) in FarmMap.plots.take(plots) + FarmMap.pens.take(pens)) {
+                        assertFalse("$c,$r", lake.contains(grid.center(c, r)))
+                    }
+                }
             }
-            // Clear of every bed and animal, and of the mill.
-            for ((c, r) in FarmMap.plots.take(plots) + FarmMap.pens.take(pens)) {
-                assertFalse("$c,$r", lake.contains(grid.center(c, r)))
-            }
-            assertFalse(lake.overlaps(FarmMap.millBounds(grid)))
         }
         // The new pictures exist and the fish have pictures.
         Fish.entries.forEach { assertNotNull(FarmSprites.products[it.item]) }
@@ -781,14 +811,15 @@ class FarmTest {
     @Test
     fun theTruckStandsOnOneTileBetweenTheHouseAndTheBarnClearOfEverythingAtAnyFarmSize() {
         for ((w, h) in listOf(800f to 1200f, 400f to 700f)) {
-            for ((plots, pens) in listOf(FarmRules.START_PLOTS to 0, FarmRules.START_PLOTS to 3, FarmRules.MAX_PLOTS to FarmRules.MAX_PENS)) {
-                val columns = FarmMap.columns(plots, pens)
-                val grid = FarmMap.grid(w, h, columns)
+            for ((plots, pens) in listOf(FarmRules.START_PLOTS to 0, FarmRules.START_PLOTS to 3, FarmRules.MAX_PLOTS to FarmRules.MAX_PENS, FarmMap.plots.size to FarmMap.pens.size)) {
+                val board = FarmMap.board(w, h, plots, pens)
+                val grid = board.grid
                 val px = farmPixel(grid)
                 val truck = FarmMap.truckBounds(grid)
                 val house = FarmMap.houseBounds(grid)
                 val barn = FarmMap.barnBounds(grid)
-                for (r in listOf(house, truck, barn)) assertTrue("$r", r.left >= 0f && r.top >= 0f && r.right <= w && r.bottom <= h)
+                // In the part of the scene shown before any scrolling (the scene opens on its back right).
+                for (r in listOf(house, truck, barn)) assertTrue("$r", r.left >= board.left && r.top >= 0f && r.right <= board.left + w && r.bottom <= h)
                 // Left to right along the lane: the house, the truck, the barn.
                 assertTrue("$house $truck $barn", house.center.x < truck.center.x && truck.center.x < barn.center.x)
                 assertFalse(house.overlaps(barn))
@@ -798,7 +829,7 @@ class FarmTest {
                 assertEquals(FarmMap.TRUCK_COL.toInt() to FarmMap.TRUCK_ROW.toInt(), tile)
                 assertTrue(tile in FarmMap.driveway)
                 // Clear of every bed with its tallest crop and sparkle, every animal with its bubble, the trees, the bushes, the mill and the lake.
-                val scenery = mutableListOf(FarmMap.millBounds(grid), FarmMap.lakeBounds(grid, columns))
+                val scenery = mutableListOf(FarmMap.millBounds(grid), FarmMap.lakeBounds(grid))
                 for ((c, r) in FarmMap.plots.take(plots)) {
                     val f = grid.center(c, r)
                     scenery += Rect(f.x - px * 6, f.y - px * 20, f.x + px * 10, f.y + px * 5)
@@ -807,17 +838,25 @@ class FarmTest {
                     val f = grid.center(c, r)
                     scenery += Rect(f.x - px * 8, f.y - px * 34, f.x + px * 8, f.y + px * 3)
                 }
-                for ((c, r) in listOf(0 to 0, 6 to 0, 0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }) {
-                    val f = grid.center(c, r)
+                for ((c, r) in FarmMap.trees) {
+                    val f = grid.toScreen(c + 0.5f, r + 0.5f)
                     scenery += Rect(f.x - px * 6, f.y - px * 12, f.x + px * 6, f.y)
                 }
-                for ((c, r) in listOf(6 to 2, 3 to 2, 8 to 2, 11 to 2).filter { it.first < columns }) {
-                    val f = grid.center(c, r)
+                for ((c, r) in FarmMap.bushes) {
+                    val f = grid.toScreen(c + 0.5f, r + 0.5f)
                     scenery += Rect(f.x - px * 4, f.y - px * 5, f.x + px * 4, f.y)
                 }
                 for (thing in scenery) assertFalse("truck $truck over $thing ($plots beds, $pens animals, ${w}x$h)", truck.overlaps(thing))
             }
         }
+        // The row along the lane is the same as before the farm grew (backlog item 29): the house, the truck on its one
+        // tile and the barn keep their places and their spacing.
+        assertEquals(1.2f, FarmMap.HOUSE_COL, 0f)
+        assertEquals(-0.3f, FarmMap.HOUSE_ROW, 0f)
+        assertEquals(3f, FarmMap.TRUCK_COL, 0f)
+        assertEquals(0f, FarmMap.TRUCK_ROW, 0f)
+        assertEquals(4.6f, FarmMap.BARN_COL, 0f)
+        assertEquals(-0.6f, FarmMap.BARN_ROW, 0f)
         // The truck is drawn for one tile, and the touch target grows a small picture to the minimum.
         assertTrue(FarmSprites.truck.width <= 14)
         val small = Rect(0f, 0f, 30f, 20f)

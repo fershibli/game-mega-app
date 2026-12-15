@@ -23,12 +23,15 @@ import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /*
- * The farm as one isometric pixel-art scene: a lane at the back with the house, the barn and
- * trees; the field of beds on the left and the fenced paddock with the animals on the right.
+ * The farm as one isometric pixel-art scene: a lane at the back with the house, the truck, the
+ * barn and trees, the mill and the lake in the meadow behind; in front of the lane the fenced
+ * paddock with the animals on the left and the field of beds on the right, side by side, both
+ * growing toward the front.
  * Every bed and animal has a fixed cell on the map, so taps and screen readers find them.
  */
 
@@ -39,35 +42,68 @@ import kotlin.math.sin
 /** Layout of the farm in map cells (col runs down to the right, row down to the left). */
 object FarmMap {
     /**
-     * Rows of the map: the lane and buildings at the back, the field, a strip of grass, then the
-     * paddock in front. The grass keeps the animals (and their bubbles) clear of the beds.
+     * Columns of the map: the paddock on the left (its fence from column 0 to [PADDOCK_RIGHT]), a
+     * strip of grass, and the field of beds on the right. The farm never grows sideways: the field
+     * and the paddock grow down, row after row (see [rows]).
      */
-    const val ROWS = 11
+    const val COLUMNS = 13
+
+    /**
+     * Rows of the small farm (6 beds, up to 3 animals): the lane at the back, the field and the
+     * paddock side by side in front of it. The scene is fitted to this farm; a bigger farm has more
+     * rows and scrolls (see [board]).
+     */
+    const val BASE_ROWS = 8
+
+    /** Columns of the beds: three per row, on every other cell, past the strip of grass. */
+    private val bedColumns = listOf(8, 10, 12)
 
     /**
      * Cells of the beds, in the order they are bought: the first six make a 3 × 2 field, and the
-     * next ones stretch it to the right (the last six only with the field upgrades). Each bed keeps
-     * its cell forever.
+     * next ones add rows of three in front (the last six only with the field upgrades). Each bed
+     * keeps its cell forever.
      */
-    val plots: List<Pair<Int, Int>> = listOf(
-        0 to 3, 2 to 3, 4 to 3, 0 to 5, 2 to 5, 4 to 5,
-        6 to 3, 6 to 5, 8 to 3, 8 to 5, 10 to 3, 10 to 5,
-        12 to 3, 12 to 5, 14 to 3, 14 to 5, 16 to 3, 16 to 5,
-    )
+    val plots: List<Pair<Int, Int>> = listOf(3, 5, 7, 9, 11, 13).flatMap { r -> bedColumns.map { it to r } }
 
-    /** Cells of the animals, in a row inside the paddock in front of the field (the last three only with the paddock upgrades). */
-    val pens: List<Pair<Int, Int>> = listOf(0 to 9, 2 to 9, 4 to 9, 6 to 9, 8 to 9, 10 to 9, 12 to 9, 14 to 9, 16 to 9)
+    /** Columns of the animals: three per row inside the paddock. */
+    private val penColumns = listOf(0, 2, 4)
 
-    /** The paddock (fenced) covers these rows. */
-    val paddockRows = 8..10
+    /** Row of the first row of animals, and how far behind each other the rows stand. */
+    private const val FIRST_PEN_ROW = 6
+    private const val PEN_ROW_STEP = 5
 
     /**
-     * Where the mill stands: in the meadow at the back left of the farm, beside the field and away
-     * from the house, the barn and the beds, so nothing covers it and the farm does not grow. The
-     * cell lies off the map (on the meadow behind it), which is why it is a fraction.
+     * Cells of the animals, three per row in the paddock (the last three only with the paddock
+     * upgrades). The rows stand far apart, so the bubble over an animal never covers the one behind.
      */
-    const val MILL_COL = -3.5f
-    const val MILL_ROW = 2.9f
+    val pens: List<Pair<Int, Int>> = (0 until 3).flatMap { k -> penColumns.map { it to FIRST_PEN_ROW + k * PEN_ROW_STEP } }
+
+    /** The paddock's fence: from column 0 to this column, and from this row back to front. */
+    const val PADDOCK_RIGHT = 5
+    const val PADDOCK_TOP = 5
+
+    /** The rows inside the paddock for [pens] animals: it grows by a row of animals at a time. */
+    fun paddockRows(pens: Int): IntRange {
+        val lastRow = this.pens[(maxOf(1, pens).coerceAtMost(this.pens.size)) - 1].second
+        return PADDOCK_TOP..lastRow + 1
+    }
+
+    /** Whether the cell is inside the paddock of a farm with [pens] animals. */
+    fun inPaddock(c: Int, r: Int, pens: Int) = c < PADDOCK_RIGHT && r in paddockRows(pens)
+
+    /** Rows of the map for [plots] beds and [pens] animals: at least [BASE_ROWS], and more as the field or the paddock grows. */
+    fun rows(plots: Int, pens: Int): Int {
+        val lastBed = this.plots.take(plots).maxOfOrNull { it.second } ?: 0
+        return maxOf(BASE_ROWS, lastBed + 2, paddockRows(pens).last + 1)
+    }
+
+    /**
+     * Where the mill stands: in the meadow at the back left, to the left of the lake and the house,
+     * clear of the paddock below it (and of the bubbles over its animals), so nothing covers it and
+     * the farm does not grow. The cell lies off the map, which is why it is a fraction.
+     */
+    const val MILL_COL = -5.3f
+    const val MILL_ROW = 1f
 
     /** Foot of the mill (the middle of its base) on the screen. */
     fun millFoot(grid: IsoGrid): Offset = grid.toScreen(MILL_COL + 0.5f, MILL_ROW + 0.5f)
@@ -82,28 +118,28 @@ object FarmMap {
     }
 
     /**
-     * Where the lake lies: in the corner of grass to the right of the paddock, beyond the farm's
-     * last column (so it follows the farm as it grows) and clear of the fence. Like the mill, it
-     * is off the map, on the meadow around it, so the farm does not grow.
+     * Where the lake lies: behind the house and the mill, on the diagonal between the two, in the
+     * meadow at the back (above the roof of the biggest house and to the right of the mill). Like
+     * the mill, it is off the map, so the farm does not grow.
      */
-    const val LAKE_BEYOND = 2.1f
-    const val LAKE_ROW = 6.5f
+    const val LAKE_COL = -5.3f
+    const val LAKE_ROW = -3.4f
 
-    /** Middle of the lake on the screen, for a farm of [columns] columns. */
-    fun lakeCenter(grid: IsoGrid, columns: Int): Offset = grid.toScreen(columns + LAKE_BEYOND, LAKE_ROW)
+    /** Middle of the first lake (the oval) on the screen. */
+    fun lakeCenter(grid: IsoGrid): Offset = grid.toScreen(LAKE_COL, LAKE_ROW)
 
     /**
      * The lake's picture at level [tier] on the screen: where a tap counts as a tap on the lake.
      * Every level keeps the left and top of the first oval (centered on [lakeCenter]) and grows
-     * to the right and down, where the scene has room.
+     * to the right and down, where the meadow has room.
      */
-    fun lakeBounds(grid: IsoGrid, columns: Int, tier: Int = 0): Rect {
+    fun lakeBounds(grid: IsoGrid, tier: Int = 0): Rect {
         val px = farmPixel(grid)
         val first = FarmSprites.pond
         val art = FarmBuildingArt.lakes[FarmLook.clamp(tier)].pond
-        val c = lakeCenter(grid, columns)
-        val left = c.x - first.width * px / 2
-        val top = c.y - first.height * px / 2
+        val c = lakeCenter(grid)
+        val left = floor(c.x - first.width * px / 2)
+        val top = floor(c.y - first.height * px / 2)
         return Rect(left, top, left + art.width * px, top + art.height * px)
     }
 
@@ -149,6 +185,15 @@ object FarmMap {
     fun truckBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.trucks[FarmLook.clamp(tier)], truckFoot(grid), farmPixel(grid))
 
     /**
+     * Where the trees stand (the feet of their trunks, in map cells): one at the left of the house,
+     * and a few behind the lane past the barn, all clear of the beds, the animals and the buildings.
+     */
+    val trees: List<Pair<Float, Float>> = listOf(-0.5f to 0.5f, 7f to -2f, 9f to -2f, 12f to 0f)
+
+    /** Where the bushes stand: on the strip of grass between the lane and the field. */
+    val bushes: List<Pair<Float, Float>> = listOf(3f to 2f, 5f to 2f)
+
+    /**
      * [picture] grown around its middle to at least [minSize] in each direction: the touch target
      * of a building, which must be easy to hit even when its picture is small.
      */
@@ -161,27 +206,46 @@ object FarmMap {
     /** The lane at the back of the farm. */
     fun isLane(c: Int, r: Int) = r == 1
 
-    /** The fewest columns of the map: the beds of the first field need seven. */
-    const val MIN_COLUMNS = 7
+    /**
+     * Tile heights of meadow kept behind the map's back corner, up to the horizon: room for the
+     * lake, the mill and the bubbles over them.
+     */
+    const val BACK_TILES = 9f
 
-    /** Columns shown for a farm with [plots] beds and [pens] animals: the farm grows to the right. */
-    fun columns(plots: Int, pens: Int): Int {
-        val used = (this.plots.take(plots) + this.pens.take(pens)).maxOfOrNull { it.first } ?: 0
-        return maxOf(MIN_COLUMNS, used + 2)
-    }
+    /** Tile heights of sky kept above the horizon, for the sun and the clouds. */
+    const val SKY_TILES = 2.5f
 
-    /** Fraction of the drawing kept above the map for the buildings, the sky and its clouds. */
-    const val TOP_ROOM = 0.18f
+    /** Tile heights of grass kept under the map's front corner. */
+    private const val FRONT_TILES = 0.6f
+
+    /** A little room at the sides, in half tiles, so the mill and the last bed never touch the edge. */
+    private const val SIDE_ROOM = 0.4f
 
     /**
-     * The grid for a farm of [columns] columns, as large as fits, standing near the bottom of the
-     * drawing so the sky stays above it.
+     * The grid that shows a farm of [rows] rows whole in [width] × [height], as large as fits, with
+     * the map standing near the bottom of the drawing so the meadow and the sky stay above it.
      */
-    fun grid(width: Float, height: Float, columns: Int): IsoGrid {
-        val base = IsoGrid.fitting(columns, ROWS, width, height * (1 - TOP_ROOM))
-        val mapHeight = (columns + ROWS) * base.tileH / 2
-        val top = height - mapHeight - base.tileH * 0.6f
-        return IsoGrid(base.tileW, base.tileH, Offset(base.origin.x, top))
+    fun grid(width: Float, height: Float, rows: Int = BASE_ROWS): IsoGrid {
+        val span = COLUMNS + rows + SIDE_ROOM * 2
+        val tall = (COLUMNS + rows) / 2f + BACK_TILES + SKY_TILES + FRONT_TILES
+        val tileW = max(2f, floor(min(width / span * 2, height / tall * 2)))
+        val tileH = tileW / 2
+        val left = (width - span * tileW / 2) / 2 + SIDE_ROOM * tileW / 2
+        val top = height - (COLUMNS + rows) * tileH / 2 - tileH * FRONT_TILES
+        return IsoGrid(tileW, tileH, Offset(left + rows * tileW / 2, top))
+    }
+
+    /**
+     * The scene of a farm with [plots] beds and [pens] animals on a viewport of [width] × [height]:
+     * its tiles are those of the small farm ([BASE_ROWS] rows), so a bigger farm never shrinks; it
+     * grows past the viewport to the left and down instead, and the scene scrolls.
+     */
+    fun board(width: Float, height: Float, plots: Int, pens: Int): FarmBoard {
+        val base = grid(width, height)
+        val extra = rows(plots, pens) - BASE_ROWS
+        val left = extra * base.tileW / 2
+        val down = extra * base.tileH / 2
+        return FarmBoard(IsoGrid(base.tileW, base.tileH, base.origin + Offset(left, 0f)), width + left, height + down, left)
     }
 
     /**
@@ -207,6 +271,13 @@ object FarmMap {
         return best
     }
 }
+
+/**
+ * The farm's scene on a viewport: the [grid] it is drawn on, its size ([width] × [height], at least
+ * the viewport's) and how far its left edge lies past the viewport's ([left]): a bigger farm grows to
+ * the left and down, and the scene opens on its back right, where the house and the first beds are.
+ */
+class FarmBoard(val grid: IsoGrid, val width: Float, val height: Float, val left: Float)
 
 // ---------------------------------------------------------------------------------------------
 // The pictures.
@@ -1151,14 +1222,14 @@ val MILL_FRAMES: Int get() = FarmSprites.mill.size
 fun DrawScope.drawFarmScene(
     scene: FarmScene,
     p: Palette,
-    grid: IsoGrid = FarmMap.grid(size.width, size.height, FarmMap.columns(scene.world.plots.size, scene.world.pens.size)),
+    grid: IsoGrid = FarmMap.grid(size.width, size.height, FarmMap.rows(scene.world.plots.size, scene.world.pens.size)),
 ) {
     val c = PixelColors.of(p)
     val px = farmPixel(grid)
     drawRect(c.sky, Offset.Zero, Size(size.width, size.height))
     // The sky, then a meadow stretching to the horizon behind the farm.
     val skyPx = max(2f, floor(size.width / 110f))
-    val horizon = max(size.height * 0.2f, grid.origin.y - grid.tileH * 4)
+    val horizon = max(size.height * 0.05f, grid.origin.y - grid.tileH * FarmMap.BACK_TILES)
     if (p.isDark) {
         stand(FarmSprites.moon, Offset(size.width * 0.84f, horizon * 0.55f), skyPx)
         for ((x, y) in listOf(0.12f to 0.2f, 0.3f to 0.45f, 0.5f to 0.15f, 0.65f to 0.55f, 0.92f to 0.25f)) {
@@ -1188,10 +1259,11 @@ fun DrawScope.drawFarmScene(
     val plotCells = FarmMap.plots.take(w.plots.size).toSet()
     val edge = if (p.strongOutlines) c.outline else null
     // The ground.
-    val columns = FarmMap.columns(w.plots.size, w.pens.size)
-    for (r in 0 until FarmMap.ROWS) for (col in 0 until columns) {
+    val columns = FarmMap.COLUMNS
+    val rows = FarmMap.rows(w.plots.size, w.pens.size)
+    for (r in 0 until rows) for (col in 0 until columns) {
         val cell = col to r
-        val inPaddock = r in FarmMap.paddockRows
+        val inPaddock = FarmMap.inPaddock(col, r, w.pens.size)
         val color = when {
             cell in plotCells -> {
                 val plot = w.plots[FarmMap.plots.indexOf(cell)]
@@ -1229,9 +1301,9 @@ fun DrawScope.drawFarmScene(
     // The paddock fence along its four sides.
     val fence = c.woodDark
     val fc0 = 0f
-    val fc1 = columns.toFloat()
-    val fr0 = FarmMap.paddockRows.first.toFloat()
-    val fr1 = FarmMap.paddockRows.last + 1f
+    val fc1 = FarmMap.PADDOCK_RIGHT.toFloat()
+    val fr0 = FarmMap.paddockRows(w.pens.size).first.toFloat()
+    val fr1 = FarmMap.paddockRows(w.pens.size).last + 1f
     val stroke = max(2f, px)
     for ((a, b) in listOf(fc0 to fr0 to (fc1 to fr0), fc1 to fr0 to (fc1 to fr1), fc0 to fr1 to (fc1 to fr1), fc0 to fr0 to (fc0 to fr1))) {
         val s = grid.toScreen(a.first, a.second)
@@ -1252,13 +1324,11 @@ fun DrawScope.drawFarmScene(
     things += Thing(1f) { stand(FarmBuildingArt.houses[houseTier].sharp(p), FarmMap.houseFoot(grid), px) }
     things += Thing(4f) { stand(FarmBuildingArt.barns[barnTier].sharp(p), FarmMap.barnFoot(grid), px) }
     things += Thing(FarmMap.TRUCK_COL + FarmMap.TRUCK_ROW + 0.1f) { stand(FarmBuildingArt.trucks[truckTier].sharp(p), FarmMap.truckFoot(grid), px) }
-    val trees = listOf(0 to 0, 6 to 0, 0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }
-    for ((tc, tr) in trees) things += Thing(tc + tr + 0.1f) { stand(FarmSprites.tree.forPalette(p), foot(tc.toFloat(), tr.toFloat()), px) }
-    val bushes = listOf(6 to 2, 3 to 2, 8 to 2, 11 to 2).filter { it.first < columns }
-    for ((bc, br) in bushes) things += Thing(bc + br + 0.1f) { stand(FarmSprites.bush.forPalette(p), foot(bc.toFloat(), br.toFloat()), px) }
+    for ((tc, tr) in FarmMap.trees) things += Thing(tc + tr + 0.1f) { stand(FarmSprites.tree.forPalette(p), foot(tc, tr), px) }
+    for ((bc, br) in FarmMap.bushes) things += Thing(bc + br + 0.1f) { stand(FarmSprites.bush.forPalette(p), foot(bc, br), px) }
 
     if (w.mill != null) things += Thing(FarmMap.MILL_COL + FarmMap.MILL_ROW + 0.2f) { drawMill(scene, p, grid, px, c.outline, c.sun, FarmLook.clamp(FarmLook.mill(w))) }
-    if (w.lake != null) things += Thing(columns + FarmMap.LAKE_BEYOND + FarmMap.LAKE_ROW) { drawLake(scene, p, grid, px, columns, c.outline, FarmLook.clamp(FarmLook.lake(w))) }
+    if (w.lake != null) things += Thing(FarmMap.LAKE_COL + FarmMap.LAKE_ROW) { drawLake(scene, p, grid, px, c.outline, FarmLook.clamp(FarmLook.lake(w))) }
 
     w.plots.forEachIndexed { i, plot ->
         val (col, r) = FarmMap.plots.getOrNull(i) ?: return@forEachIndexed
@@ -1376,11 +1446,11 @@ private val GLINTS = listOf(11 to 5, 21 to 8, 14 to 11)
  * The lake at its place: the water with reeds, glints that come and go, now and then a fish
  * passing under the surface, the net once placed, and a bubble with a fish when the net has some.
  */
-private fun DrawScope.drawLake(scene: FarmScene, p: Palette, grid: IsoGrid, px: Float, columns: Int, outline: Color, tier: Int) {
+private fun DrawScope.drawLake(scene: FarmScene, p: Palette, grid: IsoGrid, px: Float, outline: Color, tier: Int) {
     val w = scene.world
     val look = FarmBuildingArt.lakes[tier]
     val pond = look.pond
-    val center = FarmMap.lakeCenter(grid, columns)
+    val center = FarmMap.lakeCenter(grid)
     // Every level starts at the left and top of the first oval and grows to the right and down.
     val left = floor(center.x - FarmSprites.pond.width * px / 2)
     val top = floor(center.y - FarmSprites.pond.height * px / 2)

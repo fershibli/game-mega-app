@@ -1268,16 +1268,44 @@ class ScreenshotTest {
         save("game_farm_mill_upgrade_pt")
     }
 
-    /** A farm with every upgrade: eighteen beds, nine animals, the mill grinding four at once and fish in the net. */
-    @Test fun farmUpgradedPt() {
+    /**
+     * A farm with every upgrade: eighteen beds, nine animals, the mill grinding four at once and fish in the net. It is
+     * larger than the screen (backlog item 29): it opens on its back right, and [scrolled] shows its front left, with
+     * the button that brings it back.
+     */
+    private fun upgradedShot(name: String, settings: Settings, scrolled: Boolean = false) {
         seedUpgradedFarm(
             coins = 4_850, full = true,
             upgrades = io.github.fershibli.megagames.games.farm.FarmUpgrades(mill = 4, soil = 4, beds = 3, pasture = 3, pens = 3, baitSpeed = 25, baitTin = 25, lines = 3, netSpeed = 3, netSize = 1),
         )
-        farmOnClock(Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+        farmOnClock(settings)
         rule.onNodeWithTag("farm-plot-17").assertExists()
         rule.onNodeWithTag("farm-pen-8").assertExists()
-        save("game_farm_upgraded_pt")
+        if (scrolled) {
+            rule.onNodeWithTag("farm-scene").performTouchInput {
+                val from = androidx.compose.ui.geometry.Offset(300f, 500f)
+                down(from)
+                repeat(10) { moveTo(from + androidx.compose.ui.geometry.Offset(500f, -400f) * ((it + 1) / 10f)) }
+                up()
+            }
+            rule.waitForIdle()
+            rule.onNodeWithTag("zoom-home").assertExists()
+        }
+        save(name)
+    }
+    @Test fun farmUpgradedPt() = upgradedShot("game_farm_upgraded_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun farmUpgradedDarkPt() = upgradedShot("game_farm_upgraded_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    @Test fun farmScrolledPt() = upgradedShot("game_farm_scrolled_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), scrolled = true)
+    @Test fun farmScrolledAr() = upgradedShot("game_farm_scrolled_ar", Settings(language = io.github.fershibli.megagames.core.AppLanguage.ARABIC), scrolled = true)
+    @Test fun farmUpgradedAr() = upgradedShot("game_farm_upgraded_ar", Settings(language = io.github.fershibli.megagames.core.AppLanguage.ARABIC))
+    /** The small farm (six beds, three animals) with the mill and the lake behind the house: it fits the screen without scrolling. */
+    @Test fun farmSmallPt() {
+        seedFarm(stars = 16, mill = workingMill(), lake = lakeWithNet())
+        gameShot("game_farm_small_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    }
+    @Test fun farmSmallDarkPt() {
+        seedFarm(stars = 16, mill = workingMill(), lake = lakeWithNet())
+        gameShot("game_farm_small_dark_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
     }
 
     /** Several rods: each scene is its own button; the second rod waits for a bite. Two side by side, three as one on top and two below, four in a 2 × 2 grid. */
