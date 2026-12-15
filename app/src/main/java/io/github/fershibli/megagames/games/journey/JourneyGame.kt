@@ -465,7 +465,7 @@ private fun BattleScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorl
                     Modifier.offset(x, if (boss) maxHeight * 0.08f else y).size(boxW, boxH).tutorialSpot("fighter:${f.id}"),
                 ) {
                     if (tappable) {
-                        play(target!!.action.copy(target = i))
+                        play(target.action.copy(target = i))
                         guide?.completed()
                     }
                 }

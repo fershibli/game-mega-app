@@ -62,7 +62,7 @@ object BiscaAi {
         s.trick.forEach { seen += it.card }
         val trumpCard = s.trumpCard
         val trumpInStock = trumpCard != null && s.stock.isNotEmpty() && s.stock.last() == trumpCard
-        if (trumpInStock) seen += trumpCard!!
+        if (trumpInStock) seen += trumpCard
         val unseen = AceTen.CARDS.filter { it !in seen }
         val stockHidden = s.stock.size - if (trumpInStock) 1 else 0
         // One more "seat" for the hidden part of the stock, which may hold any suit.
@@ -70,7 +70,7 @@ object BiscaAi {
         val voids = voids(s) + listOf(emptySet())
         val dealt = Tricks.imagine(unseen, sizes, voids, random)
         val hands = List(s.seats) { i -> if (i == seat) s.hands[i] else dealt[i] }
-        val stock = if (trumpInStock) dealt[s.seats] + trumpCard!! else dealt[s.seats]
+        val stock = if (trumpInStock) dealt[s.seats] + trumpCard else dealt[s.seats]
         return s.copy(hands = hands, stock = stock)
     }
 

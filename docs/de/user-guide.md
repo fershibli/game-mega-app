@@ -13,10 +13,11 @@ Diese Anleitung ist für alle, die spielen, und für die Angehörigen, die ihnen
 5. [Zoom](#zoom)
 6. [Einstellungen](#einstellungen)
 7. [Barrierefreiheit](#barrierefreiheit)
-8. [Die Spiele](#die-spiele)
+8. [Alle Spiele](#alle-spiele)
+9. [Die Spiele](#die-spiele)
    - [Sudoku](#sudoku) · [Solitär](#solitär) · [Buraco](#buraco) · [Backgammon](#backgammon) · [Mahjong](#mahjong)
    - [Reversi](#reversi) · [Kreuzworträtsel](#kreuzworträtsel) · [Rohre](#rohre) · [Farben verbinden](#farben-verbinden) · [Punkte](#punkte)
-9. [Häufige Fragen](#häufige-fragen)
+10. [Häufige Fragen](#häufige-fragen)
 
 ---
 
@@ -57,6 +58,8 @@ Die **Zurück**-Taste bzw. -Geste des Telefons öffnet (oder schließt) während
 ## Zusammen an einem Telefon spielen
 
 Manche Spiele können Menschen, die zusammensitzen, abwechselnd am selben Telefon spielen: Wähle auf dem Bildschirm **Wie möchtest du spielen?** **Abwechselnd an diesem Telefon**. Niemand spielt gegen den Computer. Zwischen den Zügen zeigt der Bildschirm, wer dran ist; das Brett dreht sich nie. **Rückgängig** nimmt einen Zug zurück. Spiele: Reversi, Dame, Schach, Backgammon, Chinesisches Schach, Koreanisches Schach, Shogi, Go, Gomoku, Vier in einer Reihe, Mühle, Mancala, Ludo. Beim Backgammon würfelt jeder selbst; Ludo ist für 2 bis 4 Personen und fragt vorher **Wie viele am Tisch?**
+
+Auch Kartenspiele lassen sich so spielen: Buraco, Cacheta, Truco, Sueca, Bisca, Herzen und Escova, außerdem Lebensweg und Schiffe versenken. Dabei verdeckt der Bildschirm zwischen den Zügen die Karten oder Schiffe jedes Spielers, bis die nächste Person auf die Schaltfläche tippt.
 
 ## Automatisches Speichern und „Weiterspielen?“
 
@@ -119,6 +122,16 @@ Mit Blick auf ältere Menschen gestaltet:
 - **Ruhig** — keine Töne, kein Blinken, keine Werbung, keine Pop-ups.
 
 ---
+
+## Alle Spiele
+
+Es gibt 57 Spiele, in denselben Gruppen wie auf dem Startbildschirm. Jeder Name öffnet die Seite „So wird gespielt“ des Spiels, dieselbe, die auch die App zeigt.
+
+- **Karten (11):** [Solitär](games/solitaire.md) · [Buraco](games/buraco.md) · [Cacheta](games/cacheta.md) · [Truco](games/truco.md) · [Spider](games/spider.md) · [Freie Zellen](games/freecell.md) · [Pyramide](games/pyramid.md) · [Sueca](games/sueca.md) · [Bisca](games/bisca.md) · [Herzen](games/hearts.md) · [Escova](games/escova.md)
+- **Brettspiele (14):** [Backgammon](games/backgammon.md) · [Reversi](games/reversi.md) · [Dame](games/checkers.md) · [Schach](games/chess.md) · [Chinesisches Schach](games/xiangqi.md) · [Koreanisches Schach](games/janggi.md) · [Shogi](games/shogi.md) · [Go](games/go.md) · [Gomoku](games/gomoku.md) · [Vier in einer Reihe](games/fourinrow.md) · [Ludo](games/ludo.md) · [Mühle](games/morris.md) · [Mancala](games/mancala.md) · [Schiffe versenken](games/battleship.md)
+- **Rätsel (26):** [Sudoku](games/sudoku.md) · [Mahjong](games/mahjong.md) · [Kreuzworträtsel](games/crossword.md) · [Rohre](games/pipes.md) · [Farben verbinden](games/connect.md) · [Punkte](games/dots.md) · [Zauberwürfel](games/cube.md) · [Blockpuzzle](games/blocks.md) · [Farbtropfen](games/pairs.md) · [Brett-Solitär](games/pegs.md) · [Paare finden](games/memory.md) · [Folge den Farben](games/sequence.md) · [Nonogramm](games/nonogram.md) · [Kakuro](games/kakuro.md) · [Summen-Sudoku](games/killer.md) · [Wortsuche](games/wordsearch.md) · [Anagramme](games/anagram.md) · [Wort des Tages](games/dayword.md) · [Errate das Wort](games/guessword.md) · [Kryptogramm](games/cryptogram.md) · [Labyrinth](games/maze.md) · [Lichter löschen](games/lights.md) · [Kistenschieber](games/boxes.md) · [Zahlen vereinen](games/merge.md) · [Tangram](games/tangram.md) · [Parkplatz](games/parking.md)
+- **Ruhige Action (2):** [Schlange](games/snake.md) · [Flipper](games/pinball.md)
+- **Zeitvertreib (4):** [Tierfreund](games/pet.md) · [Bauernhof](games/farm.md) · [Lebensweg](games/trail.md) · [Reise](games/journey.md)
 
 ## Die Spiele
 
@@ -279,8 +292,8 @@ Wische über **benachbarte Punkte derselben Farbe** (nach oben, unten, links, re
 
 **Die Schrift ist zu klein / zu groß.** Einstellungen → Größe → Textgröße. Die Schriftgröße, die im Telefon eingestellt ist, wird ebenfalls berücksichtigt.
 
-**Kann ich zwei Spiele gleichzeitig spielen?** Es wird nur ein Spiel gespeichert. Ein neues Spiel ersetzt das gespeicherte.
+**Kann ich zwei Spiele gleichzeitig spielen?** Ja. Jedes Spiel behält seine eigene laufende Partie, du kannst also ein Sudoku mittendrin liegen lassen, Solitär spielen und zum Sudoku zurückkehren. Nur eine neue Partie desselben Spiels ersetzt die gespeicherte.
 
-**Schummelt der Computer?** Nein. Der Computer sieht nur, was auch ein Mensch sehen würde (seine eigene Hand, den Tisch, den Ablagestapel), und benutzt dieselben Würfel und dasselbe Mischen. Sein Code ist offen: siehe [technical.md](../en/technical.md#computer-opponents) (auf Englisch).
+**Schummelt der Computer?** Nein. Der Computer sieht nur, was auch ein Mensch sehen würde (seine eigene Hand, den Tisch, den Ablagestapel), und benutzt dieselben Würfel und dasselbe Mischen. Sein Code ist offen: siehe [technical.md](technical.md#computergegner).
 
 **Ich habe ein Problem gefunden oder eine Idee.** Bitte melde es hier: https://github.com/fershibli/game-mega-app/issues

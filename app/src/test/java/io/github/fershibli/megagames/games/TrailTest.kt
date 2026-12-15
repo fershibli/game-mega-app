@@ -86,7 +86,7 @@ class TrailTest {
         val decided = Trail.decide(at, false)
         assertEquals(false, decided.pending!!.stays)
         assertEquals(at.positions, decided.positions)
-        assertEquals(4 + Trail.GO_SQUARES, Trail.choose(decided, decided.pending!!.stays!!).positions[0])
+        assertEquals(4 + Trail.GO_SQUARES, Trail.choose(decided, decided.pending.stays!!).positions[0])
         // Only a crossroads takes an answer.
         val story = Trail.roll(Trail.newGame(2), 2, random)
         assertEquals(story, Trail.decide(story, true))

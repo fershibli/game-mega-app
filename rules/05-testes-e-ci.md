@@ -20,7 +20,7 @@ Todas as regras abaixo vieram de testes que passavam sozinhos e falhavam na suí
 - **`LoadGame` cria o jogo fora da thread principal e `waitForIdle()` não espera por isso.** Antes do primeiro toque ou da primeira verificação, use `rule.waitUntil(10_000) { rule.onAllNodes(hasText("...")).fetchSemanticsNodes().isNotEmpty() }`, ou espere pela `testTag` do tabuleiro.
 - **Para ler o salvamento, use a mesma instância de `SaveStore` que o jogo** e chame `store.flush()` antes de `load()`. Cada instância tem a sua thread de escrita.
 - **Fim de jogo com pausa:** avance o relógio (`rule.mainClock.advanceTimeBy(...)`) antes de esperar o resultado.
-- **Testes novos usam `androidx.compose.ui.test.junit4.v2.createComposeRule`.** Na regra antiga (v1), a atualização que vem depois de `withContext(Dispatchers.Default)` pode rodar em outra thread durante o desenho da tela, e o Compose para o teste com "performMeasureAndLayout called during measure layout". Migre as classes antigas aos poucos (backlog, item 16).
+- **Todo teste de tela usa `androidx.compose.ui.test.junit4.v2.createComposeRule`; não volte para a v1.** Na v1 (obsoleta), a atualização que vem depois de `withContext(Dispatchers.Default)` pode rodar em outra thread durante o desenho da tela, e o Compose para o teste com "performMeasureAndLayout called during measure layout". A v2 enfileira as corrotinas dos efeitos num `StandardTestDispatcher` em vez de rodá-las na hora: depois de um toque, espere (`waitForIdle()`, `waitUntil` ou uma verificação de nó) antes de ler um estado que uma corrotina muda.
 - **Relógio do app nos testes:** injete o relógio (`LocalFarmClock`) em vez de usar a hora real.
 - **Repita um teste novo de tela 3 vezes seguidas** antes do push.
 
