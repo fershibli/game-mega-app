@@ -49,4 +49,27 @@
     <string name="tutorial_buraco_unneeded">Per finire il turno, scegli una carta che non ti serve: il 3♠.</string>
     <string name="tutorial_buraco_discard">Tocca Scarta. Poi tocca al computer.</string>
     <string name="tutorial_buraco_end">Quando finisci le carte in mano, prendi il pozzetto e continui. Buona partita!</string>
+    <string name="tutorial_checkers_goal">Lo scopo: catturare tutti i pezzi del computer, o lasciarlo senza mosse.</string>
+    <string name="tutorial_checkers_move">Le pedine avanzano di una casa alla volta, in diagonale, sulle case scure.</string>
+    <string name="tutorial_checkers_choose">Tocca una delle tue pedine per sceglierla.</string>
+    <string name="tutorial_checkers_go">Poi tocca la casa dove va. Dopo gioca il computer.</string>
+    <string name="tutorial_checkers_capture">Quando puoi saltare un pezzo del computer, la presa è obbligatoria.</string>
+    <string name="tutorial_checkers_your_piece">Tocca a te: tocca la tua pedina.</string>
+    <string name="tutorial_checkers_jump">Ora tocca la casa vuota subito dopo il pezzo del computer. Quel pezzo è catturato.</string>
+    <string name="tutorial_checkers_far">La pedina che arriva dall’altra parte della scacchiera diventa dama.</string>
+    <string name="tutorial_checkers_king_piece">Tocca a te: tocca questa pedina.</string>
+    <string name="tutorial_checkers_crown">Ora tocca l’ultima fila. La pedina riceve una corona: è una dama.</string>
+    <string name="tutorial_checkers_king">La dama va avanti e indietro. Nella dama brasiliana va lontano quanto vuole in diagonale.</string>
+    <string name="tutorial_checkers_end">Tutto qui! Suggerimento mostra una buona mossa, e Annulla mossa toglie la tua. Buona partita!</string>
+    <string name="tutorial_crossword_goal">Lo scopo: trovare le parole dalle definizioni e scrivere una lettera in ogni casella.</string>
+    <string name="tutorial_crossword_clue">Qui c’è la definizione della parola scelta, con il numero di lettere.</string>
+    <string name="tutorial_crossword_letter">Tocca una lettera qui sotto per scriverla nella casella scelta.</string>
+    <string name="tutorial_crossword_your_letter">Tocca a te: tocca la lettera successiva. Il cerchio mostra quale.</string>
+    <string name="tutorial_crossword_hint">Non sei sicuro? Tocca Suggerimento: il gioco scrive la lettera giusta.</string>
+    <string name="tutorial_crossword_next">La parola è finita. Tocca la freccia per passare alla parola successiva.</string>
+    <string name="tutorial_crossword_right">Quando una parola è giusta, le sue caselle cambiano colore.</string>
+    <string name="tutorial_crossword_cross">Le parole si incrociano: questa casella è di tutte e due, perciò la lettera c’è già.</string>
+    <string name="tutorial_crossword_down_letter">Questa parola va verso il basso. Tocca la lettera con il cerchio.</string>
+    <string name="tutorial_crossword_last_letter">E ora l’ultima lettera.</string>
+    <string name="tutorial_crossword_end">Tutto qui! Quando tutte le parole sono giuste, il cruciverba è finito. Buona partita!</string>
 </resources>

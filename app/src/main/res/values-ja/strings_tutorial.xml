@@ -49,4 +49,27 @@
     <string name="tutorial_buraco_unneeded">番を終えるには、いらないカードを選びます：3♠。</string>
     <string name="tutorial_buraco_discard">「捨てる」をタップ。次はコンピューターの番です。</string>
     <string name="tutorial_buraco_end">手札がなくなったら、予備の手札を取って続けます。楽しんでください！</string>
+    <string name="tutorial_checkers_goal">目標：コンピューターの駒をすべて取るか、動けなくすることです。</string>
+    <string name="tutorial_checkers_move">駒は黒いマスを斜めに、1マスずつ前へ進みます。</string>
+    <string name="tutorial_checkers_choose">自分の駒をタップして選びます。</string>
+    <string name="tutorial_checkers_go">次に、進むマスをタップします。そのあとコンピューターの番です。</string>
+    <string name="tutorial_checkers_capture">コンピューターの駒を飛び越えられるときは、必ず取ります。</string>
+    <string name="tutorial_checkers_your_piece">あなたの番です。自分の駒をタップしてください。</string>
+    <string name="tutorial_checkers_jump">コンピューターの駒のすぐ後ろの空いたマスをタップします。その駒を取れます。</string>
+    <string name="tutorial_checkers_far">盤の反対側の端まで進んだ駒はキングになります。</string>
+    <string name="tutorial_checkers_king_piece">あなたの番です。この駒をタップしてください。</string>
+    <string name="tutorial_checkers_crown">いちばん奥の列をタップします。駒に王冠がついて、キングになります。</string>
+    <string name="tutorial_checkers_king">キングは前にも後ろにも進めます。ブラジル式チェッカーでは、斜めにいくつでも進めます。</string>
+    <string name="tutorial_checkers_end">これで終わりです。「ヒント」はよい手を教え、「一手戻す」は手を戻します。楽しんでください！</string>
+    <string name="tutorial_crossword_goal">目標：ヒントから言葉を当てて、1マスに1文字ずつ書き入れます。</string>
+    <string name="tutorial_crossword_clue">ここに選んだ言葉のヒントと、文字の数が出ます。</string>
+    <string name="tutorial_crossword_letter">下の文字をタップすると、選んだマスに書き入れられます。</string>
+    <string name="tutorial_crossword_your_letter">あなたの番です。次の文字をタップしてください。丸い印が目じるしです。</string>
+    <string name="tutorial_crossword_hint">わからないときは「ヒント」をタップ。正しい文字が入ります。</string>
+    <string name="tutorial_crossword_next">言葉ができました。矢印をタップして、次の言葉へ進みます。</string>
+    <string name="tutorial_crossword_right">言葉が合っていると、そのマスの色が変わります。</string>
+    <string name="tutorial_crossword_cross">言葉は交わっています。このマスは両方の言葉のものなので、文字がもう入っています。</string>
+    <string name="tutorial_crossword_down_letter">この言葉はたてに進みます。丸い印のついた文字をタップしてください。</string>
+    <string name="tutorial_crossword_last_letter">最後の文字です。</string>
+    <string name="tutorial_crossword_end">これで終わりです。すべての言葉が合えば完成です。楽しんでください！</string>
 </resources>

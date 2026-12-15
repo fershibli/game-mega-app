@@ -49,4 +49,27 @@
     <string name="tutorial_buraco_unneeded">لتنهي دورك، اختر ورقة لا تحتاجها: 3♠.</string>
     <string name="tutorial_buraco_discard">المس «ارمِ ورقة». ثم يأتي دور الكمبيوتر.</string>
     <string name="tutorial_buraco_end">عندما تنفد أوراق يدك، تأخذ الاحتياط وتواصل اللعب. لعبًا ممتعًا!</string>
+    <string name="tutorial_checkers_goal">الهدف: أسر كل قطع الحاسوب، أو تركه بلا حركة.</string>
+    <string name="tutorial_checkers_move">تتقدم القطع مربعًا واحدًا في كل مرة، قطريًا، على المربعات الداكنة.</string>
+    <string name="tutorial_checkers_choose">المس إحدى قطعك لتختارها.</string>
+    <string name="tutorial_checkers_go">ثم المس المربع الذي تذهب إليه. بعد ذلك يلعب الحاسوب.</string>
+    <string name="tutorial_checkers_capture">عندما يمكنك القفز فوق قطعة للحاسوب، يكون الأسر إلزاميًا.</string>
+    <string name="tutorial_checkers_your_piece">دورك: المس قطعتك.</string>
+    <string name="tutorial_checkers_jump">الآن المس المربع الفارغ خلف قطعة الحاسوب مباشرة. تُؤسر تلك القطعة.</string>
+    <string name="tutorial_checkers_far">القطعة التي تصل إلى الطرف الآخر من اللوحة تصبح ملكًا.</string>
+    <string name="tutorial_checkers_king_piece">دورك: المس هذه القطعة.</string>
+    <string name="tutorial_checkers_crown">الآن المس الصف الأخير. تحصل القطعة على تاج: أصبحت ملكًا.</string>
+    <string name="tutorial_checkers_king">يتحرك الملك إلى الأمام وإلى الخلف. في الداما البرازيلية يذهب على القطر إلى أي مسافة يريدها.</string>
+    <string name="tutorial_checkers_end">هذا كل شيء! «تلميح» يريك نقلة جيدة، و«تراجع» يلغي نقلتك. لعبًا ممتعًا!</string>
+    <string name="tutorial_crossword_goal">الهدف: اكتشف الكلمات من تلميحاتها واكتب حرفًا واحدًا في كل مربع.</string>
+    <string name="tutorial_crossword_clue">هنا تلميح الكلمة المختارة، وعدد حروفها.</string>
+    <string name="tutorial_crossword_letter">المس حرفًا في الأسفل لتكتبه في المربع المختار.</string>
+    <string name="tutorial_crossword_your_letter">دورك: المس الحرف التالي. الدائرة تريك أيّ حرف.</string>
+    <string name="tutorial_crossword_hint">لست متأكدًا؟ المس «تلميح»: تكتب اللعبة الحرف الصحيح.</string>
+    <string name="tutorial_crossword_next">اكتملت الكلمة. المس السهم لتنتقل إلى الكلمة التالية.</string>
+    <string name="tutorial_crossword_right">عندما تكون الكلمة صحيحة، يتغير لون مربعاتها.</string>
+    <string name="tutorial_crossword_cross">الكلمات تتقاطع: هذا المربع للكلمتين معًا، لذلك حرفه موجود من قبل.</string>
+    <string name="tutorial_crossword_down_letter">هذه الكلمة تنزل إلى الأسفل. المس الحرف الذي حوله دائرة.</string>
+    <string name="tutorial_crossword_last_letter">والآن الحرف الأخير.</string>
+    <string name="tutorial_crossword_end">هذا كل شيء! عندما تصح كل الكلمات، تكتمل الشبكة. لعبًا ممتعًا!</string>
 </resources>

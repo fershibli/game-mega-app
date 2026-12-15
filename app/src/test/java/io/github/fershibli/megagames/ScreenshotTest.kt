@@ -1312,4 +1312,6 @@ class ScreenshotTest {
     @Test fun tutorialBuracoPt() = lessonShot("tutorial_buraco_pt", GameId.BURACO, io.github.fershibli.megagames.games.buraco.buracoTutorial, tryStep = 3)
     @Test fun tutorialSudokuPt() = lessonShot("tutorial_sudoku_pt", GameId.SUDOKU, io.github.fershibli.megagames.games.sudoku.sudokuTutorial, tryStep = 4)
     @Test fun tutorialMahjongPt() = lessonShot("tutorial_mahjong_pt", GameId.MAHJONG, io.github.fershibli.megagames.games.mahjong.mahjongTutorial, tryStep = 4)
+    @Test fun tutorialCheckersPt() = lessonShot("tutorial_checkers_pt", GameId.CHECKERS, io.github.fershibli.megagames.games.checkers.checkersTutorial, tryStep = 5)
+    @Test fun tutorialCrosswordPt() = lessonShot("tutorial_crossword_pt", GameId.CROSSWORD, io.github.fershibli.megagames.games.crossword.crosswordTutorial, tryStep = 3)
 }

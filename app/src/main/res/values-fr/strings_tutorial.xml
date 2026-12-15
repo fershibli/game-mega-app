@@ -49,4 +49,27 @@
     <string name="tutorial_buraco_unneeded">Pour finir votre tour, choisissez une carte inutile : le 3♠.</string>
     <string name="tutorial_buraco_discard">Touchez Défausser. Puis c’est au tour de l’ordinateur.</string>
     <string name="tutorial_buraco_end">Quand votre main est vide, vous prenez le mort et continuez. Bonne partie !</string>
+    <string name="tutorial_checkers_goal">Le but : prendre toutes les pièces de l’ordinateur, ou le laisser sans coup à jouer.</string>
+    <string name="tutorial_checkers_move">Les pions avancent d’une case à la fois, en diagonale, sur les cases foncées.</string>
+    <string name="tutorial_checkers_choose">Touchez un de vos pions pour le choisir.</string>
+    <string name="tutorial_checkers_go">Puis touchez la case où il va. Ensuite, l’ordinateur joue.</string>
+    <string name="tutorial_checkers_capture">Quand vous pouvez sauter par-dessus une pièce de l’ordinateur, la prise est obligatoire.</string>
+    <string name="tutorial_checkers_your_piece">À vous : touchez votre pion.</string>
+    <string name="tutorial_checkers_jump">Touchez maintenant la case vide juste derrière la pièce de l’ordinateur. Elle est prise.</string>
+    <string name="tutorial_checkers_far">Un pion qui atteint l’autre bord du damier devient une dame.</string>
+    <string name="tutorial_checkers_king_piece">À vous : touchez ce pion.</string>
+    <string name="tutorial_checkers_crown">Touchez maintenant la dernière rangée. Le pion reçoit une couronne : c’est une dame.</string>
+    <string name="tutorial_checkers_king">La dame avance et recule. Aux dames brésiliennes, elle va aussi loin qu’elle veut en diagonale.</string>
+    <string name="tutorial_checkers_end">C’est tout ! Indice montre un bon coup, et Annuler reprend le vôtre. Bonne partie !</string>
+    <string name="tutorial_crossword_goal">Le but : trouver les mots grâce aux définitions et écrire une lettre dans chaque case.</string>
+    <string name="tutorial_crossword_clue">Voici la définition du mot choisi, avec son nombre de lettres.</string>
+    <string name="tutorial_crossword_letter">Touchez une lettre en bas pour l’écrire dans la case choisie.</string>
+    <string name="tutorial_crossword_your_letter">À vous : touchez la lettre suivante. Le cercle montre laquelle.</string>
+    <string name="tutorial_crossword_hint">Un doute ? Touchez Indice : le jeu écrit la bonne lettre.</string>
+    <string name="tutorial_crossword_next">Le mot est complet. Touchez la flèche pour passer au mot suivant.</string>
+    <string name="tutorial_crossword_right">Quand un mot est juste, ses cases changent de couleur.</string>
+    <string name="tutorial_crossword_cross">Les mots se croisent : cette case appartient aux deux, sa lettre est donc déjà là.</string>
+    <string name="tutorial_crossword_down_letter">Ce mot se lit vers le bas. Touchez la lettre entourée.</string>
+    <string name="tutorial_crossword_last_letter">Et maintenant la dernière lettre.</string>
+    <string name="tutorial_crossword_end">C’est tout ! Quand tous les mots sont justes, la grille est finie. Bonne partie !</string>
 </resources>

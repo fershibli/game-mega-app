@@ -51,6 +51,7 @@ import io.github.fershibli.megagames.ui.components.LocalTutorial
 import io.github.fershibli.megagames.ui.components.TopBar
 import io.github.fershibli.megagames.ui.components.TutorialGuide
 import io.github.fershibli.megagames.ui.components.TutorialOverlay
+import io.github.fershibli.megagames.ui.theme.LocalGameLanguage
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.ProvideGameLanguage
 import io.github.fershibli.megagames.ui.theme.currentMotion
@@ -77,7 +78,8 @@ fun TutorialScreen(
     val p = LocalPalette.current
     val pace = currentPace
     val motion = currentMotion
-    val host = remember { GameHost(game, Difficulty.EASY, lesson.state(), null) {}.also { it.language = language } }
+    val lessonLanguage = language ?: LocalGameLanguage.current
+    val host = remember { GameHost(game, Difficulty.EASY, lesson.state(lessonLanguage), null) {}.also { it.language = language } }
     var index by remember { mutableIntStateOf(0) }
     val step = lesson.steps[index]
     // "Next" may be pressed once the step is over: at once when there is only something to read,

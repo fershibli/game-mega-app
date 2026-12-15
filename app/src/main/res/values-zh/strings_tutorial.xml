@@ -49,4 +49,27 @@
     <string name="tutorial_buraco_unneeded">要结束这一轮，选一张你不需要的牌：3♠。</string>
     <string name="tutorial_buraco_discard">点“弃牌”。然后轮到电脑。</string>
     <string name="tutorial_buraco_end">手里的牌出完后，你会拿到备用牌，继续玩。祝你玩得开心！</string>
+    <string name="tutorial_checkers_goal">目标：吃掉电脑所有的棋子，或者让它无路可走。</string>
+    <string name="tutorial_checkers_move">棋子沿着深色格子斜着向前走，每次一格。</string>
+    <string name="tutorial_checkers_choose">点你的一个棋子来选中它。</string>
+    <string name="tutorial_checkers_go">再点它要去的格子。然后轮到电脑走。</string>
+    <string name="tutorial_checkers_capture">能跳过电脑的棋子时，必须吃掉它。</string>
+    <string name="tutorial_checkers_your_piece">轮到你了：点你的棋子。</string>
+    <string name="tutorial_checkers_jump">现在点电脑棋子紧后方的空格。那个棋子就被吃掉了。</string>
+    <string name="tutorial_checkers_far">走到棋盘另一端的棋子会升为王棋。</string>
+    <string name="tutorial_checkers_king_piece">轮到你了：点这个棋子。</string>
+    <string name="tutorial_checkers_crown">现在点最后一排。棋子戴上王冠，成为王棋。</string>
+    <string name="tutorial_checkers_king">王棋可以前进也可以后退。在巴西跳棋里，它可以沿斜线想走多远就走多远。</string>
+    <string name="tutorial_checkers_end">就是这样！“提示”会给出好棋，“撤销”可以收回你的一步。祝你玩得开心！</string>
+    <string name="tutorial_crossword_goal">目标：根据提示猜出词语，每个格子写一个字。</string>
+    <string name="tutorial_crossword_clue">这里是选中词语的提示，还有它有几个字。</string>
+    <string name="tutorial_crossword_letter">点下面的字，把它写进选中的格子。</string>
+    <string name="tutorial_crossword_your_letter">轮到你了：点下一个字。圆圈告诉你是哪一个。</string>
+    <string name="tutorial_crossword_hint">拿不准？点“提示”：游戏会写上正确的字。</string>
+    <string name="tutorial_crossword_next">这个词完成了。点箭头去下一个词。</string>
+    <string name="tutorial_crossword_right">词语写对了，它的格子就会变色。</string>
+    <string name="tutorial_crossword_cross">词语是交叉的：这个格子属于两个词，所以它的字已经在了。</string>
+    <string name="tutorial_crossword_down_letter">这个词是竖着的。点带圆圈的字。</string>
+    <string name="tutorial_crossword_last_letter">现在是最后一个字。</string>
+    <string name="tutorial_crossword_end">就是这样！所有词语都写对，填字就完成了。祝你玩得开心！</string>
 </resources>

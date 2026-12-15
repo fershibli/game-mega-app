@@ -50,4 +50,27 @@
     <string name="tutorial_buraco_unneeded">To end your turn, choose a card you don’t need: the 3♠.</string>
     <string name="tutorial_buraco_discard">Touch Discard. Then it’s the computer’s turn.</string>
     <string name="tutorial_buraco_end">When your hand runs out, you pick up the morto and play on. Have a good game!</string>
+    <string name="tutorial_checkers_goal">The goal: take all the computer’s pieces, or leave it with no move.</string>
+    <string name="tutorial_checkers_move">Pieces go forward one square at a time, along a diagonal, on the dark squares.</string>
+    <string name="tutorial_checkers_choose">Touch one of your pieces to choose it.</string>
+    <string name="tutorial_checkers_go">Then touch the square where it goes. After that, the computer plays.</string>
+    <string name="tutorial_checkers_capture">When you can jump over a piece of the computer, you must take it.</string>
+    <string name="tutorial_checkers_your_piece">Your turn: touch your piece.</string>
+    <string name="tutorial_checkers_jump">Now touch the empty square just past the computer’s piece. That piece is taken.</string>
+    <string name="tutorial_checkers_far">A piece that reaches the other side of the board becomes a king.</string>
+    <string name="tutorial_checkers_king_piece">Your turn: touch this piece.</string>
+    <string name="tutorial_checkers_crown">Now touch the last row. The piece gets a crown: it is a king.</string>
+    <string name="tutorial_checkers_king">A king moves forward and back. In Brazilian checkers it goes as far as it likes along a diagonal.</string>
+    <string name="tutorial_checkers_end">That’s it! Hint shows a good move, and Undo takes yours back. Have a good game!</string>
+    <string name="tutorial_crossword_goal">The goal: find the words from their clues and write one letter in each square.</string>
+    <string name="tutorial_crossword_clue">Here is the clue of the chosen word, with how many letters it has.</string>
+    <string name="tutorial_crossword_letter">Touch a letter below to write it in the chosen square.</string>
+    <string name="tutorial_crossword_your_letter">Your turn: touch the next letter. The ring shows which one.</string>
+    <string name="tutorial_crossword_hint">Not sure? Touch Hint: the game writes the right letter.</string>
+    <string name="tutorial_crossword_next">The word is done. Touch the arrow to go to the next word.</string>
+    <string name="tutorial_crossword_right">When a word is right, its squares change color.</string>
+    <string name="tutorial_crossword_cross">Words cross: this square belongs to both, so its letter is already there.</string>
+    <string name="tutorial_crossword_down_letter">This word goes down. Touch the letter with the ring.</string>
+    <string name="tutorial_crossword_last_letter">And now the last letter.</string>
+    <string name="tutorial_crossword_end">That’s it! When every word is right, the puzzle is done. Have a good game!</string>
 </resources>

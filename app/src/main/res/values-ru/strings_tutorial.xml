@@ -49,4 +49,27 @@
     <string name="tutorial_buraco_unneeded">Чтобы закончить ход, выберите ненужную карту: 3♠.</string>
     <string name="tutorial_buraco_discard">Нажмите «Сбросить». Затем ходит компьютер.</string>
     <string name="tutorial_buraco_end">Когда карты в руке кончатся, вы берёте прикуп и играете дальше. Удачной игры!</string>
+    <string name="tutorial_checkers_goal">Цель: побить все шашки компьютера или оставить его без ходов.</string>
+    <string name="tutorial_checkers_move">Шашки ходят вперёд на одну клетку, по диагонали, по тёмным клеткам.</string>
+    <string name="tutorial_checkers_choose">Коснитесь своей шашки, чтобы выбрать её.</string>
+    <string name="tutorial_checkers_go">Затем коснитесь клетки, куда она пойдёт. После этого ходит компьютер.</string>
+    <string name="tutorial_checkers_capture">Когда можно перепрыгнуть через шашку компьютера, бить обязательно.</string>
+    <string name="tutorial_checkers_your_piece">Ваш ход: коснитесь своей шашки.</string>
+    <string name="tutorial_checkers_jump">Теперь коснитесь пустой клетки сразу за шашкой компьютера. Она побита.</string>
+    <string name="tutorial_checkers_far">Шашка, дошедшая до другого края доски, становится дамкой.</string>
+    <string name="tutorial_checkers_king_piece">Ваш ход: коснитесь этой шашки.</string>
+    <string name="tutorial_checkers_crown">Теперь коснитесь последнего ряда. Шашка получает корону: это дамка.</string>
+    <string name="tutorial_checkers_king">Дамка ходит вперёд и назад. В бразильских шашках она идёт по диагонали на сколько угодно клеток.</string>
+    <string name="tutorial_checkers_end">Вот и всё! «Подсказка» покажет хороший ход, а «Отменить ход» вернёт ваш. Удачной игры!</string>
+    <string name="tutorial_crossword_goal">Цель: угадать слова по подсказкам и вписать по одной букве в каждую клетку.</string>
+    <string name="tutorial_crossword_clue">Здесь подсказка к выбранному слову и число букв в нём.</string>
+    <string name="tutorial_crossword_letter">Коснитесь буквы внизу, чтобы вписать её в выбранную клетку.</string>
+    <string name="tutorial_crossword_your_letter">Ваш ход: коснитесь следующей буквы. Кружок показывает, какой.</string>
+    <string name="tutorial_crossword_hint">Не уверены? Нажмите «Подсказка»: игра впишет нужную букву.</string>
+    <string name="tutorial_crossword_next">Слово готово. Нажмите на стрелку, чтобы перейти к следующему слову.</string>
+    <string name="tutorial_crossword_right">Когда слово написано верно, его клетки меняют цвет.</string>
+    <string name="tutorial_crossword_cross">Слова пересекаются: эта клетка общая, поэтому буква в ней уже есть.</string>
+    <string name="tutorial_crossword_down_letter">Это слово идёт вниз. Коснитесь буквы в кружке.</string>
+    <string name="tutorial_crossword_last_letter">И теперь последняя буква.</string>
+    <string name="tutorial_crossword_end">Вот и всё! Когда все слова верны, кроссворд решён. Удачной игры!</string>
 </resources>
