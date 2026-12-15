@@ -42,7 +42,7 @@ The first time it opens on a fresh install (not after an update), the app asks a
 
 After that, the app has only three kinds of screens.
 
-1. **Choose your game.** A grid of pictures, two per row. There is no text on purpose: each picture *is* the game (a sudoku grid, cards, a backgammon board…). The list scrolls endlessly in both directions — keep scrolling and the games come round again. Tap a picture to choose it.
+1. **Choose your game.** A grid of pictures, two per row. Each picture *is* the game (a sudoku grid, cards, a backgammon board…), with its name on a soft strip at the bottom. A name too long for the strip ends in "…": tap and hold the picture to read the rest. The list scrolls endlessly in both directions — keep scrolling and the games come round again. Tap a picture to choose it.
 2. **A few short questions, one per screen.** First the game's picture with a sentence about it: **Learn to play** opens the whole page of rules (in games that have a lesson, such as Solitaire, it first teaches on the board itself: a hand shows each move, then it is your turn to try), and **Go to the game** moves on. Then, only when the game has them: which rules to play, **How do you want to play?** (with the computer, or people taking turns on this phone) and the difficulty, on a scroll wheel with **Easy / Medium / Hard** (the block puzzle also has **Very hard**). What you chose last time, and your default difficulty, are already selected, so **Confirm** is enough. **Back** returns one step.
 3. **The game.** The game name is at the top and the **gear ⚙** is in the top-right corner, exactly where it was on the first screen. Game buttons (undo, hint…) are at the bottom, near your thumb.
 
@@ -110,6 +110,10 @@ Every game board can be enlarged.
 | **Animations** | Off (pieces and cards go straight to their place), Gentle (slow, small movements) or Full. |
 | **Group by category** | On: games appear under headings (cards, board games, puzzles…). Off: one single list. |
 | **Recently played first** | On: the game you open moves to the top of its group, and its group to the top of the list; the rest keeps its order, so favorites stay near the top. Both layouts keep their own order, so switching never loses it. Off: the usual order. |
+| **Show game names** | On at first: each picture has the game's name on a soft strip at the bottom, and a name too long for it ends in "…". Off: only the pictures. When it is on, you choose when long names scroll, like a ticker: |
+| ↳ *When I tap and hold* | When you tap and hold the game (the first choice). |
+| ↳ *When the list stops* | When you stop scrolling the list: the long names on screen scroll once, one after the other, in reading order. |
+| ↳ *Always* | While the list is still: the long names on screen take turns, one at a time. With **Animations** off, names only scroll when held. |
 | **Open the last game on start** | Off at first. On: when the app is opened, it goes back to the game you left and asks whether to continue. Off: it opens on the main menu. Your games are saved either way and can be continued from the list. |
 | **About** | Version, privacy statement, a link to this project, **Restore default settings** and, at the very end, **Why Mili Games exists**: why the app is free and ad-free forever, how it was made (with the help of Claude, with no AI inside the app) and a link to the source code. |
 | **Delete the saved game of …** | The last item of the settings, red, shown only when Settings is opened from inside a game that has a saved game. It asks three times: a warning that there is no way back (**I understand** / **Cancel**), a confirmation (**Yes, delete it** / **No, cancel**) and a 4-second bar with **Stop**. Stopping, or leaving any of the three, deletes nothing; when the bar is full, only that game's saved game is erased and you go to the main menu. |
