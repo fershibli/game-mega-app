@@ -13,10 +13,11 @@ Esta guía está escrita para quienes juegan y para los familiares que les prepa
 5. [Zoom](#zoom)
 6. [Ajustes](#ajustes)
 7. [Accesibilidad](#accesibilidad)
-8. [Los juegos](#los-juegos)
+8. [Todos los juegos](#todos-los-juegos)
+9. [Los juegos](#los-juegos)
    - [Sudoku](#sudoku) · [Solitario](#solitario) · [Buraco](#buraco) · [Backgammon](#backgammon) · [Mahjong](#mahjong)
    - [Reversi](#reversi) · [Crucigrama](#crucigrama) · [Tuberías](#tuberías) · [Une los colores](#une-los-colores) · [Puntos](#puntos)
-9. [Preguntas frecuentes](#preguntas-frecuentes)
+10. [Preguntas frecuentes](#preguntas-frecuentes)
 
 ---
 
@@ -57,6 +58,8 @@ El botón o gesto **Atrás** del teléfono, dentro de un juego, abre (o cierra) 
 ## Jugar juntos en un mismo teléfono
 
 Algunos juegos se pueden jugar entre personas sentadas juntas, por turnos en el mismo teléfono: en la pantalla **¿Cómo quieres jugar?** elige **Por turnos en este teléfono**. Nadie juega contra el ordenador. Entre turnos la pantalla dice quién juega ahora; el tablero nunca gira. **Deshacer** devuelve una jugada. Juegos: Reversi, Damas, Ajedrez, Backgammon, Ajedrez chino, Ajedrez coreano, Shogi, Go, Cinco en raya, Cuatro en línea, Juego del molino, Mancala, Parchís. En el Backgammon cada uno tira sus dados; el Parchís es para 2 a 4 personas, y antes pregunta **¿Cuántos en la mesa?**
+
+Los juegos de cartas también se pueden jugar así: Buraco, Cacheta, Truco, Sueca, Bisca, Corazones y Escoba, y además Camino de la vida y Batalla naval. En ellos, la pantalla entre turnos oculta las cartas o los barcos de cada jugador hasta que la siguiente persona toca el botón.
 
 ## Guardado automático y "¿continuar?"
 
@@ -119,6 +122,16 @@ Pensada para personas mayores:
 - **Tranquila**: sin sonidos, sin parpadeos, sin anuncios, sin ventanas inesperadas.
 
 ---
+
+## Todos los juegos
+
+Son 57 juegos, en los mismos grupos que en la pantalla de inicio. Cada nombre abre la página Aprende a jugar del juego, la misma que muestra la aplicación.
+
+- **Cartas (11):** [Solitario](games/solitaire.md) · [Buraco](games/buraco.md) · [Cacheta](games/cacheta.md) · [Truco](games/truco.md) · [Solitario Spider](games/spider.md) · [Celdas libres](games/freecell.md) · [Pirámide](games/pyramid.md) · [Sueca](games/sueca.md) · [Bisca](games/bisca.md) · [Corazones](games/hearts.md) · [Escoba](games/escova.md)
+- **Juegos de mesa (14):** [Backgammon](games/backgammon.md) · [Reversi](games/reversi.md) · [Damas](games/checkers.md) · [Ajedrez](games/chess.md) · [Ajedrez chino](games/xiangqi.md) · [Ajedrez coreano](games/janggi.md) · [Shogi](games/shogi.md) · [Go](games/go.md) · [Cinco en raya](games/gomoku.md) · [Cuatro en línea](games/fourinrow.md) · [Parchís](games/ludo.md) · [Juego del molino](games/morris.md) · [Mancala](games/mancala.md) · [Batalla naval](games/battleship.md)
+- **Rompecabezas (26):** [Sudoku](games/sudoku.md) · [Mahjong](games/mahjong.md) · [Crucigrama](games/crossword.md) · [Tuberías](games/pipes.md) · [Une los colores](games/connect.md) · [Puntos](games/dots.md) · [Cubo mágico](games/cube.md) · [Puzle de bloques](games/blocks.md) · [Gotas de color](games/pairs.md) · [Senku](games/pegs.md) · [Parejas](games/memory.md) · [Sigue los colores](games/sequence.md) · [Nonograma](games/nonogram.md) · [Kakuro](games/kakuro.md) · [Sudoku de sumas](games/killer.md) · [Sopa de letras](games/wordsearch.md) · [Anagramas](games/anagram.md) · [Palabra del día](games/dayword.md) · [Adivina la palabra](games/guessword.md) · [Criptograma](games/cryptogram.md) · [Laberinto](games/maze.md) · [Apaga las luces](games/lights.md) · [Empuja cajas](games/boxes.md) · [Une números](games/merge.md) · [Tangram](games/tangram.md) · [Aparcamiento](games/parking.md)
+- **Acción tranquila (2):** [Serpiente](games/snake.md) · [Pinball](games/pinball.md)
+- **Pasatiempos (4):** [Mascotita](games/pet.md) · [Granja](games/farm.md) · [Camino de la vida](games/trail.md) · [Travesía](games/journey.md)
 
 ## Los juegos
 
@@ -279,7 +292,7 @@ Desliza el dedo por **puntos vecinos del mismo color** (arriba, abajo, a los lad
 
 **El texto es demasiado pequeño / grande.** Ajustes → Tamaño → Tamaño del texto. También se respeta el tamaño de letra del propio teléfono.
 
-**¿Puedo jugar a dos juegos a la vez?** Solo se guarda una partida. Empezar una nueva sustituye a la guardada.
+**¿Puedo jugar a dos juegos a la vez?** Sí. Cada juego guarda su propia partida en curso, así que puedes dejar un Sudoku a medias, jugar al Solitario y volver al Sudoku. Solo empezar una partida nueva del mismo juego sustituye a la guardada.
 
 **¿El ordenador hace trampas?** No. El ordenador solo ve lo que vería una persona (su propia mano, la mesa, el pozo) y usa los mismos dados y barajados. Su código es abierto: ver [technical.md](technical.md#rivales-del-ordenador).
 

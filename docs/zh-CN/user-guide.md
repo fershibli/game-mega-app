@@ -13,10 +13,11 @@
 5. [缩放](#缩放)
 6. [设置](#设置)
 7. [无障碍](#无障碍)
-8. [游戏规则](#游戏规则)
+8. [全部游戏](#全部游戏)
+9. [游戏规则](#游戏规则)
    - [数独](#数独) · [纸牌接龙](#纸牌接龙) · [巴西拉米](#巴西拉米) · [双陆棋](#双陆棋) · [麻将连连看](#麻将连连看)
    - [黑白棋](#黑白棋) · [填字游戏](#填字游戏) · [接水管](#接水管) · [颜色连线](#颜色连线) · [点点消除](#点点消除)
-9. [常见问题](#常见问题)
+10. [常见问题](#常见问题)
 
 ---
 
@@ -57,6 +58,8 @@ Mili Games 没有上架应用商店，而是从 GitHub 页面安装。只要从�
 ## 在同一部手机上一起玩
 
 有些游戏可以几个人坐在一起，轮流用同一部手机玩：在“**你想怎么玩？**”界面选择**在这部手机上轮流玩**。没有人和电脑对战。每次换人时，屏幕会显示轮到谁；棋盘不会转动。**撤销**只退回一步。支持的游戏：黑白棋、西洋跳棋、国际象棋、双陆棋、中国象棋、韩国象棋、日本将棋、围棋、五子棋、四子棋、九子棋、播棋、鲁多。双陆棋里每人自己掷骰子；鲁多可以 2 到 4 人玩，开局前会问**几个人一起玩？**
+
+纸牌游戏也可以这样玩：巴西拉米（Buraco）、卡舍塔（Cacheta）、特鲁科（Truco）、苏埃卡（Sueca）、比斯卡（Bisca）、红心、埃斯科瓦（Escova），另外还有人生之路和海战棋。在这些游戏里，换人时的遮挡画面会盖住每位玩家的手牌或战舰，直到下一个人点按钮。
 
 ## 自动保存与“继续吗？”
 
@@ -119,6 +122,16 @@ Mili Games 没有上架应用商店，而是从 GitHub 页面安装。只要从�
 - **安静**——没有声音，没有闪烁，没有广告，没有突然弹出的窗口。
 
 ---
+
+## 全部游戏
+
+共有 57 款游戏，分组和主屏幕上一样。点击名称可以打开该游戏的“玩法说明”页面，与应用里显示的页面相同。
+
+- **纸牌（11）：** [纸牌接龙](games/solitaire.md) · [巴西拉米（Buraco）](games/buraco.md) · [卡舍塔（Cacheta）](games/cacheta.md) · [特鲁科（Truco）](games/truco.md) · [蜘蛛纸牌](games/spider.md) · [空当接龙](games/freecell.md) · [金字塔纸牌](games/pyramid.md) · [苏埃卡（Sueca）](games/sueca.md) · [比斯卡（Bisca）](games/bisca.md) · [红心](games/hearts.md) · [埃斯科瓦（Escova）](games/escova.md)
+- **棋类（14）：** [双陆棋](games/backgammon.md) · [黑白棋](games/reversi.md) · [西洋跳棋](games/checkers.md) · [国际象棋](games/chess.md) · [中国象棋](games/xiangqi.md) · [韩国象棋](games/janggi.md) · [日本将棋](games/shogi.md) · [围棋](games/go.md) · [五子棋](games/gomoku.md) · [四子棋](games/fourinrow.md) · [鲁多](games/ludo.md) · [九子棋](games/morris.md) · [播棋](games/mancala.md) · [海战棋](games/battleship.md)
+- **益智（26）：** [数独](games/sudoku.md) · [麻将连连看](games/mahjong.md) · [填字游戏](games/crossword.md) · [接水管](games/pipes.md) · [颜色连线](games/connect.md) · [点点消除](games/dots.md) · [魔方](games/cube.md) · [方块拼图](games/blocks.md) · [彩色水滴](games/pairs.md) · [孔明棋](games/pegs.md) · [翻牌配对](games/memory.md) · [跟着颜色](games/sequence.md) · [数织](games/nonogram.md) · [数和](games/kakuro.md) · [杀手数独](games/killer.md) · [找词游戏](games/wordsearch.md) · [词语重组](games/anagram.md) · [每日一词](games/dayword.md) · [猜词](games/guessword.md) · [密码谜题](games/cryptogram.md) · [迷宫](games/maze.md) · [关灯](games/lights.md) · [搬箱子](games/boxes.md) · [数字合并](games/merge.md) · [七巧板](games/tangram.md) · [停车场](games/parking.md)
+- **轻松动作（2）：** [贪吃蛇](games/snake.md) · [弹球](games/pinball.md)
+- **休闲（4）：** [小宠物](games/pet.md) · [农场](games/farm.md) · [人生之路](games/trail.md) · [旅程](games/journey.md)
 
 ## 游戏规则
 
@@ -277,7 +290,7 @@ Mili Games 没有上架应用商店，而是从 GitHub 页面安装。只要从�
 
 **字太小/太大怎么办？** 设置 → 大小 → 文字大小。手机本身的字体大小设置也会生效。
 
-**能同时玩两局吗？** 只会保存一局。开始新的一局会替换已保存的那局。
+**能同时玩两局吗？** 可以。每款游戏都单独保存自己进行中的一局，所以可以把数独玩到一半，去玩纸牌接龙，再回来接着玩数独。只有在同一款游戏里开始新的一局，才会替换已保存的那局。
 
 **电脑会作弊吗？** 不会。电脑只能看到真人能看到的东西（自己的手牌、桌面、弃牌堆），使用同样的骰子和洗牌。它的代码是公开的：见 [technical.md](technical.md#电脑对手)。
 

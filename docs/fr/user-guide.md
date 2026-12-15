@@ -9,14 +9,15 @@ Ce guide s’adresse aux joueurs et aux proches qui préparent le téléphone po
 1. [Installation](#installation)
 2. [Se déplacer dans l’application](#se-déplacer-dans-lapplication)
 3. [Jouer ensemble sur un seul téléphone](#jouer-ensemble-sur-un-seul-téléphone)
-4. [Sauvegarde automatique et « continuer ? »](#sauvegarde-automatique-et--continuer-)
+4. [Sauvegarde automatique et « continuer ? »](#sauvegarde-automatique-et--continuer--)
 5. [Zoom](#zoom)
 6. [Réglages](#réglages)
 7. [Accessibilité](#accessibilité)
-8. [Les jeux](#les-jeux)
+8. [Tous les jeux](#tous-les-jeux)
+9. [Les jeux](#les-jeux)
    - [Sudoku](#sudoku) · [Solitaire](#solitaire) · [Buraco](#buraco) · [Backgammon](#backgammon) · [Mahjong](#mahjong)
    - [Reversi](#reversi) · [Mots croisés](#mots-croisés) · [Tuyaux](#tuyaux) · [Relie les couleurs](#relie-les-couleurs) · [Points](#points)
-9. [Questions fréquentes](#questions-fréquentes)
+10. [Questions fréquentes](#questions-fréquentes)
 
 ---
 
@@ -57,6 +58,8 @@ Le bouton ou geste **Retour** du téléphone, dans un jeu, ouvre (ou ferme) les 
 ## Jouer ensemble sur un seul téléphone
 
 Certains jeux se jouent à plusieurs personnes assises ensemble, chacune son tour sur le même téléphone : sur l’écran **Comment voulez-vous jouer ?**, choisissez **Chacun son tour sur ce téléphone**. Personne ne joue contre l’ordinateur. Entre deux tours, l’écran dit qui joue ; le plateau ne tourne jamais. **Annuler** reprend un coup. Jeux : Reversi, Dames, Échecs, Backgammon, Échecs chinois, Échecs coréens, Shōgi, Go, Gomoku, Quatre en ligne, Jeu du moulin, Mancala, Ludo. Au backgammon chacun lance ses dés ; le Ludo se joue de 2 à 4 personnes et demande d’abord **Combien à table ?**
+
+Les jeux de cartes se jouent aussi de cette façon : Buraco, Cacheta, Truco, Sueca, Bisca, Cœurs et Escova, ainsi que Chemin de vie et Bataille navale. Dans ces jeux, l’écran entre deux tours cache les cartes ou les navires de chaque joueur jusqu’à ce que la personne suivante touche le bouton.
 
 ## Sauvegarde automatique et « continuer ? »
 
@@ -119,6 +122,16 @@ Pensée pour les personnes âgées :
 - **Calme** — pas de sons, pas de clignotements, pas de publicité, pas de fenêtres surprises.
 
 ---
+
+## Tous les jeux
+
+Il y a 57 jeux, dans les mêmes groupes que sur l’écran d’accueil. Chaque nom ouvre la page Apprendre à jouer du jeu, la même que dans l’application.
+
+- **Cartes (11) :** [Solitaire](games/solitaire.md) · [Buraco](games/buraco.md) · [Cacheta](games/cacheta.md) · [Truco](games/truco.md) · [Araignée](games/spider.md) · [Cellules libres](games/freecell.md) · [Pyramide](games/pyramid.md) · [Sueca](games/sueca.md) · [Bisca](games/bisca.md) · [Cœurs](games/hearts.md) · [Escova](games/escova.md)
+- **Jeux de plateau (14) :** [Backgammon](games/backgammon.md) · [Reversi](games/reversi.md) · [Dames](games/checkers.md) · [Échecs](games/chess.md) · [Échecs chinois](games/xiangqi.md) · [Échecs coréens](games/janggi.md) · [Shōgi](games/shogi.md) · [Go](games/go.md) · [Gomoku](games/gomoku.md) · [Quatre en ligne](games/fourinrow.md) · [Ludo](games/ludo.md) · [Jeu du moulin](games/morris.md) · [Mancala](games/mancala.md) · [Bataille navale](games/battleship.md)
+- **Casse-tête (26) :** [Sudoku](games/sudoku.md) · [Mahjong](games/mahjong.md) · [Mots croisés](games/crossword.md) · [Tuyaux](games/pipes.md) · [Relie les couleurs](games/connect.md) · [Points](games/dots.md) · [Cube magique](games/cube.md) · [Puzzle de blocs](games/blocks.md) · [Gouttes de couleur](games/pairs.md) · [Solitaire à billes](games/pegs.md) · [Jeu des paires](games/memory.md) · [Suis les couleurs](games/sequence.md) · [Nonogramme](games/nonogram.md) · [Kakuro](games/kakuro.md) · [Sudoku des sommes](games/killer.md) · [Mots mêlés](games/wordsearch.md) · [Anagrammes](games/anagram.md) · [Mot du jour](games/dayword.md) · [Devine le mot](games/guessword.md) · [Cryptogramme](games/cryptogram.md) · [Labyrinthe](games/maze.md) · [Éteins les lumières](games/lights.md) · [Pousse-caisses](games/boxes.md) · [Fusion de nombres](games/merge.md) · [Tangram](games/tangram.md) · [Parking](games/parking.md)
+- **Action tranquille (2) :** [Serpent](games/snake.md) · [Flipper](games/pinball.md)
+- **Passe-temps (4) :** [Petit compagnon](games/pet.md) · [Ferme](games/farm.md) · [Chemin de vie](games/trail.md) · [Périple](games/journey.md)
 
 ## Les jeux
 
@@ -277,7 +290,7 @@ Glissez le doigt sur des **points voisins de la même couleur** (haut, bas, gauc
 
 **Le texte est trop petit / trop grand.** Réglages → Taille → Taille du texte. La taille de police du téléphone est aussi respectée.
 
-**Puis-je jouer à deux jeux en même temps ?** Une seule partie est conservée. En commencer une nouvelle remplace celle enregistrée.
+**Puis-je jouer à deux jeux en même temps ?** Oui. Chaque jeu garde sa propre partie en cours : vous pouvez laisser un Sudoku en plein milieu, jouer au Solitaire et revenir au Sudoku. Seule une nouvelle partie du même jeu remplace celle qui était enregistrée.
 
 **L’ordinateur triche-t-il ?** Non. Il ne voit que ce qu’une personne verrait (sa propre main, la table, la défausse) et utilise les mêmes dés et mélanges. Son code est ouvert : voir [technical.md](technical.md#adversaires-de-lordinateur).
 

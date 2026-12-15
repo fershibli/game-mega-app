@@ -121,12 +121,12 @@ Android 7.0 以降が必要です。絵つきの手順はこちら：[使い方�
 | Português | [guia](docs/pt-BR/user-guide.md) | [confiança](docs/pt-BR/trust.md) | [técnico](docs/pt-BR/technical.md) | [compilar](docs/pt-BR/building.md) |
 | Español | [guía](docs/es/user-guide.md) | [confianza](docs/es/trust.md) | [técnico](docs/es/technical.md) | [compilar](docs/es/building.md) |
 | Français | [guide](docs/fr/user-guide.md) | [confiance](docs/fr/trust.md) | [technique](docs/fr/technical.md) | [compiler](docs/fr/building.md) |
-| Italiano | [guida](docs/it/user-guide.md) | [fiducia](docs/it/trust.md) | [technical（英語）](docs/en/technical.md) | [building（英語）](docs/en/building.md) |
-| Deutsch | [Anleitung](docs/de/user-guide.md) | [Vertrauen](docs/de/trust.md) | [technical（英語）](docs/en/technical.md) | [building（英語）](docs/en/building.md) |
-| Русский | [руководство](docs/ru/user-guide.md) | [доверие](docs/ru/trust.md) | [technical（英語）](docs/en/technical.md) | [building（英語）](docs/en/building.md) |
-| 日本語 | [使い方ガイド](docs/ja/user-guide.md) | [信頼とプライバシー](docs/ja/trust.md) | [technical（英語）](docs/en/technical.md) | [building（英語）](docs/en/building.md) |
+| Italiano | [guida](docs/it/user-guide.md) | [fiducia](docs/it/trust.md) | [tecnico](docs/it/technical.md) | [building（英語）](docs/en/building.md) |
+| Deutsch | [Anleitung](docs/de/user-guide.md) | [Vertrauen](docs/de/trust.md) | [Technik](docs/de/technical.md) | [building（英語）](docs/en/building.md) |
+| Русский | [руководство](docs/ru/user-guide.md) | [доверие](docs/ru/trust.md) | [техническое](docs/ru/technical.md) | [building（英語）](docs/en/building.md) |
+| 日本語 | [使い方ガイド](docs/ja/user-guide.md) | [信頼とプライバシー](docs/ja/trust.md) | [技術設計](docs/ja/technical.md) | [building（英語）](docs/en/building.md) |
 | 中文 | [用户指南](docs/zh-CN/user-guide.md) | [信任与隐私](docs/zh-CN/trust.md) | [技术设计](docs/zh-CN/technical.md) | [构建与贡献](docs/zh-CN/building.md) |
-| العربية | [دليل الاستخدام](docs/ar/user-guide.md) | [الثقة والخصوصية](docs/ar/trust.md) | [technical (EN)](docs/en/technical.md) | [building (EN)](docs/en/building.md) |
+| العربية | [دليل الاستخدام](docs/ar/user-guide.md) | [الثقة والخصوصية](docs/ar/trust.md) | [التصميم التقني](docs/ar/technical.md) | [building (EN)](docs/en/building.md) |
 
 すべての一覧：[docs/README.md](docs/README.md)
 
@@ -143,7 +143,7 @@ JDK 17 以降と Android SDK（API 37）が必要です。[docs/en/building.md](
 
 ## AIの助けを借りて作りました
 
-このリポジトリにあるものはすべて、つまりプログラム、絵（カード、牌、盤、アイコンはすべてプログラムでえがいています）、そして10の言語で書かれたこの説明書は、管理者の指示のもと、**Anthropic** 社の AI アシスタント **Claude** の助けを借りて作りました。設計の考え方は [docs/en/technical.md](docs/en/technical.md)（英語）で説明しています。また、プログラムをただ信じてもらうのではなく確かめてもらえるように、テストを用意しています。
+このリポジトリにあるものはすべて、つまりプログラム、絵（カード、牌、盤、アイコンはすべてプログラムでえがいています）、そして10の言語で書かれたこの説明書は、管理者の指示のもと、**Anthropic** 社の AI アシスタント **Claude** の助けを借りて作りました。設計の考え方は [docs/ja/technical.md](docs/ja/technical.md)で説明しています。また、プログラムをただ信じてもらうのではなく確かめてもらえるように、テストを用意しています。
 
 ## ライセンス
 

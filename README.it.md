@@ -121,9 +121,9 @@ Tutte le schermate sono generate automaticamente dal codice reale (vedi [Buildin
 | Português | [guia](docs/pt-BR/user-guide.md) | [confiança](docs/pt-BR/trust.md) | [técnico](docs/pt-BR/technical.md) | [compilar](docs/pt-BR/building.md) |
 | Español | [guía](docs/es/user-guide.md) | [confianza](docs/es/trust.md) | [técnico](docs/es/technical.md) | [compilar](docs/es/building.md) |
 | Français | [guide](docs/fr/user-guide.md) | [confiance](docs/fr/trust.md) | [technique](docs/fr/technical.md) | [compiler](docs/fr/building.md) |
-| Italiano | [guida](docs/it/user-guide.md) | [fiducia](docs/it/trust.md) | [technical (EN)](docs/en/technical.md) | [building (EN)](docs/en/building.md) |
+| Italiano | [guida](docs/it/user-guide.md) | [fiducia](docs/it/trust.md) | [tecnico](docs/it/technical.md) | [building (EN)](docs/en/building.md) |
 | 中文 | [用户指南](docs/zh-CN/user-guide.md) | [信任与隐私](docs/zh-CN/trust.md) | [技术设计](docs/zh-CN/technical.md) | [构建与贡献](docs/zh-CN/building.md) |
-| العربية | [دليل الاستخدام](docs/ar/user-guide.md) | [الثقة والخصوصية](docs/ar/trust.md) | [technical (EN)](docs/en/technical.md) | [building (EN)](docs/en/building.md) |
+| العربية | [دليل الاستخدام](docs/ar/user-guide.md) | [الثقة والخصوصية](docs/ar/trust.md) | [التصميم التقني](docs/ar/technical.md) | [building (EN)](docs/en/building.md) |
 
 La pubblicazione su Google Play è descritta in [google-play.md](docs/en/google-play.md) (in inglese). Indice completo: [docs/README.md](docs/README.md).
 
@@ -140,7 +140,7 @@ Servono JDK 17 o più recente e l’Android SDK (API 37). Vedi [docs/en/building
 
 ## Realizzata con l’aiuto dell’IA
 
-Tutto ciò che si trova in questo repository (il codice, la grafica, perché ogni carta, tessera, tabellone e icona è disegnata dal codice, e questa documentazione in più lingue) è stato creato con l’aiuto di **Claude**, l’assistente di intelligenza artificiale di **Anthropic**, sotto la guida del responsabile del progetto. Le scelte di progettazione sono spiegate in [docs/en/technical.md](docs/en/technical.md) (in inglese), e la serie di test esiste proprio perché nessuno debba fidarsi del codice sulla parola.
+Tutto ciò che si trova in questo repository (il codice, la grafica, perché ogni carta, tessera, tabellone e icona è disegnata dal codice, e questa documentazione in più lingue) è stato creato con l’aiuto di **Claude**, l’assistente di intelligenza artificiale di **Anthropic**, sotto la guida del responsabile del progetto. Le scelte di progettazione sono spiegate in [docs/it/technical.md](docs/it/technical.md), e la serie di test esiste proprio perché nessuno debba fidarsi del codice sulla parola.
 
 ## Licenza
 
