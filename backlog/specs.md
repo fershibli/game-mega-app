@@ -23,7 +23,7 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 13 | [Passatempos novos](items/13-passatempos.md) | jogos novos | 01 | livre |
 | 14 | [Documentação técnica nos outros idiomas](items/14-docs-tecnicas.md) | docs | — | livre |
 | 15 | [Revisão dos dicionários](items/15-dicionarios.md) | conteúdo | — | aguardando decisão |
-| 16 | [Dívida técnica e CI](items/16-divida-tecnica.md) | engenharia | — | livre |
+| 16 | [Dívida técnica e CI](items/16-divida-tecnica.md) | engenharia | — | livre (429 e testes sem espera feitos; faltam a v2 dos testes, os avisos e as branches `wip/*`) |
 | 17 | [Decisões que esperam a dona do produto](items/17-decisoes.md) | produto | — | aguardando decisão |
 | 18 | [Timer só começa depois que o jogo carrega](items/18-timer-so-apos-carregar.md) | bug (jogos com tempo) | — | feito |
 | 19 | [Recomeçar com confirmação nos jogos com tempo](items/19-recomecar-com-confirmacao.md) | jogos com tempo | 18 | feito |
