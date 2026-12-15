@@ -104,6 +104,8 @@ data class Settings(
     val recentFirst: Boolean = true,
     /** Home screen: games grouped under category headings, or one single list. */
     val showCategories: Boolean = true,
+    /** Home screen: each game's name on a soft strip at the bottom of its picture. */
+    val showGameNames: Boolean = true,
     /**
      * Cold start: go back to the game that was open last and ask "continue?", instead of the main menu.
      * Off by default (also for settings saved before it existed). Games are saved either way.
@@ -145,6 +147,7 @@ class SettingsStore(context: Context) {
             solitaireSideways = prefs.getBoolean("solitaireSideways", d.solitaireSideways),
             recentFirst = prefs.getBoolean("recentFirst", d.recentFirst),
             showCategories = prefs.getBoolean("showCategories", d.showCategories),
+            showGameNames = prefs.getBoolean("showGameNames", d.showGameNames),
             openLastGame = prefs.getBoolean("openLastGame", d.openLastGame),
             vibrateMoves = prefs.getBoolean("vibrateMoves", d.vibrateMoves),
             vibrateButtons = prefs.getBoolean("vibrateButtons", d.vibrateButtons),
@@ -170,6 +173,7 @@ class SettingsStore(context: Context) {
             .putBoolean("solitaireSideways", s.solitaireSideways)
             .putBoolean("recentFirst", s.recentFirst)
             .putBoolean("showCategories", s.showCategories)
+            .putBoolean("showGameNames", s.showGameNames)
             .putBoolean("openLastGame", s.openLastGame)
             .putBoolean("vibrateMoves", s.vibrateMoves)
             .putBoolean("vibrateButtons", s.vibrateButtons)

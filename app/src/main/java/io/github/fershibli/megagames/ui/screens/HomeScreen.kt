@@ -44,6 +44,7 @@ import io.github.fershibli.megagames.ui.art.GameThumbnail
 import io.github.fershibli.megagames.ui.components.FloatingGear
 import io.github.fershibli.megagames.ui.components.TopBar
 import io.github.fershibli.megagames.ui.theme.LocalPalette
+import io.github.fershibli.megagames.ui.theme.LocalSettings
 
 /**
  * What the home screen lists: games grouped under category headings ([grouped]), or one single
@@ -74,9 +75,10 @@ data class HomeOrder(
 private const val CYCLES = 1000
 
 /**
- * Game chooser: two columns of square, text-free thumbnails grouped under category headings
- * (cards, board games, puzzles...), scrolling endlessly in both directions (the list wraps
- * around). Each thumbnail still has a spoken name for TalkBack. The games with a game in
+ * Game chooser: two columns of square thumbnails grouped under category headings (cards, board
+ * games, puzzles...), scrolling endlessly in both directions (the list wraps around). Each
+ * thumbnail has its name on a strip at the bottom (unless turned off in the settings) and a
+ * spoken name for TalkBack. The games with a game in
  * progress ([inProgress]) carry a small "continue" mark in the corner.
  */
 @Composable
@@ -91,6 +93,7 @@ fun HomeScreen(onGame: (GameId) -> Unit, onSettings: () -> Unit, order: HomeOrde
         }
     }
     val p = LocalPalette.current
+    val showNames = LocalSettings.current.showGameNames
     // Starts at the beginning of a cycle, so the first category (or game) is at the top; a new order starts over.
     val state = remember(entries) { LazyGridState(firstVisibleItemIndex = entries.size * CYCLES / 2) }
     Box(Modifier.fillMaxSize()) {
@@ -134,6 +137,7 @@ fun HomeScreen(onGame: (GameId) -> Unit, onSettings: () -> Unit, order: HomeOrde
                             .semantics { contentDescription = name },
                     ) {
                         GameThumbnail(game, Modifier.fillMaxSize())
+                        if (showNames) GameNameStrip(stringResource(game.title), Modifier.align(Alignment.BottomCenter))
                         if (waiting) ContinueMark(Modifier.align(Alignment.TopEnd).padding(8.dp))
                     }
                 }
