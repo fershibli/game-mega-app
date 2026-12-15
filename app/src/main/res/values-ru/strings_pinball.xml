@@ -26,4 +26,6 @@
     <string name="pinball_double">Двойные очки</string>
     <string name="pinball_all_lanes">Все три дорожки горят! Очки ×2, пока этот шарик в игре.</string>
     <string name="pinball_all_targets">Все три мишени сбиты! Бонус +400.</string>
+    <string name="pinball_strength">Сила</string>
+    <string name="pinball_strength_description">Сила запуска: %1$d%%</string>
 </resources>
