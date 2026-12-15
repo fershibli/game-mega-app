@@ -65,6 +65,7 @@ import io.github.fershibli.megagames.core.AppLanguage
 import io.github.fershibli.megagames.core.ColorMode
 import io.github.fershibli.megagames.core.Difficulty
 import io.github.fershibli.megagames.core.Motion
+import io.github.fershibli.megagames.core.NameScroll
 import io.github.fershibli.megagames.core.OneHandZoom
 import io.github.fershibli.megagames.core.Pace
 import io.github.fershibli.megagames.core.Settings
@@ -262,6 +263,17 @@ fun SettingsScreen(
                 Section(stringResource(R.string.section_game_list)) {
                     ToggleRow(stringResource(R.string.show_categories), stringResource(R.string.show_categories_desc), settings.showCategories) {
                         onChange(settings.copy(showCategories = it))
+                    }
+                    ToggleRow(stringResource(R.string.show_game_names), stringResource(R.string.show_game_names_desc), settings.showGameNames) {
+                        onChange(settings.copy(showGameNames = it))
+                    }
+                    if (settings.showGameNames) {
+                        Text(stringResource(R.string.name_scroll_title), style = MaterialTheme.typography.titleMedium, color = p.text)
+                        NameScroll.entries.forEach { mode ->
+                            RadioCard(stringResource(mode.label), stringResource(mode.description), settings.nameScroll == mode) {
+                                onChange(settings.copy(nameScroll = mode))
+                            }
+                        }
                     }
                     ToggleRow(stringResource(R.string.recent_first), stringResource(R.string.recent_first_desc), settings.recentFirst) {
                         onChange(settings.copy(recentFirst = it))

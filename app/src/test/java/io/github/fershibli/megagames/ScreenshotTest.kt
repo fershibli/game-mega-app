@@ -122,6 +122,16 @@ class ScreenshotTest {
         rule.waitForIdle()
         save("settings_resume_pt")
     }
+    /** "Show game names", on as it comes, and the choice of when long names scroll. */
+    @Test fun settingsGameNamesPt() {
+        val pt = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)
+        rule.setContent {
+            MegaGamesTheme(pt) { Box(Modifier.fillMaxSize().background(LocalPalette.current.background)) { SettingsScreen(pt, {}, {}, null) } }
+        }
+        rule.onNodeWithText("Sempre").performScrollTo()
+        rule.waitForIdle()
+        save("settings_game_names_pt")
+    }
     @Test fun sudokuArabic() = gameShot("game_sudoku_ar", GameId.SUDOKU, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.ARABIC))
     @Test fun crosswordArabic() = gameShot("game_crossword_ar", GameId.CROSSWORD, Difficulty.MEDIUM, Settings(language = io.github.fershibli.megagames.core.AppLanguage.ARABIC))
     @Test fun homeJapanese() = shot("home_ja", Settings(language = io.github.fershibli.megagames.core.AppLanguage.JAPANESE)) { HomeScreen({}, {}) }

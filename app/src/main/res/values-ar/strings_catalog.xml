@@ -11,6 +11,15 @@
     <string name="section_game_list">قائمة الألعاب</string>
     <string name="show_categories">التجميع حسب النوع</string>
     <string name="show_categories_desc">تظهر الألعاب في مجموعات: ألعاب الورق وألعاب اللوحة والألغاز… أوقفه لعرض قائمة واحدة.</string>
+    <string name="show_game_names">إظهار أسماء الألعاب</string>
+    <string name="show_game_names_desc">تحمل كل صورة اسم اللعبة على شريط في أسفلها. ينتهي الاسم الطويل جدًا بـ «…».</string>
+    <string name="name_scroll_title">متى تتحرك الأسماء الطويلة</string>
+    <string name="name_scroll_hold">عند اللمس مطولًا</string>
+    <string name="name_scroll_hold_desc">المس لعبة مطولًا لقراءة اسمها كاملًا.</string>
+    <string name="name_scroll_after">عند توقف التمرير</string>
+    <string name="name_scroll_after_desc">عندما تتوقف عن التمرير، تتحرك الأسماء الطويلة على الشاشة مرة واحدة، واحدًا تلو الآخر.</string>
+    <string name="name_scroll_always">دائمًا</string>
+    <string name="name_scroll_always_desc">تتحرك الأسماء الطويلة على الشاشة بالتناوب ما دامت القائمة ثابتة.</string>
     <string name="recent_first">الأحدث لعبًا أولًا</string>
     <string name="recent_first_desc">اللعبة التي تفتحها تنتقل إلى أول مجموعتها، وتنتقل مجموعتها إلى أول القائمة. يبقى الباقي بترتيبه، فتبقى ألعابك المفضلة في الأعلى.</string>
     <string name="open_last_game">فتح آخر لعبة عند البدء</string>

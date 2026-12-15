@@ -11,6 +11,15 @@
     <string name="section_game_list">ゲームの並び</string>
     <string name="show_categories">種類ごとに分ける</string>
     <string name="show_categories_desc">ゲームを種類ごと（トランプ、ボードゲーム、パズル…）に分けて表示します。オフにすると一つの一覧になります。</string>
+    <string name="show_game_names">ゲーム名を表示</string>
+    <string name="show_game_names_desc">各画像の下の帯にゲーム名を表示します。長すぎる名前は「…」で終わります。</string>
+    <string name="name_scroll_title">長い名前が流れるタイミング</string>
+    <string name="name_scroll_hold">長押ししたとき</string>
+    <string name="name_scroll_hold_desc">ゲームを長押しすると、名前を最後まで読めます。</string>
+    <string name="name_scroll_after">スクロールを止めたとき</string>
+    <string name="name_scroll_after_desc">スクロールを止めると、画面上の長い名前が1つずつ順番に1回流れます。</string>
+    <string name="name_scroll_always">常に</string>
+    <string name="name_scroll_always_desc">一覧が止まっている間、画面上の長い名前が1つずつ順番に流れます。</string>
     <string name="recent_first">最近遊んだ順</string>
     <string name="recent_first_desc">開いたゲームはそのグループの先頭に、グループは一覧の先頭に移ります。ほかの並びは変わらないので、よく遊ぶゲームが上のほうに残ります。</string>
     <string name="open_last_game">最後のゲームから始める</string>
