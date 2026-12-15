@@ -30,7 +30,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -77,14 +76,17 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import io.github.fershibli.megagames.R
 import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.Dialog
 import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.Motion
 import io.github.fershibli.megagames.core.rememberWorldStore
 import io.github.fershibli.megagames.ui.components.ActionBar
+import io.github.fershibli.megagames.ui.components.AppAlertDialog
+import io.github.fershibli.megagames.ui.components.AppDialog
 import io.github.fershibli.megagames.ui.components.BigButton
 import io.github.fershibli.megagames.ui.components.BigDialog
 import io.github.fershibli.megagames.ui.components.DialogButton
+import io.github.fershibli.megagames.ui.components.DialogTitle
+import io.github.fershibli.megagames.ui.components.MarqueeText
 import io.github.fershibli.megagames.ui.components.ButtonStyle
 import io.github.fershibli.megagames.ui.components.ZoomableBoard
 import io.github.fershibli.megagames.ui.components.rememberZoomState
@@ -774,10 +776,10 @@ private fun PlotDialog(cost: Int, p: Palette, onBuy: () -> Unit, onCancel: () ->
         }
     }
     val picture = stringResource(R.string.farm_plot_picture)
-    AlertDialog(
+    AppAlertDialog(
         onDismissRequest = onCancel,
         containerColor = p.surface,
-        title = { Text(stringResource(R.string.farm_plot_title), style = MaterialTheme.typography.headlineSmall, color = p.text) },
+        title = { DialogTitle(stringResource(R.string.farm_plot_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Canvas(Modifier.fillMaxWidth().height(150.dp).testTag("farm-plot-picture").semantics { contentDescription = picture }) { drawBedPreview(p, frame) }
@@ -805,10 +807,10 @@ private fun BuildDialog(w: FarmWorld, p: Palette, onBuild: (Building) -> Unit, o
         FarmRules.toBuild(w).isEmpty() -> R.string.farm_upgrades
         else -> R.string.farm_build_upgrade_title
     }
-    AlertDialog(
+    AppAlertDialog(
         onDismissRequest = onClose,
         containerColor = p.surface,
-        title = { Text(stringResource(title), style = MaterialTheme.typography.headlineSmall, color = p.text) },
+        title = { DialogTitle(stringResource(title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()).testTag("farm-build-list"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 FarmRules.toBuild(w).forEach { b -> BuildRow(b, w, p) { onBuild(b) } }
@@ -852,7 +854,7 @@ private fun BuildRow(b: Building, w: FarmWorld, p: Palette, onClick: () -> Unit)
         Canvas(Modifier.size(72.dp)) { drawBuilding(b) }
         Spacer(Modifier.width(12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(name, style = MaterialTheme.typography.titleLarge, color = p.text, maxLines = 2)
+            MarqueeText(name, style = MaterialTheme.typography.titleLarge, color = p.text, maxLines = 2)
             if (free) Text(priceSpoken, style = MaterialTheme.typography.titleMedium, color = p.text)
             else PricedText(price(b.cost), priceSpoken, MaterialTheme.typography.titleMedium, p.text)
             Text(status, style = MaterialTheme.typography.bodyLarge, color = if (can) p.success else p.text)
@@ -909,7 +911,7 @@ fun UpgradeRow(track: UpgradeTrack, w: FarmWorld, p: Palette, onClick: () -> Uni
         Canvas(Modifier.size(64.dp)) { drawUpgrade(track, p) }
         Spacer(Modifier.width(12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(name, style = MaterialTheme.typography.titleLarge, color = p.text, maxLines = 2)
+            MarqueeText(name, style = MaterialTheme.typography.titleLarge, color = p.text, maxLines = 2)
             if (what != null) Text(what, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = p.text)
             if (now != null) Text(now, style = MaterialTheme.typography.bodyLarge, color = p.text)
             if (next != null) Text(next, Modifier.testTag("farm-upgrade-${track.key}-next"), style = MaterialTheme.typography.bodyLarge, color = p.text)
@@ -966,10 +968,10 @@ private fun MillDialog(
         else -> stringResource(R.string.farm_mill_idle)
     }
     val full = !FarmRules.millHasRoom(w)
-    AlertDialog(
+    AppAlertDialog(
         onDismissRequest = onClose,
         containerColor = p.surface,
-        title = { Text(stringResource(R.string.farm_building_mill), style = MaterialTheme.typography.headlineSmall, color = p.text) },
+        title = { DialogTitle(stringResource(R.string.farm_building_mill)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()).testTag("farm-mill-card"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(status, Modifier.testTag("farm-mill-status"), style = MaterialTheme.typography.titleMedium, color = p.text)
@@ -1072,10 +1074,10 @@ private fun MixDialog(w: FarmWorld, p: Palette, onMix: (Set<Item>) -> MixResult,
     val missingText = stringResource(R.string.farm_mill_missing)
     val fullText = stringResource(R.string.farm_mix_full)
     val limitText = stringResource(R.string.farm_mix_limit, max)
-    AlertDialog(
+    AppAlertDialog(
         onDismissRequest = onClose,
         containerColor = p.surface,
-        title = { Text(stringResource(R.string.farm_mix_title), style = MaterialTheme.typography.headlineSmall, color = p.text) },
+        title = { DialogTitle(stringResource(R.string.farm_mix_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()).testTag("farm-mix-card"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(stringResource(R.string.farm_mix_hint, max), style = MaterialTheme.typography.bodyLarge, color = p.text)
@@ -1150,7 +1152,7 @@ private fun MixChoice(item: Item, name: String, count: Int, on: Boolean, enabled
         ItemIcon(item, p)
         Spacer(Modifier.width(6.dp))
         Column(Modifier.weight(1f)) {
-            Text(name, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = if (on) FontWeight.Bold else FontWeight.Normal), color = p.text, maxLines = 2)
+            MarqueeText(name, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = if (on) FontWeight.Bold else FontWeight.Normal), color = p.text, maxLines = 2)
             Text("×$count", style = MaterialTheme.typography.bodyLarge, color = p.text)
         }
         if (on) Text("✓", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = p.text)
@@ -1195,7 +1197,7 @@ private fun LakeMenu(w: FarmWorld, now: Long, p: Palette, onFish: () -> Unit, on
  */
 @Composable
 private fun CenteredCard(title: String, p: Palette, onClose: () -> Unit, content: @Composable () -> Unit) {
-    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    AppDialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(
             // Plain tap detection (not clickable), so the card's buttons keep their own meaning for screen readers.
             Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { onClose() } },
@@ -1209,7 +1211,7 @@ private fun CenteredCard(title: String, p: Palette, onClose: () -> Unit, content
                 border = if (p.strongOutlines) BorderStroke(3.dp, p.outline) else null,
             ) {
                 Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Text(title, style = MaterialTheme.typography.headlineSmall, color = p.text)
+                    DialogTitle(title)
                     content()
                 }
             }
@@ -1231,10 +1233,10 @@ private fun MenuButton(title: String, detail: String?, onClick: () -> Unit, modi
 /** The lake's and the net's upgrades, from the lake's menu (they are also in the Build list). */
 @Composable
 private fun LakeUpgradesDialog(w: FarmWorld, p: Palette, onUpgrade: (UpgradeTrack) -> Unit, onClose: () -> Unit) {
-    AlertDialog(
+    AppAlertDialog(
         onDismissRequest = onClose,
         containerColor = p.surface,
-        title = { Text(stringResource(R.string.farm_lake_upgrades), style = MaterialTheme.typography.headlineSmall, color = p.text) },
+        title = { DialogTitle(stringResource(R.string.farm_lake_upgrades)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()).testTag("farm-lake-upgrade-list"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 val open = openUpgrades(w)
@@ -1398,10 +1400,10 @@ private fun LakeDialog(w: FarmWorld, now: Long, p: Palette, change: ((FarmWorld)
         lines.indices.forEach { lines[it] = FishingLine() }
         onClose()
     }
-    AlertDialog(
+    AppAlertDialog(
         onDismissRequest = close,
         containerColor = p.surface,
-        title = { Text(stringResource(R.string.farm_fishing_title), style = MaterialTheme.typography.headlineSmall, color = p.text) },
+        title = { DialogTitle(stringResource(R.string.farm_fishing_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()).testTag("farm-fishing-card"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(stringResource(R.string.farm_fishing_tap_scene), Modifier.testTag("farm-fishing-hint"), style = MaterialTheme.typography.bodyLarge, color = p.text)

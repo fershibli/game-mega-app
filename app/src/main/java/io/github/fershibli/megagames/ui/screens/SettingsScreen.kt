@@ -26,7 +26,6 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -70,10 +69,12 @@ import io.github.fershibli.megagames.core.OneHandZoom
 import io.github.fershibli.megagames.core.Pace
 import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.ui.components.ActionBar
+import io.github.fershibli.megagames.ui.components.AppAlertDialog
 import io.github.fershibli.megagames.ui.components.AppIcon
 import io.github.fershibli.megagames.ui.components.BigButton
 import io.github.fershibli.megagames.ui.components.BigDialog
 import io.github.fershibli.megagames.ui.components.ButtonStyle
+import io.github.fershibli.megagames.ui.components.DialogTitle
 import io.github.fershibli.megagames.ui.components.RoundIconButton
 import io.github.fershibli.megagames.ui.components.Stepper
 import io.github.fershibli.megagames.ui.theme.LocalPalette
@@ -116,10 +117,10 @@ private fun openProject(context: Context) {
 internal fun MissionDialog(onClose: () -> Unit) {
     val p = LocalPalette.current
     val context = LocalContext.current
-    AlertDialog(
+    AppAlertDialog(
         onDismissRequest = onClose,
         containerColor = p.surface,
-        title = { Text(stringResource(R.string.mission_title), style = MaterialTheme.typography.headlineSmall, color = p.text) },
+        title = { DialogTitle(stringResource(R.string.mission_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 for (id in listOf(R.string.mission_why, R.string.mission_promise, R.string.mission_ai, R.string.mission_open)) {
@@ -415,10 +416,10 @@ private fun DeleteSaveProgress(gameName: String, onInterrupt: () -> Unit, onDone
         done()
     }
     val title = stringResource(R.string.delete_save_progress_title)
-    AlertDialog(
+    AppAlertDialog(
         onDismissRequest = onInterrupt,
         containerColor = p.surface,
-        title = { Text(title, style = MaterialTheme.typography.headlineSmall, color = p.text) },
+        title = { DialogTitle(title) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text(stringResource(R.string.delete_save_progress_message, gameName), style = MaterialTheme.typography.bodyLarge, color = p.text)

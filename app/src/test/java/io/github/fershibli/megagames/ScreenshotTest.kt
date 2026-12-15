@@ -1350,4 +1350,22 @@ class ScreenshotTest {
     @Test fun tutorialMahjongPt() = lessonShot("tutorial_mahjong_pt", GameId.MAHJONG, io.github.fershibli.megagames.games.mahjong.mahjongTutorial, tryStep = 4)
     @Test fun tutorialCheckersPt() = lessonShot("tutorial_checkers_pt", GameId.CHECKERS, io.github.fershibli.megagames.games.checkers.checkersTutorial, tryStep = 5)
     @Test fun tutorialCrosswordPt() = lessonShot("tutorial_crossword_pt", GameId.CROSSWORD, io.github.fershibli.megagames.games.crossword.crosswordTutorial, tryStep = 3)
+    /** The "start over" question at the biggest text size, in German (long words); a long button label scrolls. */
+    @Composable
+    private fun RestartQuestion() {
+        io.github.fershibli.megagames.ui.components.BigDialog(
+            title = stringResource(R.string.restart_title),
+            message = stringResource(R.string.restart_message_timed),
+            onDismiss = {},
+            buttons = listOf(
+                stringResource(R.string.restart_positions_time) to {},
+                stringResource(R.string.restart_positions) to {},
+                stringResource(R.string.back) to {},
+            ),
+            primaryIndex = 1,
+        )
+    }
+    @Test fun dialogBigText() = shot("dialog_big_text", Settings(language = io.github.fershibli.megagames.core.AppLanguage.GERMAN, fontScale = Settings.SCALE_MAX)) { RestartQuestion() }
+    @Test fun dialogBigTextDark() = shot("dialog_big_text_dark", Settings(language = io.github.fershibli.megagames.core.AppLanguage.GERMAN, fontScale = Settings.SCALE_MAX, darkMode = true)) { RestartQuestion() }
+    @Test fun dialogNormalText() = shot("dialog_normal_text", Settings(language = io.github.fershibli.megagames.core.AppLanguage.GERMAN)) { RestartQuestion() }
 }

@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -58,9 +57,11 @@ import io.github.fershibli.megagames.ui.components.sideSeat
 import io.github.fershibli.megagames.ui.theme.currentPace
 import io.github.fershibli.megagames.ui.theme.wait
 import io.github.fershibli.megagames.ui.components.AppIcon
+import io.github.fershibli.megagames.ui.components.AppAlertDialog
 import io.github.fershibli.megagames.ui.components.BigButton
 import io.github.fershibli.megagames.ui.components.BigDialog
 import io.github.fershibli.megagames.ui.components.ButtonStyle
+import io.github.fershibli.megagames.ui.components.DialogTitle
 import io.github.fershibli.megagames.ui.components.GameLayout
 import io.github.fershibli.megagames.ui.components.LoadGame
 import io.github.fershibli.megagames.ui.components.StatusPill
@@ -424,10 +425,10 @@ private fun kingType(rules: EasternRules) = if (rules.hands) 8 else 1
 private fun PiecesGuide(rules: EasternRules, variant: String?, onClose: () -> Unit) {
     val p = LocalPalette.current
     val measurer = rememberTextMeasurer(cacheSize = 32)
-    AlertDialog(
+    AppAlertDialog(
         onDismissRequest = onClose,
         containerColor = p.surface,
-        title = { Text(stringResource(rules.texts.guideTitle), style = MaterialTheme.typography.headlineSmall, color = p.text) },
+        title = { DialogTitle(stringResource(rules.texts.guideTitle)) },
         text = {
             Column(Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(stringResource(rules.texts.guideMarks), style = MaterialTheme.typography.bodyLarge, color = p.text)
