@@ -26,4 +26,6 @@
     <string name="pinball_double">Punti doppi</string>
     <string name="pinball_all_lanes">Tutte e tre le corsie accese! Punti ×2 finché non perdi questa pallina.</string>
     <string name="pinball_all_targets">Tutti e tre i bersagli abbattuti! Bonus +400.</string>
+    <string name="pinball_strength">Forza</string>
+    <string name="pinball_strength_description">Forza del lancio: %1$d%%</string>
 </resources>

@@ -26,4 +26,6 @@
     <string name="pinball_double">得分翻倍</string>
     <string name="pinball_all_lanes">三条通道全亮！这个球掉下之前得分 ×2。</string>
     <string name="pinball_all_targets">三个靶子全倒！奖励 +400。</string>
+    <string name="pinball_strength">力度</string>
+    <string name="pinball_strength_description">发射力度：%1$d%%</string>
 </resources>

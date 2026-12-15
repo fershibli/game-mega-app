@@ -26,4 +26,6 @@
     <string name="pinball_double">Double points</string>
     <string name="pinball_all_lanes">Three lanes lit! Points ×2 until this ball is lost.</string>
     <string name="pinball_all_targets">All three targets down! Bonus +400.</string>
+    <string name="pinball_strength">Strength</string>
+    <string name="pinball_strength_description">Launch strength: %1$d%%</string>
 </resources>
