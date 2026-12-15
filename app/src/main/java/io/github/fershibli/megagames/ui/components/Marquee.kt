@@ -187,7 +187,8 @@ fun MarqueeText(
 
 /** True when [layout] shows all of [text] and every line ends where a line may end. */
 internal fun fitsOnLines(layout: TextLayoutResult, text: String, locale: Locale): Boolean {
-    if (layout.hasVisualOverflow) return false
+    // Not hasVisualOverflow: its width part can be set by a fraction of a pixel on a text that fits.
+    if (layout.multiParagraph.didExceedMaxLines || layout.didOverflowHeight) return false
     val breaks = BreakIterator.getLineInstance(locale)
     breaks.setText(text)
     for (line in 0 until layout.lineCount - 1) {

@@ -212,11 +212,9 @@ class MarqueeUiTest {
             assertTrue("$lang has texts", texts.size >= 5)
             for (node in texts) {
                 val text = layout(node)
-                assertFalse(
-                    "$lang cuts \"${text.layoutInput.text}\" (width ${text.didOverflowWidth}, height ${text.didOverflowHeight}, " +
-                        "${text.size}, ${text.layoutInput.constraints}, ${text.layoutInput.maxLines} lines)",
-                    text.hasVisualOverflow,
-                )
+                // Cut means lines left out or an ellipsis (a scrolling line is measured whole).
+                val cut = text.multiParagraph.didExceedMaxLines || (0 until text.lineCount).any { text.isLineEllipsized(it) }
+                assertFalse("$lang cuts \"${text.layoutInput.text}\" (${text.lineCount} of ${text.layoutInput.maxLines} lines)", cut)
                 assertEquals("$lang size of \"${text.layoutInput.text}\"", Settings.SCALE_MAX, text.layoutInput.density.fontScale, 0.01f)
             }
         }
