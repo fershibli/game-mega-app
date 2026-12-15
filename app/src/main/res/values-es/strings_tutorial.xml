@@ -49,4 +49,27 @@
     <string name="tutorial_buraco_unneeded">Para terminar tu turno, elige una carta que no necesites: el 3♠.</string>
     <string name="tutorial_buraco_discard">Toca Descartar. Luego le toca al ordenador.</string>
     <string name="tutorial_buraco_end">Cuando te quedas sin cartas, tomas el muerto y sigues jugando. ¡Buena partida!</string>
+    <string name="tutorial_checkers_goal">El objetivo: capturar todas las fichas del ordenador, o dejarlo sin jugadas.</string>
+    <string name="tutorial_checkers_move">Las fichas avanzan una casilla cada vez, en diagonal, por las casillas oscuras.</string>
+    <string name="tutorial_checkers_choose">Toca una de tus fichas para elegirla.</string>
+    <string name="tutorial_checkers_go">Luego toca la casilla adonde va. Después juega el ordenador.</string>
+    <string name="tutorial_checkers_capture">Cuando puedes saltar una ficha del ordenador, la captura es obligatoria.</string>
+    <string name="tutorial_checkers_your_piece">Tu turno: toca tu ficha.</string>
+    <string name="tutorial_checkers_jump">Ahora toca la casilla vacía justo detrás de la ficha del ordenador. Esa ficha queda capturada.</string>
+    <string name="tutorial_checkers_far">La ficha que llega al otro lado del tablero se convierte en dama.</string>
+    <string name="tutorial_checkers_king_piece">Tu turno: toca esta ficha.</string>
+    <string name="tutorial_checkers_crown">Ahora toca la última fila. La ficha recibe una corona: ya es dama.</string>
+    <string name="tutorial_checkers_king">La dama avanza y retrocede. En las damas brasileñas va tan lejos como quiera en diagonal.</string>
+    <string name="tutorial_checkers_end">¡Eso es todo! Pista muestra una buena jugada, y Deshacer anula la tuya. ¡Buena partida!</string>
+    <string name="tutorial_crossword_goal">El objetivo: descubrir las palabras por sus pistas y escribir una letra en cada casilla.</string>
+    <string name="tutorial_crossword_clue">Aquí está la pista de la palabra elegida, con cuántas letras tiene.</string>
+    <string name="tutorial_crossword_letter">Toca una letra de abajo para escribirla en la casilla elegida.</string>
+    <string name="tutorial_crossword_your_letter">Tu turno: toca la letra siguiente. El círculo muestra cuál es.</string>
+    <string name="tutorial_crossword_hint">¿Dudas? Toca Pista: el juego escribe la letra correcta.</string>
+    <string name="tutorial_crossword_next">La palabra está lista. Toca la flecha para pasar a la palabra siguiente.</string>
+    <string name="tutorial_crossword_right">Cuando una palabra está bien, sus casillas cambian de color.</string>
+    <string name="tutorial_crossword_cross">Las palabras se cruzan: esta casilla es de las dos, por eso su letra ya está puesta.</string>
+    <string name="tutorial_crossword_down_letter">Esta palabra va hacia abajo. Toca la letra con el círculo.</string>
+    <string name="tutorial_crossword_last_letter">Y ahora la última letra.</string>
+    <string name="tutorial_crossword_end">¡Eso es todo! Cuando todas las palabras están bien, el crucigrama termina. ¡Buena partida!</string>
 </resources>

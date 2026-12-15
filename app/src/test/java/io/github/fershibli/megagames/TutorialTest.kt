@@ -60,6 +60,12 @@ class TutorialTest {
     @Test
     fun theMahjongLessonIsFollowedToTheEndByTouchingTiles() = followToTheEnd(GameId.MAHJONG)
 
+    @Test
+    fun theCheckersLessonIsFollowedToTheEndWithTheComputerAnswering() = followToTheEnd(GameId.CHECKERS)
+
+    @Test
+    fun theCrosswordLessonIsFollowedToTheEndByTouchingLettersAndButtons() = followToTheEnd(GameId.CROSSWORD)
+
     private fun followToTheEnd(game: GameId) {
         rule.mainClock.autoAdvance = false
         val guide = TutorialGuide()
@@ -129,6 +135,8 @@ class TutorialTest {
         assertNotNull(tutorialOf(GameId.BURACO))
         assertNotNull(tutorialOf(GameId.SUDOKU))
         assertNotNull(tutorialOf(GameId.MAHJONG))
-        assertEquals(null, tutorialOf(GameId.CHECKERS))
+        assertNotNull(tutorialOf(GameId.CHECKERS))
+        assertNotNull(tutorialOf(GameId.CROSSWORD))
+        assertEquals(null, tutorialOf(GameId.CHESS))
     }
 }

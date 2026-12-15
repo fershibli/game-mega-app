@@ -9,8 +9,11 @@ import kotlinx.serialization.json.JsonElement
  * ([TutorialStep.target], a name the game understands, such as "stock" or "column:3:1").
  */
 class Tutorial(
-    /** The position the lesson starts from, as the game would save it. */
-    val state: () -> JsonElement,
+    /**
+     * The position the lesson starts from, as the game would save it, for the language the game is
+     * played in (only word games need it: their words and clues are in that language).
+     */
+    val state: (AppLanguage) -> JsonElement,
     val steps: List<TutorialStep>,
 )
 

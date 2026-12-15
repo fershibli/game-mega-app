@@ -19,13 +19,20 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -47,7 +54,11 @@ import io.github.fershibli.megagames.ui.components.ButtonStyle
 import io.github.fershibli.megagames.ui.components.GameLayout
 import io.github.fershibli.megagames.ui.components.KeyButton
 import io.github.fershibli.megagames.ui.components.LoadGame
+import io.github.fershibli.megagames.ui.components.LocalTutorial
 import io.github.fershibli.megagames.ui.components.RoundIconButton
+import io.github.fershibli.megagames.ui.components.lets
+import io.github.fershibli.megagames.ui.components.toWindow
+import io.github.fershibli.megagames.ui.components.tutorialSpot
 import io.github.fershibli.megagames.ui.theme.LocalGameLanguage
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.LocalSettings
@@ -128,6 +139,9 @@ private fun CrosswordScreen(state: MutableState<CrosswordState>, host: GameHost)
     val word = s.currentWord()
     val solved = solution.all { (cell, letter) -> s.entries[cell] == letter }
     val scale = LocalSettings.current.pieceScale
+    // In a lesson, the guide says which square, letter or button may be touched.
+    val guide = LocalTutorial.current
+    var grid by remember { mutableStateOf<LayoutCoordinates?>(null) }
 
     val pace = currentPace
     LaunchedEffect(solved) { if (solved) { pace.wait(600); host.finish(GameOutcome(true, null)) } }
@@ -164,13 +178,66 @@ private fun CrosswordScreen(state: MutableState<CrosswordState>, host: GameHost)
         state.value = s.copy(entries = s.entries.toMutableList().also { it[target] = "" }, selected = target, across = w.across)
     }
 
+    fun hint() {
+        solution[s.selected]?.let { type(it) }
+    }
+
+    /** A letter key: in a lesson only the right letter answers, and only when a letter is asked. */
+    fun typeKey(letter: String) {
+        if (guide == null) return type(letter)
+        if (guide.allows(if (letter == solution[s.selected]) "letter" else "key:$letter")) {
+            type(letter)
+            guide.completed()
+        }
+    }
+
+    // Only the rows and columns that hold letters are shown, so the squares are as big as possible.
+    val minR = solution.keys.minOf { it / s.size }
+    val minC = solution.keys.minOf { it % s.size }
+    val rows = solution.keys.maxOf { it / s.size } - minR + 1
+    val cols = solution.keys.maxOf { it % s.size } - minC + 1
+    fun shownCol(c: Int) = if (rtl) cols - 1 - (c - minC) else c - minC
+
+    if (guide != null) {
+        SideEffect {
+            guide.perform = { spot ->
+                when {
+                    spot == "letter" -> solution[s.selected]?.let { type(it) }
+                    spot == "hint" -> hint()
+                    spot == "next" -> moveToWord(1)
+                    spot.startsWith("cell:") -> spot.removePrefix("cell:").toIntOrNull()?.let { select(it, s.across) }
+                }
+            }
+            guide.resolver = { place ->
+                val now = state.value
+                when {
+                    // "letter": the key of the letter that goes in the chosen square.
+                    place == "letter" -> solution[now.selected]?.let { guide.rect("key:$it") }
+                    else -> grid?.takeIf { it.isAttached }?.let { g ->
+                        val cell = g.size.width / cols.toFloat()
+                        fun square(i: Int) = Rect(shownCol(i % s.size) * cell, (i / s.size - minR) * cell, (shownCol(i % s.size) + 1) * cell, (i / s.size - minR + 1) * cell)
+                        // "board", a square ("cell:2") or every square of a word ("word:1", by its number).
+                        val squares = when {
+                            place == "board" -> solution.keys.toList()
+                            place.startsWith("cell:") -> listOfNotNull(place.removePrefix("cell:").toIntOrNull()?.takeIf { it in solution })
+                            place.startsWith("word:") -> s.words.firstOrNull { it.number.toString() == place.removePrefix("word:") }?.cells(s.size).orEmpty()
+                            else -> emptyList()
+                        }
+                        squares.map(::square).takeIf { it.isNotEmpty() }
+                            ?.let { r -> g.toWindow(Rect(r.minOf { it.left }, r.minOf { it.top }, r.maxOf { it.right }, r.maxOf { it.bottom })) }
+                    }
+                }
+            }
+        }
+    }
+
     GameLayout(
         controls = {
             // Clue bar with previous / next word.
             val p = LocalPalette.current
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                RoundIconButton(AppIcon.PREV, stringResource(R.string.crossword_prev), { moveToWord(-1) }, size = 52.dp)
-                Surface(Modifier.weight(1f), shape = RoundedCornerShape(16.dp), color = p.highlight.copy(alpha = 0.45f)) {
+                RoundIconButton(AppIcon.PREV, stringResource(R.string.crossword_prev), { moveToWord(-1); guide?.completed() }, Modifier.tutorialSpot("prev"), size = 52.dp, enabled = guide.lets("prev"))
+                Surface(Modifier.weight(1f).tutorialSpot("clue"), shape = RoundedCornerShape(16.dp), color = p.highlight.copy(alpha = 0.45f)) {
                     val dir = if (word?.across == true) stringResource(R.string.crossword_across) else stringResource(R.string.crossword_down)
                     // Once a word is right (on the levels that show right and wrong), it is shown as
                     // written, with its accents and hyphens: the grid itself has letters only.
@@ -181,7 +248,7 @@ private fun CrosswordScreen(state: MutableState<CrosswordState>, host: GameHost)
                         style = MaterialTheme.typography.titleMedium, color = p.text, textAlign = TextAlign.Center,
                     )
                 }
-                RoundIconButton(AppIcon.NEXT, stringResource(R.string.crossword_next), { moveToWord(1) }, size = 52.dp, filled = true)
+                RoundIconButton(AppIcon.NEXT, stringResource(R.string.crossword_next), { moveToWord(1); guide?.completed() }, Modifier.tutorialSpot("next"), size = 52.dp, filled = true, enabled = guide.lets("next"))
             }
             val keyHeight = (54 * scale).dp
             if (useBank && word != null) {
@@ -198,27 +265,27 @@ private fun CrosswordScreen(state: MutableState<CrosswordState>, host: GameHost)
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     bank.chunked(perRow.coerceAtLeast(1)).forEach { row ->
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            row.forEach { l -> KeyButton(l, { type(l) }, Modifier.weight(1f).height(keyHeight)) }
+                            row.forEach { l -> KeyButton(l, { typeKey(l) }, Modifier.weight(1f).height(keyHeight).tutorialSpot("key:$l")) }
                             if (row.size < perRow) repeat(perRow - row.size) { androidx.compose.foundation.layout.Spacer(Modifier.weight(1f)) }
                         }
                     }
                 }
             } else {
-                val rows = WordKit.keyboard(s.language)
+                val keyRows = WordKit.keyboard(s.language)
                 Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    rows.forEach { row ->
+                    keyRows.forEach { row ->
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            row.forEach { key -> KeyButton(key, { type(key) }, Modifier.weight(1f).height(keyHeight)) }
+                            row.forEach { k -> KeyButton(k, { typeKey(k) }, Modifier.weight(1f).height(keyHeight).tutorialSpot("key:$k")) }
                         }
                     }
                 }
             }
             ActionBar {
-                BigButton("", ::erase, icon = AppIcon.ERASE, style = ButtonStyle.SECONDARY, compact = true)
-                BigButton(stringResource(R.string.hint), {
-                    val correct = solution[s.selected] ?: return@BigButton
-                    type(correct)
-                }, icon = AppIcon.HINT, style = ButtonStyle.SECONDARY, compact = true)
+                BigButton("", { erase(); guide?.completed() }, Modifier.tutorialSpot("erase"), icon = AppIcon.ERASE, style = ButtonStyle.SECONDARY, enabled = guide.lets("erase"), compact = true)
+                BigButton(
+                    stringResource(R.string.hint), { hint(); guide?.completed() }, Modifier.tutorialSpot("hint"), icon = AppIcon.HINT, style = ButtonStyle.SECONDARY,
+                    enabled = guide.lets("hint"), compact = true,
+                )
             }
         },
     ) {
@@ -227,17 +294,12 @@ private fun CrosswordScreen(state: MutableState<CrosswordState>, host: GameHost)
         val wordCells = word?.cells(s.size)?.toSet() ?: emptySet()
         val correctWords = if (showErrors) s.words.filter { w -> w.cells(s.size).all { s.entries[it] == solution[it] } }.flatMap { it.cells(s.size) }.toSet() else emptySet()
         val starts = remember(s.words) { s.words.associate { it.cell(0, s.size) to it.number } }
-        // Only the rows and columns that hold letters are shown, so the squares are as big as possible.
-        val minR = solution.keys.minOf { it / s.size }
-        val minC = solution.keys.minOf { it % s.size }
-        val rows = solution.keys.maxOf { it / s.size } - minR + 1
-        val cols = solution.keys.maxOf { it % s.size } - minC + 1
-        fun shownCol(c: Int) = if (rtl) cols - 1 - (c - minC) else c - minC
         BoxWithConstraints(Modifier.fillMaxSize().padding(8.dp), contentAlignment = Alignment.Center) {
             val cellDp = minOf(maxWidth / cols, maxHeight / rows)
             Canvas(
                 Modifier
                     .size(cellDp * cols, cellDp * rows)
+                    .onGloballyPositioned { grid = it }
                     .pointerInput(s) {
                         detectTapGestures { pos ->
                             val cell = size.width / cols.toFloat()
@@ -246,7 +308,9 @@ private fun CrosswordScreen(state: MutableState<CrosswordState>, host: GameHost)
                             val r = minR + (pos.y / cell).toInt().coerceIn(0, rows - 1)
                             val i = r * s.size + c
                             if (i !in solution) return@detectTapGestures
+                            if (guide != null && !guide.allows("cell:$i")) return@detectTapGestures
                             if (i == s.selected) select(i, !s.across) else select(i, s.across)
+                            guide?.completed()
                         }
                     },
             ) {

@@ -49,4 +49,27 @@
     <string name="tutorial_buraco_unneeded">Um deinen Zug zu beenden, wähle eine Karte, die du nicht brauchst: die 3♠.</string>
     <string name="tutorial_buraco_discard">Tippe auf Ablegen. Dann ist der Computer dran.</string>
     <string name="tutorial_buraco_end">Wenn deine Hand leer ist, nimmst du den Reservestapel und spielst weiter. Viel Spaß!</string>
+    <string name="tutorial_checkers_goal">Das Ziel: alle Steine des Computers schlagen, oder ihm keinen Zug mehr lassen.</string>
+    <string name="tutorial_checkers_move">Die Steine ziehen ein Feld nach vorn, schräg, auf den dunklen Feldern.</string>
+    <string name="tutorial_checkers_choose">Tippe auf einen deiner Steine, um ihn zu wählen.</string>
+    <string name="tutorial_checkers_go">Dann tippe auf das Feld, wohin er zieht. Danach ist der Computer dran.</string>
+    <string name="tutorial_checkers_capture">Wenn du über einen Stein des Computers springen kannst, musst du schlagen.</string>
+    <string name="tutorial_checkers_your_piece">Du bist dran: Tippe auf deinen Stein.</string>
+    <string name="tutorial_checkers_jump">Tippe jetzt auf das leere Feld direkt hinter dem Stein des Computers. Er ist geschlagen.</string>
+    <string name="tutorial_checkers_far">Ein Stein, der die andere Seite des Bretts erreicht, wird zur Dame.</string>
+    <string name="tutorial_checkers_king_piece">Du bist dran: Tippe auf diesen Stein.</string>
+    <string name="tutorial_checkers_crown">Tippe jetzt auf die letzte Reihe. Der Stein bekommt eine Krone: Er ist eine Dame.</string>
+    <string name="tutorial_checkers_king">Eine Dame zieht vorwärts und rückwärts. Bei der brasilianischen Dame zieht sie schräg so weit sie will.</string>
+    <string name="tutorial_checkers_end">Das war’s! Tipp zeigt einen guten Zug, und Rückgängig nimmt deinen zurück. Viel Spaß!</string>
+    <string name="tutorial_crossword_goal">Das Ziel: die Wörter anhand der Hinweise finden und in jedes Feld einen Buchstaben schreiben.</string>
+    <string name="tutorial_crossword_clue">Hier steht der Hinweis zum gewählten Wort und wie viele Buchstaben es hat.</string>
+    <string name="tutorial_crossword_letter">Tippe unten auf einen Buchstaben, um ihn in das gewählte Feld zu schreiben.</string>
+    <string name="tutorial_crossword_your_letter">Du bist dran: Tippe auf den nächsten Buchstaben. Der Kreis zeigt, welcher.</string>
+    <string name="tutorial_crossword_hint">Unsicher? Tippe auf Tipp: Das Spiel schreibt den richtigen Buchstaben.</string>
+    <string name="tutorial_crossword_next">Das Wort ist fertig. Tippe auf den Pfeil, um zum nächsten Wort zu gehen.</string>
+    <string name="tutorial_crossword_right">Wenn ein Wort stimmt, ändern seine Felder die Farbe.</string>
+    <string name="tutorial_crossword_cross">Die Wörter kreuzen sich: Dieses Feld gehört zu beiden, deshalb steht sein Buchstabe schon da.</string>
+    <string name="tutorial_crossword_down_letter">Dieses Wort geht nach unten. Tippe auf den Buchstaben mit dem Kreis.</string>
+    <string name="tutorial_crossword_last_letter">Und jetzt der letzte Buchstabe.</string>
+    <string name="tutorial_crossword_end">Das war’s! Wenn alle Wörter stimmen, ist das Rätsel gelöst. Viel Spaß!</string>
 </resources>

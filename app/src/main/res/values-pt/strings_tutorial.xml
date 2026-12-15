@@ -49,4 +49,27 @@
     <string name="tutorial_buraco_unneeded">Para terminar a vez, escolha uma carta que você não quer: o 3♠.</string>
     <string name="tutorial_buraco_discard">Toque em Descartar. Depois é a vez do computador.</string>
     <string name="tutorial_buraco_end">Quando sua mão acaba, você pega o morto e continua. Bom jogo!</string>
+    <string name="tutorial_checkers_goal">O objetivo: capturar todas as peças do computador, ou deixá-lo sem jogadas.</string>
+    <string name="tutorial_checkers_move">As peças andam uma casa de cada vez para a frente, na diagonal, pelas casas escuras.</string>
+    <string name="tutorial_checkers_choose">Toque numa das suas peças para escolhê-la.</string>
+    <string name="tutorial_checkers_go">Depois toque na casa para onde ela vai. Aí o computador joga.</string>
+    <string name="tutorial_checkers_capture">Quando você pode pular uma peça do computador, a captura é obrigatória.</string>
+    <string name="tutorial_checkers_your_piece">Sua vez: toque na sua peça.</string>
+    <string name="tutorial_checkers_jump">Agora toque na casa vazia logo depois da peça do computador. Ela é capturada.</string>
+    <string name="tutorial_checkers_far">A peça que chega ao outro lado do tabuleiro vira dama.</string>
+    <string name="tutorial_checkers_king_piece">Sua vez: toque nesta peça.</string>
+    <string name="tutorial_checkers_crown">Agora toque na última fileira. A peça ganha uma coroa: virou dama.</string>
+    <string name="tutorial_checkers_king">A dama anda para a frente e para trás. Nas damas brasileiras, ela vai quantas casas quiser na diagonal.</string>
+    <string name="tutorial_checkers_end">É isso! Dica mostra uma boa jogada, e Desfazer volta a sua. Bom jogo!</string>
+    <string name="tutorial_crossword_goal">O objetivo: descobrir as palavras pelas dicas e escrever uma letra em cada quadradinho.</string>
+    <string name="tutorial_crossword_clue">Aqui fica a dica da palavra escolhida, com o número de letras.</string>
+    <string name="tutorial_crossword_letter">Toque numa letra lá embaixo para escrevê-la no quadradinho escolhido.</string>
+    <string name="tutorial_crossword_your_letter">Sua vez: toque na próxima letra. O círculo mostra qual é.</string>
+    <string name="tutorial_crossword_hint">Na dúvida? Toque em Dica: o jogo escreve a letra certa.</string>
+    <string name="tutorial_crossword_next">A palavra está pronta. Toque na seta para ir à próxima palavra.</string>
+    <string name="tutorial_crossword_right">Quando uma palavra está certa, os quadradinhos dela mudam de cor.</string>
+    <string name="tutorial_crossword_cross">As palavras se cruzam: este quadradinho é das duas, por isso a letra já está lá.</string>
+    <string name="tutorial_crossword_down_letter">Esta palavra vai para baixo. Toque na letra com o círculo.</string>
+    <string name="tutorial_crossword_last_letter">E agora a última letra.</string>
+    <string name="tutorial_crossword_end">É isso! Quando todas as palavras estão certas, o jogo termina. Bom jogo!</string>
 </resources>

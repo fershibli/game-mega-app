@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -18,12 +19,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -46,7 +50,11 @@ import io.github.fershibli.megagames.ui.components.BigButton
 import io.github.fershibli.megagames.ui.components.ButtonStyle
 import io.github.fershibli.megagames.ui.components.GameLayout
 import io.github.fershibli.megagames.ui.components.LoadGame
+import io.github.fershibli.megagames.ui.components.LocalTutorial
 import io.github.fershibli.megagames.ui.components.StatusPill
+import io.github.fershibli.megagames.ui.components.lets
+import io.github.fershibli.megagames.ui.components.toWindow
+import io.github.fershibli.megagames.ui.components.tutorialSpot
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.currentPace
 import io.github.fershibli.megagames.ui.theme.wait
@@ -117,6 +125,9 @@ private fun CheckersScreen(state: MutableState<CheckersState>, host: GameHost, r
     val legal = remember(s) { if (s.turn != 0 && human(s.turn)) Checkers.legalMoves(board, s.turn, rules) else emptyList() }
     val candidates = if (partial.isEmpty()) emptyList() else legal.filter { it.path.size >= partial.size && it.path.subList(0, partial.size) == partial }
     val mustCapture = legal.firstOrNull()?.captured?.isNotEmpty() == true
+    // In a lesson, the guide says which square may be touched and is told where the squares are.
+    val guide = LocalTutorial.current
+    var boardCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
 
     val pace = currentPace
     LaunchedEffect(s) {
@@ -140,6 +151,13 @@ private fun CheckersScreen(state: MutableState<CheckersState>, host: GameHost, r
                 pace.wait(700)
                 host.finish(GameOutcome(s.winner == Checkers.PLAYER, detail))
             }
+            // In a lesson the computer answers with its first legal move, which the lesson's
+            // position is built around, and only then is the player's move counted as done.
+            s.turn == Checkers.AI && guide != null -> {
+                pace.wait(500)
+                Checkers.legalMoves(board, Checkers.AI, rules).firstOrNull()?.let { state.value = advanceCheckers(s, it, rules) }
+                guide.completed()
+            }
             s.turn == Checkers.AI && !together -> {
                 pace.wait(600)
                 val move = withContext(Dispatchers.Default) { Checkers.bestMove(board, Checkers.AI, rules, host.difficulty, Random.Default) }
@@ -157,22 +175,39 @@ private fun CheckersScreen(state: MutableState<CheckersState>, host: GameHost, r
         if (together && next.turn != 0) handoff.passTo(if (next.turn == Checkers.PLAYER) firstSeat else secondSeat)
     }
 
-    fun tap(sq: Int) {
-        if (s.turn == 0 || !human(s.turn)) return
+    /** Answers a touch of square [sq]; true when it played a move. */
+    fun tap(sq: Int): Boolean {
+        if (s.turn == 0 || !human(s.turn)) return false
         if (partial.isNotEmpty()) {
             val ahead = candidates.filter { it.path.size > partial.size }
             // The final square of a capture that can only be done one way: play it at once.
             val finals = ahead.filter { it.to == sq }
-            if (finals.isNotEmpty() && results(finals) == 1) return play(finals.first())
+            if (finals.isNotEmpty() && results(finals) == 1) {
+                play(finals.first())
+                return true
+            }
             // Otherwise one more landing square of a multiple capture.
             val steps = ahead.filter { it.path[partial.size] == sq }
             if (steps.isNotEmpty()) {
-                if (results(steps) == 1) return play(steps.first())
+                if (results(steps) == 1) {
+                    play(steps.first())
+                    return true
+                }
                 partial = partial + sq
-                return
+                return false
             }
         }
         partial = if (legal.any { it.from == sq }) listOf(sq) else emptyList()
+        return false
+    }
+
+    if (guide != null) {
+        SideEffect {
+            guide.perform = { spot -> spot.removePrefix("square:").toIntOrNull()?.let { tap(it) } }
+            guide.resolver = { place ->
+                boardCoordinates?.takeIf { it.isAttached }?.let { c -> checkersPlaceRect(place, c.size.width.toFloat(), n)?.let { c.toWindow(it) } }
+            }
+        }
     }
 
     Box(Modifier.fillMaxSize()) {
@@ -200,11 +235,15 @@ private fun CheckersScreen(state: MutableState<CheckersState>, host: GameHost, r
                 ActionBar {
                     BigButton(stringResource(R.string.undo), {
                         history.removeLastOrNull()?.let { state.value = it; partial = emptyList(); hint = null }
-                    }, icon = AppIcon.UNDO, style = ButtonStyle.SECONDARY, enabled = history.isNotEmpty() && s.turn != 0 && human(s.turn))
+                        guide?.completed()
+                    }, Modifier.tutorialSpot("undo"), icon = AppIcon.UNDO, style = ButtonStyle.SECONDARY,
+                        enabled = history.isNotEmpty() && s.turn != 0 && human(s.turn) && guide.lets("undo"))
                     BigButton(stringResource(R.string.hint), {
                         hint = Checkers.bestMove(board, s.turn, rules, Difficulty.MEDIUM, Random.Default)
                         partial = emptyList()
-                    }, icon = AppIcon.HINT, style = ButtonStyle.SECONDARY, enabled = s.turn != 0 && human(s.turn))
+                        guide?.completed()
+                    }, Modifier.tutorialSpot("hint"), icon = AppIcon.HINT, style = ButtonStyle.SECONDARY,
+                        enabled = s.turn != 0 && human(s.turn) && guide.lets("hint"))
                 }
             },
         ) {
@@ -223,13 +262,24 @@ private fun CheckersScreen(state: MutableState<CheckersState>, host: GameHost, r
                     Modifier
                         .size(side)
                         .testTag("checkers-board")
+                        .onGloballyPositioned { boardCoordinates = it }
                         .pointerInput(s, partial, legal) {
                             detectTapGestures { pos ->
                                 val frame = size.width * 0.03f
                                 val cell = (size.width - frame * 2) / n
                                 val c = ((pos.x - frame) / cell).toInt()
                                 val r = ((pos.y - frame) / cell).toInt()
-                                if (pos.x >= frame && pos.y >= frame && c in 0 until n && r in 0 until n) tap(r * n + c)
+                                if (pos.x < frame || pos.y < frame || c !in 0 until n || r !in 0 until n) return@detectTapGestures
+                                val sq = r * n + c
+                                when {
+                                    guide == null -> tap(sq)
+                                    // In a lesson only the step's square answers, and a move is done
+                                    // once the computer has answered it (see the computer's turn above).
+                                    s.turn != 0 && human(s.turn) && guide.allows("square:$sq") -> {
+                                        val moved = tap(sq)
+                                        if (!moved || state.value.turn != Checkers.AI) guide.completed()
+                                    }
+                                }
                             }
                         },
                 ) {
@@ -281,3 +331,16 @@ private fun CheckersScreen(state: MutableState<CheckersState>, host: GameHost, r
     }
 }
 
+/**
+ * Where a place of a lesson is on a board [width] pixels wide with [n] squares a side: "board" or
+ * a square ("square:42", row × n + column).
+ */
+internal fun checkersPlaceRect(place: String, width: Float, n: Int): Rect? {
+    val frame = width * 0.03f
+    val cell = (width - frame * 2) / n
+    if (place == "board") return Rect(frame, frame, frame + cell * n, frame + cell * n)
+    val sq = place.removePrefix("square:").toIntOrNull()?.takeIf { place.startsWith("square:") && it in 0 until n * n } ?: return null
+    val left = frame + (sq % n) * cell
+    val top = frame + (sq / n) * cell
+    return Rect(left, top, left + cell, top + cell)
+}
