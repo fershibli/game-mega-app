@@ -13,6 +13,7 @@
     <string name="decrease">小さく</string>
     <string name="increase">大きく</string>
     <string name="zoom_reset">拡大をもとに戻す</string>
+    <string name="zoom_home">最初の位置に戻る</string>
     <string name="zoom_hint">指2本でドラッグすると、盤面の残りが見えます</string>
     <string name="zoom_hint_one">ドラッグすると、盤面の残りが見えます</string>
     <string name="zoom_hint_clues">数字をドラッグすると、盤面の残りが見えます</string>
