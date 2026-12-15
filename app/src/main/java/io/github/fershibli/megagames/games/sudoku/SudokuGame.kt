@@ -12,15 +12,21 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -37,7 +43,11 @@ import io.github.fershibli.megagames.ui.components.BigButton
 import io.github.fershibli.megagames.ui.components.ButtonStyle
 import io.github.fershibli.megagames.ui.components.GameLayout
 import io.github.fershibli.megagames.ui.components.LoadGame
+import io.github.fershibli.megagames.ui.components.LocalTutorial
 import io.github.fershibli.megagames.ui.components.StatusPill
+import io.github.fershibli.megagames.ui.components.lets
+import io.github.fershibli.megagames.ui.components.toWindow
+import io.github.fershibli.megagames.ui.components.tutorialSpot
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.LocalSettings
 import kotlinx.serialization.Serializable
@@ -75,6 +85,9 @@ private fun SudokuScreen(state: MutableState<SudokuState>, host: GameHost) {
     val history = remember { mutableStateListOf<SudokuState>() }
     val showErrors = host.difficulty != Difficulty.HARD
     val scale = LocalSettings.current.pieceScale
+    // In a lesson, the guide says which place may be touched and is told where the places are.
+    val guide = LocalTutorial.current
+    var board by remember { mutableStateOf<LayoutCoordinates?>(null) }
 
     fun update(next: SudokuState) {
         if (next == s) return
@@ -109,6 +122,34 @@ private fun SudokuScreen(state: MutableState<SudokuState>, host: GameHost) {
 
     val counts = IntArray(10).also { c -> s.values.forEach { c[it]++ } }
 
+    fun undo() {
+        history.removeLastOrNull()?.let { state.value = it }
+    }
+    fun toggleNotes() {
+        state.value = s.copy(notesMode = !s.notesMode)
+    }
+    fun select(cell: Int) {
+        state.value = state.value.copy(selected = cell)
+    }
+    if (guide != null) {
+        SideEffect {
+            guide.perform = { spot ->
+                when (spot) {
+                    "notes" -> toggleNotes()
+                    "hint" -> hint()
+                    "undo" -> undo()
+                    "erase" -> place(0)
+                    else -> {
+                        val n = spot.substringAfter(":").toIntOrNull()
+                        if (n != null && spot.startsWith("cell:")) select(n)
+                        if (n != null && spot.startsWith("key:")) place(n)
+                    }
+                }
+            }
+            guide.resolver = { place -> board?.takeIf { it.isAttached }?.let { c -> sudokuPlaceRect(place, c.size.width / 9f)?.let { c.toWindow(it) } } }
+        }
+    }
+
     GameLayout(
         status = {
             StatusPill(if (s.notesMode) stringResource(R.string.sudoku_notes_on) else stringResource(R.string.sudoku_tap_cell))
@@ -119,27 +160,63 @@ private fun SudokuScreen(state: MutableState<SudokuState>, host: GameHost) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     for (v in row) {
                         BigButton(
-                            v.toString(), { place(v) }, Modifier.weight(1f).height(keyHeight),
+                            v.toString(), { place(v); guide?.completed() }, Modifier.weight(1f).height(keyHeight).tutorialSpot("key:$v"),
                             style = if (s.notesMode) ButtonStyle.SECONDARY else ButtonStyle.PRIMARY,
-                            enabled = counts[v] < 9, compact = true, bigText = true,
+                            enabled = counts[v] < 9 && guide.lets("key:$v"), compact = true, bigText = true,
                         )
                     }
                     if (row.last == 9) {
-                        BigButton("", { place(0) }, Modifier.weight(1f).height(keyHeight), icon = AppIcon.ERASE, style = ButtonStyle.SECONDARY, compact = true)
+                        BigButton(
+                            "", { place(0); guide?.completed() }, Modifier.weight(1f).height(keyHeight).tutorialSpot("erase"), icon = AppIcon.ERASE, style = ButtonStyle.SECONDARY,
+                            enabled = guide.lets("erase"), compact = true,
+                        )
                     }
                 }
             }
             ActionBar {
-                BigButton(stringResource(R.string.undo), { history.removeLastOrNull()?.let { state.value = it } }, icon = AppIcon.UNDO, style = ButtonStyle.SECONDARY, enabled = history.isNotEmpty(), compact = true)
-                BigButton(stringResource(R.string.hint), ::hint, icon = AppIcon.HINT, style = ButtonStyle.SECONDARY, compact = true)
-                BigButton(stringResource(R.string.sudoku_notes), { state.value = s.copy(notesMode = !s.notesMode) }, icon = AppIcon.PENCIL, style = if (s.notesMode) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, compact = true)
+                BigButton(
+                    stringResource(R.string.undo), { undo(); guide?.completed() }, Modifier.tutorialSpot("undo"), icon = AppIcon.UNDO, style = ButtonStyle.SECONDARY,
+                    enabled = history.isNotEmpty() && guide.lets("undo"), compact = true,
+                )
+                BigButton(
+                    stringResource(R.string.hint), { hint(); guide?.completed() }, Modifier.tutorialSpot("hint"), icon = AppIcon.HINT, style = ButtonStyle.SECONDARY,
+                    enabled = guide.lets("hint"), compact = true,
+                )
+                BigButton(
+                    stringResource(R.string.sudoku_notes), { toggleNotes(); guide?.completed() }, Modifier.tutorialSpot("notes"), icon = AppIcon.PENCIL,
+                    style = if (s.notesMode) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, enabled = guide.lets("notes"), compact = true,
+                )
             }
         },
     ) {
         BoxWithConstraints(Modifier.fillMaxSize().padding(8.dp), contentAlignment = Alignment.Center) {
             val side = minOf(maxWidth, maxHeight)
-            SudokuBoard(s, showErrors, Modifier.size(side).testTag("sudoku-board")) { state.value = state.value.copy(selected = it) }
+            SudokuBoard(s, showErrors, Modifier.size(side).testTag("sudoku-board").onGloballyPositioned { board = it }) { cell ->
+                if (guide == null || guide.allows("cell:$cell")) {
+                    select(cell)
+                    guide?.completed()
+                }
+            }
         }
+    }
+}
+
+/**
+ * Where a place of a lesson is on a board whose squares are [cell] pixels wide: "board", a square
+ * ("cell:40"), a row ("row:0"), a column ("col:4") or a 3×3 box ("box:0", counted row by row).
+ */
+internal fun sudokuPlaceRect(place: String, cell: Float): Rect? {
+    val parts = place.split(":")
+    val n = parts.getOrNull(1)?.toIntOrNull()
+    fun cells(row: Int, col: Int, rows: Int, cols: Int) = Rect(col * cell, row * cell, (col + cols) * cell, (row + rows) * cell)
+    return when {
+        parts[0] == "board" -> cells(0, 0, 9, 9)
+        n == null -> null
+        parts[0] == "cell" && n in 0 until 81 -> cells(n / 9, n % 9, 1, 1)
+        parts[0] == "row" && n in 0 until 9 -> cells(n, 0, 1, 9)
+        parts[0] == "col" && n in 0 until 9 -> cells(0, n, 9, 1)
+        parts[0] == "box" && n in 0 until 9 -> cells(n / 3 * 3, n % 3 * 3, 3, 3)
+        else -> null
     }
 }
 

@@ -77,6 +77,9 @@ class TutorialGuide {
     }
 }
 
+/** Whether a button named [place] may be pressed: always in a normal game, only when it is the step's place in a lesson. */
+fun TutorialGuide?.lets(place: String): Boolean = this == null || expected == place
+
 /** The lesson being played on this game, or `null` in a normal game. */
 val LocalTutorial = staticCompositionLocalOf<TutorialGuide?> { null }
 

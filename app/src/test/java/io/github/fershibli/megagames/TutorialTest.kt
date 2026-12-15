@@ -51,6 +51,15 @@ class TutorialTest {
     @Test
     fun theJourneyLessonIsFollowedToTheEndByTouchingTheButtons() = followToTheEnd(GameId.JOURNEY)
 
+    @Test
+    fun theBuracoLessonIsFollowedToTheEndByTouchingCardsAndButtons() = followToTheEnd(GameId.BURACO)
+
+    @Test
+    fun theSudokuLessonIsFollowedToTheEndByTouchingSquaresAndKeys() = followToTheEnd(GameId.SUDOKU)
+
+    @Test
+    fun theMahjongLessonIsFollowedToTheEndByTouchingTiles() = followToTheEnd(GameId.MAHJONG)
+
     private fun followToTheEnd(game: GameId) {
         rule.mainClock.autoAdvance = false
         val guide = TutorialGuide()
@@ -117,6 +126,9 @@ class TutorialTest {
     fun aGameWithoutALessonGoesToItsPageOfRules() {
         assertNotNull(tutorialOf(GameId.SOLITAIRE))
         assertNotNull(tutorialOf(GameId.JOURNEY))
-        assertEquals(null, tutorialOf(GameId.SUDOKU))
+        assertNotNull(tutorialOf(GameId.BURACO))
+        assertNotNull(tutorialOf(GameId.SUDOKU))
+        assertNotNull(tutorialOf(GameId.MAHJONG))
+        assertEquals(null, tutorialOf(GameId.CHECKERS))
     }
 }
