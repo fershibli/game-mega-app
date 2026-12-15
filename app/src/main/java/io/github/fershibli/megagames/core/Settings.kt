@@ -88,6 +88,12 @@ enum class OneHandZoom(@StringRes val label: Int, @StringRes val description: In
 enum class NameScroll {
     /** When the person taps and holds the game. */
     ON_HOLD,
+
+    /** When the list stops scrolling: the long names on screen scroll once, one after the other. */
+    AFTER_SCROLL,
+
+    /** All the time while the list is still: the long names on screen take turns, one at a time. */
+    ALWAYS,
 }
 
 @Immutable

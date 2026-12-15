@@ -44,6 +44,9 @@ import io.github.fershibli.megagames.ui.components.FloatingGear
 import io.github.fershibli.megagames.ui.components.TopBar
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.LocalSettings
+import io.github.fershibli.megagames.core.Motion
+import io.github.fershibli.megagames.core.NameScroll
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.MutatePriority
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.runtime.derivedStateOf
@@ -51,6 +54,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import io.github.fershibli.megagames.ui.theme.currentHaptics
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import androidx.compose.runtime.snapshotFlow
 
 /**
  * What the home screen lists: games grouped under category headings ([grouped]), or one single
@@ -85,7 +91,9 @@ private const val CYCLES = 1000
  * games, puzzles...), scrolling endlessly in both directions (the list wraps around). Each
  * thumbnail has its name on a strip at the bottom (unless turned off in the settings) and a
  * spoken name for TalkBack. A name too long for its strip ends in "…"; tapping and holding the
- * game scrolls the whole name once, one name at a time ([NameTicker]). The games with a game in
+ * game scrolls the whole name once. Depending on the settings, the long names on screen also
+ * scroll by themselves when the list stops, or all the time while it is still: one at a time, in
+ * reading order ([NameTicker]), and never with the movement setting turned off. The games with a game in
  * progress ([inProgress]) carry a small "continue" mark in the corner.
  */
 @Composable
@@ -106,6 +114,11 @@ fun HomeScreen(onGame: (GameId) -> Unit, onSettings: () -> Unit, order: HomeOrde
     val ticker = remember(entries) { NameTicker() }
     val scope = rememberCoroutineScope()
     val haptics = currentHaptics
+    val settings = LocalSettings.current
+    val nameScroll = settings.nameScroll
+    if (showNames && nameScroll != NameScroll.ON_HOLD && settings.motion != Motion.NONE) {
+        LaunchedEffect(state, ticker, nameScroll) { scrollNamesInTurn(state, ticker, always = nameScroll == NameScroll.ALWAYS) }
+    }
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             TopBar(stringResource(R.string.choose_game), onSettings)
@@ -191,4 +204,48 @@ private fun ContinueMark(modifier: Modifier = Modifier) {
         }
         drawPath(triangle, p.onPrimary)
     }
+}
+
+/** Pause after the list stops, and between two names, before the next one scrolls (ms). */
+private const val AUTO_PAUSE = 1_000L
+private const val AUTO_GAP = 400L
+
+/** Pause between two rounds of names in the "always" mode (ms). */
+private const val ROUND_PAUSE = 2_500L
+
+/**
+ * Scrolls the long names on screen one after the other each time the list comes to rest, in
+ * reading order (the grid's own order, which also follows right-to-left languages). In the
+ * [always] mode the rounds go on until the list moves again; otherwise there is one round after
+ * each scroll. A round with no long name on screen ends the loop, so a still screen with only
+ * short names does no work at all. Moving the list stops the name scrolling at once.
+ */
+private suspend fun scrollNamesInTurn(state: LazyGridState, ticker: NameTicker, always: Boolean) {
+    var scrolled = false
+    snapshotFlow { state.isScrollInProgress }.collectLatest { moving ->
+        if (moving) {
+            scrolled = true
+            return@collectLatest
+        }
+        if (!always && !scrolled) return@collectLatest
+        delay(AUTO_PAUSE)
+        while (true) {
+            val names = longNamesOnScreen(state, ticker)
+            for (index in names) {
+                ticker.play(index)
+                delay(AUTO_GAP)
+            }
+            if (!always || names.isEmpty()) break
+            delay(ROUND_PAUSE)
+        }
+    }
+}
+
+/** Grid indexes of the games fully on screen whose name does not fit, in reading order. */
+private fun longNamesOnScreen(state: LazyGridState, ticker: NameTicker): List<Int> {
+    val layout = state.layoutInfo
+    return layout.visibleItemsInfo
+        .filter { it.index in ticker.overflowing && it.offset.y >= layout.viewportStartOffset && it.offset.y + it.size.height <= layout.viewportEndOffset }
+        .map { it.index }
+        .sorted()
 }
