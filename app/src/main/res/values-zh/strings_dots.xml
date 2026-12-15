@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dots_variant_goals">目标模式</string>
+    <string name="dots_variant_goals_desc">在步数用完之前收集指定的圆点。</string>
+    <string name="dots_variant_free">自由模式</string>
+    <string name="dots_variant_free_desc">不限步数：每连一条线都能得分。连成 5 个或更多圆点的线会留下一颗星星，点一下星星就能消除它周围的圆点。</string>
+    <string name="dots_points">得分：%1$d</string>
+</resources>

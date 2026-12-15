@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dots_variant_goals">Con obiettivi</string>
+    <string name="dots_variant_goals_desc">Raccogli i puntini richiesti prima di finire le mosse.</string>
+    <string name="dots_variant_free">Gioco libero</string>
+    <string name="dots_variant_free_desc">Nessun limite di mosse: ogni linea vale punti. Una linea di 5 puntini o più lascia una stella; toccala per eliminare i puntini intorno.</string>
+    <string name="dots_points">Punti: %1$d</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dots_variant_goals">Mit Zielen</string>
+    <string name="dots_variant_goals_desc">Sammle die verlangten Punkte, bevor deine Züge aufgebraucht sind.</string>
+    <string name="dots_variant_free">Freies Spiel</string>
+    <string name="dots_variant_free_desc">Keine Zugbegrenzung: Jede Linie bringt Punkte auf den Punktestand. Eine Linie aus 5 oder mehr Punkten hinterlässt einen Stern; tippe ihn an, um die Punkte ringsum zu entfernen.</string>
+    <string name="dots_points">Punktestand: %1$d</string>
+</resources>

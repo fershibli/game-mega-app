@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dots_variant_goals">With goals</string>
+    <string name="dots_variant_goals_desc">Collect the dots asked for before the moves run out.</string>
+    <string name="dots_variant_free">Free play</string>
+    <string name="dots_variant_free_desc">No move limit: every line scores points. A line of 5 or more dots leaves a star; tap it to clear the dots around it.</string>
+    <string name="dots_points">Points: %1$d</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dots_variant_goals">目標あり</string>
+    <string name="dots_variant_goals_desc">手数がなくなる前に、指定された点を集めます。</string>
+    <string name="dots_variant_free">フリープレイ</string>
+    <string name="dots_variant_free_desc">手数の制限はありません。線を作るたびに得点が入ります。5個以上の線を作ると星が残り、星をタップするとまわりの点が消えます。</string>
+    <string name="dots_points">得点：%1$d</string>
+</resources>
