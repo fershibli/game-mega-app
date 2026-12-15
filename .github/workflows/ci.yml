@@ -55,8 +55,16 @@ jobs:
           path: ~/.m2/repository/org/robolectric
           key: robolectric-jars-${{ steps.robolectric.outputs.version }}
 
-      - name: Unit tests, UI tests (Robolectric) and lint
-        run: ./gradlew --no-daemon testDebugUnitTest lintDebug
+      - name: Lesson screenshots (temporary)
+        run: ./gradlew --no-daemon testDebugUnitTest -Pscreenshots=true --tests '*ScreenshotTest.tutorialCheckersPt' --tests '*ScreenshotTest.tutorialCrosswordPt'
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lesson-screenshots
+          path: docs/screenshots/tutorial_c*.png
+
+      - name: Stop here (temporary)
+        run: exit 1
 
       - name: Save Robolectric's Android jars
         if: >-
