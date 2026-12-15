@@ -26,4 +26,6 @@
     <string name="pinball_double">Points doublés</string>
     <string name="pinball_all_lanes">Les trois couloirs allumés ! Points ×2 jusqu\'à la perte de cette bille.</string>
     <string name="pinball_all_targets">Les trois cibles tombées ! Bonus +400.</string>
+    <string name="pinball_strength">Force</string>
+    <string name="pinball_strength_description">Force du lancer : %1$d %%</string>
 </resources>

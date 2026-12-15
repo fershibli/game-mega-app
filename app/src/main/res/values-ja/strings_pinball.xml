@@ -26,4 +26,6 @@
     <string name="pinball_double">得点2倍</string>
     <string name="pinball_all_lanes">3つのレーンが光りました！このボールが落ちるまで得点 ×2。</string>
     <string name="pinball_all_targets">3つのターゲットを全部たおしました！ボーナス +400。</string>
+    <string name="pinball_strength">強さ</string>
+    <string name="pinball_strength_description">発射の強さ: %1$d%%</string>
 </resources>

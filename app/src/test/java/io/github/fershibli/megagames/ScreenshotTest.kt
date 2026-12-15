@@ -1274,4 +1274,29 @@ class ScreenshotTest {
         rule.onNodeWithTag("farm-upgrade-lake").assertExists()
         save("game_farm_lake_upgrades_pt")
     }
+
+    /** A lesson in Portuguese at its first "your turn" step ([tryStep], counted from 0), with the ring on the place to touch. */
+    private fun lessonShot(name: String, game: GameId, lesson: io.github.fershibli.megagames.core.Tutorial, tryStep: Int) {
+        rule.mainClock.autoAdvance = false
+        val guide = io.github.fershibli.megagames.ui.components.TutorialGuide()
+        rule.setContent {
+            MegaGamesTheme(Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
+                Box(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
+                    io.github.fershibli.megagames.ui.screens.TutorialScreen(game, lesson, {}, {}, {}, guide = guide)
+                }
+            }
+        }
+        fun until(condition: () -> Boolean) { repeat(300) { if (!condition()) rule.mainClock.advanceTimeBy(100) } }
+        repeat(tryStep) {
+            until { rule.onAllNodes(androidx.compose.ui.test.hasText("Próximo") and androidx.compose.ui.test.isEnabled()).fetchSemanticsNodes().isNotEmpty() }
+            rule.onNodeWithText("Próximo").performClick()
+            rule.mainClock.advanceTimeByFrame()
+        }
+        until { guide.expected == lesson.steps[tryStep].target }
+        rule.mainClock.advanceTimeBy(1600)
+        save(name)
+    }
+    @Test fun tutorialBuracoPt() = lessonShot("tutorial_buraco_pt", GameId.BURACO, io.github.fershibli.megagames.games.buraco.buracoTutorial, tryStep = 3)
+    @Test fun tutorialSudokuPt() = lessonShot("tutorial_sudoku_pt", GameId.SUDOKU, io.github.fershibli.megagames.games.sudoku.sudokuTutorial, tryStep = 4)
+    @Test fun tutorialMahjongPt() = lessonShot("tutorial_mahjong_pt", GameId.MAHJONG, io.github.fershibli.megagames.games.mahjong.mahjongTutorial, tryStep = 4)
 }
