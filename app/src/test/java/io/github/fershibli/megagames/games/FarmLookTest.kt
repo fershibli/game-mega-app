@@ -168,14 +168,18 @@ class FarmLookTest {
         FarmRules.START_PLOTS to 0,
         FarmRules.START_PLOTS to 3,
         FarmRules.MAX_PLOTS to FarmRules.MAX_PENS,
+        FarmMap.plots.size to FarmMap.pens.size,
     )
+
+    /** The scene of a farm of [plots] beds and [pens] animals on a viewport of [w] × [h]. */
+    private fun board(w: Float, h: Float, plots: Int, pens: Int) = FarmMap.board(w, h, plots, pens)
 
     /** The levels to try: all five equal, each building alone at its top level, and a mix. */
     private val combos: List<List<Int>> = (0..top).map { t -> List(5) { t } } +
         (0 until 5).map { k -> List(5) { if (it == k) top else 0 } } +
         listOf(listOf(1, 2, 3, 4, 0), listOf(4, 3, 2, 1, 0), listOf(2, 4, 1, 3, 4), listOf(3, 1, 4, 2, 1))
 
-    private fun buildings(grid: IsoGrid, columns: Int, px: Float, levels: List<Int>): List<Piece> {
+    private fun buildings(grid: IsoGrid, px: Float, levels: List<Int>): List<Piece> {
         val (house, barn, truck, mill, lake) = levels
         val out = ArrayList<Piece>()
         out += Piece("house", 1f, squares(FarmBuildingArt.houses[house], FarmMap.houseFoot(grid), px))
@@ -184,18 +188,18 @@ class FarmLookTest {
         // The sails turn: every turn counts.
         out += Piece("mill", FarmMap.MILL_COL + FarmMap.MILL_ROW + 0.2f, FarmBuildingArt.mills[mill].flatMap { squares(it, FarmMap.millFoot(grid) + Offset(0f, px), px) })
         val look = FarmBuildingArt.lakes[lake]
-        val center = FarmMap.lakeCenter(grid, columns)
+        val center = FarmMap.lakeCenter(grid)
         val left = floor(center.x - FarmSprites.pond.width * px / 2)
         val topLeft = floor(center.y - FarmSprites.pond.height * px / 2)
         val water = squaresAt(look.pond, left, topLeft, px) +
             (look.pier?.let { squaresAt(it, left + px * look.pierX, topLeft + px * look.pierY, px) } ?: emptyList()) +
             // The boat rocks by one square.
             (look.boat?.let { squaresAt(it, left + px * look.boatX, topLeft + px * look.boatY, px) + squaresAt(it, left + px * look.boatX, topLeft + px * look.boatY + px, px) } ?: emptyList())
-        out += Piece("lake", columns + FarmMap.LAKE_BEYOND + FarmMap.LAKE_ROW, water)
+        out += Piece("lake", FarmMap.LAKE_COL + FarmMap.LAKE_ROW, water)
         return out
     }
 
-    private fun scenery(grid: IsoGrid, columns: Int, px: Float, plots: Int, pens: Int): List<Piece> {
+    private fun scenery(grid: IsoGrid, px: Float, plots: Int, pens: Int): List<Piece> {
         val out = ArrayList<Piece>()
         for ((i, cell) in FarmMap.plots.take(plots).withIndex()) {
             val f = grid.center(cell.first, cell.second)
@@ -207,10 +211,10 @@ class FarmLookTest {
             // The animal with its bubble and the dots of what is waiting.
             out += Piece("pen$i", cell.first + cell.second + 0.5f, listOf(Rect(f.x - px * 8, f.y - px * 34, f.x + px * 8, f.y + px * 3)))
         }
-        for ((c, r) in listOf(0 to 0, 6 to 0, 0 to 2, 9 to 0, 12 to 0).filter { it.first < columns }) {
+        for ((c, r) in FarmMap.trees) {
             out += Piece("tree$c,$r", c + r + 0.1f, squares(FarmSprites.tree, grid.toScreen(c + 0.5f, r + 0.5f), px))
         }
-        for ((c, r) in listOf(6 to 2, 3 to 2, 8 to 2, 11 to 2).filter { it.first < columns }) {
+        for ((c, r) in FarmMap.bushes) {
             out += Piece("bush$c,$r", c + r + 0.1f, squares(FarmSprites.bush, grid.toScreen(c + 0.5f, r + 0.5f), px))
         }
         return out
@@ -218,13 +222,15 @@ class FarmLookTest {
 
     @Test
     fun everyLevelKeepsTheFootAndTheFootprintAndGrowsOnlyUpward() {
-        for ((w, h) in sizes) for ((plots, pens) in farms) {
-            val columns = FarmMap.columns(plots, pens)
-            val grid = FarmMap.grid(w, h, columns)
+        for ((vw, vh) in sizes) for ((plots, pens) in farms) {
+            val scene = board(vw, vh, plots, pens)
+            val grid = scene.grid
+            val w = scene.width
+            val h = scene.height
             val px = farmPixel(grid)
             val tile = grid.toScreen(FarmMap.TRUCK_COL, FarmMap.TRUCK_ROW)
             for (t in 1..top) {
-                val where = "level $t at ${w}x$h, $plots beds, $pens animals"
+                val where = "level $t at ${vw}x$vh, $plots beds, $pens animals"
                 // Same foot (bottom middle), same left and right.
                 for ((name, was, now) in listOf(
                     Triple("house", FarmMap.houseBounds(grid, 0), FarmMap.houseBounds(grid, t)),
@@ -240,8 +246,8 @@ class FarmLookTest {
                     assertTrue("$name $where $now", now.left >= 0f && now.top >= 0f && now.right <= w && now.bottom <= h)
                 }
                 // The lake keeps its left and top and grows right and down, inside the screen.
-                val lake0 = FarmMap.lakeBounds(grid, columns, 0)
-                val lake = FarmMap.lakeBounds(grid, columns, t)
+                val lake0 = FarmMap.lakeBounds(grid, 0)
+                val lake = FarmMap.lakeBounds(grid, t)
                 assertEquals("lake $where", lake0.left, lake.left, 0.01f)
                 assertEquals("lake $where", lake0.top, lake.top, 0.01f)
                 assertTrue("lake $where", lake.right >= lake0.right && lake.bottom >= lake0.bottom)
@@ -254,11 +260,11 @@ class FarmLookTest {
                 assertEquals(FarmMap.TRUCK_COL.toInt() to FarmMap.TRUCK_ROW.toInt(), cellOfFoot)
                 // Room above the mill for the bubble of what it ground (it floats above the sails).
                 assertTrue("mill bubble $where", FarmMap.millBounds(grid, t).top - px * 18 >= 0f)
-                // The lake is past the map's last column, point by point, at every level.
-                val water = buildings(grid, columns, px, listOf(0, 0, 0, 0, t)).first { it.name == "lake" }
-                for (s in water.squares) {
-                    val (c, _) = grid.toMap(Offset(s.left, s.center.y))
-                    assertTrue("lake $where: $s is at column $c of $columns", c > columns - 0.3f)
+                // The lake lies off the map, behind its back edges, square by square, at every level.
+                val water = buildings(grid, px, listOf(0, 0, 0, 0, t)).first { it.name == "lake" }
+                for (s in water.squares) for (corner in listOf(s.topLeft, s.topRight, s.bottomLeft, s.bottomRight)) {
+                    val (c, r) = grid.toMap(corner)
+                    assertTrue("lake $where: $s is at $c, $r", c < 0f || r < 0f)
                 }
             }
         }
@@ -268,15 +274,14 @@ class FarmLookTest {
     fun noLevelOverlapsAnythingMoreThanTheFirstLevelDid() {
         var sawTouch = false
         for ((w, h) in sizes) for ((plots, pens) in farms) {
-            val columns = FarmMap.columns(plots, pens)
-            val grid = FarmMap.grid(w, h, columns)
+            val grid = board(w, h, plots, pens).grid
             val px = farmPixel(grid)
-            val around = scenery(grid, columns, px, plots, pens)
-            val firstPieces = buildings(grid, columns, px, List(5) { 0 })
-            // The check can see things touch (the tree behind the house's corner, the barn and its tree).
-            if (firstPieces.any { piece -> around.any { piece.squares.touches(it.squares) } }) sawTouch = true
+            val around = scenery(grid, px, plots, pens)
+            val firstPieces = buildings(grid, px, List(5) { 0 })
+            // The check can see things touch (a ripe crop over the bed behind it).
+            if (around.indices.any { i -> (i + 1 until around.size).any { j -> around[i].squares.touches(around[j].squares) } }) sawTouch = true
             for (levels in combos) {
-                val pieces = buildings(grid, columns, px, levels)
+                val pieces = buildings(grid, px, levels)
                 val where = "levels $levels at ${w}x$h, $plots beds, $pens animals"
                 // Buildings, the mill and the lake never touch each other (the barn eave and the truck are the old exception, kept as it was).
                 for (i in pieces.indices) for (j in i + 1 until pieces.size) {
@@ -298,13 +303,36 @@ class FarmLookTest {
     }
 
     @Test
+    fun atEveryLevelAndFarmSizeNothingStandsOverAnythingElse() {
+        // Backlog item 29: the lake behind the house and the mill, the field and the paddock side by side. No building,
+        // the mill or the lake touches a bed with its ripe crop, an animal with its bubbles, a tree, a bush or each
+        // other (only the house, the truck and the barn keep the little touch they always had, see above).
+        val row = setOf("house", "truck", "barn")
+        for ((w, h) in sizes) for ((plots, pens) in farms) {
+            val grid = board(w, h, plots, pens).grid
+            val px = farmPixel(grid)
+            val around = scenery(grid, px, plots, pens)
+            for (levels in combos) {
+                val pieces = buildings(grid, px, levels)
+                val where = "levels $levels at ${w}x$h, $plots beds, $pens animals"
+                for (piece in pieces) for (thing in around) {
+                    assertFalse("${piece.name} over ${thing.name}; $where", piece.squares.touches(thing.squares))
+                }
+                for (i in pieces.indices) for (j in i + 1 until pieces.size) {
+                    if (pieces[i].name in row && pieces[j].name in row) continue
+                    assertFalse("${pieces[i].name} and ${pieces[j].name}; $where", pieces[i].squares.touches(pieces[j].squares))
+                }
+            }
+        }
+    }
+
+    @Test
     fun aBuildingGrownToItsTouchTargetStillContainsItsPictureAndMeetsTheMinimum() {
         for ((w, h) in sizes) for ((plots, pens) in farms) {
-            val columns = FarmMap.columns(plots, pens)
-            val grid = FarmMap.grid(w, h, columns)
+            val grid = board(w, h, plots, pens).grid
             for (t in 0..top) for (picture in listOf(
                 FarmMap.houseBounds(grid, t), FarmMap.barnBounds(grid, t), FarmMap.truckBounds(grid, t),
-                FarmMap.millBounds(grid, t), FarmMap.lakeBounds(grid, columns, t),
+                FarmMap.millBounds(grid, t), FarmMap.lakeBounds(grid, t),
             )) {
                 val target = FarmMap.touchTarget(picture, 48f)
                 assertTrue(target.width >= 48f && target.height >= 48f)

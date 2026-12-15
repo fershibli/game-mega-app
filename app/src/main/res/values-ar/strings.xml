@@ -13,6 +13,7 @@
     <string name="decrease">تقليل</string>
     <string name="increase">زيادة</string>
     <string name="zoom_reset">إلغاء التكبير</string>
+    <string name="zoom_home">العودة إلى العرض الأصلي</string>
     <string name="zoom_hint">اسحب بإصبعين لرؤية بقية اللوحة</string>
     <string name="zoom_hint_one">اسحب لرؤية بقية اللوحة</string>
     <string name="zoom_hint_clues">اسحب الأرقام لرؤية بقية اللوحة</string>

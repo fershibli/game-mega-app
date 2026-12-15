@@ -15,6 +15,7 @@
     <string name="decrease">Decrease</string>
     <string name="increase">Increase</string>
     <string name="zoom_reset">Reset zoom</string>
+    <string name="zoom_home">Back to original view</string>
     <string name="zoom_hint">Drag with two fingers to see the rest of the board</string>
     <string name="zoom_hint_one">Drag to see the rest of the board</string>
     <string name="zoom_hint_clues">Drag the numbers to see the rest of the board</string>

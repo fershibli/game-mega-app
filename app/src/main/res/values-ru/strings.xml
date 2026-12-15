@@ -13,6 +13,7 @@
     <string name="decrease">Уменьшить</string>
     <string name="increase">Увеличить</string>
     <string name="zoom_reset">Сбросить масштаб</string>
+    <string name="zoom_home">Вернуться к исходному виду</string>
     <string name="zoom_hint">Проведите двумя пальцами, чтобы увидеть остальную часть поля</string>
     <string name="zoom_hint_one">Проведите пальцем, чтобы увидеть остальную часть поля</string>
     <string name="zoom_hint_clues">Проведите пальцем по числам, чтобы увидеть остальную часть поля</string>

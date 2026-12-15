@@ -9,9 +9,11 @@ import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Stable
@@ -35,6 +37,8 @@ import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
@@ -87,7 +91,11 @@ enum class OneFingerPan {
 /** What the "drag to see the rest" hint says and shows. */
 enum class HintKind { TWO_FINGERS, ONE_FINGER, CLUES }
 
-/** Zoom/pan state of a game board. Offsets are in viewport pixels, scale is 1x..[MAX_SCALE]. */
+/**
+ * Zoom/pan state of a game board. Offsets are in viewport pixels, scale is 1x..[MAX_SCALE]: a board
+ * never gets smaller than it opens. A board may also be larger than its viewport (see
+ * [ZoomableBoard]'s `board`): it then rests at its home position and scrolls at any zoom.
+ */
 @Stable
 class ZoomState(
     /** Zoom to show once the board's size is known (1 = the whole board). */
@@ -108,7 +116,9 @@ class ZoomState(
     internal var viewport: IntSize = IntSize.Zero
         set(value) {
             val first = field == IntSize.Zero
+            val wasHome = !first && atHome()
             field = value
+            if (wasHome || first) offset = home
             // The first time the board is measured, start at the initial zoom, at its anchor.
             if (first && initial > 1.01f && value != IntSize.Zero) {
                 zoomAt(Offset(value.width * anchor.x, value.height * anchor.y), initial)
@@ -118,6 +128,44 @@ class ZoomState(
         }
 
     internal var viewportCoords: LayoutCoordinates? = null
+
+    /** The board's own size when it is larger than the viewport ([IntSize.Zero]: the viewport's). */
+    private var board: IntSize = IntSize.Zero
+
+    /** Where a board larger than the viewport rests, as fractions of the room it has (0: left or top, 1: right or bottom). */
+    private var restX = 0f
+    private var restY = 0f
+
+    private val boardSize: IntSize get() = if (board == IntSize.Zero) viewport else board
+
+    /** The offset of the board at rest (at 1x): a board larger than the viewport shows the part it rests on. */
+    private val home: Offset
+        get() = Offset(
+            minOf(0, viewport.width - boardSize.width) * restX,
+            minOf(0, viewport.height - boardSize.height) * restY,
+        )
+
+    private fun atHome() = !isZoomed && (offset - home).getDistance() < HOME_SLACK
+
+    /**
+     * Sets the board's size ([size] in pixels, or [IntSize.Zero] for the viewport's) and where it
+     * rests ([x], [y], see [restX]). A board at rest stays at rest (a farm that grows keeps showing
+     * its home); a board the player moved keeps its place.
+     */
+    internal fun setBoard(size: IntSize, x: Float, y: Float) {
+        if (size == board && x == restX && y == restY) return
+        val wasHome = atHome()
+        board = size
+        restX = x
+        restY = y
+        if (viewport != IntSize.Zero) offset = if (wasHome) home else clamp(offset, scale)
+    }
+
+    /** Whether one finger or two can move the board: it is zoomed in, or larger than its viewport. */
+    internal val canPan: Boolean get() = isZoomed || boardSize.width > viewport.width || boardSize.height > viewport.height
+
+    /** True once the player moved the board away from its home (scrolled or zoomed in). */
+    val isMoved: Boolean get() = !atHome()
 
     /** Where the board really is inside the viewport (see [Modifier.zoomBoard]). */
     internal var boardCoords: LayoutCoordinates? = null
@@ -176,10 +224,11 @@ class ZoomState(
 
     val isZoomed: Boolean get() = scale > 1.01f
 
+    /** Back to the home position at 1x. */
     fun reset() {
         cornerPending = false
         scale = 1f
-        offset = Offset.Zero
+        offset = home
     }
 
     /** Zooms to [newScale] keeping the viewport point [focus] fixed under the finger. */
@@ -204,13 +253,16 @@ class ZoomState(
     }
 
     private fun clamp(o: Offset, s: Float): Offset {
-        val minX = viewport.width - viewport.width * s
-        val minY = viewport.height - viewport.height * s
+        val minX = minOf(0f, viewport.width - boardSize.width * s)
+        val minY = minOf(0f, viewport.height - boardSize.height * s)
         return Offset(o.x.coerceIn(minX, 0f), o.y.coerceIn(minY, 0f))
     }
 
     companion object {
         const val MAX_SCALE = 4f
+
+        /** How close to its home, in pixels, a board still counts as at home. */
+        private const val HOME_SLACK = 1f
     }
 }
 
@@ -272,12 +324,20 @@ fun rememberZoomState(
  * than the touch slop the drag belongs to the board and the game never sees it, so it can't
  * also count as a tap. A touch that stays within the slop is still a tap, and at normal size
  * nothing changes.
+ *
+ * With [board] (in pixels, larger than the viewport) the board is that size and scrolls: it rests
+ * at the top, at [restX] of the way across the room it has (0: its left edge at the viewport's left,
+ * 0.5: centered, 1: its right edge at the viewport's right), scrolls by the
+ * same gestures as a zoomed-in board even at 1x, and once it has been moved a button brings it back
+ * to that position. It never zooms out past 1x.
  */
 @Composable
 fun ZoomableBoard(
     modifier: Modifier = Modifier,
     state: ZoomState = rememberZoomState(),
     panWithOneFinger: Boolean = false,
+    board: IntSize? = null,
+    restX: Float = 0f,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val settings = LocalSettings.current
@@ -287,6 +347,7 @@ fun ZoomableBoard(
     val oneHand = settings.oneHand
     val oneHandMode = settings.oneHandZoom
     val pan = if (panWithOneFinger) OneFingerPan.ANYWHERE else state.onePan
+    SideEffect { state.setBoard(board ?: IntSize.Zero, restX.coerceIn(0f, 1f), 0f) }
     Box(
         modifier
             .clipToBounds()
@@ -303,6 +364,13 @@ fun ZoomableBoard(
             Box(
                 Modifier
                     .fillMaxSize()
+                    // A board larger than the viewport is laid out at its own size, from the top left.
+                    .then(
+                        if (board == null) Modifier else Modifier.layout { measurable, constraints ->
+                            val placeable = measurable.measure(Constraints.fixed(board.width, board.height))
+                            layout(constraints.maxWidth, constraints.maxHeight) { placeable.place(0, 0) }
+                        },
+                    )
                     // A light tick under the finger on every touch of the board (moves group).
                     .pointerInput(boardHaptics) {
                         awaitEachGesture {
@@ -330,11 +398,19 @@ fun ZoomableBoard(
             }
         }
         if (state.hintVisible) ZoomHint(state)
+        val corner = if (settings.leftHanded) AbsoluteAlignment.BottomLeft else AbsoluteAlignment.BottomRight
         if (state.isZoomed) {
             RoundIconButton(
                 AppIcon.ZOOM_RESET, stringResource(R.string.zoom_reset), { state.reset() },
-                Modifier.align(if (settings.leftHanded) AbsoluteAlignment.BottomLeft else AbsoluteAlignment.BottomRight).padding(8.dp),
+                Modifier.align(corner).padding(8.dp),
                 size = 48.dp, filled = true,
+            )
+        } else if (state.isMoved) {
+            // A board larger than its viewport, scrolled at its normal size: one tap brings it back.
+            BigButton(
+                stringResource(R.string.zoom_home), { state.reset() },
+                Modifier.align(corner).padding(8.dp).heightIn(min = 48.dp).testTag("zoom-home"),
+                icon = AppIcon.ZOOM_RESET, compact = true,
             )
         }
     }
@@ -485,8 +561,8 @@ private suspend fun PointerInputScope.zoomGestures(
             }
             val first = pressed.first()
             val own = pressed.firstOrNull { it.id == down.id }
-            if (gripped && own != null && state.isZoomed && down.id !in ignored && fingers.size == 1) {
-                // One finger on a zoomed-in board: past the slop, the drag moves the view and the
+            if (gripped && own != null && state.canPan && down.id !in ignored && fingers.size == 1) {
+                // One finger on a zoomed-in (or larger than the viewport) board: past the slop, the drag moves the view and the
                 // game underneath never sees it (so it can't end as a tap).
                 if (!panning && (own.position - down.position).getDistance() > slop) {
                     panning = true
