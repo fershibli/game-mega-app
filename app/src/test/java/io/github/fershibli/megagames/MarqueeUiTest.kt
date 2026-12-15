@@ -142,7 +142,10 @@ class MarqueeUiTest {
         val start = textNode(longWord).positionInRoot.x
         rule.mainClock.advanceTimeBy(5000)
         assertEquals(start, textNode(longWord).positionInRoot.x, 0.5f)
-        rule.onNode(SemanticsMatcher.keyIsDefined(MarqueeKey), useUnmergedTree = true).performTouchInput { down(center); up() }
+        val strip = rule.onNode(SemanticsMatcher.keyIsDefined(MarqueeKey), useUnmergedTree = true)
+        strip.performTouchInput { down(center) }
+        rule.mainClock.advanceTimeBy(200)
+        strip.performTouchInput { up() }
         rule.mainClock.advanceTimeBy(4000)
         assertTrue(textNode(longWord).positionInRoot.x < start - 20f)
     }
@@ -209,7 +212,11 @@ class MarqueeUiTest {
             assertTrue("$lang has texts", texts.size >= 5)
             for (node in texts) {
                 val text = layout(node)
-                assertFalse("$lang cuts \"${text.layoutInput.text}\"", text.hasVisualOverflow)
+                assertFalse(
+                    "$lang cuts \"${text.layoutInput.text}\" (width ${text.didOverflowWidth}, height ${text.didOverflowHeight}, " +
+                        "${text.size}, ${text.layoutInput.constraints}, ${text.layoutInput.maxLines} lines)",
+                    text.hasVisualOverflow,
+                )
                 assertEquals("$lang size of \"${text.layoutInput.text}\"", Settings.SCALE_MAX, text.layoutInput.density.fontScale, 0.01f)
             }
         }
