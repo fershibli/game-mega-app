@@ -15,7 +15,7 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 05 | [Estacionamento em pixel art](items/05-estacionamento-pixel-art.md) | visual | 01 | feito |
 | 06 | [Batalha naval: navios e papel cartográfico](items/06-batalha-naval-carta.md) | visual | — | feito |
 | 07 | [RPG "Jornada"](items/07-rpg-jornada.md) | jogo novo (grande) | 01 | feito |
-| 08 | [Lições do tutorial interativo para outros jogos](items/08-tutoriais.md) | tutorial | — | livre (em lotes; todos os jogos) |
+| 08 | [Lições do tutorial interativo para outros jogos](items/08-tutoriais.md) | tutorial | — | em andamento: 1º lote (Buraco, Sudoku, Mahjong) na branch `feat/guided-lessons-batch-1`; próximos lotes livres |
 | 09 | [Jogos novos de cartas](items/09-jogos-cartas.md) | jogos novos | — | livre |
 | 10 | [Jogos novos de tabuleiro](items/10-jogos-tabuleiro.md) | jogos novos | — | livre |
 | 11 | [Quebra-cabeças novos](items/11-quebra-cabecas.md) | jogos novos | — | livre |
@@ -23,7 +23,7 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 13 | [Passatempos novos](items/13-passatempos.md) | jogos novos | 01 | livre |
 | 14 | [Documentação técnica nos outros idiomas](items/14-docs-tecnicas.md) | docs | — | livre |
 | 15 | [Revisão dos dicionários](items/15-dicionarios.md) | conteúdo | — | aguardando decisão |
-| 16 | [Dívida técnica e CI](items/16-divida-tecnica.md) | engenharia | — | livre |
+| 16 | [Dívida técnica e CI](items/16-divida-tecnica.md) | engenharia | — | livre (429 e testes sem espera feitos; faltam a v2 dos testes, os avisos e as branches `wip/*`) |
 | 17 | [Decisões que esperam a dona do produto](items/17-decisoes.md) | produto | — | aguardando decisão |
 | 18 | [Timer só começa depois que o jogo carrega](items/18-timer-so-apos-carregar.md) | bug (jogos com tempo) | — | feito |
 | 19 | [Recomeçar com confirmação nos jogos com tempo](items/19-recomecar-com-confirmacao.md) | jogos com tempo | 18 | feito |

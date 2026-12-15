@@ -1,5 +1,11 @@
 package io.github.fershibli.megagames.games.pinball
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -28,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +43,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -58,6 +66,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.fershibli.megagames.R
+import io.github.fershibli.megagames.core.Difficulty
 import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.GameOutcome
 import io.github.fershibli.megagames.core.WorldStore
@@ -74,6 +83,7 @@ import io.github.fershibli.megagames.ui.theme.currentHaptics
 import io.github.fershibli.megagames.ui.theme.currentMotion
 import io.github.fershibli.megagames.core.Motion
 import io.github.fershibli.megagames.ui.theme.currentPace
+import io.github.fershibli.megagames.ui.theme.swing
 import io.github.fershibli.megagames.ui.theme.wait
 import kotlin.random.Random
 
@@ -94,7 +104,10 @@ private val PAD_EDGE = 12.dp
 private val PAD_INNER = 4.dp
 private val PAD_TOP = 8.dp
 private val PAD_BOTTOM = 12.dp
-private val LAUNCH_HEIGHT = 64.dp
+/** One gentle pulse of the Launch button, out and back, in milliseconds (before the movement setting). */
+private const val PULSE_MS = 900
+/** How much bigger the Launch button gets at the top of a pulse. */
+private const val PULSE_GROWTH = 0.06f
 
 /**
  * The pinball game. [random], [onTable] and [clock] exist for tests: they pick the tilt angles,
@@ -146,8 +159,9 @@ private fun PinballScreen(state: MutableState<PinballState>, host: GameHost, sto
                 note = Note.NONE
             }
             Note.STARS, Note.LANES, Note.TARGETS -> {
+                // The strip covers nothing, so the news stays long enough to read it calmly.
                 val shown = note
-                pace.wait(1500)
+                pace.wait(3000)
                 if (note == shown) note = Note.NONE
             }
             else -> Unit
@@ -191,22 +205,42 @@ private fun PinballScreen(state: MutableState<PinballState>, host: GameHost, sto
         frame++
     }
 
+    // The ball waits on the plunger: the Launch button shows over the table, and on Medium and Hard
+    // the strip under the score shows the strength. Worked out once per frame, but the screen is
+    // only recomposed when they change (and, for the strength, while it fills).
+    val launchReady by remember {
+        derivedStateOf {
+            @Suppress("UNUSED_EXPRESSION") frame
+            table.onPlunger && running && !state.value.over
+        }
+    }
+    val strength by remember {
+        derivedStateOf {
+            @Suppress("UNUSED_EXPRESSION") frame
+            if (table.onPlunger && running && state.value.difficulty != Difficulty.EASY) table.charge else null
+        }
+    }
+    val news = when {
+        s.over -> null
+        note == Note.STARS -> stringResource(R.string.pinball_all_stars)
+        note == Note.LANES -> stringResource(R.string.pinball_all_lanes)
+        note == Note.TARGETS -> stringResource(R.string.pinball_all_targets)
+        else -> null
+    }
+
     GameLayout(
         status = {
-            ScorePanel(
-                ScoreInfo(s.score, s.balls, newBest && s.recordToBeat > 0, s.multiplier > 1),
-                Modifier.testTag("pinball-status"),
-            )
+            // The news goes in a strip under the score, never over the table where the ball keeps rolling.
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                ScorePanel(
+                    ScoreInfo(s.score, s.balls, newBest && s.recordToBeat > 0, s.multiplier > 1),
+                    Modifier.testTag("pinball-status"),
+                )
+                NewsStrip(news, Modifier.testTag("pinball-news-strip"), strength)
+            }
         },
         controlsPadding = PaddingValues(0.dp),
         controls = {
-            @Suppress("UNUSED_EXPRESSION") frame
-            // The ball waits on the plunger: its button sits just above the flippers.
-            Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 10.dp).height(LAUNCH_HEIGHT)) {
-                if (table.onPlunger) {
-                    LaunchButton(stringResource(R.string.pinball_launch), table.charge, Modifier.fillMaxWidth().testTag("pinball-launch"), { table.pulling = it; frame++ }, ::launch)
-                }
-            }
             // The band at the very bottom: each flipper owns its side, the tilt button the middle.
             // The areas that react to touch fill the whole band, the drawn buttons keep a margin.
             // Physical sides in every language, so the arrows keep pointing the right way.
@@ -253,13 +287,15 @@ private fun PinballScreen(state: MutableState<PinballState>, host: GameHost, sto
                 val message = when {
                     s.over -> null
                     note == Note.SAVED -> stringResource(R.string.pinball_saved)
-                    note == Note.STARS -> stringResource(R.string.pinball_all_stars)
-                    note == Note.LANES -> stringResource(R.string.pinball_all_lanes)
-                    note == Note.TARGETS -> stringResource(R.string.pinball_all_targets)
                     !running && table.inPlay -> stringResource(R.string.pinball_paused)
                     !table.inPlay && note == Note.LOST -> stringResource(R.string.pinball_lost, s.balls)
                     !table.inPlay -> if (s.served == 0) stringResource(R.string.pinball_ready) else stringResource(R.string.pinball_next)
                     else -> null
+                }
+                // The ball waits on the plunger: a big Launch button pulses in the middle of the table
+                // (the ball is still, so nothing is hidden) and goes away once the ball is launched.
+                if (launchReady && message == null) {
+                    LaunchButton(stringResource(R.string.pinball_launch), Modifier.width(w * 0.72f).testTag("pinball-launch"), { table.pulling = it; frame++ }, ::launch)
                 }
                 if (message != null) {
                     Column(
@@ -280,15 +316,27 @@ private fun PinballScreen(state: MutableState<PinballState>, host: GameHost, sto
 }
 
 /**
- * The plunger's button: hold it to pull the spring (the bar fills), let go to launch. A tap is
- * enough on Easy, where the strength is chosen for you.
+ * The plunger's button, over the middle of the table: hold it to pull the spring (the strength bar
+ * under the score fills), let go to launch. A tap is enough on Easy, where the strength is chosen
+ * for you. It pulses gently to be noticed, slower with gentle movement and still when it is off.
  */
 @Composable
-private fun LaunchButton(label: String, charge: Float, modifier: Modifier, onHold: (Boolean) -> Unit, onLaunch: () -> Unit) {
+private fun LaunchButton(label: String, modifier: Modifier, onHold: (Boolean) -> Unit, onLaunch: () -> Unit) {
     val p = LocalPalette.current
     val shape = RoundedCornerShape(18.dp)
+    val motion = currentMotion
+    val pulse by rememberInfiniteTransition(label = "pinball-launch").animateFloat(
+        0f, motion.swing(PULSE_GROWTH),
+        infiniteRepeatable(tween((PULSE_MS * motion.duration).toInt().coerceAtLeast(1), easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "pulse",
+    )
     Box(
         modifier
+            .graphicsLayer {
+                scaleX = 1f + pulse
+                scaleY = 1f + pulse
+            }
+            .shadow(8.dp, shape)
             .height(64.dp)
             .clip(shape)
             .background(p.success)
@@ -308,7 +356,6 @@ private fun LaunchButton(label: String, charge: Float, modifier: Modifier, onHol
             },
         contentAlignment = Alignment.Center,
     ) {
-        Box(Modifier.align(Alignment.CenterStart).fillMaxHeight().fillMaxWidth(charge.coerceIn(0f, 1f)).background(Color.White.copy(alpha = 0.3f)))
         val ink = inkOn(p.success)
         Text("▲ $label", style = MaterialTheme.typography.titleLarge, color = ink, textAlign = TextAlign.Center)
     }

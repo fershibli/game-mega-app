@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,7 +21,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -40,6 +43,7 @@ import io.github.fershibli.megagames.R
 import io.github.fershibli.megagames.ui.art.PixelArt
 import io.github.fershibli.megagames.ui.art.drawFitted
 import io.github.fershibli.megagames.ui.art.pixelArt
+import kotlin.math.roundToInt
 
 /** Everything the panel over the table tells. The previous record itself is never shown, only that it was passed. */
 data class ScoreInfo(
@@ -53,6 +57,9 @@ data class ScoreInfo(
 private val PANEL_BACK = Color(0xFF1A1030)
 private val PANEL_EDGE = Color(0xFFFFB300)
 private val PANEL_INK = Color(0xFFFFD54F)
+/** The news strip under the panel: a fairground magenta with white letters, so it never reads as the score. */
+private val NEWS_BACK = Color(0xFF8E1F63)
+private val NEWS_INK = Color.White
 
 /** Groups the digits by three with a narrow no-break space (the same in every language): 9 876 543. */
 fun groupDigits(n: Int): String {
@@ -156,6 +163,60 @@ private fun DoubleSlot(show: Boolean, size: Dp) {
                 FitText("×2", style = numberStyle.copy(color = PANEL_BACK))
             }
         }
+    }
+}
+
+/**
+ * The strip under the score panel. It shows the table's news (all the stars lit, the lanes, the
+ * targets), which used to sit in the middle of the table over the ball that keeps rolling, and,
+ * while the ball waits on the plunger, the launch strength as a bar that grows from green to red.
+ * Its room is always kept, two lines tall, so the table never changes size when something comes or
+ * goes; with nothing to show it stays empty. The words shrink to fit instead of growing past it.
+ */
+@Composable
+fun NewsStrip(text: String?, modifier: Modifier = Modifier, strength: Float? = null) {
+    val style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, color = NEWS_INK, textAlign = TextAlign.Center)
+    val shape = RoundedCornerShape(12.dp)
+    val padding = 6.dp
+    Box(modifier.fillMaxWidth().height(lineHeight(style) * 2 + padding * 2), contentAlignment = Alignment.Center) {
+        when {
+            text != null -> Box(
+                Modifier.fillMaxSize().testTag("pinball-news").clip(shape).background(NEWS_BACK).border(2.dp, PANEL_EDGE, shape)
+                    .padding(horizontal = 10.dp, vertical = padding)
+                    .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+                contentAlignment = Alignment.Center,
+            ) {
+                BasicText(
+                    text, style = style, maxLines = 2,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
+                )
+            }
+            strength != null -> StrengthBar(strength, shape, style)
+        }
+    }
+}
+
+/** Green for a soft shot, through yellow and orange, to red for the strongest one. */
+fun strengthColor(strength: Float): Color = Color.hsv(120f * (1f - strength.coerceIn(0f, 1f)), 0.85f, 0.9f)
+
+/**
+ * The launch strength: a bar on the scoreboard's dark background that fills from the left as the
+ * Launch button is held. The length tells the strength too, so the colour is never the only hint.
+ */
+@Composable
+private fun StrengthBar(strength: Float, shape: RoundedCornerShape, style: TextStyle) {
+    val value = strength.coerceIn(0f, 1f)
+    val description = stringResource(R.string.pinball_strength_description, (value * 100).roundToInt())
+    Box(
+        Modifier.fillMaxSize().testTag("pinball-strength").clip(shape).background(PANEL_BACK).border(2.dp, PANEL_EDGE, shape)
+            .clearAndSetSemantics { contentDescription = description },
+    ) {
+        Box(Modifier.fillMaxHeight().fillMaxWidth(value).background(strengthColor(value)))
+        BasicText(
+            stringResource(R.string.pinball_strength), Modifier.align(Alignment.Center).padding(horizontal = 10.dp),
+            style = style.copy(color = NEWS_INK, shadow = Shadow(Color.Black, Offset(0f, 2f), 4f)), maxLines = 1,
+            autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
+        )
     }
 }
 

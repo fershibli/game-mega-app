@@ -26,4 +26,6 @@
     <string name="pinball_double">Doppelte Punkte</string>
     <string name="pinball_all_lanes">Alle drei Bahnen leuchten! Punkte ×2, bis diese Kugel verloren geht.</string>
     <string name="pinball_all_targets">Alle drei Ziele umgeworfen! Bonus +400.</string>
+    <string name="pinball_strength">Stärke</string>
+    <string name="pinball_strength_description">Abschussstärke: %1$d %%</string>
 </resources>

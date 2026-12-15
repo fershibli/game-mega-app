@@ -26,4 +26,6 @@
     <string name="pinball_double">Pontos em dobro</string>
     <string name="pinball_all_lanes">As três raias acesas! Pontos ×2 até perder esta bola.</string>
     <string name="pinball_all_targets">Os três alvos derrubados! Bônus +400.</string>
+    <string name="pinball_strength">Força</string>
+    <string name="pinball_strength_description">Força do lançamento: %1$d%%</string>
 </resources>

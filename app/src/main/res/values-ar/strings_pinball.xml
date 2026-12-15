@@ -26,4 +26,6 @@
     <string name="pinball_double">نقاط مضاعفة</string>
     <string name="pinball_all_lanes">المسارات الثلاثة مضاءة! النقاط ×2 حتى تسقط هذه الكرة.</string>
     <string name="pinball_all_targets">سقطت الأهداف الثلاثة! مكافأة ‎+400.</string>
+    <string name="pinball_strength">القوة</string>
+    <string name="pinball_strength_description">قوة الإطلاق: %1$d%%</string>
 </resources>

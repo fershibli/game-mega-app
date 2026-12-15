@@ -26,4 +26,6 @@
     <string name="pinball_double">Puntos dobles</string>
     <string name="pinball_all_lanes">¡Los tres carriles encendidos! Puntos ×2 hasta perder esta bola.</string>
     <string name="pinball_all_targets">¡Las tres dianas derribadas! Premio +400.</string>
+    <string name="pinball_strength">Fuerza</string>
+    <string name="pinball_strength_description">Fuerza del lanzamiento: %1$d%%</string>
 </resources>
