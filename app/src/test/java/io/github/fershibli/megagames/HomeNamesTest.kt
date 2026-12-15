@@ -28,9 +28,11 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /** The game names on the home screen: on a strip by default, on one line, cut with "…" when long. */
 @RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w400dp-h860dp-xhdpi")
 class HomeNamesTest {
     @get:Rule val rule = createComposeRule()
@@ -52,7 +54,7 @@ class HomeNamesTest {
         assertEquals(1, layout(solitaire).lineCount)
         assertFalse(layout(solitaire).isLineEllipsized(0))
         // TalkBack reads the name from the picture only, not twice.
-        assertTrue(solitaire.fetchSemanticsNode().config.getOrNull(SemanticsProperties.HideFromAccessibility) != null)
+        assertTrue(solitaire.fetchSemanticsNode().parent!!.config.getOrNull(SemanticsProperties.HideFromAccessibility) != null)
     }
 
     @Test
@@ -79,7 +81,7 @@ class HomeNamesTest {
         rule.mainClock.advanceTimeBy(300)
         // While it scrolls, the whole name is laid out on one line, with no "…".
         assertFalse(layout(strip()).isLineEllipsized(0))
-        assertTrue(layout(strip()).size.width > strip().fetchSemanticsNode().size.width)
+        assertTrue(layout(strip()).size.width > strip().fetchSemanticsNode().parent!!.size.width)
         // Once it is back at its start, it ends in "…" again; holding never opens the game.
         rule.mainClock.advanceTimeBy(20_000)
         assertTrue(layout(strip()).isLineEllipsized(0))
@@ -90,7 +92,7 @@ class HomeNamesTest {
     private fun scrolling(): List<SemanticsNode> = names().fetchSemanticsNodes().filter { node ->
         val results = mutableListOf<TextLayoutResult>()
         node.config[SemanticsActions.GetTextLayoutResult].action!!.invoke(results)
-        results.first().size.width > node.size.width + 1 && !results.first().isLineEllipsized(0)
+        results.first().size.width > node.parent!!.size.width + 1 && !results.first().isLineEllipsized(0)
     }
 
     private fun bigRussian(scroll: NameScroll, motion: Motion = Motion.FULL) =

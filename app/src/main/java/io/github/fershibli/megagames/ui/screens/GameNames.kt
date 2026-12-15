@@ -43,6 +43,9 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 
+/** The test tag of a game name's text, on the home screen. */
+internal const val NAME_TAG = "game-name"
+
 /** Scrolling speed of a long name, before the pace and motion settings (dp per second). */
 private const val SPEED_DP = 36f
 
@@ -113,7 +116,6 @@ internal fun GameNameStrip(
             .background(p.surface.copy(alpha = if (p.strongOutlines) 1f else 0.88f))
             .padding(horizontal = 10.dp, vertical = 6.dp)
             .clipToBounds()
-            .testTag("game-name")
             .semantics { hideFromAccessibility() },
     ) {
         if (scrolling) {
@@ -121,7 +123,7 @@ internal fun GameNameStrip(
         } else {
             Text(
                 name,
-                Modifier.fillMaxWidth(),
+                Modifier.fillMaxWidth().testTag(NAME_TAG),
                 style = MaterialTheme.typography.titleMedium,
                 color = p.text,
                 textAlign = TextAlign.Center,
@@ -155,7 +157,8 @@ private fun ScrollingName(name: String, onDone: () -> Unit) {
             Modifier
                 .wrapContentWidth(Alignment.Start, unbounded = true)
                 .onSizeChanged { textWidth = it.width }
-                .graphicsLayer { translationX = offset.value },
+                .graphicsLayer { translationX = offset.value }
+                .testTag(NAME_TAG),
             style = MaterialTheme.typography.titleMedium,
             color = p.text,
             maxLines = 1,
