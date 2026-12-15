@@ -13,10 +13,11 @@ Este guia é para quem joga e para os familiares que preparam o celular para ele
 5. [Zoom](#zoom)
 6. [Configurações](#configurações)
 7. [Acessibilidade](#acessibilidade)
-8. [Os jogos](#os-jogos)
+8. [Todos os jogos](#todos-os-jogos)
+9. [Os jogos](#os-jogos)
    - [Sudoku](#sudoku) · [Paciência](#paciência) · [Buraco](#buraco) · [Gamão](#gamão) · [Mahjong](#mahjong)
    - [Reversi](#reversi) · [Palavras cruzadas](#palavras-cruzadas) · [Encanamento](#encanamento) · [Ligue as cores](#ligue-as-cores) · [Pontinhos](#pontinhos)
-9. [Perguntas frequentes](#perguntas-frequentes)
+10. [Perguntas frequentes](#perguntas-frequentes)
 
 ---
 
@@ -59,6 +60,8 @@ O botão/gesto **Voltar** do celular, dentro de um jogo, abre (ou fecha) as conf
 Alguns jogos também podem ser jogados por pessoas juntas, revezando o mesmo celular. Na tela **Como você quer jogar?**, escolha **Revezando celular** (no tablet: *Revezando tablet*). Ninguém joga contra o computador.
 
 Jogos que podem ser jogados assim: Reversi, Damas, Xadrez, Gamão, Xadrez chinês, Xadrez coreano, Shogi, Go, Cinco em linha, Quatro em linha, Trilha, Mancala, Ludo. No Gamão cada jogador joga os próprios dados; o Ludo é para 2 a 4 pessoas; no Xadrez vale para uma partida normal, não para as partidas famosas. Nesses jogos de tabuleiro tudo fica à vista dos dois jogadores, então a tela entre as vezes só diz quem joga a seguir. **Desfazer** volta uma jogada, e no fim do Go os dois combinam na mesma tela quais pedras estão mortas.
+
+Jogos de cartas também podem ser jogados assim: Buraco, Cacheta, Truco, Sueca, Bisca, Copas e Escova, e ainda Trilha da vida e Batalha naval. Neles, a tela entre as vezes esconde as cartas ou os navios de cada jogador até a próxima pessoa tocar no botão.
 
 Quando acaba a vez, a tela esconde o que é daquele jogador (por exemplo as cartas da mão) e mostra um botão grande com duas mãos segurando um celular, **Passar para o próximo jogador** e quem é (uma cor ou um número). A próxima pessoa toca no botão: o cenário escurece, muda para o lado dela da mesa e, depois de uma pequena pausa (veja *Tempo de espera* nas configurações), mostra as coisas dela. O tabuleiro nunca gira, para ninguém ficar tonto.
 
@@ -135,6 +138,16 @@ Pensado para pessoas idosas:
 - **Tranquilo** — sem sons, sem piscar, sem anúncios, sem janelas inesperadas.
 
 ---
+
+## Todos os jogos
+
+São 57 jogos, nos mesmos grupos da tela inicial. Cada nome abre a página Aprenda a jogar do jogo, a mesma que aparece no app.
+
+- **Cartas (11):** [Paciência](games/solitaire.md) · [Buraco](games/buraco.md) · [Cacheta](games/cacheta.md) · [Truco](games/truco.md) · [Paciência Spider](games/spider.md) · [Células livres](games/freecell.md) · [Pirâmide](games/pyramid.md) · [Sueca](games/sueca.md) · [Bisca](games/bisca.md) · [Copas](games/hearts.md) · [Escova](games/escova.md)
+- **Tabuleiro (14):** [Gamão](games/backgammon.md) · [Reversi](games/reversi.md) · [Damas](games/checkers.md) · [Xadrez](games/chess.md) · [Xadrez chinês](games/xiangqi.md) · [Xadrez coreano](games/janggi.md) · [Shogi](games/shogi.md) · [Go](games/go.md) · [Cinco em linha](games/gomoku.md) · [Quatro em linha](games/fourinrow.md) · [Ludo](games/ludo.md) · [Trilha](games/morris.md) · [Mancala](games/mancala.md) · [Batalha naval](games/battleship.md)
+- **Quebra-cabeças (26):** [Sudoku](games/sudoku.md) · [Mahjong](games/mahjong.md) · [Palavras cruzadas](games/crossword.md) · [Encanamento](games/pipes.md) · [Ligue as cores](games/connect.md) · [Pontinhos](games/dots.md) · [Cubo mágico](games/cube.md) · [Quebra-cabeça de blocos](games/blocks.md) · [Gotas de cor](games/pairs.md) · [Resta um](games/pegs.md) · [Jogo da memória](games/memory.md) · [Siga as cores](games/sequence.md) · [Nonograma](games/nonogram.md) · [Kakuro](games/kakuro.md) · [Sudoku de somas](games/killer.md) · [Caça-palavras](games/wordsearch.md) · [Anagramas](games/anagram.md) · [Palavra do dia](games/dayword.md) · [Adivinhe a palavra](games/guessword.md) · [Criptograma](games/cryptogram.md) · [Labirinto](games/maze.md) · [Apague as luzes](games/lights.md) · [Empurra-caixas](games/boxes.md) · [Junta números](games/merge.md) · [Tangram](games/tangram.md) · [Estacionamento](games/parking.md)
+- **Ação tranquila (2):** [Cobrinha](games/snake.md) · [Pinball](games/pinball.md)
+- **Passatempos (4):** [Bichinho](games/pet.md) · [Fazenda](games/farm.md) · [Trilha da vida](games/trail.md) · [Jornada](games/journey.md)
 
 ## Os jogos
 
@@ -299,7 +312,7 @@ Arraste o dedo por **bolinhas vizinhas da mesma cor** (para cima, para baixo, pa
 
 **O texto está muito pequeno / muito grande.** Configurações → Tamanho → Tamanho do texto. O tamanho de fonte do próprio celular também é respeitado.
 
-**Posso jogar dois jogos ao mesmo tempo?** Só uma partida fica salva. Começar uma nova substitui a salva.
+**Posso jogar dois jogos ao mesmo tempo?** Sim. Cada jogo guarda a sua própria partida em andamento, então dá para deixar um Sudoku no meio, jogar Paciência e voltar ao Sudoku. Só começar uma partida nova do mesmo jogo substitui a que estava salva.
 
 **O computador rouba?** Não. O computador vê só o que uma pessoa veria (a própria mão, a mesa, o lixo) e usa os mesmos dados/embaralhamentos. O código dele é aberto: veja [technical.md](technical.md#adversários-do-computador).
 

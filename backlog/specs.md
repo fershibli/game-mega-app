@@ -21,7 +21,7 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 11 | [Quebra-cabeças novos](items/11-quebra-cabecas.md) | jogos novos | — | livre |
 | 12 | [Ação calma: jogos novos](items/12-acao-calma.md) | jogos novos | 01 (visual) | livre |
 | 13 | [Passatempos novos](items/13-passatempos.md) | jogos novos | 01 | livre |
-| 14 | [Documentação técnica nos outros idiomas](items/14-docs-tecnicas.md) | docs | — | livre |
+| 14 | [Documentação técnica nos outros idiomas](items/14-docs-tecnicas.md) | docs | — | feito |
 | 15 | [Revisão dos dicionários](items/15-dicionarios.md) | conteúdo | — | aguardando decisão |
 | 16 | [Dívida técnica e CI](items/16-divida-tecnica.md) | engenharia | — | livre (429 e testes sem espera feitos; faltam a v2 dos testes, os avisos e as branches `wip/*`) |
 | 17 | [Decisões que esperam a dona do produto](items/17-decisoes.md) | produto | — | aguardando decisão |

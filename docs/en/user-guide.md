@@ -13,10 +13,11 @@ This guide is written for players and for the family members who set the phone u
 5. [Zoom](#zoom)
 6. [Settings](#settings)
 7. [Accessibility](#accessibility)
-8. [The games](#the-games)
+8. [All the games](#all-the-games)
+9. [The games](#the-games)
    - [Sudoku](#sudoku) · [Solitaire](#solitaire) · [Buraco](#buraco) · [Backgammon](#backgammon) · [Mahjong](#mahjong)
    - [Reversi](#reversi) · [Crossword](#crossword) · [Pipes](#pipes) · [Connect](#connect) · [Dots](#dots)
-9. [Frequently asked questions](#frequently-asked-questions)
+10. [Frequently asked questions](#frequently-asked-questions)
 
 ---
 
@@ -59,6 +60,8 @@ The phone's **Back** button/gesture inside a game opens (or closes) the settings
 Some games can also be played by people sitting together, taking turns on the same phone. On the screen **How do you want to play?**, choose **Take turns on this phone** (on a tablet: *…on this tablet*). Nobody plays against the computer.
 
 Games you can play this way: Reversi, Checkers, Chess, Backgammon, Chinese chess, Korean chess, Shogi, Go, Gomoku, Four in a row, Nine Men’s Morris, Mancala, Ludo. In Backgammon each player rolls their own dice; Ludo is for 2 to 4 people; Chess takes turns in a normal game, not with the famous games. In these board games everything is in view of both players, so the cover between turns only says who plays next. **Undo** takes back one move, and at the end of Go both players agree on the same screen which stones are dead.
+
+Card games can be played this way too: Buraco, Cacheta, Truco, Sueca, Bisca, Hearts and Escova, and also Life trail and Battleship. In them the cover between turns hides each player’s cards or ships until the next person taps the button.
 
 When a turn ends, the screen covers what belongs to that player (for example the cards in hand) and shows a big button with two hands holding a phone, **Pass to the next player** and who that is (a color or a number). The next person taps the button: the scene dims, switches to their side of the table and, after a short pause (see *Waiting time* in the settings), shows their things. The board never turns around, so nobody gets dizzy.
 
@@ -135,6 +138,16 @@ Designed with older adults in mind:
 - **Calm** — no sounds, no flashing, no ads, no pop-ups.
 
 ---
+
+## All the games
+
+There are 57 games, in the same groups as on the home screen. Each name opens the game’s Learn to play page, the same page the app shows.
+
+- **Cards (11):** [Solitaire](games/solitaire.md) · [Buraco](games/buraco.md) · [Cacheta](games/cacheta.md) · [Truco](games/truco.md) · [Spider](games/spider.md) · [Free Cells](games/freecell.md) · [Pyramid](games/pyramid.md) · [Sueca](games/sueca.md) · [Bisca](games/bisca.md) · [Hearts](games/hearts.md) · [Escova](games/escova.md)
+- **Board games (14):** [Backgammon](games/backgammon.md) · [Reversi](games/reversi.md) · [Checkers](games/checkers.md) · [Chess](games/chess.md) · [Chinese chess](games/xiangqi.md) · [Korean chess](games/janggi.md) · [Shogi](games/shogi.md) · [Go](games/go.md) · [Gomoku](games/gomoku.md) · [Four in a row](games/fourinrow.md) · [Ludo](games/ludo.md) · [Nine Men’s Morris](games/morris.md) · [Mancala](games/mancala.md) · [Battleship](games/battleship.md)
+- **Puzzles (26):** [Sudoku](games/sudoku.md) · [Mahjong](games/mahjong.md) · [Crossword](games/crossword.md) · [Pipes](games/pipes.md) · [Connect](games/connect.md) · [Dots](games/dots.md) · [Magic cube](games/cube.md) · [Block puzzle](games/blocks.md) · [Color drops](games/pairs.md) · [Peg solitaire](games/pegs.md) · [Find the pairs](games/memory.md) · [Follow the colors](games/sequence.md) · [Nonogram](games/nonogram.md) · [Kakuro](games/kakuro.md) · [Killer sudoku](games/killer.md) · [Word search](games/wordsearch.md) · [Anagrams](games/anagram.md) · [Word of the day](games/dayword.md) · [Guess the word](games/guessword.md) · [Cryptogram](games/cryptogram.md) · [Maze](games/maze.md) · [Switch off the lights](games/lights.md) · [Box pusher](games/boxes.md) · [Number merge](games/merge.md) · [Tangram](games/tangram.md) · [Parking lot](games/parking.md)
+- **Calm action (2):** [Snake](games/snake.md) · [Pinball](games/pinball.md)
+- **Pastimes (4):** [Pet friend](games/pet.md) · [Farm](games/farm.md) · [Life trail](games/trail.md) · [Journey](games/journey.md)
 
 ## The games
 
@@ -299,7 +312,7 @@ Drag across **neighboring dots of the same color** (up, down, left, right; at le
 
 **The text is too small / too big.** Settings → Size → Text size. The phone's own font size setting is also respected.
 
-**Can I play two games at the same time?** Only one game is saved. Starting a new game replaces the saved one.
+**Can I play two games at the same time?** Yes. Each game keeps its own game in progress, so you can leave a Sudoku in the middle, play Solitaire and come back to the Sudoku. Only starting a new game of the same game replaces the saved one.
 
 **Is the computer cheating?** No. The computer sees only what a human would (its own hand, the table, the discard pile) and uses the same dice/shuffles. Its code is open: see [technical.md](technical.md#computer-opponents).
 
