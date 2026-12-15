@@ -7,6 +7,9 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.TextLayoutResult
 import io.github.fershibli.megagames.core.AppLanguage
 import io.github.fershibli.megagames.core.Settings
@@ -56,6 +59,26 @@ class HomeNamesTest {
         val text = layout(long)
         assertEquals(1, text.lineCount)
         assertTrue(text.isLineEllipsized(0))
+    }
+
+    @Test
+    fun tapAndHoldScrollsTheWholeNameOnce() {
+        rule.mainClock.autoAdvance = false
+        var opened = false
+        rule.setContent { MegaGamesTheme(Settings(language = AppLanguage.RUSSIAN, fontScale = 1.6f)) { HomeScreen({ opened = true }, {}) } }
+        rule.mainClock.advanceTimeBy(500)
+        val name = "Пасьянс «Косынка»"
+        fun strip() = rule.onNode(hasTestTag("game-name") and hasText(name), useUnmergedTree = true)
+        assertTrue(layout(strip()).isLineEllipsized(0))
+        rule.onNodeWithContentDescription(name).performTouchInput { longClick() }
+        rule.mainClock.advanceTimeBy(300)
+        // While it scrolls, the whole name is laid out on one line, with no "…".
+        assertFalse(layout(strip()).isLineEllipsized(0))
+        assertTrue(layout(strip()).size.width > strip().fetchSemanticsNode().size.width)
+        // Once it is back at its start, it ends in "…" again; holding never opens the game.
+        rule.mainClock.advanceTimeBy(20_000)
+        assertTrue(layout(strip()).isLineEllipsized(0))
+        assertFalse(opened)
     }
 
     @Test

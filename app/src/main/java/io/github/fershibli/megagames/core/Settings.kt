@@ -84,6 +84,12 @@ enum class OneHandZoom(@StringRes val label: Int, @StringRes val description: In
     PRESS_ROTATE(R.string.onehand_rotate, R.string.onehand_rotate_desc),
 }
 
+/** When a game name that does not fit on its strip, on the home screen, scrolls to show the rest. */
+enum class NameScroll {
+    /** When the person taps and holds the game. */
+    ON_HOLD,
+}
+
 @Immutable
 data class Settings(
     val language: AppLanguage = AppLanguage.SYSTEM,
@@ -106,6 +112,8 @@ data class Settings(
     val showCategories: Boolean = true,
     /** Home screen: each game's name on a soft strip at the bottom of its picture. */
     val showGameNames: Boolean = true,
+    /** When a long game name scrolls to show the rest. */
+    val nameScroll: NameScroll = NameScroll.ON_HOLD,
     /**
      * Cold start: go back to the game that was open last and ask "continue?", instead of the main menu.
      * Off by default (also for settings saved before it existed). Games are saved either way.
@@ -148,6 +156,7 @@ class SettingsStore(context: Context) {
             recentFirst = prefs.getBoolean("recentFirst", d.recentFirst),
             showCategories = prefs.getBoolean("showCategories", d.showCategories),
             showGameNames = prefs.getBoolean("showGameNames", d.showGameNames),
+            nameScroll = enumOr(prefs.getString("nameScroll", null), d.nameScroll),
             openLastGame = prefs.getBoolean("openLastGame", d.openLastGame),
             vibrateMoves = prefs.getBoolean("vibrateMoves", d.vibrateMoves),
             vibrateButtons = prefs.getBoolean("vibrateButtons", d.vibrateButtons),
@@ -174,6 +183,7 @@ class SettingsStore(context: Context) {
             .putBoolean("recentFirst", s.recentFirst)
             .putBoolean("showCategories", s.showCategories)
             .putBoolean("showGameNames", s.showGameNames)
+            .putString("nameScroll", s.nameScroll.name)
             .putBoolean("openLastGame", s.openLastGame)
             .putBoolean("vibrateMoves", s.vibrateMoves)
             .putBoolean("vibrateButtons", s.vibrateButtons)

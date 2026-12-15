@@ -17,7 +17,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,6 +44,13 @@ import io.github.fershibli.megagames.ui.components.FloatingGear
 import io.github.fershibli.megagames.ui.components.TopBar
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.LocalSettings
+import androidx.compose.foundation.MutatePriority
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import io.github.fershibli.megagames.ui.theme.currentHaptics
+import kotlinx.coroutines.launch
 
 /**
  * What the home screen lists: games grouped under category headings ([grouped]), or one single
@@ -78,7 +84,8 @@ private const val CYCLES = 1000
  * Game chooser: two columns of square thumbnails grouped under category headings (cards, board
  * games, puzzles...), scrolling endlessly in both directions (the list wraps around). Each
  * thumbnail has its name on a strip at the bottom (unless turned off in the settings) and a
- * spoken name for TalkBack. The games with a game in
+ * spoken name for TalkBack. A name too long for its strip ends in "…"; tapping and holding the
+ * game scrolls the whole name once, one name at a time ([NameTicker]). The games with a game in
  * progress ([inProgress]) carry a small "continue" mark in the corner.
  */
 @Composable
@@ -96,6 +103,9 @@ fun HomeScreen(onGame: (GameId) -> Unit, onSettings: () -> Unit, order: HomeOrde
     val showNames = LocalSettings.current.showGameNames
     // Starts at the beginning of a cycle, so the first category (or game) is at the top; a new order starts over.
     val state = remember(entries) { LazyGridState(firstVisibleItemIndex = entries.size * CYCLES / 2) }
+    val ticker = remember(entries) { NameTicker() }
+    val scope = rememberCoroutineScope()
+    val haptics = currentHaptics
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             TopBar(stringResource(R.string.choose_game), onSettings)
@@ -133,11 +143,29 @@ fun HomeScreen(onGame: (GameId) -> Unit, onSettings: () -> Unit, order: HomeOrde
                             .clip(shape)
                             .background(p.surface)
                             .border(if (p.strongOutlines) 3.dp else 1.dp, p.outline.copy(alpha = if (p.strongOutlines) 1f else 0.35f), shape)
-                            .clickable(role = Role.Button) { onGame(game) }
+                            .combinedClickable(
+                                role = Role.Button,
+                                hapticFeedbackEnabled = false,
+                                onLongClick = if (showNames) {
+                                    {
+                                        haptics.button()
+                                        scope.launch { ticker.play(index, MutatePriority.UserInput) }
+                                    }
+                                } else null,
+                            ) { onGame(game) }
                             .semantics { contentDescription = name },
                     ) {
                         GameThumbnail(game, Modifier.fillMaxSize())
-                        if (showNames) GameNameStrip(stringResource(game.title), Modifier.align(Alignment.BottomCenter))
+                        if (showNames) {
+                            val scrolling by remember(ticker, index) { derivedStateOf { ticker.active == index } }
+                            GameNameStrip(
+                                stringResource(game.title),
+                                Modifier.align(Alignment.BottomCenter),
+                                scrolling = scrolling,
+                                onOverflow = { if (it) ticker.overflowing += index else ticker.overflowing -= index },
+                                onDone = ticker::finished,
+                            )
+                        }
                         if (waiting) ContinueMark(Modifier.align(Alignment.TopEnd).padding(8.dp))
                     }
                 }
