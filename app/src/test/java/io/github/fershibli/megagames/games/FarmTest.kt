@@ -8,6 +8,7 @@ import io.github.fershibli.megagames.games.farm.Achievement
 import io.github.fershibli.megagames.games.farm.Animal
 import io.github.fershibli.megagames.games.farm.Building
 import io.github.fershibli.megagames.games.farm.Crop
+import io.github.fershibli.megagames.games.farm.FarmBoard
 import io.github.fershibli.megagames.games.farm.FarmMap
 import io.github.fershibli.megagames.games.farm.FarmProgress
 import io.github.fershibli.megagames.games.farm.FarmOrderBands
@@ -809,6 +810,24 @@ class FarmTest {
     }
 
     @Test
+    fun aBiggerFarmOpensCenteredUnlessThatWouldCutTheHouseTruckAndBarnRow() {
+        val keep = androidx.compose.ui.geometry.Rect(300f, 0f, 400f, 50f)
+        // A farm that fits opens where it is.
+        assertEquals(0f, FarmMap.openingLeft(FarmMap.board(800f, 1200f, FarmRules.START_PLOTS, 3), 800f, keep), 0.01f)
+        // A wider one opens centered: as much cut on the left as on the right.
+        val big = FarmMap.board(800f, 1200f, FarmMap.plots.size, FarmMap.pens.size)
+        assertTrue(big.width > 800f)
+        val row = FarmMap.buildingRow(big.grid)
+        val left = FarmMap.openingLeft(big, 800f, row)
+        if (row.left >= big.left / 2 && row.right <= big.left / 2 + 800f) assertEquals(big.left / 2, left, 0.01f)
+        // Moved just enough to keep the row whole when centering would cut it.
+        val wide = FarmBoard(big.grid, 1600f, 1200f, 800f)
+        assertEquals(600f, FarmMap.openingLeft(wide, 400f, androidx.compose.ui.geometry.Rect(650f, 0f, 800f, 10f)), 0.01f)
+        assertEquals(50f, FarmMap.openingLeft(wide, 400f, androidx.compose.ui.geometry.Rect(50f, 0f, 400f, 10f)), 0.01f)
+        assertEquals(700f, FarmMap.openingLeft(wide, 400f, androidx.compose.ui.geometry.Rect(900f, 0f, 1100f, 10f)), 0.01f)
+    }
+
+    @Test
     fun theTruckStandsOnOneTileBetweenTheHouseAndTheBarnClearOfEverythingAtAnyFarmSize() {
         for ((w, h) in listOf(800f to 1200f, 400f to 700f)) {
             for ((plots, pens) in listOf(FarmRules.START_PLOTS to 0, FarmRules.START_PLOTS to 3, FarmRules.MAX_PLOTS to FarmRules.MAX_PENS, FarmMap.plots.size to FarmMap.pens.size)) {
@@ -818,8 +837,14 @@ class FarmTest {
                 val truck = FarmMap.truckBounds(grid)
                 val house = FarmMap.houseBounds(grid)
                 val barn = FarmMap.barnBounds(grid)
-                // In the part of the scene shown before any scrolling (the scene opens on its back right).
-                for (r in listOf(house, truck, barn)) assertTrue("$r", r.left >= board.left && r.top >= 0f && r.right <= board.left + w && r.bottom <= h)
+                // In the part of the scene shown before any scrolling, at every level of the three pictures.
+                for (tier in 0..4) {
+                    val row = FarmMap.buildingRow(grid, tier, tier, tier)
+                    val left = FarmMap.openingLeft(board, w, row)
+                    for (r in listOf(FarmMap.houseBounds(grid, tier), FarmMap.truckBounds(grid, tier), FarmMap.barnBounds(grid, tier))) {
+                        assertTrue("$r $tier", r.left >= left && r.top >= 0f && r.right <= left + w && r.bottom <= h)
+                    }
+                }
                 // Left to right along the lane: the house, the truck, the barn.
                 assertTrue("$house $truck $barn", house.center.x < truck.center.x && truck.center.x < barn.center.x)
                 assertFalse(house.overlaps(barn))

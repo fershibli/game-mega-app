@@ -248,6 +248,25 @@ object FarmMap {
         return FarmBoard(IsoGrid(base.tileW, base.tileH, base.origin + Offset(left, 0f)), width + left, height + down, left)
     }
 
+    /** The house, the truck and the barn together, at their pictures' levels: the row that is always on screen when the scene opens. */
+    fun buildingRow(grid: IsoGrid, house: Int = 0, truck: Int = 0, barn: Int = 0): Rect {
+        val all = listOf(houseBounds(grid, house), truckBounds(grid, truck), barnBounds(grid, barn))
+        return Rect(all.minOf { it.left }, all.minOf { it.top }, all.maxOf { it.right }, all.maxOf { it.bottom })
+    }
+
+    /**
+     * Where the scene opens on a viewport [viewWidth] wide: the x of [board] at the viewport's left
+     * edge. A board wider than the viewport opens centered, cutting as much of its left (the paddock)
+     * as of its right (trees and beds), but moved just enough to keep [keep] (see [buildingRow]) whole.
+     */
+    fun openingLeft(board: FarmBoard, viewWidth: Float, keep: Rect): Float {
+        val room = board.width - viewWidth
+        if (room <= 0f) return 0f
+        val lowest = (keep.right - viewWidth).coerceIn(0f, room)
+        val highest = keep.left.coerceIn(lowest, room)
+        return (room / 2).coerceIn(lowest, highest)
+    }
+
     /**
      * The bed (index in the farm's plots) or animal (index in its pens) nearest to a tap, or null
      * when the tap is not close to any. A tap anywhere around a bed counts, so the target is much
@@ -274,8 +293,8 @@ object FarmMap {
 
 /**
  * The farm's scene on a viewport: the [grid] it is drawn on, its size ([width] × [height], at least
- * the viewport's) and how far its left edge lies past the viewport's ([left]): a bigger farm grows to
- * the left and down, and the scene opens on its back right, where the house and the first beds are.
+ * the viewport's) and how much wider than the viewport it is ([left]): a bigger farm grows to the
+ * left and down, and the scene opens centered on it (see [FarmMap.openingLeft]).
  */
 class FarmBoard(val grid: IsoGrid, val width: Float, val height: Float, val left: Float)
 

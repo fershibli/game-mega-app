@@ -65,8 +65,8 @@ class FarmPanUiTest {
     private fun bounds(tag: String): Rect = rule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
 
     /** Pinches open around bed 0, so it stays on the screen while the farm grows. */
-    private fun zoomIn() {
-        val focus = bedCenterInScene(0)
+    private fun zoomIn(bed: Int = 0) {
+        val focus = bedCenterInScene(bed)
         rule.onNodeWithTag("farm-scene").performTouchInput {
             pinch(focus - Offset(20f, 0f), focus - Offset(100f, 0f), focus + Offset(20f, 0f), focus + Offset(100f, 0f))
         }
@@ -108,17 +108,18 @@ class FarmPanUiTest {
     fun aBigFarmScrollsAtItsNormalSizeAndTheButtonBringsItBack() {
         seedBigFarm()
         show()
-        // It opens on its back right: the house, the truck and the barn whole on the screen, no button yet.
+        // It opens centered: the house, the truck and the barn whole on the screen, no button yet.
         val scene = bounds("farm-scene")
         val house = bounds("farm-house")
         val barn = bounds("farm-barn")
         assertTrue("$house in $scene", house.left >= scene.left && house.top >= scene.top)
         assertTrue("$barn in $scene", barn.right <= scene.right)
         assertFalse(homeButtonShown())
-        val bed = bounds("farm-plot-0")
+        // A bed in the middle of the field, well inside the screen (the first ones are near its right edge).
+        val bed = bounds("farm-plot-9")
         // One finger toward the top right brings the front left of the farm (the last animals) into view.
         drag(Offset(200f, 600f), Offset(120f, -160f))
-        val moved = bounds("farm-plot-0")
+        val moved = bounds("farm-plot-9")
         assertEquals(120f, moved.left - bed.left, 3f)
         assertEquals(-160f, moved.top - bed.top, 3f)
         assertEquals("the size did not change", bed.width, moved.width, 0.5f)
@@ -129,35 +130,42 @@ class FarmPanUiTest {
         assertTrue(bounds("zoom-home").height >= 48f * 2 - 0.5f)
         rule.onNodeWithTag("zoom-home").performClick()
         rule.waitForIdle()
-        assertEquals(bed, bounds("farm-plot-0"))
+        assertEquals(bed, bounds("farm-plot-9"))
         assertEquals(house, bounds("farm-house"))
         assertFalse(homeButtonShown())
+        // Centered, it also has more to show on its right: one finger to the left moves it too.
+        drag(Offset(400f, 600f), Offset(-80f, 0f))
+        assertEquals(-80f, bounds("farm-plot-9").left - bed.left, 3f)
+        assertTrue(homeButtonShown())
+        rule.onNodeWithTag("zoom-home").performClick()
+        rule.waitForIdle()
+        assertEquals(bed, bounds("farm-plot-9"))
     }
 
     @Test
     fun theFarmNeverZoomsOutPastHowItOpens() {
         seedBigFarm()
         show()
-        val normal = bounds("farm-plot-0")
-        val focus = bedCenterInScene(0)
+        val normal = bounds("farm-plot-9")
+        val focus = bedCenterInScene(9)
         // Pinching closed at the start does nothing.
         rule.onNodeWithTag("farm-scene").performTouchInput {
             pinch(focus - Offset(150f, 0f), focus - Offset(20f, 0f), focus + Offset(150f, 0f), focus + Offset(20f, 0f))
         }
         rule.waitForIdle()
-        assertEquals(normal.width, bounds("farm-plot-0").width, 0.5f)
+        assertEquals(normal.width, bounds("farm-plot-9").width, 0.5f)
         assertFalse(homeButtonShown())
         // Zoomed in and then pinched closed a lot, it stops at the size it opened with.
-        zoomIn()
-        assertTrue(bounds("farm-plot-0").width > normal.width * 1.5f)
-        val again = bedCenterInScene(0)
+        zoomIn(9)
+        assertTrue(bounds("farm-plot-9").width > normal.width * 1.5f)
+        val again = bedCenterInScene(9)
         repeat(3) {
             rule.onNodeWithTag("farm-scene").performTouchInput {
                 pinch(again - Offset(200f, 0f), again - Offset(10f, 0f), again + Offset(200f, 0f), again + Offset(10f, 0f))
             }
             rule.waitForIdle()
         }
-        assertEquals(normal.width, bounds("farm-plot-0").width, 0.5f)
+        assertEquals(normal.width, bounds("farm-plot-9").width, 0.5f)
     }
 
     @Test

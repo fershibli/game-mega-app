@@ -493,14 +493,17 @@ private fun SceneTab(
     val onOpen by rememberUpdatedState(open)
     Column(Modifier.fillMaxSize()) {
         // The scene is fitted to the small farm; a bigger farm keeps the same size and scrolls (it
-        // grows to the left and down, and opens on its back right, where the house and the first beds are).
+        // grows to the left and down, and opens centered, with the house, the truck and the barn whole).
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val density = LocalDensity.current
             val wPx = with(density) { maxWidth.toPx() }
             val hPx = with(density) { maxHeight.toPx() }
             val board = FarmMap.board(wPx, hPx, w.plots.size, w.pens.size)
             val boardSize = IntSize(constraints.maxWidth + ceil(board.left).toInt(), constraints.maxHeight + ceil(board.height - hPx).toInt())
-            ZoomableBoard(Modifier.fillMaxSize(), rememberZoomState(), panWithOneFinger = true, board = boardSize, restAtRight = true) {
+            val row = FarmMap.buildingRow(board.grid, FarmLook.house(w), FarmLook.truck(w), FarmLook.barn(w))
+            val room = boardSize.width - constraints.maxWidth
+            val restX = if (room > 0) FarmMap.openingLeft(board, wPx, row) / room else 0f
+            ZoomableBoard(Modifier.fillMaxSize(), rememberZoomState(), panWithOneFinger = true, board = boardSize, restX = restX) {
                 Box(Modifier.fillMaxSize()) {
                     val grid = board.grid
                     // The house, the barn and the truck are buttons: at least this big, whatever their picture.

@@ -1270,7 +1270,7 @@ class ScreenshotTest {
 
     /**
      * A farm with every upgrade: eighteen beds, nine animals, the mill grinding four at once and fish in the net. It is
-     * larger than the screen (backlog item 29): it opens on its back right, and [scrolled] shows its front left, with
+     * larger than the screen (backlog item 29): it opens centered, and [scrolled] shows its front left, with
      * the button that brings it back.
      */
     private fun upgradedShot(name: String, settings: Settings, scrolled: Boolean = false) {

@@ -326,7 +326,8 @@ fun rememberZoomState(
  * nothing changes.
  *
  * With [board] (in pixels, larger than the viewport) the board is that size and scrolls: it rests
- * at the viewport's top left, or top right with [restAtRight] (boards are drawn left to right), scrolls by the
+ * at the top, at [restX] of the way across the room it has (0: its left edge at the viewport's left,
+ * 0.5: centered, 1: its right edge at the viewport's right), scrolls by the
  * same gestures as a zoomed-in board even at 1x, and once it has been moved a button brings it back
  * to that position. It never zooms out past 1x.
  */
@@ -336,7 +337,7 @@ fun ZoomableBoard(
     state: ZoomState = rememberZoomState(),
     panWithOneFinger: Boolean = false,
     board: IntSize? = null,
-    restAtRight: Boolean = false,
+    restX: Float = 0f,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val settings = LocalSettings.current
@@ -346,7 +347,7 @@ fun ZoomableBoard(
     val oneHand = settings.oneHand
     val oneHandMode = settings.oneHandZoom
     val pan = if (panWithOneFinger) OneFingerPan.ANYWHERE else state.onePan
-    SideEffect { state.setBoard(board ?: IntSize.Zero, if (restAtRight) 1f else 0f, 0f) }
+    SideEffect { state.setBoard(board ?: IntSize.Zero, restX.coerceIn(0f, 1f), 0f) }
     Box(
         modifier
             .clipToBounds()
