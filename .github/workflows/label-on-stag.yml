@@ -1,7 +1,13 @@
 # Issues fixed on stag stay open until stag reaches main (GitHub closes an issue only when its
 # "Closes #N" lands on the default branch). Meanwhile this marks them, so it is clear they are
-# done and waiting to be tried in the test build: every issue that a commit pushed to stag
-# closes, fixes or resolves gets the "em avaliação (stag)" label.
+# done and waiting to be tried in the test build: every issue that a push to stag closes, fixes
+# or resolves gets the "em avaliação (stag)" label.
+#
+# The keyword is looked for in two places:
+#   - the pushed commit messages, anywhere in the text (as before);
+#   - the title and body of the merged pull request each pushed commit came from, but only at the
+#     start of a line ("Closes #12", "- Fixes #12"). A squash commit made with COMMIT_MESSAGES does
+#     not carry the PR body, and a PR body is free prose that may mention "closes #N" as an example.
 name: Label issues fixed on stag
 
 on:
@@ -10,21 +16,36 @@ on:
 
 permissions:
   issues: write
+  # Needed to find the pull request a pushed commit came from (commits/{sha}/pulls).
+  contents: read
+  pull-requests: read
 
 jobs:
   label:
     runs-on: ubuntu-latest
     steps:
-      - name: Label the issues the pushed commits close
+      - name: Label the issues the pushed commits and their pull requests close
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          MESSAGES: ${{ join(github.event.commits.*.message, '\n') }}
         run: |
-          numbers=$(printf '%s\n' "$MESSAGES" \
-            | grep -oiE '(close[sd]?|fix(e[sd])?|resolve[sd]?)[[:space:]]+#[0-9]+' \
-            | grep -oE '[0-9]+' | sort -u)
-          [ -z "$numbers" ] && { echo "No issue closed by these commits."; exit 0; }
+          keyword='(close[sd]?|fix(e[sd])?|resolve[sd]?)[[:space:]]+#[0-9]+'
+
+          # Read the messages from the event file, so they are joined by real newlines.
+          from_commits=$(jq -r '.commits[].message' "$GITHUB_EVENT_PATH" | grep -oiE "$keyword" || true)
+
+          from_prs=$(
+            for sha in $(jq -r '.commits[].id' "$GITHUB_EVENT_PATH"); do
+              gh api "repos/$REPO/commits/$sha/pulls" \
+                --jq '.[] | select(.base.ref == "stag" and .merged_at != null) | .title + "\n" + (.body // "")' \
+                || echo "::warning::Could not list the pull requests of commit $sha" >&2
+            done | tr -d '\r' \
+              | grep -oiE "^[[:space:]]*([-*][[:space:]]+)?$keyword" || true
+          )
+
+          numbers=$(printf '%s\n%s\n' "$from_commits" "$from_prs" \
+            | grep -oE '#[0-9]+' | tr -d '#' | sort -un || true)
+          [ -z "$numbers" ] && { echo "No issue closed by these commits or their pull requests."; exit 0; }
           gh label create "em avaliação (stag)" --repo "$REPO" --color FBCA04 \
             --description "Done on stag, waiting to be tried in the test build before main" 2>/dev/null || true
           for n in $numbers; do

@@ -9,7 +9,7 @@
 
 ## Commits
 - **Mensagem no padrão Conventional Commits** (`feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `build`, `ci`), em inglês. O corpo explica o **porquê**. Por quê: o `versioning.yml` calcula a versão do app a partir desses prefixos.
-- **Para fechar uma issue,** escreva `Closes #N` no corpo do commit ou do PR. O workflow `label-on-stag` marca a issue como "em avaliação (stag)" quando o PR entra.
+- **Para fechar uma issue,** escreva `Closes #N` no corpo do commit ou no título/corpo do PR. No PR, o `Closes #N` precisa começar a linha (pode ser item de lista, `- Closes #N`); no meio de uma frase ele é ignorado, para um exemplo no texto não marcar a issue errada. O workflow `label-on-stag` marca a issue como "em avaliação (stag)" quando o PR entra.
 
 ## Histórico
 - **Nunca reescreva o histórico de uma branch que já está no GitHub:** nada de rebase, amend ou force-push. Para atualizar a branch, faça `git merge` da `stag`.
