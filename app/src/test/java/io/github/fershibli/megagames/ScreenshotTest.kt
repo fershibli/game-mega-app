@@ -235,6 +235,19 @@ class ScreenshotTest {
     @Test fun cube3() = gameShot("game_cube", GameId.CUBE, Difficulty.MEDIUM, variant = "3")
     @Test fun cube5Colorblind() = gameShot("game_cube_5_colorblind", GameId.CUBE, Difficulty.HARD, Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.COLORBLIND), variant = "5")
     @Test fun dotsHighContrastDark() = gameShot("game_dots_hc_dark", GameId.DOTS, settings = Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST, darkMode = true))
+    /** Free play in Portuguese, with points on the bar and two stars waiting on the board. */
+    @Test fun dotsFreePt() {
+        val start = io.github.fershibli.megagames.games.dots.Dots.newGame(Difficulty.EASY, kotlin.random.Random(3), free = true)
+        val state = start.copy(grid = start.grid.mapIndexed { i, c -> if (i == 14 || i == 27) io.github.fershibli.megagames.games.dots.Dots.BURST else c }, score = 186)
+        val saved = io.github.fershibli.megagames.core.AppJson.encodeToJsonElement(io.github.fershibli.megagames.games.dots.DotsState.serializer(), state)
+        val pt = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)
+        shot("game_dots_free_pt", pt) {
+            Column(Modifier.fillMaxSize()) {
+                TopBar(stringResource(GameId.DOTS.title), {})
+                Box(Modifier.weight(1f)) { GameContent(GameId.DOTS, GameHost(GameId.DOTS, Difficulty.EASY, saved, null, GameId.DOTS.variant("free")) {}) }
+            }
+        }
+    }
     @Test fun crosswordEasy() = gameShot("game_crossword_easy", GameId.CROSSWORD)
     @Test fun crosswordEasyPt() = gameShot("game_crossword_easy_pt", GameId.CROSSWORD, Difficulty.EASY, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun xiangqi() = gameShot("game_xiangqi", GameId.XIANGQI)
