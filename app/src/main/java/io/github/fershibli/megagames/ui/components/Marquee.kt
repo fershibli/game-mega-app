@@ -19,6 +19,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameMillis
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithCache
@@ -87,6 +88,22 @@ enum class MarqueeStill {
 
     /** Stays on its lines and ends with "...". */
     ELLIPSIS,
+
+    /**
+     * Stays on one line ending with "..." and scrolls only when the person asks for it: on a touch
+     * ([MarqueeStart.ON_PRESS]) or when the caller plays it because of a gesture ([MarqueeStart.MANUAL]).
+     * With [MarqueeStart.ALWAYS] it never moves.
+     */
+    ON_REQUEST,
+}
+
+/** What a long text shows while it is not moving. */
+enum class MarqueeRest {
+    /** The beginning of the text, softly faded where it goes out of view. */
+    FADE,
+
+    /** The beginning of the text on one line ending with "...", the usual sign that there is more. */
+    ELLIPSIS,
 }
 
 /**
@@ -108,6 +125,8 @@ data class MarqueeSpec(
     val edgePauseMillis: Long = 2000,
     val start: MarqueeStart = MarqueeStart.ALWAYS,
     val still: MarqueeStill = MarqueeStill.WRAP,
+    /** What the text shows between scrolls (before the first, after the last). */
+    val rest: MarqueeRest = MarqueeRest.FADE,
     /** Width of the soft fade at the edges where the text goes in and out; 0 for a hard edge. */
     val fadeEdge: Dp = 16.dp,
     /** Follow the Motion and Pace settings; off, it always moves at [speedPerSecond]. */
@@ -122,6 +141,24 @@ data class MarqueeSpec(
 
         /** Titles and buttons in dialogs: a slow loop that never jumps back. */
         val Dialog = MarqueeSpec()
+
+        /**
+         * Game names on the home screen: one pass, played by the screen (a tap and hold or the
+         * automatic turns). The name keeps its "..." until it starts, then slides away while its
+         * beginning comes back from the other side, so it ends where it began without a jump back.
+         * With movement off it still scrolls when held, since the person asked for it.
+         */
+        val GameName = MarqueeSpec(
+            repeat = MarqueeRepeat.LOOP,
+            cycles = 1,
+            speedPerSecond = 36.dp,
+            gap = 40.dp,
+            startDelayMillis = 800,
+            start = MarqueeStart.MANUAL,
+            still = MarqueeStill.ON_REQUEST,
+            rest = MarqueeRest.ELLIPSIS,
+            fadeEdge = 14.dp,
+        )
     }
 }
 
@@ -140,6 +177,8 @@ val MarqueeKey = SemanticsPropertyKey<Boolean>("Marquee")
  * A text that is drawn as usual when it fits in [maxLines] (without breaking a word in the
  * middle) and otherwise becomes one line that scrolls, as described by [spec]. A text that fits
  * costs nothing more than a plain [Text]; a scrolling one only redraws, it never measures again.
+ * A long text always starts at the start edge, so it does not move sideways when it begins to
+ * scroll; [textAlign] places a text that fits.
  */
 @Composable
 fun MarqueeText(
@@ -154,11 +193,18 @@ fun MarqueeText(
     playing: Boolean = true,
     /** Called when the last of [MarqueeSpec.cycles] ends. */
     onFinished: () -> Unit = {},
+    /** Told whether the text is too long for its place (true) or fits (false), when that changes. */
+    onOverflow: ((Boolean) -> Unit)? = null,
 ) {
     val language = LocalGameLanguage.current
     val locale = remember(language) { language.tag?.let(Locale::forLanguageTag) ?: Locale.getDefault() }
     val measurer = rememberTextMeasurer()
-    BoxWithConstraints(modifier) {
+    val alignment = when (textAlign) {
+        TextAlign.Center -> Alignment.TopCenter
+        TextAlign.End, TextAlign.Right -> Alignment.TopEnd
+        else -> Alignment.TopStart
+    }
+    BoxWithConstraints(modifier, contentAlignment = alignment) {
         val bounded = constraints.hasBoundedWidth
         val width = constraints.maxWidth
         val oneLine = remember(text, style, measurer) { measurer.measure(text, style, softWrap = false, maxLines = 1) }
@@ -173,14 +219,72 @@ fun MarqueeText(
                 )
             }
         }
+        if (onOverflow != null) {
+            val report by rememberUpdatedState(onOverflow)
+            LaunchedEffect(fits) { report(!fits) }
+        }
         val motion = if (spec.followsSettings) LocalSettings.current.motion else Motion.FULL
+        val still = motion == Motion.NONE &&
+            (spec.still != MarqueeStill.ON_REQUEST || spec.start == MarqueeStart.ALWAYS)
         when {
             fits -> Text(text, color = color, style = style, textAlign = textAlign, maxLines = maxLines)
-            motion == Motion.NONE && spec.still == MarqueeStill.WRAP ->
+            still && spec.still == MarqueeStill.WRAP ->
                 Text(text, color = color, style = style, textAlign = textAlign)
-            motion == Motion.NONE ->
+            still ->
                 Text(text, color = color, style = style, textAlign = textAlign, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
-            else -> MovingLine(text, style, color, oneLine.size.width, width, spec, motion, playing, onFinished)
+            else -> LongLine(text, style, color, oneLine.size.width, width, spec, motion, playing, onFinished)
+        }
+    }
+}
+
+/**
+ * A text too long for its place that may scroll. It tracks what starts and ends a run (a touch,
+ * [playing], the last cycle) and, between runs, shows the beginning as [MarqueeSpec.rest] says.
+ */
+@Composable
+private fun LongLine(
+    text: String,
+    style: TextStyle,
+    color: Color,
+    textWidth: Int,
+    boxWidth: Int,
+    spec: MarqueeSpec,
+    motion: Motion,
+    playing: Boolean,
+    onFinished: () -> Unit,
+) {
+    var pressed by remember { mutableStateOf(false) }
+    // A run that ended stays ended until the caller stops and plays again (MANUAL) or the text changes.
+    var ended by remember(text, spec, playing) { mutableStateOf(false) }
+    val running = playing && !ended && (spec.start != MarqueeStart.ON_PRESS || pressed)
+    val finished by rememberUpdatedState(onFinished)
+    val onPress = if (spec.start == MarqueeStart.ON_PRESS) {
+        Modifier.pointerInput(Unit) {
+            awaitEachGesture {
+                awaitFirstDown(requireUnconsumed = false)
+                pressed = true
+            }
+        }
+    } else {
+        Modifier
+    }
+    // Ellipsis at rest under movement off too: then it only moves when asked (MarqueeStill.ON_REQUEST).
+    val restWithEllipsis = spec.rest == MarqueeRest.ELLIPSIS || motion == Motion.NONE
+    if (!running && restWithEllipsis) {
+        Text(
+            text,
+            Modifier.fillMaxWidth().then(onPress),
+            color = color,
+            style = style,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
+        )
+    } else {
+        MovingLine(text, style, color, textWidth, boxWidth, spec, motion, running, onPress) {
+            pressed = false
+            if (spec.start != MarqueeStart.ON_PRESS) ended = true
+            finished()
         }
     }
 }
@@ -207,8 +311,10 @@ private fun MovingLine(
     boxWidth: Int,
     spec: MarqueeSpec,
     motion: Motion,
-    playing: Boolean,
-    onFinished: () -> Unit,
+    running: Boolean,
+    /** Goes on the moving line itself (the touch that starts an ON_PRESS marquee). */
+    modifier: Modifier,
+    onEnd: () -> Unit,
 ) {
     val density = LocalDensity.current
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -229,10 +335,8 @@ private fun MovingLine(
             pause = (spec.edgePauseMillis * pause).roundToLong(),
         )
     }
-    var pressed by remember { mutableStateOf(false) }
-    val running = playing && (spec.start != MarqueeStart.ON_PRESS || pressed)
     val offset = remember { mutableFloatStateOf(0f) }
-    val finished by rememberUpdatedState(onFinished)
+    val end by rememberUpdatedState(onEnd)
     LaunchedEffect(timeline, running, sign) {
         offset.floatValue = 0f
         if (!running) return@LaunchedEffect
@@ -244,8 +348,7 @@ private fun MovingLine(
             val now = frame() - begin
             offset.floatValue = sign * timeline.offsetAt(now)
             if (now >= timeline.end) {
-                pressed = false
-                finished()
+                end()
                 break
             }
             val next = timeline.nextMove(now)
@@ -279,18 +382,7 @@ private fun MovingLine(
             .fillMaxWidth()
             .clipToBounds()
             .semantics { this[MarqueeKey] = true }
-            .then(
-                if (spec.start == MarqueeStart.ON_PRESS) {
-                    Modifier.pointerInput(Unit) {
-                        awaitEachGesture {
-                            awaitFirstDown(requireUnconsumed = false)
-                            pressed = true
-                        }
-                    }
-                } else {
-                    Modifier
-                },
-            )
+            .then(modifier)
             .then(if (fade > 0f) Modifier.fadeEdges(fade, offset, timeline, loop) else Modifier),
     ) { measurables, constraints ->
         val line = measurables.first().measure(Constraints(maxHeight = constraints.maxHeight))
