@@ -58,35 +58,6 @@ jobs:
       - name: Unit tests, UI tests (Robolectric) and lint
         run: ./gradlew --no-daemon testDebugUnitTest lintDebug
 
-      - name: Farm screenshots against stag (temporary, reverted next)
-        if: ${{ !cancelled() }}
-        run: |
-          find docs/screenshots -name '*.png' -delete
-          ./gradlew --no-daemon testDebugUnitTest -Pscreenshots=true --tests '*ScreenshotTest.farm*'
-          git fetch --depth=1 origin stag
-          git worktree add /tmp/stag FETCH_HEAD
-          find /tmp/stag/docs/screenshots -name '*.png' -delete
-          (cd /tmp/stag && ./gradlew --no-daemon testDebugUnitTest -Pscreenshots=true --tests '*ScreenshotTest.farm*')
-          python3 -m pip install --quiet pillow
-          python3 - <<'PYCMP'
-          import os, sys
-          from PIL import Image, ImageChops
-          new_dir, old_dir = "docs/screenshots", "/tmp/stag/docs/screenshots"
-          new = {f for f in os.listdir(new_dir) if f.endswith(".png")}
-          old = {f for f in os.listdir(old_dir) if f.endswith(".png")}
-          bad = 0
-          for f in sorted(new | old):
-              if f not in new or f not in old:
-                  print(f"::error title=missing::{f} only on {'stag' if f in old else 'branch'}"); bad += 1; continue
-              a = Image.open(os.path.join(new_dir, f)).convert("RGBA")
-              b = Image.open(os.path.join(old_dir, f)).convert("RGBA")
-              box = ImageChops.difference(a, b).getbbox() if a.size == b.size else "size"
-              if box:
-                  print(f"::error title=differs::{f} differs at {box}"); bad += 1
-          print(f"::notice title=compared::{len(new & old)} farm screenshots compared, {bad} differ")
-          sys.exit(1 if bad or not new else 0)
-          PYCMP
-
       - name: Save Robolectric's Android jars
         if: >-
           !cancelled() && steps.robolectric-jars.outputs.cache-hit != 'true'
