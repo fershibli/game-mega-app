@@ -32,11 +32,13 @@ El buraco es el rummy brasileño de escaleras y canastas, con dos barajas. En Mi
 | Cartas que quedan en la mano | menos su valor |
 | No recogió el morto | −100 |
 
+**Durante la partida** la barra de arriba muestra la puntuación de cada lado hasta ahora: sus cartas y canastas en la mesa, menos 100 mientras no haya recogido su morto ("Aún sin muerto: -100"). Cada escalera en la mesa muestra cuánto vale ("Canasta limpia • 245 pt", o solo "15 pt"), y tu mano muestra lo que sus cartas restarían al final ("Tu mano (11) · -85 pt"). Las cartas de las manos no entran en la barra, porque nadie ve las cartas de los demás. La lección no muestra la barra.
+
 ## Cuatro jugadores por parejas
 - **Asientos:** tú abajo, tu **compañero** enfrente, los rivales a tu **izquierda** y **derecha**. Cada asiento tiene su color y su símbolo (● tú, ▲ derecha, ■ compañero, ◆ izquierda); quien juega lleva un marco brillante y cada asiento muestra cuántas cartas tiene.
 - **Orden:** en sentido antihorario, como es costumbre en Brasil: después de ti juega quien está a tu **derecha**, luego tu compañero, luego quien está a tu izquierda.
 - **Una mesa por pareja:** tú y tu compañero bajáis y añadís a las **mismas escaleras** ("Nuestras escaleras"); los rivales comparten las suyas. Cada pareja recoge **un morto**: el primero de los dos que se quede sin cartas.
-- **Puntos por pareja:** la barra de arriba muestra los puntos que cada pareja ya tiene en la mesa. Al final cada pareja suma sus escaleras y canastas, +100 si uno de los dos cerró, menos las cartas de **ambas** manos, y −100 si no recogió su morto.
+- **Puntos por pareja:** la barra de arriba muestra la puntuación de cada pareja hasta ahora (ver Puntuación). Al final cada pareja suma sus escaleras y canastas, +100 si uno de los dos cerró, menos las cartas de **ambas** manos, y −100 si no recogió su morto.
 - **Tu compañero del ordenador** añade a las escaleras compartidas, mantiene limpias las canastas limpias en Difícil y evita descartar cartas que el siguiente rival pueda usar.
 
 ## Por turnos en un solo teléfono

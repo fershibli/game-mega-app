@@ -1396,4 +1396,8 @@ class ScreenshotTest {
     @Test fun dialogBigText() = shot("dialog_big_text", Settings(language = io.github.fershibli.megagames.core.AppLanguage.GERMAN, fontScale = Settings.SCALE_MAX)) { RestartQuestion() }
     @Test fun dialogBigTextDark() = shot("dialog_big_text_dark", Settings(language = io.github.fershibli.megagames.core.AppLanguage.GERMAN, fontScale = Settings.SCALE_MAX, darkMode = true)) { RestartQuestion() }
     @Test fun dialogNormalText() = shot("dialog_normal_text", Settings(language = io.github.fershibli.megagames.core.AppLanguage.GERMAN)) { RestartQuestion() }
+    @Test fun buracoScores() = shot("game_buraco_scores") { GameContent(GameId.BURACO, BuracoUiTest.scoringHost()) }
+    @Test fun buracoScoresPt() = shot("game_buraco_scores_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
+        GameContent(GameId.BURACO, BuracoUiTest.scoringHost())
+    }
 }

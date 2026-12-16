@@ -32,11 +32,13 @@ O buraco é o jogo de sequências e canastras com dois baralhos, querido em todo
 | Cartas que sobraram na mão | menos o valor delas |
 | Não pegou o morto | −100 |
 
+**Durante a partida** a barra no alto mostra a pontuação de cada lado até agora: as cartas e canastras na mesa, menos 100 enquanto não pegou o morto ("Ainda sem morto: -100"). Cada jogo na mesa mostra quanto vale ("Canastra limpa • 245 pt", ou só "15 pt"), e a sua mão mostra quanto as cartas dela tirariam no fim ("Sua mão (11) · -85 pt"). As cartas nas mãos ficam fora da barra, porque ninguém vê as cartas dos outros. A lição não mostra a barra.
+
 ## Quatro jogadores em duplas
 - **Lugares:** você embaixo, o seu **parceiro** à frente, os adversários à sua **esquerda** e **direita**. Cada lugar tem sua cor e seu símbolo (● você, ▲ direita, ■ parceiro, ◆ esquerda); quem está jogando ganha uma moldura clara, e cada lugar mostra quantas cartas tem na mão.
 - **Ordem:** sentido anti-horário, como é costume no Brasil: depois de você joga quem está à sua **direita**, depois o seu parceiro, depois quem está à esquerda.
 - **Uma mesa por dupla:** você e o parceiro baixam e encaixam nos **mesmos jogos** ("Nossos jogos"); os adversários dividem os deles. Cada dupla pega **um morto**: quem acabar as cartas primeiro.
-- **Pontos por dupla:** a barra no alto mostra os pontos que cada dupla já tem na mesa (cartas e canastras). No fim, cada dupla soma seus jogos e canastras, +100 se um dos dois bateu, menos as cartas que sobraram nas **duas** mãos, e −100 se não pegou o morto.
+- **Pontos por dupla:** a barra no alto mostra a pontuação de cada dupla até agora (veja Pontuação). No fim, cada dupla soma seus jogos e canastras, +100 se um dos dois bateu, menos as cartas que sobraram nas **duas** mãos, e −100 se não pegou o morto.
 - **O parceiro computador** encaixa nos jogos da dupla, mantém as canastras limpas no Difícil e evita descartar cartas que o próximo adversário possa usar.
 
 ## Três, quatro ou seis à mesa

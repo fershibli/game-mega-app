@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -283,7 +282,9 @@ private fun BuracoScreen(state: MutableState<BuracoState>, host: GameHost) {
                     .padding(10.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                if (together || many) SideScores(s, mySide, ::sideName)
+                // The running score of every side, always in view during a game. A lesson leaves it out:
+                // its card takes that room, and the hand must stay on screen to be touched.
+                if (guide == null) SideScores(s, mySide, ::sideName)
                 val morto = " · " + stringResource(R.string.buraco_morto_taken)
                 if (many) {
                     // The others, where they sit, from the left round to the right (with four: left,
@@ -343,7 +344,9 @@ private fun BuracoScreen(state: MutableState<BuracoState>, host: GameHost) {
                 val hand = s.hands[if (viewer >= 0) viewer else s.turn]
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     if (many || together) SeatMark(me, size = 18.dp)
-                    SectionLabel(stringResource(R.string.buraco_your_hand) + " (${hand.size})")
+                    // While the hand is shown, what its cards would take off at the end.
+                    val handPoints = if (showHand) " · " + stringResource(R.string.buraco_meld_points, -Buraco.handPoints(s, me)) else ""
+                    SectionLabel(stringResource(R.string.buraco_your_hand) + " (${hand.size})" + handPoints)
                 }
                 FlowRow(Modifier.testTag("buraco-hand").tutorialSpot("hand"), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (!showHand) {
@@ -387,7 +390,7 @@ private fun seatNames(players: Int, partners: Boolean, together: Boolean): List<
     )
 }
 
-/** The points each side already has on the table, and whether it picked up its morto. */
+/** The running score of each side, and whether it picked up its morto (or still loses 100 for it). */
 @Composable
 private fun SideScores(s: BuracoState, mySide: Int, sideName: (Int) -> String) {
     val p = LocalPalette.current
@@ -405,10 +408,13 @@ private fun SideScores(s: BuracoState, mySide: Int, sideName: (Int) -> String) {
                     Text(sideName(side), color = p.text, style = MaterialTheme.typography.titleSmall)
                 }
                 Text(
-                    "${Buraco.tablePoints(s, side)}", color = if (side == mySide) p.primary else p.danger,
+                    "${Buraco.currentPoints(s, side)}", Modifier.testTag("buraco-score-$side"), color = if (side == mySide) p.primary else p.danger,
                     style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
                 )
-                if (s.tookMorto[side]) Text(stringResource(R.string.buraco_morto_taken), color = p.textMuted, style = MaterialTheme.typography.bodySmall)
+                Text(
+                    if (s.tookMorto[side]) stringResource(R.string.buraco_morto_taken) else stringResource(R.string.buraco_no_morto, -Buraco.MORTO_PENALTY),
+                    color = p.textMuted, style = MaterialTheme.typography.bodySmall,
+                )
             }
         }
     }
@@ -500,12 +506,12 @@ private fun MeldArea(melds: List<List<Card>>, cardWidth: Dp, french: Boolean, on
                         }
                     }
                 }
-                if (canasta) {
-                    Text(
-                        stringResource(if (clean) R.string.buraco_clean else R.string.buraco_dirty),
-                        color = border, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold,
-                    )
-                } else Spacer(Modifier.width(1.dp))
+                // What the sequence is worth: "Clean canasta • 245 pt", or just "15 pt".
+                val points = stringResource(R.string.buraco_meld_points, Buraco.meldPoints(meld))
+                Text(
+                    if (canasta) stringResource(if (clean) R.string.buraco_clean else R.string.buraco_dirty) + " • " + points else points,
+                    color = if (canasta) border else Color.White, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold,
+                )
             }
         }
     }

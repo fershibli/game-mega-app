@@ -62,6 +62,32 @@ class BuracoTest {
     }
 
     @Test
+    fun eachSequenceShowsWhatItIsWorth() {
+        // 3 to 7 are worth 5, 8 and 9 are worth 10: 45 in cards, and a clean canasta adds 200.
+        assertEquals(245, Buraco.meldPoints((3..9).map { h(it) }))
+        // The wild 2 counts 10 and the canasta is dirty: 25 + 10 (the 8) + 10 + 100.
+        assertEquals(145, Buraco.meldPoints(BuracoRules.arrange((3..8).map { h(it) } + s(2))!!.cards))
+        // A plain sequence is just its cards: Q, K and ace.
+        assertEquals(35, Buraco.meldPoints(listOf(h(12), h(13), h(1))))
+    }
+
+    @Test
+    fun theRunningScoreCountsTheTableAndTheMorto() {
+        val st = Buraco.deal(Random(3)).copy(melds = listOf(listOf((3..9).map { h(it) }, listOf(s(5), s(6), s(7))), emptyList()))
+        // Your table is 245 + 15; neither side has its morto yet, so each is 100 down.
+        assertEquals(260, Buraco.tablePoints(st, YOU))
+        assertEquals(160, Buraco.currentPoints(st, YOU))
+        assertEquals(-100, Buraco.currentPoints(st, COMPUTER))
+        val withMorto = st.copy(tookMorto = listOf(true, false))
+        assertEquals(260, Buraco.currentPoints(withMorto, YOU))
+        // The cards in hand are what you would lose at the end; once over, it is the final score.
+        assertEquals(st.hands[YOU].sumOf { BuracoRules.points(it) }, Buraco.handPoints(st, YOU))
+        val over = withMorto.copy(finished = true)
+        assertEquals(Buraco.score(over, YOU).total, Buraco.currentPoints(over, YOU))
+        assertEquals(Buraco.score(over, COMPUTER).total, Buraco.currentPoints(over, COMPUTER))
+    }
+
+    @Test
     fun dealHas104CardsAndRightPiles() {
         val st = Buraco.deal(Random(1))
         val all = st.stock + st.discard + st.mortos.flatten() + st.hands.flatten()

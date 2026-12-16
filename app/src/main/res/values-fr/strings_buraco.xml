@@ -20,4 +20,6 @@
     <string name="buraco_went_out_seat">%1$s a fini (+100).</string>
     <string name="buraco_winner">Gagnant : %1$s</string>
     <string name="buraco_tie">Égalité.</string>
+    <string name="buraco_meld_points">%1$d pt</string>
+    <string name="buraco_no_morto">Pas encore le mort : %1$d</string>
 </resources>

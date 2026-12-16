@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
@@ -27,8 +28,11 @@ import io.github.fershibli.megagames.core.PlaySetup
 import io.github.fershibli.megagames.core.SaveStore
 import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.games.GameContent
+import io.github.fershibli.megagames.games.cards.Card
+import io.github.fershibli.megagames.games.cards.Suit
 import io.github.fershibli.megagames.games.buraco.Buraco
 import io.github.fershibli.megagames.games.buraco.BuracoAi
+import io.github.fershibli.megagames.games.buraco.BuracoRules
 import io.github.fershibli.megagames.games.buraco.BuracoState
 import io.github.fershibli.megagames.ui.screens.TableScreen
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
@@ -181,7 +185,48 @@ class BuracoUiTest {
         store.clear()
     }
 
+    @Test
+    fun theScoresShowDuringTheGameAgainstTheComputer() {
+        val state = scoringState()
+        rule.setContent { MegaGamesTheme(english) { GameContent(GameId.BURACO, scoringHost()) } }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("buraco-scores").fetchSemanticsNodes().isNotEmpty() }
+        rule.waitForIdle()
+        // The running score of each side: the table, less 100 while the morto is not picked up.
+        rule.onNodeWithTag("buraco-score-0").assertTextEquals("160")
+        rule.onNodeWithTag("buraco-score-1").assertTextEquals("145")
+        rule.onNodeWithText("No morto yet: -100").assertIsDisplayed()
+        rule.onNodeWithText("picked up the morto").assertIsDisplayed()
+        // Every sequence on the table says what it is worth.
+        for (label in listOf("Clean canasta • 245 pt", "15 pt", "Dirty canasta • 145 pt")) rule.onNodeWithText(label).assertExists()
+        // And the hand says what its cards would take off at the end.
+        val inHand = state.hands[0].sumOf { BuracoRules.points(it) }
+        rule.onNodeWithText("Your hand (11) · -$inHand pt").assertExists()
+    }
+
     companion object {
+        /**
+         * Two players a few turns in, your turn: a clean canasta (245) and a short sequence (15) on your
+         * side without the morto, a dirty canasta (145) on the computer's side, which has its morto.
+         */
+        fun scoringState(): BuracoState = generateSequence(1) { it + 1 }.firstNotNullOf { seed -> scoringState(Buraco.deal(Random(seed))) }
+
+        /** Lays the sequences with cards still in the deck, or null when the deal holds both copies of one. */
+        private fun scoringState(dealt: BuracoState): BuracoState? {
+            val used = (dealt.hands.flatten() + dealt.discard + dealt.mortos.flatten()).toMutableSet()
+            fun take(suit: Suit, rank: Int) = (0..1).map { Card(suit, rank, it) }.firstOrNull { it !in used }?.also { used += it }
+            val hearts = (3..9).map { take(Suit.HEARTS, it) ?: return null }
+            val spades = (5..7).map { take(Suit.SPADES, it) ?: return null }
+            val clubs = (3..8).map { take(Suit.CLUBS, it) ?: return null } + (take(Suit.DIAMONDS, 2) ?: return null)
+            return dealt.copy(
+                stock = dealt.stock.filter { it !in used }, melds = listOf(listOf(hearts, spades), listOf(BuracoRules.arrange(clubs)!!.cards)),
+                mortos = dealt.mortos.drop(1), tookMorto = listOf(false, true),
+            )
+        }
+
+        fun scoringHost() = GameHost(
+            GameId.BURACO, Difficulty.MEDIUM, AppJson.encodeToJsonElement(BuracoState.serializer(), scoringState()), null, null, PlaySetup(seats = 2),
+        ) {}
+
         /** Four at the table, a few rounds in, your turn: sequences on both sides. */
         fun fourState(players: Int = 4, sides: Int = Buraco.defaultSides(players)): BuracoState {
             val r = Random(21)

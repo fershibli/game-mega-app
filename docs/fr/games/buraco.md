@@ -32,11 +32,13 @@ Le buraco est le rami brésilien des suites et des canastas, avec deux jeux de c
 | Cartes restées en main | moins leur valeur |
 | Morto jamais ramassé | −100 |
 
+**Pendant la partie** la barre du haut montre le score de chaque camp jusqu’ici : ses cartes et canastas posées, moins 100 tant qu’il n’a pas ramassé son morto (« Pas encore le mort : -100 »). Chaque suite posée montre ce qu’elle vaut (« Canasta propre • 245 pt », ou seulement « 15 pt »), et votre main montre ce que ses cartes retireraient à la fin (« Votre main (11) · -85 pt »). Les cartes en main ne comptent pas dans la barre, car personne ne voit celles des autres. La leçon ne montre pas la barre.
+
 ## À quatre, en équipes
 - **Places :** vous en bas, votre **partenaire** en face, les adversaires à votre **gauche** et à votre **droite**. Chaque place a sa couleur et son symbole (● vous, ▲ droite, ■ partenaire, ◆ gauche) ; celui qui joue a un cadre lumineux, et chaque place montre combien de cartes elle tient.
 - **Ordre :** dans le sens inverse des aiguilles d’une montre, comme le veut l’usage au Brésil : après vous joue le joueur de **droite**, puis votre partenaire, puis le joueur de gauche.
 - **Une table par équipe :** vous et votre partenaire posez et complétez les **mêmes suites** (« Nos suites ») ; les adversaires partagent les leurs. Chaque équipe ramasse **un morto** : le premier des deux qui vide sa main.
-- **Points par équipe :** la barre du haut montre les points déjà posés par chaque équipe. À la fin, chaque équipe compte ses suites et canastas, +100 si l’un des deux a fini, moins les cartes restées dans les **deux** mains, et −100 sans son morto.
+- **Points par équipe :** la barre du haut montre le score de chaque équipe jusqu’ici (voir Décompte). À la fin, chaque équipe compte ses suites et canastas, +100 si l’un des deux a fini, moins les cartes restées dans les **deux** mains, et −100 sans son morto.
 - **Votre partenaire ordinateur** complète vos suites communes, garde les canastas propres en Difficile et évite de défausser ce que l’adversaire suivant pourrait utiliser.
 
 ## À tour de rôle sur un seul téléphone

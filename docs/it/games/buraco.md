@@ -32,11 +32,13 @@ Il buraco è il ramino brasiliano di scale e canaste, con due mazzi. In Mili Gam
 | Carte rimaste in mano | meno il loro valore |
 | Morto mai preso | −100 |
 
+**Durante la partita** la barra in alto mostra il punteggio di ogni lato fin qui: le sue carte e canaste sul tavolo, meno 100 finché non ha preso il morto ("Pozzetto non preso: -100"). Ogni scala sul tavolo mostra quanto vale ("Canasta pulita • 245 pt", o solo "15 pt"), e la tua mano mostra quanto toglierebbero le sue carte alla fine ("La tua mano (11) · -85 pt"). Le carte in mano restano fuori dalla barra, perché nessuno vede le carte degli altri. La lezione non mostra la barra.
+
 ## In quattro a coppie
 - **Posti:** tu in basso, il tuo **compagno** di fronte, gli avversari alla tua **sinistra** e **destra**. Ogni posto ha il suo colore e simbolo (● tu, ▲ destra, ■ compagno, ◆ sinistra); chi gioca ha una cornice luminosa e ogni posto mostra quante carte ha.
 - **Ordine:** in senso antiorario, come si usa in Brasile: dopo di te gioca chi è alla tua **destra**, poi il compagno, poi chi è a sinistra.
 - **Un tavolo per coppia:** tu e il compagno calate e attaccate sulle **stesse scale** («Le nostre scale»); gli avversari condividono le loro. Ogni coppia prende **un morto**: il primo dei due che resta senza carte.
-- **Punti per coppia:** la barra in alto mostra i punti che ogni coppia ha già sul tavolo. Alla fine ogni coppia conta scale e canaste, +100 se uno dei due ha chiuso, meno le carte rimaste in **entrambe** le mani, e −100 senza il morto.
+- **Punti per coppia:** la barra in alto mostra il punteggio di ogni coppia fin qui (vedi Punteggio). Alla fine ogni coppia conta scale e canaste, +100 se uno dei due ha chiuso, meno le carte rimaste in **entrambe** le mani, e −100 senza il morto.
 - **Il compagno computer** attacca alle scale comuni, tiene pulite le canaste pulite a Difficile ed evita di scartare carte utili all’avversario successivo.
 
 ## A turno su un solo telefono
