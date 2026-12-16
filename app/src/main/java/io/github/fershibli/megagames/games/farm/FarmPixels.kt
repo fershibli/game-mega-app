@@ -100,13 +100,72 @@ object FarmMap {
     /**
      * Where the mill stands: in the meadow at the back left, to the left of the lake and the house,
      * clear of the paddock below it (and of the bubbles over its animals), so nothing covers it and
-     * the farm does not grow. The cell lies off the map, which is why it is a fraction.
+     * the farm does not grow. Its spot lies off the map, which is why it is a fraction; its area
+     * ([MILL]) is the 2 × 2 block of meadow under it.
      */
     const val MILL_COL = -5.3f
     const val MILL_ROW = 1f
 
+    /**
+     * Where the lake lies: behind the house and the mill, on the diagonal between the two, in the
+     * meadow at the back (above the roof of the biggest house and to the right of the mill). Like
+     * the mill, it is off the map, so the farm does not grow. This is the middle of the first lake
+     * (the oval); its area ([LAKE]) is the 4 × 3 block of meadow under the biggest lake.
+     */
+    const val LAKE_COL = -5.3f
+    const val LAKE_ROW = -3.4f
+
+    /**
+     * Where the house and the barn stand, in map cells (fractions: they sit between cells), off the
+     * map on the meadow at the back, along the lane. They are buttons: the house leads to the awards
+     * and the barn to the barn. Each takes up a 2 × 2 block ([HOUSE], [BARN]).
+     */
+    const val HOUSE_COL = 1.2f
+    const val HOUSE_ROW = -0.3f
+    const val BARN_COL = 4.6f
+    const val BARN_ROW = -0.6f
+
+    /**
+     * The tile of the pickup truck: on the same strip behind the lane, between
+     * the house and the barn, on one gravel tile ([driveway]). It opens the orders.
+     */
+    const val TRUCK_COL = 3f
+    const val TRUCK_ROW = 0f
+
+    /*
+     * The things standing on the farm (backlog item 31), each with the block of tiles it takes up.
+     * The pictures keep the spots they have had since #135 (the old cell plus half a tile, the
+     * middle of that cell), and each spot lies inside its area; a new thing stands on the middle
+     * of its area. FarmMap.clashes checks that no two of them share a tile and none covers a bed,
+     * an animal, the paddock or the lane.
+     */
+
+    /** The house: 2 × 2 tiles at the back left of the lane, in front of the tree at its left. */
+    val HOUSE = FarmThing("house", FarmArea(1, -1, 2, 2), HOUSE_COL + 0.5f, HOUSE_ROW + 0.5f)
+
+    /**
+     * The truck: one tile, a little toward the barn on it so the ripe crop of the bed in front
+     * never touches it.
+     */
+    val TRUCK = FarmThing("truck", FarmArea(TRUCK_COL.toInt(), TRUCK_ROW.toInt()), TRUCK_COL + 0.6f, TRUCK_ROW + 0.4f)
+
+    /** The barn: 2 × 2 tiles at the back right of the lane. */
+    val BARN = FarmThing("barn", FarmArea(4, -1, 2, 2), BARN_COL + 0.5f, BARN_ROW + 0.5f)
+
+    /** The mill: 2 × 2 tiles of meadow at the back left. */
+    val MILL = FarmThing("mill", FarmArea(-6, 0, 2, 2), MILL_COL + 0.5f, MILL_ROW + 0.5f)
+
+    /** The lake: 4 × 3 tiles of meadow behind the house and the mill; its spot is the middle of the first oval. */
+    val LAKE = FarmThing("lake", FarmArea(-7, -5, 4, 3), LAKE_COL, LAKE_ROW)
+
+    /** Every thing standing on the farm, whether built yet or not. */
+    val things: List<FarmThing> = listOf(HOUSE, TRUCK, BARN, MILL, LAKE)
+
+    /** The gravel tile under the truck. */
+    val driveway: List<Pair<Int, Int>> get() = TRUCK.area.tiles
+
     /** Foot of the mill (the middle of its base) on the screen. */
-    fun millFoot(grid: IsoGrid): Offset = grid.toScreen(MILL_COL + 0.5f, MILL_ROW + 0.5f)
+    fun millFoot(grid: IsoGrid): Offset = MILL.spot(grid)
 
     /** The mill's picture at level [tier] on the screen, as a rectangle: where a tap counts as a tap on the mill. */
     fun millBounds(grid: IsoGrid, tier: Int = 0): Rect {
@@ -117,16 +176,8 @@ object FarmMap {
         return Rect(foot.x - half, foot.y - art.height * px, foot.x + half, foot.y)
     }
 
-    /**
-     * Where the lake lies: behind the house and the mill, on the diagonal between the two, in the
-     * meadow at the back (above the roof of the biggest house and to the right of the mill). Like
-     * the mill, it is off the map, so the farm does not grow.
-     */
-    const val LAKE_COL = -5.3f
-    const val LAKE_ROW = -3.4f
-
     /** Middle of the first lake (the oval) on the screen. */
-    fun lakeCenter(grid: IsoGrid): Offset = grid.toScreen(LAKE_COL, LAKE_ROW)
+    fun lakeCenter(grid: IsoGrid): Offset = LAKE.spot(grid)
 
     /**
      * The lake's picture at level [tier] on the screen: where a tap counts as a tap on the lake.
@@ -143,46 +194,51 @@ object FarmMap {
         return Rect(left, top, left + art.width * px, top + art.height * px)
     }
 
-    /**
-     * Where the house and the barn stand, in map cells (fractions: they sit between cells), off the
-     * map on the meadow at the back, along the lane. They are buttons: the house leads to the awards
-     * and the barn to the barn.
-     */
-    const val HOUSE_COL = 1.2f
-    const val HOUSE_ROW = -0.3f
-    const val BARN_COL = 4.6f
-    const val BARN_ROW = -0.6f
+    fun houseFoot(grid: IsoGrid): Offset = HOUSE.spot(grid)
+    fun barnFoot(grid: IsoGrid): Offset = BARN.spot(grid)
 
-    /**
-     * The tile of the pickup truck: on the same strip behind the lane, between
-     * the house and the barn, on one gravel tile ([driveway]). It opens the orders.
-     */
-    const val TRUCK_COL = 3f
-    const val TRUCK_ROW = 0f
-
-    /** The gravel tile under the truck. */
-    val driveway: List<Pair<Int, Int>> = listOf(TRUCK_COL.toInt() to TRUCK_ROW.toInt())
-
-    fun houseFoot(grid: IsoGrid): Offset = grid.toScreen(HOUSE_COL + 0.5f, HOUSE_ROW + 0.5f)
-    fun barnFoot(grid: IsoGrid): Offset = grid.toScreen(BARN_COL + 0.5f, BARN_ROW + 0.5f)
-
-    /**
-     * Foot of the truck: on its tile, a little toward the barn so the ripe crop of the bed in
-     * front never touches it.
-     */
-    fun truckFoot(grid: IsoGrid): Offset = grid.toScreen(TRUCK_COL + 0.6f, TRUCK_ROW + 0.4f)
+    /** Foot of the truck on the screen (see [TRUCK]). */
+    fun truckFoot(grid: IsoGrid): Offset = TRUCK.spot(grid)
 
     /** The picture of [art] standing at [foot], as [stand] draws it. */
-    private fun pictureBounds(art: PixelArt, foot: Offset, px: Float): Rect {
-        val left = floor(foot.x - art.width * px / 2)
-        val top = floor(foot.y - art.height * px)
-        return Rect(left, top, left + art.width * px, top + art.height * px)
-    }
+    private fun pictureBounds(art: PixelArt, foot: Offset, px: Float): Rect = standingBounds(art.width, art.height, foot, px)
 
     /** The pictures of the house, the barn and the truck at level [tier]: they keep their feet and grow upward. */
     fun houseBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.houses[FarmLook.clamp(tier)], houseFoot(grid), farmPixel(grid))
     fun barnBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.barns[FarmLook.clamp(tier)], barnFoot(grid), farmPixel(grid))
     fun truckBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.trucks[FarmLook.clamp(tier)], truckFoot(grid), farmPixel(grid))
+
+    /**
+     * Whether the tile ([c], [r]) is kept free of things: a cell of a bed or an animal (of the
+     * biggest farm, so buying more never lands under a building), the paddock at its biggest, or
+     * the lane across the map.
+     */
+    fun isReserved(c: Int, r: Int): Boolean {
+        val cell = c to r
+        return cell in plots || cell in pens || inPaddock(c, r, pens.size) || (isLane(c, r) && c in 0 until COLUMNS)
+    }
+
+    /**
+     * Whether a thing could take up [area]: none of its tiles is reserved (see [isReserved]) and
+     * none is taken by one of [others].
+     */
+    fun isFree(area: FarmArea, others: List<FarmThing> = things): Boolean =
+        area.tiles.none { (c, r) -> isReserved(c, r) } && others.none { it.area.overlaps(area) }
+
+    /**
+     * The one rule for things on the farm: every problem with [all], as text (empty when there is
+     * none). Two things may not share a tile, a thing may not cover a bed, an animal, the paddock
+     * or the lane, and its spot must lie on its own area.
+     */
+    fun clashes(all: List<FarmThing> = things): List<String> {
+        val out = ArrayList<String>()
+        for ((i, a) in all.withIndex()) {
+            for (b in all.drop(i + 1)) if (a.area.overlaps(b.area)) out += "${a.name} and ${b.name} share tiles"
+            for ((c, r) in a.area.tiles) if (isReserved(c, r)) out += "${a.name} covers the reserved tile $c,$r"
+            if (!a.area.contains(a.spotCol, a.spotRow)) out += "${a.name} stands at ${a.spotCol},${a.spotRow}, off its area"
+        }
+        return out
+    }
 
     /**
      * Where the trees stand (the feet of their trunks, in map cells): one at the left of the house,
@@ -1340,14 +1396,15 @@ fun DrawScope.drawFarmScene(
     val houseTier = FarmLook.clamp(FarmLook.house(w))
     val barnTier = FarmLook.clamp(FarmLook.barn(w))
     val truckTier = FarmLook.clamp(FarmLook.truck(w))
-    things += Thing(1f) { stand(FarmBuildingArt.houses[houseTier].sharp(p), FarmMap.houseFoot(grid), px) }
-    things += Thing(4f) { stand(FarmBuildingArt.barns[barnTier].sharp(p), FarmMap.barnFoot(grid), px) }
-    things += Thing(FarmMap.TRUCK_COL + FarmMap.TRUCK_ROW + 0.1f) { stand(FarmBuildingArt.trucks[truckTier].sharp(p), FarmMap.truckFoot(grid), px) }
+    // Each thing is drawn at the depth of its area (backlog item 31).
+    things += Thing(FarmMap.HOUSE.depth) { stand(FarmBuildingArt.houses[houseTier].sharp(p), FarmMap.houseFoot(grid), px) }
+    things += Thing(FarmMap.BARN.depth) { stand(FarmBuildingArt.barns[barnTier].sharp(p), FarmMap.barnFoot(grid), px) }
+    things += Thing(FarmMap.TRUCK.depth) { stand(FarmBuildingArt.trucks[truckTier].sharp(p), FarmMap.truckFoot(grid), px) }
     for ((tc, tr) in FarmMap.trees) things += Thing(tc + tr + 0.1f) { stand(FarmSprites.tree.forPalette(p), foot(tc, tr), px) }
     for ((bc, br) in FarmMap.bushes) things += Thing(bc + br + 0.1f) { stand(FarmSprites.bush.forPalette(p), foot(bc, br), px) }
 
-    if (w.mill != null) things += Thing(FarmMap.MILL_COL + FarmMap.MILL_ROW + 0.2f) { drawMill(scene, p, grid, px, c.outline, c.sun, FarmLook.clamp(FarmLook.mill(w))) }
-    if (w.lake != null) things += Thing(FarmMap.LAKE_COL + FarmMap.LAKE_ROW) { drawLake(scene, p, grid, px, c.outline, FarmLook.clamp(FarmLook.lake(w))) }
+    if (w.mill != null) things += Thing(FarmMap.MILL.depth) { drawMill(scene, p, grid, px, c.outline, c.sun, FarmLook.clamp(FarmLook.mill(w))) }
+    if (w.lake != null) things += Thing(FarmMap.LAKE.depth) { drawLake(scene, p, grid, px, c.outline, FarmLook.clamp(FarmLook.lake(w))) }
 
     w.plots.forEachIndexed { i, plot ->
         val (col, r) = FarmMap.plots.getOrNull(i) ?: return@forEachIndexed

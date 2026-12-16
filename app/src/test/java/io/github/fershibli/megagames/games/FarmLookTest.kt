@@ -182,11 +182,11 @@ class FarmLookTest {
     private fun buildings(grid: IsoGrid, px: Float, levels: List<Int>): List<Piece> {
         val (house, barn, truck, mill, lake) = levels
         val out = ArrayList<Piece>()
-        out += Piece("house", 1f, squares(FarmBuildingArt.houses[house], FarmMap.houseFoot(grid), px))
-        out += Piece("barn", 4f, squares(FarmBuildingArt.barns[barn], FarmMap.barnFoot(grid), px))
-        out += Piece("truck", FarmMap.TRUCK_COL + FarmMap.TRUCK_ROW + 0.1f, squares(FarmBuildingArt.trucks[truck], FarmMap.truckFoot(grid), px))
+        out += Piece("house", FarmMap.HOUSE.depth, squares(FarmBuildingArt.houses[house], FarmMap.houseFoot(grid), px))
+        out += Piece("barn", FarmMap.BARN.depth, squares(FarmBuildingArt.barns[barn], FarmMap.barnFoot(grid), px))
+        out += Piece("truck", FarmMap.TRUCK.depth, squares(FarmBuildingArt.trucks[truck], FarmMap.truckFoot(grid), px))
         // The sails turn: every turn counts.
-        out += Piece("mill", FarmMap.MILL_COL + FarmMap.MILL_ROW + 0.2f, FarmBuildingArt.mills[mill].flatMap { squares(it, FarmMap.millFoot(grid) + Offset(0f, px), px) })
+        out += Piece("mill", FarmMap.MILL.depth, FarmBuildingArt.mills[mill].flatMap { squares(it, FarmMap.millFoot(grid) + Offset(0f, px), px) })
         val look = FarmBuildingArt.lakes[lake]
         val center = FarmMap.lakeCenter(grid)
         val left = floor(center.x - FarmSprites.pond.width * px / 2)
@@ -195,7 +195,7 @@ class FarmLookTest {
             (look.pier?.let { squaresAt(it, left + px * look.pierX, topLeft + px * look.pierY, px) } ?: emptyList()) +
             // The boat rocks by one square.
             (look.boat?.let { squaresAt(it, left + px * look.boatX, topLeft + px * look.boatY, px) + squaresAt(it, left + px * look.boatX, topLeft + px * look.boatY + px, px) } ?: emptyList())
-        out += Piece("lake", FarmMap.LAKE_COL + FarmMap.LAKE_ROW, water)
+        out += Piece("lake", FarmMap.LAKE.depth, water)
         return out
     }
 

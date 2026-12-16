@@ -1,6 +1,6 @@
 # 31 — Fazenda: objetos que ocupam mais de um tile
 
-**Origem:** pedido da dona do produto ao aprovar o item 24, depois do problema com a caminhonete (PRs #127 e #135). **Área:** motor da cena da Fazenda. **Status:** livre. **Pré-requisito do item 32.**
+**Origem:** pedido da dona do produto ao aprovar o item 24, depois do problema com a caminhonete (PRs #127 e #135). **Área:** motor da cena da Fazenda. **Status:** feito. **Pré-requisito do item 32.**
 
 ## Problema
 Hoje cada construção da Fazenda é um desenho solto, com uma posição fracionária ("pé") e sem uma área própria no mapa. Para caber, a caminhonete teve que ser redesenhada para um tile só, e cada construção nova (moinho, lago, caminhonete) precisa de um teste de sobreposição feito à mão.
@@ -14,6 +14,15 @@ Hoje cada construção da Fazenda é um desenho solto, com uma posição fracion
 - Nada muda no save.
 
 ## Pronto quando
-- [ ] Objetos de 1×1, 1×2, 2×1 e 2×2 desenhados e testados.
-- [ ] O teste de sobreposição usa as áreas, sem retângulos escritos à mão.
-- [ ] Capturas da fazenda iguais às de hoje (ou com a caminhonete maior, se aprovado).
+- [x] Objetos de 1×1, 1×2, 2×1 e 2×2 desenhados e testados.
+- [x] O teste de sobreposição usa as áreas, sem retângulos escritos à mão.
+- [x] Capturas da fazenda iguais às de hoje (ou com a caminhonete maior, se aprovado).
+
+## Como ficou
+- `games/farm/FarmArea.kt`: `FarmArea` (um bloco de tiles a partir do canto de trás, com os tiles, a sobreposição, a profundidade de desenho e a largura do losango em quadradinhos), `FarmThing` (a área de um objeto e o ponto onde o desenho fica em pé) e `FarmTarget` (o toque: o desenho aumentado até 48 dp mais o chão da área).
+- `FarmMap.HOUSE`, `TRUCK`, `BARN`, `MILL` e `LAKE`: casa, celeiro e moinho com 2×2, caminhonete com 1×1 (o cascalho é o tile dela) e lago com 4×3. Os desenhos ficam exatamente onde estavam (os pontos do #135, cada um dentro da sua área); um objeto novo fica em pé no meio da área.
+- A regra única é `FarmMap.clashes()`: dois objetos não dividem tiles, nenhum cobre canteiro, animal, cercadinho ou estrada (os da fazenda maior, para comprar mais nunca cair embaixo de uma construção) e o ponto do desenho fica dentro da área. Para achar lugar para um objeto novo (como o forno do item 32), use `FarmMap.isFree(area)`.
+- A profundidade de desenho segue a área (a soma do meio dela, menos meio tile, igual à de um canteiro num 1×1). Ela ordena certo blocos de até 2 de lado; um objeto comprido (3 ou mais tiles numa direção) ao lado de um pequeno precisa de conferência no `FarmAreaTest`.
+- A caminhonete continua com 1 tile: ficar maior com 2 tiles depende de aprovação.
+- Árvores e arbustos continuam como enfeites, fora dessa regra.
+- O save não mudou.
