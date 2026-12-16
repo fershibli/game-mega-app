@@ -538,18 +538,11 @@ class FarmTest {
             val px = farmPixel(grid)
             val bounds = FarmMap.millBounds(grid, FarmUpgradeValues.TIERS)
             assertTrue("$bounds", bounds.left >= 0f && bounds.right <= w && bounds.top - px * 18 >= 0f)
-            // It stands clear of every bed with its ripe crop and every animal with its bubbles, at any farm size.
-            val big = FarmMap.board(w, h, FarmMap.plots.size, FarmMap.pens.size).grid
-            val mill = FarmMap.millBounds(big, FarmUpgradeValues.TIERS)
-            for ((c, r) in FarmMap.plots) {
-                val f = big.center(c, r)
-                assertFalse("$c,$r", mill.overlaps(Rect(f.x - px * 6, f.y - px * 20, f.x + px * 10, f.y + px * 5)))
-            }
-            for ((c, r) in FarmMap.pens) {
-                val f = big.center(c, r)
-                assertFalse("$c,$r", mill.overlaps(Rect(f.x - px * 8, f.y - px * 34, f.x + px * 8, f.y + px * 3)))
-            }
         }
+        // Its area (backlog item 31) is clear of every bed, animal, the paddock, the lane and the other things, at any farm
+        // size (the cells of the biggest farm are reserved). Its picture over ripe crops and bubbles is checked square by
+        // square in FarmLookTest.
+        assertTrue(FarmMap.isFree(FarmMap.MILL.area, FarmMap.things - FarmMap.MILL))
         // At least two sail frames, all the same size.
         val frames = FarmSprites.mill
         assertTrue(frames.size >= 2)
@@ -853,27 +846,12 @@ class FarmTest {
                 val tile = grid.cellAt(FarmMap.truckFoot(grid) - androidx.compose.ui.geometry.Offset(0f, 1f))
                 assertEquals(FarmMap.TRUCK_COL.toInt() to FarmMap.TRUCK_ROW.toInt(), tile)
                 assertTrue(tile in FarmMap.driveway)
-                // Clear of every bed with its tallest crop and sparkle, every animal with its bubble, the trees, the bushes, the mill and the lake.
-                val scenery = mutableListOf(FarmMap.millBounds(grid), FarmMap.lakeBounds(grid))
-                for ((c, r) in FarmMap.plots.take(plots)) {
-                    val f = grid.center(c, r)
-                    scenery += Rect(f.x - px * 6, f.y - px * 20, f.x + px * 10, f.y + px * 5)
-                }
-                for ((c, r) in FarmMap.pens.take(pens)) {
-                    val f = grid.center(c, r)
-                    scenery += Rect(f.x - px * 8, f.y - px * 34, f.x + px * 8, f.y + px * 3)
-                }
-                for ((c, r) in FarmMap.trees) {
-                    val f = grid.toScreen(c + 0.5f, r + 0.5f)
-                    scenery += Rect(f.x - px * 6, f.y - px * 12, f.x + px * 6, f.y)
-                }
-                for ((c, r) in FarmMap.bushes) {
-                    val f = grid.toScreen(c + 0.5f, r + 0.5f)
-                    scenery += Rect(f.x - px * 4, f.y - px * 5, f.x + px * 4, f.y)
-                }
-                for (thing in scenery) assertFalse("truck $truck over $thing ($plots beds, $pens animals, ${w}x$h)", truck.overlaps(thing))
             }
         }
+        // Its one tile (backlog item 31) is clear of every bed, animal, the paddock, the lane and the other things. Its
+        // picture over ripe crops, bubbles, trees, bushes, the mill and the lake is checked square by square in FarmLookTest.
+        assertEquals(1, FarmMap.TRUCK.area.tiles.size)
+        assertTrue(FarmMap.isFree(FarmMap.TRUCK.area, FarmMap.things - FarmMap.TRUCK))
         // The row along the lane is the same as before the farm grew (backlog item 29): the house, the truck on its one
         // tile and the barn keep their places and their spacing.
         assertEquals(1.2f, FarmMap.HOUSE_COL, 0f)

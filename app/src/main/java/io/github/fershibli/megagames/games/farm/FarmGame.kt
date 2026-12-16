@@ -510,12 +510,13 @@ private fun SceneTab(
                     val grid = board.grid
                     // The house, the barn and the truck are buttons: at least this big, whatever their picture.
                     val minTargetPx = with(density) { BUILDING_TARGET.toPx() }
-                    // Their pictures grow with the upgrades (item 27), and the targets follow the pictures.
-                    val house = FarmMap.touchTarget(FarmMap.houseBounds(grid, FarmLook.house(w)), minTargetPx)
-                    val barn = FarmMap.touchTarget(FarmMap.barnBounds(grid, FarmLook.barn(w)), minTargetPx)
-                    val truck = FarmMap.touchTarget(FarmMap.truckBounds(grid, FarmLook.truck(w)), minTargetPx)
-                    val mill = FarmMap.touchTarget(FarmMap.millBounds(grid, FarmLook.mill(w)), minTargetPx)
-                    val lake = FarmMap.touchTarget(FarmMap.lakeBounds(grid, FarmLook.lake(w)), minTargetPx)
+                    // Their pictures grow with the upgrades (item 27), and the targets follow the pictures. A tap on
+                    // the ground of a thing's area counts too (item 31).
+                    val house = FarmTarget.of(grid, FarmMap.HOUSE, FarmMap.houseBounds(grid, FarmLook.house(w)), minTargetPx)
+                    val barn = FarmTarget.of(grid, FarmMap.BARN, FarmMap.barnBounds(grid, FarmLook.barn(w)), minTargetPx)
+                    val truck = FarmTarget.of(grid, FarmMap.TRUCK, FarmMap.truckBounds(grid, FarmLook.truck(w)), minTargetPx)
+                    val mill = FarmTarget.of(grid, FarmMap.MILL, FarmMap.millBounds(grid, FarmLook.mill(w)), minTargetPx)
+                    val lake = FarmTarget.of(grid, FarmMap.LAKE, FarmMap.lakeBounds(grid, FarmLook.lake(w)), minTargetPx)
                     val description = stringResource(R.string.farm_scene, w.plots.size, w.pens.size)
                     Canvas(
                         Modifier
@@ -524,12 +525,12 @@ private fun SceneTab(
                             .semantics { contentDescription = description }
                             .pointerInput(w.plots.size, w.pens.size, w.mill != null, w.lake != null, grid.origin, grid.tileW, house, barn, truck, mill, lake) {
                                 detectTapGestures { pos ->
-                                    if (w.mill != null && mill.contains(pos)) return@detectTapGestures onMill()
-                                    if (w.lake != null && lake.contains(pos)) return@detectTapGestures onLake()
+                                    if (w.mill != null && pos in mill) return@detectTapGestures onMill()
+                                    if (w.lake != null && pos in lake) return@detectTapGestures onLake()
                                     // The buildings stand close together, so their grown targets can touch: the one
                                     // whose middle is nearest to the tap wins.
                                     listOf(house to Tab.ACHIEVEMENTS, truck to Tab.ORDERS, barn to Tab.BARN)
-                                        .filter { it.first.contains(pos) }
+                                        .filter { pos in it.first }
                                         .minByOrNull { (it.first.center - pos).getDistanceSquared() }
                                         ?.let { return@detectTapGestures onOpen(it.second) }
                                     val hit = FarmMap.hit(grid, pos, w.plots.size, w.pens.size) ?: return@detectTapGestures
@@ -563,9 +564,9 @@ private fun SceneTab(
                         )
                     }
                     for ((tag, bounds, label, tab) in listOf(
-                        Spot("farm-house", house, houseLabel, Tab.ACHIEVEMENTS),
-                        Spot("farm-barn", barn, barnLabel, Tab.BARN),
-                        Spot("farm-orders-truck", truck, truckLabel, Tab.ORDERS),
+                        Spot("farm-house", house.box, houseLabel, Tab.ACHIEVEMENTS),
+                        Spot("farm-barn", barn.box, barnLabel, Tab.BARN),
+                        Spot("farm-orders-truck", truck.box, truckLabel, Tab.ORDERS),
                     )) {
                         Box(
                             Modifier
@@ -580,7 +581,7 @@ private fun SceneTab(
                         )
                     }
                     if (w.mill != null) {
-                        val bounds = mill
+                        val bounds = mill.box
                         val label = millText(now)
                         Box(
                             Modifier
@@ -595,7 +596,7 @@ private fun SceneTab(
                         )
                     }
                     if (w.lake != null) {
-                        val bounds = lake
+                        val bounds = lake.box
                         val label = lakeText(now)
                         Box(
                             Modifier
