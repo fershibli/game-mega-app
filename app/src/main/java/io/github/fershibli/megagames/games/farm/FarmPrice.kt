@@ -26,6 +26,8 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import io.github.fershibli.megagames.core.ColorMode
 import io.github.fershibli.megagames.ui.art.adaptedTo
+import io.github.fershibli.megagames.ui.components.LocalLongText
+import io.github.fershibli.megagames.ui.components.LongText
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 
 /** Marks where the coin picture goes in a price text: see [price]. */
@@ -75,12 +77,14 @@ fun PricedText(
             }
         },
     )
+    // In dialogs the letters keep the chosen size; the coin can't scroll, so a long price wraps instead.
+    val inDialog = LocalLongText.current == LongText.MARQUEE
     BasicText(
         content,
         modifier.semantics { contentDescription = description },
         style = style.copy(color = color, textAlign = textAlign),
-        maxLines = maxLines,
+        maxLines = if (inDialog) Int.MAX_VALUE else maxLines,
         inlineContent = inline,
-        autoSize = if (shrink) TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = style.fontSize, stepSize = 1.sp) else null,
+        autoSize = if (shrink && !inDialog) TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = style.fontSize, stepSize = 1.sp) else null,
     )
 }

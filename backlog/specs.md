@@ -37,7 +37,7 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 27 | [Fazenda: evolução visual das construções](items/27-fazenda-evolucao-visual.md) | visual | 26 | feito |
 | 28 | [Fazenda: pedidos mais desafiadores](items/28-fazenda-pedidos-desafiadores.md) | jogo | 21, 24, 26 | feito |
 | 29 | [Fazenda: fazenda maior com rolagem](items/29-fazenda-maior-com-rolagem.md) | jogo + tela | 26 | feito |
-| 30 | [Janelas (diálogos) seguem o tamanho da letra](items/30-dialogos-tamanho-da-letra.md) | acessibilidade | — | aguardando decisão (diminuir a letra ou letreiro) |
+| 30 | [Janelas (diálogos) seguem o tamanho da letra](items/30-dialogos-tamanho-da-letra.md) | acessibilidade | — | feito (letreiro) |
 | 31 | [Fazenda: objetos que ocupam mais de um tile](items/31-fazenda-objetos-de-varios-tiles.md) | motor da cena | — | livre |
 | 32 | [Fazenda: forno a lenha ao lado do moinho](items/32-fazenda-forno-a-lenha.md) | jogo + visual | 31 | livre |
 

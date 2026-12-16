@@ -75,6 +75,7 @@ O motor fica em `ui/art/PixelArt.kt` (item 01, feito). O Pet usa o mesmo motor.
 - **Relógio de teste:** o fim de jogo costuma ter `pace.wait(...)`. Avance o relógio com `rule.mainClock.advanceTimeBy(3_000)` antes de esperar o `outcome`.
 - **Árabe (RTL):** uma `Row` de controles com lado físico (esquerda/direita) precisa de `CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr)`.
 - **CI:** às vezes o Maven Central responde 429 (muitas requisições) e o build cai antes de compilar. Isso não é o código: rode o job de novo uma vez (veja o item 16).
+- **Diálogos:** use `AppAlertDialog` / `AppDialog` (ou `BigDialog`), nunca `AlertDialog` ou `Dialog` direto: a janela do diálogo perde o "Tamanho da letra" do app. Para um título, `DialogTitle`. Um texto que pode não caber vira letreiro com `MarqueeText` (ajustes em `MarqueeSpec`); um letreiro sem fim fica parado nos testes, então use `cycles` para testar o movimento.
 - **Capturas de tela:** use a cena real do jogo, montando o estado com um `GameHost` restaurado. Mostre um momento interessante, não a tela vazia.
 
 ## Passo a passo de um PR

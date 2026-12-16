@@ -22,7 +22,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -77,13 +76,26 @@ fun BigButton(
             }
             if (text.isNotEmpty()) {
                 val style = if (bigText) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.labelLarge
-                // Text shrinks to fit narrow buttons instead of breaking a word in the middle.
-                BasicText(
-                    text,
-                    style = style.copy(color = fg.copy(alpha = alpha), textAlign = TextAlign.Center),
-                    maxLines = if (' ' in text.trim()) 2 else 1,
-                    autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
-                )
+                val lines = if (' ' in text.trim()) 2 else 1
+                if (LocalLongText.current == LongText.MARQUEE) {
+                    // In dialogs the letters keep the chosen size and a label that does not fit scrolls.
+                    MarqueeText(
+                        text,
+                        Modifier.weight(1f, fill = false),
+                        style = style,
+                        color = fg.copy(alpha = alpha),
+                        textAlign = TextAlign.Center,
+                        maxLines = lines,
+                    )
+                } else {
+                    // Text shrinks to fit narrow buttons instead of breaking a word in the middle.
+                    BasicText(
+                        text,
+                        style = style.copy(color = fg.copy(alpha = alpha), textAlign = TextAlign.Center),
+                        maxLines = lines,
+                        autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
+                    )
+                }
             }
         }
     }
@@ -237,11 +249,11 @@ fun BigDialog(
     dangerIndex: Int = -1,
 ) {
     val p = LocalPalette.current
-    AlertDialog(
+    AppAlertDialog(
         onDismissRequest = { if (dismissible) onDismiss() },
         containerColor = p.surface,
-        title = { Text(title, style = MaterialTheme.typography.headlineSmall, color = p.text) },
-        text = if (message == null) null else ({ Text(message, style = MaterialTheme.typography.bodyLarge, color = p.text) }),
+        title = { DialogTitle(title) },
+        text = if (message == null) null else ({ DialogMessage(message) }),
         confirmButton = {
             // Long lists (such as the languages) scroll instead of running off small screens.
             val windowHeight = LocalWindowInfo.current.containerSize.height
@@ -263,6 +275,17 @@ fun BigDialog(
     )
 }
 
+/** The body of a dialog: it keeps the chosen text size and scrolls when it is long. */
+@Composable
+private fun DialogMessage(message: String) {
+    Text(
+        message,
+        Modifier.verticalScroll(rememberScrollState()),
+        style = MaterialTheme.typography.bodyLarge,
+        color = LocalPalette.current.text,
+    )
+}
+
 /** A dialog button whose label is [content] (a price with a coin picture) instead of plain text. */
 class DialogButton(val onClick: () -> Unit, val content: @Composable (TextStyle, Color) -> Unit)
 
@@ -277,11 +300,11 @@ fun BigDialog(
     dismissible: Boolean = true,
 ) {
     val p = LocalPalette.current
-    AlertDialog(
+    AppAlertDialog(
         onDismissRequest = { if (dismissible) onDismiss() },
         containerColor = p.surface,
-        title = { Text(title, style = MaterialTheme.typography.headlineSmall, color = p.text) },
-        text = if (message == null) null else ({ Text(message, style = MaterialTheme.typography.bodyLarge, color = p.text) }),
+        title = { DialogTitle(title) },
+        text = if (message == null) null else ({ DialogMessage(message) }),
         confirmButton = {
             val windowHeight = LocalWindowInfo.current.containerSize.height
             val maxHeight = if (windowHeight > 0) with(LocalDensity.current) { (windowHeight * 0.6f).toDp() } else Dp.Unspecified

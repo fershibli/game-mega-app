@@ -92,6 +92,8 @@ android {
             isIncludeAndroidResources = true
             all {
                 it.maxHeapSize = "3g"
+                // A failing test shows its message in the CI log, not only the line.
+                it.testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
                 // Screenshots are only rendered on request: ./gradlew screenshots
                 it.systemProperty("screenshots", project.findProperty("screenshots") ?: "false")
                 it.systemProperty("benchmarks", project.findProperty("benchmarks") ?: "false")
