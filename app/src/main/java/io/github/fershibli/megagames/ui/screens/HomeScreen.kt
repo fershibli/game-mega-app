@@ -178,7 +178,7 @@ fun HomeScreen(onGame: (GameId) -> Unit, onSettings: () -> Unit, order: HomeOrde
                                 Modifier.align(Alignment.BottomCenter),
                                 scrolling = scrolling,
                                 onOverflow = { if (it) ticker.overflowing += index else ticker.overflowing -= index },
-                                onDone = ticker::finished,
+                                onDone = { ticker.finished(index) },
                             )
                         }
                         if (waiting) ContinueMark(Modifier.align(Alignment.TopEnd).padding(8.dp))
