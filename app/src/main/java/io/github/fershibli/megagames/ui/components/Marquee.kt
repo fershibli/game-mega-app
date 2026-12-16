@@ -312,7 +312,8 @@ private fun MovingLine(
     spec: MarqueeSpec,
     motion: Motion,
     running: Boolean,
-    onPress: Modifier,
+    /** Goes on the moving line itself (the touch that starts an ON_PRESS marquee). */
+    modifier: Modifier,
     onEnd: () -> Unit,
 ) {
     val density = LocalDensity.current
@@ -381,7 +382,7 @@ private fun MovingLine(
             .fillMaxWidth()
             .clipToBounds()
             .semantics { this[MarqueeKey] = true }
-            .then(onPress)
+            .then(modifier)
             .then(if (fade > 0f) Modifier.fadeEdges(fade, offset, timeline, loop) else Modifier),
     ) { measurables, constraints ->
         val line = measurables.first().measure(Constraints(maxHeight = constraints.maxHeight))
