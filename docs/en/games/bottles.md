@@ -22,12 +22,18 @@ Before the level, choose the size of the bottles:
 ## Levels
 | Size | Level | Colors | Bottles | Layers per bottle |
 |---|---|---|---|---|
-| Small | Easy | 4 | 6 | 4 |
-| Small | Medium | 6 | 8 | 4 |
+| Small | Easy | 5 | 7 | 4 |
+| Small | Medium | 7 | 9 | 4 |
 | Small | Hard | 8 | 10 | 5 |
-| Medium | Easy | 4 | 6 | 6 |
+| Medium | Easy | 5 | 7 | 6 |
 | Medium | Medium | 6 | 8 | 6 |
 | Medium | Hard | 7 | 9 | 7 |
-| Tall tubes | Easy | 4 | 6 | 8 |
-| Tall tubes | Medium | 5 | 7 | 10 |
+| Tall tubes | Easy | 5 | 7 | 8 |
+| Tall tubes | Medium | 6 | 8 | 10 |
 | Tall tubes | Hard | 6 | 8 | 12 |
+
+## What each level asks
+Every shelf is checked before it is shown: the app plays it 16 times, pouring without thinking ahead, and keeps it only when the result suits the level.
+- **Easy**: most obvious pours work, but a few lead to a dead end. Look before pouring into an empty bottle.
+- **Medium**: pouring onto the first matching color often gets stuck. Think two or three pours ahead.
+- **Hard**: pouring without a plan almost never works. Choose which color to free first, dig out the colors at the bottom and keep an empty bottle free as long as you can.

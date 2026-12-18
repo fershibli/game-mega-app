@@ -148,7 +148,7 @@ class BottlesTest {
             val hard = Bottles.level(Difficulty.HARD, size)
             assertTrue(easy.colors < hard.colors && easy.capacity <= hard.capacity)
         }
-        // The small bottles are the ones there always were.
+        // Small bottles are what a game without a size gets.
         assertEquals(Bottles.level(Difficulty.HARD), Bottles.level(Difficulty.HARD, Bottles.SMALL))
     }
 
@@ -165,6 +165,43 @@ class BottlesTest {
         val tubes = BottlesState(8, listOf(listOf(1, 2)), size = Bottles.LARGE)
         val again = io.github.fershibli.megagames.core.AppJson.decodeFromString(BottlesState.serializer(), io.github.fershibli.megagames.core.AppJson.encodeToString(BottlesState.serializer(), tubes))
         assertEquals(Bottles.LARGE, again.size)
+    }
+
+    @Test
+    fun everyLevelOfEverySizeAsksForTheThinkingOfItsLevel() {
+        val sizes = listOf(Bottles.SMALL, Bottles.MEDIUM, Bottles.LARGE)
+        for (size in sizes) {
+            val mean = Difficulty.STANDARD.map { d ->
+                val wanted = Bottles.thoughtlessWinsFor(d)
+                var total = 0
+                repeat(5) { seed ->
+                    val s = Bottles.newGame(d, Random(100 + seed), size)
+                    val wins = Bottles.thoughtlessWins(s.start, s.capacity)
+                    assertTrue("$size $d seed $seed: $wins thoughtless wins, wanted $wanted", wins in wanted)
+                    // The same shelf always gets the same count.
+                    assertEquals(wins, Bottles.thoughtlessWins(s.start, s.capacity))
+                    total += wins
+                }
+                total / 5.0
+            }
+            // Easy forgives most obvious pours, Medium few, Hard almost none.
+            assertTrue("$size $mean", mean[0] > mean[1] && mean[1] > mean[2])
+        }
+        // The bands follow one another and leave room to win by luck only on Easy.
+        val easy = Bottles.thoughtlessWinsFor(Difficulty.EASY)
+        val medium = Bottles.thoughtlessWinsFor(Difficulty.MEDIUM)
+        val hard = Bottles.thoughtlessWinsFor(Difficulty.HARD)
+        assertTrue(hard.last < medium.first && medium.last < easy.first && easy.last < Bottles.TRIES)
+    }
+
+    @Test
+    fun aShelfWithNothingToThinkAboutIsWonByEveryThoughtlessTry() {
+        // Each bottle has one stray dose on top that has only one place to go.
+        val easy = listOf(listOf(0, 0, 0, 1), listOf(1, 1, 1, 0), emptyList())
+        assertEquals(Bottles.TRIES, Bottles.thoughtlessWins(easy, 4))
+        // A shelf with no pour at all is never won.
+        val stuck = listOf(listOf(0, 1, 0, 1), listOf(1, 0, 1, 0))
+        assertEquals(0, Bottles.thoughtlessWins(stuck, 4))
     }
 
     @Test

@@ -22,12 +22,18 @@ Wählen Sie vor dem Schwierigkeitsgrad die Größe der Flaschen:
 ## Schwierigkeitsgrade
 | Größe | Stufe | Farben | Flaschen | Schichten pro Flasche |
 |---|---|---|---|---|
-| Klein | Leicht | 4 | 6 | 4 |
-| Klein | Mittel | 6 | 8 | 4 |
+| Klein | Leicht | 5 | 7 | 4 |
+| Klein | Mittel | 7 | 9 | 4 |
 | Klein | Schwer | 8 | 10 | 5 |
-| Mittel | Leicht | 4 | 6 | 6 |
+| Mittel | Leicht | 5 | 7 | 6 |
 | Mittel | Mittel | 6 | 8 | 6 |
 | Mittel | Schwer | 7 | 9 | 7 |
-| Hohe Röhrchen | Leicht | 4 | 6 | 8 |
-| Hohe Röhrchen | Mittel | 5 | 7 | 10 |
+| Hohe Röhrchen | Leicht | 5 | 7 | 8 |
+| Hohe Röhrchen | Mittel | 6 | 8 | 10 |
 | Hohe Röhrchen | Schwer | 6 | 8 | 12 |
+
+## Was jeder Schwierigkeitsgrad verlangt
+Jedes Regal wird geprüft, bevor es erscheint: Die App spielt es 16-mal und gießt dabei, ohne vorauszudenken, und zeigt es nur, wenn das Ergebnis zum Schwierigkeitsgrad passt.
+- **Leicht**: Fast jedes naheliegende Umgießen klappt, aber einige führen in eine Sackgasse. Schauen Sie hin, bevor Sie in eine leere Flasche gießen.
+- **Mittel**: Auf die erste passende Farbe zu gießen, führt oft in eine Sackgasse. Denken Sie zwei oder drei Züge voraus.
+- **Schwer**: Ohne Plan klappt es fast nie. Wählen Sie, welche Farbe Sie zuerst freilegen, holen Sie die Farben vom Boden hervor und halten Sie eine leere Flasche so lange wie möglich frei.

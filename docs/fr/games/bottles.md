@@ -22,12 +22,18 @@ Avant le niveau, choisissez la taille des bouteilles :
 ## Niveaux
 | Taille | Niveau | Couleurs | Bouteilles | Couches par bouteille |
 |---|---|---|---|---|
-| Petites | Facile | 4 | 6 | 4 |
-| Petites | Moyen | 6 | 8 | 4 |
+| Petites | Facile | 5 | 7 | 4 |
+| Petites | Moyen | 7 | 9 | 4 |
 | Petites | Difficile | 8 | 10 | 5 |
-| Moyennes | Facile | 4 | 6 | 6 |
+| Moyennes | Facile | 5 | 7 | 6 |
 | Moyennes | Moyen | 6 | 8 | 6 |
 | Moyennes | Difficile | 7 | 9 | 7 |
-| Grands tubes | Facile | 4 | 6 | 8 |
-| Grands tubes | Moyen | 5 | 7 | 10 |
+| Grands tubes | Facile | 5 | 7 | 8 |
+| Grands tubes | Moyen | 6 | 8 | 10 |
 | Grands tubes | Difficile | 6 | 8 | 12 |
+
+## Ce que demande chaque niveau
+Chaque étagère est vérifiée avant d'être montrée : l'app la joue 16 fois en versant sans réfléchir à l'avance et ne la garde que si le résultat convient au niveau.
+- **Facile** : presque tous les versements évidents marchent, mais quelques-uns mènent à une impasse. Regardez avant de verser dans une bouteille vide.
+- **Moyen** : verser sur la première couleur identique bloque souvent. Pensez deux ou trois versements à l'avance.
+- **Difficile** : verser sans plan ne marche presque jamais. Choisissez quelle couleur libérer d'abord, dégagez les couleurs du fond et gardez une bouteille vide libre le plus longtemps possible.

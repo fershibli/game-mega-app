@@ -22,12 +22,18 @@ Antes del nivel, elige el tamaño de las botellas:
 ## Niveles
 | Tamaño | Nivel | Colores | Botellas | Capas por botella |
 |---|---|---|---|---|
-| Pequeñas | Fácil | 4 | 6 | 4 |
-| Pequeñas | Medio | 6 | 8 | 4 |
+| Pequeñas | Fácil | 5 | 7 | 4 |
+| Pequeñas | Medio | 7 | 9 | 4 |
 | Pequeñas | Difícil | 8 | 10 | 5 |
-| Medianas | Fácil | 4 | 6 | 6 |
+| Medianas | Fácil | 5 | 7 | 6 |
 | Medianas | Medio | 6 | 8 | 6 |
 | Medianas | Difícil | 7 | 9 | 7 |
-| Tubos altos | Fácil | 4 | 6 | 8 |
-| Tubos altos | Medio | 5 | 7 | 10 |
+| Tubos altos | Fácil | 5 | 7 | 8 |
+| Tubos altos | Medio | 6 | 8 | 10 |
 | Tubos altos | Difícil | 6 | 8 | 12 |
+
+## Qué pide cada nivel
+Cada estante se comprueba antes de mostrarse: la app lo juega 16 veces vertiendo sin pensar por adelantado y solo lo muestra cuando el resultado encaja con el nivel.
+- **Fácil**: casi todo vertido obvio funciona, pero algunos llevan a un callejón sin salida. Mira antes de verter en una botella vacía.
+- **Medio**: verter sobre el primer color igual suele atascarse. Piensa dos o tres vertidos por adelantado.
+- **Difícil**: verter sin un plan casi nunca funciona. Elige qué color liberar primero, desentierra los colores del fondo y mantén una botella vacía libre el mayor tiempo posible.

@@ -64,24 +64,40 @@ object Bottles {
 
     /**
      * How a level is made for each size: small bottles hold 4 or 5 doses, medium ones 6 or 7, and the
-     * tall tubes 8 to 12, with fewer colors so the shelf still fits on a phone.
+     * tall tubes 8 to 12, with fewer colors so the shelf still fits on a phone. Even Easy has five
+     * colors: with four, any pour order works and there is nothing to think about.
      */
     fun level(d: Difficulty, size: Int = SMALL): BottlesLevel = when (size) {
         MEDIUM -> when (d) {
-            Difficulty.EASY -> BottlesLevel(colors = 4, capacity = 6, empty = 2)
+            Difficulty.EASY -> BottlesLevel(colors = 5, capacity = 6, empty = 2)
             Difficulty.MEDIUM -> BottlesLevel(colors = 6, capacity = 6, empty = 2)
             Difficulty.HARD, Difficulty.VERY_HARD -> BottlesLevel(colors = 7, capacity = 7, empty = 2)
         }
         LARGE -> when (d) {
-            Difficulty.EASY -> BottlesLevel(colors = 4, capacity = 8, empty = 2)
-            Difficulty.MEDIUM -> BottlesLevel(colors = 5, capacity = 10, empty = 2)
+            Difficulty.EASY -> BottlesLevel(colors = 5, capacity = 8, empty = 2)
+            Difficulty.MEDIUM -> BottlesLevel(colors = 6, capacity = 10, empty = 2)
             Difficulty.HARD, Difficulty.VERY_HARD -> BottlesLevel(colors = 6, capacity = 12, empty = 2)
         }
         else -> when (d) {
-            Difficulty.EASY -> BottlesLevel(colors = 4, capacity = 4, empty = 2)
-            Difficulty.MEDIUM -> BottlesLevel(colors = 6, capacity = 4, empty = 2)
+            Difficulty.EASY -> BottlesLevel(colors = 5, capacity = 4, empty = 2)
+            Difficulty.MEDIUM -> BottlesLevel(colors = 7, capacity = 4, empty = 2)
             Difficulty.HARD, Difficulty.VERY_HARD -> BottlesLevel(colors = 8, capacity = 5, empty = 2)
         }
+    }
+
+    /** How many tries of a player who pours without thinking ahead [thoughtlessWins] makes. */
+    const val TRIES = 16
+
+    /**
+     * How many of the [TRIES] a thoughtless player may win for a shelf to suit [d]. Easy: most
+     * obvious pours work, but some lead to a dead end, so a little care pays. Medium: most of them
+     * get stuck, so the player looks two or three pours ahead. Hard: pouring without a plan almost
+     * never works, so the player has to plan which color to free first and keep an empty bottle.
+     */
+    fun thoughtlessWinsFor(d: Difficulty): IntRange = when (d) {
+        Difficulty.EASY -> 7..12
+        Difficulty.MEDIUM -> 2..6
+        Difficulty.HARD, Difficulty.VERY_HARD -> 0..1
     }
 
     /** True when every bottle is empty or full of one color. */
@@ -222,19 +238,82 @@ object Bottles {
     /**
      * A new set of bottles for [d]: the doses of each color are shuffled into the full bottles and
      * the empty ones stand at the end. A set is kept only when it can be solved, no bottle starts
-     * finished and few doses already sit on their own color.
+     * finished, few doses already sit on their own color, and it asks for the thinking of the level
+     * ([thoughtlessWinsFor]). In the rare case that no shuffle fits after [ATTEMPTS], the solvable
+     * set closest to the level is used, so a game always starts.
      */
     fun newGame(d: Difficulty, random: Random, size: Int = SMALL): BottlesState {
         val lv = level(d, size)
-        while (true) {
+        val wanted = thoughtlessWinsFor(d)
+        var closest: List<List<Int>>? = null
+        var closestGap = Int.MAX_VALUE
+        repeat(ATTEMPTS) {
             val palette = (0 until COLORS).shuffled(random).take(lv.colors)
             val doses = palette.flatMap { c -> List(lv.capacity) { c } }.shuffled(random)
             val bottles = doses.chunked(lv.capacity) + List(lv.empty) { emptyList() }
-            if (!fair(bottles, lv.capacity)) continue
-            if (solve(bottles, lv.capacity) == null) continue
-            return BottlesState(lv.capacity, bottles, size = size)
+            if (!fair(bottles, lv.capacity)) return@repeat
+            val wins = thoughtlessWins(bottles, lv.capacity)
+            val gap = if (wins in wanted) 0 else if (wins < wanted.first) wanted.first - wins else wins - wanted.last
+            if (gap >= closestGap) return@repeat
+            if (solve(bottles, lv.capacity) == null) return@repeat
+            if (gap == 0) return BottlesState(lv.capacity, bottles, size = size)
+            closest = bottles
+            closestGap = gap
         }
+        return BottlesState(lv.capacity, closest ?: newGame(d, random, size).start, size = size)
     }
+
+    /** How many shuffles [newGame] tries before it settles for the closest one. */
+    const val ATTEMPTS = 400
+
+    /**
+     * How many of [TRIES] games a player who never thinks ahead wins on [bottles]: each pour is
+     * picked at random among the obvious ones (a whole run onto the same color first, then any pour
+     * onto the same color, then into an empty bottle), never back to a shelf already seen, until
+     * the shelf is sorted or no new pour is left. The tries always use the same seeds, so a shelf
+     * always gets the same count.
+     */
+    fun thoughtlessWins(bottles: List<List<Int>>, capacity: Int, tries: Int = TRIES): Int {
+        var wins = 0
+        for (t in 0 until tries) if (thoughtlessGame(bottles, capacity, Random(t))) wins++
+        return wins
+    }
+
+    private fun thoughtlessGame(start: List<List<Int>>, capacity: Int, random: Random): Boolean {
+        var cur = start
+        val seen = HashSet<String>()
+        seen += key(cur)
+        val whole = ArrayList<Pour>()
+        val onColor = ArrayList<Pour>()
+        val other = ArrayList<Pour>()
+        repeat(MAX_THOUGHTLESS_POURS) {
+            if (isSolved(cur, capacity)) return true
+            whole.clear(); onColor.clear(); other.clear()
+            for (a in cur.indices) {
+                val from = cur[a]
+                if (from.isEmpty() || isComplete(from, capacity)) continue
+                val single = topRun(from) == from.size
+                for (b in cur.indices) {
+                    val p = pourOf(cur, capacity, a, b) ?: continue
+                    val target = cur[b]
+                    if (target.isEmpty() && single) continue
+                    if (key(apply(cur, p)) in seen) continue
+                    when {
+                        target.isEmpty() -> other += p
+                        p.amount == topRun(from) -> whole += p
+                        else -> onColor += p
+                    }
+                }
+            }
+            val pool = whole.ifEmpty { onColor.ifEmpty { other } }
+            if (pool.isEmpty()) return false
+            cur = apply(cur, pool[random.nextInt(pool.size)])
+            seen += key(cur)
+        }
+        return isSolved(cur, capacity)
+    }
+
+    private const val MAX_THOUGHTLESS_POURS = 400
 
     /**
      * No bottle starts finished and at most a few doses sit right on top of their own color: half

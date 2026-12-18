@@ -22,12 +22,18 @@ Antes do nível, escolha o tamanho das garrafas:
 ## Níveis
 | Tamanho | Nível | Cores | Garrafas | Camadas por garrafa |
 |---|---|---|---|---|
-| Pequenas | Fácil | 4 | 6 | 4 |
-| Pequenas | Médio | 6 | 8 | 4 |
+| Pequenas | Fácil | 5 | 7 | 4 |
+| Pequenas | Médio | 7 | 9 | 4 |
 | Pequenas | Difícil | 8 | 10 | 5 |
-| Médias | Fácil | 4 | 6 | 6 |
+| Médias | Fácil | 5 | 7 | 6 |
 | Médias | Médio | 6 | 8 | 6 |
 | Médias | Difícil | 7 | 9 | 7 |
-| Tubos altos | Fácil | 4 | 6 | 8 |
-| Tubos altos | Médio | 5 | 7 | 10 |
+| Tubos altos | Fácil | 5 | 7 | 8 |
+| Tubos altos | Médio | 6 | 8 | 10 |
 | Tubos altos | Difícil | 6 | 8 | 12 |
+
+## O que cada nível pede
+Cada prateleira é conferida antes de aparecer: o app joga 16 vezes despejando sem pensar adiante e só a mostra quando o resultado combina com o nível.
+- **Fácil**: quase todo despejo óbvio dá certo, mas alguns levam a um beco sem saída. Olhe antes de despejar numa garrafa vazia.
+- **Médio**: despejar na primeira cor igual costuma travar. Pense dois ou três despejos à frente.
+- **Difícil**: despejar sem plano quase nunca funciona. Escolha qual cor liberar primeiro, desenterre as cores do fundo e mantenha uma garrafa vazia livre pelo maior tempo possível.

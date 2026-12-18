@@ -22,12 +22,18 @@ Prima del livello, scegli la misura delle bottiglie:
 ## Livelli
 | Misura | Livello | Colori | Bottiglie | Strati per bottiglia |
 |---|---|---|---|---|
-| Piccole | Facile | 4 | 6 | 4 |
-| Piccole | Medio | 6 | 8 | 4 |
+| Piccole | Facile | 5 | 7 | 4 |
+| Piccole | Medio | 7 | 9 | 4 |
 | Piccole | Difficile | 8 | 10 | 5 |
-| Medie | Facile | 4 | 6 | 6 |
+| Medie | Facile | 5 | 7 | 6 |
 | Medie | Medio | 6 | 8 | 6 |
 | Medie | Difficile | 7 | 9 | 7 |
-| Provette alte | Facile | 4 | 6 | 8 |
-| Provette alte | Medio | 5 | 7 | 10 |
+| Provette alte | Facile | 5 | 7 | 8 |
+| Provette alte | Medio | 6 | 8 | 10 |
 | Provette alte | Difficile | 6 | 8 | 12 |
+
+## Che cosa chiede ogni livello
+Ogni scaffale viene controllato prima di essere mostrato: l'app lo gioca 16 volte versando senza pensare in anticipo e lo tiene solo se il risultato si addice al livello.
+- **Facile**: quasi ogni versamento ovvio funziona, ma alcuni portano a un vicolo cieco. Guarda prima di versare in una bottiglia vuota.
+- **Medio**: versare sul primo colore uguale spesso blocca. Pensa due o tre versamenti in anticipo.
+- **Difficile**: versare senza un piano non funziona quasi mai. Scegli quale colore liberare per primo, tira fuori i colori sul fondo e tieni una bottiglia vuota libera il più a lungo possibile.
