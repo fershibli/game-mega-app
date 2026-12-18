@@ -6,6 +6,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -26,6 +28,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.fershibli.megagames.R
 import io.github.fershibli.megagames.core.GameHost
@@ -47,12 +51,12 @@ import io.github.fershibli.megagames.ui.theme.currentMotion
 import io.github.fershibli.megagames.ui.theme.currentPace
 import io.github.fershibli.megagames.ui.theme.spec
 import io.github.fershibli.megagames.ui.theme.wait
+import kotlin.random.Random
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.random.Random
 
 @Composable
 fun BottlesGame(host: GameHost) {
@@ -228,7 +232,14 @@ private fun BottlesScreen(state: MutableState<BottlesState>, host: GameHost) {
                 note == Note.CANNOT -> stringResource(R.string.bottles_cannot)
                 else -> stringResource(R.string.bottles_goal)
             }
-            StatusPill(stringResource(R.string.bottles_moves, s.moves) + "\n" + line, Modifier.testTag("bottles-status"), emphasized = s.solved)
+            // Always three lines tall, so the shelf never jumps when the message under the moves gets shorter or longer.
+            StatusPill(Modifier.testTag("bottles-status"), emphasized = s.solved) {
+                Text(
+                    stringResource(R.string.bottles_moves, s.moves) + "\n" + line, Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                    color = if (s.solved) p.onPrimary else p.text, style = MaterialTheme.typography.titleMedium,
+                    textAlign = TextAlign.Center, minLines = 3, maxLines = 3, overflow = TextOverflow.Ellipsis,
+                )
+            }
         },
         controls = {
             val playing = !s.solved && !host.finished
