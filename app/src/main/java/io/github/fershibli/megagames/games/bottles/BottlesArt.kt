@@ -255,16 +255,32 @@ class BottlesPainter {
         outline.close()
         }
 
+        // The inside of the glass, where the liquid may be: the outline moved in by the glass, so
+        // no liquid ever shows past the shoulders, the neck or the bottom, standing or tipped.
         val g = v.glass
-        val r = v.bottomRadius - g
         body.reset()
-        body.moveTo(-w / 2 + g, top)
-        body.lineTo(w / 2 - g, top)
-        body.lineTo(w / 2 - g, bottom - g - r)
-        body.quadraticTo(w / 2 - g, bottom - g, w / 2 - g - r, bottom - g)
-        body.lineTo(-w / 2 + g + r, bottom - g)
-        body.quadraticTo(-w / 2 + g, bottom - g, -w / 2 + g, bottom - g - r)
-        body.close()
+        if (v.tubes) {
+            val r = v.bottomRadius
+            body.moveTo(-w / 2 + g, 0f)
+            body.lineTo(w / 2 - g, 0f)
+            body.lineTo(w / 2 - g, bottom - r)
+            body.quadraticTo(w / 2 - g, bottom - g, 0f, bottom - g)
+            body.quadraticTo(-w / 2 + g, bottom - g, -w / 2 + g, bottom - r)
+            body.close()
+        } else {
+            val r = v.bottomRadius - g
+            body.moveTo(-n / 2 + g, 0f)
+            body.lineTo(n / 2 - g, 0f)
+            body.lineTo(n / 2 - g, top - shoulder * 0.3f)
+            body.quadraticTo(n / 2 - g, top + g * 0.4f, w / 2 - g, top + shoulder + g * 0.4f)
+            body.lineTo(w / 2 - g, bottom - g - r)
+            body.quadraticTo(w / 2 - g, bottom - g, w / 2 - g - r, bottom - g)
+            body.lineTo(-w / 2 + g + r, bottom - g)
+            body.quadraticTo(-w / 2 + g, bottom - g, -w / 2 + g, bottom - g - r)
+            body.lineTo(-w / 2 + g, top + shoulder + g * 0.4f)
+            body.quadraticTo(-n / 2 + g, top + g * 0.4f, -n / 2 + g, top - shoulder * 0.3f)
+            body.close()
+        }
 
         left = -v.inner / 2
         right = v.inner / 2
@@ -566,9 +582,13 @@ class BottlesPainter {
         val dir = if (v.center(pour.to) >= v.width / 2) 1f else -1f
         val start = v.mouth(pour.from) - Offset(0f, show.lifted * v.lift)
         val home = v.mouth(pour.from)
-        val spot = v.mouth(pour.to) - Offset(0f, v.w * 0.95f)
+        val over = v.mouth(pour.to) - Offset(0f, v.w * 0.95f)
         val tiltStart = max(MIN_TILT, tiltToPour(full * dose))
         val tiltEnd = max(MIN_TILT, tiltToPour((full - pour.amount) * dose))
+        // The liquid leaves over the low corner of the lip, so that corner, not the middle of
+        // the mouth, goes right over the other bottle and the stream falls clear of the glass.
+        val lip = if (v.tubes) v.w / 2 + v.w * 0.08f else v.neckWidth / 2 + v.w * 0.06f
+        val spot = over - Offset(dir * lip * cos(tiltStart), 0f)
         val pourEnd = TRAVEL + POURING
         val at: Offset
         val tilt: Float
@@ -581,13 +601,13 @@ class BottlesPainter {
                 left = full
             }
             progress < pourEnd -> {
-                at = spot
                 left = full - pour.amount * pouredAt(progress, 0f)
                 tilt = max(MIN_TILT, tiltToPour(left * dose))
+                at = over - Offset(dir * lip * cos(tilt), 0f)
             }
             else -> {
                 val k = smooth(((progress - pourEnd) / (1 - pourEnd)).coerceIn(0f, 1f))
-                at = lerp(spot, home, k) - Offset(0f, sin(k * PI.toFloat()) * v.w * 0.3f)
+                at = lerp(over - Offset(dir * lip * cos(tiltEnd), 0f), home, k) - Offset(0f, sin(k * PI.toFloat()) * v.w * 0.3f)
                 tilt = tiltEnd * (1 - k)
                 left = full - pour.amount
             }
@@ -597,18 +617,20 @@ class BottlesPainter {
             val q = (progress - TRAVEL) / POURING
             val into = pouredAt(progress, 0.1f)
             val surface = v.floor(pour.to) - (show.toBefore.size + pour.amount * into) * v.innerHeight / s.capacity
-            val bottom = at.y + (surface - at.y) * (q / 0.1f).coerceIn(0f, 1f)
-            val top = at.y + (surface - at.y) * ((q - 0.9f) / 0.1f).coerceIn(0f, 1f)
+            val x = over.x
+            val from = at.y + lip * sin(tilt)
+            val bottom = from + (surface - from) * (q / 0.1f).coerceIn(0f, 1f)
+            val top = from + (surface - from) * ((q - 0.9f) / 0.1f).coerceIn(0f, 1f)
             val width = v.inner * 0.26f * (0.55f + 0.45f * (q / 0.15f).coerceIn(0f, 1f))
             val color = p.pieces[pour.color % p.pieces.size]
             if (bottom > top) {
-                drawLine(color, Offset(at.x, top), Offset(at.x, bottom), width, StrokeCap.Round)
-                drawLine(color.lighter(0.35f), Offset(at.x - width * 0.2f, top), Offset(at.x - width * 0.2f, bottom), width * 0.18f, StrokeCap.Round)
+                drawLine(color, Offset(x, top), Offset(x, bottom), width, StrokeCap.Butt)
+                drawLine(color.lighter(0.35f), Offset(x - width * 0.2f, top), Offset(x - width * 0.2f, bottom), width * 0.18f, StrokeCap.Butt)
             }
             if (q in 0.08f..0.95f) {
                 val wave = sin(q * 40f) * v.w * 0.03f
-                drawCircle(color.lighter(0.2f), width * 0.35f, Offset(at.x - width * 0.9f, surface - v.w * 0.04f + wave))
-                drawCircle(color.lighter(0.2f), width * 0.28f, Offset(at.x + width * 0.95f, surface - v.w * 0.03f - wave))
+                drawCircle(color.lighter(0.2f), width * 0.35f, Offset(x - width * 0.9f, surface - v.w * 0.04f + wave))
+                drawCircle(color.lighter(0.2f), width * 0.28f, Offset(x + width * 0.95f, surface - v.w * 0.03f - wave))
             }
         }
         gather(show.fromBefore, show.fromBefore.size)
@@ -623,8 +645,11 @@ class BottlesPainter {
                     translate(at.x, at.y)
                     rotate(tilt * 180f / PI.toFloat() * dir, Offset.Zero)
                 }) {
-                    val side = dir * (v.neckWidth / 2 - width / 2 - v.glass * 0.3f)
-                    drawLine(p.pieces[pour.color % p.pieces.size], Offset(side, v.neckHeight + v.w * 0.15f), Offset(side, v.w * 0.04f), width, StrokeCap.Round)
+                    // Inside the glass only, along the low wall of the neck.
+                    clipPath(body) {
+                        val side = dir * (v.neckWidth / 2 - v.glass - width / 2)
+                        drawLine(p.pieces[pour.color % p.pieces.size], Offset(side, v.neckHeight + v.w * 0.3f), Offset(side, -width), width, StrokeCap.Round)
+                    }
                 }
             }
         }
