@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_bottles">Botellas de colores</string>
-    <string name="howto_bottles">Separa los colores para que cada botella tenga uno solo. Toca una botella para tomarla y luego dónde verter: el líquido de arriba va sobre el mismo color o a una botella vacía, todo lo que quepa. Deshacer lo devuelve; Pista muestra un buen vertido.</string>
+    <string name="howto_bottles">Separa los colores para que cada botella tenga uno solo. Toca una botella para tomarla y luego dónde verter: el líquido de arriba va sobre el mismo color o a una botella vacía, todo lo que quepa. Deshacer lo devuelve; Pista muestra un buen vertido. Elige botellas pequeñas, medianas o tubos altos, donde una esponja lleva el líquido.</string>
     <string name="bottles_moves">Movimientos: %1$d</string>
     <string name="bottles_goal">Vierte hasta que cada botella tenga un solo color.</string>
     <string name="bottles_pick">Ahora toca la botella donde verter.</string>
@@ -13,4 +13,10 @@
     <string name="bottles_board">Estante con botellas: %1$d</string>
     <string name="bottles_done_moves">Separadas con movimientos: %1$d.</string>
     <string name="bottles_hints_used">Pistas usadas: %1$d.</string>
+    <string name="bottles_variant_small">Botellas pequeñas</string>
+    <string name="bottles_variant_small_desc">Botellas de 4 o 5 dosis, que se levantan e inclinan para verter.</string>
+    <string name="bottles_variant_medium">Botellas medianas</string>
+    <string name="bottles_variant_medium_desc">Botellas más altas, de 6 o 7 dosis: más capas para ordenar.</string>
+    <string name="bottles_variant_large">Tubos altos</string>
+    <string name="bottles_variant_large_desc">Tubos de 8 a 12 dosis. Se quedan en el estante: una esponja absorbe el líquido de arriba y lo exprime en el otro tubo.</string>
 </resources>

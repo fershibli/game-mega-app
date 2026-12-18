@@ -13,9 +13,21 @@ Un estante de botellas de cristal, cada una con capas de líquido de colores tod
 
 Cada estante es nuevo y siempre tiene solución: la app lo comprueba antes de mostrarlo. Las botellas vacías son la estrategia: mantén una libre todo el tiempo que puedas.
 
+## Tamaños de botella
+Antes del nivel, elige el tamaño de las botellas:
+- **Botellas pequeñas**: se levantan e inclinan sobre la otra botella para verter.
+- **Botellas medianas**: más altas, con más capas para ordenar.
+- **Tubos altos**: se quedan en el estante. Toca un tubo y una esponja se pone encima; toca dónde verter y la esponja absorbe el líquido de arriba, lo lleva y lo exprime en el otro tubo.
+
 ## Niveles
-| Nivel | Colores | Botellas | Capas por botella |
-|---|---|---|---|
-| Fácil | 4 | 6 | 4 |
-| Medio | 6 | 8 | 4 |
-| Difícil | 8 | 10 | 5 |
+| Tamaño | Nivel | Colores | Botellas | Capas por botella |
+|---|---|---|---|---|
+| Pequeñas | Fácil | 4 | 6 | 4 |
+| Pequeñas | Medio | 6 | 8 | 4 |
+| Pequeñas | Difícil | 8 | 10 | 5 |
+| Medianas | Fácil | 4 | 6 | 6 |
+| Medianas | Medio | 6 | 8 | 6 |
+| Medianas | Difícil | 7 | 9 | 7 |
+| Tubos altos | Fácil | 4 | 6 | 8 |
+| Tubos altos | Medio | 5 | 7 | 10 |
+| Tubos altos | Difícil | 6 | 8 | 12 |

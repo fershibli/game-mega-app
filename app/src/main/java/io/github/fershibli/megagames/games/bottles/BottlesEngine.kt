@@ -1,6 +1,8 @@
 package io.github.fershibli.megagames.games.bottles
 
+import io.github.fershibli.megagames.R
 import io.github.fershibli.megagames.core.Difficulty
+import io.github.fershibli.megagames.core.GameVariant
 import kotlinx.serialization.Serializable
 import kotlin.random.Random
 
@@ -11,6 +13,8 @@ import kotlin.random.Random
  * Each bottle is listed from the bottom up; a number is a color (an index into the palette's
  * piece colors) and stands for one "dose" of liquid. A bottle holds at most [capacity] doses.
  * [history] keeps each pour as a small number (see [Bottles.encode]) so Undo can pour it back.
+ * [size] is how big the bottles are ([Bottles.SMALL], [Bottles.MEDIUM] or [Bottles.LARGE]): saves
+ * from before there were sizes have none and open as small bottles.
  */
 @Serializable
 data class BottlesState(
@@ -23,6 +27,7 @@ data class BottlesState(
     /** The pour a hint suggests (-1: none); [hintFrom] is [Bottles.STUCK] when no way is left. */
     val hintFrom: Int = -1,
     val hintTo: Int = -1,
+    val size: Int = Bottles.SMALL,
 ) {
     val solved: Boolean get() = Bottles.isSolved(bottles, capacity)
 }
@@ -42,10 +47,41 @@ object Bottles {
     /** The colors there are to choose from (the palette's piece colors). */
     const val COLORS = 9
 
-    fun level(d: Difficulty): BottlesLevel = when (d) {
-        Difficulty.EASY -> BottlesLevel(colors = 4, capacity = 4, empty = 2)
-        Difficulty.MEDIUM -> BottlesLevel(colors = 6, capacity = 4, empty = 2)
-        Difficulty.HARD, Difficulty.VERY_HARD -> BottlesLevel(colors = 8, capacity = 5, empty = 2)
+    /** Sizes of bottle, kept in [BottlesState.size]. */
+    const val SMALL = 0
+    const val MEDIUM = 1
+    const val LARGE = 2
+
+    /** Variant keys (persisted with the save: never change them). Small first: old saves open as small. */
+    val VARIANTS = listOf(
+        GameVariant("small", R.string.bottles_variant_small, R.string.bottles_variant_small_desc),
+        GameVariant("medium", R.string.bottles_variant_medium, R.string.bottles_variant_medium_desc),
+        GameVariant("large", R.string.bottles_variant_large, R.string.bottles_variant_large_desc),
+    )
+
+    /** The size of bottle a variant key stands for (small for anything else). */
+    fun sizeOf(variant: String?): Int = VARIANTS.indexOfFirst { it.key == variant }.coerceAtLeast(SMALL)
+
+    /**
+     * How a level is made for each size: small bottles hold 4 or 5 doses, medium ones 6 or 7, and the
+     * tall tubes 8 to 12, with fewer colors so the shelf still fits on a phone.
+     */
+    fun level(d: Difficulty, size: Int = SMALL): BottlesLevel = when (size) {
+        MEDIUM -> when (d) {
+            Difficulty.EASY -> BottlesLevel(colors = 4, capacity = 6, empty = 2)
+            Difficulty.MEDIUM -> BottlesLevel(colors = 6, capacity = 6, empty = 2)
+            Difficulty.HARD, Difficulty.VERY_HARD -> BottlesLevel(colors = 7, capacity = 7, empty = 2)
+        }
+        LARGE -> when (d) {
+            Difficulty.EASY -> BottlesLevel(colors = 4, capacity = 8, empty = 2)
+            Difficulty.MEDIUM -> BottlesLevel(colors = 5, capacity = 10, empty = 2)
+            Difficulty.HARD, Difficulty.VERY_HARD -> BottlesLevel(colors = 6, capacity = 12, empty = 2)
+        }
+        else -> when (d) {
+            Difficulty.EASY -> BottlesLevel(colors = 4, capacity = 4, empty = 2)
+            Difficulty.MEDIUM -> BottlesLevel(colors = 6, capacity = 4, empty = 2)
+            Difficulty.HARD, Difficulty.VERY_HARD -> BottlesLevel(colors = 8, capacity = 5, empty = 2)
+        }
     }
 
     /** True when every bottle is empty or full of one color. */
@@ -188,26 +224,31 @@ object Bottles {
      * the empty ones stand at the end. A set is kept only when it can be solved, no bottle starts
      * finished and few doses already sit on their own color.
      */
-    fun newGame(d: Difficulty, random: Random): BottlesState {
-        val lv = level(d)
+    fun newGame(d: Difficulty, random: Random, size: Int = SMALL): BottlesState {
+        val lv = level(d, size)
         while (true) {
             val palette = (0 until COLORS).shuffled(random).take(lv.colors)
             val doses = palette.flatMap { c -> List(lv.capacity) { c } }.shuffled(random)
             val bottles = doses.chunked(lv.capacity) + List(lv.empty) { emptyList() }
             if (!fair(bottles, lv.capacity)) continue
             if (solve(bottles, lv.capacity) == null) continue
-            return BottlesState(lv.capacity, bottles)
+            return BottlesState(lv.capacity, bottles, size = size)
         }
     }
 
-    /** No bottle starts finished and at most a few doses sit right on top of their own color. */
+    /**
+     * No bottle starts finished and at most a few doses sit right on top of their own color: half
+     * the number of bottles, or one in eight doses in tall bottles, where more of them meet by chance.
+     */
     fun fair(bottles: List<List<Int>>, capacity: Int): Boolean {
         var together = 0
+        var doses = 0
         for (b in bottles) {
+            doses += b.size
             if (b.isEmpty()) continue
             if (topRun(b) == b.size && b.size >= capacity - 1) return false
             for (i in 1 until b.size) if (b[i] == b[i - 1]) together++
         }
-        return together <= bottles.size / 2
+        return together <= maxOf(bottles.size / 2, doses / 8)
     }
 }

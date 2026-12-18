@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_bottles">Цветные бутылки</string>
-    <string name="howto_bottles">Разделите цвета, чтобы в каждой бутылке остался только один. Коснитесь бутылки, чтобы взять её, затем той, куда налить: верхняя жидкость льётся на тот же цвет или в пустую бутылку, сколько поместится. Отменить ход переливает обратно; Подсказка показывает хороший ход.</string>
+    <string name="howto_bottles">Разделите цвета, чтобы в каждой бутылке остался только один. Коснитесь бутылки, чтобы взять её, затем той, куда налить: верхняя жидкость льётся на тот же цвет или в пустую бутылку, сколько поместится. Отменить ход переливает обратно; Подсказка показывает хороший ход. Выберите маленькие бутылки, средние или высокие пробирки, где жидкость переносит губка.</string>
     <string name="bottles_moves">Ходы: %1$d</string>
     <string name="bottles_goal">Переливайте, пока в каждой бутылке не останется один цвет.</string>
     <string name="bottles_pick">Теперь коснитесь бутылки, куда налить.</string>
@@ -13,4 +13,10 @@
     <string name="bottles_board">Полка с бутылками: %1$d</string>
     <string name="bottles_done_moves">Разделено, ходов: %1$d.</string>
     <string name="bottles_hints_used">Использовано подсказок: %1$d.</string>
+    <string name="bottles_variant_small">Маленькие бутылки</string>
+    <string name="bottles_variant_small_desc">Бутылки на 4 или 5 порций: их поднимают и наклоняют, чтобы перелить.</string>
+    <string name="bottles_variant_medium">Средние бутылки</string>
+    <string name="bottles_variant_medium_desc">Бутылки повыше, на 6 или 7 порций: больше слоёв для сортировки.</string>
+    <string name="bottles_variant_large">Высокие пробирки</string>
+    <string name="bottles_variant_large_desc">Пробирки на 8–12 порций. Они стоят на полке: губка впитывает верхнюю жидкость и выжимает её в другую пробирку.</string>
 </resources>

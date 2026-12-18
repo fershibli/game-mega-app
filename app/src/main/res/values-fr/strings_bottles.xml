@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_bottles">Bouteilles de couleurs</string>
-    <string name="howto_bottles">Triez les couleurs pour que chaque bouteille n’en contienne qu’une. Touchez une bouteille pour la prendre, puis l’endroit où verser : le liquide du dessus va sur la même couleur ou dans une bouteille vide, autant qu’il en tient. Annuler reverse le liquide ; Indice montre un bon versement.</string>
+    <string name="howto_bottles">Triez les couleurs pour que chaque bouteille n’en contienne qu’une. Touchez une bouteille pour la prendre, puis l’endroit où verser : le liquide du dessus va sur la même couleur ou dans une bouteille vide, autant qu’il en tient. Annuler reverse le liquide ; Indice montre un bon versement. Choisissez de petites bouteilles, des moyennes ou de grands tubes, où une éponge transporte le liquide.</string>
     <string name="bottles_moves">Coups : %1$d</string>
     <string name="bottles_goal">Versez jusqu’à ce que chaque bouteille n’ait qu’une couleur.</string>
     <string name="bottles_pick">Touchez maintenant la bouteille où verser.</string>
@@ -13,4 +13,10 @@
     <string name="bottles_board">Étagère avec bouteilles : %1$d</string>
     <string name="bottles_done_moves">Triées avec coups : %1$d.</string>
     <string name="bottles_hints_used">Indices utilisés : %1$d.</string>
+    <string name="bottles_variant_small">Petites bouteilles</string>
+    <string name="bottles_variant_small_desc">Bouteilles de 4 ou 5 doses, qu\'on soulève et incline pour verser.</string>
+    <string name="bottles_variant_medium">Bouteilles moyennes</string>
+    <string name="bottles_variant_medium_desc">Bouteilles plus hautes, de 6 ou 7 doses : plus de couches à trier.</string>
+    <string name="bottles_variant_large">Grands tubes</string>
+    <string name="bottles_variant_large_desc">Tubes de 8 à 12 doses. Ils restent sur l\'étagère : une éponge aspire le liquide du dessus et le presse dans l\'autre tube.</string>
 </resources>

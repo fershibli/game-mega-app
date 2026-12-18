@@ -1417,6 +1417,49 @@ class ScreenshotTest {
     @Test fun bottlesPouringPt() = pourShot("game_bottles_pouring_pt", 0.55f)
     @Test fun bottlesTippingPt() = pourShot("game_bottles_tipping_pt", 0.36f)
 
+    /** The three sizes of bottle: small (above), medium and the tall tubes with their sponge. */
+    @Test fun bottlesMediumPt() = gameShot("game_bottles_medium_pt", GameId.BOTTLES, Difficulty.MEDIUM, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), variant = "medium")
+    @Test fun bottlesLargePt() = gameShot("game_bottles_large_pt", GameId.BOTTLES, Difficulty.MEDIUM, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), variant = "large")
+    @Test fun bottlesLargeDark() = gameShot("game_bottles_large_dark", GameId.BOTTLES, Difficulty.HARD, Settings(darkMode = true), variant = "large")
+    @Test fun bottlesLargeColorblind() = gameShot("game_bottles_large_colorblind", GameId.BOTTLES, Difficulty.EASY, Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.COLORBLIND), variant = "large")
+
+    /** The sponge caught drinking from one tube, then squeezed over the other, in Portuguese. */
+    @Test fun bottlesSpongeDrinkingPt() = spongeShot("game_bottles_sponge_drinking_pt", 0.3f)
+    @Test fun bottlesSpongeSqueezingPt() = spongeShot("game_bottles_sponge_squeezing_pt", 0.74f)
+
+    private fun spongeShot(name: String, at: Float) {
+        rule.mainClock.autoAdvance = false
+        val large = io.github.fershibli.megagames.games.bottles.Bottles.LARGE
+        val s = io.github.fershibli.megagames.games.bottles.BottlesState(
+            8,
+            listOf(
+                listOf(0, 3, 1, 1, 0, 2, 2, 2), listOf(3, 0, 1, 2, 3, 0, 1, 1), listOf(2, 1, 3, 0, 0, 3, 3, 2),
+                listOf(1, 2, 0, 3), listOf(1, 0, 3, 2), emptyList(),
+            ),
+            size = large,
+        )
+        val host = GameHost(GameId.BOTTLES, Difficulty.EASY, io.github.fershibli.megagames.core.AppJson.encodeToJsonElement(io.github.fershibli.megagames.games.bottles.BottlesState.serializer(), s), null, GameId.BOTTLES.variant("large")) {}
+        rule.setContent {
+            MegaGamesTheme(Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
+                Column(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
+                    TopBar(stringResource(GameId.BOTTLES.title), {})
+                    Box(Modifier.weight(1f)) { GameContent(GameId.BOTTLES, host) }
+                }
+            }
+        }
+        repeat(100) { if (rule.onAllNodes(androidx.compose.ui.test.hasTestTag("bottles-board")).fetchSemanticsNodes().isEmpty()) rule.mainClock.advanceTimeBy(100) }
+        val board = rule.onNodeWithTag("bottles-board")
+        fun tap(i: Int) = board.performTouchInput {
+            click(io.github.fershibli.megagames.games.bottles.BottlesPainter().view(6, 8, width.toFloat(), height.toFloat(), large).area(i).center)
+        }
+        tap(0)
+        rule.mainClock.advanceTimeBy(600)
+        tap(5)
+        // The three doses on top go into the empty tube.
+        rule.mainClock.advanceTimeBy((io.github.fershibli.megagames.games.bottles.pourMillis(large, 3) * at).toLong())
+        save(name)
+    }
+
     private fun pourShot(name: String, at: Float) {
         rule.mainClock.autoAdvance = false
         val s = io.github.fershibli.megagames.games.bottles.BottlesState(

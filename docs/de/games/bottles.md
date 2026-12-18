@@ -13,9 +13,21 @@ Ein Regal mit Glasflaschen, jede mit Schichten farbiger Flüssigkeit, alle durch
 
 Jedes Regal ist neu und hat immer eine Lösung: Die App prüft das, bevor sie es zeigt. In den leeren Flaschen liegt die Strategie: Halte eine so lange wie möglich frei.
 
-## Stufen
-| Stufe | Farben | Flaschen | Schichten pro Flasche |
-|---|---|---|---|
-| Leicht | 4 | 6 | 4 |
-| Mittel | 6 | 8 | 4 |
-| Schwer | 8 | 10 | 5 |
+## Flaschengrößen
+Wählen Sie vor dem Schwierigkeitsgrad die Größe der Flaschen:
+- **Kleine Flaschen**: Sie werden angehoben und über der anderen Flasche gekippt.
+- **Mittlere Flaschen**: höher, mit mehr Schichten zum Sortieren.
+- **Hohe Röhrchen**: Sie bleiben im Regal. Tippen Sie auf ein Röhrchen, und ein Schwamm kommt darüber; tippen Sie, wohin gegossen wird, und der Schwamm saugt die obere Flüssigkeit auf, trägt sie hinüber und drückt sie ins andere Röhrchen.
+
+## Schwierigkeitsgrade
+| Größe | Stufe | Farben | Flaschen | Schichten pro Flasche |
+|---|---|---|---|---|
+| Klein | Leicht | 4 | 6 | 4 |
+| Klein | Mittel | 6 | 8 | 4 |
+| Klein | Schwer | 8 | 10 | 5 |
+| Mittel | Leicht | 4 | 6 | 6 |
+| Mittel | Mittel | 6 | 8 | 6 |
+| Mittel | Schwer | 7 | 9 | 7 |
+| Hohe Röhrchen | Leicht | 4 | 6 | 8 |
+| Hohe Röhrchen | Mittel | 5 | 7 | 10 |
+| Hohe Röhrchen | Schwer | 6 | 8 | 12 |

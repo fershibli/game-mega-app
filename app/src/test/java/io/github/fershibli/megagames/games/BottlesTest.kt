@@ -108,6 +108,66 @@ class BottlesTest {
     }
 
     @Test
+    fun everySizeOfBottleGetsAFairSolvableSetQuicklyAtEveryLevel() {
+        for (size in listOf(Bottles.MEDIUM, Bottles.LARGE)) for (d in Difficulty.STANDARD) repeat(4) { seed ->
+            val t0 = System.currentTimeMillis()
+            val s = Bottles.newGame(d, Random(seed), size)
+            val took = System.currentTimeMillis() - t0
+            val lv = Bottles.level(d, size)
+            assertEquals(size, s.size)
+            assertEquals(lv.bottles, s.bottles.size)
+            assertEquals(lv.capacity, s.capacity)
+            val counts = s.bottles.flatten().groupingBy { it }.eachCount()
+            assertEquals(lv.colors, counts.size)
+            assertTrue(counts.values.all { it == lv.capacity })
+            assertTrue(s.bottles.none { Bottles.isComplete(it, s.capacity) })
+            assertTrue(Bottles.fair(s.bottles, s.capacity))
+            assertNotNull("$size $d seed $seed", Bottles.solve(s.bottles, s.capacity))
+            assertTrue("$size $d took $took ms", took < 8_000)
+            // Undo keeps working with the biggest pours (up to 11 doses).
+            var t = s
+            for (p in Bottles.solve(s.bottles, s.capacity)!!) t = Bottles.pour(t, p.from, p.to)
+            assertTrue(t.solved)
+            var back = t
+            repeat(t.history.size) { back = Bottles.undo(back) }
+            assertEquals(s.bottles, back.bottles)
+        }
+    }
+
+    @Test
+    fun biggerSizesHoldMoreDosesAndTheTubesStillFitOneShelf() {
+        for (d in Difficulty.STANDARD) {
+            val small = Bottles.level(d, Bottles.SMALL)
+            val medium = Bottles.level(d, Bottles.MEDIUM)
+            val large = Bottles.level(d, Bottles.LARGE)
+            assertTrue(small.capacity < medium.capacity && medium.capacity < large.capacity)
+            assertTrue(large.capacity <= 12 && large.bottles <= 8)
+        }
+        for (size in listOf(Bottles.SMALL, Bottles.MEDIUM, Bottles.LARGE)) {
+            val easy = Bottles.level(Difficulty.EASY, size)
+            val hard = Bottles.level(Difficulty.HARD, size)
+            assertTrue(easy.colors < hard.colors && easy.capacity <= hard.capacity)
+        }
+        // The small bottles are the ones there always were.
+        assertEquals(Bottles.level(Difficulty.HARD), Bottles.level(Difficulty.HARD, Bottles.SMALL))
+    }
+
+    @Test
+    fun theVariantNamesTheSizeAndOldSavesOpenAsSmallBottles() {
+        assertEquals(listOf("small", "medium", "large"), Bottles.VARIANTS.map { it.key })
+        assertEquals(Bottles.SMALL, Bottles.sizeOf(null))
+        assertEquals(Bottles.SMALL, Bottles.sizeOf("small"))
+        assertEquals(Bottles.MEDIUM, Bottles.sizeOf("medium"))
+        assertEquals(Bottles.LARGE, Bottles.sizeOf("large"))
+        assertEquals(Bottles.SMALL, Bottles.sizeOf("other"))
+        val old = io.github.fershibli.megagames.core.AppJson.decodeFromString(BottlesState.serializer(), """{"capacity":4,"start":[[0,1],[1,0],[]]}""")
+        assertEquals(Bottles.SMALL, old.size)
+        val tubes = BottlesState(8, listOf(listOf(1, 2)), size = Bottles.LARGE)
+        val again = io.github.fershibli.megagames.core.AppJson.decodeFromString(BottlesState.serializer(), io.github.fershibli.megagames.core.AppJson.encodeToString(BottlesState.serializer(), tubes))
+        assertEquals(Bottles.LARGE, again.size)
+    }
+
+    @Test
     fun harderLevelsHaveMoreColorsAndBiggerBottles() {
         val easy = Bottles.level(Difficulty.EASY)
         val medium = Bottles.level(Difficulty.MEDIUM)
@@ -120,7 +180,7 @@ class BottlesTest {
     @Test
     fun aHintFromTheMiddleOfAGameAnswersQuickly() {
         for (d in Difficulty.STANDARD) repeat(3) { seed ->
-            var s = Bottles.newGame(d, Random(100 + seed))
+            var s = Bottles.newGame(d, Random(100 + seed), size = seed % 3)
             // A few random pours first: the hint must answer from anywhere, stuck or not.
             val random = Random(seed)
             repeat(6) {

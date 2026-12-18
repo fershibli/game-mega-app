@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_bottles">色のびん</string>
-    <string name="howto_bottles">どのびんも一色だけになるように色を分けましょう。びんをタッチして持ち上げ、注ぐ先のびんをタッチします。上の液体は同じ色の上か空のびんに、入るだけ注がれます。「一手戻す」で注ぎ戻し、「ヒント」でよい一手を示します。</string>
+    <string name="howto_bottles">どのびんも一色だけになるように色を分けましょう。びんをタッチして持ち上げ、注ぐ先のびんをタッチします。上の液体は同じ色の上か空のびんに、入るだけ注がれます。「一手戻す」で注ぎ戻し、「ヒント」でよい一手を示します。小さいびん、中くらいのびん、背の高い試験管から選べます。試験管ではスポンジが液体を運びます。</string>
     <string name="bottles_moves">手数: %1$d</string>
     <string name="bottles_goal">どのびんも一色になるまで注ぎましょう。</string>
     <string name="bottles_pick">注ぐ先のびんをタッチしてください。</string>
@@ -13,4 +13,10 @@
     <string name="bottles_board">びんの棚: %1$d</string>
     <string name="bottles_done_moves">完成までの手数: %1$d。</string>
     <string name="bottles_hints_used">使ったヒント: %1$d。</string>
+    <string name="bottles_variant_small">小さいびん</string>
+    <string name="bottles_variant_small_desc">4〜5杯分のびん。持ち上げて傾けて注ぎます。</string>
+    <string name="bottles_variant_medium">中くらいのびん</string>
+    <string name="bottles_variant_medium_desc">6〜7杯分の背の高いびん。分ける層が増えます。</string>
+    <string name="bottles_variant_large">背の高い試験管</string>
+    <string name="bottles_variant_large_desc">8〜12杯分の試験管。棚から動きません。スポンジが上の液体を吸って、別の試験管にしぼり入れます。</string>
 </resources>

@@ -14,6 +14,7 @@ import io.github.fershibli.megagames.core.GameId
 import io.github.fershibli.megagames.core.GameOutcome
 import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.games.GameContent
+import io.github.fershibli.megagames.games.bottles.Bottles
 import io.github.fershibli.megagames.games.bottles.BottlesPainter
 import io.github.fershibli.megagames.games.bottles.BottlesState
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
@@ -69,6 +70,36 @@ class BottlesUiTest {
         tap(2)
         waitFor("Every color is sorted!")
         rule.mainClock.advanceTimeBy(4_000)
+        rule.waitUntil(10_000) { outcome != null }
+        assertTrue(outcome!!.won)
+        assertTrue(outcome.detail!!.contains("Sorted with moves: 3"))
+    }
+
+    @Test
+    fun theSpongeCarriesTheLiquidOfTheTallTubesUntilTheyAreSorted() {
+        var outcome: GameOutcome? = null
+        // Tall tubes: the same three pours, done by the sponge while the tubes stay on the shelf.
+        val s = BottlesState(4, listOf(listOf(0, 0, 1, 1), listOf(1, 1, 0, 0), emptyList()), size = Bottles.LARGE)
+        val host = GameHost(GameId.BOTTLES, Difficulty.EASY, AppJson.encodeToJsonElement(BottlesState.serializer(), s), null, GameId.BOTTLES.variant("large")) { outcome = it }
+        rule.setContent { MegaGamesTheme(Settings()) { GameContent(GameId.BOTTLES, host) } }
+        waitFor("Moves: 0")
+        val board = rule.onNodeWithTag("bottles-board")
+        fun tap(i: Int) = board.performTouchInput {
+            click(BottlesPainter().view(3, 4, width.toFloat(), height.toFloat(), Bottles.LARGE).area(i).center)
+        }
+        tap(0)
+        waitFor("Now tap the bottle to pour into")
+        tap(2)
+        waitFor("Moves: 1")
+        // Halfway through, the sponge is still on its way: the next touch ends the pour at once.
+        rule.mainClock.advanceTimeBy(600)
+        tap(1)
+        tap(0)
+        waitFor("Moves: 2")
+        tap(1)
+        tap(2)
+        waitFor("Every color is sorted!")
+        rule.mainClock.advanceTimeBy(5_000)
         rule.waitUntil(10_000) { outcome != null }
         assertTrue(outcome!!.won)
         assertTrue(outcome.detail!!.contains("Sorted with moves: 3"))

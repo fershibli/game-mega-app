@@ -60,7 +60,7 @@ import kotlinx.coroutines.withContext
 
 @Composable
 fun BottlesGame(host: GameHost) {
-    LoadGame(host, BottlesState.serializer(), { Bottles.newGame(host.difficulty, Random.Default) }) { state -> BottlesScreen(state, host) }
+    LoadGame(host, BottlesState.serializer(), { Bottles.newGame(host.difficulty, Random.Default, Bottles.sizeOf(host.variant?.key)) }) { state -> BottlesScreen(state, host) }
 }
 
 /** What the status line says after a touch that could not pour. */
@@ -98,7 +98,7 @@ private fun BottlesScreen(state: MutableState<BottlesState>, host: GameHost) {
 
     fun lower(i: Int) {
         if (i !in lifts.indices) return
-        scope.launch { lifts[i].animateTo(0f, motion.spec(180)) }
+        scope.launch { lifts[i].animateTo(0f, motion.spec(if (state.value.size == Bottles.LARGE) 360 else 180)) }
     }
 
     /** Ends the pour on screen at once: a new touch never waits for the last one. */
@@ -117,7 +117,7 @@ private fun BottlesScreen(state: MutableState<BottlesState>, host: GameHost) {
         state.value = Bottles.pour(now, from, to)
         pourJob = scope.launch {
             progress.snapTo(0f)
-            progress.animateTo(1f, motion.spec(900 + 280 * pour.amount, LinearEasing))
+            progress.animateTo(1f, motion.spec(pourMillis(now.size, pour.amount), LinearEasing))
             show = null
         }
     }
@@ -132,7 +132,7 @@ private fun BottlesScreen(state: MutableState<BottlesState>, host: GameHost) {
                 if (now.bottles[i].isEmpty()) return
                 selected = i
                 note = Note.PICK
-                scope.launch { lifts[i].animateTo(1f, motion.spec(200)) }
+                scope.launch { lifts[i].animateTo(1f, motion.spec(if (now.size == Bottles.LARGE) 360 else 200)) }
             }
             from == i -> {
                 selected = -1
@@ -210,7 +210,7 @@ private fun BottlesScreen(state: MutableState<BottlesState>, host: GameHost) {
             }
             guide.resolver = { place ->
                 board?.takeIf { it.isAttached }?.let { c ->
-                    val v = painter.view(s.bottles.size, s.capacity, c.size.width.toFloat(), c.size.height.toFloat())
+                    val v = painter.view(s.bottles.size, s.capacity, c.size.width.toFloat(), c.size.height.toFloat(), s.size)
                     val i = bottleOf(place)
                     when {
                         i != null && i in s.bottles.indices -> c.toWindow(v.area(i))
@@ -267,9 +267,9 @@ private fun BottlesScreen(state: MutableState<BottlesState>, host: GameHost) {
                 .semantics { contentDescription = description }
                 .testTag("bottles-board")
                 .onGloballyPositioned { board = it }
-                .pointerInput(s.bottles.size, s.capacity) {
+                .pointerInput(s.bottles.size, s.capacity, s.size) {
                     detectTapGestures { pos ->
-                        val v = painter.view(s.bottles.size, s.capacity, size.width.toFloat(), size.height.toFloat())
+                        val v = painter.view(s.bottles.size, s.capacity, size.width.toFloat(), size.height.toFloat(), s.size)
                         val i = v.hit(pos)
                         if (guide != null && !guide.allows(if (i >= 0) "bottle:$i" else null)) return@detectTapGestures
                         if (i < 0) {
@@ -283,7 +283,7 @@ private fun BottlesScreen(state: MutableState<BottlesState>, host: GameHost) {
                     }
                 },
         ) {
-            val v = painter.view(s.bottles.size, s.capacity, size.width, size.height)
+            val v = painter.view(s.bottles.size, s.capacity, size.width, size.height, s.size)
             painter.draw(
                 this, v, s, p, { lifts.getOrNull(it)?.value ?: 0f }, shaking, shake.value, show, progress.value, cheer.value,
             )

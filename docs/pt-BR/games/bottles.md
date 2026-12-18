@@ -13,9 +13,21 @@ Uma prateleira de garrafas de vidro, cada uma com camadas de líquido colorido t
 
 Cada prateleira é nova e sempre tem solução: o app confere antes de mostrar. As garrafas vazias são a estratégia: mantenha uma livre pelo maior tempo possível.
 
+## Tamanhos de garrafa
+Antes do nível, escolha o tamanho das garrafas:
+- **Garrafas pequenas**: sobem e inclinam sobre a outra garrafa para despejar.
+- **Garrafas médias**: mais altas, com mais camadas para separar.
+- **Tubos altos**: ficam na prateleira. Toque num tubo e uma esponja vem para cima dele; toque onde despejar e a esponja suga o líquido de cima, leva e espreme no outro tubo.
+
 ## Níveis
-| Nível | Cores | Garrafas | Camadas por garrafa |
-|---|---|---|---|
-| Fácil | 4 | 6 | 4 |
-| Médio | 6 | 8 | 4 |
-| Difícil | 8 | 10 | 5 |
+| Tamanho | Nível | Cores | Garrafas | Camadas por garrafa |
+|---|---|---|---|---|
+| Pequenas | Fácil | 4 | 6 | 4 |
+| Pequenas | Médio | 6 | 8 | 4 |
+| Pequenas | Difícil | 8 | 10 | 5 |
+| Médias | Fácil | 4 | 6 | 6 |
+| Médias | Médio | 6 | 8 | 6 |
+| Médias | Difícil | 7 | 9 | 7 |
+| Tubos altos | Fácil | 4 | 6 | 8 |
+| Tubos altos | Médio | 5 | 7 | 10 |
+| Tubos altos | Difícil | 6 | 8 | 12 |

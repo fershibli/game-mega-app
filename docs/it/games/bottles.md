@@ -13,9 +13,21 @@ Una mensola di bottiglie di vetro, ognuna con strati di liquido colorato tutti m
 
 Ogni mensola è nuova e ha sempre una soluzione: l'app la controlla prima di mostrarla. Le bottiglie vuote sono la strategia: tienine una libera il più a lungo possibile.
 
+## Misure delle bottiglie
+Prima del livello, scegli la misura delle bottiglie:
+- **Bottiglie piccole**: si sollevano e si inclinano sopra l'altra bottiglia per versare.
+- **Bottiglie medie**: più alte, con più strati da separare.
+- **Provette alte**: restano sullo scaffale. Tocca una provetta e una spugna arriva sopra; tocca dove versare e la spugna assorbe il liquido in alto, lo porta e lo strizza nell'altra provetta.
+
 ## Livelli
-| Livello | Colori | Bottiglie | Strati per bottiglia |
-|---|---|---|---|
-| Facile | 4 | 6 | 4 |
-| Medio | 6 | 8 | 4 |
-| Difficile | 8 | 10 | 5 |
+| Misura | Livello | Colori | Bottiglie | Strati per bottiglia |
+|---|---|---|---|---|
+| Piccole | Facile | 4 | 6 | 4 |
+| Piccole | Medio | 6 | 8 | 4 |
+| Piccole | Difficile | 8 | 10 | 5 |
+| Medie | Facile | 4 | 6 | 6 |
+| Medie | Medio | 6 | 8 | 6 |
+| Medie | Difficile | 7 | 9 | 7 |
+| Provette alte | Facile | 4 | 6 | 8 |
+| Provette alte | Medio | 5 | 7 | 10 |
+| Provette alte | Difficile | 6 | 8 | 12 |

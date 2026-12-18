@@ -13,9 +13,21 @@ A shelf of glass bottles, each holding layers of colored liquid that are all mix
 
 Every shelf is new and always has a solution: the app checks it before showing it. The empty bottles are where the strategy lies: keep one free as long as you can.
 
+## Bottle sizes
+Before the level, choose the size of the bottles:
+- **Small bottles**: lifted and tipped over the other bottle to pour.
+- **Medium bottles**: taller, with more layers to sort.
+- **Tall tubes**: they stay on the shelf. Tap a tube and a sponge comes over it; tap where to pour and the sponge drinks the liquid on top, carries it and squeezes it into the other tube.
+
 ## Levels
-| Level | Colors | Bottles | Layers per bottle |
-|---|---|---|---|
-| Easy | 4 | 6 | 4 |
-| Medium | 6 | 8 | 4 |
-| Hard | 8 | 10 | 5 |
+| Size | Level | Colors | Bottles | Layers per bottle |
+|---|---|---|---|---|
+| Small | Easy | 4 | 6 | 4 |
+| Small | Medium | 6 | 8 | 4 |
+| Small | Hard | 8 | 10 | 5 |
+| Medium | Easy | 4 | 6 | 6 |
+| Medium | Medium | 6 | 8 | 6 |
+| Medium | Hard | 7 | 9 | 7 |
+| Tall tubes | Easy | 4 | 6 | 8 |
+| Tall tubes | Medium | 5 | 7 | 10 |
+| Tall tubes | Hard | 6 | 8 | 12 |

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_bottles">Bottiglie colorate</string>
-    <string name="howto_bottles">Separa i colori in modo che ogni bottiglia ne contenga uno solo. Tocca una bottiglia per prenderla, poi dove versare: il liquido in cima va sullo stesso colore o in una bottiglia vuota, quanto ne entra. Annulla mossa lo rimette a posto; Suggerimento mostra un buon travaso.</string>
+    <string name="howto_bottles">Separa i colori in modo che ogni bottiglia ne contenga uno solo. Tocca una bottiglia per prenderla, poi dove versare: il liquido in cima va sullo stesso colore o in una bottiglia vuota, quanto ne entra. Annulla mossa lo rimette a posto; Suggerimento mostra un buon travaso. Scegli bottiglie piccole, medie o provette alte, dove una spugna trasporta il liquido.</string>
     <string name="bottles_moves">Mosse: %1$d</string>
     <string name="bottles_goal">Versa finché ogni bottiglia ha un solo colore.</string>
     <string name="bottles_pick">Ora tocca la bottiglia in cui versare.</string>
@@ -13,4 +13,10 @@
     <string name="bottles_board">Mensola con bottiglie: %1$d</string>
     <string name="bottles_done_moves">Separate con mosse: %1$d.</string>
     <string name="bottles_hints_used">Suggerimenti usati: %1$d.</string>
+    <string name="bottles_variant_small">Bottiglie piccole</string>
+    <string name="bottles_variant_small_desc">Bottiglie da 4 o 5 dosi, che si sollevano e si inclinano per versare.</string>
+    <string name="bottles_variant_medium">Bottiglie medie</string>
+    <string name="bottles_variant_medium_desc">Bottiglie più alte, da 6 o 7 dosi: più strati da separare.</string>
+    <string name="bottles_variant_large">Provette alte</string>
+    <string name="bottles_variant_large_desc">Provette da 8 a 12 dosi. Restano sullo scaffale: una spugna assorbe il liquido in alto e lo strizza nell\'altra provetta.</string>
 </resources>

@@ -13,9 +13,21 @@ Une étagère de bouteilles en verre, chacune avec des couches de liquide color�
 
 Chaque étagère est nouvelle et a toujours une solution : l'appli la vérifie avant de la montrer. Les bouteilles vides sont la stratégie : garde-en une libre le plus longtemps possible.
 
+## Tailles de bouteille
+Avant le niveau, choisissez la taille des bouteilles :
+- **Petites bouteilles** : on les soulève et les incline au-dessus de l'autre bouteille pour verser.
+- **Bouteilles moyennes** : plus hautes, avec plus de couches à trier.
+- **Grands tubes** : ils restent sur l'étagère. Touchez un tube et une éponge vient au-dessus ; touchez où verser et l'éponge aspire le liquide du dessus, le transporte et le presse dans l'autre tube.
+
 ## Niveaux
-| Niveau | Couleurs | Bouteilles | Couches par bouteille |
-|---|---|---|---|
-| Facile | 4 | 6 | 4 |
-| Moyen | 6 | 8 | 4 |
-| Difficile | 8 | 10 | 5 |
+| Taille | Niveau | Couleurs | Bouteilles | Couches par bouteille |
+|---|---|---|---|---|
+| Petites | Facile | 4 | 6 | 4 |
+| Petites | Moyen | 6 | 8 | 4 |
+| Petites | Difficile | 8 | 10 | 5 |
+| Moyennes | Facile | 4 | 6 | 6 |
+| Moyennes | Moyen | 6 | 8 | 6 |
+| Moyennes | Difficile | 7 | 9 | 7 |
+| Grands tubes | Facile | 4 | 6 | 8 |
+| Grands tubes | Moyen | 5 | 7 | 10 |
+| Grands tubes | Difficile | 6 | 8 | 12 |
