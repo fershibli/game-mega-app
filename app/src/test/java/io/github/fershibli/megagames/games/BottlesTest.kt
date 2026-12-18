@@ -1,0 +1,250 @@
+package io.github.fershibli.megagames.games
+
+import io.github.fershibli.megagames.core.Difficulty
+import io.github.fershibli.megagames.games.bottles.Bottles
+import io.github.fershibli.megagames.games.bottles.BottlesState
+import io.github.fershibli.megagames.games.bottles.Pour
+import io.github.fershibli.megagames.games.bottles.bottlesLesson
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import kotlin.random.Random
+
+class BottlesTest {
+    private val red = 0
+    private val blue = 1
+    private val yellow = 3
+
+    @Test
+    fun liquidGoesOnlyOntoTheSameColorOrIntoAnEmptyBottleAsMuchAsFits() {
+        val b = listOf(listOf(red, blue, blue), listOf(yellow, yellow, blue), listOf(red), emptyList(), listOf(blue, blue, blue, blue))
+        // Both blues on top go together, but only one fits on the other blue.
+        assertEquals(Pour(0, 1, blue, 1), Bottles.pourOf(b, 4, 0, 1))
+        assertEquals(Pour(0, 3, blue, 2), Bottles.pourOf(b, 4, 0, 3))
+        // Blue onto red, anything into a full bottle, from an empty bottle or into itself: no.
+        assertNull(Bottles.pourOf(b, 4, 0, 2))
+        assertNull(Bottles.pourOf(b, 4, 1, 4))
+        assertNull(Bottles.pourOf(b, 4, 3, 0))
+        assertNull(Bottles.pourOf(b, 4, 0, 0))
+        assertTrue(Bottles.isComplete(b[4], 4))
+        assertFalse(Bottles.isComplete(b[0], 4))
+    }
+
+    @Test
+    fun aPourCountsOneMoveAndUndoPoursExactlyItBack() {
+        val s = BottlesState(4, listOf(listOf(red, blue, blue), listOf(yellow, blue, yellow), emptyList()))
+        val poured = Bottles.pour(s, 0, 2)
+        assertEquals(listOf(listOf(red), listOf(yellow, blue, yellow), listOf(blue, blue)), poured.bottles)
+        assertEquals(1, poured.moves)
+        // Not allowed: nothing changes and no move is counted.
+        assertEquals(poured, Bottles.pour(poured, 1, 0))
+        val back = Bottles.undo(poured)
+        assertEquals(s.bottles, back.bottles)
+        assertEquals(0, back.moves)
+        assertTrue(back.history.isEmpty())
+        assertEquals(s.bottles, Bottles.restart(Bottles.pour(poured, 1, 2).let { Bottles.pour(it, 0, 1) }).bottles)
+    }
+
+    @Test
+    fun theGameIsWonWhenEveryBottleIsEmptyOrFullOfOneColor() {
+        val s = BottlesState(2, listOf(listOf(red, blue), listOf(red), listOf(blue)))
+        assertFalse(s.solved)
+        val t = Bottles.pour(Bottles.pour(s, 0, 2), 0, 1)
+        assertTrue(t.solved)
+        assertEquals(2, t.moves)
+        // Once won, nothing more is poured.
+        assertEquals(t, Bottles.pour(t, 1, 0))
+    }
+
+    @Test
+    fun theHintPointsAtAPourOnTheWayAndSaysWhenThereIsNoWayLeft() {
+        val s = BottlesState(2, listOf(listOf(red, blue), listOf(blue, red), emptyList()))
+        val h = Bottles.hint(s)
+        assertEquals(1, h.hints)
+        val p = Bottles.pourOf(s.bottles, s.capacity, h.hintFrom, h.hintTo)
+        assertNotNull(p)
+        assertNotNull(Bottles.solve(Bottles.pour(s, h.hintFrom, h.hintTo).bottles, s.capacity))
+        // Two full bottles of mixed colors and no room anywhere: stuck.
+        val stuck = Bottles.hint(BottlesState(2, listOf(listOf(red, blue), listOf(blue, red))))
+        assertEquals(Bottles.STUCK, stuck.hintFrom)
+        assertTrue(Bottles.noPourLeft(BottlesState(2, listOf(listOf(red, blue), listOf(blue, red)))))
+    }
+
+    @Test
+    fun theWayTheSolverFindsReallySortsTheBottles() {
+        val s = Bottles.newGame(Difficulty.MEDIUM, Random(7))
+        var b = s
+        for (p in Bottles.solve(s.bottles, s.capacity)!!) {
+            val next = Bottles.pour(b, p.from, p.to)
+            assertEquals(b.moves + 1, next.moves)
+            b = next
+        }
+        assertTrue(b.solved)
+    }
+
+    @Test
+    fun everyLevelGetsAFairSolvableSetQuickly() {
+        for (d in Difficulty.STANDARD) repeat(6) { seed ->
+            val t0 = System.currentTimeMillis()
+            val s = Bottles.newGame(d, Random(seed))
+            val took = System.currentTimeMillis() - t0
+            val lv = Bottles.level(d)
+            assertEquals(lv.bottles, s.bottles.size)
+            assertEquals(lv.capacity, s.capacity)
+            // Each color fills exactly one bottle, and the empty bottles stand at the end.
+            val counts = s.bottles.flatten().groupingBy { it }.eachCount()
+            assertEquals(lv.colors, counts.size)
+            assertTrue(counts.values.all { it == lv.capacity })
+            assertTrue(s.bottles.takeLast(lv.empty).all { it.isEmpty() })
+            assertFalse("$d starts sorted", s.solved)
+            assertTrue(s.bottles.none { Bottles.isComplete(it, s.capacity) })
+            assertTrue(Bottles.fair(s.bottles, s.capacity))
+            assertNotNull("$d seed $seed", Bottles.solve(s.bottles, s.capacity))
+            assertTrue("$d took $took ms", took < 8_000)
+        }
+    }
+
+    @Test
+    fun everySizeOfBottleGetsAFairSolvableSetQuicklyAtEveryLevel() {
+        for (size in listOf(Bottles.MEDIUM, Bottles.LARGE)) for (d in Difficulty.STANDARD) repeat(4) { seed ->
+            val t0 = System.currentTimeMillis()
+            val s = Bottles.newGame(d, Random(seed), size)
+            val took = System.currentTimeMillis() - t0
+            val lv = Bottles.level(d, size)
+            assertEquals(size, s.size)
+            assertEquals(lv.bottles, s.bottles.size)
+            assertEquals(lv.capacity, s.capacity)
+            val counts = s.bottles.flatten().groupingBy { it }.eachCount()
+            assertEquals(lv.colors, counts.size)
+            assertTrue(counts.values.all { it == lv.capacity })
+            assertTrue(s.bottles.none { Bottles.isComplete(it, s.capacity) })
+            assertTrue(Bottles.fair(s.bottles, s.capacity))
+            assertNotNull("$size $d seed $seed", Bottles.solve(s.bottles, s.capacity))
+            assertTrue("$size $d took $took ms", took < 8_000)
+            // Undo keeps working with the biggest pours (up to 11 doses).
+            var t = s
+            for (p in Bottles.solve(s.bottles, s.capacity)!!) t = Bottles.pour(t, p.from, p.to)
+            assertTrue(t.solved)
+            var back = t
+            repeat(t.history.size) { back = Bottles.undo(back) }
+            assertEquals(s.bottles, back.bottles)
+        }
+    }
+
+    @Test
+    fun biggerSizesHoldMoreDosesAndTheTubesStillFitOneShelf() {
+        for (d in Difficulty.STANDARD) {
+            val small = Bottles.level(d, Bottles.SMALL)
+            val medium = Bottles.level(d, Bottles.MEDIUM)
+            val large = Bottles.level(d, Bottles.LARGE)
+            assertTrue(small.capacity < medium.capacity && medium.capacity < large.capacity)
+            assertTrue(large.capacity <= 12 && large.bottles <= 8)
+        }
+        for (size in listOf(Bottles.SMALL, Bottles.MEDIUM, Bottles.LARGE)) {
+            val easy = Bottles.level(Difficulty.EASY, size)
+            val hard = Bottles.level(Difficulty.HARD, size)
+            assertTrue(easy.colors < hard.colors && easy.capacity <= hard.capacity)
+        }
+        // Small bottles are what a game without a size gets.
+        assertEquals(Bottles.level(Difficulty.HARD), Bottles.level(Difficulty.HARD, Bottles.SMALL))
+    }
+
+    @Test
+    fun theVariantNamesTheSizeAndOldSavesOpenAsSmallBottles() {
+        assertEquals(listOf("small", "medium", "large"), Bottles.VARIANTS.map { it.key })
+        assertEquals(Bottles.SMALL, Bottles.sizeOf(null))
+        assertEquals(Bottles.SMALL, Bottles.sizeOf("small"))
+        assertEquals(Bottles.MEDIUM, Bottles.sizeOf("medium"))
+        assertEquals(Bottles.LARGE, Bottles.sizeOf("large"))
+        assertEquals(Bottles.SMALL, Bottles.sizeOf("other"))
+        val old = io.github.fershibli.megagames.core.AppJson.decodeFromString(BottlesState.serializer(), """{"capacity":4,"start":[[0,1],[1,0],[]]}""")
+        assertEquals(Bottles.SMALL, old.size)
+        val tubes = BottlesState(8, listOf(listOf(1, 2)), size = Bottles.LARGE)
+        val again = io.github.fershibli.megagames.core.AppJson.decodeFromString(BottlesState.serializer(), io.github.fershibli.megagames.core.AppJson.encodeToString(BottlesState.serializer(), tubes))
+        assertEquals(Bottles.LARGE, again.size)
+    }
+
+    @Test
+    fun everyLevelOfEverySizeAsksForTheThinkingOfItsLevel() {
+        val sizes = listOf(Bottles.SMALL, Bottles.MEDIUM, Bottles.LARGE)
+        for (size in sizes) {
+            val mean = Difficulty.STANDARD.map { d ->
+                val wanted = Bottles.thoughtlessWinsFor(d)
+                var total = 0
+                repeat(5) { seed ->
+                    val s = Bottles.newGame(d, Random(100 + seed), size)
+                    val wins = Bottles.thoughtlessWins(s.start, s.capacity)
+                    assertTrue("$size $d seed $seed: $wins thoughtless wins, wanted $wanted", wins in wanted)
+                    // The same shelf always gets the same count.
+                    assertEquals(wins, Bottles.thoughtlessWins(s.start, s.capacity))
+                    total += wins
+                }
+                total / 5.0
+            }
+            // Easy forgives most obvious pours, Medium few, Hard almost none.
+            assertTrue("$size $mean", mean[0] > mean[1] && mean[1] > mean[2])
+        }
+        // The bands follow one another and leave room to win by luck only on Easy.
+        val easy = Bottles.thoughtlessWinsFor(Difficulty.EASY)
+        val medium = Bottles.thoughtlessWinsFor(Difficulty.MEDIUM)
+        val hard = Bottles.thoughtlessWinsFor(Difficulty.HARD)
+        assertTrue(hard.last < medium.first && medium.last < easy.first && easy.last < Bottles.TRIES)
+    }
+
+    @Test
+    fun aShelfWithNothingToThinkAboutIsWonByEveryThoughtlessTry() {
+        // Each bottle has one stray dose on top that has only one place to go.
+        val easy = listOf(listOf(0, 0, 0, 1), listOf(1, 1, 1, 0), emptyList())
+        assertEquals(Bottles.TRIES, Bottles.thoughtlessWins(easy, 4))
+        // A shelf with no pour at all is never won.
+        val stuck = listOf(listOf(0, 1, 0, 1), listOf(1, 0, 1, 0))
+        assertEquals(0, Bottles.thoughtlessWins(stuck, 4))
+    }
+
+    @Test
+    fun harderLevelsHaveMoreColorsAndBiggerBottles() {
+        val easy = Bottles.level(Difficulty.EASY)
+        val medium = Bottles.level(Difficulty.MEDIUM)
+        val hard = Bottles.level(Difficulty.HARD)
+        assertTrue(easy.colors < medium.colors && medium.colors < hard.colors)
+        assertTrue(hard.capacity > easy.capacity)
+        assertTrue(hard.bottles <= 10)
+    }
+
+    @Test
+    fun aHintFromTheMiddleOfAGameAnswersQuickly() {
+        for (d in Difficulty.STANDARD) repeat(3) { seed ->
+            var s = Bottles.newGame(d, Random(100 + seed), size = seed % 3)
+            // A few random pours first: the hint must answer from anywhere, stuck or not.
+            val random = Random(seed)
+            repeat(6) {
+                val pours = s.bottles.indices.flatMap { a -> s.bottles.indices.mapNotNull { b -> Bottles.pourOf(s.bottles, s.capacity, a, b) } }
+                if (pours.isNotEmpty()) pours.random(random).let { s = Bottles.pour(s, it.from, it.to) }
+            }
+            val t0 = System.currentTimeMillis()
+            Bottles.hint(s)
+            val took = System.currentTimeMillis() - t0
+            assertTrue("$d took $took ms", took < 5_000)
+        }
+    }
+
+    @Test
+    fun theLessonLeadsWhereItsCaptionsSay() {
+        val s = bottlesLesson
+        // The hand pours the two blues on top of bottle 0 into the empty bottle 3.
+        assertEquals(Pour(0, 3, blue, 2), Bottles.pourOf(s.bottles, s.capacity, 0, 3))
+        var t = Bottles.pour(s, 0, 3)
+        // The player pours the blue of bottle 1 onto them; red cannot go onto blue.
+        t = Bottles.pour(t, 1, 3)
+        assertEquals(listOf(blue, blue, blue), t.bottles[3])
+        assertNull(Bottles.pourOf(t.bottles, t.capacity, 2, 3))
+        // Hint points at the red of bottle 2, going onto the red of bottle 1.
+        val h = Bottles.hint(t)
+        assertEquals(2, h.hintFrom)
+        assertEquals(1, h.hintTo)
+        assertEquals(listOf(red, yellow, red, red), Bottles.pour(h, 2, 1).bottles[1])
+    }
+}

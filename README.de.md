@@ -49,7 +49,7 @@ Karten (11) · Brettspiele (14) · Rätsel (26) · Ruhige Action (2) · Zeitvert
 
 - **Karten:** Solitär · Buraco · Cacheta · Truco · Spider · Freie Zellen · Pyramide · Sueca · Bisca · Herzen · Escova
 - **Brettspiele:** Backgammon · Reversi · Dame · Schach · Chinesisches Schach · Koreanisches Schach · Shogi · Go · Gomoku · Vier in einer Reihe · Ludo · Mühle · Mancala · Schiffe versenken
-- **Rätsel:** Sudoku · Mahjong · Kreuzworträtsel · Rohre · Farben verbinden · Punkte · Zauberwürfel · Blockpuzzle · Farbtropfen · Brett-Solitär · Paare finden · Folge den Farben · Nonogramm · Kakuro · Summen-Sudoku · Wortsuche · Anagramme · Wort des Tages · Errate das Wort · Kryptogramm · Labyrinth · Lichter löschen · Kistenschieber · Zahlen vereinen · Tangram · Parkplatz
+- **Rätsel:** Sudoku · Mahjong · Kreuzworträtsel · Rohre · Farben verbinden · Punkte · Zauberwürfel · Blockpuzzle · Farbtropfen · Brett-Solitär · Paare finden · Folge den Farben · Nonogramm · Kakuro · Summen-Sudoku · Wortsuche · Anagramme · Wort des Tages · Errate das Wort · Kryptogramm · Labyrinth · Lichter löschen · Kistenschieber · Zahlen vereinen · Tangram · Parkplatz · Farbflaschen
 - **Ruhige Action:** Schlange · Flipper
 - **Zeitvertreib:** Tierfreund · Bauernhof · Lebensweg · Reise
 

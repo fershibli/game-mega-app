@@ -82,6 +82,7 @@ fun GameContent(game: GameId, host: GameHost) {
         GameId.TRAIL -> io.github.fershibli.megagames.games.trail.TrailGame(host)
         GameId.PARKING -> io.github.fershibli.megagames.games.parking.ParkingGame(host)
         GameId.BATTLESHIP -> io.github.fershibli.megagames.games.battleship.BattleshipGame(host)
+        GameId.BOTTLES -> io.github.fershibli.megagames.games.bottles.BottlesGame(host)
         GameId.ESCOVA -> io.github.fershibli.megagames.games.escova.EscovaGame(host)
     }
 }

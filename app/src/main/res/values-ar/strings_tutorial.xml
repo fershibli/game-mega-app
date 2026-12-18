@@ -72,4 +72,16 @@
     <string name="tutorial_crossword_down_letter">هذه الكلمة تنزل إلى الأسفل. المس الحرف الذي حوله دائرة.</string>
     <string name="tutorial_crossword_last_letter">والآن الحرف الأخير.</string>
     <string name="tutorial_crossword_end">هذا كل شيء! عندما تصح كل الكلمات، تكتمل الشبكة. لعبًا ممتعًا!</string>
+    <string name="tutorial_bottles_goal">الهدف: صب السوائل حتى تحمل كل زجاجة لونًا واحدًا.</string>
+    <string name="tutorial_bottles_top">ما يُصب هو السائل العلوي. هنا يخرج الأزرقان في أعلى هذه الزجاجة معًا.</string>
+    <string name="tutorial_bottles_pick">المس زجاجة لترفعها.</string>
+    <string name="tutorial_bottles_pour">ثم المس مكان الصب. يذهب الأزرق إلى الزجاجة الفارغة.</string>
+    <string name="tutorial_bottles_your_pick">دورك: ارفع هذه الزجاجة.</string>
+    <string name="tutorial_bottles_your_pour">الآن صب أزرقها فوق الأزرق الآخر.</string>
+    <string name="tutorial_bottles_rule">يُصب السائل فقط فوق اللون نفسه أو في زجاجة فارغة، بقدر ما تتسع. الأحمر لا يُصب فوق الأزرق.</string>
+    <string name="tutorial_bottles_hint">لا تعرف ماذا تفعل؟ المس «تلميح».</string>
+    <string name="tutorial_bottles_hint_from">التلميح يحيط زجاجة بدائرة. ارفعها.</string>
+    <string name="tutorial_bottles_hint_to">الآن صبها في الزجاجة ذات الخط المتقطع، فوق الأحمر الآخر.</string>
+    <string name="tutorial_bottles_undo">صببت خطأً؟ «تراجع» يعيد الصب. الزجاجة الممتلئة بلون واحد تحصل على سدادة.</string>
+    <string name="tutorial_bottles_end">هذا كل شيء! افصل كل الألوان، صبة بعد صبة. لعبًا ممتعًا!</string>
 </resources>

@@ -72,4 +72,16 @@
     <string name="tutorial_crossword_down_letter">Questa parola va verso il basso. Tocca la lettera con il cerchio.</string>
     <string name="tutorial_crossword_last_letter">E ora l’ultima lettera.</string>
     <string name="tutorial_crossword_end">Tutto qui! Quando tutte le parole sono giuste, il cruciverba è finito. Buona partita!</string>
+    <string name="tutorial_bottles_goal">L’obiettivo: versare i liquidi finché ogni bottiglia ha un solo colore.</string>
+    <string name="tutorial_bottles_top">Si versa il liquido in cima. Qui i due blu in alto di questa bottiglia escono insieme.</string>
+    <string name="tutorial_bottles_pick">Tocca una bottiglia per prenderla.</string>
+    <string name="tutorial_bottles_pour">Poi tocca dove versare. Il blu va nella bottiglia vuota.</string>
+    <string name="tutorial_bottles_your_pick">Tocca a te: prendi questa bottiglia.</string>
+    <string name="tutorial_bottles_your_pour">Ora versa il suo blu sopra gli altri blu.</string>
+    <string name="tutorial_bottles_rule">Il liquido va solo sullo stesso colore o in una bottiglia vuota, quanto ne entra. Il rosso non va sul blu.</string>
+    <string name="tutorial_bottles_hint">Non sai cosa fare? Tocca Suggerimento.</string>
+    <string name="tutorial_bottles_hint_from">Il suggerimento cerchia una bottiglia. Prendila.</string>
+    <string name="tutorial_bottles_hint_to">Ora versala nella bottiglia tratteggiata, sopra l’altro rosso.</string>
+    <string name="tutorial_bottles_undo">Versato per sbaglio? Annulla mossa lo rimette a posto. Una bottiglia piena di un solo colore riceve un tappo.</string>
+    <string name="tutorial_bottles_end">Ecco fatto! Separa ogni colore, un travaso alla volta. Buon divertimento!</string>
 </resources>
