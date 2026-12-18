@@ -72,4 +72,16 @@
     <string name="tutorial_crossword_down_letter">Ce mot se lit vers le bas. Touchez la lettre entourée.</string>
     <string name="tutorial_crossword_last_letter">Et maintenant la dernière lettre.</string>
     <string name="tutorial_crossword_end">C’est tout ! Quand tous les mots sont justes, la grille est finie. Bonne partie !</string>
+    <string name="tutorial_bottles_goal">Le but : verser les liquides jusqu’à ce que chaque bouteille n’ait qu’une couleur.</string>
+    <string name="tutorial_bottles_top">C’est le liquide du dessus qui se verse. Ici, les deux bleus du haut de cette bouteille partent ensemble.</string>
+    <string name="tutorial_bottles_pick">Touchez une bouteille pour la prendre.</string>
+    <string name="tutorial_bottles_pour">Puis touchez l’endroit où verser. Le bleu va dans la bouteille vide.</string>
+    <string name="tutorial_bottles_your_pick">À vous : prenez cette bouteille.</string>
+    <string name="tutorial_bottles_your_pour">Versez maintenant son bleu sur les autres bleus.</string>
+    <string name="tutorial_bottles_rule">Le liquide ne va que sur la même couleur ou dans une bouteille vide, autant qu’il en tient. Le rouge ne va pas sur le bleu.</string>
+    <string name="tutorial_bottles_hint">Vous hésitez ? Touchez Indice.</string>
+    <string name="tutorial_bottles_hint_from">L’indice entoure une bouteille. Prenez-la.</string>
+    <string name="tutorial_bottles_hint_to">Versez-la maintenant dans la bouteille en pointillés, sur l’autre rouge.</string>
+    <string name="tutorial_bottles_undo">Une erreur ? Annuler reverse le liquide. Une bouteille pleine d’une seule couleur reçoit un bouchon.</string>
+    <string name="tutorial_bottles_end">C’est tout ! Triez chaque couleur, un versement à la fois. Bonne partie !</string>
 </resources>

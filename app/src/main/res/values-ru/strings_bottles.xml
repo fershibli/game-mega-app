@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_bottles">Цветные бутылки</string>
+    <string name="howto_bottles">Разделите цвета, чтобы в каждой бутылке остался только один. Коснитесь бутылки, чтобы взять её, затем той, куда налить: верхняя жидкость льётся на тот же цвет или в пустую бутылку, сколько поместится. Отменить ход переливает обратно; Подсказка показывает хороший ход.</string>
+    <string name="bottles_moves">Ходы: %1$d</string>
+    <string name="bottles_goal">Переливайте, пока в каждой бутылке не останется один цвет.</string>
+    <string name="bottles_pick">Теперь коснитесь бутылки, куда налить.</string>
+    <string name="bottles_cannot">Эта бутылка не примет этот цвет: только тот же цвет или пустая бутылка.</string>
+    <string name="bottles_hint_move">Перелейте из обведённой бутылки в пунктирную.</string>
+    <string name="bottles_stuck">Отсюда выхода нет. Нажмите Отменить ход или Сначала.</string>
+    <string name="bottles_done">Все цвета разделены!</string>
+    <string name="bottles_restart">Сначала</string>
+    <string name="bottles_board">Полка с бутылками: %1$d</string>
+    <string name="bottles_done_moves">Разделено, ходов: %1$d.</string>
+    <string name="bottles_hints_used">Использовано подсказок: %1$d.</string>
+</resources>

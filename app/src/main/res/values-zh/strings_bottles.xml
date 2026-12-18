@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_bottles">彩色瓶子</string>
+    <string name="howto_bottles">把颜色分开，让每个瓶子只装一种颜色。点一个瓶子把它拿起，再点要倒进去的瓶子：上层的液体只能倒在相同颜色上或倒进空瓶，能装多少倒多少。“撤销”会倒回去；“提示”会给出一步好棋。</string>
+    <string name="bottles_moves">步数：%1$d</string>
+    <string name="bottles_goal">一直倒，直到每个瓶子只有一种颜色。</string>
+    <string name="bottles_pick">现在点要倒进去的瓶子。</string>
+    <string name="bottles_cannot">这个瓶子不能装这种颜色：只能倒在相同颜色上或倒进空瓶。</string>
+    <string name="bottles_hint_move">从圈出的瓶子倒进虚线框的瓶子。</string>
+    <string name="bottles_stuck">从这里走不通了。请用“撤销”或“重新开始”。</string>
+    <string name="bottles_done">所有颜色都分好了！</string>
+    <string name="bottles_restart">重新开始</string>
+    <string name="bottles_board">放瓶子的架子：%1$d</string>
+    <string name="bottles_done_moves">完成所用步数：%1$d。</string>
+    <string name="bottles_hints_used">使用提示：%1$d。</string>
+</resources>

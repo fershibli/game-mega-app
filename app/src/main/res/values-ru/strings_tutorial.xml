@@ -72,4 +72,16 @@
     <string name="tutorial_crossword_down_letter">Это слово идёт вниз. Коснитесь буквы в кружке.</string>
     <string name="tutorial_crossword_last_letter">И теперь последняя буква.</string>
     <string name="tutorial_crossword_end">Вот и всё! Когда все слова верны, кроссворд решён. Удачной игры!</string>
+    <string name="tutorial_bottles_goal">Цель: переливать жидкости, пока в каждой бутылке не останется один цвет.</string>
+    <string name="tutorial_bottles_top">Переливается верхняя жидкость. Здесь две синие порции сверху этой бутылки льются вместе.</string>
+    <string name="tutorial_bottles_pick">Коснитесь бутылки, чтобы взять её.</string>
+    <string name="tutorial_bottles_pour">Затем коснитесь той, куда налить. Синяя уходит в пустую бутылку.</string>
+    <string name="tutorial_bottles_your_pick">Ваша очередь: возьмите эту бутылку.</string>
+    <string name="tutorial_bottles_your_pour">Теперь налейте её синюю на другие синие.</string>
+    <string name="tutorial_bottles_rule">Жидкость льётся только на тот же цвет или в пустую бутылку, сколько поместится. Красная не льётся на синюю.</string>
+    <string name="tutorial_bottles_hint">Не знаете, что делать? Нажмите Подсказка.</string>
+    <string name="tutorial_bottles_hint_from">Подсказка обводит бутылку. Возьмите её.</string>
+    <string name="tutorial_bottles_hint_to">Теперь налейте в пунктирную бутылку, на другую красную.</string>
+    <string name="tutorial_bottles_undo">Налили по ошибке? Отменить ход переливает обратно. Бутылка, полная одного цвета, получает пробку.</string>
+    <string name="tutorial_bottles_end">Вот и всё! Разделите все цвета, по одному переливанию. Приятной игры!</string>
 </resources>

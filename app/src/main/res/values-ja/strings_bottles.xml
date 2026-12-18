@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_bottles">色のびん</string>
+    <string name="howto_bottles">どのびんも一色だけになるように色を分けましょう。びんをタッチして持ち上げ、注ぐ先のびんをタッチします。上の液体は同じ色の上か空のびんに、入るだけ注がれます。「一手戻す」で注ぎ戻し、「ヒント」でよい一手を示します。</string>
+    <string name="bottles_moves">手数: %1$d</string>
+    <string name="bottles_goal">どのびんも一色になるまで注ぎましょう。</string>
+    <string name="bottles_pick">注ぐ先のびんをタッチしてください。</string>
+    <string name="bottles_cannot">そのびんにはこの色を注げません。同じ色か空のびんだけです。</string>
+    <string name="bottles_hint_move">丸で囲んだびんから点線のびんへ注ぎましょう。</string>
+    <string name="bottles_stuck">ここからは解けません。「一手戻す」か「最初から」を使ってください。</string>
+    <string name="bottles_done">すべての色が分かれました！</string>
+    <string name="bottles_restart">最初から</string>
+    <string name="bottles_board">びんの棚: %1$d</string>
+    <string name="bottles_done_moves">完成までの手数: %1$d。</string>
+    <string name="bottles_hints_used">使ったヒント: %1$d。</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_bottles">Color bottles</string>
+    <string name="howto_bottles">Sort the colors so that each bottle holds just one. Tap a bottle to pick it up, then tap where to pour: the liquid on top goes onto the same color or into an empty bottle, as much as fits. Undo pours back; Hint shows a good pour.</string>
+    <string name="bottles_moves">Moves: %1$d</string>
+    <string name="bottles_goal">Pour until each bottle holds a single color.</string>
+    <string name="bottles_pick">Now tap the bottle to pour into.</string>
+    <string name="bottles_cannot">That bottle cannot take this color: only the same color or an empty bottle.</string>
+    <string name="bottles_hint_move">Pour from the ringed bottle into the dashed one.</string>
+    <string name="bottles_stuck">No way out from here. Use Undo or Restart.</string>
+    <string name="bottles_done">Every color is sorted!</string>
+    <string name="bottles_restart">Restart</string>
+    <string name="bottles_board">Shelf with bottles: %1$d</string>
+    <string name="bottles_done_moves">Sorted with moves: %1$d.</string>
+    <string name="bottles_hints_used">Hints used: %1$d.</string>
+</resources>

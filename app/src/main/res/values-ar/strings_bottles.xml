@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_bottles">زجاجات الألوان</string>
+    <string name="howto_bottles">افصل الألوان حتى تحمل كل زجاجة لونًا واحدًا فقط. المس زجاجة لترفعها، ثم المس الزجاجة التي تصب فيها: يُصب السائل العلوي فوق اللون نفسه أو في زجاجة فارغة، بقدر ما تتسع. «تراجع» يعيد الصب؛ «تلميح» يعرض صبة جيدة.</string>
+    <string name="bottles_moves">الحركات: %1$d</string>
+    <string name="bottles_goal">صب حتى تحمل كل زجاجة لونًا واحدًا.</string>
+    <string name="bottles_pick">المس الآن الزجاجة التي تصب فيها.</string>
+    <string name="bottles_cannot">هذه الزجاجة لا تقبل هذا اللون: فقط اللون نفسه أو زجاجة فارغة.</string>
+    <string name="bottles_hint_move">صب من الزجاجة المحاطة بدائرة في الزجاجة المحاطة بخط متقطع.</string>
+    <string name="bottles_stuck">لا مخرج من هنا. استخدم «تراجع» أو «من البداية».</string>
+    <string name="bottles_done">تم فصل كل الألوان!</string>
+    <string name="bottles_restart">من البداية</string>
+    <string name="bottles_board">رف عليه زجاجات: %1$d</string>
+    <string name="bottles_done_moves">تم الفصل بعدد حركات: %1$d.</string>
+    <string name="bottles_hints_used">التلميحات المستخدمة: %1$d.</string>
+</resources>

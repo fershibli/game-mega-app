@@ -72,4 +72,16 @@
     <string name="tutorial_crossword_down_letter">Dieses Wort geht nach unten. Tippe auf den Buchstaben mit dem Kreis.</string>
     <string name="tutorial_crossword_last_letter">Und jetzt der letzte Buchstabe.</string>
     <string name="tutorial_crossword_end">Das war’s! Wenn alle Wörter stimmen, ist das Rätsel gelöst. Viel Spaß!</string>
+    <string name="tutorial_bottles_goal">Das Ziel: Gieße die Flüssigkeiten um, bis jede Flasche nur eine Farbe hat.</string>
+    <string name="tutorial_bottles_top">Gegossen wird die obere Flüssigkeit. Hier fließen die beiden blauen oben in dieser Flasche zusammen.</string>
+    <string name="tutorial_bottles_pick">Tippe eine Flasche an, um sie zu nehmen.</string>
+    <string name="tutorial_bottles_pour">Dann tippe an, wohin gegossen wird. Das Blau kommt in die leere Flasche.</string>
+    <string name="tutorial_bottles_your_pick">Du bist dran: Nimm diese Flasche.</string>
+    <string name="tutorial_bottles_your_pour">Gieße jetzt ihr Blau auf das andere Blau.</string>
+    <string name="tutorial_bottles_rule">Flüssigkeit kommt nur auf dieselbe Farbe oder in eine leere Flasche, so viel hineinpasst. Rot kommt nicht auf Blau.</string>
+    <string name="tutorial_bottles_hint">Unsicher? Tippe auf Tipp.</string>
+    <string name="tutorial_bottles_hint_from">Der Tipp umrandet eine Flasche. Nimm sie.</string>
+    <string name="tutorial_bottles_hint_to">Gieße sie jetzt in die gestrichelte Flasche, auf das andere Rot.</string>
+    <string name="tutorial_bottles_undo">Versehen? Rückgängig gießt zurück. Eine Flasche voll mit einer Farbe bekommt einen Korken.</string>
+    <string name="tutorial_bottles_end">Das war’s! Sortiere jede Farbe, Zug um Zug. Viel Spaß!</string>
 </resources>

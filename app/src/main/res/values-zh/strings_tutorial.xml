@@ -72,4 +72,16 @@
     <string name="tutorial_crossword_down_letter">这个词是竖着的。点带圆圈的字。</string>
     <string name="tutorial_crossword_last_letter">现在是最后一个字。</string>
     <string name="tutorial_crossword_end">就是这样！所有词语都写对，填字就完成了。祝你玩得开心！</string>
+    <string name="tutorial_bottles_goal">目标：倒来倒去，直到每个瓶子只有一种颜色。</string>
+    <string name="tutorial_bottles_top">倒出去的是上层的液体。这里，这个瓶子顶上的两层蓝色会一起倒出。</string>
+    <string name="tutorial_bottles_pick">点一个瓶子把它拿起来。</string>
+    <string name="tutorial_bottles_pour">再点要倒进去的地方。蓝色倒进了空瓶。</string>
+    <string name="tutorial_bottles_your_pick">轮到你了：拿起这个瓶子。</string>
+    <string name="tutorial_bottles_your_pour">现在把它的蓝色倒在其他蓝色上。</string>
+    <string name="tutorial_bottles_rule">液体只能倒在相同颜色上或倒进空瓶，能装多少倒多少。红色不能倒在蓝色上。</string>
+    <string name="tutorial_bottles_hint">不知道怎么走？点“提示”。</string>
+    <string name="tutorial_bottles_hint_from">提示会圈出一个瓶子。把它拿起来。</string>
+    <string name="tutorial_bottles_hint_to">现在把它倒进虚线框的瓶子，倒在另一层红色上。</string>
+    <string name="tutorial_bottles_undo">倒错了？“撤销”会倒回去。装满一种颜色的瓶子会盖上瓶塞。</string>
+    <string name="tutorial_bottles_end">就是这样！一次倒一下，把所有颜色分开。祝你玩得开心！</string>
 </resources>
