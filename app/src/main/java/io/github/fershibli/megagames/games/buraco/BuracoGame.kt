@@ -2,6 +2,9 @@ package io.github.fershibli.megagames.games.buraco
 
 import io.github.fershibli.megagames.ui.theme.wait
 import io.github.fershibli.megagames.ui.theme.currentPace
+import io.github.fershibli.megagames.ui.theme.currentMotion
+import io.github.fershibli.megagames.ui.theme.spec
+import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,7 +20,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -51,6 +53,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -275,95 +279,102 @@ private fun BuracoScreen(state: MutableState<BuracoState>, host: GameHost) {
             val meldCard = (30 * scale).dp
             val handCard = (48 * scale).dp
             val me = viewer.coerceAtLeast(0)
-            Column(
-                Modifier
-                    .fillMaxSize()
-                    .background(Brush.verticalGradient(listOf(p.felt, p.feltDark)))
-                    .verticalScroll(rememberScrollState())
-                    .padding(10.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                if (together || many) SideScores(s, mySide, ::sideName)
-                val morto = " · " + stringResource(R.string.buraco_morto_taken)
-                if (many) {
-                    // The others, where they sit, from the left round to the right (with four: left,
-                    // across and right). Left and right are the physical sides, so this row is never
-                    // mirrored; with five others it wraps.
-                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                        FlowRow(
-                            Modifier.fillMaxWidth().testTag("buraco-seats"),
-                            horizontalArrangement = Arrangement.SpaceEvenly, verticalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            for (k in s.players - 1 downTo 1) {
-                                val seat = (me + k) % s.players
-                                SeatChip(seat, names[seat], s.hands[seat].size, active = !s.finished && s.turn == seat)
+            Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(p.felt, p.feltDark)))) {
+                // The running score of every side, fixed above the table so it stays in view while the
+                // table scrolls. A lesson leaves it out: its card takes that room, and the hand must stay
+                // on screen to be touched.
+                if (guide == null) SideScores(s, mySide, ::sideName, Modifier.padding(start = 10.dp, top = 10.dp, end = 10.dp))
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState())
+                        .padding(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    val morto = " · " + stringResource(R.string.buraco_morto_taken)
+                    if (many) {
+                        // The others, where they sit, from the left round to the right (with four: left,
+                        // across and right). Left and right are the physical sides, so this row is never
+                        // mirrored; with five others it wraps.
+                        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                            FlowRow(
+                                Modifier.fillMaxWidth().testTag("buraco-seats"),
+                                horizontalArrangement = Arrangement.SpaceEvenly, verticalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                for (k in s.players - 1 downTo 1) {
+                                    val seat = (me + k) % s.players
+                                    SeatChip(seat, names[seat], s.hands[seat].size, active = !s.finished && s.turn == seat)
+                                }
                             }
                         }
                     }
-                }
-                // The other sides' sequences, in playing order after yours.
-                for (k in 1 until s.sides) {
-                    val side = (mySide + k) % s.sides
-                    val label = when {
-                        !many -> names[side] + " · " + pluralStringResource(R.plurals.buraco_cards, s.hands[side].size, s.hands[side].size)
-                        s.sides == 2 -> stringResource(R.string.buraco_their_sequences)
-                        else -> sideName(side)
+                    // The other sides' sequences, in playing order after yours.
+                    for (k in 1 until s.sides) {
+                        val side = (mySide + k) % s.sides
+                        val label = when {
+                            !many -> names[side] + " · " + pluralStringResource(R.plurals.buraco_cards, s.hands[side].size, s.hands[side].size)
+                            s.sides == 2 -> stringResource(R.string.buraco_their_sequences)
+                            else -> sideName(side)
+                        }
+                        SectionLabel(label + if (s.tookMorto[side]) morto else "")
+                        MeldArea(s.melds[side], meldCard, french, onClick = null)
                     }
-                    SectionLabel(label + if (s.tookMorto[side]) morto else "")
-                    MeldArea(s.melds[side], meldCard, french, onClick = null)
-                }
 
-                // Deck, discard pile and mortos
-                Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    PileView(stringResource(R.string.buraco_deck) + " (${s.stock.size})", (60 * scale).dp, enabled = myTurn && !s.drawn && guide.lets("draw"), place = "draw", onClick = {
-                        draw()
-                        guide?.completed()
-                    }) { size, _ ->
-                        if (s.stock.isNotEmpty()) drawCardBack(Offset.Zero, size, p) else drawCardSlot(Offset.Zero, size, p.cardFace)
-                    }
-                    PileView(stringResource(R.string.buraco_pile) + " (${s.discard.size})", (60 * scale).dp, enabled = myTurn && !s.drawn && s.discard.isNotEmpty() && guide.lets("pile"), place = "pile", onClick = {
-                        takePile()
-                        guide?.completed()
-                    }) { size, measurer ->
-                        if (s.discard.isNotEmpty()) drawCard(s.discard.last(), Offset.Zero, size, p, measurer, french = french) else drawCardSlot(Offset.Zero, size, p.cardFace)
-                    }
-                    PileView(stringResource(R.string.buraco_morto) + " ×${s.mortos.size}", (40 * scale).dp, enabled = false, place = "morto", onClick = {}) { size, _ ->
-                        repeat(s.mortos.size) { k -> drawCardBack(Offset(k * size.width * 0.18f, 0f), Size(size.width * 0.82f, size.height * 0.82f), p) }
-                    }
-                }
-
-                // My side's sequences (shared with the partner)
-                SectionLabel(stringResource(if (s.partners) R.string.buraco_our_sequences else R.string.buraco_your_sequences) + if (s.tookMorto[mySide]) morto else "")
-                MeldArea(
-                    s.melds[mySide], meldCard, french, place = "sequence",
-                    onClick = if (myTurn && s.drawn && selected.isNotEmpty()) { i -> if (guide == null || guide.allows("sequence:$i")) { addTo(i); guide?.completed() } } else null,
-                )
-
-                // My hand (only the backs while the phone is being passed)
-                val hand = s.hands[if (viewer >= 0) viewer else s.turn]
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    if (many || together) SeatMark(me, size = 18.dp)
-                    SectionLabel(stringResource(R.string.buraco_your_hand) + " (${hand.size})")
-                }
-                FlowRow(Modifier.testTag("buraco-hand").tutorialSpot("hand"), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (!showHand) {
-                        repeat(hand.size) { CardBackView(handCard, Modifier.padding(top = 8.dp)) }
-                    } else {
-                        for (card in sortHand(hand)) {
-                            val isSel = card in selected
-                            CardView(card, handCard, isSel, french, Modifier
-                                .padding(top = if (isSel) 0.dp else 8.dp, bottom = if (isSel) 8.dp else 0.dp)
-                                .tutorialSpot("hand:$card")
-                                .clickable(enabled = myTurn && s.drawn, role = Role.Checkbox) {
-                                    if (guide == null || guide.allows("hand:$card")) {
-                                        toggle(card)
-                                        guide?.completed()
-                                    }
-                                })
+                    // Deck, discard pile and mortos
+                    Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                        PileView(stringResource(R.string.buraco_deck) + " (${s.stock.size})", (60 * scale).dp, enabled = myTurn && !s.drawn && guide.lets("draw"), place = "draw", onClick = {
+                            draw()
+                            guide?.completed()
+                        }) { size, _ ->
+                            if (s.stock.isNotEmpty()) drawCardBack(Offset.Zero, size, p) else drawCardSlot(Offset.Zero, size, p.cardFace)
+                        }
+                        PileView(stringResource(R.string.buraco_pile) + " (${s.discard.size})", (60 * scale).dp, enabled = myTurn && !s.drawn && s.discard.isNotEmpty() && guide.lets("pile"), place = "pile", onClick = {
+                            takePile()
+                            guide?.completed()
+                        }) { size, measurer ->
+                            if (s.discard.isNotEmpty()) drawCard(s.discard.last(), Offset.Zero, size, p, measurer, french = french) else drawCardSlot(Offset.Zero, size, p.cardFace)
+                        }
+                        PileView(stringResource(R.string.buraco_morto) + " ×${s.mortos.size}", (40 * scale).dp, enabled = false, place = "morto", onClick = {}) { size, _ ->
+                            repeat(s.mortos.size) { k -> drawCardBack(Offset(k * size.width * 0.18f, 0f), Size(size.width * 0.82f, size.height * 0.82f), p) }
                         }
                     }
+
+                    // My side's sequences (shared with the partner)
+                    SectionLabel(stringResource(if (s.partners) R.string.buraco_our_sequences else R.string.buraco_your_sequences) + if (s.tookMorto[mySide]) morto else "")
+                    MeldArea(
+                        s.melds[mySide], meldCard, french, place = "sequence",
+                        onClick = if (myTurn && s.drawn && selected.isNotEmpty()) { i -> if (guide == null || guide.allows("sequence:$i")) { addTo(i); guide?.completed() } } else null,
+                    )
+
+                    // My hand (only the backs while the phone is being passed)
+                    val hand = s.hands[if (viewer >= 0) viewer else s.turn]
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (many || together) SeatMark(me, size = 18.dp)
+                        // While the hand is shown, what its cards would take off at the end.
+                        val handPoints = if (showHand) " · " + stringResource(R.string.buraco_meld_points, -Buraco.handPoints(s, me)) else ""
+                        SectionLabel(stringResource(R.string.buraco_your_hand) + " (${hand.size})" + handPoints)
+                    }
+                    FlowRow(Modifier.testTag("buraco-hand").tutorialSpot("hand"), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (!showHand) {
+                            repeat(hand.size) { CardBackView(handCard, Modifier.padding(top = 8.dp)) }
+                        } else {
+                            for (card in sortHand(hand)) {
+                                val isSel = card in selected
+                                CardView(card, handCard, isSel, french, Modifier
+                                    .padding(top = if (isSel) 0.dp else 8.dp, bottom = if (isSel) 8.dp else 0.dp)
+                                    .tutorialSpot("hand:$card")
+                                    .clickable(enabled = myTurn && s.drawn, role = Role.Checkbox) {
+                                        if (guide == null || guide.allows("hand:$card")) {
+                                            toggle(card)
+                                            guide?.completed()
+                                        }
+                                    })
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(20.dp))
                 }
-                Spacer(Modifier.height(20.dp))
             }
         }
         HandoffOverlay(handoff) {
@@ -387,28 +398,48 @@ private fun seatNames(players: Int, partners: Boolean, together: Boolean): List<
     )
 }
 
-/** The points each side already has on the table, and whether it picked up its morto. */
+/**
+ * The running score of each side, and whether it picked up its morto (or still loses 100 for it).
+ * Each score counts up or down to its new value as points are added. With more than two sides (up
+ * to four, or three pairs at a full table of six) every side gets an equal column, its symbols above
+ * its name, so the whole table fits across the screen.
+ */
 @Composable
-private fun SideScores(s: BuracoState, mySide: Int, sideName: (Int) -> String) {
+private fun SideScores(s: BuracoState, mySide: Int, sideName: (Int) -> String, modifier: Modifier = Modifier) {
     val p = LocalPalette.current
+    val motion = currentMotion
     val shape = RoundedCornerShape(14.dp)
+    val compact = s.sides > 2
     Row(
-        Modifier.fillMaxWidth().clip(shape).background(p.surface).padding(horizontal = 12.dp, vertical = 6.dp).testTag("buraco-scores"),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
+        modifier.fillMaxWidth().clip(shape).background(p.surface).padding(horizontal = if (compact) 6.dp else 12.dp, vertical = 6.dp).testTag("buraco-scores"),
+        horizontalArrangement = if (compact) Arrangement.spacedBy(4.dp) else Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.Top,
     ) {
         for (side in List(s.sides) { (mySide + it) % s.sides }) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    // The symbols of the seats on this side.
-                    for (seat in s.seatsOf(side)) SeatMark(seat, size = 16.dp)
-                    Text(sideName(side), color = p.text, style = MaterialTheme.typography.titleSmall)
+            val points by animateIntAsState(Buraco.currentPoints(s, side), motion.spec(700), label = "buraco-score")
+            Column(if (compact) Modifier.weight(1f) else Modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+                if (compact) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) { for (seat in s.seatsOf(side)) SeatMark(seat, size = 14.dp) }
+                    Text(
+                        sideName(side), color = p.text, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center,
+                        maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    )
+                } else {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        // The symbols of the seats on this side.
+                        for (seat in s.seatsOf(side)) SeatMark(seat, size = 16.dp)
+                        Text(sideName(side), color = p.text, style = MaterialTheme.typography.titleSmall)
+                    }
                 }
                 Text(
-                    "${Buraco.tablePoints(s, side)}", color = if (side == mySide) p.primary else p.danger,
-                    style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
+                    "$points", Modifier.testTag("buraco-score-$side"), color = if (side == mySide) p.primary else p.danger,
+                    style = if (compact) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
                 )
-                if (s.tookMorto[side]) Text(stringResource(R.string.buraco_morto_taken), color = p.textMuted, style = MaterialTheme.typography.bodySmall)
+                Text(
+                    if (s.tookMorto[side]) stringResource(R.string.buraco_morto_taken) else stringResource(R.string.buraco_no_morto, -Buraco.MORTO_PENALTY),
+                    color = p.textMuted, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center,
+                    maxLines = if (compact) 2 else 1, overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
@@ -500,12 +531,12 @@ private fun MeldArea(melds: List<List<Card>>, cardWidth: Dp, french: Boolean, on
                         }
                     }
                 }
-                if (canasta) {
-                    Text(
-                        stringResource(if (clean) R.string.buraco_clean else R.string.buraco_dirty),
-                        color = border, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold,
-                    )
-                } else Spacer(Modifier.width(1.dp))
+                // What the sequence is worth: "Clean canasta • 245 pt", or just "15 pt".
+                val points = stringResource(R.string.buraco_meld_points, Buraco.meldPoints(meld))
+                Text(
+                    if (canasta) stringResource(if (clean) R.string.buraco_clean else R.string.buraco_dirty) + " • " + points else points,
+                    color = if (canasta) border else Color.White, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold,
+                )
             }
         }
     }

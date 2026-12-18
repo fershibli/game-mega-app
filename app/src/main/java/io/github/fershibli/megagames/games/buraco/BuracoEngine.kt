@@ -265,18 +265,37 @@ object Buraco {
     fun score(s: BuracoState, side: Int): Score {
         val melded = s.melds[side].sumOf { m -> m.sumOf { BuracoRules.points(it) } }
         val bonus = tableBonus(s, side)
-        val inHand = s.hands.filterIndexed { seat, _ -> s.side(seat) == side }.sumOf { h -> h.sumOf { BuracoRules.points(it) } }
+        val inHand = s.seatsOf(side).sumOf { handPoints(s, it) }
         val wentOut = if (s.wentOut >= 0 && s.side(s.wentOut) == side) 100 else 0
-        return Score(melded, bonus, inHand, wentOut, if (s.tookMorto[side]) 0 else 100)
+        return Score(melded, bonus, inHand, wentOut, if (s.tookMorto[side]) 0 else MORTO_PENALTY)
     }
 
     private fun tableBonus(s: BuracoState, side: Int) =
-        s.melds[side].filter { BuracoRules.isCanasta(it) }.sumOf { m ->
-            val points: Int = if (BuracoRules.isClean(m)) 200 else 100
-            points
-        }
+        s.melds[side].sumOf { canastaBonus(it) }
+
+    private fun canastaBonus(meld: List<Card>) = when {
+        !BuracoRules.isCanasta(meld) -> 0
+        BuracoRules.isClean(meld) -> 200
+        else -> 100
+    }
+
+    /** Points of one sequence on the table: its cards, plus 200 for a clean canasta or 100 for a dirty one. */
+    fun meldPoints(meld: List<Card>): Int = meld.sumOf { BuracoRules.points(it) } + canastaBonus(meld)
 
     /** Points [side] already has on the table (its cards and canastas), shown during the game. */
-    fun tablePoints(s: BuracoState, side: Int): Int =
-        s.melds[side].sumOf { m -> m.sumOf { BuracoRules.points(it) } } + tableBonus(s, side)
+    fun tablePoints(s: BuracoState, side: Int): Int = s.melds[side].sumOf { meldPoints(it) }
+
+    /** Points of the cards in [seat]'s hand, which count against its side at the end. */
+    fun handPoints(s: BuracoState, seat: Int): Int = s.hands[seat].sumOf { BuracoRules.points(it) }
+
+    /**
+     * The running score of [side], shown during the game: its table points, less 100 while it has not
+     * picked up its morto. The cards in hand are left out because the other players cannot see them;
+     * once the game is over it is the final [score].
+     */
+    fun currentPoints(s: BuracoState, side: Int): Int =
+        if (s.finished) score(s, side).total else tablePoints(s, side) - if (s.tookMorto[side]) 0 else MORTO_PENALTY
+
+    /** What a side loses at the end when it never picked up its morto. */
+    const val MORTO_PENALTY = 100
 }

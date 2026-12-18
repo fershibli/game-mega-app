@@ -20,4 +20,6 @@
     <string name="buraco_went_out_seat">أنهى %1$s أوراقه (+100).</string>
     <string name="buraco_winner">الفائز: %1$s</string>
     <string name="buraco_tie">تعادل.</string>
+    <string name="buraco_meld_points">%1$d نقطة</string>
+    <string name="buraco_no_morto">لم يأخذ الاحتياط: %1$d</string>
 </resources>

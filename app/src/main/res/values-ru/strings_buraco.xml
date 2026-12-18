@@ -20,4 +20,6 @@
     <string name="buraco_went_out_seat">Вышел: %1$s (+100).</string>
     <string name="buraco_winner">Победитель: %1$s</string>
     <string name="buraco_tie">Ничья.</string>
+    <string name="buraco_meld_points">%1$d очк.</string>
+    <string name="buraco_no_morto">Прикуп не взят: %1$d</string>
 </resources>

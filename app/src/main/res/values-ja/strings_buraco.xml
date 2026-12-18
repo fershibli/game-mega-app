@@ -20,4 +20,6 @@
     <string name="buraco_went_out_seat">%1$sが上がりました（+100）。</string>
     <string name="buraco_winner">勝者：%1$s</string>
     <string name="buraco_tie">引き分けです。</string>
+    <string name="buraco_meld_points">%1$d点</string>
+    <string name="buraco_no_morto">予備の手札なし：%1$d</string>
 </resources>

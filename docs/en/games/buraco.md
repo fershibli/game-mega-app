@@ -32,11 +32,13 @@ Buraco is the Brazilian rummy of sequences and canastas, played with two decks. 
 | Cards left in hand | minus their value |
 | Never picked up the morto | −100 |
 
+**During the game** the bar at the top shows the score of each side so far: its cards and canastas on the table, minus 100 while it has not picked up its morto ("No morto yet: -100"). Each sequence on the table shows what it is worth ("Clean canasta • 245 pt", or just "15 pt"), and your hand shows what its cards would take off at the end ("Your hand (11) · -85 pt"). The cards in the hands are left out of the bar, because nobody sees the others' cards. The bar stays in place while the table scrolls, and each score counts up or down as the points change. At a full table (up to four sides, or six players in pairs or trios) every side fits in it. The lesson does not show the bar.
+
 ## Four players in pairs
 - **Seats:** you at the bottom, your **partner** across, the opponents on your **left** and **right**. Each seat has its own color and symbol (● you, ▲ right, ■ partner, ◆ left); the player whose turn it is gets a bright frame, and every seat shows how many cards it holds.
 - **Order of play:** counterclockwise, as is the custom in Brazil: after you, the player on your **right**, then your partner, then the player on your left.
 - **One table per side:** you and your partner lay down and add to the **same sequences** ("Our sequences"); the opponents share theirs. Each side picks up **one morto**: whoever of the two empties a hand first takes it.
-- **Scores per side:** the bar at the top shows the points each side already has on the table (cards and canastas). At the end, each side scores its sequences and canastas, +100 if one of the two went out, minus the cards left in **both** hands, and −100 if it never took its morto.
+- **Scores per side:** the bar at the top shows the score of each side so far (see Scoring). At the end, each side scores its sequences and canastas, +100 if one of the two went out, minus the cards left in **both** hands, and −100 if it never took its morto.
 - **Your computer partner** adds to your shared sequences, keeps clean canastas clean on Hard, and avoids throwing away cards the next opponent could use.
 
 ## Three, four or six at the table
