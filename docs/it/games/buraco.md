@@ -32,7 +32,7 @@ Il buraco è il ramino brasiliano di scale e canaste, con due mazzi. In Mili Gam
 | Carte rimaste in mano | meno il loro valore |
 | Morto mai preso | −100 |
 
-**Durante la partita** la barra in alto mostra il punteggio di ogni lato fin qui: le sue carte e canaste sul tavolo, meno 100 finché non ha preso il morto ("Pozzetto non preso: -100"). Ogni scala sul tavolo mostra quanto vale ("Canasta pulita • 245 pt", o solo "15 pt"), e la tua mano mostra quanto toglierebbero le sue carte alla fine ("La tua mano (11) · -85 pt"). Le carte in mano restano fuori dalla barra, perché nessuno vede le carte degli altri. La lezione non mostra la barra.
+**Durante la partita** la barra in alto mostra il punteggio di ogni lato fin qui: le sue carte e canaste sul tavolo, meno 100 finché non ha preso il morto ("Pozzetto non preso: -100"). Ogni scala sul tavolo mostra quanto vale ("Canasta pulita • 245 pt", o solo "15 pt"), e la tua mano mostra quanto toglierebbero le sue carte alla fine ("La tua mano (11) · -85 pt"). Le carte in mano restano fuori dalla barra, perché nessuno vede le carte degli altri. La barra resta ferma mentre il tavolo scorre, e ogni punteggio sale o scende man mano che i punti cambiano. Con il tavolo pieno (fino a quattro lati, o sei giocatori in coppie o terne) ci stanno tutti i lati. La lezione non mostra la barra.
 
 ## In quattro a coppie
 - **Posti:** tu in basso, il tuo **compagno** di fronte, gli avversari alla tua **sinistra** e **destra**. Ogni posto ha il suo colore e simbolo (● tu, ▲ destra, ■ compagno, ◆ sinistra); chi gioca ha una cornice luminosa e ogni posto mostra quante carte ha.

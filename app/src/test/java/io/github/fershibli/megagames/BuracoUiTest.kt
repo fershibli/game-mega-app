@@ -14,6 +14,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onChildren
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -203,6 +204,39 @@ class BuracoUiTest {
         rule.onNodeWithText("Your hand (11) · -$inHand pt").assertExists()
     }
 
+    @Test
+    fun theScoresStayInViewWhileTheTableScrolls() {
+        rule.setContent { MegaGamesTheme(english) { GameContent(GameId.BURACO, tableHost(6, 3)) } }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("buraco-scores").fetchSemanticsNodes().isNotEmpty() }
+        rule.waitForIdle()
+        // Down to the last card of the hand, at the bottom of the table: the score bar does not move.
+        val top = rule.onNodeWithTag("buraco-scores").fetchSemanticsNode().boundsInRoot.top
+        rule.onNodeWithTag("buraco-hand").onChildren().onLast().performScrollTo()
+        rule.waitForIdle()
+        rule.onNodeWithTag("buraco-scores").assertIsDisplayed()
+        assertEquals(top, rule.onNodeWithTag("buraco-scores").fetchSemanticsNode().boundsInRoot.top)
+    }
+
+    @Test fun sixInThreePairsShowEveryScore() = showsEveryScore(6, 3)
+
+    @Test fun sixInTwoTriosShowEveryScore() = showsEveryScore(6, 2)
+
+    @Test fun fourEachAloneShowEveryScore() = showsEveryScore(4, 4)
+
+    /** At the table of [players] in [sides], every side's running score fits on the screen at once. */
+    private fun showsEveryScore(players: Int, sides: Int) {
+        val state = fourState(players, sides)
+        rule.setContent { MegaGamesTheme(english) { GameContent(GameId.BURACO, tableHost(players, sides)) } }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("buraco-scores").fetchSemanticsNodes().isNotEmpty() }
+        rule.waitForIdle()
+        val width = rule.onNodeWithTag("buraco-scores").fetchSemanticsNode().boundsInRoot.width
+        for (side in 0 until sides) {
+            rule.onNodeWithTag("buraco-score-$side").assertIsDisplayed().assertTextEquals("${Buraco.currentPoints(state, side)}")
+            val bounds = rule.onNodeWithTag("buraco-score-$side").fetchSemanticsNode().boundsInRoot
+            assertTrue(bounds.left >= 0f && bounds.right <= width + 40f)
+        }
+    }
+
     companion object {
         /**
          * Two players a few turns in, your turn: a clean canasta (245) and a short sequence (15) on your
@@ -246,6 +280,12 @@ class BuracoUiTest {
         /** Six in two trios, a few rounds in, in Portuguese for the screenshots. */
         fun trioHost() = GameHost(
             GameId.BURACO, Difficulty.MEDIUM, AppJson.encodeToJsonElement(BuracoState.serializer(), fourState(6, 2)), null, null, PlaySetup(seats = 6, teams = 2),
+        ) {}
+
+        /** [players] at the table in [sides], a few rounds in: a full table has six. */
+        fun tableHost(players: Int, sides: Int) = GameHost(
+            GameId.BURACO, Difficulty.MEDIUM, AppJson.encodeToJsonElement(BuracoState.serializer(), fourState(players, sides)), null, null,
+            PlaySetup(seats = players, teams = sides),
         ) {}
 
         /** Four people taking turns, at the very start: the cover asks to pass the phone to player 1. */

@@ -32,7 +32,7 @@ Buraco ist das brasilianische Rommé mit Folgen und Canastas, gespielt mit zwei 
 | Karten auf der Hand | minus ihr Wert |
 | Morto nie genommen | −100 |
 
-**Während des Spiels** zeigt die Leiste oben den bisherigen Stand jeder Seite: ihre ausgelegten Karten und Canastas, minus 100, solange sie ihren Morto nicht genommen hat („Reservestapel fehlt: -100“). Jede ausgelegte Folge zeigt, was sie wert ist („Reine Canasta • 245 P.“ oder nur „15 P.“), und deine Hand zeigt, was ihre Karten am Ende abziehen würden („Deine Hand (11) · -85 P.“). Die Karten auf der Hand zählen in der Leiste nicht mit, weil niemand die Karten der anderen sieht. Die Lektion zeigt die Leiste nicht.
+**Während des Spiels** zeigt die Leiste oben den bisherigen Stand jeder Seite: ihre ausgelegten Karten und Canastas, minus 100, solange sie ihren Morto nicht genommen hat („Reservestapel fehlt: -100“). Jede ausgelegte Folge zeigt, was sie wert ist („Reine Canasta • 245 P.“ oder nur „15 P.“), und deine Hand zeigt, was ihre Karten am Ende abziehen würden („Deine Hand (11) · -85 P.“). Die Karten auf der Hand zählen in der Leiste nicht mit, weil niemand die Karten der anderen sieht. Die Leiste bleibt stehen, während der Tisch scrollt, und jeder Stand zählt mit, wenn sich die Punkte ändern. Am vollen Tisch (bis zu vier Seiten oder sechs Spieler in Paaren oder Dreierteams) passen alle Seiten hinein. Die Lektion zeigt die Leiste nicht.
 
 ## Zu viert in Paaren
 - **Plätze:** du unten, dein **Partner** gegenüber, die Gegner **links** und **rechts**. Jeder Platz hat Farbe und Symbol (● du, ▲ rechts, ■ Partner, ◆ links); wer am Zug ist, bekommt einen hellen Rahmen, und jeder Platz zeigt seine Kartenzahl.

@@ -1400,4 +1400,10 @@ class ScreenshotTest {
     @Test fun buracoScoresPt() = shot("game_buraco_scores_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
         GameContent(GameId.BURACO, BuracoUiTest.scoringHost())
     }
+    @Test fun buracoFullTablePt() = BuracoUiTest.tableHost(6, 3).let { host ->
+        shot("game_buraco_full_table_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) { GameContent(GameId.BURACO, host) }
+    }
+    @Test fun buracoFourAlonePt() = BuracoUiTest.tableHost(4, 4).let { host ->
+        shot("game_buraco_four_alone_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) { GameContent(GameId.BURACO, host) }
+    }
 }

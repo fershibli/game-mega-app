@@ -32,7 +32,7 @@ Le buraco est le rami brésilien des suites et des canastas, avec deux jeux de c
 | Cartes restées en main | moins leur valeur |
 | Morto jamais ramassé | −100 |
 
-**Pendant la partie** la barre du haut montre le score de chaque camp jusqu’ici : ses cartes et canastas posées, moins 100 tant qu’il n’a pas ramassé son morto (« Pas encore le mort : -100 »). Chaque suite posée montre ce qu’elle vaut (« Canasta propre • 245 pt », ou seulement « 15 pt »), et votre main montre ce que ses cartes retireraient à la fin (« Votre main (11) · -85 pt »). Les cartes en main ne comptent pas dans la barre, car personne ne voit celles des autres. La leçon ne montre pas la barre.
+**Pendant la partie** la barre du haut montre le score de chaque camp jusqu’ici : ses cartes et canastas posées, moins 100 tant qu’il n’a pas ramassé son morto (« Pas encore le mort : -100 »). Chaque suite posée montre ce qu’elle vaut (« Canasta propre • 245 pt », ou seulement « 15 pt »), et votre main montre ce que ses cartes retireraient à la fin (« Votre main (11) · -85 pt »). Les cartes en main ne comptent pas dans la barre, car personne ne voit celles des autres. La barre reste en place quand la table défile, et chaque score monte ou descend au fil des points. À une table complète (jusqu’à quatre camps, ou six joueurs en paires ou en trios) tous les camps y tiennent. La leçon ne montre pas la barre.
 
 ## À quatre, en équipes
 - **Places :** vous en bas, votre **partenaire** en face, les adversaires à votre **gauche** et à votre **droite**. Chaque place a sa couleur et son symbole (● vous, ▲ droite, ■ partenaire, ◆ gauche) ; celui qui joue a un cadre lumineux, et chaque place montre combien de cartes elle tient.

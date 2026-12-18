@@ -32,7 +32,7 @@ El buraco es el rummy brasileño de escaleras y canastas, con dos barajas. En Mi
 | Cartas que quedan en la mano | menos su valor |
 | No recogió el morto | −100 |
 
-**Durante la partida** la barra de arriba muestra la puntuación de cada lado hasta ahora: sus cartas y canastas en la mesa, menos 100 mientras no haya recogido su morto ("Aún sin muerto: -100"). Cada escalera en la mesa muestra cuánto vale ("Canasta limpia • 245 pt", o solo "15 pt"), y tu mano muestra lo que sus cartas restarían al final ("Tu mano (11) · -85 pt"). Las cartas de las manos no entran en la barra, porque nadie ve las cartas de los demás. La lección no muestra la barra.
+**Durante la partida** la barra de arriba muestra la puntuación de cada lado hasta ahora: sus cartas y canastas en la mesa, menos 100 mientras no haya recogido su morto ("Aún sin muerto: -100"). Cada escalera en la mesa muestra cuánto vale ("Canasta limpia • 245 pt", o solo "15 pt"), y tu mano muestra lo que sus cartas restarían al final ("Tu mano (11) · -85 pt"). Las cartas de las manos no entran en la barra, porque nadie ve las cartas de los demás. La barra se queda fija mientras la mesa se desplaza, y cada puntuación sube o baja a medida que cambian los puntos. Con la mesa llena (hasta cuatro lados, o seis jugadores en parejas o tríos) caben todos los lados. La lección no muestra la barra.
 
 ## Cuatro jugadores por parejas
 - **Asientos:** tú abajo, tu **compañero** enfrente, los rivales a tu **izquierda** y **derecha**. Cada asiento tiene su color y su símbolo (● tú, ▲ derecha, ■ compañero, ◆ izquierda); quien juega lleva un marco brillante y cada asiento muestra cuántas cartas tiene.

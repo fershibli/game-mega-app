@@ -32,7 +32,7 @@ O buraco é o jogo de sequências e canastras com dois baralhos, querido em todo
 | Cartas que sobraram na mão | menos o valor delas |
 | Não pegou o morto | −100 |
 
-**Durante a partida** a barra no alto mostra a pontuação de cada lado até agora: as cartas e canastras na mesa, menos 100 enquanto não pegou o morto ("Ainda sem morto: -100"). Cada jogo na mesa mostra quanto vale ("Canastra limpa • 245 pt", ou só "15 pt"), e a sua mão mostra quanto as cartas dela tirariam no fim ("Sua mão (11) · -85 pt"). As cartas nas mãos ficam fora da barra, porque ninguém vê as cartas dos outros. A lição não mostra a barra.
+**Durante a partida** a barra no alto mostra a pontuação de cada lado até agora: as cartas e canastras na mesa, menos 100 enquanto não pegou o morto ("Ainda sem morto: -100"). Cada jogo na mesa mostra quanto vale ("Canastra limpa • 245 pt", ou só "15 pt"), e a sua mão mostra quanto as cartas dela tirariam no fim ("Sua mão (11) · -85 pt"). As cartas nas mãos ficam fora da barra, porque ninguém vê as cartas dos outros. A barra fica parada enquanto a mesa rola, e cada placar vai contando conforme os pontos mudam. Com a mesa cheia (até quatro lados, ou seis jogadores em duplas ou trios) todos os lados cabem nela. A lição não mostra a barra.
 
 ## Quatro jogadores em duplas
 - **Lugares:** você embaixo, o seu **parceiro** à frente, os adversários à sua **esquerda** e **direita**. Cada lugar tem sua cor e seu símbolo (● você, ▲ direita, ■ parceiro, ◆ esquerda); quem está jogando ganha uma moldura clara, e cada lugar mostra quantas cartas tem na mão.
