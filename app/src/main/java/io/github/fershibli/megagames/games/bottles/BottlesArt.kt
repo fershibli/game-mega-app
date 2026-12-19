@@ -933,8 +933,8 @@ class BottlesPainter {
                     // A slosh leans the liquid about the middle of its surface, where the bottle's
                     // middle line crosses it, so the liquid keeps its volume.
                     var liquid = 0f
-                    for (k in 0 until layers) liquid += amounts[k] * dose
-                    val brim = if (layers > 0) surface(liquid, dir, tilt) else 0f
+                    if (wave != 0f) for (k in 0 until layers) liquid += amounts[k] * dose
+                    val brim = if (wave != 0f && layers > 0) surface(liquid, dir, tilt) else 0f
                     val lean = degrees * PI.toFloat() / 180f
                     val pivotX = if (abs(cos(lean)) > 0.25f) (brim * tan(lean)).coerceIn(-v.inner, v.inner) else 0f
                     rotate(wave * 180f / PI.toFloat(), Offset(pivotX, -brim)) {
