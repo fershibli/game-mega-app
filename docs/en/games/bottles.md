@@ -19,6 +19,8 @@ Before the level, choose the size of the bottles:
 - **Medium bottles**: taller, with more layers to sort.
 - **Tall tubes**: they stay on the shelf. Tap a tube and a sponge comes over it; tap where to pour and the sponge drinks the liquid on top, carries it and squeezes it into the other tube.
 
+The liquid moves the way real liquid does: the bottle turns slowly until the liquid reaches the lip, the stream starts thin, falls in a curve and gets thinner as it speeds up, and the surface in each bottle sloshes and settles. The sponge's stream falls the same way and ends in drops.
+
 ## Levels
 | Size | Level | Colors | Bottles | Layers per bottle |
 |---|---|---|---|---|

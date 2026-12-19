@@ -120,6 +120,7 @@ Shared pieces: `cards/` (deck, card drawing, seats around a table, solitaire hel
 
 - **Waiting time** (`Pace`: Quick ×0.6, Normal ×1, Calm ×2) scales every pause: the computer's turns, the pause before the next player's things appear, how long a message stays. Code never calls a fixed `delay`; it reads `currentPace` in composition and calls `pace.wait(ms)` in effects.
 - **Animations** (`Motion`: Off, Gentle, Full) scale every movement: `motion.spec(ms)` gives an instant `snap()` when animations are off and a slower tween when gentle; `motion.swing(x)` shrinks bounces and shakes.
+- **Pours in Color bottles** follow simple fluid mechanics (`BottlesFlow.kt`), worked out from the animation's progress so a frame keeps no state and allocates nothing: the bottle turns at an even pace and whatever stands over the lip runs out, leaving by the weir law (flow ∝ head^3/2, at the critical speed); the stream falls on a parabola and thins by continuity (width ∝ √(flow / speed)); each surface sloshes as a damped oscillator at the frequency of its first wave mode (ω² = g·k·tanh(k·depth)), pushed by the bottle's acceleration and by the stream landing. The sponge's stream uses the same falls and ends in drops.
 - **Vibration** (`Haptics`) has three groups that can be turned off separately (moves on a board, buttons, end of a game). It uses the view's haptic feedback, which needs no permission and follows the phone's own "vibrate on touch".
 
 ## Zoom and one-hand gestures

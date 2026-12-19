@@ -19,6 +19,8 @@ Antes del nivel, elige el tamaño de las botellas:
 - **Botellas medianas**: más altas, con más capas para ordenar.
 - **Tubos altos**: se quedan en el estante. Toca un tubo y una esponja se pone encima; toca dónde verter y la esponja absorbe el líquido de arriba, lo lleva y lo exprime en el otro tubo.
 
+El líquido se mueve como un líquido de verdad: la botella gira despacio hasta que el líquido llega a la boca, el chorro empieza fino, cae en curva y se afina al acelerar, y la superficie de cada botella se mece y se calma. El chorro de la esponja cae igual y termina en gotas.
+
 ## Niveles
 | Tamaño | Nivel | Colores | Botellas | Capas por botella |
 |---|---|---|---|---|

@@ -1425,7 +1425,7 @@ class ScreenshotTest {
 
     /** The sponge caught drinking from one tube, then squeezed over the other, in Portuguese. */
     @Test fun bottlesSpongeDrinkingPt() = spongeShot("game_bottles_sponge_drinking_pt", 0.3f)
-    @Test fun bottlesSpongeSqueezingPt() = spongeShot("game_bottles_sponge_squeezing_pt", 0.74f)
+    @Test fun bottlesSpongeSqueezingPt() = spongeShot("game_bottles_sponge_squeezing_pt", 0.62f)
 
     private fun spongeShot(name: String, at: Float) {
         rule.mainClock.autoAdvance = false
@@ -1482,8 +1482,8 @@ class ScreenshotTest {
         tap(0)
         rule.mainClock.advanceTimeBy(400)
         tap(3)
-        // The pour of two doses lasts 900 + 2 * 280 ms.
-        rule.mainClock.advanceTimeBy((1460 * at).toLong())
+        // The pour of two doses.
+        rule.mainClock.advanceTimeBy((io.github.fershibli.megagames.games.bottles.pourMillis(io.github.fershibli.megagames.games.bottles.Bottles.SMALL, 2) * at).toLong())
         save(name)
     }
 }

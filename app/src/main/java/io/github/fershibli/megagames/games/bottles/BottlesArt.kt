@@ -18,11 +18,15 @@ import io.github.fershibli.megagames.ui.art.drawSymbol
 import io.github.fershibli.megagames.ui.art.lighter
 import io.github.fershibli.megagames.ui.theme.Palette
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.cos
+import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
+import kotlin.math.sqrt
+import kotlin.math.tan
 
 /**
  * Where the bottles stand on the board: one shelf for a few bottles, two shelves for more. Each
@@ -175,21 +179,36 @@ class BottlesView(val count: Int, val capacity: Int, val width: Float, val heigh
 class PourShow(val pour: Pour, val fromBefore: List<Int>, val toBefore: List<Int>, val lifted: Float)
 
 /** Moments of a pour, out of 1: the bottle travels and tips, pours, then goes back. */
-private const val TRAVEL = 0.3f
-private const val POURING = 0.47f
+private const val TRAVEL = 0.26f
+private const val POURING = 0.54f
+
+/** Points along the stream in the air. */
+private const val JET = 24
+
+/** Of the speed over the lip, the part that goes down over the edge (the rest goes sideways). */
+private val DOWN = sqrt(1f - PourFlow.SIDEWAYS * PourFlow.SIDEWAYS)
+
+/** Time (seconds) between the last drops from the sponge. */
+private const val DRIP = 0.09f
+
+/** Every so often (seconds) the landing stream throws up a pair of drops. */
+private const val SPLASH = 0.045f
+
+/** How far (radians) the landing stream would lean the other surface if it kept going: it pushes down where it lands. */
+private const val LANDING_PUSH = 0.05f
 
 /**
  * Moments of a pour by the sponge, out of 1: it goes down onto the tube, drinks, carries the
  * liquid over, is squeezed into the other tube, then goes back to rest.
  */
-private const val DIP = 0.14f
-private const val DRUNK = 0.4f
-private const val CARRIED = 0.62f
+private const val DIP = 0.12f
+private const val DRUNK = 0.34f
+private const val CARRIED = 0.52f
 private const val SQUEEZED = 0.86f
 
 /** How long a pour lasts on screen, in milliseconds (before the player's pace is applied). */
 fun pourMillis(size: Int, amount: Int): Int =
-    if (size == Bottles.LARGE) 1400 + 160 * amount else 900 + 280 * min(amount, 5)
+    if (size == Bottles.LARGE) 1500 + 180 * amount else 1100 + 300 * min(amount, 5)
 
 /**
  * Draws the bottles. Everything the drawing needs over and over (the shape of a bottle, the
@@ -209,6 +228,7 @@ class BottlesPainter {
     private var right = 0f
     private var low = 0f
     private var high = 0f
+    private var lipIn = 0f
     private val xs = FloatArray(8)
     private val ys = FloatArray(8)
 
@@ -284,6 +304,7 @@ class BottlesPainter {
 
         left = -v.inner / 2
         right = v.inner / 2
+        lipIn = (if (v.tubes) w / 2 else n / 2) - g
         high = -top
         low = -(bottom - g)
     }
@@ -349,15 +370,15 @@ class BottlesPainter {
     }
 
     /**
-     * How far (radians) a bottle with [volume] of liquid leans for its liquid to reach the lip of
-     * the glass: there it starts to pour.
+     * How far (radians) a bottle with [volume] of liquid leans for its liquid to stand [head]
+     * over the lip of its mouth: at 0 it just reaches the lip, past it the liquid runs out.
      */
-    private fun tiltToPour(volume: Float): Float {
+    private fun tiltToPour(volume: Float, head: Float = 0f): Float {
         var lo = 0f
         var hi = MAX_TILT
         repeat(22) {
             val mid = (lo + hi) / 2
-            if (areaBelow(heightOf(right, high, 1f, mid), 1f, mid) > volume) lo = mid else hi = mid
+            if (areaBelow(heightOf(lipIn, 0f, 1f, mid) + head, 1f, mid) >= volume * 0.9999f) lo = mid else hi = mid
         }
         return (lo + hi) / 2
     }
@@ -407,6 +428,7 @@ class BottlesPainter {
         }
         // Tubes never leave their shelf: the sponge comes to them.
         val moving = if (v.tubes) -1 else show?.pour?.from ?: -1
+        if (show != null && !v.tubes) pose(v, s, show, progress)
         val draining = if (v.tubes) show?.pour?.from ?: -1 else -1
         val filling = show?.pour?.to ?: -1
         for (i in s.bottles.indices) {
@@ -422,9 +444,9 @@ class BottlesPainter {
             if (i == s.hintFrom) hintMark(v, at, p.hint, dashed = false)
             if (v.tubes && show == null && liftOf(i) > 0.01f) hintMark(v, at, p.primary.copy(alpha = liftOf(i)), dashed = false)
             if (i == filling && show != null) {
-                val poured = if (v.tubes) squeezedAt(progress, lag = 0.08f) else pouredAt(progress, lag = 0.1f)
+                val poured = if (v.tubes) squeezed(v, s, show, progress) else poseLanded
                 gather(show.toBefore, show.toBefore.size, show.pour.color, show.pour.amount * poured)
-                bottle(v, p, at, 0f, 1f, symbols = false, cork = false)
+                bottle(v, p, at, 0f, 1f, symbols = false, cork = false, wave = if (v.tubes) 0f else poseWaveTo)
             } else if (i == draining && show != null) {
                 gather(show.fromBefore, show.fromBefore.size)
                 trimTo(show.fromBefore.size - show.pour.amount * drunkAt(progress))
@@ -451,16 +473,44 @@ class BottlesPainter {
                 }
                 sponge(v, p, Offset(x, y), 0f, -1, 0f)
             }
-        } else if (show != null) pouring(v, s, p, show, progress)
+        } else if (show != null) pouring(v, s, p, show)
     }
 
     /** How much of the liquid the sponge has drunk at [progress] (0 to 1). */
     private fun drunkAt(progress: Float): Float = smooth(((progress - DIP) / (DRUNK - DIP)).coerceIn(0f, 1f))
 
-    /** How much the sponge has squeezed into the other tube at [progress], [lag] behind (the drops fall). */
-    private fun squeezedAt(progress: Float, lag: Float): Float {
-        val q = ((progress - CARRIED) / (SQUEEZED - CARRIED) - lag) / (1 - lag)
-        return smooth(q.coerceIn(0f, 1f))
+    // The sponge's squeeze at one moment, worked out by [squeezed] (pixels and seconds).
+    private var squeezeTime = 0f
+    private var squeezeFlowTime = 1f
+    private var squeezeOut = 0f
+    private var squeezeSurface = 0f
+
+    /**
+     * How much of the squeezed liquid has landed in the other tube at [progress], 0 to 1. The
+     * sponge lets it out like a bottle over its lip (see [PourFlow]): it builds up, then tapers,
+     * and each bit lands a free fall after it left the sponge.
+     */
+    private fun squeezed(v: BottlesView, s: BottlesState, show: PourShow, progress: Float): Float {
+        val w = v.w
+        val total = pourMillis(s.size, show.pour.amount) / 1000f
+        val window = (SQUEEZED - CARRIED) * total
+        val doseHeight = v.innerHeight / s.capacity
+        val bottom = v.squeeze(show.pour.to).y + v.spongeHeight / 2
+        val deepest = v.floor(show.pour.to) - show.toBefore.size * doseHeight - bottom
+        val flowTime = max(window * 0.5f, window - PourFlow.fallTime(deepest / w) - 0.03f)
+        val t = (progress - CARRIED) * total
+        var landed = 0f
+        var surface = v.floor(show.pour.to) - show.toBefore.size * doseHeight
+        repeat(2) {
+            val fall = PourFlow.fallTime((surface - bottom) / w)
+            landed = PourFlow.poured((t - fall) / flowTime)
+            surface = v.floor(show.pour.to) - (show.toBefore.size + show.pour.amount * landed) * doseHeight
+        }
+        squeezeTime = t
+        squeezeFlowTime = flowTime
+        squeezeOut = PourFlow.poured(t / flowTime)
+        squeezeSurface = surface
+        return landed
     }
 
     /**
@@ -509,20 +559,9 @@ class BottlesPainter {
             progress < SQUEEZED -> {
                 val q = (progress - CARRIED) / (SQUEEZED - CARRIED)
                 at = over
-                soaked = 1f - smooth(q)
+                squeezed(v, s, show, progress)
+                soaked = 1f - squeezeOut
                 squash = smooth((q / 0.25f).coerceIn(0f, 1f)) * (1f - smooth(((q - 0.8f) / 0.2f).coerceIn(0f, 1f)))
-                // Drops running down from the sponge onto the liquid of the other tube.
-                val into = squeezedAt(progress, 0.08f)
-                val surface = v.floor(pour.to) - (show.toBefore.size + pour.amount * into) * doseHeight
-                val bottom = at.y - v.spongeHeight / 2 + v.spongeHeight * (1f - SQUASH * squash)
-                val width = v.inner * 0.22f * (q / 0.1f).coerceIn(0f, 1f) * ((1f - q) / 0.12f).coerceIn(0f, 1f)
-                if (width > 0f && surface > bottom) {
-                    drawLine(color, Offset(at.x, bottom), Offset(at.x, surface), width, StrokeCap.Round)
-                    for (j in 0 until 3) {
-                        val f = (q * 4f + j / 3f) % 1f
-                        drawCircle(color, width * 0.45f, Offset(at.x + (j - 1) * width * 0.9f, bottom + (surface - bottom) * f))
-                    }
-                }
             }
             else -> {
                 val k = smooth(((progress - SQUEEZED) / (1 - SQUEEZED)).coerceIn(0f, 1f))
@@ -530,7 +569,47 @@ class BottlesPainter {
                 soaked = 0f
             }
         }
+        // The squeezed liquid falls freely into the other tube, thinning as it speeds up; at the
+        // end the thin trickle breaks into drops. What is in the air keeps falling once the sponge goes.
+        if (progress >= CARRIED) {
+            squeezed(v, s, show, progress)
+            drip(v, color, over.x, over.y - v.spongeHeight / 2 + v.spongeHeight * (1f - SQUASH))
+        }
         sponge(v, p, at, soaked, pour.color, squash)
+    }
+
+    /** The liquid falling from the sponge's bottom at [x], [bottom] down to the other tube's liquid. */
+    private fun DrawScope.drip(v: BottlesView, color: Color, x: Float, bottom: Float) {
+        val w = v.w
+        val gravity = PourFlow.GRAVITY * w
+        val t = squeezeTime
+        val flowTime = squeezeFlowTime
+        val surface = squeezeSurface
+        if (surface <= bottom || t <= 0f) return
+        val thick = v.inner * 0.6f
+        val newest = min(t, flowTime)
+        val oldest = max(0f, t - PourFlow.fallTime((surface - bottom) / w))
+        if (newest > oldest) {
+            for (i in 0..JET) {
+                val e = newest - (newest - oldest) * i / JET
+                val age = t - e
+                jetX[i] = x
+                jetY[i] = min(surface, bottom + gravity * age * age / 2)
+                jetNx[i] = -1f
+                jetNy[i] = 0f
+                // A thin, slow trickle does not hold together: past this it falls as drops.
+                val f = e / flowTime
+                jetHalf[i] = if (PourFlow.rate(f) < 0.12f) 0f else thick * PourFlow.thickness(f, age) / 2
+            }
+            fillJet(color, 1f, 0f)
+        }
+        // Once the stream stops, the squeezed sponge still lets a few drops go.
+        for (k in 0 until 3) {
+            val age = t - (flowTime + DRIP * k)
+            if (age < 0f) continue
+            val y = bottom + gravity * age * age / 2
+            if (y < surface) drawCircle(color, thick * 0.2f, Offset(x, y))
+        }
     }
 
     /**
@@ -568,91 +647,248 @@ class BottlesPainter {
         }
     }
 
-    /** How much of the pour has run out of the bottle at [progress] (0 to 1), [lag] behind. */
-    private fun pouredAt(progress: Float, lag: Float): Float {
-        val q = ((progress - TRAVEL) / POURING - lag) / (1 - lag)
-        return smooth(q.coerceIn(0f, 1f))
+    // A bottle's pour at one moment, worked out once a frame by [pose] (in pixels and seconds).
+    private var poseX = 0f
+    private var poseY = 0f
+    private var poseTilt = 0f
+    private var poseDir = 1f
+    private var poseLeft = 0f
+    private var poseLanded = 0f
+    private var poseTime = 0f
+    private var poseFlowTime = 1f
+    private var poseLipX = 0f
+    private var poseLipY = 0f
+    private var poseSurface = 0f
+    private var poseWaveFrom = 0f
+    private var poseWaveTo = 0f
+    private var poseTiltFrom = 0f
+    private var poseTiltTo = 0f
+    private var poseFull = 0f
+    private var poseEmpty = 0f
+    private var poseW = 1f
+
+    // The stream in the air, one point every so often from the lip down: middle, sideways direction, half width.
+    private val jetX = FloatArray(JET + 1)
+    private val jetY = FloatArray(JET + 1)
+    private val jetNx = FloatArray(JET + 1)
+    private val jetNy = FloatArray(JET + 1)
+    private val jetHalf = FloatArray(JET + 1)
+    private val jet = Path()
+
+    /** How far the bottle leans [tau] seconds into the flow: an even, gentle turn from the lip of the full bottle to the lip of what stays. */
+    private fun tiltAt(tau: Float): Float = poseTiltFrom + (poseTiltTo - poseTiltFrom) * smooth((tau / poseFlowTime).coerceIn(0f, 1f))
+
+    /** The liquid (area) still in the bottle [tau] seconds into the flow: what lies below the lip at that tilt. */
+    private fun liquidAt(tau: Float): Float {
+        if (tau <= 0f) return poseFull
+        if (tau >= poseFlowTime) return poseEmpty
+        val t = tiltAt(tau)
+        return areaBelow(heightOf(lipIn, 0f, 1f, t), 1f, t).coerceIn(poseEmpty, poseFull)
     }
 
-    private fun DrawScope.pouring(v: BottlesView, s: BottlesState, p: Palette, show: PourShow, progress: Float) {
+    /** The flow over the lip [tau] seconds into the flow, as area a second, in bottle widths. */
+    private fun flowAt(tau: Float): Float {
+        val d = 0.004f
+        return max(0f, liquidAt(tau - d) - liquidAt(tau + d)) / (2 * d) / (poseW * poseW)
+    }
+
+    /**
+     * Works out the pour at [progress] with [PourFlow]: the bottle travels over the other one and
+     * tips until its liquid reaches the lip, then keeps turning at a gentle, even pace, and what
+     * stands over the lip runs out (the weir law gives how fast and how thick it leaves). The
+     * stream falls on a parabola and lands in the other bottle a moment later; the bottle waits
+     * for the last of it to land, then goes back. Both surfaces slosh.
+     */
+    private fun pose(v: BottlesView, s: BottlesState, show: PourShow, progress: Float) {
         val pour = show.pour
+        val w = v.w
+        val gravity = PourFlow.GRAVITY * w
         val dose = v.inner * v.innerHeight / s.capacity
+        val doseHeight = v.innerHeight / s.capacity
         val full = show.fromBefore.size.toFloat()
         // The bottle leans toward the middle of the board, so it never hangs out of it.
         val dir = if (v.center(pour.to) >= v.width / 2) 1f else -1f
-        val start = v.mouth(pour.from) - Offset(0f, show.lifted * v.lift)
+        val total = pourMillis(s.size, pour.amount) / 1000f
+        val now = progress * total
         val home = v.mouth(pour.from)
-        val over = v.mouth(pour.to) - Offset(0f, v.w * 0.95f)
-        val tiltStart = max(MIN_TILT, tiltToPour(full * dose))
-        val tiltEnd = max(MIN_TILT, tiltToPour((full - pour.amount) * dose))
-        // The liquid leaves over the low corner of the lip, so that corner, not the middle of
-        // the mouth, goes right over the other bottle and the stream falls clear of the glass.
-        val lip = if (v.tubes) v.w / 2 + v.w * 0.08f else v.neckWidth / 2 + v.w * 0.06f
-        val spot = over - Offset(dir * lip * cos(tiltStart), 0f)
-        val pourEnd = TRAVEL + POURING
-        val at: Offset
+        val start = home - Offset(0f, show.lifted * v.lift)
+        val target = v.mouth(pour.to)
+        val overY = target.y - w * 0.95f
+        // The liquid leaves over the outer corner of the lip, the low one when the bottle leans.
+        val lip = v.neckWidth / 2 + w * 0.06f
+        poseW = w
+        poseFull = full * dose
+        poseEmpty = (full - pour.amount) * dose
+        poseTiltFrom = tiltToPour(poseFull)
+        poseTiltTo = tiltToPour(poseEmpty)
+        val travelEnd = TRAVEL * total
+        val pourEnd = (TRAVEL + POURING) * total
+        // The flow stops early enough for the last of it to fall to the bottom of the other bottle.
+        val deepest = v.floor(pour.to) - show.toBefore.size * doseHeight - (overY + lip * sin(poseTiltTo))
+        val flowTime = max(POURING * total * 0.5f, POURING * total - PourFlow.fallTime(deepest / w) - 0.05f)
+        poseFlowTime = flowTime
+        val t = now - travelEnd
+        val startX = target.x - dir * lip * cos(poseTiltFrom)
+        val endX = target.x - dir * lip * cos(poseTiltTo)
         val tilt: Float
-        val left: Float
+        val atX: Float
+        val atY: Float
+        var left = poseFull
+        var surface = v.floor(pour.to) - show.toBefore.size * doseHeight
+        var fall = 0f
         when {
-            progress < TRAVEL -> {
-                val k = smooth(progress / TRAVEL)
-                at = lerp(start, spot, k) - Offset(0f, sin(k * PI.toFloat()) * v.w * 0.4f)
-                tilt = tiltStart * k
-                left = full
+            now < travelEnd -> {
+                val k = smooth(now / travelEnd)
+                atX = start.x + (startX - start.x) * k
+                atY = start.y + (overY - start.y) * k - sin(k * PI.toFloat()) * w * 0.4f
+                tilt = poseTiltFrom * k
             }
-            progress < pourEnd -> {
-                left = full - pour.amount * pouredAt(progress, 0f)
-                tilt = max(MIN_TILT, tiltToPour(left * dose))
-                at = over - Offset(dir * lip * cos(tilt), 0f)
+            now < pourEnd -> {
+                tilt = tiltAt(t)
+                left = liquidAt(t)
+                val speed = PourFlow.speedOver(PourFlow.headFor(flowAt(t))) * w
+                val side = dir * PourFlow.SIDEWAYS * speed
+                val down = speed * DOWN
+                val lipY = overY + lip * sin(tilt)
+                // What reaches the other bottle is what left the lip a fall earlier.
+                repeat(3) {
+                    fall = PourFlow.fallTime((surface - lipY) / w, down / w)
+                    surface = v.floor(pour.to) - show.toBefore.size * doseHeight - (poseFull - liquidAt(t - fall)) / v.inner
+                }
+                // The person aims the stream: it passes the other mouth and lands as far each side of the middle.
+                val toMouth = PourFlow.fallTime((target.y - lipY) / w, down / w)
+                val lipX = target.x - side * (toMouth + fall) / 2
+                atX = lipX - dir * lip * cos(tilt)
+                atY = overY
             }
             else -> {
-                val k = smooth(((progress - pourEnd) / (1 - pourEnd)).coerceIn(0f, 1f))
-                at = lerp(over - Offset(dir * lip * cos(tiltEnd), 0f), home, k) - Offset(0f, sin(k * PI.toFloat()) * v.w * 0.3f)
-                tilt = tiltEnd * (1 - k)
-                left = full - pour.amount
+                val k = smooth(((now - pourEnd) / (total - pourEnd)).coerceIn(0f, 1f))
+                atX = endX + (home.x - endX) * k
+                atY = overY + (home.y - overY) * k - sin(k * PI.toFloat()) * w * 0.3f
+                tilt = poseTiltTo * (1 - k)
+                left = poseEmpty
+                surface = v.floor(pour.to) - (show.toBefore.size + pour.amount) * doseHeight
             }
         }
-        // The stream: from the mouth down to the liquid of the other bottle, while it runs.
-        if (progress in TRAVEL..pourEnd) {
-            val q = (progress - TRAVEL) / POURING
-            val into = pouredAt(progress, 0.1f)
-            val surface = v.floor(pour.to) - (show.toBefore.size + pour.amount * into) * v.innerHeight / s.capacity
-            val x = over.x
-            val from = at.y + lip * sin(tilt)
-            val bottom = from + (surface - from) * (q / 0.1f).coerceIn(0f, 1f)
-            val top = from + (surface - from) * ((q - 0.9f) / 0.1f).coerceIn(0f, 1f)
-            val width = v.inner * 0.26f * (0.55f + 0.45f * (q / 0.15f).coerceIn(0f, 1f))
-            val color = p.pieces[pour.color % p.pieces.size]
-            if (bottom > top) {
-                drawLine(color, Offset(x, top), Offset(x, bottom), width, StrokeCap.Butt)
-                drawLine(color.lighter(0.35f), Offset(x - width * 0.2f, top), Offset(x - width * 0.2f, bottom), width * 0.18f, StrokeCap.Butt)
+        val landedArea = (v.floor(pour.to) - show.toBefore.size * doseHeight - surface) * v.inner
+        poseX = atX
+        poseY = atY
+        poseTilt = tilt
+        poseDir = dir
+        poseLeft = left / dose
+        poseLanded = (landedArea / (poseFull - poseEmpty)).coerceIn(0f, 1f)
+        poseTime = t
+        poseLipX = atX + dir * lip * cos(tilt)
+        poseLipY = atY + lip * sin(tilt)
+        poseSurface = surface
+        // The bottle speeding up and slowing down sideways sloshes its liquid (the surface leans
+        // by the acceleration over gravity); the stream landing off the middle sloshes the other.
+        val returnTime = total - pourEnd
+        val fromOmega = PourFlow.sloshFrequency(v.inner / w, max(0.1f, left / v.inner / w))
+        poseWaveFrom = PourFlow.slosh(now, fromOmega) { at ->
+            when {
+                at < travelEnd -> (startX - start.x) * (6f - 12f * at / travelEnd) / (travelEnd * travelEnd) / gravity
+                at > pourEnd -> (home.x - endX) * (6f - 12f * (at - pourEnd) / returnTime) / (returnTime * returnTime) / gravity
+                else -> 0f
             }
-            if (q in 0.08f..0.95f) {
-                val wave = sin(q * 40f) * v.w * 0.03f
-                drawCircle(color.lighter(0.2f), width * 0.35f, Offset(x - width * 0.9f, surface - v.w * 0.04f + wave))
-                drawCircle(color.lighter(0.2f), width * 0.28f, Offset(x + width * 0.95f, surface - v.w * 0.03f - wave))
+        }.coerceIn(-0.2f, 0.2f)
+        val depth = (v.floor(pour.to) - surface) / w
+        val toOmega = PourFlow.sloshFrequency(v.inner / w, depth)
+        val strongest = 2f * (poseFull - poseEmpty) / flowTime / (w * w)
+        poseWaveTo = PourFlow.slosh(t, toOmega) { at -> LANDING_PUSH * dir * min(1f, flowAt(at - fall) / strongest) }.coerceIn(-0.15f, 0.15f)
+    }
+
+    private fun DrawScope.pouring(v: BottlesView, s: BottlesState, p: Palette, show: PourShow) {
+        val pour = show.pour
+        val w = v.w
+        val gravity = PourFlow.GRAVITY * w
+        val color = p.pieces[pour.color % p.pieces.size]
+        val t = poseTime
+        val flowTime = poseFlowTime
+        // The stream: the liquid in the air, from what left the lip last to what is about to land.
+        val newest = min(t, flowTime)
+        var oldest = t
+        repeat(3) {
+            val down = PourFlow.speedOver(PourFlow.headFor(flowAt(oldest))) * w * DOWN
+            oldest = t - PourFlow.fallTime((poseSurface - poseLipY) / w, down / w)
+        }
+        oldest = max(0f, oldest)
+        var landing = 0f
+        var landX = 0f
+        var hit = 0f
+        if (t > 0f && newest > oldest) {
+            for (i in 0..JET) {
+                val e = newest - (newest - oldest) * i / JET
+                val flow = flowAt(e)
+                val age = t - e
+                val speed = PourFlow.speedOver(PourFlow.headFor(flow)) * w
+                val side = poseDir * PourFlow.SIDEWAYS * speed
+                val down = speed * DOWN
+                val x = poseLipX + side * age
+                val y = min(poseSurface, poseLipY + down * age + gravity * age * age / 2)
+                val vy = down + gravity * age
+                val len = max(1e-3f, sqrt(side * side + vy * vy))
+                // Toward the end air gulps into the bottle and the stream pulses as it runs.
+                val glug = 1f + 0.22f * sin(2f * PI.toFloat() * PourFlow.GLUG * e) * ((e / flowTime - 0.5f) / 0.25f).coerceIn(0f, 1f)
+                jetHalf[i] = PourFlow.width(flow, len / w) * w * glug / 2
+                // The liquid runs over the lip and falls just outside the glass, its back to the lip.
+                jetX[i] = x + poseDir * jetHalf[i]
+                jetY[i] = y
+                jetNx[i] = -vy / len
+                jetNy[i] = side / len
+                if (i == JET) {
+                    landing = min(1f, flow / (2f * (poseFull - poseEmpty) / flowTime / (w * w)))
+                    landX = jetX[i]
+                    hit = len
+                }
+            }
+            fillJet(color, 1f, 0f)
+            fillJet(color.lighter(0.35f), 0.2f, -0.45f)
+        }
+        val thick = v.inner * 0.4f
+        // Where the stream lands it splashes a little crown of drops and drags bubbles under.
+        if (landing > 0.03f) {
+            val wall = v.inner / 2 - thick * 0.2f
+            val middle = v.center(pour.to)
+            for (j in 0 until 6) {
+                val born = (floor(t / SPLASH) - j / 2) * SPLASH
+                val age = t - born
+                if (age < 0f || age > 0.14f) continue
+                val side = if (j % 2 == 0) 1f else -1f
+                val speed = hit * (0.09f + 0.03f * (j % 3)) * landing
+                val up = speed * 0.8f
+                val x = (landX + side * speed * 0.6f * age).coerceIn(middle - wall, middle + wall)
+                val y = poseSurface - up * age + gravity * age * age / 2
+                if (y < poseSurface) drawCircle(color.lighter(0.15f), thick * 0.09f, Offset(x, y))
+            }
+            for (j in 0 until 3) {
+                val rise = ((t * 2.2f + j / 3f) % 1f)
+                val x = (landX + (j - 1) * thick * 0.35f).coerceIn(middle - wall, middle + wall)
+                drawCircle(Color.White.copy(alpha = 0.35f * (1 - rise) * landing), thick * (0.08f + 0.03f * j), Offset(x, poseSurface + w * (0.35f - 0.3f * rise)))
             }
         }
         gather(show.fromBefore, show.fromBefore.size)
-        trimTo(left)
-        bottle(v, p, at, tilt, dir, symbols = false, cork = false)
-        // While it pours, the liquid runs along the neck to the mouth.
-        if (progress > TRAVEL && progress < pourEnd - 0.02f) {
-            val q = (progress - TRAVEL) / POURING
-            val width = v.inner * 0.26f * (q / 0.1f).coerceIn(0f, 1f) * ((1f - q) / 0.08f).coerceIn(0f, 1f)
-            if (width > 0f) {
-                withTransform({
-                    translate(at.x, at.y)
-                    rotate(tilt * 180f / PI.toFloat() * dir, Offset.Zero)
-                }) {
-                    // Inside the glass only, along the low wall of the neck.
-                    clipPath(body) {
-                        val side = dir * (v.neckWidth / 2 - v.glass - width / 2)
-                        drawLine(p.pieces[pour.color % p.pieces.size], Offset(side, v.neckHeight + v.w * 0.3f), Offset(side, -width), width, StrokeCap.Round)
-                    }
-                }
-            }
+        trimTo(poseLeft)
+        bottle(v, p, Offset(poseX, poseY), poseTilt, poseDir, symbols = false, cork = false, wave = poseWaveFrom)
+    }
+
+    /** Fills the stream, [width] of its width, moved [shift] of its width to one side. */
+    private fun DrawScope.fillJet(color: Color, width: Float, shift: Float) {
+        jet.reset()
+        for (i in 0..JET) {
+            val h = jetHalf[i] * width
+            val c = jetHalf[i] * 2 * shift
+            val x = jetX[i] + jetNx[i] * (c + h)
+            val y = jetY[i] + jetNy[i] * (c + h)
+            if (i == 0) jet.moveTo(x, y) else jet.lineTo(x, y)
         }
+        for (i in JET downTo 0) {
+            val h = jetHalf[i] * width
+            val c = jetHalf[i] * 2 * shift
+            jet.lineTo(jetX[i] + jetNx[i] * (c - h), jetY[i] + jetNy[i] * (c - h))
+        }
+        jet.close()
+        drawPath(jet, color)
     }
 
     private fun DrawScope.hintMark(v: BottlesView, mouth: Offset, color: Color, dashed: Boolean) {
@@ -682,6 +918,7 @@ class BottlesPainter {
         symbols: Boolean,
         cork: Boolean,
         list: List<Int>? = null,
+        wave: Float = 0f,
     ) {
         val degrees = (tilt * 180f / PI.toFloat()) * dir
         val line = if (p.strongOutlines) p.text else p.text.copy(alpha = 0.5f)
@@ -693,6 +930,14 @@ class BottlesPainter {
             drawPath(outline, p.surface.copy(alpha = 0.55f))
             clipPath(body) {
                 rotate(-degrees, Offset.Zero) {
+                    // A slosh leans the liquid about the middle of its surface, where the bottle's
+                    // middle line crosses it, so the liquid keeps its volume.
+                    var liquid = 0f
+                    for (k in 0 until layers) liquid += amounts[k] * dose
+                    val brim = if (layers > 0) surface(liquid, dir, tilt) else 0f
+                    val lean = degrees * PI.toFloat() / 180f
+                    val pivotX = if (abs(cos(lean)) > 0.25f) (brim * tan(lean)).coerceIn(-v.inner, v.inner) else 0f
+                    rotate(wave * 180f / PI.toFloat(), Offset(pivotX, -brim)) {
                     var below = 0f
                     // Far enough past the glass every way, tall tubes included.
                     val far = v.w * 4 + v.bodyHeight + v.neckHeight
@@ -707,6 +952,7 @@ class BottlesPainter {
                     if (layers > 0) {
                         val c = p.pieces[colors[layers - 1] % p.pieces.size].lighter(0.35f)
                         drawRect(c, Offset(-far, -level), Size(far * 2, v.w * 0.05f))
+                    }
                     }
                 }
                 // Light on the glass, leaning with the bottle.
@@ -732,9 +978,6 @@ class BottlesPainter {
     companion object {
         /** A bottle never leans past this (about 110 degrees): past level, mouth down. */
         const val MAX_TILT = 1.92f
-
-        /** A pouring bottle leans at least this much (about 55 degrees), even when full. */
-        const val MIN_TILT = 0.96f
 
         /** How much flatter the sponge gets when it is squeezed. */
         const val SQUASH = 0.3f

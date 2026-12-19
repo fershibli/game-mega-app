@@ -19,6 +19,8 @@ Prima del livello, scegli la misura delle bottiglie:
 - **Bottiglie medie**: più alte, con più strati da separare.
 - **Provette alte**: restano sullo scaffale. Tocca una provetta e una spugna arriva sopra; tocca dove versare e la spugna assorbe il liquido in alto, lo porta e lo strizza nell'altra provetta.
 
+Il liquido si muove come un liquido vero: la bottiglia ruota piano finché il liquido arriva all'imboccatura, il getto parte sottile, cade in curva e si assottiglia mentre accelera, e la superficie di ogni bottiglia oscilla e si calma. Il getto della spugna cade allo stesso modo e finisce in gocce.
+
 ## Livelli
 | Misura | Livello | Colori | Bottiglie | Strati per bottiglia |
 |---|---|---|---|---|

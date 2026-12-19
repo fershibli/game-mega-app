@@ -19,6 +19,8 @@ Avant le niveau, choisissez la taille des bouteilles :
 - **Bouteilles moyennes** : plus hautes, avec plus de couches à trier.
 - **Grands tubes** : ils restent sur l'étagère. Touchez un tube et une éponge vient au-dessus ; touchez où verser et l'éponge aspire le liquide du dessus, le transporte et le presse dans l'autre tube.
 
+Le liquide bouge comme un vrai liquide : la bouteille tourne doucement jusqu'à ce que le liquide atteigne le goulot, le filet commence fin, tombe en courbe et s'affine en accélérant, et la surface de chaque bouteille oscille puis se calme. Le filet de l'éponge tombe de la même façon et finit en gouttes.
+
 ## Niveaux
 | Taille | Niveau | Couleurs | Bouteilles | Couches par bouteille |
 |---|---|---|---|---|

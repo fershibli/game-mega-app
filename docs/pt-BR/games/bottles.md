@@ -19,6 +19,8 @@ Antes do nível, escolha o tamanho das garrafas:
 - **Garrafas médias**: mais altas, com mais camadas para separar.
 - **Tubos altos**: ficam na prateleira. Toque num tubo e uma esponja vem para cima dele; toque onde despejar e a esponja suga o líquido de cima, leva e espreme no outro tubo.
 
+O líquido se move como um líquido de verdade: a garrafa gira devagar até o líquido chegar na boca, o jato começa fino, cai em curva e afina enquanto acelera, e a superfície de cada garrafa balança e se acalma. O jato da esponja cai do mesmo jeito e termina em gotas.
+
 ## Níveis
 | Tamanho | Nível | Cores | Garrafas | Camadas por garrafa |
 |---|---|---|---|---|

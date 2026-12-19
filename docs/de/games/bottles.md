@@ -19,6 +19,8 @@ Wählen Sie vor dem Schwierigkeitsgrad die Größe der Flaschen:
 - **Mittlere Flaschen**: höher, mit mehr Schichten zum Sortieren.
 - **Hohe Röhrchen**: Sie bleiben im Regal. Tippen Sie auf ein Röhrchen, und ein Schwamm kommt darüber; tippen Sie, wohin gegossen wird, und der Schwamm saugt die obere Flüssigkeit auf, trägt sie hinüber und drückt sie ins andere Röhrchen.
 
+Die Flüssigkeit bewegt sich wie echte Flüssigkeit: Die Flasche dreht sich langsam, bis die Flüssigkeit den Rand erreicht, der Strahl beginnt dünn, fällt im Bogen und wird beim Beschleunigen dünner, und die Oberfläche in jeder Flasche schwappt und beruhigt sich. Der Strahl des Schwamms fällt genauso und endet in Tropfen.
+
 ## Schwierigkeitsgrade
 | Größe | Stufe | Farben | Flaschen | Schichten pro Flasche |
 |---|---|---|---|---|
