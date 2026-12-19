@@ -73,4 +73,16 @@
     <string name="tutorial_crossword_down_letter">This word goes down. Touch the letter with the ring.</string>
     <string name="tutorial_crossword_last_letter">And now the last letter.</string>
     <string name="tutorial_crossword_end">That’s it! When every word is right, the puzzle is done. Have a good game!</string>
+    <string name="tutorial_bottles_goal">The goal: pour the liquids until each bottle holds a single color.</string>
+    <string name="tutorial_bottles_top">The liquid on top is what pours. Here, the two blues at the top of this bottle go together.</string>
+    <string name="tutorial_bottles_pick">Touch a bottle to pick it up.</string>
+    <string name="tutorial_bottles_pour">Then touch where to pour. The blue goes into the empty bottle.</string>
+    <string name="tutorial_bottles_your_pick">Your turn: pick up this bottle.</string>
+    <string name="tutorial_bottles_your_pour">Now pour its blue onto the other blues.</string>
+    <string name="tutorial_bottles_rule">Liquid goes only onto the same color or into an empty bottle, as much as fits. Red cannot go onto blue.</string>
+    <string name="tutorial_bottles_hint">Not sure what to do? Touch Hint.</string>
+    <string name="tutorial_bottles_hint_from">Hint rings a bottle. Pick it up.</string>
+    <string name="tutorial_bottles_hint_to">Now pour it into the dashed bottle, onto the other red.</string>
+    <string name="tutorial_bottles_undo">Poured by mistake? Undo pours it back. A bottle full of one color gets a cork.</string>
+    <string name="tutorial_bottles_end">That’s it! Sort every color, a pour at a time. Have a good game!</string>
 </resources>

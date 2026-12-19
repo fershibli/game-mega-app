@@ -72,4 +72,16 @@
     <string name="tutorial_crossword_down_letter">Esta palavra vai para baixo. Toque na letra com o círculo.</string>
     <string name="tutorial_crossword_last_letter">E agora a última letra.</string>
     <string name="tutorial_crossword_end">É isso! Quando todas as palavras estão certas, o jogo termina. Bom jogo!</string>
+    <string name="tutorial_bottles_goal">O objetivo: despejar os líquidos até cada garrafa ficar com uma cor só.</string>
+    <string name="tutorial_bottles_top">O que despeja é o líquido de cima. Aqui, os dois azuis do alto desta garrafa saem juntos.</string>
+    <string name="tutorial_bottles_pick">Toque em uma garrafa para pegá-la.</string>
+    <string name="tutorial_bottles_pour">Depois toque onde despejar. O azul vai para a garrafa vazia.</string>
+    <string name="tutorial_bottles_your_pick">Sua vez: pegue esta garrafa.</string>
+    <string name="tutorial_bottles_your_pour">Agora despeje o azul dela sobre os outros azuis.</string>
+    <string name="tutorial_bottles_rule">O líquido só vai sobre a mesma cor ou para uma garrafa vazia, o quanto couber. Vermelho não vai sobre azul.</string>
+    <string name="tutorial_bottles_hint">Não sabe o que fazer? Toque em Dica.</string>
+    <string name="tutorial_bottles_hint_from">A Dica marca uma garrafa. Pegue-a.</string>
+    <string name="tutorial_bottles_hint_to">Agora despeje na garrafa tracejada, sobre o outro vermelho.</string>
+    <string name="tutorial_bottles_undo">Despejou sem querer? Desfazer devolve. Uma garrafa cheia de uma cor ganha uma rolha.</string>
+    <string name="tutorial_bottles_end">É isso! Separe todas as cores, um despejo de cada vez. Bom jogo!</string>
 </resources>

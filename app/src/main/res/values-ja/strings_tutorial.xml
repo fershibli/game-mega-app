@@ -72,4 +72,16 @@
     <string name="tutorial_crossword_down_letter">この言葉はたてに進みます。丸い印のついた文字をタップしてください。</string>
     <string name="tutorial_crossword_last_letter">最後の文字です。</string>
     <string name="tutorial_crossword_end">これで終わりです。すべての言葉が合えば完成です。楽しんでください！</string>
+    <string name="tutorial_bottles_goal">目標: どのびんも一色になるまで液体を注ぎ分けます。</string>
+    <string name="tutorial_bottles_top">注がれるのは上の液体です。このびんの上にある二つの青は一緒に流れます。</string>
+    <string name="tutorial_bottles_pick">びんをタッチして持ち上げます。</string>
+    <string name="tutorial_bottles_pour">次に注ぐ先をタッチします。青は空のびんに入ります。</string>
+    <string name="tutorial_bottles_your_pick">あなたの番です。このびんを持ち上げてください。</string>
+    <string name="tutorial_bottles_your_pour">その青をほかの青の上に注ぎましょう。</string>
+    <string name="tutorial_bottles_rule">液体は同じ色の上か空のびんにだけ、入るだけ注げます。赤は青の上には注げません。</string>
+    <string name="tutorial_bottles_hint">迷ったら「ヒント」をタッチ。</string>
+    <string name="tutorial_bottles_hint_from">ヒントがびんを丸で囲みます。持ち上げてください。</string>
+    <string name="tutorial_bottles_hint_to">点線のびんの、もう一つの赤の上に注ぎましょう。</string>
+    <string name="tutorial_bottles_undo">間違えたら「一手戻す」で注ぎ戻せます。一色で満ちたびんには栓がつきます。</string>
+    <string name="tutorial_bottles_end">これで終わりです！一回ずつ注いで、すべての色を分けましょう。楽しんでください！</string>
 </resources>

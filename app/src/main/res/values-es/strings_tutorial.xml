@@ -72,4 +72,16 @@
     <string name="tutorial_crossword_down_letter">Esta palabra va hacia abajo. Toca la letra con el círculo.</string>
     <string name="tutorial_crossword_last_letter">Y ahora la última letra.</string>
     <string name="tutorial_crossword_end">¡Eso es todo! Cuando todas las palabras están bien, el crucigrama termina. ¡Buena partida!</string>
+    <string name="tutorial_bottles_goal">El objetivo: verter los líquidos hasta que cada botella tenga un solo color.</string>
+    <string name="tutorial_bottles_top">Lo que se vierte es el líquido de arriba. Aquí, los dos azules de arriba de esta botella salen juntos.</string>
+    <string name="tutorial_bottles_pick">Toca una botella para tomarla.</string>
+    <string name="tutorial_bottles_pour">Luego toca dónde verter. El azul va a la botella vacía.</string>
+    <string name="tutorial_bottles_your_pick">Tu turno: toma esta botella.</string>
+    <string name="tutorial_bottles_your_pour">Ahora vierte su azul sobre los otros azules.</string>
+    <string name="tutorial_bottles_rule">El líquido solo va sobre el mismo color o a una botella vacía, todo lo que quepa. El rojo no va sobre el azul.</string>
+    <string name="tutorial_bottles_hint">¿No sabes qué hacer? Toca Pista.</string>
+    <string name="tutorial_bottles_hint_from">La Pista marca una botella. Tómala.</string>
+    <string name="tutorial_bottles_hint_to">Ahora viértela en la botella de línea discontinua, sobre el otro rojo.</string>
+    <string name="tutorial_bottles_undo">¿Vertiste por error? Deshacer lo devuelve. Una botella llena de un color recibe un corcho.</string>
+    <string name="tutorial_bottles_end">¡Eso es todo! Separa todos los colores, un vertido a la vez. ¡Buen juego!</string>
 </resources>
