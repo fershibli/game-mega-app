@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_bottles">彩色瓶子</string>
-    <string name="howto_bottles">把颜色分开，让每个瓶子只装一种颜色。点一个瓶子把它拿起，再点要倒进去的瓶子：上层的液体只能倒在相同颜色上或倒进空瓶，能装多少倒多少。“撤销”会倒回去；“提示”会给出一步好棋。可选择小瓶子、中瓶子或高试管；用试管时由海绵搬运液体。简单难度下大多数显而易见的倒法都行；困难难度下要先想好再倒。</string>
+    <string name="howto_bottles">把颜色分开，让每个瓶子只装一种颜色。点一个瓶子把它拿起，再点要倒进去的瓶子：上层的液体只能倒在相同颜色上或倒进空瓶，能装多少倒多少。“撤销”会倒回去；“提示”会给出一步好棋。可选择小瓶子、中瓶子或高试管；用试管时由海绵搬运液体。简单难度下大多数显而易见的倒法都行；困难难度下要先想好再倒。简单难度可以无限撤销，中等3次，困难2次。 顶部的最少步数是估算值；用更少的步数完成就能创下纪录。</string>
     <string name="bottles_moves">步数：%1$d</string>
-    <string name="bottles_goal">一直倒，直到每个瓶子只有一种颜色。</string>
+    <string name="bottles_par">最少：%1$d</string>
+    <string name="bottles_record">纪录：%1$d</string>
+    <string name="bottles_done_par">估计最少步数：%1$d。</string>
+    <string name="bottles_new_record">新纪录：比最少步数还少！</string>
     <string name="bottles_pick">现在点要倒进去的瓶子。</string>
     <string name="bottles_cannot">这个瓶子不能装这种颜色：只能倒在相同颜色上或倒进空瓶。</string>
     <string name="bottles_hint_move">从圈出的瓶子倒进虚线框的瓶子。</string>
@@ -19,4 +22,11 @@
     <string name="bottles_variant_medium_desc">更高的瓶子，6 或 7 份：要分的层更多。</string>
     <string name="bottles_variant_large">高试管</string>
     <string name="bottles_variant_large_desc">8 到 12 份的试管。它们留在架子上：海绵吸起上面的液体，再挤进另一支试管。</string>
+    <string name="bottles_undo_left">撤销（%1$d）</string>
+    <string name="bottles_no_moves_title">没有可走的了</string>
+    <plurals name="bottles_no_moves_undo">
+        <item quantity="other">已经没有可以倒的了。你还能撤销%1$d次。</item>
+    </plurals>
+    <string name="bottles_no_moves_undo_free">已经没有可以倒的了。撤销一步，换条路试试。</string>
+    <string name="bottles_no_moves_end">已经没有可以倒的了，也不能再撤销了。重新开始这一层、换个设置，或回到主菜单。</string>
 </resources>

@@ -9,7 +9,9 @@ Uma prateleira de garrafas de vidro, cada uma com camadas de líquido colorido t
 - Só a camada de cima é despejada, e ela vai **sobre a mesma cor** ou **para uma garrafa vazia**. Se em cima houver várias camadas da mesma cor, vão juntas todas as que couberem.
 - Uma garrafa que não aceita a cor balança um pouco, e nada se perde.
 - Uma garrafa cheia de uma cor só ganha uma rolha. Quando todas as cores estão separadas, o jogo está ganho.
-- **Desfazer** desfaz o despejo, quantas vezes quiser; **Recomeçar** põe cada camada onde começou e sempre pergunta antes; **Dica** marca uma garrafa e mostra, com um contorno tracejado, onde despejá-la num caminho que resolve a prateleira. Se não houver mais saída, a Dica avisa, e Desfazer ou Recomeçar resolvem.
+- **Desfazer** desfaz o despejo: quantas vezes quiser no Fácil, 3 vezes no Médio e 2 no Difícil (Recomeçar devolve todas); **Recomeçar** põe cada camada onde começou e sempre pergunta antes; **Dica** marca uma garrafa e mostra, com um contorno tracejado, onde despejá-la num caminho que resolve a prateleira. Se não houver mais saída, a Dica avisa, e Desfazer ou Recomeçar resolvem.
+- Quando não houver mais jogadas, o jogo oferece **Desfazer** com quantas vezes ainda restam; se não restar nenhuma, oferece recomeçar a prateleira, escolher outras opções ou voltar ao menu principal.
+- No topo, o contador de movimentos fica ao lado do **mínimo**: uma estimativa dos menos despejos que a prateleira pede, calculada quando ela é criada. Passar do mínimo tudo bem; resolver em menos movimentos guarda um **recorde** para essa prateleira, que continua ao recomeçar.
 
 Cada prateleira é nova e sempre tem solução: o app confere antes de mostrar. As garrafas vazias são a estratégia: mantenha uma livre pelo maior tempo possível.
 

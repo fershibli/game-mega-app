@@ -1427,6 +1427,36 @@ class ScreenshotTest {
     @Test fun bottlesSpongeDrinkingPt() = spongeShot("game_bottles_sponge_drinking_pt", 0.3f)
     @Test fun bottlesSpongeSqueezingPt() = spongeShot("game_bottles_sponge_squeezing_pt", 0.62f)
 
+    /** No pour left, in Portuguese: Undo offered with how many are left (Medium), then none left (Hard). */
+    @Test fun bottlesNoMovesPt() = noMovesShot("game_bottles_no_moves_pt", Difficulty.MEDIUM, 0, "Você ainda pode desfazer")
+    @Test fun bottlesNoUndoPt() = noMovesShot("game_bottles_no_undo_pt", Difficulty.HARD, 2, "não pode mais desfazer")
+
+    private fun noMovesShot(name: String, difficulty: Difficulty, undos: Int, waitText: String) {
+        val store = SaveStore(org.robolectric.RuntimeEnvironment.getApplication()).apply { clear() }
+        // Blue was just poured into the last empty bottle: nothing goes anywhere now.
+        val s = io.github.fershibli.megagames.games.bottles.BottlesState(
+            4,
+            start = listOf(listOf(0, 4, 2, 3), listOf(2, 4, 1, 4), emptyList(), listOf(1, 0, 1, 3), listOf(2, 3, 0, 3), listOf(4, 0, 1, 2)),
+            bottles = listOf(listOf(0, 4, 2, 3), listOf(2, 4, 1, 4), listOf(2), listOf(1, 0, 1, 3), listOf(2, 3, 0, 3), listOf(4, 0, 1)),
+            moves = 1,
+            history = listOf(io.github.fershibli.megagames.games.bottles.Bottles.encode(io.github.fershibli.megagames.games.bottles.Pour(5, 2, 2, 1))),
+            undos = undos,
+        ).let { it.copy(par = io.github.fershibli.megagames.games.bottles.Bottles.estimateMoves(it.start, it.capacity)) }
+        val saved = io.github.fershibli.megagames.core.SavedGame(GameId.BOTTLES.key, difficulty, io.github.fershibli.megagames.core.AppJson.encodeToJsonElement(io.github.fershibli.megagames.games.bottles.BottlesState.serializer(), s))
+        val settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)
+        rule.setContent {
+            MegaGamesTheme(settings) {
+                Box(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
+                    GameScreen(GameId.BOTTLES, difficulty, saved, store, settings, {}, askResume = false, onResumeAnswered = {}, onExit = {}, onNewOptions = {})
+                }
+            }
+        }
+        rule.waitUntil(60_000) { rule.onAllNodes(hasText(waitText, substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        rule.waitForIdle()
+        save(name)
+        store.clear()
+    }
+
     private fun spongeShot(name: String, at: Float) {
         rule.mainClock.autoAdvance = false
         val large = io.github.fershibli.megagames.games.bottles.Bottles.LARGE
@@ -1437,7 +1467,7 @@ class ScreenshotTest {
                 listOf(1, 2, 0, 3), listOf(1, 0, 3, 2), emptyList(),
             ),
             size = large,
-        )
+        ).let { it.copy(par = io.github.fershibli.megagames.games.bottles.Bottles.estimateMoves(it.start, it.capacity)) }
         val host = GameHost(GameId.BOTTLES, Difficulty.EASY, io.github.fershibli.megagames.core.AppJson.encodeToJsonElement(io.github.fershibli.megagames.games.bottles.BottlesState.serializer(), s), null, GameId.BOTTLES.variant("large")) {}
         rule.setContent {
             MegaGamesTheme(Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
@@ -1464,7 +1494,7 @@ class ScreenshotTest {
         rule.mainClock.autoAdvance = false
         val s = io.github.fershibli.megagames.games.bottles.BottlesState(
             4, listOf(listOf(0, 3, 1, 1), listOf(0, 3, 0, 1), listOf(1, 3, 3, 0), listOf(1), emptyList()),
-        )
+        ).let { it.copy(par = io.github.fershibli.megagames.games.bottles.Bottles.estimateMoves(it.start, it.capacity)) }
         val host = GameHost(GameId.BOTTLES, Difficulty.EASY, io.github.fershibli.megagames.core.AppJson.encodeToJsonElement(io.github.fershibli.megagames.games.bottles.BottlesState.serializer(), s), null) {}
         rule.setContent {
             MegaGamesTheme(Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {

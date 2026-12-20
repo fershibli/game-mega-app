@@ -14,7 +14,9 @@ import kotlin.random.Random
  * piece colors) and stands for one "dose" of liquid. A bottle holds at most [capacity] doses.
  * [history] keeps each pour as a small number (see [Bottles.encode]) so Undo can pour it back.
  * [size] is how big the bottles are ([Bottles.SMALL], [Bottles.MEDIUM] or [Bottles.LARGE]): saves
- * from before there were sizes have none and open as small bottles.
+ * from before there were sizes have none and open as small bottles. [undos] counts the pours taken
+ * back since the shelf started, for the levels that allow only a few (see [Bottles.undoLimit]):
+ * saves from before the limit have none and start counting from 0.
  */
 @Serializable
 data class BottlesState(
@@ -28,6 +30,11 @@ data class BottlesState(
     val hintFrom: Int = -1,
     val hintTo: Int = -1,
     val size: Int = Bottles.SMALL,
+    val undos: Int = 0,
+    /** About the fewest pours this shelf takes, worked out when it is made (0: not known yet). */
+    val par: Int = 0,
+    /** The fewest pours this shelf was solved in when that beat [par] (0: none yet). */
+    val record: Int = 0,
 ) {
     val solved: Boolean get() = Bottles.isSolved(bottles, capacity)
 }
@@ -146,22 +153,91 @@ object Bottles {
         return Pour(from, to, bottles[to].last(), amount)
     }
 
-    /** Pours [from] into [to] when it is allowed. Counts one move. */
+    /**
+     * Pours [from] into [to] when it is allowed. Counts one move. Solving the shelf in fewer pours
+     * than [BottlesState.par] (and than any record before) keeps that count as the record.
+     */
     fun pour(s: BottlesState, from: Int, to: Int): BottlesState {
         if (s.solved) return s
         val p = pourOf(s.bottles, s.capacity, from, to) ?: return s
-        return s.copy(bottles = apply(s.bottles, p), moves = s.moves + 1, history = s.history + encode(p), hintFrom = -1, hintTo = -1)
+        val next = s.copy(bottles = apply(s.bottles, p), moves = s.moves + 1, history = s.history + encode(p), hintFrom = -1, hintTo = -1)
+        return if (next.solved && beatsPar(next)) next.copy(record = next.moves) else next
     }
 
-    /** Pours the last pour back where it came from. */
+    /** True when the shelf, just solved, took fewer pours than its par and than its record. */
+    fun beatsPar(s: BottlesState): Boolean =
+        s.par > 0 && s.moves < s.par && (s.record == 0 || s.moves < s.record)
+
+    /** How many runs of one color the bottles hold: every run past one per color must still move. */
+    private fun runs(bottles: List<List<Int>>): Int {
+        var n = 0
+        for (b in bottles) for (i in b.indices) if (i == 0 || b[i] != b[i - 1]) n++
+        return n
+    }
+
+    /**
+     * About the fewest pours that solve [bottles]: a search that keeps, after each pour, the
+     * [width] arrangements with the fewest runs of color left, and stops at the first that is
+     * done. It is an estimate, not a proof: a sharp player may need fewer, which is a record.
+     * Never more than the way [solve] finds. 0 when there is no way out.
+     */
+    fun estimateMoves(bottles: List<List<Int>>, capacity: Int, width: Int = 120): Int {
+        if (isSolved(bottles, capacity)) return 0
+        val known = solve(bottles, capacity)?.size ?: return 0
+        val seen = HashSet<String>()
+        seen += key(bottles)
+        var layer = listOf(bottles)
+        for (depth in 1 until known) {
+            val next = ArrayList<List<List<Int>>>()
+            for (cur in layer) {
+                for (p in usefulPours(cur, capacity)) {
+                    val child = apply(cur, p)
+                    if (isSolved(child, capacity)) return depth
+                    if (seen.add(key(child))) next += child
+                }
+            }
+            if (next.isEmpty()) break
+            layer = if (next.size <= width) next else next.sortedBy { runs(it) }.subList(0, width)
+        }
+        return known
+    }
+
+    /**
+     * How many pours a level lets the player take back on one shelf: as many as they like on Easy,
+     * 3 on Medium and 2 on Hard, so the harder levels ask to think before pouring. `null`: no limit.
+     */
+    fun undoLimit(d: Difficulty): Int? = when (d) {
+        Difficulty.EASY -> null
+        Difficulty.MEDIUM -> 3
+        Difficulty.HARD, Difficulty.VERY_HARD -> 2
+    }
+
+    /** How many more pours can be taken back on [d]; `null`: as many as there are. */
+    fun undosLeft(s: BottlesState, d: Difficulty): Int? = undoLimit(d)?.let { (it - s.undos).coerceAtLeast(0) }
+
+    /** True when the last pour can be taken back: there is one, and [d] still allows it. */
+    fun canUndo(s: BottlesState, d: Difficulty): Boolean = s.history.isNotEmpty() && undosLeft(s, d) != 0
+
+    /** Pours the last pour back where it came from (counted in [BottlesState.undos]). */
     fun undo(s: BottlesState): BottlesState {
         val code = s.history.lastOrNull() ?: return s
         val p = decode(code, s.bottles)
         val back = Pour(p.to, p.from, p.color, p.amount)
-        return s.copy(bottles = apply(s.bottles, back), moves = (s.moves - 1).coerceAtLeast(0), history = s.history.dropLast(1), hintFrom = -1, hintTo = -1)
+        return s.copy(
+            bottles = apply(s.bottles, back), moves = (s.moves - 1).coerceAtLeast(0), history = s.history.dropLast(1),
+            hintFrom = -1, hintTo = -1, undos = s.undos + 1,
+        )
     }
 
-    fun restart(s: BottlesState): BottlesState = s.copy(bottles = s.start, moves = 0, history = emptyList(), hintFrom = -1, hintTo = -1)
+    /** Puts every layer back where the shelf started: a fresh try, with every Undo back too. */
+    fun restart(s: BottlesState): BottlesState = s.copy(bottles = s.start, moves = 0, history = emptyList(), hintFrom = -1, hintTo = -1, undos = 0)
+
+    /**
+     * True when no pour is worth making any more: none goes onto the same color and none into an
+     * empty bottle (moving a single-colored bottle into an empty one changes nothing). Only Undo
+     * or starting over help then.
+     */
+    fun outOfPours(s: BottlesState): Boolean = !s.solved && usefulPours(s.bottles, s.capacity).isEmpty()
 
     /** Marks the first pour of a way to the end, or [STUCK] when there is none from here. */
     fun hint(s: BottlesState): BottlesState {
@@ -256,11 +332,12 @@ object Bottles {
             val gap = if (wins in wanted) 0 else if (wins < wanted.first) wanted.first - wins else wins - wanted.last
             if (gap >= closestGap) return@repeat
             if (solve(bottles, lv.capacity) == null) return@repeat
-            if (gap == 0) return BottlesState(lv.capacity, bottles, size = size)
+            if (gap == 0) return BottlesState(lv.capacity, bottles, size = size, par = estimateMoves(bottles, lv.capacity))
             closest = bottles
             closestGap = gap
         }
-        return BottlesState(lv.capacity, closest ?: newGame(d, random, size).start, size = size)
+        val chosen = closest ?: return newGame(d, random, size)
+        return BottlesState(lv.capacity, chosen, size = size, par = estimateMoves(chosen, lv.capacity))
     }
 
     /** How many shuffles [newGame] tries before it settles for the closest one. */

@@ -75,6 +75,35 @@ class BottlesUiTest {
         assertTrue(outcome.detail!!.contains("Sorted with moves: 3"))
     }
 
+    /** A shelf with no pour left, reached by pouring blue from the third bottle onto red. */
+    private fun stuck(undos: Int) = BottlesState(
+        2, listOf(listOf(0), listOf(1, 0), listOf(2, 1)), bottles = listOf(listOf(0, 1), listOf(1, 0), listOf(2)),
+        moves = 1, history = listOf(Bottles.encode(io.github.fershibli.megagames.games.bottles.Pour(2, 0, 1, 1))), undos = undos,
+    )
+
+    @Test
+    fun withNoPourLeftUndoIsOfferedWithHowManyAreLeft() {
+        val host = GameHost(GameId.BOTTLES, Difficulty.MEDIUM, AppJson.encodeToJsonElement(BottlesState.serializer(), stuck(0)), null) {}
+        rule.setContent { MegaGamesTheme(Settings()) { GameContent(GameId.BOTTLES, host) } }
+        waitFor("No moves left")
+        waitFor("You can still undo 3 times.")
+        rule.onAllNodes(hasText("Undo (3)"))[0].performClick()
+        waitFor("Moves: 0")
+        waitFor("Undo (2)")
+    }
+
+    @Test
+    fun withNoPourAndNoUndoLeftTheShelfCanStartOver() {
+        val host = GameHost(GameId.BOTTLES, Difficulty.HARD, AppJson.encodeToJsonElement(BottlesState.serializer(), stuck(2)), null) {}
+        rule.setContent { MegaGamesTheme(Settings()) { GameContent(GameId.BOTTLES, host) } }
+        waitFor("you cannot undo any more")
+        waitFor("Moves: 1")
+        waitFor("Undo (0)")
+        rule.onAllNodes(hasText("Restart"))[1].performClick()
+        waitFor("Moves: 0")
+        waitFor("Undo (2)")
+    }
+
     @Test
     fun theSpongeCarriesTheLiquidOfTheTallTubesUntilTheyAreSorted() {
         var outcome: GameOutcome? = null

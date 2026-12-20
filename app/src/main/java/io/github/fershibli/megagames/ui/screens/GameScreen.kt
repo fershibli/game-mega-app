@@ -44,7 +44,9 @@ import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.games.GameContent
 import io.github.fershibli.megagames.ui.components.BigDialog
 import io.github.fershibli.megagames.ui.components.FloatingGear
+import io.github.fershibli.megagames.ui.components.GameExits
 import io.github.fershibli.megagames.ui.components.LocalAskRestart
+import io.github.fershibli.megagames.ui.components.LocalGameExits
 import io.github.fershibli.megagames.ui.components.TopBar
 import io.github.fershibli.megagames.ui.theme.LocalGameCovered
 import io.github.fershibli.megagames.ui.theme.LocalPalette
@@ -162,6 +164,7 @@ fun GameScreen(
                 CompositionLocalProvider(
                     LocalUpdateSettings provides onSettingsChange, LocalGameCovered provides showSettings,
                     LocalAskRestart provides { restart: () -> Unit -> pendingRestart = restart },
+                    LocalGameExits provides GameExits(onNewOptions.takeUnless { lasting }, onExit),
                 ) {
                     key(session) { ProvideGameLanguage(language) { gameContent(game, host) } }
                 }
