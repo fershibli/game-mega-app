@@ -74,6 +74,46 @@ class BottlesTest {
     }
 
     @Test
+    fun undoIsFreeOnEasyAndCountedOnMediumAndHardUntilARestart() {
+        assertNull(Bottles.undoLimit(Difficulty.EASY))
+        assertEquals(3, Bottles.undoLimit(Difficulty.MEDIUM))
+        assertEquals(2, Bottles.undoLimit(Difficulty.HARD))
+        var s = BottlesState(4, listOf(listOf(red, blue), listOf(blue), listOf(red), emptyList()))
+        // Pour back and forth, taking each pour back on Hard: two undos, then no more.
+        repeat(2) {
+            s = Bottles.pour(s, 0, 1)
+            assertTrue(Bottles.canUndo(s, Difficulty.HARD))
+            s = Bottles.undo(s)
+        }
+        assertEquals(2, s.undos)
+        assertEquals(0, Bottles.undosLeft(s, Difficulty.HARD))
+        s = Bottles.pour(s, 0, 1)
+        assertFalse(Bottles.canUndo(s, Difficulty.HARD))
+        assertEquals(1, Bottles.undosLeft(s, Difficulty.MEDIUM))
+        assertTrue(Bottles.canUndo(s, Difficulty.EASY))
+        assertNull(Bottles.undosLeft(s, Difficulty.EASY))
+        // Nothing to take back means no undo, whatever the level.
+        assertFalse(Bottles.canUndo(Bottles.restart(s), Difficulty.EASY))
+        // Starting the shelf over gives every undo back.
+        assertEquals(0, Bottles.restart(s).undos)
+        // A save from before the limit has no count and starts from 0.
+        val old = io.github.fershibli.megagames.core.AppJson.decodeFromString(BottlesState.serializer(), """{"capacity":4,"start":[[0,1],[1]]}""")
+        assertEquals(0, old.undos)
+    }
+
+    @Test
+    fun noPourIsLeftWhenNothingGoesOntoItsColorOrIntoAnEmptyBottle() {
+        // Full bottles of mixed colors and no room: out of pours.
+        assertTrue(Bottles.outOfPours(BottlesState(2, listOf(listOf(red, blue), listOf(blue, red)))))
+        // An empty bottle always takes a mixed bottle's top.
+        assertFalse(Bottles.outOfPours(BottlesState(2, listOf(listOf(red, blue), listOf(blue, red), emptyList()))))
+        // A top that goes onto its own color is a pour too.
+        assertFalse(Bottles.outOfPours(BottlesState(3, listOf(listOf(red, blue), listOf(blue, red, red), listOf(yellow, yellow, blue)))))
+        // A finished shelf is not stuck.
+        assertFalse(Bottles.outOfPours(BottlesState(2, listOf(listOf(red, red), listOf(blue, blue)))))
+    }
+
+    @Test
     fun theWayTheSolverFindsReallySortsTheBottles() {
         val s = Bottles.newGame(Difficulty.MEDIUM, Random(7))
         var b = s

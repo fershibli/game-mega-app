@@ -25,6 +25,7 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -32,15 +33,18 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.fershibli.megagames.R
+import io.github.fershibli.megagames.core.Difficulty
 import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.GameOutcome
 import io.github.fershibli.megagames.ui.components.ActionBar
 import io.github.fershibli.megagames.ui.components.AppIcon
 import io.github.fershibli.megagames.ui.components.BigButton
+import io.github.fershibli.megagames.ui.components.BigDialog
 import io.github.fershibli.megagames.ui.components.ButtonStyle
 import io.github.fershibli.megagames.ui.components.GameLayout
 import io.github.fershibli.megagames.ui.components.LoadGame
 import io.github.fershibli.megagames.ui.components.LocalAskRestart
+import io.github.fershibli.megagames.ui.components.LocalGameExits
 import io.github.fershibli.megagames.ui.components.LocalTutorial
 import io.github.fershibli.megagames.ui.components.StatusPill
 import io.github.fershibli.megagames.ui.components.lets
@@ -95,6 +99,11 @@ private fun BottlesScreen(state: MutableState<BottlesState>, host: GameHost) {
     // The bottles hop one after the other at the end.
     val cheer = remember { Animatable(0f) }
     var board by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    // The level sets how many pours can be taken back; a lesson always allows them.
+    val level = if (guide != null) Difficulty.EASY else host.difficulty
+    // The question shown when no pour is left (see [Bottles.outOfPours]).
+    var noMoves by remember { mutableStateOf(false) }
+    val exits = LocalGameExits.current
 
     fun lower(i: Int) {
         if (i !in lifts.indices) return
@@ -158,6 +167,7 @@ private fun BottlesScreen(state: MutableState<BottlesState>, host: GameHost) {
     }
 
     fun undo() {
+        if (!Bottles.canUndo(state.value, level)) return
         settle()
         if (selected >= 0) lower(selected)
         selected = -1
@@ -183,6 +193,15 @@ private fun BottlesScreen(state: MutableState<BottlesState>, host: GameHost) {
         selected = -1
         note = Note.NONE
         state.value = Bottles.restart(state.value)
+    }
+
+    // When no pour is left, once the last pour has ended on screen, ask what to do next.
+    LaunchedEffect(s.bottles, s.undos) {
+        noMoves = false
+        if (!Bottles.outOfPours(s) || host.finished || guide != null) return@LaunchedEffect
+        snapshotFlow { show }.first { it == null }
+        pace.wait(NO_MOVES_PAUSE_MS)
+        noMoves = true
     }
 
     LaunchedEffect(s.solved) {
@@ -226,7 +245,7 @@ private fun BottlesScreen(state: MutableState<BottlesState>, host: GameHost) {
         status = {
             val line = when {
                 s.solved -> stringResource(R.string.bottles_done)
-                s.hintFrom == Bottles.STUCK -> stringResource(R.string.bottles_stuck)
+                s.hintFrom == Bottles.STUCK || Bottles.outOfPours(s) -> stringResource(R.string.bottles_stuck)
                 s.hintFrom >= 0 -> stringResource(R.string.bottles_hint_move)
                 note == Note.PICK -> stringResource(R.string.bottles_pick)
                 note == Note.CANNOT -> stringResource(R.string.bottles_cannot)
@@ -234,8 +253,11 @@ private fun BottlesScreen(state: MutableState<BottlesState>, host: GameHost) {
             }
             // Always three lines tall, so the shelf never jumps when the message under the moves gets shorter or longer.
             StatusPill(Modifier.testTag("bottles-status"), emphasized = s.solved) {
+                // On the levels that count them, how many pours can still be taken back.
+                val left = Bottles.undosLeft(s, level)
+                val counts = stringResource(R.string.bottles_moves, s.moves) + if (left == null) "" else "  ·  " + stringResource(R.string.bottles_undo_left, left)
                 Text(
-                    stringResource(R.string.bottles_moves, s.moves) + "\n" + line, Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                    counts + "\n" + line, Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
                     color = if (s.solved) p.onPrimary else p.text, style = MaterialTheme.typography.titleMedium,
                     textAlign = TextAlign.Center, minLines = 3, maxLines = 3, overflow = TextOverflow.Ellipsis,
                 )
@@ -246,7 +268,7 @@ private fun BottlesScreen(state: MutableState<BottlesState>, host: GameHost) {
             ActionBar {
                 BigButton(
                     stringResource(R.string.undo), { undo(); guide?.completed() }, Modifier.tutorialSpot("undo").testTag("bottles-undo"),
-                    icon = AppIcon.UNDO, style = ButtonStyle.SECONDARY, enabled = playing && s.history.isNotEmpty() && guide.lets("undo"), compact = true,
+                    icon = AppIcon.UNDO, style = ButtonStyle.SECONDARY, enabled = playing && Bottles.canUndo(s, level) && guide.lets("undo"), compact = true,
                 )
                 BigButton(
                     stringResource(R.string.hint), { hint(); guide?.completed() }, Modifier.tutorialSpot("hint").testTag("bottles-hint"),
@@ -289,4 +311,45 @@ private fun BottlesScreen(state: MutableState<BottlesState>, host: GameHost) {
             )
         }
     }
+
+    if (noMoves) {
+        val left = Bottles.undosLeft(s, level)
+        val title = stringResource(R.string.bottles_no_moves_title)
+        if (Bottles.canUndo(s, level)) {
+            // Undo is still there: offer it, with how many are left on the levels that count them.
+            BigDialog(
+                title = title,
+                message = if (left == null) stringResource(R.string.bottles_no_moves_undo_free)
+                else pluralStringResource(R.plurals.bottles_no_moves_undo, left, left),
+                onDismiss = { noMoves = false },
+                buttons = listOf(
+                    undoLabel(s, level) to { noMoves = false; undo() },
+                    stringResource(R.string.bottles_restart) to { noMoves = false; restart() },
+                ),
+            )
+        } else {
+            // Nothing left to take back: start this shelf over, choose other options or leave.
+            BigDialog(
+                title = title,
+                message = stringResource(R.string.bottles_no_moves_end),
+                onDismiss = {},
+                dismissible = false,
+                buttons = listOfNotNull(
+                    stringResource(R.string.bottles_restart) to { noMoves = false; restart() },
+                    exits?.newOptions?.let { stringResource(R.string.new_game_options) to it },
+                    exits?.let { stringResource(R.string.main_menu) to it.mainMenu },
+                ),
+            )
+        }
+    }
 }
+
+/** "Undo", with how many are left on the levels that count them. */
+@Composable
+private fun undoLabel(s: BottlesState, level: Difficulty): String {
+    val left = Bottles.undosLeft(s, level)
+    return if (left == null) stringResource(R.string.undo) else stringResource(R.string.bottles_undo_left, left)
+}
+
+/** The pause, once no pour is left, before the question comes up (scaled by the player's pace). */
+private const val NO_MOVES_PAUSE_MS = 400L

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_bottles">Color bottles</string>
-    <string name="howto_bottles">Sort the colors so that each bottle holds just one. Tap a bottle to pick it up, then tap where to pour: the liquid on top goes onto the same color or into an empty bottle, as much as fits. Undo pours back; Hint shows a good pour. Choose small bottles, medium bottles or tall tubes, where a sponge carries the liquid. On Easy most obvious pours work; on Hard, plan before you pour.</string>
+    <string name="howto_bottles">Sort the colors so that each bottle holds just one. Tap a bottle to pick it up, then tap where to pour: the liquid on top goes onto the same color or into an empty bottle, as much as fits. Undo pours back; Hint shows a good pour. Choose small bottles, medium bottles or tall tubes, where a sponge carries the liquid. On Easy most obvious pours work; on Hard, plan before you pour. Undo has no limit on Easy; on Medium you get 3 and on Hard 2.</string>
     <string name="bottles_moves">Moves: %1$d</string>
     <string name="bottles_goal">Pour until each bottle holds a single color.</string>
     <string name="bottles_pick">Now tap the bottle to pour into.</string>
@@ -19,4 +19,12 @@
     <string name="bottles_variant_medium_desc">Taller bottles of 6 or 7 doses: more layers to sort.</string>
     <string name="bottles_variant_large">Tall tubes</string>
     <string name="bottles_variant_large_desc">Tubes of 8 to 12 doses. They stay on the shelf: a sponge drinks the liquid on top and squeezes it into the other tube.</string>
+    <string name="bottles_undo_left">Undo (%1$d)</string>
+    <string name="bottles_no_moves_title">No moves left</string>
+    <plurals name="bottles_no_moves_undo">
+        <item quantity="one">No pour is left. You can still undo %1$d time.</item>
+        <item quantity="other">No pour is left. You can still undo %1$d times.</item>
+    </plurals>
+    <string name="bottles_no_moves_undo_free">No pour is left. Undo a pour to try another way.</string>
+    <string name="bottles_no_moves_end">No pour is left and you cannot undo any more. Start this shelf over, choose other options or go back to the main menu.</string>
 </resources>

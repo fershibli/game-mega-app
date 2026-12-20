@@ -9,7 +9,8 @@ Un estante de botellas de cristal, cada una con capas de líquido de colores tod
 - Solo se vierte la capa de arriba, y va **sobre el mismo color** o **a una botella vacía**. Si arriba hay varias capas del mismo color, van juntas todas las que quepan.
 - Una botella que no acepta el color tiembla un poco, y no se pierde nada.
 - Una botella llena de un solo color recibe un corcho. Cuando todos los colores están separados, la partida está ganada.
-- **Deshacer** devuelve el vertido, tantas veces como quieras; **Reiniciar** pone cada capa donde empezó y siempre pregunta antes; **Pista** marca una botella y muestra con un contorno discontinuo dónde verterla en un camino que resuelve el estante. Si ya no hay salida, la Pista lo dice, y Deshacer o Reiniciar te sacan.
+- **Deshacer** devuelve el vertido: tantas veces como quieras en Fácil, 3 veces en Medio y 2 en Difícil (Reiniciar las devuelve); **Reiniciar** pone cada capa donde empezó y siempre pregunta antes; **Pista** marca una botella y muestra con un contorno discontinuo dónde verterla en un camino que resuelve el estante. Si ya no hay salida, la Pista lo dice, y Deshacer o Reiniciar te sacan.
+- Cuando no quedan jugadas, el juego ofrece **Deshacer** con cuántas veces quedan; si no queda ninguna, ofrece reiniciar el estante, elegir otras opciones o volver al menú principal.
 
 Cada estante es nuevo y siempre tiene solución: la app lo comprueba antes de mostrarlo. Las botellas vacías son la estrategia: mantén una libre todo el tiempo que puedas.
 

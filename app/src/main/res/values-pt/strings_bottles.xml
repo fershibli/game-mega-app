@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_bottles">Garrafas coloridas</string>
-    <string name="howto_bottles">Separe as cores para que cada garrafa fique com uma só. Toque em uma garrafa para pegá-la e depois onde despejar: o líquido de cima vai sobre a mesma cor ou para uma garrafa vazia, o quanto couber. Desfazer devolve; Dica mostra um bom despejo. Escolha garrafas pequenas, médias ou tubos altos, em que uma esponja leva o líquido. No Fácil quase todo despejo óbvio dá certo; no Difícil, planeje antes de despejar.</string>
+    <string name="howto_bottles">Separe as cores para que cada garrafa fique com uma só. Toque em uma garrafa para pegá-la e depois onde despejar: o líquido de cima vai sobre a mesma cor ou para uma garrafa vazia, o quanto couber. Desfazer devolve; Dica mostra um bom despejo. Escolha garrafas pequenas, médias ou tubos altos, em que uma esponja leva o líquido. No Fácil quase todo despejo óbvio dá certo; no Difícil, planeje antes de despejar. O Desfazer não tem limite no Fácil; no Médio são 3 e no Difícil, 2.</string>
     <string name="bottles_moves">Movimentos: %1$d</string>
     <string name="bottles_goal">Despeje até cada garrafa ficar com uma cor só.</string>
     <string name="bottles_pick">Agora toque na garrafa onde despejar.</string>
@@ -19,4 +19,13 @@
     <string name="bottles_variant_medium_desc">Garrafas mais altas, de 6 ou 7 doses: mais camadas para separar.</string>
     <string name="bottles_variant_large">Tubos altos</string>
     <string name="bottles_variant_large_desc">Tubos de 8 a 12 doses. Eles ficam na prateleira: uma esponja suga o líquido de cima e espreme no outro tubo.</string>
+    <string name="bottles_undo_left">Desfazer (%1$d)</string>
+    <string name="bottles_no_moves_title">Sem jogadas</string>
+    <plurals name="bottles_no_moves_undo">
+        <item quantity="one">Não há mais jogadas possíveis. Você ainda pode desfazer %1$d vez.</item>
+        <item quantity="many">Não há mais jogadas possíveis. Você ainda pode desfazer %1$d vezes.</item>
+        <item quantity="other">Não há mais jogadas possíveis. Você ainda pode desfazer %1$d vezes.</item>
+    </plurals>
+    <string name="bottles_no_moves_undo_free">Não há mais jogadas possíveis. Desfaça um despejo para tentar outro caminho.</string>
+    <string name="bottles_no_moves_end">Não há mais jogadas e você não pode mais desfazer. Recomece esta prateleira, escolha outras opções ou volte ao menu principal.</string>
 </resources>

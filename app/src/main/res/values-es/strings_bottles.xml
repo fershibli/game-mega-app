@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_bottles">Botellas de colores</string>
-    <string name="howto_bottles">Separa los colores para que cada botella tenga uno solo. Toca una botella para tomarla y luego dónde verter: el líquido de arriba va sobre el mismo color o a una botella vacía, todo lo que quepa. Deshacer lo devuelve; Pista muestra un buen vertido. Elige botellas pequeñas, medianas o tubos altos, donde una esponja lleva el líquido. En Fácil casi todo vertido obvio funciona; en Difícil, planea antes de verter.</string>
+    <string name="howto_bottles">Separa los colores para que cada botella tenga uno solo. Toca una botella para tomarla y luego dónde verter: el líquido de arriba va sobre el mismo color o a una botella vacía, todo lo que quepa. Deshacer lo devuelve; Pista muestra un buen vertido. Elige botellas pequeñas, medianas o tubos altos, donde una esponja lleva el líquido. En Fácil casi todo vertido obvio funciona; en Difícil, planea antes de verter. Deshacer no tiene límite en Fácil; en Medio tienes 3 y en Difícil, 2.</string>
     <string name="bottles_moves">Movimientos: %1$d</string>
     <string name="bottles_goal">Vierte hasta que cada botella tenga un solo color.</string>
     <string name="bottles_pick">Ahora toca la botella donde verter.</string>
@@ -19,4 +19,13 @@
     <string name="bottles_variant_medium_desc">Botellas más altas, de 6 o 7 dosis: más capas para ordenar.</string>
     <string name="bottles_variant_large">Tubos altos</string>
     <string name="bottles_variant_large_desc">Tubos de 8 a 12 dosis. Se quedan en el estante: una esponja absorbe el líquido de arriba y lo exprime en el otro tubo.</string>
+    <string name="bottles_undo_left">Deshacer (%1$d)</string>
+    <string name="bottles_no_moves_title">Sin jugadas</string>
+    <plurals name="bottles_no_moves_undo">
+        <item quantity="one">No quedan jugadas posibles. Todavía puedes deshacer %1$d vez.</item>
+        <item quantity="many">No quedan jugadas posibles. Todavía puedes deshacer %1$d veces.</item>
+        <item quantity="other">No quedan jugadas posibles. Todavía puedes deshacer %1$d veces.</item>
+    </plurals>
+    <string name="bottles_no_moves_undo_free">No quedan jugadas posibles. Deshaz un vertido para probar otro camino.</string>
+    <string name="bottles_no_moves_end">No quedan jugadas y ya no puedes deshacer. Reinicia este estante, elige otras opciones o vuelve al menú principal.</string>
 </resources>

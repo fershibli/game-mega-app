@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_bottles">Farbflaschen</string>
-    <string name="howto_bottles">Sortiere die Farben, bis jede Flasche nur noch eine enthält. Tippe eine Flasche an, um sie zu nehmen, dann die, in die du gießen willst: Die obere Flüssigkeit kommt auf dieselbe Farbe oder in eine leere Flasche, so viel hineinpasst. Rückgängig gießt zurück; Tipp zeigt einen guten Zug. Wählen Sie kleine Flaschen, mittlere Flaschen oder hohe Röhrchen, bei denen ein Schwamm die Flüssigkeit trägt. Auf Leicht klappt fast jedes naheliegende Umgießen; auf Schwer planen Sie, bevor Sie gießen.</string>
+    <string name="howto_bottles">Sortiere die Farben, bis jede Flasche nur noch eine enthält. Tippe eine Flasche an, um sie zu nehmen, dann die, in die du gießen willst: Die obere Flüssigkeit kommt auf dieselbe Farbe oder in eine leere Flasche, so viel hineinpasst. Rückgängig gießt zurück; Tipp zeigt einen guten Zug. Wählen Sie kleine Flaschen, mittlere Flaschen oder hohe Röhrchen, bei denen ein Schwamm die Flüssigkeit trägt. Auf Leicht klappt fast jedes naheliegende Umgießen; auf Schwer planen Sie, bevor Sie gießen. Rückgängig ist auf Leicht unbegrenzt; auf Mittel hast du 3 und auf Schwer 2.</string>
     <string name="bottles_moves">Züge: %1$d</string>
     <string name="bottles_goal">Gieße, bis jede Flasche nur eine Farbe hat.</string>
     <string name="bottles_pick">Tippe jetzt die Flasche an, in die gegossen wird.</string>
@@ -19,4 +19,12 @@
     <string name="bottles_variant_medium_desc">Höhere Flaschen mit 6 oder 7 Portionen: mehr Schichten zum Sortieren.</string>
     <string name="bottles_variant_large">Hohe Röhrchen</string>
     <string name="bottles_variant_large_desc">Röhrchen mit 8 bis 12 Portionen. Sie bleiben im Regal: Ein Schwamm saugt die obere Flüssigkeit auf und drückt sie ins andere Röhrchen.</string>
+    <string name="bottles_undo_left">Rückgängig (%1$d)</string>
+    <string name="bottles_no_moves_title">Keine Züge mehr</string>
+    <plurals name="bottles_no_moves_undo">
+        <item quantity="one">Es ist kein Umgießen mehr möglich. Du kannst noch %1$d-mal rückgängig machen.</item>
+        <item quantity="other">Es ist kein Umgießen mehr möglich. Du kannst noch %1$d-mal rückgängig machen.</item>
+    </plurals>
+    <string name="bottles_no_moves_undo_free">Es ist kein Umgießen mehr möglich. Mache ein Umgießen rückgängig, um einen anderen Weg zu versuchen.</string>
+    <string name="bottles_no_moves_end">Es ist kein Umgießen mehr möglich und du kannst nichts mehr rückgängig machen. Beginne dieses Regal neu, wähle andere Optionen oder geh zurück zum Hauptmenü.</string>
 </resources>

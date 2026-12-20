@@ -14,7 +14,9 @@ import kotlin.random.Random
  * piece colors) and stands for one "dose" of liquid. A bottle holds at most [capacity] doses.
  * [history] keeps each pour as a small number (see [Bottles.encode]) so Undo can pour it back.
  * [size] is how big the bottles are ([Bottles.SMALL], [Bottles.MEDIUM] or [Bottles.LARGE]): saves
- * from before there were sizes have none and open as small bottles.
+ * from before there were sizes have none and open as small bottles. [undos] counts the pours taken
+ * back since the shelf started, for the levels that allow only a few (see [Bottles.undoLimit]):
+ * saves from before the limit have none and start counting from 0.
  */
 @Serializable
 data class BottlesState(
@@ -28,6 +30,7 @@ data class BottlesState(
     val hintFrom: Int = -1,
     val hintTo: Int = -1,
     val size: Int = Bottles.SMALL,
+    val undos: Int = 0,
 ) {
     val solved: Boolean get() = Bottles.isSolved(bottles, capacity)
 }
@@ -153,15 +156,42 @@ object Bottles {
         return s.copy(bottles = apply(s.bottles, p), moves = s.moves + 1, history = s.history + encode(p), hintFrom = -1, hintTo = -1)
     }
 
-    /** Pours the last pour back where it came from. */
+    /**
+     * How many pours a level lets the player take back on one shelf: as many as they like on Easy,
+     * 3 on Medium and 2 on Hard, so the harder levels ask to think before pouring. `null`: no limit.
+     */
+    fun undoLimit(d: Difficulty): Int? = when (d) {
+        Difficulty.EASY -> null
+        Difficulty.MEDIUM -> 3
+        Difficulty.HARD, Difficulty.VERY_HARD -> 2
+    }
+
+    /** How many more pours can be taken back on [d]; `null`: as many as there are. */
+    fun undosLeft(s: BottlesState, d: Difficulty): Int? = undoLimit(d)?.let { (it - s.undos).coerceAtLeast(0) }
+
+    /** True when the last pour can be taken back: there is one, and [d] still allows it. */
+    fun canUndo(s: BottlesState, d: Difficulty): Boolean = s.history.isNotEmpty() && undosLeft(s, d) != 0
+
+    /** Pours the last pour back where it came from (counted in [BottlesState.undos]). */
     fun undo(s: BottlesState): BottlesState {
         val code = s.history.lastOrNull() ?: return s
         val p = decode(code, s.bottles)
         val back = Pour(p.to, p.from, p.color, p.amount)
-        return s.copy(bottles = apply(s.bottles, back), moves = (s.moves - 1).coerceAtLeast(0), history = s.history.dropLast(1), hintFrom = -1, hintTo = -1)
+        return s.copy(
+            bottles = apply(s.bottles, back), moves = (s.moves - 1).coerceAtLeast(0), history = s.history.dropLast(1),
+            hintFrom = -1, hintTo = -1, undos = s.undos + 1,
+        )
     }
 
-    fun restart(s: BottlesState): BottlesState = s.copy(bottles = s.start, moves = 0, history = emptyList(), hintFrom = -1, hintTo = -1)
+    /** Puts every layer back where the shelf started: a fresh try, with every Undo back too. */
+    fun restart(s: BottlesState): BottlesState = s.copy(bottles = s.start, moves = 0, history = emptyList(), hintFrom = -1, hintTo = -1, undos = 0)
+
+    /**
+     * True when no pour is worth making any more: none goes onto the same color and none into an
+     * empty bottle (moving a single-colored bottle into an empty one changes nothing). Only Undo
+     * or starting over help then.
+     */
+    fun outOfPours(s: BottlesState): Boolean = !s.solved && usefulPours(s.bottles, s.capacity).isEmpty()
 
     /** Marks the first pour of a way to the end, or [STUCK] when there is none from here. */
     fun hint(s: BottlesState): BottlesState {
