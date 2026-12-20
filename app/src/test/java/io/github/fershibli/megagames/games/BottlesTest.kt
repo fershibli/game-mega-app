@@ -102,6 +102,58 @@ class BottlesTest {
     }
 
     @Test
+    fun everyNewShelfKnowsAboutTheFewestPoursAndNeverMoreThanAWayOut() {
+        for (size in listOf(Bottles.SMALL, Bottles.MEDIUM, Bottles.LARGE)) {
+            for (d in listOf(Difficulty.EASY, Difficulty.MEDIUM, Difficulty.HARD)) {
+                repeat(3) { seed ->
+                    val s = Bottles.newGame(d, Random(seed * 7 + size), size)
+                    val way = Bottles.solve(s.start, s.capacity)!!.size
+                    // Every run of color past one per color has to move at least once.
+                    val runs = s.start.sumOf { b -> b.indices.count { i -> i == 0 || b[i] != b[i - 1] } }
+                    val colors = s.start.flatten().toSet().size
+                    assertTrue("$size $d par ${s.par} way $way", s.par in (runs - colors)..way)
+                }
+            }
+        }
+        // Already done takes no pour; no way out gives no estimate.
+        assertEquals(0, Bottles.estimateMoves(listOf(listOf(red, red), emptyList()), 2))
+        assertEquals(0, Bottles.estimateMoves(listOf(listOf(red, blue), listOf(blue, red)), 2))
+        // One pour away is one pour.
+        assertEquals(1, Bottles.estimateMoves(listOf(listOf(blue), listOf(blue), listOf(red, red)), 2))
+    }
+
+    @Test
+    fun solvingInFewerPoursThanTheMinimumKeepsARecordThatSurvivesARestart() {
+        val shelf = listOf(listOf(blue), listOf(blue), listOf(red, red))
+        // A par of 3 for a shelf solved in 1 pour: a record of 1.
+        var s = Bottles.pour(BottlesState(2, shelf, par = 3), 0, 1)
+        assertTrue(s.solved)
+        assertEquals(1, s.record)
+        // Starting over keeps both the minimum and the record.
+        s = Bottles.restart(s)
+        assertEquals(3, s.par)
+        assertEquals(1, s.record)
+        // Matching the minimum is fine but no record.
+        val even = Bottles.pour(BottlesState(2, shelf, par = 1), 0, 1)
+        assertTrue(even.solved)
+        assertEquals(0, even.record)
+        // Without a known minimum there is nothing to beat.
+        assertEquals(0, Bottles.pour(BottlesState(2, shelf), 0, 1).record)
+        // A save from before the minimum has neither and works it out later.
+        val old = io.github.fershibli.megagames.core.AppJson.decodeFromString(BottlesState.serializer(), """{"capacity":4,"start":[[0,1],[1]]}""")
+        assertEquals(0, old.par)
+        assertEquals(0, old.record)
+    }
+
+    @Test
+    fun theMinimumIsWorkedOutQuicklyEnoughForTheBiggestShelf() {
+        val s = Bottles.newGame(Difficulty.HARD, Random(5), Bottles.LARGE)
+        val start = System.nanoTime()
+        Bottles.estimateMoves(s.start, s.capacity)
+        assertTrue((System.nanoTime() - start) / 1_000_000 < 2_000)
+    }
+
+    @Test
     fun noPourIsLeftWhenNothingGoesOntoItsColorOrIntoAnEmptyBottle() {
         // Full bottles of mixed colors and no room: out of pours.
         assertTrue(Bottles.outOfPours(BottlesState(2, listOf(listOf(red, blue), listOf(blue, red)))))

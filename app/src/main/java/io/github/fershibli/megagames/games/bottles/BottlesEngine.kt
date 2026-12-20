@@ -31,6 +31,10 @@ data class BottlesState(
     val hintTo: Int = -1,
     val size: Int = Bottles.SMALL,
     val undos: Int = 0,
+    /** About the fewest pours this shelf takes, worked out when it is made (0: not known yet). */
+    val par: Int = 0,
+    /** The fewest pours this shelf was solved in when that beat [par] (0: none yet). */
+    val record: Int = 0,
 ) {
     val solved: Boolean get() = Bottles.isSolved(bottles, capacity)
 }
@@ -149,11 +153,53 @@ object Bottles {
         return Pour(from, to, bottles[to].last(), amount)
     }
 
-    /** Pours [from] into [to] when it is allowed. Counts one move. */
+    /**
+     * Pours [from] into [to] when it is allowed. Counts one move. Solving the shelf in fewer pours
+     * than [BottlesState.par] (and than any record before) keeps that count as the record.
+     */
     fun pour(s: BottlesState, from: Int, to: Int): BottlesState {
         if (s.solved) return s
         val p = pourOf(s.bottles, s.capacity, from, to) ?: return s
-        return s.copy(bottles = apply(s.bottles, p), moves = s.moves + 1, history = s.history + encode(p), hintFrom = -1, hintTo = -1)
+        val next = s.copy(bottles = apply(s.bottles, p), moves = s.moves + 1, history = s.history + encode(p), hintFrom = -1, hintTo = -1)
+        return if (next.solved && beatsPar(next)) next.copy(record = next.moves) else next
+    }
+
+    /** True when the shelf, just solved, took fewer pours than its par and than its record. */
+    fun beatsPar(s: BottlesState): Boolean =
+        s.par > 0 && s.moves < s.par && (s.record == 0 || s.moves < s.record)
+
+    /** How many runs of one color the bottles hold: every run past one per color must still move. */
+    private fun runs(bottles: List<List<Int>>): Int {
+        var n = 0
+        for (b in bottles) for (i in b.indices) if (i == 0 || b[i] != b[i - 1]) n++
+        return n
+    }
+
+    /**
+     * About the fewest pours that solve [bottles]: a search that keeps, after each pour, the
+     * [width] arrangements with the fewest runs of color left, and stops at the first that is
+     * done. It is an estimate, not a proof: a sharp player may need fewer, which is a record.
+     * Never more than the way [solve] finds. 0 when there is no way out.
+     */
+    fun estimateMoves(bottles: List<List<Int>>, capacity: Int, width: Int = 120): Int {
+        if (isSolved(bottles, capacity)) return 0
+        val known = solve(bottles, capacity)?.size ?: return 0
+        val seen = HashSet<String>()
+        seen += key(bottles)
+        var layer = listOf(bottles)
+        for (depth in 1 until known) {
+            val next = ArrayList<List<List<Int>>>()
+            for (cur in layer) {
+                for (p in usefulPours(cur, capacity)) {
+                    val child = apply(cur, p)
+                    if (isSolved(child, capacity)) return depth
+                    if (seen.add(key(child))) next += child
+                }
+            }
+            if (next.isEmpty()) break
+            layer = if (next.size <= width) next else next.sortedBy { runs(it) }.subList(0, width)
+        }
+        return known
     }
 
     /**
@@ -286,11 +332,12 @@ object Bottles {
             val gap = if (wins in wanted) 0 else if (wins < wanted.first) wanted.first - wins else wins - wanted.last
             if (gap >= closestGap) return@repeat
             if (solve(bottles, lv.capacity) == null) return@repeat
-            if (gap == 0) return BottlesState(lv.capacity, bottles, size = size)
+            if (gap == 0) return BottlesState(lv.capacity, bottles, size = size, par = estimateMoves(bottles, lv.capacity))
             closest = bottles
             closestGap = gap
         }
-        return BottlesState(lv.capacity, closest ?: newGame(d, random, size).start, size = size)
+        val chosen = closest ?: return newGame(d, random, size)
+        return BottlesState(lv.capacity, chosen, size = size, par = estimateMoves(chosen, lv.capacity))
     }
 
     /** How many shuffles [newGame] tries before it settles for the closest one. */

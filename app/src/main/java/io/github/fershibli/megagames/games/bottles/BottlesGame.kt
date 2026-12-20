@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -19,7 +20,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -27,6 +30,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -195,6 +199,14 @@ private fun BottlesScreen(state: MutableState<BottlesState>, host: GameHost) {
         state.value = Bottles.restart(state.value)
     }
 
+    // A shelf saved before pars existed gets its estimate worked out in the background.
+    LaunchedEffect(s.start) {
+        if (s.par > 0) return@LaunchedEffect
+        val start = s.start
+        val par = withContext(Dispatchers.Default) { Bottles.estimateMoves(start, s.capacity) }
+        if (par > 0 && state.value.start == start && state.value.par == 0) state.value = state.value.copy(par = par)
+    }
+
     // When no pour is left, once the last pour has ended on screen, ask what to do next.
     LaunchedEffect(s.bottles, s.undos) {
         noMoves = false
@@ -213,6 +225,8 @@ private fun BottlesScreen(state: MutableState<BottlesState>, host: GameHost) {
         pace.wait(500)
         val detail = buildString {
             append(res.getString(R.string.bottles_done_moves, s.moves))
+            if (s.par > 0) append('\n').append(res.getString(R.string.bottles_done_par, s.par))
+            if (s.record > 0 && s.record == s.moves) append('\n').append(res.getString(R.string.bottles_new_record))
             if (s.hints > 0) append('\n').append(res.getString(R.string.bottles_hints_used, s.hints))
         }
         host.finish(GameOutcome(true, detail))
@@ -249,18 +263,28 @@ private fun BottlesScreen(state: MutableState<BottlesState>, host: GameHost) {
                 s.hintFrom >= 0 -> stringResource(R.string.bottles_hint_move)
                 note == Note.PICK -> stringResource(R.string.bottles_pick)
                 note == Note.CANNOT -> stringResource(R.string.bottles_cannot)
-                else -> stringResource(R.string.bottles_goal)
+                else -> null
             }
-            // Always three lines tall, so the shelf never jumps when the message under the moves gets shorter or longer.
+            // Always four lines tall, so the shelf never jumps when a message comes and goes.
             StatusPill(Modifier.testTag("bottles-status"), emphasized = s.solved) {
-                // On the levels that count them, how many pours can still be taken back.
+                // The moves beside the fewest the shelf should take, then the record and, on the
+                // levels that count them, how many pours can still be taken back.
+                val counts = stringResource(R.string.bottles_moves, s.moves) +
+                    if (s.par > 0) "  ·  " + stringResource(R.string.bottles_par, s.par) else ""
                 val left = Bottles.undosLeft(s, level)
-                val counts = stringResource(R.string.bottles_moves, s.moves) + if (left == null) "" else "  ·  " + stringResource(R.string.bottles_undo_left, left)
-                Text(
-                    counts + "\n" + line, Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
-                    color = if (s.solved) p.onPrimary else p.text, style = MaterialTheme.typography.titleMedium,
-                    textAlign = TextAlign.Center, minLines = 3, maxLines = 3, overflow = TextOverflow.Ellipsis,
-                )
+                val extras = listOfNotNull(
+                    if (s.record > 0) stringResource(R.string.bottles_record, s.record) else null,
+                    left?.let { stringResource(R.string.bottles_undo_left, it) },
+                ).joinToString("  ·  ")
+                // The lines sit in the middle of the pill, away from its rounded ends.
+                Box(Modifier.padding(horizontal = 24.dp, vertical = 6.dp), contentAlignment = Alignment.Center) {
+                    Text(" ", Modifier.clearAndSetSemantics {}, color = Color.Transparent, style = MaterialTheme.typography.titleMedium, minLines = 4)
+                    Text(
+                        listOfNotNull(counts, extras.ifEmpty { null }, line).joinToString("\n"),
+                        color = if (s.solved) p.onPrimary else p.text, style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.Center, maxLines = 4, overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         },
         controls = {

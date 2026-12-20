@@ -11,6 +11,7 @@ A shelf of glass bottles, each holding layers of colored liquid that are all mix
 - A bottle full of one color gets a cork. When every color is sorted, the game is won.
 - **Undo** pours back: as many times as you like on Easy, 3 times on Medium and 2 on Hard (Restart gives them back); **Restart** puts every layer back where it started and always asks first; **Hint** rings a bottle and shows with a dashed outline where to pour it on a way that solves the shelf. If no way is left, Hint says so, and Undo or Restart get you out.
 - When no pour is left, the game offers **Undo** with how many are left; with none left, it offers to start the shelf over, choose other options or go back to the main menu.
+- At the top, the moves count sits beside the **minimum**: about the fewest pours the shelf takes, worked out when it is made. Going over it is fine; solving it in fewer moves keeps a **record** for that shelf, which stays when you restart.
 
 Every shelf is new and always has a solution: the app checks it before showing it. The empty bottles are where the strategy lies: keep one free as long as you can.
 

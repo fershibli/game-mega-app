@@ -11,6 +11,7 @@ Une étagère de bouteilles en verre, chacune avec des couches de liquide color�
 - Une bouteille pleine d'une seule couleur reçoit un bouchon. Quand toutes les couleurs sont triées, la partie est gagnée.
 - **Annuler** reverse en arrière : autant de fois que tu veux en Facile, 3 fois en Moyen et 2 en Difficile (Recommencer les rend toutes) ; **Recommencer** remet chaque couche à sa place de départ et demande toujours avant ; **Indice** entoure une bouteille et montre en pointillés où la verser sur un chemin qui résout l'étagère. S'il n'y a plus d'issue, l'Indice le dit, et Annuler ou Recommencer te sortent de là.
 - Quand plus aucun versement n'est possible, le jeu propose **Annuler** avec le nombre de fois qui restent ; s'il n'en reste plus, il propose de recommencer l'étagère, de choisir d'autres options ou de revenir au menu principal.
+- En haut, le compteur de coups est à côté du **minimum** : une estimation du plus petit nombre de versements que demande l'étagère, calculée à sa création. Le dépasser n'est pas grave ; la résoudre en moins de coups garde un **record** pour cette étagère, qui reste quand on recommence.
 
 Chaque étagère est nouvelle et a toujours une solution : l'appli la vérifie avant de la montrer. Les bouteilles vides sont la stratégie : garde-en une libre le plus longtemps possible.
 

@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_bottles">Bottiglie colorate</string>
-    <string name="howto_bottles">Separa i colori in modo che ogni bottiglia ne contenga uno solo. Tocca una bottiglia per prenderla, poi dove versare: il liquido in cima va sullo stesso colore o in una bottiglia vuota, quanto ne entra. Annulla mossa lo rimette a posto; Suggerimento mostra un buon travaso. Scegli bottiglie piccole, medie o provette alte, dove una spugna trasporta il liquido. In Facile quasi ogni versamento ovvio funziona; in Difficile, pianifica prima di versare. Annulla mossa non ha limiti in Facile; in Medio ne hai 3 e in Difficile 2.</string>
+    <string name="howto_bottles">Separa i colori in modo che ogni bottiglia ne contenga uno solo. Tocca una bottiglia per prenderla, poi dove versare: il liquido in cima va sullo stesso colore o in una bottiglia vuota, quanto ne entra. Annulla mossa lo rimette a posto; Suggerimento mostra un buon travaso. Scegli bottiglie piccole, medie o provette alte, dove una spugna trasporta il liquido. In Facile quasi ogni versamento ovvio funziona; in Difficile, pianifica prima di versare. Annulla mossa non ha limiti in Facile; in Medio ne hai 3 e in Difficile 2. Il minimo in alto stima il numero più basso di mosse; fai meno mosse per un record.</string>
     <string name="bottles_moves">Mosse: %1$d</string>
-    <string name="bottles_goal">Versa finché ogni bottiglia ha un solo colore.</string>
+    <string name="bottles_par">Minimo: %1$d</string>
+    <string name="bottles_record">Record: %1$d</string>
+    <string name="bottles_done_par">Minimo stimato di mosse: %1$d.</string>
+    <string name="bottles_new_record">Nuovo record: meno mosse del minimo!</string>
     <string name="bottles_pick">Ora tocca la bottiglia in cui versare.</string>
     <string name="bottles_cannot">Quella bottiglia non accetta questo colore: solo lo stesso colore o una bottiglia vuota.</string>
     <string name="bottles_hint_move">Versa dalla bottiglia cerchiata in quella tratteggiata.</string>

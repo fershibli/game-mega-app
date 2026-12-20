@@ -97,7 +97,8 @@ class BottlesUiTest {
         val host = GameHost(GameId.BOTTLES, Difficulty.HARD, AppJson.encodeToJsonElement(BottlesState.serializer(), stuck(2)), null) {}
         rule.setContent { MegaGamesTheme(Settings()) { GameContent(GameId.BOTTLES, host) } }
         waitFor("you cannot undo any more")
-        waitFor("Moves: 1  ·  Undo (0)")
+        waitFor("Moves: 1")
+        waitFor("Undo (0)")
         rule.onAllNodes(hasText("Restart"))[1].performClick()
         waitFor("Moves: 0")
         waitFor("Undo (2)")

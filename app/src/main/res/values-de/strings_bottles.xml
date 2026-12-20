@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_bottles">Farbflaschen</string>
-    <string name="howto_bottles">Sortiere die Farben, bis jede Flasche nur noch eine enthält. Tippe eine Flasche an, um sie zu nehmen, dann die, in die du gießen willst: Die obere Flüssigkeit kommt auf dieselbe Farbe oder in eine leere Flasche, so viel hineinpasst. Rückgängig gießt zurück; Tipp zeigt einen guten Zug. Wählen Sie kleine Flaschen, mittlere Flaschen oder hohe Röhrchen, bei denen ein Schwamm die Flüssigkeit trägt. Auf Leicht klappt fast jedes naheliegende Umgießen; auf Schwer planen Sie, bevor Sie gießen. Rückgängig ist auf Leicht unbegrenzt; auf Mittel hast du 3 und auf Schwer 2.</string>
+    <string name="howto_bottles">Sortiere die Farben, bis jede Flasche nur noch eine enthält. Tippe eine Flasche an, um sie zu nehmen, dann die, in die du gießen willst: Die obere Flüssigkeit kommt auf dieselbe Farbe oder in eine leere Flasche, so viel hineinpasst. Rückgängig gießt zurück; Tipp zeigt einen guten Zug. Wählen Sie kleine Flaschen, mittlere Flaschen oder hohe Röhrchen, bei denen ein Schwamm die Flüssigkeit trägt. Auf Leicht klappt fast jedes naheliegende Umgießen; auf Schwer planen Sie, bevor Sie gießen. Rückgängig ist auf Leicht unbegrenzt; auf Mittel hast du 3 und auf Schwer 2. Das Minimum oben schätzt die wenigsten Züge; schaffe es mit weniger für einen Rekord.</string>
     <string name="bottles_moves">Züge: %1$d</string>
-    <string name="bottles_goal">Gieße, bis jede Flasche nur eine Farbe hat.</string>
+    <string name="bottles_par">Minimum: %1$d</string>
+    <string name="bottles_record">Rekord: %1$d</string>
+    <string name="bottles_done_par">Geschätztes Minimum an Zügen: %1$d.</string>
+    <string name="bottles_new_record">Neuer Rekord: weniger Züge als das Minimum!</string>
     <string name="bottles_pick">Tippe jetzt die Flasche an, in die gegossen wird.</string>
     <string name="bottles_cannot">Diese Flasche nimmt die Farbe nicht: nur dieselbe Farbe oder eine leere Flasche.</string>
     <string name="bottles_hint_move">Gieße aus der umrandeten Flasche in die gestrichelte.</string>

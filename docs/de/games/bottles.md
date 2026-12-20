@@ -11,6 +11,7 @@ Ein Regal mit Glasflaschen, jede mit Schichten farbiger Flüssigkeit, alle durch
 - Eine Flasche voll mit einer Farbe bekommt einen Korken. Sind alle Farben sortiert, ist das Spiel gewonnen.
 - **Rückgängig** gießt zurück: auf Leicht so oft du willst, auf Mittel 3-mal und auf Schwer 2-mal (Neu beginnen gibt sie zurück); **Neu beginnen** stellt jede Schicht an ihren Anfang zurück und fragt immer vorher; **Tipp** umkreist eine Flasche und zeigt gestrichelt, wohin sie auf einem Lösungsweg gegossen wird. Gibt es keinen Ausweg mehr, sagt der Tipp das, und Rückgängig oder Neu beginnen helfen weiter.
 - Ist kein Umgießen mehr möglich, bietet das Spiel **Rückgängig** an und zeigt, wie oft es noch geht; geht es nicht mehr, bietet es an, das Regal neu zu beginnen, andere Optionen zu wählen oder ins Hauptmenü zurückzukehren.
+- Oben steht neben den Zügen das **Minimum**: eine Schätzung, mit wie wenigen Umgießungen das Regal auskommt, berechnet beim Erstellen. Mehr Züge sind kein Problem; wer es mit weniger löst, bekommt einen **Rekord** für dieses Regal, der beim Neustart bleibt.
 
 Jedes Regal ist neu und hat immer eine Lösung: Die App prüft das, bevor sie es zeigt. In den leeren Flaschen liegt die Strategie: Halte eine so lange wie möglich frei.
 
