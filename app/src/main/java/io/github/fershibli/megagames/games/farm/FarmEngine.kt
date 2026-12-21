@@ -161,18 +161,29 @@ enum class RecipeKind { BASIC, FEED, SECRET }
  *
  * The secret recipes grow out of one another: each one is the one before with one more
  * ingredient, so once a recipe is found the next is a single new ingredient away.
+ *
+ * A [baked] recipe is made in the wood-fired oven next to the mill (backlog item 32): it can be
+ * found by trying a mix at any time, but it is made only once the oven stands. It goes through
+ * the mill's queue like any other recipe.
  */
-enum class Recipe(val key: String, val ingredients: Map<Item, Int>, val output: Item, val minutes: Int, val kind: RecipeKind = RecipeKind.BASIC) {
+enum class Recipe(
+    val key: String,
+    val ingredients: Map<Item, Int>,
+    val output: Item,
+    val minutes: Int,
+    val kind: RecipeKind = RecipeKind.BASIC,
+    val baked: Boolean = false,
+) {
     CORN_MEAL("cornmeal", mapOf(Item.CORN to 2), Item.CORN_MEAL, 10),
     FLOUR("flour", mapOf(Item.WHEAT to 2), Item.FLOUR, 12),
     CHICKEN_FEED("chickenfeed", mapOf(Item.CORN to 1, Item.WHEAT to 1), Item.CHICKEN_FEED, 8, RecipeKind.FEED),
     COW_FEED("cowfeed", mapOf(Item.CORN to 1, Item.CARROT to 1), Item.COW_FEED, 8, RecipeKind.FEED),
     SHEEP_FEED("sheepfeed", mapOf(Item.WHEAT to 1, Item.CARROT to 1), Item.SHEEP_FEED, 8, RecipeKind.FEED),
     CHEESE("cheese", mapOf(Item.MILK to 1), Item.CHEESE, 15, RecipeKind.SECRET),
-    PUDDING("pudding", mapOf(Item.MILK to 1, Item.EGG to 1), Item.PUDDING, 20, RecipeKind.SECRET),
-    CAKE("cake", mapOf(Item.MILK to 1, Item.EGG to 1, Item.FLOUR to 1), Item.CAKE, 30, RecipeKind.SECRET),
-    STRAWBERRY_PIE("strawberrypie", mapOf(Item.MILK to 1, Item.EGG to 1, Item.FLOUR to 1, Item.STRAWBERRY to 1), Item.STRAWBERRY_PIE, 40, RecipeKind.SECRET),
-    PARTY_CAKE("partycake", mapOf(Item.MILK to 1, Item.EGG to 1, Item.FLOUR to 1, Item.STRAWBERRY to 1, Item.CORN_MEAL to 1), Item.PARTY_CAKE, 60, RecipeKind.SECRET),
+    PUDDING("pudding", mapOf(Item.MILK to 1, Item.EGG to 1), Item.PUDDING, 20, RecipeKind.SECRET, baked = true),
+    CAKE("cake", mapOf(Item.MILK to 1, Item.EGG to 1, Item.FLOUR to 1), Item.CAKE, 30, RecipeKind.SECRET, baked = true),
+    STRAWBERRY_PIE("strawberrypie", mapOf(Item.MILK to 1, Item.EGG to 1, Item.FLOUR to 1, Item.STRAWBERRY to 1), Item.STRAWBERRY_PIE, 40, RecipeKind.SECRET, baked = true),
+    PARTY_CAKE("partycake", mapOf(Item.MILK to 1, Item.EGG to 1, Item.FLOUR to 1, Item.STRAWBERRY to 1, Item.CORN_MEAL to 1), Item.PARTY_CAKE, 60, RecipeKind.SECRET, baked = true),
     ;
 
     val durationMs: Long get() = minutes * MINUTE
@@ -192,6 +203,13 @@ sealed class MixResult {
 
     /** The mix is a recipe the farm knows, but the barn lacks these ingredients. */
     data class Missing(val recipe: Recipe, val items: Map<Item, Int>) : MixResult()
+
+    /**
+     * The mix is [recipe], which is baked, and the farm has no wood-fired oven yet (backlog item
+     * 32). Nothing was used; [found] when it was a secret recipe tried for the first time: it is
+     * remembered all the same, and waits for the oven.
+     */
+    data class NeedsOven(val recipe: Recipe, val found: Boolean) : MixResult()
 
     /** The mix makes nothing (or nothing the farm can be told about). Nothing was used. */
     data object NoRecipe : MixResult()
@@ -724,8 +742,22 @@ object FarmRules {
     /** How many jobs are being ground at [now] (up to [millAtOnce]). */
     fun millGrinding(world: FarmWorld, now: Long): Int = world.mill?.jobs?.count { it.start <= now && it.end > now } ?: 0
 
-    /** Whether the sails turn: a job is not finished yet. */
-    fun millWorking(world: FarmWorld, now: Long): Boolean = millCurrent(world, now) != null
+    /**
+     * Whether the sails turn: something is being ground at [now]. What bakes is in the oven (see
+     * [ovenBaking]); a farm without the oven still turns the sails for it, as before (backlog item 32).
+     */
+    fun millWorking(world: FarmWorld, now: Long): Boolean =
+        world.mill?.jobs?.any { (!it.kind.baked || !hasOven(world)) && it.start <= now && it.end > now } == true
+
+    /** Whether the farm has its wood-fired oven, next to the mill (backlog item 32). */
+    fun hasOven(world: FarmWorld): Boolean = world.mill != null && world.upgrades.oven > 0
+
+    /** Whether [recipe] waits for the wood-fired oven: it is baked and the farm has no oven yet. */
+    fun needsOven(world: FarmWorld, recipe: Recipe): Boolean = recipe.baked && !hasOven(world)
+
+    /** Whether something is baking in the oven at [now]: its fire glows. */
+    fun ovenBaking(world: FarmWorld, now: Long): Boolean =
+        hasOven(world) && world.mill?.jobs?.any { it.kind.baked && it.start <= now && it.end > now } == true
 
     /** Share of the job being ground now, from 0 to 1 (0 when the mill is idle). */
     fun millProgress(world: FarmWorld, now: Long): Float {
@@ -759,7 +791,7 @@ object FarmRules {
     fun millHasRoom(world: FarmWorld): Boolean = world.mill != null && millJobs(world) < millQueue(world)
 
     fun canGrind(world: FarmWorld, recipe: Recipe): Boolean =
-        millHasRoom(world) && isKnown(world, recipe) && fitsMill(world, recipe) && missing(world, recipe) == 0
+        millHasRoom(world) && isKnown(world, recipe) && !needsOven(world, recipe) && fitsMill(world, recipe) && missing(world, recipe) == 0
 
     /**
      * When a new job would start in a mill that grinds [atOnce] jobs at a time: now, if a place is
@@ -807,14 +839,21 @@ object FarmRules {
      * When the mix is a recipe the barn has enough for, it starts like [grind] (and a secret recipe
      * is found and remembered). Anything else changes nothing and uses nothing: a mix that is no
      * recipe, a full queue, a mix bigger than the mill can take or ingredients the barn lacks.
-     * The result says which, without ever telling what a secret recipe needs.
+     * A baked recipe without the oven uses nothing either, but a secret one is found all the same
+     * and waits for the oven (backlog item 32). The result says which, without ever telling what a
+     * secret recipe needs.
      */
     fun tryMix(world: FarmWorld, items: Set<Item>, now: Long): Pair<FarmWorld, MixResult> {
         val mill = world.mill ?: return world to MixResult.NoMill
         if (items.size > recipeIngredients(world)) return world to MixResult.TooMany
         if (items.any { world.count(it) <= 0 }) return world to MixResult.NoRecipe
+        val match = recipeFor(items)
+        if (match != null && needsOven(world, match) && missingItems(world, match).isEmpty()) {
+            val found = !isKnown(world, match)
+            return (if (found) world.copy(discovered = world.discovered + match.key) else world) to MixResult.NeedsOven(match, found)
+        }
         if (!millHasRoom(world)) return world to MixResult.Full
-        val recipe = recipeFor(items) ?: return world to MixResult.NoRecipe
+        val recipe = match ?: return world to MixResult.NoRecipe
         val missing = missingItems(world, recipe)
         if (missing.isNotEmpty()) {
             // Only a recipe the farm already knows says what it lacks; a secret one stays secret.
@@ -1042,6 +1081,7 @@ object FarmRules {
             UpgradeKind.LINES -> lines(w)
             UpgradeKind.NET_SPEED -> netMinutes(w)
             UpgradeKind.NET_SIZE -> netMax(w)
+            UpgradeKind.OVEN -> if (w.upgrades.oven > 0) Recipe.entries.count { it.baked } else 0
         }
     }
 
@@ -1072,8 +1112,12 @@ object FarmRules {
     /** The level of the look of [track] (backlog item 27): from 0 to [FarmUpgradeValues.TIERS], as its steps are bought. */
     fun tier(world: FarmWorld, track: UpgradeTrack): Int = stepsDone(world, track) * FarmUpgradeValues.TIERS / track.steps.size
 
-    /** The level every upgrade has reached (the lowest [tier]): the truck's look follows it (backlog item 27). */
-    fun farmTier(world: FarmWorld): Int = UpgradeTrack.entries.minOf { tier(world, it) }
+    /**
+     * The level every upgrade has reached (the lowest [tier]): the truck's look follows it (backlog
+     * item 27). The oven (backlog item 32) has a single step and no levels of its own, so it is left
+     * out: a farm that had every upgrade before the oven came keeps its truck.
+     */
+    fun farmTier(world: FarmWorld): Int = UpgradeTrack.entries.filter { it != UpgradeTrack.OVEN }.minOf { tier(world, it) }
 
     // Gathering everything at once.
 
@@ -1132,9 +1176,12 @@ object FarmRules {
             (if (world.mill != null) Recipe.entries.filter { it.kind == RecipeKind.BASIC }.map { it.output } else emptyList()) +
             if (world.lake != null) Fish.entries.map { it.item } else emptyList()
 
-    /** What the secret recipes already found make, once the mill stands: the orders may ask for them, never for one not found yet. */
+    /**
+     * What the secret recipes already found make, once the mill stands: the orders may ask for them,
+     * never for one not found yet, nor for a baked one before the farm has its oven.
+     */
     fun recipeProducts(world: FarmWorld): List<Item> =
-        if (world.mill == null) emptyList() else secretRecipes.filter { isKnown(world, it) }.map { it.output }
+        if (world.mill == null) emptyList() else secretRecipes.filter { isKnown(world, it) && !needsOven(world, it) }.map { it.output }
 
     /**
      * The most of [item] an order may ask for: what the farm makes of it in one round. A whole

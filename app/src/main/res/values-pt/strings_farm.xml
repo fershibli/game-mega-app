@@ -188,4 +188,14 @@
     <string name="farm_skip_charges">Outro pedido (%1$d/%2$d)</string>
     <string name="farm_skip_next">Próximo “Outro pedido”: %1$s</string>
     <string name="farm_animals_delivered">Vendido! Os animais foram para o comprador. +%1$d moedas e uma estrela.</string>
+    <string name="farm_up_track_oven">Forno a lenha</string>
+    <string name="farm_up_oven">Assar no forno</string>
+    <string name="farm_up_oven_value">Receitas de forno: %1$d</string>
+    <string name="farm_oven_bake">Assar</string>
+    <string name="farm_oven_needed">Precisa do forno a lenha</string>
+    <string name="farm_oven_tap">toque para assar</string>
+    <string name="farm_mill_baking">Assando: %1$s · %2$s</string>
+    <string name="farm_mix_found_oven">Descoberta! Receita nova: %1$s. Ela precisa do forno a lenha para assar: nada foi gasto.</string>
+    <string name="farm_mix_needs_oven">%1$s precisa do forno a lenha. Nada foi gasto.</string>
+    <string name="farm_mix_baking">No forno: %1$s</string>
 </resources>

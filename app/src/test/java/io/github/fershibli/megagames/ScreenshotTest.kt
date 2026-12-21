@@ -475,6 +475,37 @@ class ScreenshotTest {
         rule.waitForIdle()
         save("game_farm_recipes_pt")
     }
+    /** The wood-fired oven next to the mill (backlog item 32), its fire glowing while a pudding bakes and the sails turning for the flour. */
+    @Test fun farmOvenPt() = ovenShot("game_farm_oven_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun farmOvenDarkPt() = ovenShot("game_farm_oven_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    private fun ovenShot(name: String, settings: Settings) {
+        val m = 60_000L
+        val now = System.currentTimeMillis()
+        seedFarm(
+            stars = 130, millLevel = 1, upgrades = io.github.fershibli.megagames.games.farm.FarmUpgrades(oven = 1), discovered = listOf("cheese", "pudding"),
+            mill = io.github.fershibli.megagames.games.farm.Mill(listOf(io.github.fershibli.megagames.games.farm.MillJob("pudding", now - 6 * m), io.github.fershibli.megagames.games.farm.MillJob("flour", now - 3 * m))),
+            barn = mapOf("egg" to 4, "milk" to 2, "corn" to 3, "wheat" to 2),
+        )
+        gameShot(name, GameId.FARM, settings = settings)
+    }
+    /** The mill's card before the oven: the pudding found waits for it ("Precisa do forno a lenha"), and the oven is the card's last upgrade. */
+    @Test fun farmOvenNeededPt() = ovenCardShot("game_farm_oven_needed_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), oven = false)
+    @Test fun farmOvenNeededDarkPt() = ovenCardShot("game_farm_oven_needed_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), oven = false)
+    /** With the oven, the pudding's button says "Assar". */
+    @Test fun farmOvenBakePt() = ovenCardShot("game_farm_oven_bake_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), oven = true)
+    private fun ovenCardShot(name: String, settings: Settings, oven: Boolean) {
+        seedFarm(
+            stars = 130, coins = 3_400, mill = io.github.fershibli.megagames.games.farm.Mill(), millLevel = 1, discovered = listOf("cheese", "pudding"),
+            upgrades = io.github.fershibli.megagames.games.farm.FarmUpgrades(oven = if (oven) 1 else 0),
+            barn = mapOf("egg" to 4, "milk" to 2, "corn" to 3, "wheat" to 2, "carrot" to 2),
+        )
+        gameShot(name, GameId.FARM, settings = settings)
+        rule.onNodeWithTag("farm-mill").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag(if (oven) "farm-recipe-pudding" else "farm-upgrade-oven").performScrollTo()
+        rule.waitForIdle()
+        save(name)
+    }
     @Test fun farmOrders() {
         seedFarm()
         gameShot("game_farm_orders", GameId.FARM, tab = "orders")

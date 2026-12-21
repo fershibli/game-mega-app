@@ -85,6 +85,12 @@ object FarmUpgradeValues {
     val LAKE_PRICE = Price(first = 5_000, growthPercent = 52)
     val NET_PRICE = Price(first = 20_000, growthPercent = 60)
 
+    /**
+     * The wood-fired oven next to the mill (backlog item 32): one step, once the mill stands. Its
+     * price is a placeholder for the product owners to choose (see the table in the pull request).
+     */
+    val OVEN_PRICE = Price(first = 3_000, growthPercent = 0)
+
     /** How many steps make one level of the scene's look (backlog item 27): every upgrade goes through the same [TIERS] levels. */
     const val TIERS = 4
 }
@@ -101,6 +107,7 @@ enum class UpgradeKind(@StringRes val label: Int, @StringRes val value: Int) {
     LINES(R.string.farm_up_lines, R.string.farm_up_lines_value),
     NET_SPEED(R.string.farm_up_net_speed, R.string.farm_up_net_speed_value),
     NET_SIZE(R.string.farm_up_net_size, R.string.farm_up_net_size_value),
+    OVEN(R.string.farm_up_oven, R.string.farm_up_oven_value),
 }
 
 /**
@@ -116,6 +123,8 @@ enum class UpgradeTrack(val key: String, @StringRes val label: Int, val steps: L
     PASTURE("pasture", R.string.farm_up_track_pasture, oneKind(UpgradeKind.PASTURE, FarmUpgradeValues.PASTURE_STEPS), FarmUpgradeValues.PASTURE_PRICE),
     PENS("pens", R.string.farm_up_track_pens, oneKind(UpgradeKind.MORE_PENS, FarmUpgradeValues.PENS_STEPS), FarmUpgradeValues.PENS_PRICE),
     MILL("mill", R.string.farm_building_mill, oneKind(UpgradeKind.MILL_AT_ONCE, FarmUpgradeValues.MILL_MAX_AT_ONCE - FarmUpgradeValues.MILL_AT_ONCE), FarmUpgradeValues.MILL_PRICE, Building.MILL),
+    /** The wood-fired oven next to the mill (backlog item 32): one step, and the baked recipes can be made. */
+    OVEN("oven", R.string.farm_up_track_oven, oneKind(UpgradeKind.OVEN, 1), FarmUpgradeValues.OVEN_PRICE, Building.MILL),
     LAKE("lake", R.string.farm_building_lake, lakeSteps(), FarmUpgradeValues.LAKE_PRICE, Building.LAKE),
     NET("net", R.string.farm_building_net, netSteps(), FarmUpgradeValues.NET_PRICE, Building.NET),
     ;
@@ -197,6 +206,8 @@ data class FarmUpgrades(
     val netSpeed: Int = 0,
     /** Net size steps: one more fish kept each. */
     val netSize: Int = 0,
+    /** The wood-fired oven next to the mill: 1 once it is built (backlog item 32). */
+    val oven: Int = 0,
 ) {
     fun level(kind: UpgradeKind): Int = when (kind) {
         UpgradeKind.MILL_AT_ONCE -> mill
@@ -209,6 +220,7 @@ data class FarmUpgrades(
         UpgradeKind.LINES -> lines
         UpgradeKind.NET_SPEED -> netSpeed
         UpgradeKind.NET_SIZE -> netSize
+        UpgradeKind.OVEN -> oven
     }
 
     /** The same upgrades with [kind] at [level] at least (a level never goes down). */
@@ -225,6 +237,7 @@ data class FarmUpgrades(
             UpgradeKind.LINES -> copy(lines = n)
             UpgradeKind.NET_SPEED -> copy(netSpeed = n)
             UpgradeKind.NET_SIZE -> copy(netSize = n)
+            UpgradeKind.OVEN -> copy(oven = n)
         }
     }
 

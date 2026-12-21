@@ -158,8 +158,15 @@ object FarmMap {
     /** The lake: 4 × 3 tiles of meadow behind the house and the mill; its spot is the middle of the first oval. */
     val LAKE = FarmThing("lake", FarmArea(-7, -5, 4, 3), LAKE_COL, LAKE_ROW)
 
+    /**
+     * The wood-fired oven (backlog item 32): one tile of meadow next to the mill, on its right,
+     * in front of the lake and clear of the tree at the left of the house. It stands on the middle
+     * of its tile, like every new thing.
+     */
+    val OVEN = FarmThing("oven", FarmArea(-3, 0))
+
     /** Every thing standing on the farm, whether built yet or not. */
-    val things: List<FarmThing> = listOf(HOUSE, TRUCK, BARN, MILL, LAKE)
+    val things: List<FarmThing> = listOf(HOUSE, TRUCK, BARN, MILL, LAKE, OVEN)
 
     /** The gravel tile under the truck. */
     val driveway: List<Pair<Int, Int>> get() = TRUCK.area.tiles
@@ -193,6 +200,12 @@ object FarmMap {
         val top = floor(c.y - first.height * px / 2)
         return Rect(left, top, left + art.width * px, top + art.height * px)
     }
+
+    /** Foot of the oven (the middle of its base) on the screen. */
+    fun ovenFoot(grid: IsoGrid): Offset = OVEN.spot(grid)
+
+    /** The oven's picture on the screen: where a tap counts as a tap on it (it opens the mill's card). */
+    fun ovenBounds(grid: IsoGrid): Rect = pictureBounds(FarmBuildingArt.oven, ovenFoot(grid), farmPixel(grid))
 
     fun houseFoot(grid: IsoGrid): Offset = HOUSE.spot(grid)
     fun barnFoot(grid: IsoGrid): Offset = BARN.spot(grid)
@@ -1405,6 +1418,12 @@ fun DrawScope.drawFarmScene(
 
     if (w.mill != null) things += Thing(FarmMap.MILL.depth) { drawMill(scene, p, grid, px, c.outline, c.sun, FarmLook.clamp(FarmLook.mill(w))) }
     if (w.lake != null) things += Thing(FarmMap.LAKE.depth) { drawLake(scene, p, grid, px, c.outline, FarmLook.clamp(FarmLook.lake(w))) }
+    // The wood-fired oven next to the mill (backlog item 32): its fire glows, and flickers, while something bakes.
+    if (FarmRules.hasOven(w)) things += Thing(FarmMap.OVEN.depth) {
+        val baking = FarmRules.ovenBaking(w, scene.now)
+        val art = if (!baking) FarmBuildingArt.oven else FarmBuildingArt.ovenBaking[if (scene.swim) scene.tick.mod(FarmBuildingArt.ovenBaking.size) else 0]
+        stand(art.sharp(p), FarmMap.ovenFoot(grid), px)
+    }
 
     w.plots.forEachIndexed { i, plot ->
         val (col, r) = FarmMap.plots.getOrNull(i) ?: return@forEachIndexed

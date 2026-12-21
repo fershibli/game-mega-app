@@ -188,4 +188,14 @@
     <string name="farm_skip_charges">Autre commande (%1$d/%2$d)</string>
     <string name="farm_skip_next">Prochaine « Autre commande » : %1$s</string>
     <string name="farm_animals_delivered">Vendu ! Les animaux sont partis chez l\'acheteur. +%1$d pièces et une étoile.</string>
+    <string name="farm_up_track_oven">Four à bois</string>
+    <string name="farm_up_oven">Cuire au four</string>
+    <string name="farm_up_oven_value">Recettes au four : %1$d</string>
+    <string name="farm_oven_bake">Cuire</string>
+    <string name="farm_oven_needed">Il faut le four à bois</string>
+    <string name="farm_oven_tap">touchez pour cuire</string>
+    <string name="farm_mill_baking">Cuisson : %1$s · %2$s</string>
+    <string name="farm_mix_found_oven">Découverte ! Nouvelle recette : %1$s. Elle a besoin du four à bois pour cuire : rien n\'a été utilisé.</string>
+    <string name="farm_mix_needs_oven">%1$s a besoin du four à bois. Rien n\'a été utilisé.</string>
+    <string name="farm_mix_baking">Au four : %1$s</string>
 </resources>

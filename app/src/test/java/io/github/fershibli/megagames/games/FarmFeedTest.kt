@@ -240,8 +240,14 @@ class FarmFeedTest {
         assertEquals(listOf("cheese"), again.discovered)
         // The pudding needs two ingredients: too many for a mill without upgrades.
         assertEquals(MixResult.TooMany, FarmRules.tryMix(found, setOf(Item.MILK, Item.EGG), t0).second)
-        val (pudding, third) = FarmRules.tryMix(found.copy(upgrades = FarmUpgrades(mill = 1)), setOf(Item.MILK, Item.EGG), t0)
-        assertEquals(MixResult.Started(Recipe.PUDDING, true), third)
+        // The pudding is baked (backlog item 32): found without the oven it waits, and with the oven it starts.
+        val upgraded = found.copy(upgrades = FarmUpgrades(mill = 1))
+        val (waiting, third) = FarmRules.tryMix(upgraded, setOf(Item.MILK, Item.EGG), t0)
+        assertEquals(MixResult.NeedsOven(Recipe.PUDDING, true), third)
+        assertEquals(listOf("cheese", "pudding"), waiting.discovered)
+        assertEquals(upgraded.barn, waiting.barn)
+        val (pudding, fourth) = FarmRules.tryMix(waiting.copy(upgrades = FarmUpgrades(mill = 1, oven = 1)), setOf(Item.MILK, Item.EGG), t0)
+        assertEquals(MixResult.Started(Recipe.PUDDING, false), fourth)
         assertEquals(listOf("cheese", "pudding"), pudding.discovered)
         val done = FarmRules.collectMill(pudding, t0 + hour)
         assertEquals(1, done.count(Item.CHEESE))

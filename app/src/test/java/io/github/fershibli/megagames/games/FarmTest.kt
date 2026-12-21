@@ -1263,6 +1263,8 @@ class FarmTest {
         plots = List(FarmRules.MAX_PLOTS) { Plot() },
         pens = Animal.entries.flatMap { a -> List(2) { Pen(a.key, t0, adopted = t0, pats = FarmRules.POINTS_PER_HEART) } },
         mill = Mill(), lake = Lake(net = t0), discovered = discovered,
+        // The wood-fired oven (backlog item 32): without it the orders never ask for what is baked.
+        upgrades = FarmUpgrades(oven = 1),
     )
 
     /** Every order the board could get from [world], one per serial. */
@@ -1400,6 +1402,8 @@ class FarmTest {
         // Nothing found, or the first band: no secret recipe at all.
         assertTrue(ordersOf(bigFarm(rich, discovered = emptyList())).none { o -> o.items.keys.any { it in secret } })
         assertTrue(ordersOf(bigFarm(0)).none { o -> o.items.keys.any { it in secret } })
+        // Every recipe found but no oven: only the cheese, which is not baked.
+        assertEquals(setOf("cheese"), ordersOf(bigFarm(rich).copy(upgrades = FarmUpgrades()), 600).flatMap { it.items.keys }.filter { it in secret }.toSet())
         // Every recipe found: all of them come up, never more than the mill's queue holds.
         val all = bigFarm(rich)
         val everything = ordersOf(all, 600).flatMap { it.items.entries }

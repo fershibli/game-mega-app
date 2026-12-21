@@ -341,6 +341,9 @@ private fun SceneTab(
     val millName = stringResource(R.string.farm_building_mill)
     val millTap = stringResource(R.string.farm_mill_tap)
     val millWorking = stringResource(R.string.farm_mill_working)
+    val millBaking = stringResource(R.string.farm_mill_baking)
+    val ovenName = stringResource(R.string.farm_up_track_oven)
+    val ovenTap = stringResource(R.string.farm_oven_tap)
     val builtMill = stringResource(R.string.farm_built_mill)
     val builtLake = stringResource(R.string.farm_built_lake)
     val builtNet = stringResource(R.string.farm_built_net, FarmRules.netMinutes(w))
@@ -398,9 +401,15 @@ private fun SceneTab(
         val job = FarmRules.millCurrent(w, at)
         return when {
             ready != null -> "$millName, ${penReady.format(itemNames.getValue(ready.key), ready.value)}"
-            job != null -> "$millName, ${millWorking.format(itemNames.getValue(job.kind.output), left(FarmRules.millRemainingMs(w, at)))}"
+            job != null -> "$millName, ${(if (job.kind.baked) millBaking else millWorking).format(itemNames.getValue(job.kind.output), left(FarmRules.millRemainingMs(w, at)))}"
             else -> "$millName, $millTap"
         }
+    }
+
+    /** What the oven says: what it is baking and the time left, or that a tap opens the mill's card to bake (backlog item 32). */
+    fun ovenText(at: Long): String {
+        val job = FarmRules.millCurrent(w, at)?.takeIf { it.kind.baked && FarmRules.ovenBaking(w, at) }
+        return if (job != null) "$ovenName, ${millBaking.format(itemNames.getValue(job.kind.output), left(FarmRules.millRemainingMs(w, at)))}" else "$ovenName, $ovenTap"
     }
 
     /** A tap on the mill takes what is ready to the barn, and otherwise opens its card. */
@@ -517,22 +526,30 @@ private fun SceneTab(
                     val truck = FarmTarget.of(grid, FarmMap.TRUCK, FarmMap.truckBounds(grid, FarmLook.truck(w)), minTargetPx)
                     val mill = FarmTarget.of(grid, FarmMap.MILL, FarmMap.millBounds(grid, FarmLook.mill(w)), minTargetPx)
                     val lake = FarmTarget.of(grid, FarmMap.LAKE, FarmMap.lakeBounds(grid, FarmLook.lake(w)), minTargetPx)
+                    // The wood-fired oven next to the mill (backlog item 32) opens the mill's card, where it bakes.
+                    val hasOven = FarmRules.hasOven(w)
+                    val oven = FarmTarget.of(grid, FarmMap.OVEN, FarmMap.ovenBounds(grid), minTargetPx)
                     val description = stringResource(R.string.farm_scene, w.plots.size, w.pens.size)
                     Canvas(
                         Modifier
                             .fillMaxSize()
                             .testTag("farm-scene")
                             .semantics { contentDescription = description }
-                            .pointerInput(w.plots.size, w.pens.size, w.mill != null, w.lake != null, grid.origin, grid.tileW, house, barn, truck, mill, lake) {
+                            .pointerInput(w.plots.size, w.pens.size, w.mill != null, w.lake != null, hasOven, grid.origin, grid.tileW, house, barn, truck, mill, lake, oven) {
                                 detectTapGestures { pos ->
                                     if (w.mill != null && pos in mill) return@detectTapGestures onMill()
                                     if (w.lake != null && pos in lake) return@detectTapGestures onLake()
                                     // The buildings stand close together, so their grown targets can touch: the one
-                                    // whose middle is nearest to the tap wins.
-                                    listOf(house to Tab.ACHIEVEMENTS, truck to Tab.ORDERS, barn to Tab.BARN)
+                                    // whose middle is nearest to the tap wins. The oven opens the mill's card.
+                                    listOfNotNull<Pair<FarmTarget, () -> Unit>>(
+                                        house to { onOpen(Tab.ACHIEVEMENTS) },
+                                        truck to { onOpen(Tab.ORDERS) },
+                                        barn to { onOpen(Tab.BARN) },
+                                        if (hasOven) oven to { onMill() } else null,
+                                    )
                                         .filter { pos in it.first }
                                         .minByOrNull { (it.first.center - pos).getDistanceSquared() }
-                                        ?.let { return@detectTapGestures onOpen(it.second) }
+                                        ?.let { return@detectTapGestures it.second() }
                                     val hit = FarmMap.hit(grid, pos, w.plots.size, w.pens.size) ?: return@detectTapGestures
                                     if (hit.first) onPlot(hit.second) else onPen(hit.second)
                                 }
@@ -588,6 +605,21 @@ private fun SceneTab(
                                 .offset { IntOffset(bounds.left.roundToInt(), bounds.top.roundToInt()) }
                                 .size(with(density) { bounds.width.toDp() }, with(density) { bounds.height.toDp() })
                                 .testTag("farm-mill")
+                                .semantics {
+                                    contentDescription = label
+                                    role = Role.Button
+                                    onClick { tapMill(); true }
+                                },
+                        )
+                    }
+                    if (hasOven) {
+                        val bounds = oven.box
+                        val label = ovenText(now)
+                        Box(
+                            Modifier
+                                .offset { IntOffset(bounds.left.roundToInt(), bounds.top.roundToInt()) }
+                                .size(with(density) { bounds.width.toDp() }, with(density) { bounds.height.toDp() })
+                                .testTag("farm-oven")
                                 .semantics {
                                     contentDescription = label
                                     role = Role.Button
@@ -940,6 +972,7 @@ private fun DrawScope.drawUpgrade(track: UpgradeTrack, p: Palette) {
         UpgradeTrack.PASTURE -> drawFitted(FarmSprites.grassTuft.adaptedTo(p))
         UpgradeTrack.PENS -> drawFitted(FarmSprites.animals.getValue(Animal.SHEEP)[0].adaptedTo(p))
         UpgradeTrack.MILL -> drawFitted(FarmSprites.mill[0])
+        UpgradeTrack.OVEN -> drawFitted(FarmBuildingArt.oven)
         UpgradeTrack.LAKE -> drawFitted(FarmSprites.rod.adaptedTo(p))
         UpgradeTrack.NET -> drawLakeWithNet()
     }
@@ -975,7 +1008,7 @@ private fun MillDialog(
     val left = FarmRules.millRemainingMs(w, now).let { ms -> ((ms + 59_999L) / 60_000L).toInt().let { if (it <= 1) lessMinute else minutesLeft.format(it) } }
     val status = when {
         done.isNotEmpty() -> done.entries.joinToString(", ") { readyText.format(itemNames.getValue(it.key), it.value) }
-        job != null -> stringResource(R.string.farm_mill_working, itemNames.getValue(job.kind.output), left)
+        job != null -> stringResource(if (job.kind.baked) R.string.farm_mill_baking else R.string.farm_mill_working, itemNames.getValue(job.kind.output), left)
         else -> stringResource(R.string.farm_mill_idle)
     }
     val full = !FarmRules.millHasRoom(w)
@@ -1012,8 +1045,9 @@ private fun MillDialog(
                 )
                 MenuButton(stringResource(R.string.farm_mix_open), null, onMix, Modifier.testTag("farm-mill-mix"))
                 FarmRules.knownRecipes(w).forEach { r -> RecipeCard(r, w, p, full, itemNames) { onGrind(r) } }
-                // The mill's own upgrade, at the end of its card (it is also in the Build list).
-                if (UpgradeTrack.MILL in openUpgrades(w)) UpgradeRow(UpgradeTrack.MILL, w, p) { onUpgrade(UpgradeTrack.MILL) }
+                // The mill's own upgrades, at the end of its card (they are also in the Build list): its
+                // steps and the wood-fired oven next to it (backlog item 32).
+                for (track in listOf(UpgradeTrack.MILL, UpgradeTrack.OVEN)) if (track in openUpgrades(w)) UpgradeRow(track, w, p) { onUpgrade(track) }
             }
         },
         confirmButton = { BigButton(stringResource(R.string.close), onClose, Modifier.fillMaxWidth().testTag("farm-mill-close"), style = ButtonStyle.SECONDARY) },
@@ -1054,10 +1088,13 @@ private fun RecipeCard(r: Recipe, w: FarmWorld, p: Palette, full: Boolean, itemN
         }
         // The button stays in view and says what is missing, instead of just fading.
         val first = missing.entries.firstOrNull()
+        // A baked recipe waits for the wood-fired oven, and then says Bake instead of Grind (backlog item 32).
         val label = when {
+            FarmRules.needsOven(w, r) -> stringResource(R.string.farm_oven_needed)
             !FarmRules.fitsMill(w, r) -> stringResource(R.string.farm_mill_too_small)
             full -> stringResource(R.string.farm_mill_full)
             first != null -> stringResource(R.string.farm_mill_missing, itemNames.getValue(first.key), first.value)
+            r.baked -> stringResource(R.string.farm_oven_bake)
             else -> stringResource(R.string.farm_mill_grind)
         }
         BigButton(label, onGrind, Modifier.fillMaxWidth().testTag("farm-grind-${r.key}"), style = if (can) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, enabled = can, compact = true)
@@ -1082,6 +1119,9 @@ private fun MixDialog(w: FarmWorld, p: Palette, onMix: (Set<Item>) -> MixResult,
     val nothing = stringResource(R.string.farm_mix_nothing)
     val foundText = stringResource(R.string.farm_mix_found)
     val startedText = stringResource(R.string.farm_mix_started)
+    val bakingText = stringResource(R.string.farm_mix_baking)
+    val foundOvenText = stringResource(R.string.farm_mix_found_oven)
+    val needsOvenText = stringResource(R.string.farm_mix_needs_oven)
     val missingText = stringResource(R.string.farm_mill_missing)
     val fullText = stringResource(R.string.farm_mix_full)
     val limitText = stringResource(R.string.farm_mix_limit, max)
@@ -1123,7 +1163,17 @@ private fun MixDialog(w: FarmWorld, p: Palette, onMix: (Set<Item>) -> MixResult,
                         result = when (val r = onMix(picked)) {
                             is MixResult.Started -> {
                                 chosen = emptySet()
-                                if (r.found) foundText.format(itemNames.getValue(r.recipe.output)) else startedText.format(itemNames.getValue(r.recipe.output))
+                                val name = itemNames.getValue(r.recipe.output)
+                                when {
+                                    r.found -> foundText.format(name)
+                                    r.recipe.baked -> bakingText.format(name)
+                                    else -> startedText.format(name)
+                                }
+                            }
+                            // Found or known, a baked recipe waits for the oven, and nothing was used (backlog item 32).
+                            is MixResult.NeedsOven -> {
+                                chosen = emptySet()
+                                (if (r.found) foundOvenText else needsOvenText).format(itemNames.getValue(r.recipe.output))
                             }
                             is MixResult.Missing -> r.items.entries.first().let { missingText.format(itemNames.getValue(it.key), it.value) }
                             MixResult.Full -> fullText
