@@ -266,9 +266,10 @@ class FarmUpgradesTest {
         assertEquals(rich().stars, bought.stars)
         // The mill's, the lake's and the net's upgrades need their building.
         val bare = FarmWorld(coins = 90_000, stars = Building.NET.stars)
-        listOf(UpgradeTrack.MILL, UpgradeTrack.LAKE, UpgradeTrack.NET).forEach { assertFalse(FarmRules.isOpen(bare, it)) }
+        listOf(UpgradeTrack.MILL, UpgradeTrack.OVEN, UpgradeTrack.LAKE, UpgradeTrack.NET).forEach { assertFalse(FarmRules.isOpen(bare, it)) }
         assertEquals(bare, FarmRules.upgrade(bare, UpgradeTrack.MILL, t0))
         assertTrue(FarmRules.isOpen(bare.copy(mill = Mill()), UpgradeTrack.MILL))
+        assertTrue(FarmRules.isOpen(bare.copy(mill = Mill()), UpgradeTrack.OVEN))
         assertFalse(FarmRules.isOpen(bare.copy(lake = Lake()), UpgradeTrack.NET))
         // The others show up with a few stars, like the awards.
         listOf(UpgradeTrack.SOIL, UpgradeTrack.BEDS, UpgradeTrack.PASTURE, UpgradeTrack.PENS).forEach { track ->

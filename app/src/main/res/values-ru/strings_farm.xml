@@ -188,4 +188,14 @@
     <string name="farm_skip_charges">Другой заказ (%1$d/%2$d)</string>
     <string name="farm_skip_next">Следующий «Другой заказ»: %1$s</string>
     <string name="farm_animals_delivered">Продано! Животные ушли к покупателю. Монет: +%1$d и звезда.</string>
+    <string name="farm_up_track_oven">Дровяная печь</string>
+    <string name="farm_up_oven">Выпекать в печи</string>
+    <string name="farm_up_oven_value">Рецептов для печи: %1$d</string>
+    <string name="farm_oven_bake">Испечь</string>
+    <string name="farm_oven_needed">Нужна дровяная печь</string>
+    <string name="farm_oven_tap">коснитесь, чтобы испечь</string>
+    <string name="farm_mill_baking">Печётся: %1$s · %2$s</string>
+    <string name="farm_mix_found_oven">Открытие! Новый рецепт: %1$s. Для него нужна дровяная печь: ничего не потрачено.</string>
+    <string name="farm_mix_needs_oven">Для рецепта «%1$s» нужна дровяная печь. Ничего не потрачено.</string>
+    <string name="farm_mix_baking">В печи: %1$s</string>
 </resources>

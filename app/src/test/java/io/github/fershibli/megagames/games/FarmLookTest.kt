@@ -196,6 +196,8 @@ class FarmLookTest {
             // The boat rocks by one square.
             (look.boat?.let { squaresAt(it, left + px * look.boatX, topLeft + px * look.boatY, px) + squaresAt(it, left + px * look.boatX, topLeft + px * look.boatY + px, px) } ?: emptyList())
         out += Piece("lake", FarmMap.LAKE.depth, water)
+        // The wood-fired oven (backlog item 32) has one look, cold or with its fire.
+        out += Piece("oven", FarmMap.OVEN.depth, (FarmBuildingArt.ovenBaking + FarmBuildingArt.oven).flatMap { squares(it, FarmMap.ovenFoot(grid), px) })
         return out
     }
 
@@ -332,7 +334,7 @@ class FarmLookTest {
             val grid = board(w, h, plots, pens).grid
             for (t in 0..top) for (picture in listOf(
                 FarmMap.houseBounds(grid, t), FarmMap.barnBounds(grid, t), FarmMap.truckBounds(grid, t),
-                FarmMap.millBounds(grid, t), FarmMap.lakeBounds(grid, t),
+                FarmMap.millBounds(grid, t), FarmMap.lakeBounds(grid, t), FarmMap.ovenBounds(grid),
             )) {
                 val target = FarmMap.touchTarget(picture, 48f)
                 assertTrue(target.width >= 48f && target.height >= 48f)

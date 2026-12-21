@@ -133,6 +133,8 @@ class FarmAreaTest {
             FarmMap.TRUCK to (FarmMap.TRUCK_COL + 0.6f to FarmMap.TRUCK_ROW + 0.4f),
             FarmMap.MILL to (FarmMap.MILL_COL + 0.5f to FarmMap.MILL_ROW + 0.5f),
             FarmMap.LAKE to (FarmMap.LAKE_COL to FarmMap.LAKE_ROW),
+            // The oven is new (backlog item 32): it stands on the middle of its tile.
+            FarmMap.OVEN to (-2.5f to 0.5f),
         )
         assertEquals(FarmMap.things.toSet(), before.keys)
         for ((thing, spot) in before) {
@@ -146,6 +148,7 @@ class FarmAreaTest {
         assertEquals(FarmArea(3, 0), FarmMap.TRUCK.area)
         assertEquals(FarmArea(-6, 0, 2, 2), FarmMap.MILL.area)
         assertEquals(FarmArea(-7, -5, 4, 3), FarmMap.LAKE.area)
+        assertEquals(FarmArea(-3, 0), FarmMap.OVEN.area)
         // Every picture, at every level, is no wider than the diamond of its area.
         val widths = mapOf(
             FarmMap.HOUSE to FarmBuildingArt.houses.map { it.width },
@@ -153,6 +156,7 @@ class FarmAreaTest {
             FarmMap.TRUCK to FarmBuildingArt.trucks.map { it.width },
             FarmMap.MILL to FarmBuildingArt.mills.flatten().map { it.width },
             FarmMap.LAKE to FarmBuildingArt.lakes.map { look -> maxOf(look.pond.width, look.boat?.let { look.boatX + it.width } ?: 0) },
+            FarmMap.OVEN to (FarmBuildingArt.ovenBaking + FarmBuildingArt.oven).map { it.width },
         )
         for ((thing, list) in widths) for (w in list) {
             assertTrue("${thing.name}: $w squares on ${thing.area.widthSquares}", w <= thing.area.widthSquares)

@@ -188,4 +188,14 @@
     <string name="farm_skip_charges">换一个订单（%1$d/%2$d）</string>
     <string name="farm_skip_next">下一次“换一个订单”：%1$s</string>
     <string name="farm_animals_delivered">已卖出！动物已卖给买家。+%1$d 金币和一颗星。</string>
+    <string name="farm_up_track_oven">柴火烤炉</string>
+    <string name="farm_up_oven">用烤炉烘烤</string>
+    <string name="farm_up_oven_value">烤炉配方：%1$d</string>
+    <string name="farm_oven_bake">烘烤</string>
+    <string name="farm_oven_needed">需要柴火烤炉</string>
+    <string name="farm_oven_tap">点一下烘烤</string>
+    <string name="farm_mill_baking">正在烤：%1$s · %2$s</string>
+    <string name="farm_mix_found_oven">新发现！新配方：%1$s。它要用柴火烤炉来烤：什么都没用掉。</string>
+    <string name="farm_mix_needs_oven">%1$s 需要柴火烤炉。什么都没用掉。</string>
+    <string name="farm_mix_baking">放进烤炉：%1$s</string>
 </resources>

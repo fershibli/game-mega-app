@@ -188,4 +188,14 @@
     <string name="farm_skip_charges">طلب آخر (%1$d/%2$d)</string>
     <string name="farm_skip_next">«طلب آخر» التالي: %1$s</string>
     <string name="farm_animals_delivered">تم البيع! ذهبت الحيوانات إلى المشتري. ‎+%1$d عملة ونجمة.</string>
+    <string name="farm_up_track_oven">فرن الحطب</string>
+    <string name="farm_up_oven">اخبز في الفرن</string>
+    <string name="farm_up_oven_value">وصفات الفرن: %1$d</string>
+    <string name="farm_oven_bake">اخبز</string>
+    <string name="farm_oven_needed">تحتاج إلى فرن الحطب</string>
+    <string name="farm_oven_tap">اضغط لتخبز</string>
+    <string name="farm_mill_baking">جارٍ الخبز: %1$s · %2$s</string>
+    <string name="farm_mix_found_oven">اكتشاف! وصفة جديدة: %1$s. تحتاج إلى فرن الحطب لتُخبز: لم يُستهلك شيء.</string>
+    <string name="farm_mix_needs_oven">%1$s تحتاج إلى فرن الحطب. لم يُستهلك شيء.</string>
+    <string name="farm_mix_baking">في الفرن: %1$s</string>
 </resources>

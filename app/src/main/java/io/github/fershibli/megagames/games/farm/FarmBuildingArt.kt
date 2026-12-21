@@ -926,6 +926,57 @@ object FarmBuildingArt {
         )
 
     /**
+     * The wood-fired oven next to the mill (backlog item 32): a small clay dome, like an igloo,
+     * on a stone base, with its arched mouth in front. One tile wide (13 squares, see [FarmMap.OVEN]).
+     */
+    val oven: PixelArt = pixelArt(
+        "$OUTLINE l=E3A36B c=C9773F C=9E5A2C k=2A1A12 b=B8AC98 B=8C8170",
+        ".....ooo.....",
+        "...oollcoo...",
+        "..ollllccCo..",
+        ".olllcccccCo.",
+        ".ollcccccCCo.",
+        "olllcooocCCCo",
+        "ollcokkkocCCo",
+        "occokkkkkoCCo",
+        "occokkkkkoCCo",
+        "obbbbbbbbbbBo",
+        "ooooooooooooo",
+    )
+
+    /** The oven while something bakes: a fire in its mouth, in two flames that take turns (still when movement is off). */
+    val ovenBaking: List<PixelArt> = listOf(
+        pixelArt(
+            "$OUTLINE l=E3A36B c=C9773F C=9E5A2C k=2A1A12 b=B8AC98 B=8C8170 f=F7C948 F=E0602A w=6B4220",
+            ".....ooo.....",
+            "...oollcoo...",
+            "..ollllccCo..",
+            ".olllcccccCo.",
+            ".ollcccccCCo.",
+            "olllcooocCCCo",
+            "ollcokfkocCCo",
+            "occokfFfkoCCo",
+            "occowFFFwoCCo",
+            "obbbbbbbbbbBo",
+            "ooooooooooooo",
+        ),
+        pixelArt(
+            "$OUTLINE l=E3A36B c=C9773F C=9E5A2C k=2A1A12 b=B8AC98 B=8C8170 f=F7C948 F=E0602A w=6B4220",
+            ".....ooo.....",
+            "...oollcoo...",
+            "..ollllccCo..",
+            ".olllcccccCo.",
+            ".ollcccccCCo.",
+            "olllcooocCCCo",
+            "ollcofkkocCCo",
+            "occokFfFkoCCo",
+            "occowFFFwoCCo",
+            "obbbbbbbbbbBo",
+            "ooooooooooooo",
+        ),
+    )
+
+    /**
      * The lake at each level: the old oval, the oval with an old pier, with the pier made new, the
      * bigger geometric lake, and the same with a small fishing boat. All of them keep the oval's left
      * and top, so the lake grows only to the right and down (see [FarmMap.lakeBounds]).

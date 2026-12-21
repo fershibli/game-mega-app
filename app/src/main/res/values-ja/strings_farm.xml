@@ -188,4 +188,14 @@
     <string name="farm_skip_charges">別の注文（%1$d/%2$d）</string>
     <string name="farm_skip_next">次の「別の注文」：%1$s</string>
     <string name="farm_animals_delivered">売れました！動物たちは買い手のもとへ行きました。+%1$dコインと星1つ。</string>
+    <string name="farm_up_track_oven">まき窯</string>
+    <string name="farm_up_oven">窯で焼く</string>
+    <string name="farm_up_oven_value">窯のレシピ：%1$d</string>
+    <string name="farm_oven_bake">焼く</string>
+    <string name="farm_oven_needed">まき窯が必要です</string>
+    <string name="farm_oven_tap">タップして焼く</string>
+    <string name="farm_mill_baking">焼いています：%1$s・%2$s</string>
+    <string name="farm_mix_found_oven">発見！新しいレシピ：%1$s。焼くにはまき窯が必要です。何も使っていません。</string>
+    <string name="farm_mix_needs_oven">%1$sにはまき窯が必要です。何も使っていません。</string>
+    <string name="farm_mix_baking">窯に入れました：%1$s</string>
 </resources>

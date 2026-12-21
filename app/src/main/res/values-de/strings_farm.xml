@@ -188,4 +188,14 @@
     <string name="farm_skip_charges">Andere Bestellung (%1$d/%2$d)</string>
     <string name="farm_skip_next">Nächste „Andere Bestellung“: %1$s</string>
     <string name="farm_animals_delivered">Verkauft! Die Tiere gingen an den Käufer. +%1$d Münzen und ein Stern.</string>
+    <string name="farm_up_track_oven">Holzofen</string>
+    <string name="farm_up_oven">Im Ofen backen</string>
+    <string name="farm_up_oven_value">Ofenrezepte: %1$d</string>
+    <string name="farm_oven_bake">Backen</string>
+    <string name="farm_oven_needed">Braucht den Holzofen</string>
+    <string name="farm_oven_tap">zum Backen tippen</string>
+    <string name="farm_mill_baking">Backen: %1$s · %2$s</string>
+    <string name="farm_mix_found_oven">Entdeckt! Neues Rezept: %1$s. Es braucht den Holzofen zum Backen: Nichts wurde verbraucht.</string>
+    <string name="farm_mix_needs_oven">%1$s braucht den Holzofen. Nichts wurde verbraucht.</string>
+    <string name="farm_mix_baking">Im Ofen: %1$s</string>
 </resources>
