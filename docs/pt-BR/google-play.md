@@ -98,13 +98,25 @@ Contas pessoais criadas depois de novembro de 2023 precisam [fazer um teste fech
 
 Cada versão candidata vai para o **teste interno** (até 100 testadores por e-mail, sem revisão demorada; não conta para os 14 dias). Coloque lá quem acompanha cada build (*Testar e lançar → Teste interno → Testadores*). Quando uma estiver boa há alguns dias, promova-a para o teste fechado: *Teste interno → Versões → Promover versão → Teste fechado (Alpha)*. Assim os testadores do teste fechado recebem uma versão testada mais ou menos uma vez por semana, e não cada rc.
 
+Com o envio automático (seção 8), a branch `closed-testing` faz essa promoção: envie para ela um commit da `stag` e a rc dele vai para o teste fechado e é enviada para revisão, sem clique no Play Console.
+
+```bash
+git fetch origin
+git push origin origin/stag:closed-testing
+```
+
+- Nada é compilado de novo: é o mesmo pacote que os testadores internos já têm, com o mesmo código de versão, então nunca colide com as rcs da `stag`. Quando o push chega antes de a `stag` criar a rc e enviá-la, o job ([`closed-testing.yml`](../../.github/workflows/closed-testing.yml), script [`scripts/play-promote.sh`](../../scripts/play-promote.sh)) espera por elas.
+- A branch só aceita commits que já estão na `stag`; um commit feito só na `closed-testing` é recusado, porque não tem rc. *Actions → Closed testing → Run workflow* também promove uma versão escolhida (por exemplo, uma rc mais antiga para voltar atrás).
+- O teste fechado guarda uma versão só: um push novo substitui a que está em revisão, e o Google revisa a nova do começo (igual a trocar à mão). Por isso, envie mais ou menos uma vez por semana, e não a cada merge.
+- Se o Play Console não conseguir mandar a mudança para revisão sozinho (por exemplo, depois de uma rejeição), o job salva e avisa; aí clique em *Visão geral da publicação → Enviar para revisão*.
+
 ## 8. Envio automático (opcional)
 
 Com uma conta de serviço, o [`deploy.yml`](../../.github/workflows/deploy.yml) envia sozinho cada novo AAB (script: [`scripts/play-upload.sh`](../../scripts/play-upload.sh), só `curl` e `openssl`).
 
 1. [Ative a Google Play Android Developer API](https://console.cloud.google.com/apis/library/androidpublisher.googleapis.com) num projeto do Google Cloud.
 2. [Crie uma conta de serviço](https://console.cloud.google.com/iam-admin/serviceaccounts) e uma **chave JSON** para ela.
-3. Play Console → *Usuários e permissões* → **Convidar novos usuários** → o e-mail da conta de serviço, com permissão para lançar em faixas de teste (e em produção, mais tarde).
+3. Play Console → *Usuários e permissões* → **Convidar novos usuários** → o e-mail da conta de serviço, com permissão para lançar em faixas de teste (interno e fechado; produção, mais tarde).
 4. Salve o JSON inteiro como o secret `PLAY_SERVICE_ACCOUNT_JSON`: [novo secret do repositório](https://github.com/fershibli/game-mega-app/settings/secrets/actions/new).
 
 Assim cada branch tem a sua faixa, definida por estas [variáveis do repositório](https://github.com/fershibli/game-mega-app/settings/variables/actions):
@@ -113,12 +125,14 @@ Assim cada branch tem a sua faixa, definida por estas [variáveis do repositóri
 |---|---|---|
 | `stag` | candidata (`vX.Y.Z-rc.N`) | teste interno |
 | `main` | estável (`vX.Y.Z`) | teste fechado (Alpha) até `PLAY_PRODUCTION` ser `true`, depois produção |
+| `closed-testing` | a rc do commit da `stag` enviado, sem compilar de novo | teste fechado (Alpha), enviado para revisão |
 
 | Variável | Padrão | Significado |
 |---|---|---|
 | `PLAY_TESTING_TRACK` | `internal` | faixa das versões candidatas; `alpha` manda direto para o teste fechado |
 | `PLAY_RELEASE_STATUS` | `draft` | troque para `completed` depois que o app passar pela primeira revisão (antes disso o Google só aceita rascunhos) |
-| `PLAY_CLOSED_TRACK` | `alpha` | faixa das versões estáveis até liberar a produção |
+| `PLAY_CLOSED_TRACK` | `alpha` | faixa do teste fechado: da `closed-testing` e das versões estáveis até liberar a produção |
+| `PLAY_CLOSED_STATUS` | `completed` | status do que a `closed-testing` coloca no teste fechado; `draft` deixa para um clique no Play Console |
 | `PLAY_PRODUCTION` | — | coloque `true` quando o Google liberar a produção: as versões estáveis passam a ir para produção |
 
 Nunca há envio com a chave de debug.
