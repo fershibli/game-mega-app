@@ -2,6 +2,7 @@
 
 ## Branches e PRs
 - **Todo PR aponta para a `stag`.** A `main` só recebe a `stag` quando quem decide o produto promove uma versão estável. O `versioning.yml` e o `deploy.yml` dependem desse caminho.
+- **A `closed-testing` só recebe commits da `stag`** (`git push origin origin/stag:closed-testing`), e só quem decide o produto envia. Cada push coloca a rc daquele commit no teste fechado da Google Play e a manda para revisão (`closed-testing.yml`). Nunca faça commit direto nela nem abra PR para ela.
 - **Nunca empilhe PRs** (um PR apontando para a branch de outro, ou cadeias como "17 → 18 → 21"). Cada PR sai da `stag` e é independente. Se um item depende de outro, espere o primeiro entrar na `stag`.
 - **Um assunto por PR.** Um jogo novo, uma correção, uma migração. Uma correção pequena encontrada no caminho (por exemplo, um teste instável que atrapalha o seu PR) pode ir junto; diga isso na descrição.
 - **O nome da branch descreve o trabalho:** `feat/<jogo>`, `fix/<assunto>`, `docs/<assunto>`, `test/<assunto>`, `build/<assunto>`.

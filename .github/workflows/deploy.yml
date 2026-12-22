@@ -210,8 +210,9 @@ jobs:
 
       # Optional: only when the Google Play service account is configured, and never with the debug key.
       # Each branch has its own Google Play track:
-      #   stag (release candidates) -> internal testing (PLAY_TESTING_TRACK). The owner promotes a tested
-      #                                rc to the closed test by hand, so closed testers don't get every rc.
+      #   stag (release candidates) -> internal testing (PLAY_TESTING_TRACK). A tested rc reaches the
+      #                                closed test when its stag commit is pushed to the closed-testing
+      #                                branch (closed-testing.yml), so closed testers don't get every rc.
       #   main (stable versions)    -> production once the repository variable PLAY_PRODUCTION is "true"
       #                                (after Google grants production access); until then, the closed
       #                                test (PLAY_CLOSED_TRACK), so every stable version reaches the testers.
