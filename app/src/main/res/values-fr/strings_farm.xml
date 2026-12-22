@@ -198,4 +198,8 @@
     <string name="farm_mix_found_oven">Découverte ! Nouvelle recette : %1$s. Elle a besoin du four à bois pour cuire : rien n\'a été utilisé.</string>
     <string name="farm_mix_needs_oven">%1$s a besoin du four à bois. Rien n\'a été utilisé.</string>
     <string name="farm_mix_baking">Au four : %1$s</string>
+    <string name="farm_shop">Acheter</string>
+    <string name="farm_shop_title">Acheter et construire</string>
+    <string name="farm_back_to_farm">Retour à la ferme</string>
+    <string name="farm_orders_ready">Prêtes à livrer : %1$d</string>
 </resources>

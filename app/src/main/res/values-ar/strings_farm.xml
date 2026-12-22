@@ -198,4 +198,8 @@
     <string name="farm_mix_found_oven">اكتشاف! وصفة جديدة: %1$s. تحتاج إلى فرن الحطب لتُخبز: لم يُستهلك شيء.</string>
     <string name="farm_mix_needs_oven">%1$s تحتاج إلى فرن الحطب. لم يُستهلك شيء.</string>
     <string name="farm_mix_baking">في الفرن: %1$s</string>
+    <string name="farm_shop">شراء</string>
+    <string name="farm_shop_title">الشراء والبناء</string>
+    <string name="farm_back_to_farm">العودة إلى المزرعة</string>
+    <string name="farm_orders_ready">جاهزة للتسليم: %1$d</string>
 </resources>

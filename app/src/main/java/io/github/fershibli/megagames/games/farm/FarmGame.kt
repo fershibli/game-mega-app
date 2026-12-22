@@ -1,6 +1,14 @@
 package io.github.fershibli.megagames.games.farm
 
 import androidx.annotation.StringRes
+import io.github.fershibli.megagames.ui.theme.LocalGameCovered
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.shape.CircleShape
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.withInfiniteAnimationFrameMillis
@@ -68,7 +76,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import io.github.fershibli.megagames.core.ColorMode
 import io.github.fershibli.megagames.ui.art.adaptedTo
@@ -134,17 +141,21 @@ val LocalFarmRandom = staticCompositionLocalOf<Random> { Random.Default }
 private const val NOTE_MS = 5_000L
 private val NOTE_TOP = 5.dp
 
-/** Space around the tab row, between the tabs and inside a button (see BigButton's compact padding). */
-private val TABS_SIDE = 8.dp
-private val TABS_GAP = 6.dp
-private val TAB_PADDING = 10.dp
-
-private enum class Tab(@StringRes val label: Int) {
-    FARM(R.string.game_farm),
-    ORDERS(R.string.farm_tab_orders),
-    BARN(R.string.farm_tab_barn),
-    ACHIEVEMENTS(R.string.farm_tab_achievements),
+/**
+ * What the buildings open over the scene, as a window that leaves the purse in sight: the truck the
+ * orders, the barn its stock and the house the awards. [key] names their tags.
+ */
+private enum class Panel(@StringRes val label: Int, val key: String) {
+    ORDERS(R.string.farm_tab_orders, "orders"),
+    BARN(R.string.farm_tab_barn, "barn"),
+    ACHIEVEMENTS(R.string.farm_tab_achievements, "achievements"),
 }
+
+/** The gap between the purse and what comes below it (the note, or a window's top). */
+private val PURSE_GAP = 6.dp
+
+/** How dark the scene gets behind an open window (in every colour mode, so the window stands out). */
+private const val SCRIM_ALPHA = 0.4f
 
 /**
  * A lasting farm, like the pet: no autosave and no end. Its world is kept in the
@@ -182,7 +193,8 @@ fun FarmGame(host: GameHost) {
     }
     // Taps read the clock afresh, so a crop that just ripened can be picked at once.
     val time = { clock.now().also { now = it } }
-    var tab by remember { mutableStateOf(Tab.FARM) }
+    // The orders, the barn or the awards, open over the scene (null: only the scene).
+    var panel by remember { mutableStateOf<Panel?>(null) }
     // Each message is a new object, so saying the same thing twice restarts the timer.
     var message by remember { mutableStateOf<FarmNote?>(null) }
     val say: (String?) -> Unit = { message = it?.let(::FarmNote) }
@@ -190,27 +202,187 @@ fun FarmGame(host: GameHost) {
     LaunchedEffect(message) { if (message != null) { pace.wait(NOTE_MS); message = null } }
     val p = LocalPalette.current
     val w = world
+    // Back closes an open window first (the settings only open from the scene itself).
+    BackHandler(enabled = panel != null && !LocalGameCovered.current) { panel = null }
 
-    Column(Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), contentAlignment = Alignment.Center) {
-            FarmPurse(w.coins, w.stars)
+    Box(Modifier.fillMaxSize()) {
+        SceneTab(w, now, time, p, change, say, { text, hearts -> message = FarmNote(text, hearts) }, covered = panel != null) { panel = it; say(null) }
+        if (panel != null) {
+            // The scene stays in sight behind the window, dimmed; a tap on it closes the window, like Back.
+            Box(
+                Modifier.fillMaxSize().background(Color.Black.copy(alpha = SCRIM_ALPHA)).testTag("farm-panel-scrim")
+                    .pointerInput(Unit) { detectTapGestures { panel = null } },
+            )
         }
-        FarmTabs(tab) { tab = it; say(null) }
-        Box(Modifier.weight(1f).fillMaxWidth()) {
-            when (tab) {
-                Tab.FARM -> SceneTab(w, now, time, p, change, say, { text, hearts -> message = FarmNote(text, hearts) }) { tab = it; say(null) }
-                Tab.ORDERS -> OrdersTab(w, now, time, p, change, say)
-                Tab.BARN -> BarnTab(w, p, change)
-                Tab.ACHIEVEMENTS -> AchievementsTab(w, p)
+        // The purse floats over the sky instead of taking a row of its own; notes and windows come below it.
+        Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+            FarmPurse(w.coins, w.stars, Modifier.padding(top = PURSE_GAP))
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                panel?.let { open ->
+                    FarmPanelSheet(open, p, Modifier.fillMaxSize().padding(top = PURSE_GAP), onClose = { panel = null }) {
+                        when (open) {
+                            Panel.ORDERS -> OrdersTab(w, now, time, p, change, say)
+                            Panel.BARN -> BarnTab(w, p, change)
+                            Panel.ACHIEVEMENTS -> AchievementsTab(w, p)
+                        }
+                    }
+                }
+                // Over everything, not in the layout: nothing below it moves, and taps outside it pass through.
+                message?.let { InfoCard(it.text, p, Modifier.align(Alignment.TopCenter).padding(top = NOTE_TOP, start = 12.dp, end = 12.dp), it.hearts) { message = null } }
             }
-            // Over the content, not in the layout: nothing below it moves, and taps outside it pass through.
-            message?.let { InfoCard(it.text, p, Modifier.align(Alignment.TopCenter).padding(top = NOTE_TOP, start = 12.dp, end = 12.dp), it.hearts) { message = null } }
         }
     }
 }
 
-/** A building of the scene that is a button: its tag, where it is touched, what it says and the tab it opens. */
-private data class Spot(val tag: String, val bounds: Rect, val label: String, val tab: Tab)
+/**
+ * The window of the orders, the barn or the awards: its name on top, what it holds in the middle
+ * (scrolling) and, where the thumb reaches, the button back to the farm. Back and a tap on the
+ * dimmed scene close it too.
+ */
+@Composable
+private fun FarmPanelSheet(panel: Panel, p: Palette, modifier: Modifier = Modifier, onClose: () -> Unit, content: @Composable () -> Unit) {
+    Surface(
+        modifier.fillMaxWidth().testTag("farm-panel-${panel.key}")
+            // Taps on the window itself never reach the dimmed scene behind it.
+            .pointerInput(Unit) { detectTapGestures { } },
+        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp), color = p.background, shadowElevation = 8.dp,
+        border = if (p.strongOutlines) BorderStroke(3.dp, p.outline) else null,
+    ) {
+        Column(Modifier.fillMaxSize()) {
+            Text(
+                stringResource(panel.label), Modifier.fillMaxWidth().padding(top = 12.dp, start = 16.dp, end = 16.dp).semantics { heading() },
+                style = MaterialTheme.typography.headlineSmall, color = p.text, textAlign = TextAlign.Center,
+            )
+            Box(Modifier.weight(1f).fillMaxWidth()) { content() }
+            Box(Modifier.fillMaxWidth().background(p.surface).padding(horizontal = 12.dp, vertical = 8.dp)) {
+                BigButton(stringResource(R.string.farm_back_to_farm), onClose, Modifier.fillMaxWidth().testTag("farm-panel-close"), style = ButtonStyle.SECONDARY, compact = true)
+            }
+        }
+    }
+}
+
+/** A building of the scene that is a button: its tag, where it is touched, what it says and the window it opens. */
+private data class Spot(val tag: String, val bounds: Rect, val label: String, val panel: Panel)
+
+/** The pins of the mill and the lake (the others use their window's key). */
+private const val PIN_MILL = "mill"
+private const val PIN_LAKE = "lake"
+
+/** The gap between a pin and its building, or between two pins that had to stack. */
+private val PIN_GAP = 6.dp
+
+/** The pin's needle, from the label down to the building, and the dot at its point. */
+private val PIN_STEM = 3.dp
+private val PIN_DOT = 4.dp
+
+/** How far a label may slide sideways from its building, as a share of its own width, before it climbs instead. */
+private const val PIN_SLIDE = 0.75f
+
+/** A pin over a building: its [key], its [label], the [building]'s target (board pixels, the pin stands on its top) and a [badge] (0: none). */
+private class FarmPin(val key: String, val label: String, val building: Rect, val badge: Int) {
+    val anchor: Offset get() = building.topCenter
+}
+
+/**
+ * The pins of the scene. Each label stands above its building, held by a needle; when two labels
+ * would touch (the house, the truck and the barn stand close, and the text can be large), the one
+ * higher up the field slides to the side, or moves up when there is no room. Where each one ended up goes to [placed], so a tap
+ * on a pin counts as a tap on its building. They draw nothing for screen readers: the buildings'
+ * own nodes say the same.
+ */
+@Composable
+private fun FarmPins(pins: List<FarmPin>, obstacles: List<Rect>, p: Palette, minTargetPx: Float, placed: MutableMap<String, Rect>) {
+    val density = LocalDensity.current
+    val gapPx = with(density) { PIN_GAP.toPx() }
+    val stemPx = with(density) { PIN_STEM.toPx() }
+    val dotPx = with(density) { PIN_DOT.toPx() }
+    // The needles, from where each label ended up down to its building (set when the labels are placed).
+    var stems by remember { mutableStateOf<List<Pair<Offset, Offset>>>(emptyList()) }
+    Layout(
+        content = { pins.forEach { PinLabel(it, p) } },
+        modifier = Modifier.fillMaxSize().drawBehind {
+            for ((from, to) in stems) {
+                drawLine(p.outline, from, to, strokeWidth = stemPx)
+                drawCircle(p.outline, dotPx, to)
+            }
+        },
+    ) { measurables, constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val placeables = measurables.map { it.measure(loose) }
+        layout(constraints.maxWidth, constraints.maxHeight) {
+            // A label never covers another building (nor the oven, in [obstacles]), even with the margin of
+            // its touch target, so a tap there always opens what it shows; nor another label.
+            val buildings = pins.map { it.key to it.building } + obstacles.map { "" to it }
+            val labels = ArrayList<Rect>(pins.size)
+            val needles = ArrayList<Pair<Offset, Offset>>(pins.size)
+            placed.clear()
+            // The lowest buildings first: a label in the way slides sideways (keeping near its
+            // building) and only climbs above what is in the way when there is no room.
+            pins.indices.sortedByDescending { pins[it].anchor.y }.forEach { i ->
+                val pin = pins[i]
+                val label = placeables[i]
+                val w = label.width.toFloat()
+                val h = label.height.toFloat()
+                val maxX = (constraints.maxWidth - w).coerceAtLeast(0f)
+                val centered = (pin.anchor.x - w / 2f).coerceIn(0f, maxX)
+                // How far the touch target reaches past the label, above and below.
+                val margin = (FarmMap.touchTarget(Rect(0f, 0f, w, h), minTargetPx).height - h) / 2f
+                fun at(x: Float, top: Float) = Rect(x, top, x + w, top + h)
+                fun inTheWay(box: Rect): Rect? =
+                    labels.firstOrNull { it.inflate(gapPx / 2).overlaps(box) }
+                        ?: buildings.firstOrNull { (owner, r) -> owner != pin.key && r.overlaps(box.inflate(margin)) }?.second
+                var top = pin.anchor.y - gapPx - h
+                var box: Rect
+                while (true) {
+                    val clash = inTheWay(at(centered, top))
+                    if (clash == null) { box = at(centered, top); break }
+                    val side = listOf(clash.left - gapPx - w, clash.right + gapPx)
+                        .filter { it in 0f..maxX && kotlin.math.abs(it + w / 2f - pin.anchor.x) <= w * PIN_SLIDE }
+                        .firstOrNull { inTheWay(at(it, top)) == null }
+                    if (side != null) { box = at(side, top); break }
+                    top = clash.top - gapPx - margin - h
+                }
+                labels += box
+                placed[pin.key] = box
+                // The needle leaves the label where it is nearest to the building.
+                val inset = minOf(w / 2f, h / 2f)
+                needles += Offset(pin.anchor.x.coerceIn(box.left + inset, box.right - inset), box.bottom) to pin.anchor
+                label.place(box.left.roundToInt(), box.top.roundToInt())
+            }
+            if (needles != stems) stems = needles
+        }
+    }
+}
+
+/** One pin's label: the name and, when something waits there, its number in a round badge. */
+@Composable
+private fun PinLabel(pin: FarmPin, p: Palette) {
+    val shape = RoundedCornerShape(12.dp)
+    val busy = pin.badge > 0
+    Row(
+        Modifier
+            .testTag("farm-pin-${pin.key}")
+            .clearAndSetSemantics { }
+            .shadow(3.dp, shape)
+            .clip(shape)
+            .background(if (busy) p.primary else p.surface)
+            .border(BorderStroke(if (p.strongOutlines) 2.dp else 1.dp, p.outline), shape)
+            .padding(horizontal = 10.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(pin.label, style = MaterialTheme.typography.labelLarge, color = if (busy) p.onPrimary else p.text, maxLines = 1)
+        if (busy) {
+            Spacer(Modifier.width(6.dp))
+            // Never only a colour: the number says that something waits.
+            Box(Modifier.background(p.surface, CircleShape).padding(horizontal = 7.dp), contentAlignment = Alignment.Center) {
+                Text(
+                    pin.badge.toString(), Modifier.testTag("farm-pin-${pin.key}-badge"),
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold), color = p.text, maxLines = 1,
+                )
+            }
+        }
+    }
+}
 
 /** The smallest touch target of the house, the barn and the truck. */
 private val BUILDING_TARGET = 48.dp
@@ -271,10 +443,11 @@ private fun HeartRow(hearts: Int, p: Palette, modifier: Modifier = Modifier, sty
 @Composable
 private fun SceneTab(
     w: FarmWorld, now: Long, time: () -> Long, p: Palette, change: ((FarmWorld) -> FarmWorld) -> Unit, say: (String?) -> Unit,
-    sayWithHearts: (String, Int) -> Unit, open: (Tab) -> Unit,
+    sayWithHearts: (String, Int) -> Unit, covered: Boolean, open: (Panel) -> Unit,
 ) {
     var sowing by remember { mutableStateOf<Int?>(null) }
     var buying by remember { mutableStateOf(false) }
+    var shopping by remember { mutableStateOf(false) }
     val pace = currentPace
     var planning by remember { mutableStateOf(false) }
     var building by remember { mutableStateOf(false) }
@@ -502,6 +675,25 @@ private fun SceneTab(
     val onMill by rememberUpdatedState<() -> Unit> { tapMill() }
     val onLake by rememberUpdatedState<() -> Unit> { tapLake() }
     val onOpen by rememberUpdatedState(open)
+    // Orders that can go now, sacks waiting at the mill and fish in the net: the pins show them as a number.
+    val deliverable = w.orders.count { FarmRules.canDeliver(w, it, now) } + w.specials.count { FarmRules.canDeliver(w, it, now) }
+    val ordersReady = stringResource(R.string.farm_orders_ready)
+    val sacksReady = FarmRules.millReady(w, now).values.sum()
+    val fishReady = FarmRules.netWaiting(w, now)
+    // Where the pins ended up (board pixels), read by the scene's taps: a tap on a pin is a tap on its building.
+    val pinBoxes = remember { mutableMapOf<String, Rect>() }
+    val pinTaps by rememberUpdatedState<Map<String, () -> Unit>>(
+        mapOf(
+            Panel.ORDERS.key to { open(Panel.ORDERS) },
+            Panel.BARN.key to { open(Panel.BARN) },
+            Panel.ACHIEVEMENTS.key to { open(Panel.ACHIEVEMENTS) },
+            PIN_MILL to { tapMill() },
+            PIN_LAKE to { tapLake() },
+        ),
+    )
+    // Back first brings a scrolled or zoomed scene home, and only then opens the settings (below this game).
+    val zoom = rememberZoomState()
+    BackHandler(enabled = !covered && zoom.isMoved && !LocalGameCovered.current) { zoom.reset() }
     Column(Modifier.fillMaxSize()) {
         // The scene is fitted to the small farm; a bigger farm keeps the same size and scrolls (it
         // grows to the left and down, and opens centered, with the house, the truck and the barn whole).
@@ -514,7 +706,7 @@ private fun SceneTab(
             val row = FarmMap.buildingRow(board.grid, FarmLook.house(w), FarmLook.truck(w), FarmLook.barn(w))
             val room = boardSize.width - constraints.maxWidth
             val restX = if (room > 0) FarmMap.openingLeft(board, wPx, row) / room else 0f
-            ZoomableBoard(Modifier.fillMaxSize(), rememberZoomState(), panWithOneFinger = true, board = boardSize, restX = restX) {
+            ZoomableBoard(Modifier.fillMaxSize(), zoom, panWithOneFinger = true, board = boardSize, restX = restX) {
                 Box(Modifier.fillMaxSize()) {
                     val grid = board.grid
                     // The house, the barn and the truck are buttons: at least this big, whatever their picture.
@@ -537,14 +729,17 @@ private fun SceneTab(
                             .semantics { contentDescription = description }
                             .pointerInput(w.plots.size, w.pens.size, w.mill != null, w.lake != null, hasOven, grid.origin, grid.tileW, house, barn, truck, mill, lake, oven) {
                                 detectTapGestures { pos ->
+                                    // The pins stand above everything else, with a big enough target each.
+                                    pinBoxes.entries.firstOrNull { pos in FarmMap.touchTarget(it.value, minTargetPx) }
+                                        ?.let { pin -> pinTaps[pin.key]?.let { return@detectTapGestures it() } }
                                     if (w.mill != null && pos in mill) return@detectTapGestures onMill()
                                     if (w.lake != null && pos in lake) return@detectTapGestures onLake()
                                     // The buildings stand close together, so their grown targets can touch: the one
                                     // whose middle is nearest to the tap wins. The oven opens the mill's card.
                                     listOfNotNull<Pair<FarmTarget, () -> Unit>>(
-                                        house to { onOpen(Tab.ACHIEVEMENTS) },
-                                        truck to { onOpen(Tab.ORDERS) },
-                                        barn to { onOpen(Tab.BARN) },
+                                        house to { onOpen(Panel.ACHIEVEMENTS) },
+                                        truck to { onOpen(Panel.ORDERS) },
+                                        barn to { onOpen(Panel.BARN) },
                                         if (hasOven) oven to { onMill() } else null,
                                     )
                                         .filter { pos in it.first }
@@ -580,10 +775,10 @@ private fun SceneTab(
                                 },
                         )
                     }
-                    for ((tag, bounds, label, tab) in listOf(
-                        Spot("farm-house", house.box, houseLabel, Tab.ACHIEVEMENTS),
-                        Spot("farm-barn", barn.box, barnLabel, Tab.BARN),
-                        Spot("farm-orders-truck", truck.box, truckLabel, Tab.ORDERS),
+                    for ((tag, bounds, label, opens) in listOf(
+                        Spot("farm-house", house.box, houseLabel, Panel.ACHIEVEMENTS),
+                        Spot("farm-barn", barn.box, barnLabel, Panel.BARN),
+                        Spot("farm-orders-truck", truck.box, if (deliverable > 0) "$truckLabel, ${ordersReady.format(deliverable)}" else truckLabel, Panel.ORDERS),
                     )) {
                         Box(
                             Modifier
@@ -593,7 +788,7 @@ private fun SceneTab(
                                 .semantics {
                                     contentDescription = label
                                     role = Role.Button
-                                    onClick { onOpen(tab); true }
+                                    onClick { onOpen(opens); true }
                                 },
                         )
                     }
@@ -658,6 +853,20 @@ private fun SceneTab(
                                 },
                         )
                     }
+                    // A labelled pin over each building that opens something, so it reads as a button (with a
+                    // number when something waits there). Screen readers and tests use the buildings' own nodes above.
+                    FarmPins(
+                        listOfNotNull(
+                            FarmPin(Panel.ACHIEVEMENTS.key, stringResource(Panel.ACHIEVEMENTS.label), house.box, 0),
+                            FarmPin(Panel.ORDERS.key, stringResource(Panel.ORDERS.label), truck.box, deliverable),
+                            FarmPin(Panel.BARN.key, stringResource(Panel.BARN.label), barn.box, 0),
+                            if (w.mill != null) FarmPin(PIN_MILL, millName, mill.box, sacksReady) else null,
+                            if (w.lake != null) FarmPin(PIN_LAKE, lakeName, lake.box, fishReady) else null,
+                        ),
+                        // The oven has no pin (it opens the mill's card), but no label may cover it either.
+                        if (hasOven) listOf(oven.box) else emptyList(),
+                        p, minTargetPx, pinBoxes,
+                    )
                 }
             }
         }
@@ -688,26 +897,37 @@ private fun SceneTab(
                 ) { st, fg ->
                     PricedText(stringResource(R.string.farm_water_all_shown, price(waterCost)), stringResource(R.string.farm_water_all_cost, waterCost), st, fg, maxLines = 2, shrink = true, textAlign = TextAlign.Center)
                 }
-                // Third in the first row: with three buttons in the second one, the labels did not fit at the largest text.
-                // It lists what is left to build and the upgrades open to the farm; once everything is built it says
-                // "Upgrades", and it goes away when nothing is left at all.
-                if (FarmRules.toBuild(w).isNotEmpty() || openUpgrades(w).isNotEmpty()) {
-                    val label = if (FarmRules.toBuild(w).isNotEmpty()) R.string.farm_build else R.string.farm_upgrades
-                    BigButton(stringResource(label), { building = true }, Modifier.testTag("farm-build"), style = ButtonStyle.SECONDARY, compact = true)
-                }
+                // Buying a bed or an animal and building are occasional: they wait behind one button, so the
+                // whole bar is a single row (two rows and four tabs above took much of the screen).
+                BigButton(stringResource(R.string.farm_shop), { shopping = true }, Modifier.testTag("farm-shop"), style = ButtonStyle.SECONDARY, compact = true)
             }
-            ActionBar {
+        }
+    }
+
+    if (shopping) {
+        CenteredCard(stringResource(R.string.farm_shop_title), p, onClose = { shopping = false }) {
+            Column(Modifier.testTag("farm-shop-menu"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (w.plots.size < FarmRules.maxPlots(w)) {
                     val cost = FarmRules.plotCost(w)
                     // With nothing growing, the button says why a bed can't be bought yet.
                     val shown = stringResource(R.string.farm_buy_plot_shown, price(cost))
                     val spoken = stringResource(R.string.farm_buy_plot, cost)
                     BigButton(
-                        { if (FarmRules.somethingGrowing(w)) planning = true else say(sowFirst) },
-                        Modifier.testTag("farm-buy-plot"), style = ButtonStyle.SECONDARY, enabled = w.coins >= cost, compact = true,
+                        { shopping = false; if (FarmRules.somethingGrowing(w)) planning = true else say(sowFirst) },
+                        Modifier.fillMaxWidth().testTag("farm-buy-plot"), style = ButtonStyle.SECONDARY, enabled = w.coins >= cost,
                     ) { st, fg -> PricedText(shown, spoken, st, fg, maxLines = 2, shrink = true, textAlign = TextAlign.Center) }
                 }
-                BigButton(stringResource(R.string.farm_buy_animal), { buying = true }, Modifier.testTag("farm-buy-animal"), style = ButtonStyle.SECONDARY, enabled = w.pens.size < FarmRules.maxPens(w), compact = true)
+                BigButton(
+                    stringResource(R.string.farm_buy_animal), { shopping = false; buying = true }, Modifier.fillMaxWidth().testTag("farm-buy-animal"),
+                    style = ButtonStyle.SECONDARY, enabled = w.pens.size < FarmRules.maxPens(w),
+                )
+                // What is left to build and the upgrades open to the farm; once everything is built it says
+                // "Upgrades", and it goes away when nothing is left at all.
+                if (FarmRules.toBuild(w).isNotEmpty() || openUpgrades(w).isNotEmpty()) {
+                    val label = if (FarmRules.toBuild(w).isNotEmpty()) R.string.farm_build else R.string.farm_upgrades
+                    BigButton(stringResource(label), { shopping = false; building = true }, Modifier.fillMaxWidth().testTag("farm-build"), style = ButtonStyle.SECONDARY)
+                }
+                BigButton(stringResource(R.string.close), { shopping = false }, Modifier.fillMaxWidth().testTag("farm-shop-close"), style = ButtonStyle.SECONDARY)
             }
         }
     }
@@ -1722,38 +1942,5 @@ private fun DrawScope.drawAchievement(a: Achievement, p: Palette) {
         is Achievement.ForCrop -> drawFitted(FarmSprites.products.getValue(a.crop.item).adaptedTo(p))
         is Achievement.ForAnimal -> drawFitted(FarmSprites.animals.getValue(a.animal)[0].adaptedTo(p))
         is Achievement.ForBuilding -> drawBuilding(a.building)
-    }
-}
-
-/**
- * The tabs. They share one row when every label fits in its button at the real text size; if one
- * would not, they take two rows of two, so a label is never shrunk and every tab stays a big target.
- */
-@Composable
-private fun FarmTabs(selected: Tab, onSelect: (Tab) -> Unit) {
-    val measurer = rememberTextMeasurer()
-    val style = MaterialTheme.typography.labelLarge
-    val labels = Tab.entries.map { stringResource(it.label) }
-    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = TABS_SIDE)) {
-        val room = (maxWidth - TABS_GAP * (Tab.entries.size - 1)) / Tab.entries.size - TAB_PADDING * 2
-        val roomPx = with(LocalDensity.current) { room.toPx() }
-        // The longest word of each label (a label with a space may take two lines).
-        val fits = labels.all { label ->
-            label.trim().split(' ').all { word -> measurer.measure(word, style, maxLines = 1, softWrap = false).size.width <= roomPx }
-        }
-        val rows = if (fits) listOf(Tab.entries) else Tab.entries.chunked(2)
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(TABS_GAP)) {
-            rows.forEach { row ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(TABS_GAP)) {
-                    row.forEach { t ->
-                        BigButton(
-                            stringResource(t.label), { onSelect(t) },
-                            Modifier.weight(1f).testTag("farm-tab-${t.name.lowercase()}").semantics { role = Role.Tab },
-                            style = if (t == selected) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, compact = true,
-                        )
-                    }
-                }
-            }
-        }
     }
 }

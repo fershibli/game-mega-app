@@ -198,4 +198,8 @@
     <string name="farm_mix_found_oven">Открытие! Новый рецепт: %1$s. Для него нужна дровяная печь: ничего не потрачено.</string>
     <string name="farm_mix_needs_oven">Для рецепта «%1$s» нужна дровяная печь. Ничего не потрачено.</string>
     <string name="farm_mix_baking">В печи: %1$s</string>
+    <string name="farm_shop">Купить</string>
+    <string name="farm_shop_title">Купить и построить</string>
+    <string name="farm_back_to_farm">Вернуться на ферму</string>
+    <string name="farm_orders_ready">Готово к отправке: %1$d</string>
 </resources>

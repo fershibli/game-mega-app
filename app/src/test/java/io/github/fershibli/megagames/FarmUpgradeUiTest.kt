@@ -72,7 +72,14 @@ class FarmUpgradeUiTest {
         rule.waitForIdle()
     }
 
+    /** Opens "Buy", whose menu holds the build list. */
+    private fun openShop() {
+        rule.onNodeWithTag("farm-shop").performClick()
+        rule.waitForIdle()
+    }
+
     private fun openBuild() {
+        openShop()
         rule.onNodeWithTag("farm-build").performClick()
         rule.waitForIdle()
     }
@@ -233,8 +240,9 @@ class FarmUpgradeUiTest {
     fun onceEverythingIsBuiltTheButtonSaysUpgrades() {
         seed(FarmWorld(coins = 50, stars = Building.NET.stars, mill = Mill(), lake = Lake(5, t, net = t), plots = listOf(Plot("pumpkin", t))))
         show()
-        rule.onNodeWithTag("farm-build").assertTextEquals("Upgrades")
-        openBuild()
+        openShop()
+        rule.onNodeWithTag("farm-build").assertTextEquals("Upgrades").performClick()
+        rule.waitForIdle()
         rule.onNodeWithTag("farm-upgrade-net").performScrollTo().assertExists()
     }
 }
