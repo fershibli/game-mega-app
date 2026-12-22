@@ -98,13 +98,25 @@ Personal accounts created after November 2023 must [run a closed test](https://s
 
 Every release candidate goes to **internal testing** (up to 100 testers added by e-mail, no long review; it does not count for the 14 days). Add the people who follow every build there (*Test and release → Internal testing → Testers*). When one has been good for a few days, promote it to the closed test: *Internal testing → Releases → Promote release → Closed testing (Alpha)*. So the closed testers get a tested build about once a week instead of every rc.
 
+With automatic uploads (section 8) the `closed-testing` branch does this promotion: push to it a commit of `stag` and its rc goes to the closed test and is sent for review, with no click in Play Console.
+
+```bash
+git fetch origin
+git push origin origin/stag:closed-testing
+```
+
+- Nothing is built again: it is the bundle the internal testers already have, with the same version code, so it never collides with the rcs of `stag`. When the push arrives before `stag` has made the rc and uploaded it, the job ([`closed-testing.yml`](../../.github/workflows/closed-testing.yml), script [`scripts/play-promote.sh`](../../scripts/play-promote.sh)) waits for them.
+- The branch only takes commits that are already on `stag`; a commit made only on `closed-testing` is refused, because it has no rc. *Actions → Closed testing → Run workflow* can also promote a given version (for example, an older rc to go back).
+- The closed test keeps one release: a new push replaces the one in review, and Google reviews the new one from the start (the same as replacing it by hand). So push about once a week, not after every merge.
+- If Play Console can't send the change for review by itself (for example after a rejection), the job saves it and warns; then click *Publishing overview → Send for review*.
+
 ## 8. Automatic uploads (optional)
 
 With a service account, [`deploy.yml`](../../.github/workflows/deploy.yml) uploads every new AAB itself (script: [`scripts/play-upload.sh`](../../scripts/play-upload.sh), plain `curl` + `openssl`).
 
 1. [Enable the Google Play Android Developer API](https://console.cloud.google.com/apis/library/androidpublisher.googleapis.com) in a Google Cloud project.
 2. [Create a service account](https://console.cloud.google.com/iam-admin/serviceaccounts) and a **JSON key** for it.
-3. Play Console → *Users and permissions* → **Invite new users** → the service account's e-mail, with permission to release to testing tracks (and production, later).
+3. Play Console → *Users and permissions* → **Invite new users** → the service account's e-mail, with permission to release to testing tracks (internal and closed; production, later).
 4. Save the whole JSON as the secret `PLAY_SERVICE_ACCOUNT_JSON`: [new repository secret](https://github.com/fershibli/game-mega-app/settings/secrets/actions/new).
 
 Each branch then has its own track, set by these [repository variables](https://github.com/fershibli/game-mega-app/settings/variables/actions):
@@ -113,12 +125,14 @@ Each branch then has its own track, set by these [repository variables](https://
 |---|---|---|
 | `stag` | release candidate (`vX.Y.Z-rc.N`) | internal testing |
 | `main` | stable (`vX.Y.Z`) | closed test (Alpha) until `PLAY_PRODUCTION` is `true`, then production |
+| `closed-testing` | the rc of the pushed `stag` commit, not built again | closed test (Alpha), sent for review |
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `PLAY_TESTING_TRACK` | `internal` | track for release candidates; `alpha` sends them straight to the closed test |
 | `PLAY_RELEASE_STATUS` | `draft` | set to `completed` once the app has passed its first review (Google only accepts drafts before that) |
-| `PLAY_CLOSED_TRACK` | `alpha` | track for stable versions until production is enabled |
+| `PLAY_CLOSED_TRACK` | `alpha` | closed test track: for `closed-testing`, and for stable versions until production is enabled |
+| `PLAY_CLOSED_STATUS` | `completed` | status of what `closed-testing` puts on the closed test; `draft` leaves it for a click in Play Console |
 | `PLAY_PRODUCTION` | — | set to `true` after Google grants production access: stable versions then go to production |
 
 Uploads never happen with the debug key.
