@@ -387,6 +387,13 @@ private fun PinLabel(pin: FarmPin, p: Palette) {
 /** The smallest touch target of the house, the barn and the truck. */
 private val BUILDING_TARGET = 48.dp
 
+/**
+ * How far past the farm's edges the scene may be dragged once it can move (a farm larger than the
+ * screen, or zoomed in): at least the height of the button that brings it back, so no bed, animal
+ * or tile ever stays stuck under that button, at the edge or behind the bars.
+ */
+private val FARM_OVERSCROLL = 56.dp
+
 /** What was just touched on the scene: a bed or an animal, and how many hearts it shows. */
 private class Touched(val isPlot: Boolean, val index: Int, val hearts: Int)
 
@@ -706,7 +713,7 @@ private fun SceneTab(
             val row = FarmMap.buildingRow(board.grid, FarmLook.house(w), FarmLook.truck(w), FarmLook.barn(w))
             val room = boardSize.width - constraints.maxWidth
             val restX = if (room > 0) FarmMap.openingLeft(board, wPx, row) / room else 0f
-            ZoomableBoard(Modifier.fillMaxSize(), zoom, panWithOneFinger = true, board = boardSize, restX = restX) {
+            ZoomableBoard(Modifier.fillMaxSize(), zoom, panWithOneFinger = true, board = boardSize, restX = restX, overscroll = FARM_OVERSCROLL) {
                 Box(Modifier.fillMaxSize()) {
                     val grid = board.grid
                     // The house, the barn and the truck are buttons: at least this big, whatever their picture.

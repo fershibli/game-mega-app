@@ -39,6 +39,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
@@ -137,6 +138,13 @@ class ZoomState(
     private var restY = 0f
 
     private val boardSize: IntSize get() = if (board == IntSize.Zero) viewport else board
+
+    /**
+     * How far past each edge of the board, in pixels, it may be moved once it can move at all (see
+     * [ZoomableBoard]'s `overscroll`): room for the last row or column to come out from under the
+     * button in the corner. 0 keeps the board's edges at the viewport's.
+     */
+    internal var overscroll = 0f
 
     /** The offset of the board at rest (at 1x): a board larger than the viewport shows the part it rests on. */
     private val home: Offset
@@ -253,9 +261,11 @@ class ZoomState(
     }
 
     private fun clamp(o: Offset, s: Float): Offset {
-        val minX = minOf(0f, viewport.width - boardSize.width * s)
-        val minY = minOf(0f, viewport.height - boardSize.height * s)
-        return Offset(o.x.coerceIn(minX, 0f), o.y.coerceIn(minY, 0f))
+        val moves = s > 1.01f || boardSize.width > viewport.width || boardSize.height > viewport.height
+        val extra = if (moves) overscroll else 0f
+        val minX = minOf(0f, viewport.width - boardSize.width * s) - extra
+        val minY = minOf(0f, viewport.height - boardSize.height * s) - extra
+        return Offset(o.x.coerceIn(minX, extra), o.y.coerceIn(minY, extra))
     }
 
     companion object {
@@ -330,6 +340,10 @@ fun rememberZoomState(
  * 0.5: centered, 1: its right edge at the viewport's right), scrolls by the
  * same gestures as a zoomed-in board even at 1x, and once it has been moved a button brings it back
  * to that position. It never zooms out past 1x.
+ *
+ * With [overscroll] (0 by default), a board that can move (zoomed in, or larger than the viewport)
+ * moves that much past each of its edges, and at least the height of the button in the corner, so
+ * whatever lies under that button can always be brought out and touched.
  */
 @Composable
 fun ZoomableBoard(
@@ -338,6 +352,7 @@ fun ZoomableBoard(
     panWithOneFinger: Boolean = false,
     board: IntSize? = null,
     restX: Float = 0f,
+    overscroll: Dp = 0.dp,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val settings = LocalSettings.current
@@ -347,7 +362,14 @@ fun ZoomableBoard(
     val oneHand = settings.oneHand
     val oneHandMode = settings.oneHandZoom
     val pan = if (panWithOneFinger) OneFingerPan.ANYWHERE else state.onePan
-    SideEffect { state.setBoard(board ?: IntSize.Zero, restX.coerceIn(0f, 1f), 0f) }
+    val density = LocalDensity.current
+    // The button in the corner, when one shows: its height and the space around it.
+    var buttonPx by remember { mutableFloatStateOf(0f) }
+    val extraPx = if (overscroll > 0.dp) maxOf(with(density) { (overscroll + BUTTON_ROOM).toPx() }, buttonPx + with(density) { BUTTON_ROOM.toPx() }) else 0f
+    SideEffect {
+        state.overscroll = extraPx
+        state.setBoard(board ?: IntSize.Zero, restX.coerceIn(0f, 1f), 0f)
+    }
     Box(
         modifier
             .clipToBounds()
@@ -402,14 +424,14 @@ fun ZoomableBoard(
         if (state.isZoomed) {
             RoundIconButton(
                 AppIcon.ZOOM_RESET, stringResource(R.string.zoom_reset), { state.reset() },
-                Modifier.align(corner).padding(8.dp),
+                Modifier.align(corner).padding(8.dp).onSizeChanged { buttonPx = it.height.toFloat() },
                 size = 48.dp, filled = true,
             )
         } else if (state.isMoved) {
             // A board larger than its viewport, scrolled at its normal size: one tap brings it back.
             BigButton(
                 stringResource(R.string.zoom_home), { state.reset() },
-                Modifier.align(corner).padding(8.dp).heightIn(min = 48.dp).testTag("zoom-home"),
+                Modifier.align(corner).padding(8.dp).heightIn(min = 48.dp).onSizeChanged { buttonPx = it.height.toFloat() }.testTag("zoom-home"),
                 icon = AppIcon.ZOOM_RESET, compact = true,
             )
         }
@@ -417,6 +439,9 @@ fun ZoomableBoard(
 }
 
 private enum class Mode { NONE, MULTI, ROTATE }
+
+/** Room kept around the corner button when the board moves past its edges: the button's padding and a little more. */
+private val BUTTON_ROOM = 16.dp
 
 /** Touches starting this close to a side edge never count as half of a pinch. */
 private val EDGE_IGNORED = 24.dp

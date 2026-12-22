@@ -65,8 +65,12 @@ object FarmMap {
      */
     val plots: List<Pair<Int, Int>> = listOf(3, 5, 7, 9, 11, 13).flatMap { r -> bedColumns.map { it to r } }
 
-    /** Columns of the animals: three per row inside the paddock. */
-    private val penColumns = listOf(0, 2, 4)
+    /**
+     * Columns of the animals: three per row inside the paddock, a tile and a half from its left
+     * and right fences, as from its back and front ones, so even the widest animal (the cow) stands
+     * wholly inside and never on a fence.
+     */
+    private val penColumns = listOf(1, 3, 5)
 
     /** Row of the first row of animals, and how far behind each other the rows stand. */
     private const val FIRST_PEN_ROW = 6
@@ -79,7 +83,7 @@ object FarmMap {
     val pens: List<Pair<Int, Int>> = (0 until 3).flatMap { k -> penColumns.map { it to FIRST_PEN_ROW + k * PEN_ROW_STEP } }
 
     /** The paddock's fence: from column 0 to this column, and from this row back to front. */
-    const val PADDOCK_RIGHT = 5
+    const val PADDOCK_RIGHT = 7
     const val PADDOCK_TOP = 5
 
     /** The rows inside the paddock for [pens] animals: it grows by a row of animals at a time. */
@@ -90,6 +94,21 @@ object FarmMap {
 
     /** Whether the cell is inside the paddock of a farm with [pens] animals. */
     fun inPaddock(c: Int, r: Int, pens: Int) = c < PADDOCK_RIGHT && r in paddockRows(pens)
+
+    /** The paddock of a farm with [pens] animals as a block of tiles: what its fence goes around. */
+    fun paddock(pens: Int): FarmArea {
+        val rows = paddockRows(pens)
+        return FarmArea(0, rows.first, PADDOCK_RIGHT, rows.last - rows.first + 1)
+    }
+
+    /** Where the animal at [index] stands on the screen: the bottom middle of its picture. */
+    fun penFoot(grid: IsoGrid, index: Int): Offset {
+        val (c, r) = pens[index]
+        return grid.center(c, r) + Offset(0f, farmPixel(grid) * 2)
+    }
+
+    /** The picture of [art] for the animal at [index] on the screen, as the scene draws it. */
+    fun penBounds(grid: IsoGrid, index: Int, art: PixelArt): Rect = pictureBounds(art, penFoot(grid, index), farmPixel(grid))
 
     /** Rows of the map for [plots] beds and [pens] animals: at least [BASE_ROWS], and more as the field or the paddock grows. */
     fun rows(plots: Int, pens: Int): Int {
@@ -1457,13 +1476,14 @@ fun DrawScope.drawFarmScene(
     w.pens.forEachIndexed { i, pen ->
         val (col, r) = FarmMap.pens.getOrNull(i) ?: return@forEachIndexed
         val f = foot(col.toFloat(), r.toFloat())
+        val stands = FarmMap.penFoot(grid, i)
         things += Thing(col + r + 0.5f) {
             val frames = FarmSprites.animals.getValue(pen.kind)
             // Each animal moves on its own beat, slowly.
             val frame = frames[((scene.tick + i) / 2) % frames.size]
             val ready = FarmRules.waiting(pen, scene.now)
             val touched = scene.touch?.takeIf { !it.isPlot && it.index == i }
-            stand(frame.forPalette(p), f + Offset(0f, px * 2 - (touched?.hop() ?: 0) * px), px, flip = i % 2 == 1)
+            stand(frame.forPalette(p), stands - Offset(0f, (touched?.hop() ?: 0) * px), px, flip = i % 2 == 1)
             // A hungry animal asks for its food in a thought bubble (backlog item 24); a product
             // waiting then sits in its own bubble beside it.
             val hungry = FarmRules.isHungry(pen, scene.now)

@@ -142,6 +142,80 @@ class FarmPanUiTest {
         assertEquals(bed, bounds("farm-plot-9"))
     }
 
+    /** Drags one finger from the middle of the screen's farm by [step], a few times: far enough to reach where the farm stops. */
+    private fun dragFar(step: Offset) {
+        repeat(6) {
+            rule.onNodeWithTag("zoom-board").performTouchInput {
+                down(center)
+                repeat(8) { moveTo(center + step * ((it + 1) / 8f)) }
+                up()
+            }
+            rule.waitForIdle()
+        }
+    }
+
+    /** Saves the farm of the first days with four animals bought in this order: hen, hen, cow, cow. Its paddock grew past the screen. */
+    private fun seedFourAnimals() = WorldStore(RuntimeEnvironment.getApplication()).run {
+        val now = clock.now()
+        val world = FarmWorld(
+            coins = 151, stars = 26, version = FarmRules.SAVE_VERSION,
+            plots = List(FarmRules.START_PLOTS) { Plot() },
+            pens = listOf("chicken", "chicken", "cow", "cow").map { Pen(it, now, adopted = now) },
+        )
+        save(FARM_WORLD_KEY, FarmWorld.serializer(), world)
+        flush()
+    }
+
+    @Test
+    fun everyTileOfABigFarmCanBeDraggedOutFromUnderTheBackButton() {
+        seedBigFarm()
+        show()
+        everyTileComesOut(FarmMap.plots.size, FarmMap.pens.size)
+    }
+
+    @Test
+    fun everyTileOfAFarmWithFourAnimalsCanBeDraggedOutFromUnderTheBackButton() {
+        seedFourAnimals()
+        show()
+        everyTileComesOut(FarmRules.START_PLOTS, 4)
+    }
+
+    /**
+     * The farm may be dragged a little past its edges, so a tile at an edge never stays under the
+     * button that brings the farm back (nor at the very edge of the screen), wherever it is.
+     */
+    private fun everyTileComesOut(plots: Int, pens: Int) {
+        val rows = FarmMap.rows(plots, pens)
+        val tiles = (0 until FarmMap.COLUMNS).flatMap { c -> (0 until rows).map { r -> c to r } }
+        val free = HashSet<Pair<Int, Int>>()
+        val (c0, r0) = FarmMap.plots[0]
+        val (c1, _) = FarmMap.plots[1]
+        // A finger needs room around the tile's middle: off the button and away from the screen's edges.
+        val finger = 24f
+        fun look() {
+            val view = bounds("zoom-board").deflate(finger)
+            val button = if (homeButtonShown()) bounds("zoom-home").inflate(finger) else null
+            // Where the tiles are now, from the middles of the first two beds (two columns apart on the same row).
+            val a = bounds("farm-plot-0").center
+            val b = bounds("farm-plot-1").center
+            val tileW = (b.x - a.x) * 2 / (c1 - c0)
+            val tileH = (b.y - a.y) * 2 / (c1 - c0)
+            for ((c, r) in tiles) {
+                val dc = c - c0
+                val dr = r - r0
+                val at = a + Offset((dc - dr) * tileW / 2, (dc + dr) * tileH / 2)
+                if (view.contains(at) && button?.contains(at) != true) free += c to r
+            }
+        }
+        look()
+        for (step in listOf(Offset(-300f, -300f), Offset(300f, -300f), Offset(-300f, 300f), Offset(300f, 300f))) {
+            dragFar(step)
+            assertTrue(homeButtonShown())
+            look()
+        }
+        assertEquals("tiles that never come out from under the button: ${tiles - free}", tiles.toSet(), free)
+    }
+
     @Test
     fun theFarmNeverZoomsOutPastHowItOpens() {
         seedBigFarm()
