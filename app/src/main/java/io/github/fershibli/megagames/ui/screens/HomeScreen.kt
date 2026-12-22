@@ -136,6 +136,8 @@ fun HomeScreen(onGame: (GameId) -> Unit, onSettings: () -> Unit, order: HomeOrde
                     count = entries.size * CYCLES,
                     key = { it },
                     span = { if (entries[it % entries.size] is GameCategory) GridItemSpan(maxLineSpan) else GridItemSpan(1) },
+                    // Headings and games are reused separately, so a heading never has to rebuild a game.
+                    contentType = { if (entries[it % entries.size] is GameCategory) GameCategory::class else GameId::class },
                 ) { index ->
                     val entry = entries[index % entries.size]
                     if (entry is GameCategory) {
