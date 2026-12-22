@@ -92,7 +92,8 @@ class ScreenshotTest {
         rule.waitUntil(60_000) { rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)).fetchSemanticsNodes().isEmpty() }
         rule.waitForIdle()
         if (tab != null) {
-            rule.onNodeWithTag("farm-tab-$tab").performClick()
+            // The farm's windows open from their buildings: the truck the orders, the house the awards, the barn itself.
+            rule.onNodeWithTag(mapOf("orders" to "farm-orders-truck", "achievements" to "farm-house").getOrDefault(tab, "farm-$tab")).performClick()
             rule.waitForIdle()
         }
         save(name)
@@ -319,6 +320,8 @@ class ScreenshotTest {
     @Test fun farmNewBedPt() {
         seedFarm()
         gameShot("game_farm_new_bed_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+        rule.onNodeWithTag("farm-shop").performClick()
+        rule.waitForIdle()
         rule.onNodeWithTag("farm-buy-plot").performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-plot-picture").assertExists()
@@ -381,6 +384,8 @@ class ScreenshotTest {
         // Four stars: the mill is on the list, faded, with the stars still missing.
         seedFarm(stars = 4, coins = 200)
         gameShot("game_farm_build_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+        rule.onNodeWithTag("farm-shop").performClick()
+        rule.waitForIdle()
         rule.onNodeWithTag("farm-build").performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-build-mill").assertExists()
@@ -528,6 +533,40 @@ class ScreenshotTest {
         seedFarm(full = true, stars = 4)
         gameShot("game_farm_achievements_big_text_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX), tab = "achievements")
     }
+
+    /** A grown farm: a pin over each building, with a number where something waits (a deliverable order, sacks, fish). */
+    private fun pinsShot(name: String, settings: Settings) {
+        seedUpgradedFarm(coins = 1_250, upgrades = someUpgrades)
+        farmOnClock(settings)
+        rule.onNodeWithTag("farm-pin-mill", useUnmergedTree = true).assertExists()
+        save(name)
+    }
+    @Test fun farmPinsPt() = pinsShot("game_farm_pins_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun farmPinsDarkPt() = pinsShot("game_farm_pins_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    /** At the largest text the labels stack instead of covering each other. */
+    @Test fun farmPinsBigTextPt() = pinsShot("game_farm_pins_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+
+    /** The "Buy" menu: the new bed, an animal and the build list, behind one button of the bar. */
+    private fun shopShot(name: String, settings: Settings) {
+        seedFarm()
+        gameShot(name, GameId.FARM, settings = settings)
+        rule.onNodeWithTag("farm-shop").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-shop-menu").assertExists()
+        save(name)
+    }
+    @Test fun farmShopPt() = shopShot("game_farm_shop_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun farmShopDarkPt() = shopShot("game_farm_shop_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+
+    /** The orders as a window over the dimmed scene, with the purse in sight and the way back at the bottom. */
+    @Test fun farmOrdersPanelPt() {
+        seedFarm()
+        gameShot("game_farm_orders_panel_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), tab = "orders")
+    }
+    @Test fun farmOrdersPanelDarkPt() {
+        seedFarm()
+        gameShot("game_farm_orders_panel_dark_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), tab = "orders")
+    }
     /**
      * A farm saved by an older version (no save version) with 8 stars: brought up to date on
      * opening, its cows and sheep (not earned yet under the new stars) come as special orders,
@@ -589,6 +628,8 @@ class ScreenshotTest {
         // The lake's stars and the mill built: the lake can be built, the net is still faded.
         seedFarm(stars = io.github.fershibli.megagames.games.farm.Building.LAKE.stars + 2, coins = 260, mill = io.github.fershibli.megagames.games.farm.Mill())
         gameShot("game_farm_build_lake_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+        rule.onNodeWithTag("farm-shop").performClick()
+        rule.waitForIdle()
         rule.onNodeWithTag("farm-build").performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-build-net").assertExists()
@@ -1273,6 +1314,8 @@ class ScreenshotTest {
     private fun upgradesShot(name: String, settings: Settings) {
         seedUpgradedFarm(coins = 1_250, upgrades = someUpgrades)
         farmOnClock(settings)
+        rule.onNodeWithTag("farm-shop").performClick()
+        rule.waitForIdle()
         rule.onNodeWithTag("farm-build").performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-upgrade-soil").assertExists()
@@ -1280,10 +1323,12 @@ class ScreenshotTest {
     }
     @Test fun farmUpgradesPt() = upgradesShot("game_farm_upgrades_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun farmUpgradesDarkPt() = upgradesShot("game_farm_upgrades_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
-    /** At the largest text, everything built: the third button of the first row now says Melhorias and still fits. */
+    /** At the largest text, everything built: the "Buy" menu now says Melhorias and everything still fits. */
     @Test fun farmUpgradesBigTextPt() {
         seedUpgradedFarm(coins = 1_250, upgrades = someUpgrades)
         farmOnClock(Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+        rule.onNodeWithTag("farm-shop").performClick()
+        rule.waitForIdle()
         rule.onNodeWithTag("farm-build").assertExists()
         save("game_farm_upgrades_big_text_pt")
     }

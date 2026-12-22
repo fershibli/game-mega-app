@@ -75,8 +75,9 @@ class FarmInfoCardUiTest {
         assertEquals(before, pillHeight(), 0.5f)
         assertEquals(sceneBefore, scene())
         val card = rule.onNodeWithTag("farm-note").fetchSemanticsNode().boundsInRoot
-        // Near the top of the map and centred.
-        assertTrue(card.top >= sceneBefore.top && card.top - sceneBefore.top < 40f)
+        // Near the top of the map, just below the purse that floats over the sky, and centred.
+        val pill = rule.onNodeWithTag("farm-status").fetchSemanticsNode().boundsInRoot
+        assertTrue("$card below $pill", card.top >= pill.bottom && card.top - pill.bottom < 40f)
         assertEquals(sceneBefore.center.x, card.center.x, 1f)
         rule.onNode(hasText("Tomato", substring = true) and hasAnyAncestor(hasTestTag("farm-note"))).assertExists()
     }

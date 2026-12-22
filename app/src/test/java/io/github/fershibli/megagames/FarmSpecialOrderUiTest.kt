@@ -93,7 +93,7 @@ class FarmSpecialOrderUiTest {
     }
 
     private fun openOrders() {
-        rule.onNodeWithTag("farm-tab-orders").performClick()
+        rule.onNodeWithTag("farm-orders-truck").performClick()
         rule.waitForIdle()
     }
 
@@ -173,7 +173,7 @@ class FarmSpecialOrderUiTest {
     fun aBuildingFromAnOldFarmIsShownAsAlreadyThereInTheAwards() {
         seed(FarmWorld(coins = 0, stars = 15, mill = Mill()))
         show()
-        rule.onNodeWithTag("farm-tab-achievements").performClick()
+        rule.onNodeWithTag("farm-house").performClick()
         rule.waitForIdle()
         val mill = Building.MILL.stars
         rule.onNodeWithContentDescription("Mill · Stars needed: $mill · Already on your farm").performScrollTo().assertExists()

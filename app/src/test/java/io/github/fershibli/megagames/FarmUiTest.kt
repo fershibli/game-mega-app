@@ -88,6 +88,18 @@ class FarmUiTest {
         flush()
     }
 
+    /** Opens "Buy", whose menu holds the new bed, the animals and the build list. */
+    private fun openShop() {
+        rule.onNodeWithTag("farm-shop").performClick()
+        rule.waitForIdle()
+    }
+
+    /** Opens "Buy" and taps [tag] in its menu. */
+    private fun shop(tag: String) {
+        openShop()
+        rule.onNodeWithTag(tag).performClick()
+    }
+
     private fun stored(): FarmWorld {
         val store = WorldStore(app)
         store.flush()
@@ -112,7 +124,7 @@ class FarmUiTest {
         assertEquals(2, stored().count(Item.LETTUCE))
         rule.onNodeWithText("Harvested! It is in the barn.", substring = true).assertExists()
 
-        rule.onNodeWithTag("farm-tab-barn").performClick()
+        rule.onNodeWithTag("farm-barn").performClick()
         rule.onNodeWithTag("farm-sell-all-lettuce").performClick()
         rule.waitForIdle()
         assertEquals(FarmRules.START_COINS - 2 + 2 * Item.LETTUCE.price, stored().coins)
@@ -123,7 +135,7 @@ class FarmUiTest {
     fun aNewFarmHasSixBedsAndANewOneAsksFirstAndNeedsSomethingSown() {
         show()
         // Nothing sown yet: the button says why instead of spending the coins.
-        rule.onNodeWithTag("farm-buy-plot").performClick()
+        shop("farm-buy-plot")
         rule.waitForIdle()
         rule.onNodeWithText("Sow a bed first", substring = true).assertExists()
         rule.onNodeWithTag("farm-plot-${FarmRules.START_PLOTS}").assertDoesNotExist()
@@ -131,12 +143,12 @@ class FarmUiTest {
         rule.onNodeWithContentDescription("Lettuce · coins: 2 · 2 min").performClick()
         rule.waitForIdle()
         // Now it asks, with the picture of a bed growing; Cancel changes nothing.
-        rule.onNodeWithTag("farm-buy-plot").performClick()
+        shop("farm-buy-plot")
         rule.onNodeWithTag("farm-plot-picture").assertExists()
         rule.onNodeWithText("Cancel").performClick()
         rule.waitForIdle()
         assertEquals(FarmRules.START_PLOTS, stored().plots.size)
-        rule.onNodeWithTag("farm-buy-plot").performClick()
+        shop("farm-buy-plot")
         rule.onNodeWithTag("farm-plot-confirm").performClick()
         rule.waitForIdle()
         assertEquals(FarmRules.START_PLOTS + 1, stored().plots.size)
@@ -212,13 +224,17 @@ class FarmUiTest {
         val t = clock.time
         seed(FarmWorld(coins = 0, pens = listOf(Pen("chicken", t - 25 * minute)), orders = listOf(Order(mapOf("egg" to 2), 40), Order(mapOf("milk" to 9), 999), Order(mapOf("wool" to 9), 999))))
         show()
-        rule.onNodeWithTag("farm-tab-orders").performClick()
+        rule.onNodeWithTag("farm-orders-truck").performClick()
         rule.onNodeWithTag("farm-deliver-0").assertIsNotEnabled()
-        rule.onNodeWithTag("farm-tab-farm").performClick()
+        rule.onNodeWithTag("farm-panel-close").performClick()
+        rule.waitForIdle()
         rule.onNodeWithTag("farm-pen-0").performClick()
         rule.waitForIdle()
         assertEquals(2, stored().count(Item.EGG))
-        rule.onNodeWithTag("farm-tab-orders").performClick()
+        // The eggs cover the order: the truck's pin shows it, and so does the truck's node.
+        rule.onNodeWithTag("farm-pin-orders-badge", useUnmergedTree = true).assertTextEquals("1")
+        rule.onNodeWithTag("farm-orders-truck").assertContentDescriptionEquals("Pickup truck, tap to see the orders, Ready to deliver: 1")
+        rule.onNodeWithTag("farm-orders-truck").performClick()
         rule.onNodeWithTag("farm-deliver-0").performScrollTo().assertIsEnabled().performClick()
         rule.waitForIdle()
         val after = stored()
@@ -233,7 +249,7 @@ class FarmUiTest {
         val t = clock.time
         seed(FarmRules.fillOrders(FarmWorld(skips = 1, skipSince = t)))
         show()
-        rule.onNodeWithTag("farm-tab-orders").performClick()
+        rule.onNodeWithTag("farm-orders-truck").performClick()
         rule.waitForIdle()
         // The charge shows on every "Another order", and when the next one comes back.
         for (i in 0 until FarmRules.ORDERS) rule.onNodeWithTag("farm-skip-$i").performScrollTo().assertTextContains("Another order (1/3)").assertIsEnabled()
@@ -264,7 +280,7 @@ class FarmUiTest {
             ),
         )
         show()
-        rule.onNodeWithTag("farm-tab-orders").performClick()
+        rule.onNodeWithTag("farm-orders-truck").performClick()
         rule.waitForIdle()
         rule.onNodeWithText("Chicken: 1 of 1").assertExists()
         rule.onNodeWithTag("farm-order-hearts-0").assertContentDescriptionEquals("Affection: 3 of 5")
@@ -301,10 +317,16 @@ class FarmUiTest {
         val bed = FarmRules.plotCost(world)
         seed(world)
         show()
-        // The new-bed button: the coin picture and the number, the words for screen readers.
-        rule.onNodeWithContentDescription("New bed (coins: $bed)").assertExists()
+        // "Collect all" and "Water all" on the bar: the coin picture and the number, the words for screen readers.
         rule.onNodeWithText("coins", substring = true).assertDoesNotExist()
-        rule.onAllNodesWithTag("farm-price-coin", useUnmergedTree = true).assertCountEquals(3)
+        rule.onAllNodesWithTag("farm-price-coin", useUnmergedTree = true).assertCountEquals(2)
+        // The new-bed button, in the "Buy" menu, the same way.
+        openShop()
+        rule.onNodeWithContentDescription("New bed (coins: $bed)").assertExists()
+        rule.onNode(hasTestTag("farm-price-coin") and hasAnyAncestor(hasTestTag("farm-buy-plot")), useUnmergedTree = true).assertExists()
+        rule.onNodeWithText("coins", substring = true).assertDoesNotExist()
+        rule.onNodeWithTag("farm-shop-close").performClick()
+        rule.waitForIdle()
         // The seed options of the sow dialog.
         rule.onNodeWithTag("farm-plot-1").performClick()
         rule.onNodeWithContentDescription("Lettuce · coins: 2 · 2 min").assertExists()
@@ -314,21 +336,23 @@ class FarmUiTest {
         rule.onNodeWithText("Cancel").performClick()
         rule.waitForIdle()
         // The new-bed question.
-        rule.onNodeWithTag("farm-buy-plot").performClick()
+        shop("farm-buy-plot")
         rule.onNodeWithContentDescription("Price in coins: $bed", substring = true).assertExists()
         rule.onNode(hasTestTag("farm-price-coin") and hasAnyAncestor(hasTestTag("farm-plot-note")), useUnmergedTree = true).assertExists()
         rule.onNodeWithText("Cancel").performClick()
         rule.waitForIdle()
         // The animals.
-        rule.onNodeWithTag("farm-buy-animal").performClick()
+        shop("farm-buy-animal")
         rule.onNodeWithContentDescription("Chicken · coins: ${Animal.CHICKEN.cost} · Eats: Lettuce").assertExists()
         rule.onNodeWithText("Cancel").performClick()
         rule.waitForIdle()
         // The order reward and the barn.
-        rule.onNodeWithTag("farm-tab-orders").performClick()
+        rule.onNodeWithTag("farm-orders-truck").performClick()
         rule.onNodeWithContentDescription("Reward: a star, coins +40").assertExists()
         rule.onNode(hasTestTag("farm-price-coin") and hasAnyAncestor(hasTestTag("farm-order-0")), useUnmergedTree = true).assertExists()
-        rule.onNodeWithTag("farm-tab-barn").performClick()
+        rule.onNodeWithTag("farm-panel-close").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-barn").performClick()
         rule.onNodeWithContentDescription("Egg: 3 · price: ${Item.EGG.price}").assertExists()
         rule.onNode(hasTestTag("farm-price-coin") and hasAnyAncestor(hasTestTag("farm-barn-egg")), useUnmergedTree = true).assertExists()
     }
@@ -337,7 +361,7 @@ class FarmUiTest {
     fun theBuildListShowsTheMillFadedBelowItsStarsAndDoesNotBuildIt() {
         seed(FarmWorld(coins = 500, stars = Building.MILL.stars - 2))
         show()
-        rule.onNodeWithTag("farm-build").performClick()
+        shop("farm-build")
         rule.waitForIdle()
         // Picture, price with the coin and what is missing; it can't be chosen yet.
         rule.onNodeWithContentDescription("Mill · Price in coins: 120 · Stars missing: 2").assertExists()
@@ -357,7 +381,7 @@ class FarmUiTest {
         seed(FarmWorld(coins = 130, stars = Building.MILL.stars))
         show()
         rule.onNodeWithTag("farm-mill").assertDoesNotExist()
-        rule.onNodeWithTag("farm-build").performClick()
+        shop("farm-build")
         rule.waitForIdle()
         rule.onNodeWithContentDescription("Mill · Price in coins: 120 · Tap to build").assertExists()
         rule.onNodeWithTag("farm-build-mill").assertIsEnabled().performClick()
@@ -366,7 +390,8 @@ class FarmUiTest {
         assertEquals(true, stored().mill != null)
         rule.onNodeWithText("The mill is built!", substring = true).assertExists()
         rule.onNodeWithTag("farm-mill").assertExists()
-        // The lake and its net are still to come, so the button stays.
+        // The lake and its net are still to come, so the button stays in the "Buy" menu.
+        openShop()
         rule.onNodeWithTag("farm-build").assertExists()
     }
 
@@ -376,6 +401,8 @@ class FarmUiTest {
         seed(built.copy(upgrades = FarmUpgrades(mill = 4, soil = 4, beds = 3, pasture = 3, pens = 3, baitSpeed = 25, baitTin = 25, lines = 3, netSpeed = 3, netSize = 1, oven = 1)))
         show()
         rule.onNodeWithTag("farm-lake").assertExists()
+        openShop()
+        rule.onNodeWithTag("farm-shop-menu").assertExists()
         rule.onNodeWithTag("farm-build").assertDoesNotExist()
     }
 
@@ -383,6 +410,7 @@ class FarmUiTest {
     fun withEverythingBuiltTheButtonSaysUpgrades() {
         seed(FarmWorld(coins = 0, stars = Building.NET.stars + 5, mill = Mill(), lake = Lake(FarmRules.BAITS, clock.time, net = clock.time)))
         show()
+        openShop()
         rule.onNodeWithTag("farm-build").assertTextEquals("Upgrades")
     }
 
@@ -499,7 +527,7 @@ class FarmUiTest {
         seed(FarmWorld(coins = 210, stars = Building.NET.stars - 3, mill = Mill()))
         show()
         rule.onNodeWithTag("farm-lake").assertDoesNotExist()
-        rule.onNodeWithTag("farm-build").performClick()
+        shop("farm-build")
         rule.waitForIdle()
         rule.onNodeWithContentDescription("Lake net · Free · Stars missing: 3").assertExists()
         rule.onNodeWithTag("farm-build-net").assertIsNotEnabled()
@@ -511,7 +539,7 @@ class FarmUiTest {
         rule.onNodeWithText("The lake is ready!", substring = true).assertExists()
         rule.onNodeWithTag("farm-lake").assertExists()
         // Still three stars short: the net stays faded.
-        rule.onNodeWithTag("farm-build").performClick()
+        shop("farm-build")
         rule.waitForIdle()
         rule.onNodeWithTag("farm-build-net").assertIsNotEnabled()
         rule.onNodeWithTag("farm-build-net").performClick()
@@ -523,7 +551,7 @@ class FarmUiTest {
     fun theNetNeedsTheLakeEvenWithItsStars() {
         seed(FarmWorld(coins = 0, stars = Building.NET.stars))
         show()
-        rule.onNodeWithTag("farm-build").performClick()
+        shop("farm-build")
         rule.waitForIdle()
         rule.onNodeWithContentDescription("Lake net · Free · Build the lake first").assertExists()
         rule.onNodeWithTag("farm-build-net").assertIsNotEnabled()
@@ -533,7 +561,7 @@ class FarmUiTest {
     fun withItsStarsAndTheLakeTheNetIsPlacedForFree() {
         seed(lakeFarm(stars = Building.NET.stars).copy(mill = Mill()))
         show()
-        rule.onNodeWithTag("farm-build").performClick()
+        shop("farm-build")
         rule.waitForIdle()
         rule.onNodeWithContentDescription("Lake net · Free · Tap to build").assertExists()
         rule.onNodeWithTag("farm-build-net").assertIsEnabled().performClick()
@@ -542,6 +570,7 @@ class FarmUiTest {
         assertEquals(7, stored().coins)
         rule.onNodeWithText("The net is in the lake!", substring = true).assertExists()
         // Everything is built: the button now leads to the upgrades.
+        openShop()
         rule.onNodeWithTag("farm-build").assertTextEquals("Upgrades")
     }
 
@@ -754,7 +783,7 @@ class FarmUiTest {
         val stars = Crop.TOMATO.stars
         seed(FarmWorld(coins = 0, stars = stars))
         show()
-        rule.onNodeWithTag("farm-tab-achievements").performClick()
+        rule.onNodeWithTag("farm-house").performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-achievements").assertExists()
         // The tomato's stars are there: open. The mill needs more: locked, and it says how many are missing.
@@ -769,7 +798,7 @@ class FarmUiTest {
         val mill = Building.MILL.stars
         seed(FarmWorld(coins = 0, stars = net))
         show()
-        rule.onNodeWithTag("farm-tab-achievements").performClick()
+        rule.onNodeWithTag("farm-house").performClick()
         rule.waitForIdle()
         rule.onNodeWithContentDescription("Lake net · Stars needed: $net · Build the lake first").performScrollTo().assertExists()
         rule.onNodeWithContentDescription("Wheat · Stars needed: $mill · Build the mill first").performScrollTo().assertExists()
@@ -781,15 +810,17 @@ class FarmUiTest {
     private fun buildingTarget(tag: String) = rule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
 
     @Test
-    fun tappingTheHouseOpensTheAwardsAndTheTabsStayTooThenBack() {
+    fun tappingTheHouseOpensTheAwardsOverTheSceneThenBackToTheFarm() {
         show()
         rule.onNodeWithTag("farm-house").assertContentDescriptionEquals("House, tap to see the awards").performClick()
         rule.waitForIdle()
+        rule.onNodeWithTag("farm-panel-achievements").assertExists()
         rule.onNodeWithTag("farm-achievements").assertExists()
-        rule.onNodeWithTag("farm-house").assertDoesNotExist()
-        // The tabs are still there and lead back to the farm.
-        rule.onNodeWithTag("farm-tab-farm").performClick()
+        // The purse stays in sight over the window.
+        rule.onNodeWithTag("farm-status").assertExists()
+        rule.onNodeWithTag("farm-panel-close").assertTextEquals("Back to the farm").performClick()
         rule.waitForIdle()
+        rule.onNodeWithTag("farm-panel-achievements").assertDoesNotExist()
         rule.onNodeWithTag("farm-house").assertExists()
     }
 
@@ -800,7 +831,7 @@ class FarmUiTest {
         rule.onNodeWithTag("farm-barn").assertContentDescriptionEquals("Barn, tap to open the barn").performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-barn-egg").assertExists()
-        rule.onNodeWithTag("farm-scene").assertDoesNotExist()
+        rule.onNodeWithTag("farm-panel-barn").assertExists()
     }
 
     @Test
@@ -809,7 +840,7 @@ class FarmUiTest {
         rule.onNodeWithTag("farm-orders-truck").assertContentDescriptionEquals("Pickup truck, tap to see the orders").performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-order-0").assertExists()
-        rule.onNodeWithTag("farm-scene").assertDoesNotExist()
+        rule.onNodeWithTag("farm-panel-orders").assertExists()
     }
 
     @Test

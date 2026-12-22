@@ -198,4 +198,8 @@
     <string name="farm_mix_found_oven">発見！新しいレシピ：%1$s。焼くにはまき窯が必要です。何も使っていません。</string>
     <string name="farm_mix_needs_oven">%1$sにはまき窯が必要です。何も使っていません。</string>
     <string name="farm_mix_baking">窯に入れました：%1$s</string>
+    <string name="farm_shop">購入</string>
+    <string name="farm_shop_title">購入と建設</string>
+    <string name="farm_back_to_farm">農場に戻る</string>
+    <string name="farm_orders_ready">届けられる注文：%1$d</string>
 </resources>

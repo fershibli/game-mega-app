@@ -198,4 +198,8 @@
     <string name="farm_mix_found_oven">Descoberta! Receita nova: %1$s. Ela precisa do forno a lenha para assar: nada foi gasto.</string>
     <string name="farm_mix_needs_oven">%1$s precisa do forno a lenha. Nada foi gasto.</string>
     <string name="farm_mix_baking">No forno: %1$s</string>
+    <string name="farm_shop">Comprar</string>
+    <string name="farm_shop_title">Comprar e construir</string>
+    <string name="farm_back_to_farm">Voltar à fazenda</string>
+    <string name="farm_orders_ready">Prontos para entregar: %1$d</string>
 </resources>
