@@ -19,7 +19,8 @@
 
 ## Descrição do PR
 - **Estrutura:** "What changed" (o que mudou, em tópicos), uma tabela de capturas de tela das telas novas ou mudadas e "Testing" (quais testes, e que o lint e a suíte passaram). Em inglês, como os commits.
-- **Imagens:** use a sintaxe Markdown `![legenda](docs/screenshots/x.png)`, que funciona em qualquer forma de abrir o PR (pelo site, pela CLI ou pela API).
+- **Imagens:** use a sintaxe Markdown com o **endereço direto** da imagem num commit do próprio PR: `![legenda](https://github.com/fershibli/game-mega-app/raw/<sha>/docs/screenshots/x.png)`, onde `<sha>` é um commit do PR que já tem a captura (o último serve). Por quê: no corpo do PR, um caminho relativo como `docs/screenshots/x.png` não aparece, porque o GitHub o procura a partir da página do PR e não do repositório (foi assim nos PRs 169 e 171). Preso ao commit, o endereço continua mostrando a mesma imagem depois do merge, mesmo que a captura mude ou a branch seja apagada.
+- **Confira no site:** antes de pedir a revisão, abra o PR no GitHub e veja se cada imagem aparece.
 
 ## Pedir o merge
 - **Só com o CI verde no commit atual do PR** e sem conflito.
