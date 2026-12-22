@@ -278,8 +278,10 @@ private val PIN_DOT = 4.dp
 /** How far a label may slide sideways from its building, as a share of its own width, before it climbs instead. */
 private const val PIN_SLIDE = 0.75f
 
-/** A pin over a building: its [key], its [label], the point it stands on ([anchor], board pixels) and a [badge] (0: none). */
-private class FarmPin(val key: String, val label: String, val anchor: Offset, val badge: Int)
+/** A pin over a building: its [key], its [label], the [building]'s target (board pixels, the pin stands on its top) and a [badge] (0: none). */
+private class FarmPin(val key: String, val label: String, val building: Rect, val badge: Int) {
+    val anchor: Offset get() = building.topCenter
+}
 
 /**
  * The pins of the scene. Each label stands above its building, held by a needle; when two labels
@@ -289,7 +291,7 @@ private class FarmPin(val key: String, val label: String, val anchor: Offset, va
  * own nodes say the same.
  */
 @Composable
-private fun FarmPins(pins: List<FarmPin>, p: Palette, placed: MutableMap<String, Rect>) {
+private fun FarmPins(pins: List<FarmPin>, obstacles: List<Rect>, p: Palette, minTargetPx: Float, placed: MutableMap<String, Rect>) {
     val density = LocalDensity.current
     val gapPx = with(density) { PIN_GAP.toPx() }
     val stemPx = with(density) { PIN_STEM.toPx() }
@@ -308,11 +310,14 @@ private fun FarmPins(pins: List<FarmPin>, p: Palette, placed: MutableMap<String,
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         val placeables = measurables.map { it.measure(loose) }
         layout(constraints.maxWidth, constraints.maxHeight) {
-            val taken = ArrayList<Rect>(pins.size)
+            // A label never covers another building (nor the oven, in [obstacles]), even with the margin of
+            // its touch target, so a tap there always opens what it shows; nor another label.
+            val buildings = pins.map { it.key to it.building } + obstacles.map { "" to it }
+            val labels = ArrayList<Rect>(pins.size)
             val needles = ArrayList<Pair<Offset, Offset>>(pins.size)
             placed.clear()
-            // The lowest buildings first: a label that would touch one already placed first slides
-            // sideways (keeping near its building) and only climbs above it when there is no room.
+            // The lowest buildings first: a label in the way slides sideways (keeping near its
+            // building) and only climbs above what is in the way when there is no room.
             pins.indices.sortedByDescending { pins[it].anchor.y }.forEach { i ->
                 val pin = pins[i]
                 val label = placeables[i]
@@ -320,20 +325,24 @@ private fun FarmPins(pins: List<FarmPin>, p: Palette, placed: MutableMap<String,
                 val h = label.height.toFloat()
                 val maxX = (constraints.maxWidth - w).coerceAtLeast(0f)
                 val centered = (pin.anchor.x - w / 2f).coerceIn(0f, maxX)
+                // How far the touch target reaches past the label, above and below.
+                val margin = (FarmMap.touchTarget(Rect(0f, 0f, w, h), minTargetPx).height - h) / 2f
                 fun at(x: Float, top: Float) = Rect(x, top, x + w, top + h)
-                fun free(box: Rect) = taken.none { it.inflate(gapPx / 2).overlaps(box) }
+                fun inTheWay(box: Rect): Rect? =
+                    labels.firstOrNull { it.inflate(gapPx / 2).overlaps(box) }
+                        ?: buildings.firstOrNull { (owner, r) -> owner != pin.key && r.overlaps(box.inflate(margin)) }?.second
                 var top = pin.anchor.y - gapPx - h
                 var box: Rect
                 while (true) {
-                    val clash = taken.firstOrNull { it.inflate(gapPx / 2).overlaps(at(centered, top)) }
+                    val clash = inTheWay(at(centered, top))
                     if (clash == null) { box = at(centered, top); break }
                     val side = listOf(clash.left - gapPx - w, clash.right + gapPx)
                         .filter { it in 0f..maxX && kotlin.math.abs(it + w / 2f - pin.anchor.x) <= w * PIN_SLIDE }
-                        .firstOrNull { free(at(it, top)) }
+                        .firstOrNull { inTheWay(at(it, top)) == null }
                     if (side != null) { box = at(side, top); break }
-                    top = clash.top - gapPx - h
+                    top = clash.top - gapPx - margin - h
                 }
-                taken += box
+                labels += box
                 placed[pin.key] = box
                 // The needle leaves the label where it is nearest to the building.
                 val inset = minOf(w / 2f, h / 2f)
@@ -848,13 +857,15 @@ private fun SceneTab(
                     // number when something waits there). Screen readers and tests use the buildings' own nodes above.
                     FarmPins(
                         listOfNotNull(
-                            FarmPin(Panel.ACHIEVEMENTS.key, stringResource(Panel.ACHIEVEMENTS.label), house.box.topCenter, 0),
-                            FarmPin(Panel.ORDERS.key, stringResource(Panel.ORDERS.label), truck.box.topCenter, deliverable),
-                            FarmPin(Panel.BARN.key, stringResource(Panel.BARN.label), barn.box.topCenter, 0),
-                            if (w.mill != null) FarmPin(PIN_MILL, millName, mill.box.topCenter, sacksReady) else null,
-                            if (w.lake != null) FarmPin(PIN_LAKE, lakeName, lake.box.topCenter, fishReady) else null,
+                            FarmPin(Panel.ACHIEVEMENTS.key, stringResource(Panel.ACHIEVEMENTS.label), house.box, 0),
+                            FarmPin(Panel.ORDERS.key, stringResource(Panel.ORDERS.label), truck.box, deliverable),
+                            FarmPin(Panel.BARN.key, stringResource(Panel.BARN.label), barn.box, 0),
+                            if (w.mill != null) FarmPin(PIN_MILL, millName, mill.box, sacksReady) else null,
+                            if (w.lake != null) FarmPin(PIN_LAKE, lakeName, lake.box, fishReady) else null,
                         ),
-                        p, pinBoxes,
+                        // The oven has no pin (it opens the mill's card), but no label may cover it either.
+                        if (hasOven) listOf(oven.box) else emptyList(),
+                        p, minTargetPx, pinBoxes,
                     )
                 }
             }

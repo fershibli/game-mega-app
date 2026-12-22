@@ -152,6 +152,25 @@ class FarmNavigationUiTest {
         show(Settings(fontScale = Settings.SCALE_MAX))
         val pins = listOf("achievements", "orders", "barn", "mill", "lake").map { bounds("farm-pin-$it") }
         for (i in pins.indices) for (j in i + 1 until pins.size) assertFalse("${pins[i]} and ${pins[j]}", pins[i].overlaps(pins[j]))
+        noPinCoversAnotherBuilding()
+    }
+
+    @Test
+    fun noPinCoversAnotherBuildingSoATapThereOpensWhatItShows() {
+        seed(builtFarm())
+        show()
+        noPinCoversAnotherBuilding()
+    }
+
+    /** Each pin, with the margin of a 48 dp touch target, stays off every building but its own. */
+    private fun noPinCoversAnotherBuilding() {
+        val dp = RuntimeEnvironment.getApplication().resources.displayMetrics.density
+        val buildings = mapOf("achievements" to "farm-house", "orders" to "farm-orders-truck", "barn" to "farm-barn", "mill" to "farm-mill", "lake" to "farm-lake")
+        for ((pin, own) in buildings) {
+            val label = bounds("farm-pin-$pin")
+            val target = label.inflate(maxOf(0f, (48 * dp - label.height) / 2f) - 1f)
+            for (other in buildings.values - own) assertFalse("$pin over $other", target.overlaps(bounds(other)))
+        }
     }
 
     @Test
