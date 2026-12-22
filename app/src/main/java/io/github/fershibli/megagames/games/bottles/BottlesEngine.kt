@@ -35,6 +35,11 @@ data class BottlesState(
     val par: Int = 0,
     /** The fewest pours this shelf was solved in when that beat [par] (0: none yet). */
     val record: Int = 0,
+    /**
+     * The pours, from here to the end, that Hint follows ([encode]d): made by the first Hint and
+     * kept while the player pours along it, so each Hint is the next step of one real way out.
+     */
+    val plan: List<Int> = emptyList(),
 ) {
     val solved: Boolean get() = Bottles.isSolved(bottles, capacity)
 }
@@ -50,6 +55,14 @@ data class BottlesLevel(val colors: Int, val capacity: Int, val empty: Int) {
 object Bottles {
     /** [BottlesState.hintFrom] when no pour leads to the end any more: only Undo or Restart help. */
     const val STUCK = -2
+
+    /** How many arrangements [solve] may look at by default, for a hint, and for a second way. */
+    private const val SOLVE_LIMIT = 200_000
+    private const val HINT_SOLVE_LIMIT = 1_000_000
+    private const val SECOND_WAY_LIMIT = 100_000
+
+    /** No way out is longer than this many pours. */
+    private const val MAX_PATH = 400
 
     /** The colors there are to choose from (the palette's piece colors). */
     const val COLORS = 9
@@ -160,7 +173,9 @@ object Bottles {
     fun pour(s: BottlesState, from: Int, to: Int): BottlesState {
         if (s.solved) return s
         val p = pourOf(s.bottles, s.capacity, from, to) ?: return s
-        val next = s.copy(bottles = apply(s.bottles, p), moves = s.moves + 1, history = s.history + encode(p), hintFrom = -1, hintTo = -1)
+        // Pouring the planned step moves along the plan; any other pour leaves it.
+        val plan = if (s.plan.firstOrNull() == encode(p)) s.plan.drop(1) else emptyList()
+        val next = s.copy(bottles = apply(s.bottles, p), moves = s.moves + 1, history = s.history + encode(p), hintFrom = -1, hintTo = -1, plan = plan)
         return if (next.solved && beatsPar(next)) next.copy(record = next.moves) else next
     }
 
@@ -176,30 +191,58 @@ object Bottles {
     }
 
     /**
-     * About the fewest pours that solve [bottles]: a search that keeps, after each pour, the
-     * [width] arrangements with the fewest runs of color left, and stops at the first that is
-     * done. It is an estimate, not a proof: a sharp player may need fewer, which is a record.
-     * Never more than the way [solve] finds. 0 when there is no way out.
+     * A short way out of [bottles]: a search that keeps, after each pour, the [width] arrangements
+     * with the fewest runs of color left and stops at the first that is done, or the way [solve]
+     * finds when that one is shorter or the search finds none. Empty when already done, null when
+     * there is no way out.
      */
-    fun estimateMoves(bottles: List<List<Int>>, capacity: Int, width: Int = 120): Int {
-        if (isSolved(bottles, capacity)) return 0
-        val known = solve(bottles, capacity)?.size ?: return 0
+    fun bestPath(bottles: List<List<Int>>, capacity: Int, width: Int = 120, limit: Int = SOLVE_LIMIT): List<Pour>? {
+        if (isSolved(bottles, capacity)) return emptyList()
+        val known = solve(bottles, capacity, limit)
         val seen = HashSet<String>()
         seen += key(bottles)
-        var layer = listOf(bottles)
-        for (depth in 1 until known) {
-            val next = ArrayList<List<List<Int>>>()
+        var layer = listOf(Step(bottles, null, null))
+        for (depth in 1 until (known?.size ?: MAX_PATH)) {
+            val next = ArrayList<Step>()
             for (cur in layer) {
-                for (p in usefulPours(cur, capacity)) {
-                    val child = apply(cur, p)
-                    if (isSolved(child, capacity)) return depth
-                    if (seen.add(key(child))) next += child
+                for (p in usefulPours(cur.bottles, capacity)) {
+                    val child = Step(apply(cur.bottles, p), p, cur)
+                    if (isSolved(child.bottles, capacity)) return child.path()
+                    if (seen.add(key(child.bottles))) next += child
                 }
             }
             if (next.isEmpty()) break
-            layer = if (next.size <= width) next else next.sortedBy { runs(it) }.subList(0, width)
+            layer = if (next.size <= width) next else next.sortedBy { runs(it.bottles) }.subList(0, width)
         }
         return known
+    }
+
+    /** One arrangement of the search in [bestPath], with the pour that led to it. */
+    private class Step(val bottles: List<List<Int>>, val pour: Pour?, val before: Step?) {
+        fun path(): List<Pour> {
+            val out = ArrayList<Pour>()
+            var s: Step? = this
+            while (s?.pour != null) { out += s.pour!!; s = s.before }
+            return out.asReversed()
+        }
+    }
+
+    /**
+     * About the fewest pours that solve [bottles], from [bestPath]. It is an estimate, not a
+     * proof: a sharp player may need fewer, which is a record. 0 when there is no way out.
+     */
+    fun estimateMoves(bottles: List<List<Int>>, capacity: Int, width: Int = 120): Int =
+        bestPath(bottles, capacity, width)?.size ?: 0
+
+    /**
+     * True when [bottles] can be solved in at least two different ways: ways that start with
+     * different pours. Every shelf the game makes passes this.
+     */
+    fun hasTwoWays(bottles: List<List<Int>>, capacity: Int): Boolean {
+        val first = solve(bottles, capacity)?.firstOrNull() ?: return false
+        return usefulPours(bottles, capacity).any { p ->
+            (p.from != first.from || p.to != first.to) && solve(apply(bottles, p), capacity, SECOND_WAY_LIMIT) != null
+        }
     }
 
     /**
@@ -225,12 +268,12 @@ object Bottles {
         val back = Pour(p.to, p.from, p.color, p.amount)
         return s.copy(
             bottles = apply(s.bottles, back), moves = (s.moves - 1).coerceAtLeast(0), history = s.history.dropLast(1),
-            hintFrom = -1, hintTo = -1, undos = s.undos + 1,
+            hintFrom = -1, hintTo = -1, undos = s.undos + 1, plan = emptyList(),
         )
     }
 
     /** Puts every layer back where the shelf started: a fresh try, with every Undo back too. */
-    fun restart(s: BottlesState): BottlesState = s.copy(bottles = s.start, moves = 0, history = emptyList(), hintFrom = -1, hintTo = -1, undos = 0)
+    fun restart(s: BottlesState): BottlesState = s.copy(bottles = s.start, moves = 0, history = emptyList(), hintFrom = -1, hintTo = -1, undos = 0, plan = emptyList())
 
     /**
      * True when no pour is worth making any more: none goes onto the same color and none into an
@@ -242,9 +285,17 @@ object Bottles {
     /** Marks the first pour of a way to the end, or [STUCK] when there is none from here. */
     fun hint(s: BottlesState): BottlesState {
         if (s.solved) return s
-        val next = solve(s.bottles, s.capacity)?.firstOrNull()
-        return if (next == null) s.copy(hintFrom = STUCK, hintTo = -1, hints = s.hints + 1)
-        else s.copy(hintFrom = next.from, hintTo = next.to, hints = s.hints + 1)
+        // Keep to the plan while it still fits the shelf; otherwise work out a new way from here.
+        val planned = s.plan.firstOrNull()?.let { code ->
+            val from = code shr 10
+            val to = (code shr 4) and 63
+            pourOf(s.bottles, s.capacity, from, to)?.takeIf { encode(it) == code }
+        }
+        val plan = if (planned != null) s.plan
+        else bestPath(s.bottles, s.capacity, limit = HINT_SOLVE_LIMIT)?.map(::encode).orEmpty()
+        val next = plan.firstOrNull()
+        return if (next == null) s.copy(hintFrom = STUCK, hintTo = -1, hints = s.hints + 1, plan = emptyList())
+        else s.copy(hintFrom = next shr 10, hintTo = (next shr 4) and 63, hints = s.hints + 1, plan = plan)
     }
 
     /** True when not a single pour is allowed. */
@@ -289,7 +340,7 @@ object Bottles {
      * none, or when more than [limit] arrangements had to be looked at to tell. It is a way out,
      * not always the shortest.
      */
-    fun solve(bottles: List<List<Int>>, capacity: Int, limit: Int = 200_000): List<Pour>? {
+    fun solve(bottles: List<List<Int>>, capacity: Int, limit: Int = SOLVE_LIMIT): List<Pour>? {
         if (isSolved(bottles, capacity)) return emptyList()
         val seen = HashSet<String>()
         val path = ArrayList<Pour>()
@@ -331,7 +382,7 @@ object Bottles {
             val wins = thoughtlessWins(bottles, lv.capacity)
             val gap = if (wins in wanted) 0 else if (wins < wanted.first) wanted.first - wins else wins - wanted.last
             if (gap >= closestGap) return@repeat
-            if (solve(bottles, lv.capacity) == null) return@repeat
+            if (!hasTwoWays(bottles, lv.capacity)) return@repeat
             if (gap == 0) return BottlesState(lv.capacity, bottles, size = size, par = estimateMoves(bottles, lv.capacity))
             closest = bottles
             closestGap = gap

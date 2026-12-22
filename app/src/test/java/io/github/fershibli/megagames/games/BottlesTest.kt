@@ -153,6 +153,81 @@ class BottlesTest {
         assertTrue((System.nanoTime() - start) / 1_000_000 < 2_000)
     }
 
+    /** The Hard shelf from a player's screenshot, where Hint used to go round in circles. */
+    private val reportedShelf = listOf(
+        listOf(3, 2, 2, 1, 0), listOf(3, 5, 2, 4, 4), listOf(7, 3, 0, 6, 3), listOf(5, 5, 0, 1, 7), listOf(5, 0, 6, 2, 3),
+        listOf(4, 6, 5, 7, 6), listOf(1, 4, 7, 1, 0), listOf(1, 2, 7, 4, 6), emptyList(), emptyList(),
+    )
+
+    /** Presses Hint and pours what it marks until the shelf is done; the number of pours, or null. */
+    private fun followHints(start: BottlesState): Int? {
+        var s = start
+        repeat(400) {
+            if (s.solved) return s.moves
+            s = Bottles.hint(s)
+            if (s.hintFrom < 0) return null
+            s = Bottles.pour(s, s.hintFrom, s.hintTo)
+        }
+        return if (s.solved) s.moves else null
+    }
+
+    @Test
+    fun followingEveryHintSolvesTheShelfThatUsedToGoRoundInCircles() {
+        assertEquals(Bottles.estimateMoves(reportedShelf, 5), followHints(BottlesState(5, reportedShelf)))
+    }
+
+    @Test
+    fun followingEveryHintSolvesEveryNewShelfOfEverySizeAndLevel() {
+        for (size in listOf(Bottles.SMALL, Bottles.MEDIUM, Bottles.LARGE)) {
+            for (d in listOf(Difficulty.EASY, Difficulty.MEDIUM, Difficulty.HARD)) {
+                repeat(3) { seed ->
+                    val s = Bottles.newGame(d, Random(seed * 13 + size), size)
+                    assertNotNull("$size $d $seed", followHints(s))
+                }
+            }
+        }
+    }
+
+    @Test
+    fun aHintAfterAPourOffThePlanFindsANewWayFromThere() {
+        var s = Bottles.hint(BottlesState(5, reportedShelf))
+        val planned = s.plan.size
+        assertTrue(planned > 0)
+        // Pouring the marked step keeps the rest of the plan.
+        s = Bottles.pour(s, s.hintFrom, s.hintTo)
+        assertEquals(planned - 1, s.plan.size)
+        // Another pour, or taking one back, drops it; the next Hint still leads to the end.
+        val other = Bottles.usefulPours(s.bottles, s.capacity).first { Bottles.encode(it) != s.plan.first() }
+        s = Bottles.pour(s, other.from, other.to)
+        assertTrue(s.plan.isEmpty())
+        assertTrue(Bottles.undo(Bottles.hint(s)).plan.isEmpty())
+        assertNotNull(followHints(s))
+    }
+
+    @Test
+    fun everyNewShelfHasAtLeastTwoWaysOutOnEverySizeAndLevel() {
+        for (size in listOf(Bottles.SMALL, Bottles.MEDIUM, Bottles.LARGE)) {
+            for (d in listOf(Difficulty.EASY, Difficulty.MEDIUM, Difficulty.HARD)) {
+                repeat(10) { seed ->
+                    val s = Bottles.newGame(d, Random(seed * 101 + size * 7), size)
+                    assertTrue("$size $d $seed", Bottles.hasTwoWays(s.start, s.capacity))
+                    assertNotNull(Bottles.solve(s.start, s.capacity))
+                }
+            }
+        }
+        // A shelf with a single way out does not pass.
+        assertFalse(Bottles.hasTwoWays(listOf(listOf(red, blue), listOf(blue, red)), 2))
+    }
+
+    @Test
+    fun aNewShelfIsMadeQuicklyEvenWithTwoWaysToCheck() {
+        val start = System.nanoTime()
+        Bottles.newGame(Difficulty.HARD, Random(9), Bottles.LARGE)
+        Bottles.newGame(Difficulty.HARD, Random(9), Bottles.SMALL)
+        println("BOTTLES newGame ms=" + (System.nanoTime() - start) / 1_000_000)
+        assertTrue((System.nanoTime() - start) / 1_000_000 < 15_000)
+    }
+
     @Test
     fun noPourIsLeftWhenNothingGoesOntoItsColorOrIntoAnEmptyBottle() {
         // Full bottles of mixed colors and no room: out of pours.
