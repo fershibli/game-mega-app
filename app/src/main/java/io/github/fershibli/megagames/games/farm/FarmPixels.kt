@@ -1330,10 +1330,13 @@ fun DrawScope.drawFarmScene(
     scene: FarmScene,
     p: Palette,
     grid: IsoGrid = FarmMap.grid(size.width, size.height, FarmMap.rows(scene.world.plots.size, scene.world.pens.size)),
+    /** How far past its own edges the sky and the meadow go on, for a scene that can be dragged past them. */
+    bleed: Float = 0f,
 ) {
     val c = PixelColors.of(p)
     val px = farmPixel(grid)
-    drawRect(c.sky, Offset.Zero, Size(size.width, size.height))
+    val b = bleed
+    drawRect(c.sky, Offset(-b, -b), Size(size.width + 2 * b, size.height + 2 * b))
     // The sky, then a meadow stretching to the horizon behind the farm.
     val skyPx = max(2f, floor(size.width / 110f))
     val horizon = max(size.height * 0.05f, grid.origin.y - grid.tileH * FarmMap.BACK_TILES)
@@ -1351,8 +1354,8 @@ fun DrawScope.drawFarmScene(
         stand(FarmSprites.cloud.forPalette(p), Offset(cx, horizon * y), skyPx)
     }
     // Far fields in two bands, a row of small trees on the horizon and a meadow up to the farm.
-    drawRect(lerp(c.grassDark, c.sky, 0.5f), Offset(0f, horizon), Size(size.width, size.height - horizon))
-    drawRect(lerp(c.grass, c.sky, 0.3f), Offset(0f, horizon + skyPx * 6), Size(size.width, size.height - horizon))
+    drawRect(lerp(c.grassDark, c.sky, 0.5f), Offset(-b, horizon), Size(size.width + 2 * b, size.height - horizon + b))
+    drawRect(lerp(c.grass, c.sky, 0.3f), Offset(-b, horizon + skyPx * 6), Size(size.width + 2 * b, size.height - horizon + b))
     val far = FarmSprites.tree.forPalette(p).recolored { lerp(it, c.sky, 0.35f) }
     var tx = skyPx * 4
     var k = 0
@@ -1361,7 +1364,7 @@ fun DrawScope.drawFarmScene(
         tx += skyPx * (11 + (k * 7) % 9)
         k++
     }
-    drawRect(lerp(c.grass, c.grassDark, 0.15f), Offset(0f, horizon + skyPx * 9), Size(size.width, size.height - horizon))
+    drawRect(lerp(c.grass, c.grassDark, 0.15f), Offset(-b, horizon + skyPx * 9), Size(size.width + 2 * b, size.height - horizon + b))
     val w = scene.world
     val plotCells = FarmMap.plots.take(w.plots.size).toSet()
     val edge = if (p.strongOutlines) c.outline else null

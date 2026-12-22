@@ -394,6 +394,9 @@ private val BUILDING_TARGET = 48.dp
  */
 private val FARM_OVERSCROLL = 56.dp
 
+/** How far past its edges the farm's sky and meadow are drawn: more than it can be dragged, even with the largest text. */
+private val FARM_BLEED = 240.dp
+
 /** What was just touched on the scene: a bed or an animal, and how many hearts it shows. */
 private class Touched(val isPlot: Boolean, val index: Int, val hearts: Int)
 
@@ -716,6 +719,8 @@ private fun SceneTab(
             ZoomableBoard(Modifier.fillMaxSize(), zoom, panWithOneFinger = true, board = boardSize, restX = restX, overscroll = FARM_OVERSCROLL) {
                 Box(Modifier.fillMaxSize()) {
                     val grid = board.grid
+                    // Past the farm's edges, where it may be dragged, the sky and the meadow go on.
+                    val bleedPx = with(density) { FARM_BLEED.toPx() }
                     // The house, the barn and the truck are buttons: at least this big, whatever their picture.
                     val minTargetPx = with(density) { BUILDING_TARGET.toPx() }
                     // Their pictures grow with the upgrades (item 27), and the targets follow the pictures. A tap on
@@ -756,7 +761,7 @@ private fun SceneTab(
                                     if (hit.first) onPlot(hit.second) else onPen(hit.second)
                                 }
                             },
-                    ) { drawFarmScene(FarmScene(w, now, (now / TICK_MS).toInt(), fresh, if (working && motion != Motion.NONE) sail else 0, ripple, motion != Motion.NONE, touched?.let { FarmTouch(it.isPlot, it.index, touchAnim.value, it.hearts, motion.amplitude) }), p, grid) }
+                    ) { drawFarmScene(FarmScene(w, now, (now / TICK_MS).toInt(), fresh, if (working && motion != Motion.NONE) sail else 0, ripple, motion != Motion.NONE, touched?.let { FarmTouch(it.isPlot, it.index, touchAnim.value, it.hearts, motion.amplitude) }), p, grid, bleedPx) }
                     // One node per bed and animal for screen readers and tests. Touches go through
                     // them to the scene, which picks the nearest bed or animal.
                     val spot = 40.dp
