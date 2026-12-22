@@ -275,13 +275,16 @@ private val PIN_GAP = 6.dp
 private val PIN_STEM = 3.dp
 private val PIN_DOT = 4.dp
 
+/** How far a label may slide sideways from its building, as a share of its own width, before it climbs instead. */
+private const val PIN_SLIDE = 0.75f
+
 /** A pin over a building: its [key], its [label], the point it stands on ([anchor], board pixels) and a [badge] (0: none). */
 private class FarmPin(val key: String, val label: String, val anchor: Offset, val badge: Int)
 
 /**
  * The pins of the scene. Each label stands above its building, held by a needle; when two labels
  * would touch (the house, the truck and the barn stand close, and the text can be large), the one
- * higher up the field moves up above the other. Where each one ended up goes to [placed], so a tap
+ * higher up the field slides to the side, or moves up when there is no room. Where each one ended up goes to [placed], so a tap
  * on a pin counts as a tap on its building. They draw nothing for screen readers: the buildings'
  * own nodes say the same.
  */
@@ -308,19 +311,33 @@ private fun FarmPins(pins: List<FarmPin>, p: Palette, placed: MutableMap<String,
             val taken = ArrayList<Rect>(pins.size)
             val needles = ArrayList<Pair<Offset, Offset>>(pins.size)
             placed.clear()
-            // The lowest buildings first, so the ones behind them climb above their labels.
+            // The lowest buildings first: a label that would touch one already placed first slides
+            // sideways (keeping near its building) and only climbs above it when there is no room.
             pins.indices.sortedByDescending { pins[it].anchor.y }.forEach { i ->
                 val pin = pins[i]
                 val label = placeables[i]
-                val x = (pin.anchor.x - label.width / 2f).coerceIn(0f, (constraints.maxWidth - label.width).toFloat().coerceAtLeast(0f))
-                var box = Rect(x, pin.anchor.y - gapPx - label.height, x + label.width, pin.anchor.y - gapPx)
+                val w = label.width.toFloat()
+                val h = label.height.toFloat()
+                val maxX = (constraints.maxWidth - w).coerceAtLeast(0f)
+                val centered = (pin.anchor.x - w / 2f).coerceIn(0f, maxX)
+                fun at(x: Float, top: Float) = Rect(x, top, x + w, top + h)
+                fun free(box: Rect) = taken.none { it.inflate(gapPx / 2).overlaps(box) }
+                var top = pin.anchor.y - gapPx - h
+                var box: Rect
                 while (true) {
-                    val clash = taken.firstOrNull { it.inflate(gapPx / 2).overlaps(box) } ?: break
-                    box = box.translate(0f, clash.top - gapPx - box.bottom)
+                    val clash = taken.firstOrNull { it.inflate(gapPx / 2).overlaps(at(centered, top)) }
+                    if (clash == null) { box = at(centered, top); break }
+                    val side = listOf(clash.left - gapPx - w, clash.right + gapPx)
+                        .filter { it in 0f..maxX && kotlin.math.abs(it + w / 2f - pin.anchor.x) <= w * PIN_SLIDE }
+                        .firstOrNull { free(at(it, top)) }
+                    if (side != null) { box = at(side, top); break }
+                    top = clash.top - gapPx - h
                 }
                 taken += box
                 placed[pin.key] = box
-                needles += Offset(pin.anchor.x, box.bottom) to pin.anchor
+                // The needle leaves the label where it is nearest to the building.
+                val inset = minOf(w / 2f, h / 2f)
+                needles += Offset(pin.anchor.x.coerceIn(box.left + inset, box.right - inset), box.bottom) to pin.anchor
                 label.place(box.left.roundToInt(), box.top.roundToInt())
             }
             if (needles != stems) stems = needles

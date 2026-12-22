@@ -1388,7 +1388,8 @@ class ScreenshotTest {
     private fun rodsShot(name: String, settings: Settings, upgrades: io.github.fershibli.megagames.games.farm.FarmUpgrades) {
         seedUpgradedFarm(coins = 400, upgrades = upgrades)
         farmOnClock(settings)
-        rule.onNodeWithTag("farm-lake").performClick()
+        // The lake's own pin: with the biggest lake, the house's label stands over part of the water.
+        rule.onNodeWithTag("farm-pin-lake", useUnmergedTree = true).performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-lake-fish").performClick()
         rule.waitForIdle()
