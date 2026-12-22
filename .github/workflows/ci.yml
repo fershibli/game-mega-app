@@ -113,3 +113,56 @@ jobs:
           path: |
             app/build/reports/tests/
             app/build/reports/lint-results-debug.html
+
+  # Temporary (farm paddock fix): renders the farm screenshots before (stag's code) and after this
+  # change and commits them to this pull request's own branch, so they can be reviewed in it.
+  # Removed before the pull request is merged.
+  farm-screenshots:
+    if: github.head_ref == 'fix/farm-pen-animals-u5c5ri' || github.ref == 'refs/heads/fix/farm-pen-animals-u5c5ri'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true
+      - name: Robolectric version
+        id: robolectric
+        run: echo "version=$(sed -n 's/^robolectric = "\(.*\)"$/\1/p' gradle/libs.versions.toml)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-jars-${{ steps.robolectric.outputs.version }}
+      - name: The new screenshots with stag's code (before)
+        run: |
+          git fetch --no-tags origin stag
+          git checkout FETCH_HEAD -- app/src/main app/src/test/java/io/github/fershibli/megagames/FarmPanUiTest.kt
+          rm -f app/src/test/java/io/github/fershibli/megagames/games/FarmPaddockTest.kt app/src/test/java/io/github/fershibli/megagames/ZoomableBoardOverscrollTest.kt
+          ./gradlew --no-daemon testDebugUnitTest -Pscreenshots=true --tests '*ScreenshotTest.farmPaddock*' --tests '*ScreenshotTest.farmDraggedPastTheEdge*' || echo "::warning::some before screenshot tests failed"
+          mkdir -p /tmp/before
+          for f in docs/screenshots/game_farm_paddock_*.png docs/screenshots/game_farm_dragged_past_the_edge_pt.png; do
+            if [ -f "$f" ]; then mv "$f" "/tmp/before/$(basename "$f" .png)_before.png"; fi
+          done
+          git checkout HEAD -- app/src docs/screenshots
+          git status --short
+      - name: The farm and home screenshots with this change (after)
+        run: ./gradlew --no-daemon testDebugUnitTest -Pscreenshots=true --tests '*ScreenshotTest.farm*' --tests '*ScreenshotTest.home*' || echo "::warning::some farm screenshot tests failed"
+      - name: Optimize them and commit them to the branch
+        run: |
+          cp /tmp/before/*.png docs/screenshots/ || true
+          pip install --quiet pillow
+          python3 scripts/optimize_screenshots.py
+          git config user.name "FerShibli"
+          git config user.email "fernandoluiz.1991@gmail.com"
+          git add docs/screenshots/game_farm*.png docs/screenshots/home*.png
+          git commit -q -m "docs(farm): screenshots of the paddock and of the farm dragged past its edge" || exit 0
+          git push origin HEAD:${{ github.head_ref || github.ref_name }}
