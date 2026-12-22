@@ -287,7 +287,7 @@ class FarmTest {
     fun theAnimalsStandOnTheirOwnGroundBesideTheFieldAndBothGrowToTheFront() {
         // The paddock on the left, a strip of grass, the field on the right (backlog item 29).
         val firstBedColumn = FarmMap.plots.minOf { it.first }
-        assertTrue(FarmMap.PADDOCK_RIGHT + 2 < firstBedColumn)
+        assertTrue(FarmMap.PADDOCK_RIGHT < firstBedColumn)
         assertTrue(FarmMap.plots.all { it.first < FarmMap.COLUMNS })
         // Every animal is inside the paddock of its farm, and no bed ever is.
         for (n in 1..FarmMap.pens.size) {

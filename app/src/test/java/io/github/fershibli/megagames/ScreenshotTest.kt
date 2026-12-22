@@ -546,6 +546,42 @@ class ScreenshotTest {
     /** At the largest text the labels stack instead of covering each other. */
     @Test fun farmPinsBigTextPt() = pinsShot("game_farm_pins_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
 
+    /** Drags the farm with one finger by [step], a few times: far enough to reach where it stops. */
+    private fun dragFarmFar(step: androidx.compose.ui.geometry.Offset) {
+        repeat(6) {
+            rule.onNodeWithTag("zoom-board").performTouchInput {
+                down(center)
+                repeat(8) { moveTo(center + step * ((it + 1) / 8f)) }
+                up()
+            }
+            rule.waitForIdle()
+        }
+    }
+
+    /**
+     * The paddock after buying a hen, a hen, a cow and a cow, dragged into view: every animal stands
+     * inside the fence, the third (the first cow) too. With three, the paddock before it grew.
+     */
+    @Test fun farmPaddockThreePt() = paddockShot("game_farm_paddock_three_pt", listOf("chicken", "chicken", "cow"), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun farmPaddockFourPt() = paddockShot("game_farm_paddock_four_pt", listOf("chicken", "chicken", "cow", "cow"), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun farmPaddockFourDarkPt() = paddockShot("game_farm_paddock_four_dark_pt", listOf("chicken", "chicken", "cow", "cow"), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    private fun paddockShot(name: String, animals: List<String>, settings: Settings) {
+        seedFarm(stars = 26, coins = 151, animals = animals)
+        gameShot(name, GameId.FARM, settings = settings)
+        // The paddock is at the front left: drag the farm to the right and up to see it whole.
+        if (animals.size > 3) dragFarmFar(androidx.compose.ui.geometry.Offset(300f, -300f))
+        save(name)
+    }
+
+    /** A farm larger than the screen dragged as far as it goes to its front right: its last tiles come out above the button that brings it back. */
+    @Test fun farmDraggedPastTheEdgePt() {
+        seedFarm(full = true, stars = 60, animals = listOf("chicken", "chicken", "cow", "cow"))
+        gameShot("game_farm_dragged_past_the_edge_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+        dragFarmFar(androidx.compose.ui.geometry.Offset(-300f, -300f))
+        rule.onNodeWithTag("zoom-home").assertExists()
+        save("game_farm_dragged_past_the_edge_pt")
+    }
+
     /** The "Buy" menu: the new bed, an animal and the build list, behind one button of the bar. */
     private fun shopShot(name: String, settings: Settings) {
         seedFarm()
@@ -734,6 +770,8 @@ class ScreenshotTest {
         hungry: Set<Int> = emptySet(),
         millLevel: Int = 0,
         discovered: List<String> = emptyList(),
+        /** The animals, in the order they were bought, in place of the usual ones. */
+        animals: List<String>? = null,
     ) {
         val now = System.currentTimeMillis()
         val m = 60_000L
@@ -753,7 +791,7 @@ class ScreenshotTest {
             io.github.fershibli.megagames.games.farm.Plot("carrot", now - 9 * m),
             io.github.fershibli.megagames.games.farm.Plot("corn", now - 30 * m),
         )
-        val pens = listOf(
+        val pens = animals?.mapIndexed { i, kind -> io.github.fershibli.megagames.games.farm.Pen(kind, now - (5 + 7 * i) * m) } ?: listOf(
             io.github.fershibli.megagames.games.farm.Pen("chicken", now - 22 * m),
             io.github.fershibli.megagames.games.farm.Pen("cow", now - 12 * m),
             io.github.fershibli.megagames.games.farm.Pen("sheep", now - 70 * m),
