@@ -196,8 +196,14 @@ class FarmPanUiTest {
             val view = bounds("zoom-board").deflate(finger)
             val button = if (homeButtonShown()) bounds("zoom-home").inflate(finger) else null
             // Where the tiles are now, from the middles of the first two beds (two columns apart on the same row).
-            val a = bounds("farm-plot-0").center
-            val b = bounds("farm-plot-1").center
+            // Their bounds on the screen are cut where the farm goes off it, so the middles come from where
+            // the nodes are and their whole size.
+            fun middle(tag: String): Offset {
+                val node = rule.onNodeWithTag(tag).fetchSemanticsNode()
+                return node.positionInRoot + Offset(node.size.width / 2f, node.size.height / 2f)
+            }
+            val a = middle("farm-plot-0")
+            val b = middle("farm-plot-1")
             val tileW = (b.x - a.x) * 2 / (c1 - c0)
             val tileH = (b.y - a.y) * 2 / (c1 - c0)
             for ((c, r) in tiles) {
