@@ -131,7 +131,7 @@ Mili Games 没有上架应用商店，而是从 GitHub 页面安装。只要从�
 - **棋类（14）：** [双陆棋](games/backgammon.md) · [黑白棋](games/reversi.md) · [西洋跳棋](games/checkers.md) · [国际象棋](games/chess.md) · [中国象棋](games/xiangqi.md) · [韩国象棋](games/janggi.md) · [日本将棋](games/shogi.md) · [围棋](games/go.md) · [五子棋](games/gomoku.md) · [四子棋](games/fourinrow.md) · [鲁多](games/ludo.md) · [九子棋](games/morris.md) · [播棋](games/mancala.md) · [海战棋](games/battleship.md)
 - **益智（27）：** [数独](games/sudoku.md) · [麻将连连看](games/mahjong.md) · [填字游戏](games/crossword.md) · [接水管](games/pipes.md) · [颜色连线](games/connect.md) · [点点消除](games/dots.md) · [魔方](games/cube.md) · [方块拼图](games/blocks.md) · [彩色水滴](games/pairs.md) · [孔明棋](games/pegs.md) · [翻牌配对](games/memory.md) · [跟着颜色](games/sequence.md) · [数织](games/nonogram.md) · [数和](games/kakuro.md) · [杀手数独](games/killer.md) · [找词游戏](games/wordsearch.md) · [词语重组](games/anagram.md) · [每日一词](games/dayword.md) · [猜词](games/guessword.md) · [密码谜题](games/cryptogram.md) · [迷宫](games/maze.md) · [关灯](games/lights.md) · [搬箱子](games/boxes.md) · [数字合并](games/merge.md) · [七巧板](games/tangram.md) · [停车场](games/parking.md) · [彩色瓶子](games/bottles.md)
 - **技巧游戏（2）：** [贪吃蛇](games/snake.md) · [弹球](games/pinball.md)
-- **休闲（4）：** [小宠物](games/pet.md) · [农场](games/farm.md) · [人生之路](games/trail.md) · [旅程](games/journey.md)
+- **休闲（5）：** [小宠物](games/pet.md) · [农场](games/farm.md) · [人生之路](games/trail.md) · [旅程](games/journey.md) · [水族箱](games/aquarium.md)
 
 ## 游戏规则
 

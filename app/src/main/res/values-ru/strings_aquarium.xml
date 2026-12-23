@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Aquarium -->
+    <string name="game_aquarium">Аквариум</string>
+    <string name="howto_aquarium">Заботьтесь о спокойных рыбках: кормите их, протирайте стекло и украшайте аквариум. Они плавают медленно, и никто никогда не умирает.</string>
+    <string name="aquarium_fish_goldfish">Золотая рыбка</string>
+    <string name="aquarium_fish_guppy">Гуппи</string>
+    <string name="aquarium_fish_neon">Неон</string>
+    <string name="aquarium_fish_angel">Скалярия</string>
+    <string name="aquarium_fish_clown">Рыба-клоун</string>
+    <string name="aquarium_fish_puffer">Рыба-ёж</string>
+    <string name="aquarium_deco_plant">Водное растение</string>
+    <string name="aquarium_deco_rocks">Камни</string>
+    <string name="aquarium_deco_shell">Ракушка</string>
+    <string name="aquarium_deco_coral">Коралл</string>
+    <string name="aquarium_deco_chest">Сундук с сокровищами</string>
+    <string name="aquarium_deco_castle">Замок</string>
+    <string name="aquarium_need_food">Еда</string>
+    <string name="aquarium_need_clean">Чистота</string>
+    <string name="aquarium_feed">Покормить</string>
+    <string name="aquarium_clean">Почистить</string>
+    <string name="aquarium_decorate">Украсить</string>
+    <string name="aquarium_new_fish">Новая рыбка</string>
+    <string name="aquarium_pearls">Жемчужины: %1$d</string>
+    <string name="aquarium_msg_calm">Рыбки спокойно плавают.</string>
+    <string name="aquarium_msg_hungry">Рыбки хотели бы поесть.</string>
+    <string name="aquarium_msg_dirty">Стекло пора протереть.</string>
+    <string name="aquarium_msg_fed">Ням! Рыбки клюют хлопья.</string>
+    <string name="aquarium_msg_fed_pearls">Ням! Жемчужины в песке: %1$d.</string>
+    <string name="aquarium_msg_cleaned">Чисто и блестит!</string>
+    <string name="aquarium_msg_cleaned_pearls">Чисто и блестит! Найдено жемчужин: %1$d.</string>
+    <string name="aquarium_msg_hello">%1$s машет вам!</string>
+    <string name="aquarium_msg_decorate">Нажмите на предмет, чтобы купить его, или чтобы показать или убрать то, что у вас есть.</string>
+    <string name="aquarium_msg_shop">Выберите нового друга для аквариума.</string>
+    <string name="aquarium_msg_all_fish">Здесь уже живут рыбки всех видов.</string>
+    <string name="aquarium_msg_new">Новое в аквариуме: %1$s</string>
+    <string name="aquarium_msg_shown">Снова в аквариуме: %1$s</string>
+    <string name="aquarium_msg_put_away">Убрано: %1$s</string>
+    <string name="aquarium_status_shown">В аквариуме</string>
+    <string name="aquarium_status_hidden">Убрано</string>
+    <string name="aquarium_status_here">Живёт здесь</string>
+    <string name="aquarium_buy_text">Цена в жемчужинах: %1$d. У вас: %2$d.</string>
+    <string name="aquarium_buy">Купить</string>
+    <string name="aquarium_not_enough">Нужно ещё немного жемчужин. Кормите рыбок и протирайте стекло, чтобы найти их.</string>
+    <string name="aquarium_scene">Аквариум. Плавающих рыбок: %1$d.</string>
+    <string name="tutorial_aquarium_tank">Это ваш аквариум. Рыбки плавают медленно, и здесь никто никогда не умирает.</string>
+    <string name="tutorial_aquarium_bars">Эти полоски показывают еду и чистоту стекла. Они убывают медленно, даже когда приложение закрыто.</string>
+    <string name="tutorial_aquarium_feed">Рыбки проголодались. Нажмите «Покормить», чтобы дать им щепотку хлопьев.</string>
+    <string name="tutorial_aquarium_clean">Теперь нажмите «Почистить», чтобы стереть зелёные пятна со стекла.</string>
+    <string name="tutorial_aquarium_pearls">Заботясь о голодных рыбках или грязном стекле, вы находите жемчужины в песке.</string>
+    <string name="tutorial_aquarium_decorate">За жемчужины покупают украшения и новых рыбок. Нажмите «Украсить».</string>
+    <string name="tutorial_aquarium_rocks">Нажмите на камни, чтобы положить их на песок.</string>
+    <string name="tutorial_aquarium_end">Вот и всё! Заходите, когда захотите: спешить некуда.</string>
+</resources>

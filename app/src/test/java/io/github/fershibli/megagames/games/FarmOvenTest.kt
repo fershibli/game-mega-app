@@ -168,9 +168,11 @@ class FarmOvenTest {
         assertTrue(FarmMap.OVEN in FarmMap.things)
         assertTrue(FarmMap.isFree(FarmMap.OVEN.area, FarmMap.things - FarmMap.OVEN))
         assertEquals(emptyList<String>(), FarmMap.clashes())
-        // Right of the mill on the screen, left of the house: the mill's tiles are behind it, on its left.
+        // Right of the mill on the screen, left of the house: the mill's tiles are behind it, on its left, and the house
+        // stands beside it (issue #111: the house moved back behind the yard), neither in front of it nor behind it.
         assertTrue(FarmMap.MILL.area.isBehind(FarmMap.OVEN.area))
-        assertTrue(FarmMap.OVEN.area.isBehind(FarmMap.HOUSE.area))
+        assertFalse(FarmMap.OVEN.area.isBehind(FarmMap.HOUSE.area) || FarmMap.HOUSE.area.isBehind(FarmMap.OVEN.area))
+        assertTrue(FarmMap.OVEN.area.col + FarmMap.OVEN.area.cols <= FarmMap.HOUSE.area.col)
     }
 
     // Old saves.

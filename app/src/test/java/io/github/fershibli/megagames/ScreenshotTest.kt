@@ -1647,6 +1647,48 @@ class ScreenshotTest {
         save(name)
     }
 
+    /** A lived-in aquarium: every fish, most decorations and a few green spots on the glass. */
+    private fun seedAquarium() {
+        val aq = io.github.fershibli.megagames.games.aquarium.AquariumRules
+        val now = System.currentTimeMillis()
+        var w = aq.start(now).copy(pearls = 500)
+        for (kind in io.github.fershibli.megagames.games.aquarium.FishKind.entries) w = aq.buy(w, kind)
+        for (d in listOf(io.github.fershibli.megagames.games.aquarium.Decoration.ROCKS, io.github.fershibli.megagames.games.aquarium.Decoration.SHELL, io.github.fershibli.megagames.games.aquarium.Decoration.CHEST, io.github.fershibli.megagames.games.aquarium.Decoration.CASTLE)) w = aq.buy(w, d)
+        w = aq.feed(w, now).copy(pearls = 23, cleanAt = now - 18 * 3_600_000L)
+        WorldStore(RuntimeEnvironment.getApplication()).run {
+            save(io.github.fershibli.megagames.games.aquarium.AQUARIUM_WORLD_KEY, io.github.fershibli.megagames.games.aquarium.AquariumWorld.serializer(), w)
+            flush()
+        }
+    }
+    @Test fun aquarium() {
+        seedAquarium()
+        gameShot("game_aquarium", GameId.AQUARIUM)
+    }
+    @Test fun aquariumDark() {
+        seedAquarium()
+        gameShot("game_aquarium_dark", GameId.AQUARIUM, settings = Settings(darkMode = true))
+    }
+    @Test fun aquariumBigTextPt() {
+        seedAquarium()
+        gameShot("game_aquarium_big_text_pt", GameId.AQUARIUM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+    }
+    /** The shop of decorations: prices in pearls for what is not bought yet, and what is shown. */
+    @Test fun aquariumDecoratePt() {
+        seedAquarium()
+        val pt = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)
+        rule.setContent {
+            MegaGamesTheme(pt) {
+                Column(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
+                    TopBar(stringResource(GameId.AQUARIUM.title), {})
+                    Box(Modifier.weight(1f)) { GameContent(GameId.AQUARIUM, GameHost(GameId.AQUARIUM, Difficulty.EASY, null, null) {}) }
+                }
+            }
+        }
+        rule.waitForIdle()
+        rule.onNodeWithTag("aquarium-decorate").performClick()
+        rule.waitForIdle()
+        save("game_aquarium_decorate_pt")
+    }
     /** Solitaire: the style of play (turn 1 or 3 cards) sits with the level, which now says how winnable the deal is. */
     private fun solitaireStartShot(name: String, settings: Settings) =
         startShot(name, GameId.SOLITAIRE, GameChoices(variant = GameId.SOLITAIRE.variants.first()), settings)
@@ -1656,4 +1698,7 @@ class ScreenshotTest {
     @Test fun startSolitaireEnglish() = solitaireStartShot("start_solitaire", Settings())
     /** An Easy deal turning three cards. */
     @Test fun solitaireDraw3EasyPt() = gameShot("game_solitaire_draw3_easy_pt", GameId.SOLITAIRE, Difficulty.EASY, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), variant = "draw3")
+    /** A Hard pyramid (one pass through the deck), now always a deal that can be cleared with that one pass. */
+    @Test fun pyramidHardPt() = gameShot("game_pyramid_hard_pt", GameId.PYRAMID, Difficulty.HARD, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun pyramidHardDarkPt() = gameShot("game_pyramid_hard_dark_pt", GameId.PYRAMID, Difficulty.HARD, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
 }
