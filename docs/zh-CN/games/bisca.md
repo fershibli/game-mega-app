@@ -1,4 +1,4 @@
-# 比斯卡（Bisca）
+# 比斯卡（吃墩）
 
 🌐 [English](../../en/games/bisca.md) · [Português](../../pt-BR/games/bisca.md) · [Español](../../es/games/bisca.md) · [Français](../../fr/games/bisca.md) · [Italiano](../../it/games/bisca.md) · [Deutsch](../../de/games/bisca.md) · [Русский](../../ru/games/bisca.md) · [日本語](../../ja/games/bisca.md) · **中文** · [العربية](../../ar/games/bisca.md)
 

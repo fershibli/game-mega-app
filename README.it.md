@@ -47,7 +47,7 @@ Carte (11) · Giochi da tavolo (14) · Rompicapo (26) · Giochi di abilità (3) 
 
 ## I giochi
 
-- **Carte:** Solitario · Buraco · Cacheta · Truco · Spider · Celle libere · Piramide · Sueca · Bisca · Cuori · Scopa a 15
+- **Carte:** Solitario · Buraco (canasta) · Cacheta (ramino) · Truco brasiliano · Spider · Celle libere · Piramide · Sueca (briscola a coppie) · Briscola · Cuori · Scopa a 15
 - **Giochi da tavolo:** Backgammon · Reversi · Dama · Scacchi · Scacchi cinesi · Scacchi coreani · Shogi · Go · Gomoku · Quattro in fila · Ludo · Mulino · Mancala · Battaglia navale
 - **Rompicapo:** Sudoku · Mahjong · Cruciverba · Tubi · Unisci i colori · Puntini · Cubo magico · Puzzle di blocchi · Gocce di colore · Solitario della Bastiglia · Trova le coppie · Segui i colori · Nonogramma · Kakuro · Sudoku delle somme · Cerca parole · Anagrammi · Parola del giorno · Indovina la parola · Crittogramma · Labirinto · Spegni le luci · Spingi casse · Unisci numeri · Tangram · Parcheggio · Bottiglie colorate
 - **Giochi di abilità:** Serpente · Flipper · Attraversare le vie

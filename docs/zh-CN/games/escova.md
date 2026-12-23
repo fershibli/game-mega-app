@@ -1,4 +1,4 @@
-# 埃斯科瓦（Escova）
+# 埃斯科瓦（凑十五）
 
 🌐 [English](../../en/games/escova.md) · [Português](../../pt-BR/games/escova.md) · [Español](../../es/games/escova.md) · [Français](../../fr/games/escova.md) · [Italiano](../../it/games/escova.md) · [Deutsch](../../de/games/escova.md) · [Русский](../../ru/games/escova.md) · [日本語](../../ja/games/escova.md) · **中文** · [العربية](../../ar/games/escova.md)
 

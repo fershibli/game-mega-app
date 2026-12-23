@@ -1,4 +1,4 @@
-# ブラコ
+# ブラコ（カナスタ）
 
 🌐 [English](../../en/games/buraco.md) · [Português](../../pt-BR/games/buraco.md) · [Español](../../es/games/buraco.md) · [Français](../../fr/games/buraco.md) · [Italiano](../../it/games/buraco.md) · [Deutsch](../../de/games/buraco.md) · [Русский](../../ru/games/buraco.md) · **日本語** · [中文](../../zh-CN/games/buraco.md) · [العربية](../../ar/games/buraco.md)
 

@@ -1,4 +1,4 @@
-# Bisca
+# Bisca (briscola)
 
 La bisca est le jeu rapide du Portugal et du Brésil, cousin de la briscola italienne : trois cartes en main, on pioche après chaque pli, et il faut réunir plus de 60 des 120 points. Avant de commencer, vous choisissez **Combien à table ?** : **2** (vous contre l’ordinateur) ou **4** (vous et un partenaire contre deux joueurs de l’ordinateur). On peut aussi jouer **chacun son tour sur ce téléphone**.
 

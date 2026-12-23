@@ -1,4 +1,4 @@
-# Truco
+# Truco (bluff)
 
 Le truco est le jeu de cartes le plus joyeux du Brésil : gagnez deux plis sur trois avec les cartes les plus fortes, et criez **« Truco ! »** pour que la main vaille plus. Dans Mili Games, l’application demande **Combien à table ?** avant chaque partie : **2** (un contre un) ou **4** (deux contre deux, partenaires face à face). Contre l’ordinateur, à quatre votre partenaire est aussi l’ordinateur ; vous pouvez aussi jouer entre personnes, **chacun son tour sur un seul téléphone**.
 

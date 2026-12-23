@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_cacheta">Cacheta</string>
+    <string name="game_cacheta">Cacheta (rummy)</string>
     <string name="howto_cacheta">Draw and discard until all your cards form sequences and trios, then press Bater! to go out before the computers.</string>
     <string name="cacheta_variant_classic">Classic</string>
     <string name="cacheta_variant_classic_desc">Two decks, 9 cards each, no wild cards.</string>

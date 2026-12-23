@@ -96,7 +96,7 @@ docs/<lang>/games/<game>.md       the Learn to play pages (copied into the app a
 app/src/test/                     unit, UI-flow, translation, screenshot and benchmark tests
 ```
 
-Piezas compartidas: `cards/` (baraja, dibujo de las cartas, asientos alrededor de una mesa, ayudas para los solitarios), `tricks/` (juegos de bazas: Sueca, Bisca, Corazones), `words/` (`WordKit`: diccionarios y teclados de los juegos de palabras), `numbers/` (teclado numérico y la lógica de sumas del Kakuro y del Sudoku de sumas), `arcade/` (inicio y pausa de los juegos en movimiento, y la mejor puntuación de cada nivel) y `eastern/` (un solo motor para el Ajedrez chino, el Ajedrez coreano y el Shogi).
+Piezas compartidas: `cards/` (baraja, dibujo de las cartas, asientos alrededor de una mesa, ayudas para los solitarios), `tricks/` (juegos de bazas: Sueca, Brisca, Corazones), `words/` (`WordKit`: diccionarios y teclados de los juegos de palabras), `numbers/` (teclado numérico y la lógica de sumas del Kakuro y del Sudoku de sumas), `arcade/` (inicio y pausa de los juegos en movimiento, y la mejor puntuación de cada nivel) y `eastern/` (un solo motor para el Ajedrez chino, el Ajedrez coreano y el Shogi).
 
 ## Navegación, configuración inicial y ajustes
 
@@ -166,7 +166,7 @@ Todo el arte se dibuja al momento con `DrawScope` de Compose, así que es nítid
 | Kakuro | Un diseño simétrico aleatorio con tramos de 2 hasta el máximo del nivel, un relleno aleatorio (vuelta atrás) y las sumas leídas de él; mientras la lógica no pueda decidir todas las casillas, se cambia una cifra sin decidir. | Se resuelve solo con lógica, así que tiene exactamente una solución |
 | Nonograma | Dibujos hechos a mano (o un patrón simétrico aleatorio), conservados solo cuando mirar una línea a la vez siempre basta para encontrar otra casilla. | Dibujo único, nunca hace falta adivinar |
 | Mahjong | Diseños fijos (torre 48, fortaleza 96, tortuga 144 puesta de pie). Las caras se reparten *simulando la partida al revés*: se quitan una y otra vez dos posiciones libres en ese momento y reciben una pareja igual. Mezclar repite el proceso con las fichas que quedan. | Todo reparto y toda mezcla tienen solución |
-| Celdas libres | Repartos aleatorios comprobados por un resolvedor de "mejor primero": Fácil se gana con dos celdas libres, Medio necesita tres y Difícil las cuatro. El mismo resolvedor da las pistas. | Todo reparto se puede ganar |
+| Carta blanca | Repartos aleatorios comprobados por un resolvedor de "mejor primero": Fácil se gana con dos celdas libres, Medio necesita tres y Difícil las cuatro. El mismo resolvedor da las pistas. | Todo reparto se puede ganar |
 | Empuja cajas | Las cajas empiezan en sus marcas y se alejan con movimientos aleatorios hacia atrás; un resolvedor en anchura encuentra el menor número de empujes. | Toda habitación tiene solución |
 | Aparcamiento | Vehículos aleatorios alrededor del coche rojo; de todas las disposiciones que pueden alcanzar, el inicio es una cuyo menor número de movimientos para salir cae en el rango del nivel. | Tiene solución, con un menor número de movimientos conocido |
 | Botellas de colores | Los colores del nivel se barajan en botellas llenas, más dos vacías; un solucionador en profundidad (que recuerda los estados del estante) solo acepta estantes que puede ordenar y rechaza botellas que empiezan con un solo color o una racha larga. El mismo solucionador da las pistas. Después, un jugador que vierte sin pensar por adelantado juega el estante 16 veces, siempre con las mismas semillas: Fácil se queda con estantes que ese jugador gana de 7 a 12 veces, Medio de 2 a 6 y Difícil como mucho una, así que cada nivel pide más planificación. Las botellas más altas (medianas, y tubos altos de hasta 12 capas) usan menos colores para que la búsqueda siga siendo rápida. | Todo estante tiene solución |
@@ -203,7 +203,7 @@ Los demás rivales, en resumen:
 | Go | Fácil juega casi al azar pero captura las piedras en atari; Medio y Difícil ejecutan una búsqueda de árbol Monte Carlo ligera (UCT) dentro de un presupuesto de tiempo. Ningún nivel rellena sus propios ojos. |
 | Parchís | Todos los niveles hacen una jugada ganadora si la hay; después, Fácil juega al azar, Medio de forma voraz y Difícil mira una tirada por delante (expectimax). |
 | Truco | Imagina muchos repartos de las cartas no vistas, los juega hasta el final con una política sensata y cuenta su "probabilidad de ganar"; a partir de ella pide truco, acepta, sube y a veces farolea. |
-| Sueca, Bisca, Corazones, Escoba, Cacheta | Sentido de las cartas escrito a mano (llevarse puntos barato, cargar la baza segura de un compañero, guardar triunfos y ases); en Difícil, la Sueca y la Bisca también prueban cada carta contra repartos imaginados. |
+| Sueca, Brisca, Corazones, Escoba, Cacheta | Sentido de las cartas escrito a mano (llevarse puntos barato, cargar la baza segura de un compañero, guardar triunfos y ases); en Difícil, la Sueca y la Brisca también prueban cada carta contra repartos imaginados. |
 | Batalla naval | Fácil acierta los barcos solo por casualidad; Medio busca al azar y luego termina un barco que ha tocado; Difícil además apunta donde mejor caben los barcos que siguen a flote. |
 
 ### Benchmarks

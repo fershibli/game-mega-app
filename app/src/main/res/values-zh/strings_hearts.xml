@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_hearts">红心</string>
+    <string name="game_hearts">红心大战</string>
     <string name="howto_hearts">尽量不要拿到红心（每张1分）和黑桃Q（13分）。每局开始前传出三张牌。有人到100分时，分数最低的人获胜。</string>
     <string name="hearts_pass_left">选3张牌传给左边</string>
     <string name="hearts_pass_right">选3张牌传给右边</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_escova">Escova</string>
+    <string name="game_escova">Escova (Scopa)</string>
     <string name="howto_escova">Spiele eine Karte und nimm Karten vom Tisch, die mit ihr zusammen 15 ergeben. Räumst du den Tisch ab, ist das eine Escova. Punkte für die meisten Karten, Karos, Siebener und die ♦7. Wer zuerst 15 hat, gewinnt.</string>
     <string name="escova_table_pairs">Zwei gegen zwei, Partner sitzen sich gegenüber</string>
     <string name="escova_prompt_card">Du bist dran: tippe eine Karte deiner Hand an</string>

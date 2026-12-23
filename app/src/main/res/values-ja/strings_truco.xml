@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_truco">トルーコ</string>
+    <string name="game_truco">トルーコ（ブラフ）</string>
     <string name="howto_truco">強い札で3回中2回の勝負に勝ちます。「Truco!」で点数を上げられます。先に12点取った側の勝ち。</string>
     <string name="truco_variant_paulista">パウリスタ</string>
     <string name="truco_variant_paulista_desc">40枚。表にした札（ヴィラ）が最強の札マニーリャを決めます。</string>

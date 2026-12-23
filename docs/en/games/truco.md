@@ -1,4 +1,4 @@
-# Truco
+# Truco (bluff)
 
 Truco is Brazil's favourite card game of bluff and good humour: win two of three tricks with the strongest cards, and shout **"Truco!"** to make the hand worth more. In Mili Games the app asks **How many at the table?** before each game: **2** (one against one) or **4** (two against two, partners sitting opposite each other). Against the computer, at four your partner is a computer too; you can also play with people **taking turns on one phone**.
 

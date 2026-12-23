@@ -1,4 +1,4 @@
-# Cacheta
+# Cacheta (rami)
 
 La cacheta est le rami brésilien des tables de cuisine : piochez, défaussez et soyez le premier à avoir toutes vos cartes en combinaisons. Dans Mili Games, on joue **à 2, 3 ou 4** : avant chaque partie, l’application demande **Combien à table ?** (et retient votre choix). Vous jouez contre 1 à 3 ordinateurs, ou avec d’autres personnes **chacun son tour sur un seul téléphone**.
 

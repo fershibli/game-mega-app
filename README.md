@@ -47,7 +47,7 @@ Cards (11) · Board games (14) · Puzzles (26) · Dexterity games (3) · Pastime
 
 ## The games
 
-- **Cards:** Solitaire · Buraco · Cacheta · Truco · Spider · Free Cells · Pyramid · Sueca · Bisca · Hearts · Escova
+- **Cards:** Solitaire · Buraco (canasta) · Cacheta (rummy) · Truco (bluff) · Spider · Free Cells · Pyramid · Sueca (trumps) · Bisca (briscola) · Hearts · Escova (scopa)
 - **Board games:** Backgammon · Reversi · Checkers · Chess · Chinese chess · Korean chess · Shogi · Go · Gomoku · Four in a row · Ludo · Nine Men’s Morris · Mancala · Battleship
 - **Puzzles:** Sudoku · Mahjong · Crossword · Pipes · Connect · Dots · Magic cube · Block puzzle · Color drops · Peg solitaire · Find the pairs · Follow the colors · Nonogram · Kakuro · Killer sudoku · Word search · Anagrams · Word of the day · Guess the word · Cryptogram · Maze · Switch off the lights · Box pusher · Number merge · Tangram · Parking lot · Color bottles
 - **Dexterity games:** Snake · Pinball · Crossing roads
