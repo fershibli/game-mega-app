@@ -49,7 +49,7 @@ MainActivity
  └─ MegaGamesApp (state machine, see "Navigation")
      ├─ MegaGamesTheme ── palette (6 variants), language, text and piece size, settings as CompositionLocals
      ├─ SetupScreen (first run) / HomeScreen / SettingsScreen
-     ├─ IntroScreen → VariantScreen → ModeScreen → DifficultyScreen → TableScreen
+     ├─ StartScreen
      ├─ HowToScreen (Learn to play page) / TutorialScreen (lesson on the game's own board)
      └─ GameScreen ── TopBar + gear, in-game settings, "continue?", restart and end-of-game dialogs
           └─ GameContent(game) ── one composable per game
@@ -100,7 +100,7 @@ Peças compartilhadas: `cards/` (baralho, desenho das cartas, lugares ao redor d
 
 ## Navegação, configuração inicial e configurações
 
-- A **navegação** é uma `sealed interface Screen`. Do menu até um jogo, cada tela pergunta uma coisa só, e um jogo mostra apenas os passos que tem: `Intro` (Aprenda a jogar ou Seguir para o jogo) → `ChooseVariant` (as regras) → `ChooseMode` (com o computador ou revezando celular) → `ChooseDifficulty` (com a duração da partida e o tempo limite) → `ChooseTable` (quantos à mesa). O botão Voltar do celular volta um passo e, dentro de um jogo, abre e fecha as configurações do jogo, então ninguém sai de uma partida sem querer.
+- A **navegação** é uma `sealed interface Screen`. Do menu até um jogo há uma página só, `Start` (`StartScreen`): Aprenda a jogar e todas as perguntas que o jogo tem (as regras, com o computador ou revezando celular, a dificuldade, quantos à mesa, a duração da partida e o tempo limite), cada uma numa fileira de opções grandes com as últimas respostas marcadas (`ChoiceStore`, que também guarda o nível de cada jogo), então **Jogar** começa o jogo. Um jogo mostra apenas as perguntas que tem. O botão Voltar do celular volta para a lista e, dentro de um jogo, abre e fecha as configurações do jogo, então ninguém sai de uma partida sem querer.
 - **Configuração inicial**: numa instalação nova, a `SetupScreen` faz algumas perguntas, uma por tela (tamanho do texto, mão, como os jogos aparecem na lista, claro ou escuro, dificuldade). Cada resposta é salva na hora como configuração. `skipSetupForExistingUser` roda uma vez: quem atualiza de uma versão sem essa configuração (com uma configuração salva, uma partida em andamento ou um mundo já no celular) nunca a vê.
 - As **configurações** são uma `data class` imutável, salva em `SharedPreferences` a cada mudança e entregue a toda a interface por `CompositionLocal`s. Valores desconhecidos voltam ao padrão, então arquivos de configurações antigos continuam carregando.
 - As **escolhas lembradas** (`ChoiceStore`) não são configurações: as regras, o jeito de jogar, os lugares, a duração da partida e o tempo limite escolhidos da última vez em cada jogo (já marcados, para que um toque comece o jogo), o idioma escolhido para um jogo que não existe no idioma do app, quantas vezes cada dica de zoom apareceu e a ordem da tela inicial ("Últimos jogados primeiro", guardada tanto para a lista por grupos quanto para a lista única).

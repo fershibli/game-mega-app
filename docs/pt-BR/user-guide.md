@@ -44,7 +44,7 @@ Na primeira vez que abre depois de instalado do zero (não depois de uma atualiz
 Depois disso, o app tem só três tipos de tela.
 
 1. **Escolha seu jogo.** Uma grade de imagens, duas por linha. Cada imagem *é* o jogo (um sudoku, cartas, um tabuleiro de gamão…), com o nome numa faixa suave embaixo. Um nome comprido demais para a faixa termina em "…": toque e segure a imagem para ler o resto. A lista rola sem fim nos dois sentidos — continue rolando e os jogos voltam a aparecer. Toque numa imagem para escolher.
-2. **Algumas perguntas curtas, uma por tela.** Primeiro a figura do jogo com uma frase sobre ele: **Aprenda a jogar** abre a página completa de regras (nos jogos que têm lição, como a Paciência, primeiro ensina no próprio tabuleiro: uma mão mostra cada jogada e depois é a sua vez de tentar), e **Seguir para o jogo** continua. Depois, só quando o jogo tem: com quais regras jogar, **Como você quer jogar?** (com o computador, ou pessoas revezando o celular) e a dificuldade, numa roleta com **Fácil / Médio / Difícil** (o quebra-cabeça de blocos tem também **Muito difícil**). O que você escolheu da última vez, e a sua dificuldade padrão, já vêm selecionados: basta apertar **Confirmar**. **Voltar** retorna uma tela.
+2. **A página do jogo.** A figura do jogo com uma frase sobre ele e **Aprenda a jogar**, que abre a página completa de regras (nos jogos que têm lição, como a Paciência, primeiro ensina no próprio tabuleiro: uma mão mostra cada jogada e depois é a sua vez de tentar). Logo abaixo, na mesma página, vêm as perguntas que o jogo tem, cada uma com uma fileira de botões grandes: com quais regras jogar, **Como você quer jogar?** (com o computador, ou pessoas revezando o celular), a dificuldade (**Fácil / Médio / Difícil**; o quebra-cabeça de blocos tem também **Muito difícil**), **Quantos à mesa?**, a duração da partida ou o tempo limite. O que você escolheu da última vez que jogou aquele jogo já vem marcado, então basta um toque em **Jogar** para começar; para mudar alguma coisa, toque antes em outro botão. Um jogo que você nunca jogou começa na sua dificuldade padrão. **Voltar** retorna à lista.
 3. **O jogo.** O nome do jogo fica no alto e a **engrenagem ⚙** no canto superior direito, exatamente onde estava na primeira tela. Os botões do jogo (desfazer, dica…) ficam embaixo, perto do polegar.
 
 A **engrenagem** abre as configurações. Dentro de um jogo, as configurações também mostram três botões grandes embaixo:
@@ -57,7 +57,7 @@ O botão/gesto **Voltar** do celular, dentro de um jogo, abre (ou fecha) as conf
 
 ## Jogando juntos no mesmo celular
 
-Alguns jogos também podem ser jogados por pessoas juntas, revezando o mesmo celular. Na tela **Como você quer jogar?**, escolha **Revezando celular** (no tablet: *Revezando tablet*). Ninguém joga contra o computador.
+Alguns jogos também podem ser jogados por pessoas juntas, revezando o mesmo celular. Na página do jogo, em **Como você quer jogar?**, escolha **Revezando celular** (no tablet: *Revezando tablet*). Ninguém joga contra o computador, por isso a dificuldade não é perguntada.
 
 Jogos que podem ser jogados assim: Reversi, Damas, Xadrez, Gamão, Xadrez chinês, Xadrez coreano, Shogi, Go, Cinco em linha, Quatro em linha, Trilha, Mancala, Ludo. No Gamão cada jogador joga os próprios dados; o Ludo é para 2 a 4 pessoas; no Xadrez vale para uma partida normal, não para as partidas famosas. Nesses jogos de tabuleiro tudo fica à vista dos dois jogadores, então a tela entre as vezes só diz quem joga a seguir. **Desfazer** volta uma jogada, e no fim do Go os dois combinam na mesma tela quais pedras estão mortas.
 
@@ -65,11 +65,11 @@ Jogos de cartas também podem ser jogados assim: Buraco, Cacheta, Truco, Sueca, 
 
 Quando acaba a vez, a tela esconde o que é daquele jogador (por exemplo as cartas da mão) e mostra um botão grande com duas mãos segurando um celular, **Passar para o próximo jogador** e quem é (uma cor ou um número). A próxima pessoa toca no botão: o cenário escurece, muda para o lado dela da mesa e, depois de uma pequena pausa (veja *Tempo de espera* nas configurações), mostra as coisas dela. O tabuleiro nunca gira, para ninguém ficar tonto.
 
-Os jogos que aceitam um número diferente de pessoas perguntam antes **Quantos à mesa?**, já com a última escolha marcada.
+Os jogos que aceitam um número diferente de pessoas também perguntam **Quantos à mesa?** na página do jogo, já com a última escolha marcada.
 
 ## Melhor de 3, melhor de 5 e contra o relógio
 
-Na tela de nível, os jogos contra o computador (gamão, damas, xadrez, buraco, truco...) mostram **Partida: Jogo único / Melhor de 3 / Melhor de 5**. Numa série, o placar aparece no fim de cada jogo e o botão **Próxima partida** continua a série; ganha quem vencer a maioria dos jogos. Se o app for fechado no meio, o placar volta junto com o jogo salvo.
+Na página do jogo, os jogos contra o computador (gamão, damas, xadrez, buraco, truco...) mostram **Partida: Jogo único / Melhor de 3 / Melhor de 5**. Numa série, o placar aparece no fim de cada jogo e o botão **Próxima partida** continua a série; ganha quem vencer a maioria dos jogos. Se o app for fechado no meio, o placar volta junto com o jogo salvo.
 
 Os jogos de jogar sozinho (sudoku, paciência, palavras cruzadas...) mostram **Tempo: Sem limite / 5 / 10 / 20 / 30 min**, em qualquer nível. Com tempo, um relógio no alto conta para trás (fica vermelho no último minuto) e para enquanto as configurações estão abertas ou o app está em segundo plano; se o tempo acabar, a partida é perdida. O app lembra a última escolha de cada jogo. O relógio só começa depois que o jogo termina de carregar. Se você largar uma partida com tempo e voltar depois, o relógio continua de onde parou, e não do tempo cheio; o tempo fora do jogo (app fechado, menu principal, configurações) nunca conta, e um jogo novo começa com o tempo cheio. Nos jogos com botão de recomeçar, ele sempre pergunta antes, com o relógio parado: você pode reiniciar as posições e o tempo (o relógio volta ao tempo cheio), reiniciar só as posições (o tempo que sobrou continua) ou voltar.
 
@@ -108,7 +108,7 @@ Todo tabuleiro pode ser ampliado.
 | **Modo uma mão** | A engrenagem vira uma bolinha flutuante perto do polegar, que se recolhe pela metade na borda depois de alguns segundos (toque uma vez para trazê-la, toque de novo para abrir as configurações; arraste para cima ou para baixo). O zoom funciona com um dedo: |
 | ↳ *Toque duplo* | Toque duas vezes para ampliar: 2×, depois 3×, depois volta ao normal. Toque duas vezes **e arraste** para se mover. |
 | ↳ *Pressionar e girar* | Encoste e segure até o celular vibrar, depois faça círculos: no sentido horário amplia, no anti-horário diminui. Toque duas vezes e arraste para se mover; toque duas vezes para voltar ao normal. |
-| **Dificuldade padrão** | O nível que já vem marcado na roleta de dificuldade. |
+| **Dificuldade padrão** | O nível marcado num jogo que você ainda não jogou; depois disso, cada jogo guarda o último nível que você escolheu. |
 | **Tempo de espera** | Rápido, Normal ou Calmo: quanto o app espera entre as jogadas (a vez do computador, passar o celular) e antes de as mensagens sumirem. Calmo dobra todas as esperas. |
 | **Animações** | Desligadas (peças e cartas vão direto para o lugar), Suaves (movimentos lentos e pequenos) ou Completas. |
 | **Separar por categoria** | Ligado: os jogos aparecem em grupos (cartas, tabuleiro, quebra-cabeças…). Desligado: uma lista única. |

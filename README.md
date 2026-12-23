@@ -72,7 +72,7 @@ Full rules and tips: **[User guide](docs/en/user-guide.md)**.
 
 ## Made for older adults
 
-- **Very simple navigation**: pick a game (picture only, no reading needed) → answer a few short questions, one per screen (learn to play or go to the game, who plays, the difficulty) → play. The gear (⚙) is always in the same corner.
+- **Very simple navigation**: pick a game (picture only, no reading needed) → its page, with every question at once (who plays, the difficulty...) and your last answers already chosen → **Play**. The gear (⚙) is always in the same corner.
 - **Buttons where the thumb is**: almost every action button sits in the lower half of the screen. **Left-handed mode** mirrors them.
 - **One-hand mode**: the gear becomes a floating bubble that tucks into the screen edge; zoom works with **double tap** or **press-and-rotate**.
 - **Adjustable text size and piece/button size** (80 % to 160 %).
@@ -109,7 +109,7 @@ Details: **[Trust, privacy and security](docs/en/trust.md)** · [SECURITY.md](SE
 
 | Difficulty | Settings | Continue? | Buraco (Português) |
 |---|---|---|---|
-| <img src="docs/screenshots/difficulty.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_buraco_pt.png" width="180"> |
+| <img src="docs/screenshots/start_mahjong.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_buraco_pt.png" width="180"> |
 
 All screenshots are generated automatically from the real code (see [Building](docs/en/building.md#screenshots)).
 

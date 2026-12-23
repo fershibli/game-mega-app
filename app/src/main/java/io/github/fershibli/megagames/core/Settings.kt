@@ -227,9 +227,9 @@ class SettingsStore(context: Context) {
 }
 
 /**
- * Choices remembered between games that are not settings: the rules last picked for each game
- * (preselected next time, so one tap starts the game), the language picked for a game that is
- * not available in the app language, and the order of the home screen.
+ * Choices remembered between games that are not settings: the answers last picked on each game's
+ * start page (chosen again next time, so one tap starts the game), the language picked for a game
+ * that is not available in the app language, and the order of the home screen.
  */
 class ChoiceStore(context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences("choices", Context.MODE_PRIVATE)
@@ -276,6 +276,17 @@ class ChoiceStore(context: Context) {
 
     fun rememberVariant(game: GameId, variant: GameVariant) {
         prefs.edit().putString("variant.${game.key}", variant.key).apply()
+    }
+
+    /**
+     * The level picked last time for this game against the computer, or null if it was never
+     * picked (the default level of the settings is used then).
+     */
+    fun lastDifficulty(game: GameId): Difficulty? =
+        prefs.getString("level.${game.key}", null)?.let { name -> Difficulty.entries.firstOrNull { it.name == name } }
+
+    fun rememberDifficulty(game: GameId, difficulty: Difficulty) {
+        prefs.edit().putString("level.${game.key}", difficulty.name).apply()
     }
 
     /** Whether people took turns on this device the last time this game was played. */

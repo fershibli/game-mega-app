@@ -72,7 +72,7 @@ Regole complete e consigli: **[Guida per l’utente](docs/it/user-guide.md)**.
 
 ## Pensata per le persone anziane
 
-- **Navigazione semplicissima**: scegli un gioco (solo immagini, non serve leggere) → rispondi a poche domande brevi, una per schermata (imparare a giocare o andare al gioco, chi gioca, la difficoltà) → gioca. L’ingranaggio (⚙) è sempre nello stesso angolo.
+- **Navigazione semplicissima**: scegli un gioco (solo immagini, non serve leggere) → la sua pagina, con tutte le domande insieme (chi gioca, la difficoltà...) e le tue ultime risposte già scelte → **Gioca**. L’ingranaggio (⚙) è sempre nello stesso angolo.
 - **Pulsanti a portata di pollice**: quasi tutti i pulsanti si trovano nella metà bassa dello schermo. La **modalità mancini** li sposta sul lato opposto.
 - **Modalità una mano**: l’ingranaggio diventa una bolla mobile che si nasconde a metà nel bordo dello schermo; lo zoom funziona con il **doppio tocco** oppure con **premi e gira**.
 - **Dimensione del testo e di pezzi e pulsanti regolabile** (dall’80 % al 160 %).
@@ -109,7 +109,7 @@ Dettagli: **[Fiducia, privacy e sicurezza](docs/it/trust.md)** · [SECURITY.md](
 
 | Difficoltà | Impostazioni | Continuare? | Buraco (Português) |
 |---|---|---|---|
-| <img src="docs/screenshots/difficulty.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_buraco_pt.png" width="180"> |
+| <img src="docs/screenshots/start_mahjong.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_buraco_pt.png" width="180"> |
 
 Tutte le schermate sono generate automaticamente dal codice reale (vedi [Building](docs/en/building.md#screenshots), in inglese).
 

@@ -72,7 +72,7 @@ Regras completas e dicas: **[Guia do usuário](docs/pt-BR/user-guide.md)**.
 
 ## Feito para pessoas idosas
 
-- **Navegação bem simples**: escolha o jogo (só imagem, sem precisar ler) → responda a poucas perguntas curtas, uma por tela (aprender a jogar ou seguir para o jogo, quem joga, a dificuldade) → jogue. A engrenagem (⚙) fica sempre no mesmo canto.
+- **Navegação bem simples**: escolha o jogo (só imagem, sem precisar ler) → a página dele, com todas as perguntas de uma vez (quem joga, a dificuldade…) e as suas últimas respostas já marcadas → **Jogar**. A engrenagem (⚙) fica sempre no mesmo canto.
 - **Botões onde o polegar alcança**: quase todos os botões de ação ficam na metade de baixo da tela. O **modo canhoto** espelha tudo.
 - **Modo uma mão**: a engrenagem vira uma bolinha flutuante que se recolhe na borda da tela; o zoom funciona com **toque duplo** ou **pressionar e girar**.
 - **Tamanho do texto e das peças/botões ajustável** (80 % a 160 %).
@@ -109,7 +109,7 @@ Detalhes: **[Confiança, privacidade e segurança](docs/pt-BR/trust.md)** · [SE
 
 | Dificuldade | Configurações (no jogo) | Continuar? | Buraco |
 |---|---|---|---|
-| <img src="docs/screenshots/difficulty.png" width="180"> | <img src="docs/screenshots/settings_in_game_pt.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_buraco_pt.png" width="180"> |
+| <img src="docs/screenshots/start_mahjong.png" width="180"> | <img src="docs/screenshots/settings_in_game_pt.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_buraco_pt.png" width="180"> |
 
 Todas as imagens são geradas automaticamente a partir do código real (veja [Compilar](docs/pt-BR/building.md#capturas-de-tela)).
 
