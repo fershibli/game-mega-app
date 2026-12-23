@@ -47,59 +47,77 @@ ROOF = faces('r', 'r', 'R', slope_right='r', slope_left='R')
 SLATE = faces('n', 'n', 'N', slope_right='n', slope_left='N')
 WHITE = faces('t', 't', 'T')
 
+# The blocks of tiles each level of the house stands on (columns, rows): from the first upgrade it is a
+# tile wider, to the left, keeping its front on the yard (issue #111: "ligeiramente maior"). It can't grow
+# backward: a taller house there would reach the lake.
+HOUSE_BLOCKS = [(3, 3), (4, 3), (4, 3), (4, 3), (4, 3)]
+
+def spread(lo, hi, width, count):
+    """[count] spans of [width] squares spread evenly between lo and hi."""
+    if count == 1:
+        m = (lo + hi) / 2
+        return [(round(m - width / 2), round(m - width / 2) + width)]
+    step = (hi - lo - width) / (count - 1)
+    return [(round(lo + k * step), round(lo + k * step) + width) for k in range(count)]
+
 def house(level):
-    s = Scene(S, S, 80)
-    a0, b0, a1, b1 = 3, 2, 17, 18
+    cols, rows = HOUSE_BLOCKS[level]
+    A, B = cols * 7, rows * 7
+    s = Scene(A, B, 100)
+    a0, b0, a1, b1 = 3, 2, A - 4, B - 3
     roof = SLATE if level == 4 else ROOF
     two = level >= 2
     h = 12 if not two else 20
+    rise = 7 if cols == 3 else 9
+    m = (a0 + a1) / 2
     s.add(box(a0, b0, 0, a1, b1, h, WALL, name='walls'))
-    # the ground floor's base, a little darker
     thin_l(s, b1, a0, a1, 0, 1, 'v'); thin_r(s, a1, b0, b1, 0, 1, 'v')
     if two:
         thin_l(s, b1, a0, a1, 10, 11, 'W'); thin_r(s, a1, b0, b1, 10, 11, 'W')
-    s.add(*gable_b(a0, b0, a1, b1, h, 7, roof, WALL, eave=1, ends=1))
+    s.add(*gable_b(a0, b0, a1, b1, h, rise, roof, WALL, eave=1, ends=1))
     sh = 's' if level in (1, 2) else None
     glass = 'g' if level < 3 else 'G'
     # the door under the gable, facing the lane
-    thin_l(s, b1, 8, 12, 0, 8, 'T' if level >= 3 else 'd')
-    thin_l(s, b1 + 0.2, 8.5, 11.5, 0, 7.5, 'd')
-    thin_l(s, b1 + 0.4, 10.5, 11, 3.5, 4, 'y')
+    dm = round(m)
+    thin_l(s, b1, dm - 2, dm + 2, 0, 8, 'T' if level >= 3 else 'd')
+    thin_l(s, b1 + 0.2, dm - 1.5, dm + 1.5, 0, 7.5, 'd')
+    thin_l(s, b1 + 0.4, dm + 0.5, dm + 1, 3.5, 4, 'y')
     if level in (1, 2):
-        s.add(*gable_b(7, b1, 13, b1 + 2.5, 8.5, 2.5, roof, WALL, eave=0.3, ends=0, th=0.7, name='awning'))
+        s.add(*gable_b(dm - 3, b1, dm + 3, b1 + 2.5, 8.5, 2.5, roof, WALL, eave=0.3, ends=0, th=0.7, name='awning'))
     if level >= 3:
-        for x in (6, 13):
+        for x in (dm - 5, dm + 4):
             s.add(box(x, b1 + 1.5, 0, x + 1, b1 + 2.5, 10, WHITE, edge=False, name='column'))
-        s.add(box(5.5, b1, 10, 14.5, b1 + 3, 11, WHITE, name='beam'))
-        s.add(*gable_b(5.5, b1, 14.5, b1 + 3, 11, 3, roof, WHITE, eave=0.2, ends=0.2, th=0.7, name='pediment'))
+        s.add(box(dm - 5.5, b1, 10, dm + 5.5, b1 + 3, 11, WHITE, name='beam'))
+        s.add(*gable_b(dm - 5.5, b1, dm + 5.5, b1 + 3, 11, 3, roof, WHITE, eave=0.2, ends=0.2, th=0.7, name='pediment'))
     tall = level == 4
     floors = [(2, 8) if tall else (4, 8)] + ([(12, 18) if tall else (13, 17)] if two else [])
+    # windows on the front, beside the door (two more on a wide house), and along the side
+    front = [(a0 + 1, a0 + 3), (a1 - 3, a1 - 1)] + ([(a0 + 5, a0 + 7), (a1 - 7, a1 - 5)] if cols == 4 else [])
+    side = spread(b0 + 2, b1 - 2, 3, 3 if rows == 3 else 4)
     for (z0, z1) in floors:
-        for (x0, x1) in ((4, 6), (14, 16)):
+        for (x0, x1) in front:
             window_l(s, b1, x0, x1, z0, z1, glass, shutters=sh)
-        for (y0, y1) in ((4, 7), (9, 12), (14, 17)):
+        for (y0, y1) in side:
             window_r(s, a1, y0, y1, z0, z1, glass, shutters=sh)
     if two:
-        window_l(s, b1, 8, 12, 13 if not tall else 12, 17 if not tall else 18, glass, shutters=sh if level == 2 else None)
-        window_l(s, b1, 9, 11, h + 1.5, h + 4, glass)
+        window_l(s, b1, dm - 2, dm + 2, 13 if not tall else 12, 17 if not tall else 18, glass, shutters=sh if level == 2 else None)
+        window_l(s, b1, dm - 1, dm + 1, h + 1.5, h + 4, glass)
     else:
-        window_l(s, b1, 9, 11, h + 1.5, h + 4.5, glass)
-    m = (a0 + a1) / 2
+        window_l(s, b1, dm - 1, dm + 1, h + 1.5, h + 4.5, glass)
     if level == 0:
-        chimney(s, 12, 5, 14, 7, h + 2, h + 9, 'c', 'C')
+        chimney(s, a1 - 5, 5, a1 - 3, 7, h + 2, h + 9, 'c', 'C')
     elif level <= 2:
-        chimney(s, 12, 5, 14, 7, h + 2, h + 9)
+        chimney(s, a1 - 5, 5, a1 - 3, 7, h + 2, h + 9)
     else:
-        chimney(s, m - 1, b0 + 1, m + 1, b0 + 3, h + 4, h + 10)
-        chimney(s, m - 1, b1 - 3, m + 1, b1 - 1, h + 4, h + 10)
+        chimney(s, m - 1, b0 + 2, m + 1, b0 + 4, h + rise - 3, h + rise + 1)
+        chimney(s, m - 1, b1 - 4, m + 1, b1 - 2, h + rise - 3, h + rise + 1)
     if level == 4:
         mb = (b0 + b1) / 2
-        s.add(box(m - 1.5, mb - 1.5, h + 5, m + 1.5, mb + 1.5, h + 10, WHITE, name='lantern'))
-        thin_r(s, m + 1.5, mb - 0.5, mb + 0.5, h + 6, h + 9, 'G')
-        thin_l(s, mb + 1.5, m - 0.5, m + 0.5, h + 6, h + 9, 'G')
-        s.add(pyramid(m - 2, mb - 2, m + 2, mb + 2, h + 10, (m, mb, m, mb, h + 13), SLATE, name='lantern-roof'))
-        s.add(box(m - 0.25, mb - 0.25, h + 13, m + 0.25, mb + 0.25, h + 16, solid('y'), edge=False))
-        s.add(box(m - 1.5, mb - 0.25, h + 14.5, m + 1.5, mb + 0.25, h + 15, solid('y'), edge=False))
+        top = h + rise - 2
+        s.add(box(m - 1.5, mb - 1.5, top, m + 1.5, mb + 1.5, top + 5, WHITE, name='lantern'))
+        thin_r(s, m + 1.5, mb - 0.5, mb + 0.5, top + 1, top + 4, 'G')
+        thin_l(s, mb + 1.5, m - 0.5, m + 0.5, top + 1, top + 4, 'G')
+        s.add(pyramid(m - 2, mb - 2, m + 2, mb + 2, top + 5, (m, mb, m, mb, top + 8), SLATE, name='lantern-roof'))
     return s
 
 # ---------------------------------------------------------------- barn
@@ -122,9 +140,17 @@ def side_door(s, a, b0, b1, h1, trim='t', fill='d'):
     thin_r(s, a, b0, b1, 0, h1, trim)
     thin_r(s, a + 0.2, b0 + 1, b1 - 1, 0, h1 - 1, fill)
 
+# The blocks of tiles each level of the barn stands on (columns, rows): from the first upgrade it is a tile
+# longer, backward (issue #111: size first, then paint, roof and doors; "esticar para trás, mais do que
+# pros lados"). It can't grow further: its back corner would leave the screen on the right.
+BARN_BLOCKS = [(3, 3), (3, 4), (3, 4), (3, 4), (3, 4)]
+
 def barn(level):
-    s = Scene(S, S, 80)
-    a0, b0, a1, b1 = 3, 1, 18, 18
+    cols, rows = BARN_BLOCKS[level]
+    A, B = cols * 7, rows * 7
+    s = Scene(A, B, 110)
+    a0, b0, a1, b1 = 3, 1, A - 3, B - 3
+    w = a1 - a0
     new = level >= 2
     wall = faces('q', 'q', 'Q') if new else faces('r', 'r', 'R')
     metal = level >= 3
@@ -133,33 +159,37 @@ def barn(level):
     s.add(box(a0, b0, 0, a1, b1, h, wall, name='walls'))
     db = 0
     if new:
-        # a stone base and white boards at the corners and along the eaves
         s.add(box(a0 - 0.3, b0 - 0.3, 0, a1 + 0.3, b1 + 0.3, 2, faces('c', 'c', 'C'), name='base'))
         s.add(box(a1 - 0.7, b1 - 0.7, 2, a1 + 0.3, b1 + 0.3, h, WHITE, edge=False))
         s.add(box(a0, b1 - 0.7, 2, a0 + 1, b1 + 0.3, h, WHITE, edge=False))
         s.add(box(a1 - 0.7, b0, 2, a1 + 0.3, b0 + 1, h, WHITE, edge=False))
         db = 0.3
-    s.add(*gambrel_b(a0, b0, a1, b1, h, 6, 9.5, roof, wall, knee=0.22, eave=1, ends=1))
-    barn_door(s, b1 + db, 7, 14, 9)
+    s.add(*gambrel_b(a0, b0, a1, b1, h, round(w * 0.4), w * 0.63, roof, wall, knee=0.22, eave=1, ends=1))
+    m = round((a0 + a1) / 2)
+    barn_door(s, b1 + db, m - 3.5 if w % 2 else m - 3, m + 3.5 if w % 2 else m + 4, 9)
     if level >= 1:
-        # the hay window under the gable
-        thin_l(s, b1, 9, 12, h + 1, h + 5, 't')
-        thin_l(s, b1 + 0.2, 9.5, 11.5, h + 1.5, h + 4.5, 'D')
-        thin_l(s, b1 + 0.4, 9.5, 11.5, h + 1.5, h + 2.5, 'k')
+        thin_l(s, b1, m - 1.5, m + 1.5, h + 1, h + 5, 't')
+        thin_l(s, b1 + 0.2, m - 1, m + 1, h + 1.5, h + 4.5, 'D')
+        thin_l(s, b1 + 0.4, m - 1, m + 1, h + 1.5, h + 2.5, 'k')
+    windows = spread(b0 + 3, b1 - 3, 2, 2 if rows == 3 else 3 if rows == 4 else 4)
     if level >= 4:
-        barn_door(s, b1 + db, 3.5, 6.5, 7)
-        barn_door(s, b1 + db, 14.5, 17.5, 7)
-        side_door(s, a1 + db, 7, 12, 8)
-    else:
-        for (y0, y1) in ((4, 6), (13, 15)):
-            thin_r(s, a1 + db, y0, y1, 5, 8, 't')
-            thin_r(s, a1 + db + 0.2, y0 + 0.5, y1 - 0.5, 5.5, 7.5, 'D')
+        barn_door(s, b1 + db, a0 + 0.5, a0 + 4.5, 7)
+        barn_door(s, b1 + db, a1 - 4.5, a1 - 0.5, 7)
+        mb = round((b0 + b1) / 2)
+        side_door(s, a1 + db, mb - 3, mb + 3, 8)
+        windows = [windows[0], windows[-1]]
+    for (y0, y1) in windows:
+        thin_r(s, a1 + db, y0, y1, 5, 8, 't')
+        thin_r(s, a1 + db + 0.2, y0 + 0.5, y1 - 0.5, 5.5, 7.5, 'D')
     if metal:
-        m = (a0 + a1) / 2; mb = (b0 + b1) / 2
-        s.add(box(m - 1.5, mb - 1.5, h + 8, m + 1.5, mb + 1.5, h + 12, WHITE, name='vent'))
-        thin_r(s, m + 1.5, mb - 1, mb + 1, h + 9, h + 11, 'P')
-        thin_l(s, mb + 1.5, m - 1, m + 1, h + 9, h + 11, 'P')
-        s.add(pyramid(m - 2.2, mb - 2.2, m + 2.2, mb + 2.2, h + 12, (m, mb, m, mb, h + 15), faces('p', 'p', 'P', slope_right='p', slope_left='P'), name='vent-roof'))
+        top = h + w * 0.63 - 1.5
+        vents = [(b0 + b1) / 2] if rows < 5 else [b0 + (b1 - b0) * 0.3, b0 + (b1 - b0) * 0.7]
+        mm = (a0 + a1) / 2
+        for mb in vents:
+            s.add(box(mm - 1.5, mb - 1.5, top, mm + 1.5, mb + 1.5, top + 4, WHITE, name='vent'))
+            thin_r(s, mm + 1.5, mb - 1, mb + 1, top + 1, top + 3, 'P')
+            thin_l(s, mb + 1.5, mm - 1, mm + 1, top + 1, top + 3, 'P')
+            s.add(pyramid(mm - 2.2, mb - 2.2, mm + 2.2, mb + 2.2, top + 4, (mm, mb, mm, mb, top + 7), faces('p', 'p', 'P', slope_right='p', slope_left='P'), name='vent-roof'))
     return s
 
 # ---------------------------------------------------------------- mill
@@ -416,7 +446,7 @@ def write(d, path):
     out.append('/*')
     out.append(' * The buildings of the farm in isometric pixel art (issue #111): the house, the barn and the mill')
     out.append(' * at each level of their upgrades, and the wood-fired oven. Each picture stands on its block of')
-    out.append(' * tiles ([FarmMap.HOUSE], [FarmMap.BARN], [FarmMap.MILL], [FarmMap.OVEN]): it is exactly as wide')
+    out.append(' * tiles ([FarmMap.houseAreas] and [FarmMap.barnAreas] at its level, [FarmMap.MILL], [FarmMap.OVEN]): it is exactly as wide')
     out.append(' * as the block\'s diamond, and its bottom middle is the diamond\'s front corner (see [FarmThing.isoFoot]).')
     out.append(' *')
     out.append(' * Generated by scripts/farm_iso/buildings.py, which draws them from boxes, roofs and round shapes')
@@ -430,8 +460,8 @@ def write(d, path):
             out.append(art(r, pal, 8) + ',')
         out.append('    )')
         out.append('')
-    lst('houses', 'The house at levels 0 to 4: a cottage, then shutters and a little roof over the door, a second floor, a colonial front with columns, and a manor with a slate roof and a lantern.', d['houses'], HOUSE_PAL)
-    lst('barns', 'The barn at levels 0 to 4: the old one, taller with a hay window, new paint with white boards and a stone base, a metal roof with a vent, and more doors.', d['barns'], BARN_PAL)
+    lst('houses', 'The house at levels 0 to 4, a tile wider from level 1: a cottage, then shutters and a little roof over the door, a second floor, a colonial front with columns, and a manor with a slate roof and a lantern.', d['houses'], HOUSE_PAL)
+    lst('barns', 'The barn at levels 0 to 4, a tile longer from level 1: the old one, then longer and taller with a hay window, new paint with white boards and a stone base, a metal roof with a vent, and more doors.', d['barns'], BARN_PAL)
     out.append('    /** The mill at levels 0 to 4 (stone, with a shed, white with metal sails, brick with a silo, concrete with two silos), each in four turns of its sails. */')
     out.append('    val mills: List<List<PixelArt>> = listOf(')
     for frames in d['mills']:

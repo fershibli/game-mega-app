@@ -858,8 +858,9 @@ class FarmTest {
         // pictures over ripe crops, bubbles, trees, bushes, the mill and the lake are checked square by square in FarmLookTest.
         assertTrue(FarmMap.isFree(FarmMap.TRUCK.area, FarmMap.things - FarmMap.TRUCK))
         assertTrue(FarmMap.isFree(FarmMap.MAILBOX.area, FarmMap.things - FarmMap.MAILBOX))
-        // The row along the lane (issue #111): the house and the barn on 3 × 3 blocks behind a row of yard, the orders' yard
-        // between them, from the back of the house to the lane, and a free column between the yard and the barn.
+        // The row along the lane (issue #111): the house and the barn behind a row of yard, the orders' yard between them,
+        // from the back of the house to the lane, and a free column between the yard and the barn (at every level: the
+        // house grows to the left and the barn backward).
         assertEquals(FarmMap.TRUCK.area.col, FarmMap.HOUSE.area.col + FarmMap.HOUSE.area.cols)
         assertEquals(FarmMap.TRUCK.area.col + FarmMap.TRUCK.area.cols + 1, FarmMap.BARN.area.col)
         assertEquals(FarmMap.TRUCK.area.row, FarmMap.HOUSE.area.row)

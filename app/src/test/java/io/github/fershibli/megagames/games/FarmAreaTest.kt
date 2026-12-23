@@ -131,8 +131,8 @@ class FarmAreaTest {
         // Issue #111: the house, the barn, the mill, the oven, the mailbox and the orders' yard stand on the middle of
         // their areas (the vehicles on their own slots in the yard); the lake keeps the middle of its first oval.
         val spots = mapOf(
-            FarmMap.HOUSE to (1.5f to -1.5f),
-            FarmMap.BARN to (7.5f to -1.5f),
+            FarmMap.HOUSE to (1f to -1.5f),
+            FarmMap.BARN to (7.5f to -2f),
             FarmMap.TRUCK to (4f to -1f),
             FarmMap.MAILBOX to (2.5f to 0.5f),
             FarmMap.MILL to (-5.5f to -0.5f),
@@ -148,21 +148,37 @@ class FarmAreaTest {
         // 14th of a tile wide (as on this grid), its bottom is the diamond's front corner.
         // (A block longer one way than the other has its front corner off the middle, side to side: the picture stays
         // centered on the middle.)
-        for (area in listOf(FarmMap.HOUSE, FarmMap.BARN, FarmMap.MILL, FarmMap.OVEN, FarmMap.MAILBOX).map { it.area } + FarmMap.truckSlots) {
+        for (area in listOf(FarmMap.MILL, FarmMap.OVEN, FarmMap.MAILBOX).map { it.area } + FarmMap.houseAreas + FarmMap.barnAreas + FarmMap.truckSlots) {
             val front = grid.toScreen((area.col + area.cols).toFloat(), (area.row + area.rows).toFloat())
             assertEquals("$area", grid.toScreen(area.midCol, area.midRow).x, area.isoFoot(grid).x, 0.001f)
             assertEquals("$area", front.y, area.isoFoot(grid).y, 0.001f)
         }
         assertEquals(FarmMap.MAILBOX.isoFoot(grid), FarmMap.mailboxFoot(grid))
         for (k in FarmMap.truckSlots.indices) assertEquals(FarmMap.truckSlots[k].isoFoot(grid), FarmMap.truckFoot(grid, k))
-        assertEquals(FarmMap.HOUSE.isoFoot(grid), FarmMap.houseFoot(grid))
-        assertEquals(FarmMap.BARN.isoFoot(grid), FarmMap.barnFoot(grid))
+        for (tier in 0..4) {
+            assertEquals(FarmMap.houseAreas[tier].isoFoot(grid), FarmMap.houseFoot(grid, tier))
+            assertEquals(FarmMap.barnAreas[tier].isoFoot(grid), FarmMap.barnFoot(grid, tier))
+        }
         assertEquals(FarmMap.MILL.isoFoot(grid), FarmMap.millFoot(grid))
         assertEquals(FarmMap.OVEN.isoFoot(grid), FarmMap.ovenFoot(grid))
-        // The areas: the house, the barn and the mill 3 × 3, the orders' yard 2 × 4 with three slots of 1 × 2 on it that
-        // do not overlap, the oven and the mailbox one tile, the lake 4 × 3.
-        assertEquals(FarmArea(0, -3, 3, 3), FarmMap.HOUSE.area)
-        assertEquals(FarmArea(6, -3, 3, 3), FarmMap.BARN.area)
+        // The areas: the house 3 × 3 and then 4 × 3, a tile wider to the left; the barn 3 × 3 and then 3 × 4, a tile
+        // longer backward (issue #111); the mill 3 × 3, the orders' yard 2 × 4 with three slots of 1 × 2 on it that do
+        // not overlap, the oven and the mailbox one tile, the lake 4 × 3.
+        assertEquals(listOf(FarmArea(0, -3, 3, 3)) + List(4) { FarmArea(-1, -3, 4, 3) }, FarmMap.houseAreas)
+        assertEquals(listOf(FarmArea(6, -3, 3, 3)) + List(4) { FarmArea(6, -4, 3, 4) }, FarmMap.barnAreas)
+        assertEquals(FarmMap.houseAreas.last(), FarmMap.HOUSE.area)
+        assertEquals(FarmMap.barnAreas.last(), FarmMap.BARN.area)
+        // Each level's block holds the one before, with the same front (on the yard) and right side.
+        for (areas in listOf(FarmMap.houseAreas, FarmMap.barnAreas)) for (k in 1 until areas.size) {
+            val (before, now) = areas[k - 1] to areas[k]
+            assertTrue("$before in $now", before.tiles.all { (c, r) -> now.contains(c, r) })
+            assertEquals(before.row + before.rows, now.row + now.rows)
+            assertEquals(before.col + before.cols, now.col + now.cols)
+        }
+        for (tier in 0..4) {
+            assertEquals(FarmMap.houseAreas[tier], FarmMap.house(tier).area)
+            assertEquals(FarmMap.barnAreas[tier], FarmMap.barn(tier).area)
+        }
         assertEquals(FarmArea(3, -3, 2, 4), FarmMap.TRUCK.area)
         assertEquals(FarmArea(2, 0), FarmMap.MAILBOX.area)
         assertEquals(3, FarmMap.truckSlots.size)
@@ -175,8 +191,11 @@ class FarmAreaTest {
         assertEquals(FarmArea(-8, -9, 4, 3), FarmMap.LAKE.area)
         assertEquals(FarmArea(-3, 0), FarmMap.OVEN.area)
         // The isometric pictures are exactly as wide as the diamonds of their areas, at every level.
+        for (tier in 0..4) {
+            assertEquals(FarmMap.houseAreas[tier].widthSquares, FarmBuildingArt.houses[tier].width)
+            assertEquals(FarmMap.barnAreas[tier].widthSquares, FarmBuildingArt.barns[tier].width)
+        }
         for ((thing, list) in mapOf(
-            FarmMap.HOUSE to FarmBuildingArt.houses, FarmMap.BARN to FarmBuildingArt.barns,
             FarmMap.MILL to FarmBuildingArt.mills.flatten(), FarmMap.OVEN to FarmBuildingArt.ovenBaking + FarmBuildingArt.oven,
             FarmMap.MAILBOX to listOf(FarmBuildingArt.mailbox),
         )) for (art in list) assertEquals(thing.name, thing.area.widthSquares, art.width)
@@ -207,16 +226,16 @@ class FarmAreaTest {
         val px = farmPixel(grid)
         for (tier in FarmBuildingArt.barns.indices) {
             val picture = FarmMap.barnBounds(grid, tier)
-            val target = FarmTarget.of(grid, FarmMap.BARN, picture, 48f)
+            val target = FarmTarget.of(grid, FarmMap.barn(tier), picture, 48f)
             assertTrue(target.box.width >= 48f && target.box.height >= 48f)
             assertTrue(picture.center in target)
-            // Every tile of the barn's area counts, even below its picture.
-            for ((c, r) in FarmMap.BARN.area.tiles) assertTrue("$c,$r", grid.center(c, r) in target)
+            // Every tile of the barn's area at that level counts, even below its picture.
+            for ((c, r) in FarmMap.barnAreas[tier].tiles) assertTrue("$c,$r", grid.center(c, r) in target)
             // Far away does not, and neither does the lane in front of it.
             assertFalse(Offset(picture.left - px * 40, picture.bottom + px * 40) in target)
             assertFalse(grid.center(4, 2) in target)
             // Two targets for the same scene are equal, so the tap handler is not restarted on every frame.
-            assertEquals(target, FarmTarget.of(IsoGrid(grid.tileW, grid.tileH, grid.origin), FarmMap.BARN, picture, 48f))
+            assertEquals(target, FarmTarget.of(IsoGrid(grid.tileW, grid.tileH, grid.origin), FarmMap.barn(tier), picture, 48f))
         }
     }
 }

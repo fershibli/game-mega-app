@@ -725,8 +725,8 @@ private fun SceneTab(
                     val minTargetPx = with(density) { BUILDING_TARGET.toPx() }
                     // Their pictures grow with the upgrades (item 27), and the targets follow the pictures. A tap on
                     // the ground of a thing's area counts too (item 31).
-                    val house = FarmTarget.of(grid, FarmMap.HOUSE, FarmMap.houseBounds(grid, FarmLook.house(w)), minTargetPx)
-                    val barn = FarmTarget.of(grid, FarmMap.BARN, FarmMap.barnBounds(grid, FarmLook.barn(w)), minTargetPx)
+                    val house = FarmTarget.of(grid, FarmMap.house(FarmLook.house(w)), FarmMap.houseBounds(grid, FarmLook.house(w)), minTargetPx)
+                    val barn = FarmTarget.of(grid, FarmMap.barn(FarmLook.barn(w)), FarmMap.barnBounds(grid, FarmLook.barn(w)), minTargetPx)
                     val truck = FarmTarget.of(grid, FarmMap.TRUCK, FarmMap.truckBounds(grid, FarmLook.truck(w)), minTargetPx)
                     // The mailbox next to the truck (issue #111) opens the orders too.
                     val mailbox = FarmTarget.of(grid, FarmMap.MAILBOX, FarmMap.mailboxBounds(grid), minTargetPx)

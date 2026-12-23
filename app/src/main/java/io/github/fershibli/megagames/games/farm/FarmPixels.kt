@@ -141,10 +141,18 @@ object FarmMap {
      */
 
     /**
-     * The house: 3 × 3 tiles behind the lane, at its left end, with a row of yard between it and
-     * the lane. It is a button: it leads to the awards.
+     * The blocks the house stands on at levels 0 to 4 (issue #111: "ligeiramente maior"): 3 × 3
+     * tiles behind the lane, at its left end, with a row of yard between it and the lane; from the
+     * first upgrade a tile wider, to the left. The front stays on the yard and the right side by the
+     * orders' yard; it never grows backward, where its roof would reach the lake.
      */
-    val HOUSE = FarmThing("house", FarmArea(0, -3, 3, 3))
+    val houseAreas: List<FarmArea> = listOf(FarmArea(0, -3, 3, 3)) + List(4) { FarmArea(-1, -3, 4, 3) }
+
+    /**
+     * The house, on the block of its biggest level (no other thing may take those tiles). It is a
+     * button: it leads to the awards. [house] gives the block it stands on at each level.
+     */
+    val HOUSE = FarmThing("house", houseAreas.last())
 
     /**
      * The orders' gravel yard between the house and the barn, 2 × 4 tiles: every slot of the
@@ -156,10 +164,24 @@ object FarmMap {
     val MAILBOX = FarmThing("mailbox", FarmArea(2, 0))
 
     /**
-     * The barn: 3 × 3 tiles behind the lane, past the orders' yard, so it never hides a vehicle.
-     * It leads to the barn.
+     * The blocks the barn stands on at levels 0 to 4 (issue #111: "esticar para trás, mais do que
+     * pros lados"): 3 × 3 tiles behind the lane, past the orders' yard, so it never hides a vehicle;
+     * from the first upgrade a tile longer, backward. It can't grow more: its back corner would
+     * leave the screen on the right.
      */
-    val BARN = FarmThing("barn", FarmArea(6, -3, 3, 3))
+    val barnAreas: List<FarmArea> = listOf(FarmArea(6, -3, 3, 3)) + List(4) { FarmArea(6, -4, 3, 4) }
+
+    /**
+     * The barn, on the block of its biggest level (no other thing may take those tiles). It leads
+     * to the barn. [barn] gives the block it stands on at each level.
+     */
+    val BARN = FarmThing("barn", barnAreas.last())
+
+    /** The house as it stands at level [tier]: on that level's block (see [houseAreas]). */
+    fun house(tier: Int): FarmThing = FarmThing(HOUSE.name, houseAreas[FarmLook.clamp(tier)])
+
+    /** The barn as it stands at level [tier]: on that level's block (see [barnAreas]). */
+    fun barn(tier: Int): FarmThing = FarmThing(BARN.name, barnAreas[FarmLook.clamp(tier)])
 
     /**
      * The mill: 3 × 3 tiles of meadow at the back left, to the left of the oven, clear of the
@@ -219,8 +241,9 @@ object FarmMap {
     /** The oven's picture on the screen: where a tap counts as a tap on it (it opens the mill's card). */
     fun ovenBounds(grid: IsoGrid): Rect = pictureBounds(FarmBuildingArt.oven, ovenFoot(grid), farmPixel(grid))
 
-    fun houseFoot(grid: IsoGrid): Offset = HOUSE.isoFoot(grid)
-    fun barnFoot(grid: IsoGrid): Offset = BARN.isoFoot(grid)
+    /** Feet of the house and the barn at level [tier] (the bottom middle of their pictures) on the screen. */
+    fun houseFoot(grid: IsoGrid, tier: Int = 0): Offset = house(tier).isoFoot(grid)
+    fun barnFoot(grid: IsoGrid, tier: Int = 0): Offset = barn(tier).isoFoot(grid)
 
     /** Foot of the vehicle in slot [slot] on the screen (see [truckSlots]). */
     fun truckFoot(grid: IsoGrid, slot: Int = 0): Offset = truckSlots[slot].isoFoot(grid)
@@ -234,9 +257,9 @@ object FarmMap {
     /** The picture of [art] standing at [foot], as [stand] draws it. */
     private fun pictureBounds(art: PixelArt, foot: Offset, px: Float): Rect = standingBounds(art.width, art.height, foot, px)
 
-    /** The pictures of the house, the barn and the truck at level [tier]: they keep their feet and grow upward. */
-    fun houseBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.houses[FarmLook.clamp(tier)], houseFoot(grid), farmPixel(grid))
-    fun barnBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.barns[FarmLook.clamp(tier)], barnFoot(grid), farmPixel(grid))
+    /** The pictures of the house and the barn at level [tier], each standing on that level's block. */
+    fun houseBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.houses[FarmLook.clamp(tier)], houseFoot(grid, tier), farmPixel(grid))
+    fun barnBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.barns[FarmLook.clamp(tier)], barnFoot(grid, tier), farmPixel(grid))
 
     /** The vehicles of level [tier] together: where a tap opens the orders, and where the Orders pin stands. */
     fun truckBounds(grid: IsoGrid, tier: Int = 0): Rect {
@@ -1294,13 +1317,13 @@ fun DrawScope.drawFarmScene(
     val things = ArrayList<Thing>()
     var heartAnchor: Offset? = null
     fun foot(col: Float, row: Float) = grid.toScreen(col + 0.5f, row + 0.5f)
-    // The buildings grow with the upgrades (item 27): each keeps its foot, and only the picture changes.
+    // The buildings grow with the upgrades (item 27): the house and the barn take a bigger block (issue #111).
     val houseTier = FarmLook.clamp(FarmLook.house(w))
     val barnTier = FarmLook.clamp(FarmLook.barn(w))
     val truckTier = FarmLook.clamp(FarmLook.truck(w))
     // Each thing is drawn at the depth of its area (backlog item 31).
-    things += Thing(FarmMap.HOUSE.depth) { stand(FarmBuildingArt.houses[houseTier].sharp(p), FarmMap.houseFoot(grid), px) }
-    things += Thing(FarmMap.BARN.depth) { stand(FarmBuildingArt.barns[barnTier].sharp(p), FarmMap.barnFoot(grid), px) }
+    things += Thing(FarmMap.house(houseTier).depth) { stand(FarmBuildingArt.houses[houseTier].sharp(p), FarmMap.houseFoot(grid, houseTier), px) }
+    things += Thing(FarmMap.barn(barnTier).depth) { stand(FarmBuildingArt.barns[barnTier].sharp(p), FarmMap.barnFoot(grid, barnTier), px) }
     // The orders' vehicles, each on its own slot, and the mailbox by the lane.
     for ((art, slot) in FarmMap.fleet(truckTier)) things += Thing(slot.depth) { stand(art.sharp(p), slot.isoFoot(grid), px) }
     things += Thing(FarmMap.MAILBOX.depth) { stand(FarmBuildingArt.mailbox.sharp(p), FarmMap.mailboxFoot(grid), px) }
