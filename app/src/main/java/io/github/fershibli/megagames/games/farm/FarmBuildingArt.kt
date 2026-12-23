@@ -62,85 +62,17 @@ object FarmBuildingArt {
     /** The barn: the old one, taller with a hay window, new paint with a stone base, a metal roof with a vent, more doors. */
     val barns: List<PixelArt> get() = FarmBuildingPixels.barns
 
-    /** The truck: an old cart, a pickup of the seventies, a modern pickup, then two and three road trucks, all within one tile (10 squares). */
-    val trucks: List<PixelArt> = listOf(
-        pixelArt(
-            "$OUTLINE t=C99A5E T=8A5A32 D=5E3A1F y=E8C76A Y=C9A13F",
-            "...ooooo..",
-            "..oyyyYyo.",
-            "..oyYyyyo.",
-            ".oyyyYyyyo",
-            "otttttttto",
-            "DTDTDDDTTo",
-            "DTTDtttDTo",
-            "DooDtDtDo.",
-            "o.oDtttDo.",
-            "...oDDDo..",
-        ),
-        pixelArt(
-            "$OUTLINE h=C8C8C8 k=2B2B2B g=A8D8F5 C=A9742A O=E07B2A Q=B85C1A j=FFE082 u=F4F0E6 R=B71C1C",
-            "..oooo....",
-            ".ouuuuo...",
-            ".ougguo...",
-            "oougguoooo",
-            "jOOOOOCCCC",
-            "hOOOOOOOOR",
-            "kkkQQQQkkk",
-            "khkooookhk",
-            "kkko..okkk",
-        ),
-        pixelArt(
-            "$OUTLINE h=C8C8C8 k=2B2B2B b=3F7FBF B=2A588F l=7FB5E8 g=A8D8F5 j=FFE082 x=8E9AA6 R=B71C1C",
-            "..oooo....",
-            ".obxxbo...",
-            ".ogggbo...",
-            "oogggboooo",
-            "jbbbbblllR",
-            "hbbbbbBBBR",
-            "kkkBBBBkkk",
-            "khkooookhk",
-            "kkko..okkk",
-        ),
-        pixelArt(
-            "$OUTLINE h=C8C8C8 k=2B2B2B b=3F7FBF g=A8D8F5 j=FFE082 u=F4F0E6 v=D2CBB8 X=5C6770 e=4E9A3E R=B71C1C",
-            "....oooooo",
-            "...ojjjjjj",
-            "..oojjjjjj",
-            "..Rgjjjjjj",
-            "..RRRRRRRR",
-            "..oooooovR",
-            ".ouuuuuukk",
-            "oouuuuuuhk",
-            "bguuuuuukk",
-            "bbeeeeee..",
-            "hbvvvvvR..",
-            "kkkXXkkk..",
-            "khkookhk..",
-            "kkkookkk..",
-        ),
-        pixelArt(
-            "$OUTLINE h=C8C8C8 k=2B2B2B b=3F7FBF g=A8D8F5 j=FFE082 u=F4F0E6 v=D2CBB8 X=5C6770 e=4E9A3E R=B71C1C p=BFE0F5",
-            "....oooooo",
-            "...opppppp",
-            "..oopppppp",
-            "..egpppppp",
-            "..eebbbbbb",
-            "..hooooooR",
-            "..ojjjjjjk",
-            ".oojjjjjjk",
-            ".Rgjjjjjjk",
-            ".RRRRRRRR.",
-            ".hooooooR.",
-            ".ouuuuuuk.",
-            "oouuuuuuk.",
-            "bguuuuuuk.",
-            "bbeeeeee..",
-            "hbvvvvvR..",
-            "kkkXXkkk..",
-            "khkookhk..",
-            "kkkookkk..",
-        ),
-    )
+    /**
+     * The orders' vehicles at each level, one per tile ([FarmMap.truckSlots]): a cart, a pickup of the
+     * seventies, a modern pickup, then two and three road trucks (see [FarmBuildingPixels]).
+     */
+    val fleets: List<List<PixelArt>> get() = FarmBuildingPixels.fleets
+
+    /** The first vehicle of each level: the one that always stands next to the mailbox. */
+    val trucks: List<PixelArt> by lazy { fleets.map { it.first() } }
+
+    /** The mailbox next to the truck, by the lane (issue #111). */
+    val mailbox: PixelArt get() = FarmBuildingPixels.mailbox
 
     /** The mill, at each level, with its four turns of the sails: stone, with a shed, white with metal sails, brick with a silo, concrete with two silos. */
     val mills: List<List<PixelArt>> get() = FarmBuildingPixels.mills

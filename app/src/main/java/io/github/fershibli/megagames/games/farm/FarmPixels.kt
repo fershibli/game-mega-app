@@ -126,11 +126,11 @@ object FarmMap {
     const val LAKE_ROW = -7.4f
 
     /**
-     * The tile of the pickup truck: on the yard in front of the house and the barn, between them,
-     * on one gravel tile ([driveway]). It opens the orders.
+     * Where the orders' vehicles park (issue #111), one per tile, each on a 1 × 2 block pointing at
+     * the lane: the first in the yard between the house and the barn, the second beside it, and the
+     * third behind the first, along the house. A level shows as many as [FarmBuildingArt.fleets] has.
      */
-    const val TRUCK_COL = 3f
-    const val TRUCK_ROW = 0f
+    val truckSlots: List<FarmArea> = listOf(FarmArea(3, -1, 1, 2), FarmArea(4, -1, 1, 2), FarmArea(3, -3, 1, 2))
 
     /*
      * The things standing on the farm (backlog item 31), each with the block of tiles it takes up.
@@ -147,16 +147,19 @@ object FarmMap {
     val HOUSE = FarmThing("house", FarmArea(0, -3, 3, 3))
 
     /**
-     * The truck: one tile, a little toward the barn on it so the ripe crop of the bed in front
-     * never touches it.
+     * The orders' gravel yard between the house and the barn, 2 × 4 tiles: every slot of the
+     * vehicles ([truckSlots]) lies on it. It opens the orders, and so does the mailbox.
      */
-    val TRUCK = FarmThing("truck", FarmArea(TRUCK_COL.toInt(), TRUCK_ROW.toInt()), TRUCK_COL + 0.6f, TRUCK_ROW + 0.4f)
+    val TRUCK = FarmThing("truck", FarmArea(3, -3, 2, 4))
+
+    /** The mailbox: one tile of yard in front of the house, by the lane, next to the first vehicle. */
+    val MAILBOX = FarmThing("mailbox", FarmArea(2, 0))
 
     /**
-     * The barn: 3 × 3 tiles behind the lane, past the truck and a tile of yard, so it never hides
-     * the truck. It leads to the barn.
+     * The barn: 3 × 3 tiles behind the lane, past the orders' yard, so it never hides a vehicle.
+     * It leads to the barn.
      */
-    val BARN = FarmThing("barn", FarmArea(5, -3, 3, 3))
+    val BARN = FarmThing("barn", FarmArea(6, -3, 3, 3))
 
     /**
      * The mill: 3 × 3 tiles of meadow at the back left, to the left of the oven, clear of the
@@ -175,9 +178,9 @@ object FarmMap {
     val OVEN = FarmThing("oven", FarmArea(-3, 0))
 
     /** Every thing standing on the farm, whether built yet or not. */
-    val things: List<FarmThing> = listOf(HOUSE, TRUCK, BARN, MILL, LAKE, OVEN)
+    val things: List<FarmThing> = listOf(HOUSE, TRUCK, BARN, MILL, LAKE, OVEN, MAILBOX)
 
-    /** The gravel tile under the truck. */
+    /** The gravel under the vehicles: the whole orders' yard. */
     val driveway: List<Pair<Int, Int>> get() = TRUCK.area.tiles
 
     /** Foot of the mill (the bottom middle of its picture) on the screen. */
@@ -219,8 +222,14 @@ object FarmMap {
     fun houseFoot(grid: IsoGrid): Offset = HOUSE.isoFoot(grid)
     fun barnFoot(grid: IsoGrid): Offset = BARN.isoFoot(grid)
 
-    /** Foot of the truck on the screen (see [TRUCK]). */
-    fun truckFoot(grid: IsoGrid): Offset = TRUCK.spot(grid)
+    /** Foot of the vehicle in slot [slot] on the screen (see [truckSlots]). */
+    fun truckFoot(grid: IsoGrid, slot: Int = 0): Offset = truckSlots[slot].isoFoot(grid)
+
+    /** Foot of the mailbox on the screen. */
+    fun mailboxFoot(grid: IsoGrid): Offset = MAILBOX.isoFoot(grid)
+
+    /** The vehicles of level [tier], each with the picture it shows and the slot it stands on. */
+    fun fleet(tier: Int): List<Pair<PixelArt, FarmArea>> = FarmBuildingArt.fleets[FarmLook.clamp(tier)].zip(truckSlots)
 
     /** The picture of [art] standing at [foot], as [stand] draws it. */
     private fun pictureBounds(art: PixelArt, foot: Offset, px: Float): Rect = standingBounds(art.width, art.height, foot, px)
@@ -228,7 +237,14 @@ object FarmMap {
     /** The pictures of the house, the barn and the truck at level [tier]: they keep their feet and grow upward. */
     fun houseBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.houses[FarmLook.clamp(tier)], houseFoot(grid), farmPixel(grid))
     fun barnBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.barns[FarmLook.clamp(tier)], barnFoot(grid), farmPixel(grid))
-    fun truckBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.trucks[FarmLook.clamp(tier)], truckFoot(grid), farmPixel(grid))
+
+    /** The vehicles of level [tier] and the mailbox together: where a tap opens the orders. */
+    fun truckBounds(grid: IsoGrid, tier: Int = 0): Rect {
+        val px = farmPixel(grid)
+        val all = fleet(tier).map { (art, slot) -> pictureBounds(art, slot.isoFoot(grid), px) } +
+            pictureBounds(FarmBuildingArt.mailbox, mailboxFoot(grid), px)
+        return Rect(all.minOf { it.left }, all.minOf { it.top }, all.maxOf { it.right }, all.maxOf { it.bottom })
+    }
 
     /**
      * Whether the tile ([c], [r]) is kept free of things: a cell of a bed or an animal (of the
@@ -266,7 +282,7 @@ object FarmMap {
      * Where the trees stand (the feet of their trunks, in map cells): one at the left of the house,
      * and a few behind the lane past the barn, all clear of the beds, the animals and the buildings.
      */
-    val trees: List<Pair<Float, Float>> = listOf(-0.5f to 0.5f, 10f to -2f, 12f to -2f, 12f to 0f)
+    val trees: List<Pair<Float, Float>> = listOf(-0.5f to 0.5f, 10.5f to -2.5f, 12f to -1f, 12f to 0f)
 
     /** Where the bushes stand: on the strip of grass between the lane and the field. */
     val bushes: List<Pair<Float, Float>> = listOf(3f to 2f, 5f to 2f)
@@ -814,8 +830,8 @@ object FarmSprites {
     val barn: PixelArt get() = FarmBuildingArt.barns[0]
 
     /**
-     * The truck at its first level: an old farm cart, small enough for one tile between the house and
-     * the barn. Tapping it opens the orders. Its later levels are in [FarmBuildingArt.trucks].
+     * The truck at its first level: an old farm cart, parked in the yard between the house and the
+     * barn. Tapping it opens the orders. Its later levels are in [FarmBuildingArt.fleets].
      */
     val truck: PixelArt get() = FarmBuildingArt.trucks[0]
 
@@ -1240,7 +1256,7 @@ fun DrawScope.drawFarmScene(
             drawLine(c.soilDark, t, u, max(1f, px * 0.6f))
         }
     }
-    // The gravel driveway under the truck.
+    // The gravel yard under the vehicles.
     for ((dc, dr) in FarmMap.driveway) diamond(grid, dc, dr, lerp(c.soil, c.cream, if ((dc + dr) % 2 == 0) 0.45f else 0.55f), edge)
     // A bed just bought blinks a bright ring, so it is easy to see where it went.
     val glow = scene.glow?.let { FarmMap.plots.getOrNull(it) }
@@ -1283,7 +1299,9 @@ fun DrawScope.drawFarmScene(
     // Each thing is drawn at the depth of its area (backlog item 31).
     things += Thing(FarmMap.HOUSE.depth) { stand(FarmBuildingArt.houses[houseTier].sharp(p), FarmMap.houseFoot(grid), px) }
     things += Thing(FarmMap.BARN.depth) { stand(FarmBuildingArt.barns[barnTier].sharp(p), FarmMap.barnFoot(grid), px) }
-    things += Thing(FarmMap.TRUCK.depth) { stand(FarmBuildingArt.trucks[truckTier].sharp(p), FarmMap.truckFoot(grid), px) }
+    // The orders' vehicles, each on its own slot, and the mailbox by the lane.
+    for ((art, slot) in FarmMap.fleet(truckTier)) things += Thing(slot.depth) { stand(art.sharp(p), slot.isoFoot(grid), px) }
+    things += Thing(FarmMap.MAILBOX.depth) { stand(FarmBuildingArt.mailbox.sharp(p), FarmMap.mailboxFoot(grid), px) }
     for ((tc, tr) in FarmMap.trees) things += Thing(tc + tr + 0.1f) { stand(FarmSprites.tree.forPalette(p), foot(tc, tr), px) }
     for ((bc, br) in FarmMap.bushes) things += Thing(bc + br + 0.1f) { stand(FarmSprites.bush.forPalette(p), foot(bc, br), px) }
 

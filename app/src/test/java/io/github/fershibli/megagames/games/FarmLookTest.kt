@@ -12,6 +12,7 @@ import io.github.fershibli.megagames.games.farm.FarmUpgrades
 import io.github.fershibli.megagames.games.farm.FarmWorld
 import io.github.fershibli.megagames.games.farm.UpgradeTrack
 import io.github.fershibli.megagames.games.farm.farmPixel
+import io.github.fershibli.megagames.games.farm.standingBounds
 import io.github.fershibli.megagames.ui.art.PixelArt
 import io.github.fershibli.megagames.ui.art.IsoGrid
 import org.junit.Assert.assertEquals
@@ -105,7 +106,7 @@ class FarmLookTest {
     fun everyBuildingHasFivePicturesThatDifferAtEveryLevelAndKeepTheirWidth() {
         assertEquals(FarmLook.PICTURES, top + 1)
         val sets = mapOf(
-            "house" to FarmBuildingArt.houses, "barn" to FarmBuildingArt.barns, "truck" to FarmBuildingArt.trucks,
+            "house" to FarmBuildingArt.houses, "barn" to FarmBuildingArt.barns,
             "mill" to FarmBuildingArt.mills.map { it[0] }, "lake" to FarmBuildingArt.lakes.map { l -> l.pond },
         )
         for ((name, arts) in sets) {
@@ -121,8 +122,15 @@ class FarmLookTest {
         // Isometric pictures as wide as the diamonds of their 3 × 3 blocks (issue #111).
         assertEquals(FarmMap.HOUSE.area.widthSquares, FarmBuildingArt.houses[0].width)
         assertEquals(FarmMap.BARN.area.widthSquares, FarmBuildingArt.barns[0].width)
-        // The truck fits one tile (a tile is 14 squares wide), whatever the level.
-        assertTrue(FarmBuildingArt.trucks.all { it.width <= 10 })
+        // The orders' vehicles (issue #111): one, one, one, two, then three, each as wide as its 1 × 2 slot and all of
+        // the same size; the kind changes at every level up to the road trucks, which then grow in number.
+        val fleets = FarmBuildingArt.fleets
+        assertEquals(listOf(1, 1, 1, 2, 3), fleets.map { it.size })
+        assertEquals(setOf(FarmMap.truckSlots[0].widthSquares), fleets.flatten().map { it.width }.toSet())
+        assertEquals(1, fleets.flatten().map { it.height }.toSet().size)
+        for (i in 1 until 4) assertNotEquals("truck $i", content(fleets[i - 1][0]), content(fleets[i][0]))
+        assertEquals(3, fleets[4].map { content(it) }.toSet().size)
+        assertEquals(fleets.map { it[0] }, FarmBuildingArt.trucks)
         // The lake: the oval for three levels, then the bigger geometric one; it never gets smaller.
         val lakes = FarmBuildingArt.lakes
         assertTrue(lakes.zipWithNext().all { (a, b) -> b.pond.width >= a.pond.width && b.pond.height >= a.pond.height })
@@ -185,7 +193,12 @@ class FarmLookTest {
         val out = ArrayList<Piece>()
         out += Piece("house", FarmMap.HOUSE.depth, squares(FarmBuildingArt.houses[house], FarmMap.houseFoot(grid), px))
         out += Piece("barn", FarmMap.BARN.depth, squares(FarmBuildingArt.barns[barn], FarmMap.barnFoot(grid), px))
-        out += Piece("truck", FarmMap.TRUCK.depth, squares(FarmBuildingArt.trucks[truck], FarmMap.truckFoot(grid), px))
+        // The vehicles of the level, each on its slot, and the mailbox: one piece, the orders.
+        out += Piece(
+            "truck", FarmMap.TRUCK.depth,
+            FarmMap.fleet(truck).flatMap { (art, slot) -> squares(art, slot.isoFoot(grid), px) } +
+                squares(FarmBuildingArt.mailbox, FarmMap.mailboxFoot(grid), px),
+        )
         // The sails turn: every turn counts.
         out += Piece("mill", FarmMap.MILL.depth, FarmBuildingArt.mills[mill].flatMap { squares(it, FarmMap.millFoot(grid), px) })
         val look = FarmBuildingArt.lakes[lake]
@@ -231,21 +244,19 @@ class FarmLookTest {
             val w = scene.width
             val h = scene.height
             val px = farmPixel(grid)
-            val tile = grid.toScreen(FarmMap.TRUCK_COL, FarmMap.TRUCK_ROW)
             for (t in 1..top) {
                 val where = "level $t at ${vw}x$vh, $plots beds, $pens animals"
                 // Same foot (bottom middle), same left and right.
                 for ((name, was, now) in listOf(
                     Triple("house", FarmMap.houseBounds(grid, 0), FarmMap.houseBounds(grid, t)),
                     Triple("barn", FarmMap.barnBounds(grid, 0), FarmMap.barnBounds(grid, t)),
-                    Triple("truck", FarmMap.truckBounds(grid, 0), FarmMap.truckBounds(grid, t)),
                     Triple("mill", FarmMap.millBounds(grid, 0), FarmMap.millBounds(grid, t)),
                 )) {
                     assertEquals("$name $where", was.bottom, now.bottom, 0.01f)
                     assertEquals("$name $where", was.left, now.left, 0.01f)
                     assertEquals("$name $where", was.right, now.right, 0.01f)
-                    // A taller picture only grows upward (the truck changes kind, so its height is its own).
-                    if (name != "truck") assertTrue("$name $where", now.top <= was.top + 0.01f)
+                    // A taller picture only grows upward.
+                    assertTrue("$name $where", now.top <= was.top + 0.01f)
                     assertTrue("$name $where $now", now.left >= 0f && now.top >= 0f && now.right <= w && now.bottom <= h)
                 }
                 // The lake keeps its left and top and grows right and down, inside the screen.
@@ -255,12 +266,16 @@ class FarmLookTest {
                 assertEquals("lake $where", lake0.top, lake.top, 0.01f)
                 assertTrue("lake $where", lake.right >= lake0.right && lake.bottom >= lake0.bottom)
                 assertTrue("lake $where $lake", lake.right <= w && lake.bottom <= h)
-                // The truck stays on its one tile (a diamond tile is tileW wide).
-                val truck = FarmMap.truckBounds(grid, t)
-                assertTrue("truck $where $truck", truck.left >= tile.x - grid.tileW / 2 && truck.right <= tile.x + grid.tileW / 2)
-                assertTrue("truck $where bottom ${truck.bottom} tile ${tile.y} ${grid.tileH}", truck.bottom <= tile.y + grid.tileH + px)
-                val cellOfFoot = grid.cellAt(FarmMap.truckFoot(grid) - Offset(0f, 1f))
-                assertEquals(FarmMap.TRUCK_COL.toInt() to FarmMap.TRUCK_ROW.toInt(), cellOfFoot)
+                // Every vehicle stays on its own slot, side to side, and stands on it.
+                for ((k, pair) in FarmMap.fleet(t).withIndex()) {
+                    val (art, slot) = pair
+                    val ground = slot.bounds(grid)
+                    val picture = standingBounds(art.width, art.height, slot.isoFoot(grid), px)
+                    assertTrue("truck $k $where $picture on $ground", picture.left >= ground.left - 1f && picture.right <= ground.right + 1f)
+                    assertTrue("truck $k $where", picture.bottom <= ground.bottom + px)
+                    assertTrue("truck $k $where", grid.cellAt(FarmMap.truckFoot(grid, k) - Offset(0f, 1f)) in slot.tiles)
+                    assertTrue("truck $k $where", picture.left >= 0f && picture.top >= 0f && picture.right <= w && picture.bottom <= h)
+                }
                 // Room above the mill for the bubble of what it ground (it floats above the sails).
                 assertTrue("mill bubble $where", FarmMap.millBounds(grid, t).top - px * 18 >= 0f)
                 // The lake lies off the map, behind its back edges, square by square, at every level.

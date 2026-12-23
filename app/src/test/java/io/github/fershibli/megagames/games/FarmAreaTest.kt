@@ -120,19 +120,19 @@ class FarmAreaTest {
         // isFree says where a new thing may go: next to the mill in the meadow, but not on the house.
         assertTrue(FarmMap.isFree(FarmArea(-10, -1, 2, 2)))
         assertFalse(FarmMap.isFree(FarmArea(0, -1, 2, 2)))
-        // The truck's gravel is the truck's own tile.
+        // The gravel is the whole orders' yard.
         assertEquals(FarmMap.TRUCK.area.tiles, FarmMap.driveway)
     }
 
     @Test
     fun theBuildingsTheMillAndTheLakeStandOnTheirAreasAndTheirPicturesFitThem() {
-        // Issue #111: the house, the barn, the mill and the oven are isometric pictures standing on the middle of their
-        // areas; the truck keeps its spot from #135 (its old cell plus a little toward the barn) and the lake the middle
-        // of its first oval.
+        // Issue #111: the house, the barn, the mill, the oven, the mailbox and the orders' yard stand on the middle of
+        // their areas (the vehicles on their own slots in the yard); the lake keeps the middle of its first oval.
         val spots = mapOf(
             FarmMap.HOUSE to (1.5f to -1.5f),
-            FarmMap.BARN to (6.5f to -1.5f),
-            FarmMap.TRUCK to (FarmMap.TRUCK_COL + 0.6f to FarmMap.TRUCK_ROW + 0.4f),
+            FarmMap.BARN to (7.5f to -1.5f),
+            FarmMap.TRUCK to (4f to -1f),
+            FarmMap.MAILBOX to (2.5f to 0.5f),
             FarmMap.MILL to (-5.5f to -0.5f),
             FarmMap.LAKE to (FarmMap.LAKE_COL to FarmMap.LAKE_ROW),
             FarmMap.OVEN to (-2.5f to 0.5f),
@@ -144,19 +144,29 @@ class FarmAreaTest {
         }
         // An isometric picture stands below the middle of its area by a quarter of the diamond's width: with squares a
         // 14th of a tile wide (as on this grid), its bottom is the diamond's front corner.
-        for (thing in listOf(FarmMap.HOUSE, FarmMap.BARN, FarmMap.MILL, FarmMap.OVEN)) {
-            val front = grid.toScreen((thing.area.col + thing.area.cols).toFloat(), (thing.area.row + thing.area.rows).toFloat())
-            assertEquals(thing.name, front.x, thing.isoFoot(grid).x, 0.001f)
-            assertEquals(thing.name, front.y, thing.isoFoot(grid).y, 0.001f)
+        for (area in listOf(FarmMap.HOUSE, FarmMap.BARN, FarmMap.MILL, FarmMap.OVEN, FarmMap.MAILBOX).map { it.area } + FarmMap.truckSlots) {
+            val front = grid.toScreen((area.col + area.cols).toFloat(), (area.row + area.rows).toFloat())
+            assertEquals("$area", front.x, area.isoFoot(grid).x, 0.001f)
+            assertEquals("$area", front.y, area.isoFoot(grid).y, 0.001f)
         }
+        assertEquals(FarmMap.MAILBOX.isoFoot(grid), FarmMap.mailboxFoot(grid))
+        for (k in FarmMap.truckSlots.indices) assertEquals(FarmMap.truckSlots[k].isoFoot(grid), FarmMap.truckFoot(grid, k))
         assertEquals(FarmMap.HOUSE.isoFoot(grid), FarmMap.houseFoot(grid))
         assertEquals(FarmMap.BARN.isoFoot(grid), FarmMap.barnFoot(grid))
         assertEquals(FarmMap.MILL.isoFoot(grid), FarmMap.millFoot(grid))
         assertEquals(FarmMap.OVEN.isoFoot(grid), FarmMap.ovenFoot(grid))
-        // The areas: the house, the barn and the mill 3 × 3, the truck and the oven one tile, the lake 4 × 3.
+        // The areas: the house, the barn and the mill 3 × 3, the orders' yard 2 × 4 with three slots of 1 × 2 on it that
+        // do not overlap, the oven and the mailbox one tile, the lake 4 × 3.
         assertEquals(FarmArea(0, -3, 3, 3), FarmMap.HOUSE.area)
-        assertEquals(FarmArea(5, -3, 3, 3), FarmMap.BARN.area)
-        assertEquals(FarmArea(3, 0), FarmMap.TRUCK.area)
+        assertEquals(FarmArea(6, -3, 3, 3), FarmMap.BARN.area)
+        assertEquals(FarmArea(3, -3, 2, 4), FarmMap.TRUCK.area)
+        assertEquals(FarmArea(2, 0), FarmMap.MAILBOX.area)
+        assertEquals(3, FarmMap.truckSlots.size)
+        for ((i, slot) in FarmMap.truckSlots.withIndex()) {
+            assertEquals(2, slot.tiles.size)
+            assertTrue("$slot", slot.tiles.all { (c, r) -> FarmMap.TRUCK.area.contains(c, r) })
+            for (other in FarmMap.truckSlots.drop(i + 1)) assertFalse("$slot $other", slot.overlaps(other))
+        }
         assertEquals(FarmArea(-7, -2, 3, 3), FarmMap.MILL.area)
         assertEquals(FarmArea(-8, -9, 4, 3), FarmMap.LAKE.area)
         assertEquals(FarmArea(-3, 0), FarmMap.OVEN.area)
@@ -164,12 +174,15 @@ class FarmAreaTest {
         for ((thing, list) in mapOf(
             FarmMap.HOUSE to FarmBuildingArt.houses, FarmMap.BARN to FarmBuildingArt.barns,
             FarmMap.MILL to FarmBuildingArt.mills.flatten(), FarmMap.OVEN to FarmBuildingArt.ovenBaking + FarmBuildingArt.oven,
+            FarmMap.MAILBOX to listOf(FarmBuildingArt.mailbox),
         )) for (art in list) assertEquals(thing.name, thing.area.widthSquares, art.width)
+        for (art in FarmBuildingArt.fleets.flatten()) assertEquals(FarmMap.truckSlots[0].widthSquares, art.width)
         // Every picture, at every level, is no wider than the diamond of its area.
         val widths = mapOf(
             FarmMap.HOUSE to FarmBuildingArt.houses.map { it.width },
             FarmMap.BARN to FarmBuildingArt.barns.map { it.width },
-            FarmMap.TRUCK to FarmBuildingArt.trucks.map { it.width },
+            FarmMap.TRUCK to FarmBuildingArt.fleets.flatten().map { it.width },
+            FarmMap.MAILBOX to listOf(FarmBuildingArt.mailbox.width),
             FarmMap.MILL to FarmBuildingArt.mills.flatten().map { it.width },
             FarmMap.LAKE to FarmBuildingArt.lakes.map { look -> maxOf(look.pond.width, look.boat?.let { look.boatX + it.width } ?: 0) },
             FarmMap.OVEN to (FarmBuildingArt.ovenBaking + FarmBuildingArt.oven).map { it.width },

@@ -269,6 +269,99 @@ def oven(fire=None):
     s.add(Sphere(3.5, 3.5, 1.5, 3.2, dome, hmin=1.5, name='dome'))
     return s
 
+# ---------------------------------------------------------------- the orders' vehicles and the mailbox (one tile each)
+TRUCK_PAL = dict(o=O, w='B9824F', W='8E5F36', k='6B4A2B', K='4A3220', f='E8873A', F='B8642A', c='F3E3C3', C='CDB98F',
+                 b='4F86C6', B='35609A', r='D04A3A', R='9C3328', u='F2F2EE', U='C9C9C2', g='4F9A5A', G='37703F',
+                 y='E8C44A', Y='B8962E', q='A8D8F5', Q='6FA8D6', t='4A4A4A', T='2A2A2A', m='C8CDD2', M='8E959C',
+                 n='5B7FA6', N='466385', s='E04A3A')
+
+def wheel(s, a0, a1, cb, ch, r, tire=('t', 'T'), hub='m'):
+    """A wheel in the plane of constant a (the vehicles point along b, toward the lane)."""
+    pts = [(cb + r * math.cos(k * math.pi / 4 + math.pi / 8), ch + r * math.sin(k * math.pi / 4 + math.pi / 8)) for k in range(8)]
+    s.add(prism_a(pts, a0, a1, faces(tire[0], tire[0], tire[1]), edge=False, name='wheel'))
+    if hub:
+        h = r * 0.45
+        pts = [(cb + h * math.cos(k * math.pi / 2 + math.pi / 4), ch + h * math.sin(k * math.pi / 2 + math.pi / 4)) for k in range(4)]
+        s.add(prism_a(pts, a1, a1 + 0.1, solid(hub), edge=False))
+
+# A vehicle stands on a 1 x 2 block (7 squares across, 14 along b), its nose toward the lane (+b).
+VA0, VA1 = 1.0, 6.0
+
+def wheels(s, centers, r, tire=('t', 'T'), hub='m'):
+    for cb in centers:
+        wheel(s, VA1, VA1 + 0.5, cb, r, r, tire, hub)
+        wheel(s, VA0 - 0.5, VA0, cb, r, r, tire, None)
+
+def cart():
+    """The old farm cart: an open wooden box full of hay on two big wheels, its shafts toward the lane."""
+    s = Scene(7, 14, 40)
+    paint = faces('w', 'w', 'W')
+    s.add(box(VA0, 1.5, 2.2, VA1, 9.5, 2.8, paint, name='floor'))
+    for (a0, b0, a1, b1) in ((VA0, 1.5, VA1, 2.1), (VA0, 8.9, VA1, 9.5), (VA0, 1.5, VA0 + 0.6, 9.5), (VA1 - 0.6, 1.5, VA1, 9.5)):
+        s.add(box(a0, b0, 2.8, a1, b1, 5.0, paint, name='side'))
+    s.add(box(VA0 + 0.6, 2.1, 2.8, VA1 - 0.6, 8.9, 5.4, faces('y', 'y', 'Y'), edge=False, name='hay'))
+    s.add(box(VA0 + 1.2, 3.0, 5.4, VA1 - 1.2, 7.6, 6.2, faces('y', 'y', 'Y'), edge=False, name='hay'))
+    for a in (VA0 + 0.8, VA1 - 1.4):
+        s.add(box(a, 9.5, 2.4, a + 0.6, 13.5, 3.0, solid('K'), edge=False, name='shaft'))
+    wheels(s, [5.5], 2.4, tire=('k', 'K'), hub='K')
+    return s
+
+def pickup(body, trim='m', glass=('q', 'Q')):
+    """A pickup truck with an open bed: [body] is (light, dark)."""
+    s = Scene(7, 14, 40)
+    paint = faces(body[0], body[0], body[1])
+    s.add(box(VA0, 0.6, 1.3, VA1, 13.2, 2.2, faces(trim, trim, 'M'), name='chassis'))
+    s.add(box(VA0, 0.6, 2.2, VA1, 7.2, 2.8, paint, name='bed'))
+    for (a0, b0, a1, b1) in ((VA0, 0.6, VA1, 1.2), (VA0, 0.6, VA0 + 0.6, 7.2), (VA1 - 0.6, 0.6, VA1, 7.2)):
+        s.add(box(a0, b0, 2.8, a1, b1, 4.6, paint, name='bedside'))
+    s.add(box(VA0, 7.2, 2.2, VA1, 10.4, 7.0, paint, name='cab'))
+    s.add(box(VA0, 10.4, 2.2, VA1, 13.4, 4.4, paint, name='hood'))
+    s.add(box(VA0 + 0.6, 10.4, 4.6, VA1 - 0.6, 10.6, 6.6, solid(glass[1]), edge=False))
+    s.add(box(VA1, 7.8, 4.6, VA1 + 0.2, 10.0, 6.6, solid(glass[0]), edge=False))
+    s.add(box(VA0, 13.4, 1.4, VA1, 13.6, 2.2, solid(trim), edge=False))
+    s.add(box(VA0 + 0.4, 13.4, 3.0, VA0 + 1.4, 13.6, 3.8, solid('y'), edge=False))
+    s.add(box(VA1 - 1.4, 13.4, 3.0, VA1 - 0.4, 13.6, 3.8, solid('y'), edge=False))
+    wheels(s, [3.0, 11.2], 1.5)
+    return s
+
+def road_truck(cab, cargo=('u', 'U'), stripe=None, glass=('q', 'Q')):
+    """A road truck: a cab over the engine and a tall box behind it."""
+    s = Scene(7, 14, 40)
+    s.add(box(VA0, 0.4, 1.3, VA1, 13.4, 2.1, faces('m', 'm', 'M'), name='chassis'))
+    s.add(box(VA0 - 0.2, 0.4, 2.1, VA1 + 0.2, 9.4, 9.0, faces(cargo[0], cargo[0], cargo[1]), name='cargo'))
+    if stripe:
+        s.add(box(VA1 + 0.2, 1.0, 5.0, VA1 + 0.4, 8.8, 6.2, solid(stripe), edge=False))
+    s.add(box(VA0, 9.8, 2.1, VA1, 13.4, 8.0, faces(cab[0], cab[0], cab[1]), name='cab'))
+    s.add(box(VA0 + 0.5, 13.4, 5.2, VA1 - 0.5, 13.6, 7.4, solid(glass[1]), edge=False))
+    s.add(box(VA1, 10.4, 5.2, VA1 + 0.2, 12.6, 7.4, solid(glass[0]), edge=False))
+    s.add(box(VA0, 13.4, 1.4, VA1, 13.6, 2.4, solid('M'), edge=False))
+    s.add(box(VA0 + 0.4, 13.4, 3.0, VA0 + 1.4, 13.6, 3.8, solid('y'), edge=False))
+    s.add(box(VA1 - 1.4, 13.4, 3.0, VA1 - 0.4, 13.6, 3.8, solid('y'), edge=False))
+    wheels(s, [2.4, 5.4, 11.6], 1.4)
+    return s
+
+def mailbox():
+    """The mailbox by the lane, next to the truck: a box on a post, its little flag up."""
+    s = Scene(7, 7, 30)
+    s.add(box(3.1, 3.1, 0, 3.9, 3.9, 4.2, faces('w', 'w', 'W'), name='post'))
+    s.add(box(2.4, 1.8, 4.2, 4.6, 5.4, 5.6, faces('n', 'n', 'N'), name='box'))
+    s.add(prism_b([(2.4, 5.6), (3.5, 6.4), (4.6, 5.6)], 1.8, 5.4, faces('n', 'n', 'N', slope_right='n', slope_left='N'), name='lid'))
+    s.add(box(2.6, 5.4, 4.4, 4.4, 5.6, 5.9, solid('N'), edge=False))
+    s.add(box(4.6, 2.4, 5.0, 4.8, 2.8, 7.4, solid('s'), edge=False, name='flag'))
+    s.add(box(4.6, 2.8, 6.4, 4.8, 4.0, 7.4, solid('s'), edge=False, name='flag'))
+    return s
+
+def fleets():
+    """The vehicles of each level, one per tile: a cart, a pickup of the seventies, a modern pickup, then two and
+    three road trucks of different colors."""
+    cart0 = cart()
+    old = pickup(('f', 'F'), trim='c')
+    new = pickup(('b', 'B'))
+    red = road_truck(('r', 'R'), stripe='r')
+    green = road_truck(('g', 'G'), stripe='g')
+    yellow = road_truck(('y', 'Y'), cargo=('m', 'M'), stripe='y')
+    return [[cart0], [old], [new], [red, green], [red, green, yellow]]
+
 # ---------------------------------------------------------------- output
 
 def pad_top(rows, height):
@@ -292,6 +385,16 @@ def build():
     out['mills'] = [[pad_top(f, h) for f in fr] for fr, h in zip(ms, lv)]
     oh = max(len(r) for r in ov)
     out['oven'] = [pad_top(r, oh) for r in ov]
+    made = {}
+    def render(v):
+        if id(v) not in made:
+            made[id(v)] = trim(v.render())
+        return made[id(v)]
+    fl = [[render(v) for v in level] for level in fleets()]
+    th = max(len(r) for level in fl for r in level)
+    out['fleets'] = [[pad_top(r, th) for r in level] for level in fl]
+    mb = trim(mailbox().render())
+    out['mailbox'] = mb
     return out
 
 def art(rows, pal, indent):
@@ -346,6 +449,23 @@ def write(d, path):
     for r in d['oven'][1:]:
         out.append(art(r, OVEN_PAL, 8) + ',')
     out.append('    )')
+    out.append('')
+    out.append('    /**')
+    out.append('     * The vehicles of the orders at levels 0 to 4, one per tile: a cart, a pickup of the seventies, a')
+    out.append('     * modern pickup, then two and three road trucks. All are the same size, so a tile always fits one.')
+    out.append('     */')
+    out.append('    val fleets: List<List<PixelArt>> = listOf(')
+    pictures = {}
+    for level in d['fleets']:
+        out.append('        listOf(')
+        for r in level:
+            out.append(art(r, TRUCK_PAL, 12) + ',')
+        out.append('        ),')
+    out.append('    )')
+    out.append('')
+    out.append('    /** The mailbox next to the truck, by the lane. */')
+    out.append('    val mailbox: PixelArt =')
+    out.append(art(d['mailbox'], TRUCK_PAL, 8))
     out.append('}')
     open(path, 'w').write('\n'.join(out) + '\n')
 
@@ -361,3 +481,4 @@ if __name__ == '__main__':
         sheet([(r, BARN_PAL) for r in pictures['barns']], '/tmp/farm_barns.png')
         sheet([(r, MILL_PAL) for fr in pictures['mills'] for r in fr], '/tmp/farm_mills.png', scale=3)
         sheet([(r, OVEN_PAL) for r in pictures['oven']], '/tmp/farm_oven.png', scale=10)
+        sheet([(r, TRUCK_PAL) for lv in pictures['fleets'] for r in lv] + [(pictures['mailbox'], TRUCK_PAL)], '/tmp/farm_trucks.png', scale=10)

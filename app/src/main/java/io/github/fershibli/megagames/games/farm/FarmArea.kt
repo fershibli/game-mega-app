@@ -68,6 +68,12 @@ data class FarmArea(val col: Int, val row: Int, val cols: Int = 1, val rows: Int
         grid.toScreen(col.toFloat(), (row + rows).toFloat()),
     )
 
+    /**
+     * Where an isometric picture as wide as the block's diamond stands (its bottom middle): below the
+     * middle of the block by a quarter of the diamond's width in squares (see [FarmThing.isoFoot]).
+     */
+    fun isoFoot(grid: IsoGrid): Offset = grid.toScreen(midCol, midRow) + Offset(0f, widthSquares / 4f * farmPixel(grid))
+
     /** The rectangle around the block's diamond on the screen. */
     fun bounds(grid: IsoGrid): Rect {
         val d = diamond(grid)
