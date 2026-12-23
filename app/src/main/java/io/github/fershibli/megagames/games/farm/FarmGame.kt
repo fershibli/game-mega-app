@@ -65,6 +65,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -1916,7 +1917,7 @@ private fun AchievementsTab(w: FarmWorld, p: Palette) {
 @Composable
 private fun MillAwardRow(a: MillAward, w: FarmWorld, p: Palette) {
     val open = FarmRules.isUnlocked(w, a)
-    val name = stringResource(R.string.farm_award_recipes, a.ingredients)
+    val name = pluralStringResource(R.plurals.farm_award_recipes, a.ingredients, a.ingredients)
     val step = stringResource(R.string.farm_award_mill_step, a.step, FarmRules.millSteps)
     // Never only a colour: the state is also said in words.
     val status = when {

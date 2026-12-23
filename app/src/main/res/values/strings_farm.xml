@@ -108,7 +108,10 @@
     <string name="farm_special_sell">Sell</string>
     <string name="farm_achievement_already">Already on your farm</string>
     <string name="farm_award_mill_heading">From the mill\'s upgrades</string>
-    <string name="farm_award_recipes">Recipes with %1$d ingredients</string>
+    <plurals name="farm_award_recipes">
+        <item quantity="one">Recipes with %1$d ingredient</item>
+        <item quantity="other">Recipes with %1$d ingredients</item>
+    </plurals>
     <string name="farm_award_mill_step">Comes with mill upgrade %1$d of %2$d</string>
     <string name="farm_collect_all_shown">Collect all (%1$s)</string>
     <string name="farm_collect_all_cost">Collect all (coins: %1$d)</string>

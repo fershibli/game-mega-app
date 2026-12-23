@@ -108,7 +108,9 @@
     <string name="farm_special_sell">売る</string>
     <string name="farm_achievement_already">もう農場にあります</string>
     <string name="farm_award_mill_heading">風車小屋の改良で</string>
-    <string name="farm_award_recipes">材料%1$d種類のレシピ</string>
+    <plurals name="farm_award_recipes">
+        <item quantity="other">材料%1$d種類のレシピ</item>
+    </plurals>
     <string name="farm_award_mill_step">風車小屋の改良 %1$d/%2$d で解放</string>
     <string name="farm_collect_all_shown">全部集める（%1$s）</string>
     <string name="farm_collect_all_cost">全部集める（%1$dコイン）</string>

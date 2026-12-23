@@ -108,7 +108,11 @@
     <string name="farm_special_sell">Vender</string>
     <string name="farm_achievement_already">Ya está en tu granja</string>
     <string name="farm_award_mill_heading">De las mejoras del molino</string>
-    <string name="farm_award_recipes">Recetas con %1$d ingredientes</string>
+    <plurals name="farm_award_recipes">
+        <item quantity="one">Recetas con %1$d ingrediente</item>
+        <item quantity="many">Recetas con %1$d ingredientes</item>
+        <item quantity="other">Recetas con %1$d ingredientes</item>
+    </plurals>
     <string name="farm_award_mill_step">Llega con la mejora %1$d de %2$d del molino</string>
     <string name="farm_collect_all_shown">Recoger todo (%1$s)</string>
     <string name="farm_collect_all_cost">Recoger todo (%1$d monedas)</string>
