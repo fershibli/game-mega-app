@@ -208,4 +208,23 @@
     <string name="farm_shop_title">Kaufen und bauen</string>
     <string name="farm_back_to_farm">Zurück zum Hof</string>
     <string name="farm_orders_ready">Bereit zum Liefern: %1$d</string>
+    <string name="farm_up_track_feeder">Futterautomat</string>
+    <string name="farm_up_feeder">Die Tiere fressen allein</string>
+    <string name="farm_up_feeder_value">Platz im Futtertrog: %1$d</string>
+    <string name="farm_feeder">Futtertrog</string>
+    <string name="farm_feeder_title">Futterautomat</string>
+    <string name="farm_feeder_help">Hungrige Tiere fressen hier von allein: zuerst ihr Futter aus der Mühle, das länger reicht, dann ihr eigenes Essen. Ein Tier, bei dem alle Erzeugnisse warten, frisst, sobald sie eingesammelt sind.</string>
+    <string name="farm_feeder_room">Im Futtertrog: %1$d von %2$d</string>
+    <string name="farm_feeder_row">Im Futtertrog: %1$d · In der Scheune: %2$d</string>
+    <string name="farm_feeder_for">Für: %1$s</string>
+    <string name="farm_feeder_take">1 herausnehmen</string>
+    <string name="farm_feeder_put">1 hineinlegen</string>
+    <string name="farm_feeder_put_all">Alles hinein</string>
+    <string name="farm_feeder_take_spoken">Eine Portion %1$s aus dem Futtertrog nehmen</string>
+    <string name="farm_feeder_put_spoken">Eine Portion %1$s in den Futtertrog legen</string>
+    <string name="farm_feeder_put_all_spoken">So viel %1$s in den Futtertrog legen, wie hineinpasst</string>
+    <string name="farm_feeder_no_animals">Noch keine Tiere im Gehege. Ihr Futter erscheint hier, sobald du eins kaufst.</string>
+    <string name="farm_feeder_full">Der Futtertrog ist voll.</string>
+    <string name="farm_feeder_tap">tippen zum Füllen</string>
+    <string name="farm_fed_feeder">hat aus dem Futtertrog gefressen: %1$s · nächste Mahlzeit in: %2$s</string>
 </resources>

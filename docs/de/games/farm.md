@@ -45,6 +45,8 @@ Kaufe Tiere mit **Tier kaufen** (in **Kaufen**). Jedes erzeugt von selbst sein P
 | Kuh | Mais | 4 Std. | Kuhfutter | 12 Std. |
 | Schaf | Karotte | 4 Std. | Schaffutter | 12 Std. |
 
+**Futterautomat.** Eine Verbesserung des Geheges, der **Futterautomat** (**1500** Münzen, ab 56 Sternen; unter **Bauen**), stellt einen kleinen Holztrog in die hintere Ecke des Geheges. Tippe auf den Trog oder unter **Kaufen** auf **Futtertrog**, um zu wählen, wie viel Futter du für die Tiere zurücklegst: Jedes Futter deiner Tiere hat **1 herausnehmen**, **1 hineinlegen** und **Alles hinein**, und der Trog fasst insgesamt bis zu **30** Portionen. Das Futter wandert aus der Scheune in den Trog (und mit **1 herausnehmen** zurück), wird also weder verkauft noch von der Mühle verbraucht. Wenn die Mahlzeit eines Tieres zu Ende ist, frisst es sofort von allein aus dem Trog, zuerst sein Mühlenfutter: Du musst es nicht mehr antippen, um es zu füttern. Ein Tier, das schon hungrig ist, frisst, sobald du sein Futter hineinlegst. Ein Tier, bei dem alle Erzeugnisse warten, macht nichts mehr und frisst nicht, damit sich der Trog nicht leert, während du weg bist: Es frisst, sobald du sie einsammelst. Der Trog zeigt Futter, solange etwas darin ist.
+
 **Zuneigung.** Tippe auf ein bepflanztes Beet oder ein Tier: Es antwortet mit einem kleinen Hüpfer oder Wackeln, und ein Herzchen schwebt darüber nach oben. Jedes Tier hat **1 bis 5 Herzen** Zuneigung („Zuneigung: 3 von 5“ in der Beschreibung, für Screenreader), und beim Antippen erscheinen so viele Herzen zusammen, wie es hat. Sie wächst, wenn du das Tier streichelst (ein Streicheln zählt pro Tier einmal alle **2 Stunden**, mit ständigem Tippen ist sie also nicht sofort voll) und mit den Tagen. Sie sinkt nie, und nichts geht verloren oder fehlt, egal wie: Es ist nur zum Kuscheln. Das Tippen tut weiterhin, was es vorher tat (einsammeln, ernten, die Karte lesen). Bei ausgeschalteten Animationen bewegt sich nichts, und das Herz bleibt nur einen Moment still stehen. Jedes Herz braucht **10** Punkte: einen für jedes Streicheln, das zählt, und einen für jeden Tag auf dem Hof; die fünf Herzen brauchen also Tage der Pflege. Wenn du ein Tier antippst, zeigt die Karte über dem Hof seine Herzen genauso.
 
 ## Bauen und die Mühle
@@ -116,6 +118,7 @@ Wenn der Hof gewachsen ist, kaufen die Münzen **Verbesserungen**. Sie stehen in
 | Beete | **Bauen** | 86 Sterne | Platz für 2 Beete mehr (12 → 18) | 3 | 3000 | 18800 |
 | Weide | **Bauen** | 56 Sterne | ein Punkt Zuneigung mehr pro Tag auf dem Hof | 3 | 1200 | 7500 |
 | Gehege | **Bauen** | 86 Sterne | Platz für ein Tier mehr (6 → 9) | 3 | 4000 | 25000 |
+| Futterautomat | **Bauen** | 56 Sterne | hungrige Tiere fressen von allein, bis zu 30 Portionen | 1 | 1500 | 1500 |
 | Mühle | Karte der Mühle, **Bauen** | mit der Mühle | mahlt eins mehr auf einmal (1 → 5) und hält eins mehr in der Warteschlange | 4 | 5000 | 40000 |
 | Holzofen | Karte der Mühle, **Bauen** | mit der Mühle | baut den Ofen neben der Mühle: Die gebackenen Rezepte lassen sich machen | 1 | 3000 | 3000 |
 | Teich | Menü des Teichs, **Bauen** | mit dem Teich | jeder Schritt lässt den Köder ein paar Minuten früher zurückkommen (30 → 5 Min.) und die Dose ein paar mehr fassen (5 → 30); der 2., 5. und 8. Schritt bringen eine Angel mehr (bis 4) | 9 | 5000 | 142500 |

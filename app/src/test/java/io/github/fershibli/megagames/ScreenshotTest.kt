@@ -528,6 +528,26 @@ class ScreenshotTest {
         rule.waitForIdle()
         save(name)
     }
+    /** The automatic feeder in the paddock's back corner, heaped with food, with its pin. */
+    @Test fun farmFeederPt() = feederShot("game_farm_feeder_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), card = false)
+    @Test fun farmFeederDarkPt() = feederShot("game_farm_feeder_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), card = false)
+    /** Its window: how full it is, and the foods of the hen, the cow and the sheep with Take 1, Put 1 and Put all. */
+    @Test fun farmFeederCardPt() = feederShot("game_farm_feeder_card_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), card = true)
+    @Test fun farmFeederCardDarkPt() = feederShot("game_farm_feeder_card_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), card = true)
+    @Test fun farmFeederCard() = feederShot("game_farm_feeder_card", Settings(), card = true)
+    private fun feederShot(name: String, settings: Settings, card: Boolean) {
+        seedFarm(
+            stars = 130, coins = 2_400, upgrades = io.github.fershibli.megagames.games.farm.FarmUpgrades(feeder = 1),
+            barn = mapOf("lettuce" to 6, "corn" to 4, "carrot" to 3, "chickenfeed" to 2, "egg" to 3, "milk" to 1),
+            feeder = mapOf("lettuce" to 5, "corn" to 3, "cowfeed" to 2),
+        )
+        gameShot(name, GameId.FARM, settings = settings)
+        if (card) {
+            rule.onNodeWithTag("farm-feeder").performClick()
+            rule.waitForIdle()
+            save(name)
+        }
+    }
     @Test fun farmOrders() {
         seedFarm()
         gameShot("game_farm_orders", GameId.FARM, tab = "orders")
@@ -801,6 +821,8 @@ class ScreenshotTest {
         discovered: List<String> = emptyList(),
         /** The animals, in the order they were bought, in place of the usual ones. */
         animals: List<String>? = null,
+        /** What is in the automatic feeder, by item key. */
+        feeder: Map<String, Int> = emptyMap(),
     ) {
         val now = System.currentTimeMillis()
         val m = 60_000L
@@ -836,7 +858,7 @@ class ScreenshotTest {
         val world = io.github.fershibli.megagames.games.farm.FarmRules.fillOrders(
             io.github.fershibli.megagames.games.farm.FarmWorld(
                 coins = coins, stars = stars, plots = if (full) first + more else first, pens = fond, barn = barn, orderSerial = 11, mill = mill, lake = lake, version = version,
-                upgrades = if (millLevel > 0) upgrades.copy(mill = millLevel) else upgrades, discovered = discovered,
+                upgrades = if (millLevel > 0) upgrades.copy(mill = millLevel) else upgrades, discovered = discovered, feeder = feeder,
             ),
         )
         WorldStore(RuntimeEnvironment.getApplication()).run {
