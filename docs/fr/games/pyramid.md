@@ -14,7 +14,7 @@ Une réussite d’additions. 28 cartes forment une pyramide de sept rangées ; l
 
 ## Niveaux
 
-Chaque donne peut être vidée si l’on peut parcourir le talon autant de fois qu’on veut (l’application le vérifie avant que vous jouiez).
+Chaque donne peut être vidée avec les tours de talon que votre niveau permet. Avant de distribuer, l’application joue chaque jeu plusieurs fois toute seule avec ces tours et garde celui qui convient : en Facile la plupart des façons de jouer la vident, en Moyen une bonne part, et en Difficile c’est possible, mais un seul tour laisse peu de marge.
 
 - **Facile** : parcourez le talon autant de fois que vous voulez.
 - **Moyen** : trois tours de talon.

@@ -1,8 +1,8 @@
 package io.github.fershibli.megagames.games.pyramid
 
+import io.github.fershibli.megagames.core.DealMaker
 import io.github.fershibli.megagames.core.Difficulty
 import io.github.fershibli.megagames.games.cards.Card
-import io.github.fershibli.megagames.games.cards.Decks
 import kotlinx.serialization.Serializable
 import kotlin.random.Random
 
@@ -19,7 +19,7 @@ sealed interface PyPick {
  * - Easy: go through the stock as many times as you like.
  * - Medium: three times through the stock.
  * - Hard: only once.
- * Every deal can be cleared when the stock may be gone through without limit.
+ * Deals are picked by how winnable they are with those passes ([PyramidDeals]).
  */
 @Serializable
 data class PyramidState(
@@ -54,22 +54,18 @@ object Pyramid {
         if (r == ROWS - 1) null else intArrayOf(index(r + 1, col(i)), index(r + 1, col(i) + 1))
     }
 
-    fun deal(difficulty: Difficulty, random: Random): PyramidState {
-        val passes = when (difficulty) {
-            Difficulty.EASY -> -1
-            Difficulty.MEDIUM -> 2
-            Difficulty.HARD, Difficulty.VERY_HARD -> 0
-        }
-        // Every deal must be possible to clear (with unlimited passes); almost all are tried once or twice.
-        var best: PyramidState? = null
-        repeat(200) {
-            val deck = Decks.standard(random)
-            val s = PyramidState(deck.take(SIZE), deck.drop(SIZE), emptyList(), passes)
-            if (best == null) best = s
-            if (PyramidSolver.solve(s) is PyramidSolver.Result.Solved) return s
-        }
-        return best!!
+    /** Turns of the waste back into the stock each level allows: Easy unlimited, Medium three passes, Hard one. */
+    fun passesFor(difficulty: Difficulty): Int = when (difficulty) {
+        Difficulty.EASY -> -1
+        Difficulty.MEDIUM -> 2
+        Difficulty.HARD, Difficulty.VERY_HARD -> 0
     }
+
+    /** A deal for [difficulty], picked by how winnable it is with that level's passes ([PyramidDeals]). */
+    fun deal(difficulty: Difficulty, random: Random): PyramidState = DealMaker.make(PyramidDeals(difficulty), difficulty, random, maxTries = PyramidDeals.MAX_TRIES).deal
+
+    /** Deals [deck] (a shuffled 52-card deck): the first 28 cards make the pyramid, the rest the stock. */
+    fun dealFrom(deck: List<Card>, passesLeft: Int): PyramidState = PyramidState(deck.take(SIZE), deck.drop(SIZE), emptyList(), passesLeft)
 
     fun isExposed(s: PyramidState, index: Int): Boolean =
         s.pyramid[index] != null && coveredBy[index]?.let { (a, b) -> s.pyramid[a] == null && s.pyramid[b] == null } != false
