@@ -293,7 +293,7 @@ class FarmFeederTest {
     // In the scene.
 
     @Test
-    fun theTroughStandsInsideThePaddockAndClearOfEveryAnimalAndBed() {
+    fun theTroughStandsInsideThePaddockAndClearOfEveryAnimalAndOfTheBedsBehindIt() {
         for ((width, height) in listOf(720f to 1280f, 1080f to 2000f, 1600f to 2400f)) for (pens in 1..9) {
             val grid = FarmMap.board(width, height, 18, pens).grid
             val px = farmPixel(grid)
@@ -309,7 +309,10 @@ class FarmFeederTest {
                 val f = grid.center(cell.first, cell.second)
                 assertFalse("over the animal at $cell", box.overlaps(Rect(f.x - px * 8, f.y - px * 34, f.x + px * 8, f.y + px * 3)))
             }
-            for (cell in FarmMap.plots) {
+            // A bed in front of it may hide its legs behind a tall ripe crop, as the scene draws front over back;
+            // but the trough never stands over a bed behind it.
+            val (fc, fr) = FarmMap.FEEDER_CELL
+            for (cell in FarmMap.plots.filter { it.first + it.second <= fc + fr }) {
                 val f = grid.center(cell.first, cell.second)
                 assertFalse("over the bed at $cell", box.overlaps(Rect(f.x - px * 6, f.y - px * 20, f.x + px * 10, f.y + px * 5)))
             }
