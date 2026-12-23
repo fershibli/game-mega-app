@@ -117,50 +117,34 @@ object FarmMap {
     }
 
     /**
-     * Where the mill stands: in the meadow at the back left, to the left of the lake and the house,
-     * clear of the paddock below it (and of the bubbles over its animals), so nothing covers it and
-     * the farm does not grow. Its spot lies off the map, which is why it is a fraction; its area
-     * ([MILL]) is the 2 × 2 block of meadow under it.
-     */
-    const val MILL_COL = -5.3f
-    const val MILL_ROW = 1f
-
-    /**
      * Where the lake lies: behind the house and the mill, on the diagonal between the two, in the
      * meadow at the back (above the roof of the biggest house and to the right of the mill). Like
      * the mill, it is off the map, so the farm does not grow. This is the middle of the first lake
      * (the oval); its area ([LAKE]) is the 4 × 3 block of meadow under the biggest lake.
      */
     const val LAKE_COL = -5.3f
-    const val LAKE_ROW = -3.4f
+    const val LAKE_ROW = -5.4f
 
     /**
-     * Where the house and the barn stand, in map cells (fractions: they sit between cells), off the
-     * map on the meadow at the back, along the lane. They are buttons: the house leads to the awards
-     * and the barn to the barn. Each takes up a 2 × 2 block ([HOUSE], [BARN]).
-     */
-    const val HOUSE_COL = 1.2f
-    const val HOUSE_ROW = -0.3f
-    const val BARN_COL = 4.6f
-    const val BARN_ROW = -0.6f
-
-    /**
-     * The tile of the pickup truck: on the same strip behind the lane, between
-     * the house and the barn, on one gravel tile ([driveway]). It opens the orders.
+     * The tile of the pickup truck: on the yard in front of the house and the barn, between them,
+     * on one gravel tile ([driveway]). It opens the orders.
      */
     const val TRUCK_COL = 3f
     const val TRUCK_ROW = 0f
 
     /*
      * The things standing on the farm (backlog item 31), each with the block of tiles it takes up.
-     * The pictures keep the spots they have had since #135 (the old cell plus half a tile, the
-     * middle of that cell), and each spot lies inside its area; a new thing stands on the middle
-     * of its area. FarmMap.clashes checks that no two of them share a tile and none covers a bed,
-     * an animal, the paddock or the lane.
+     * The house, the barn, the mill and the oven are isometric pictures (issue #111) that stand on
+     * the middle of their blocks (see [FarmThing.isoFoot]); the truck keeps the spot it has had
+     * since #135, and the lake the middle of its first oval. FarmMap.clashes checks that no two of
+     * them share a tile and none covers a bed, an animal, the paddock or the lane.
      */
 
-    /** The house: 2 × 2 tiles at the back left of the lane, in front of the tree at its left. */
-    val HOUSE = FarmThing("house", FarmArea(1, -1, 2, 2), HOUSE_COL + 0.5f, HOUSE_ROW + 0.5f)
+    /**
+     * The house: 3 × 3 tiles behind the lane, at its left end, with a row of yard between it and
+     * the lane. It is a button: it leads to the awards.
+     */
+    val HOUSE = FarmThing("house", FarmArea(0, -3, 3, 3))
 
     /**
      * The truck: one tile, a little toward the barn on it so the ripe crop of the bed in front
@@ -168,19 +152,25 @@ object FarmMap {
      */
     val TRUCK = FarmThing("truck", FarmArea(TRUCK_COL.toInt(), TRUCK_ROW.toInt()), TRUCK_COL + 0.6f, TRUCK_ROW + 0.4f)
 
-    /** The barn: 2 × 2 tiles at the back right of the lane. */
-    val BARN = FarmThing("barn", FarmArea(4, -1, 2, 2), BARN_COL + 0.5f, BARN_ROW + 0.5f)
+    /**
+     * The barn: 3 × 3 tiles behind the lane, past the truck and a tile of yard, so it never hides
+     * the truck. It leads to the barn.
+     */
+    val BARN = FarmThing("barn", FarmArea(5, -3, 3, 3))
 
-    /** The mill: 2 × 2 tiles of meadow at the back left. */
-    val MILL = FarmThing("mill", FarmArea(-6, 0, 2, 2), MILL_COL + 0.5f, MILL_ROW + 0.5f)
+    /**
+     * The mill: 3 × 3 tiles of meadow at the back left, to the left of the oven, clear of the
+     * paddock below it (and of the bubbles over its animals).
+     */
+    val MILL = FarmThing("mill", FarmArea(-7, -1, 3, 3))
 
     /** The lake: 4 × 3 tiles of meadow behind the house and the mill; its spot is the middle of the first oval. */
-    val LAKE = FarmThing("lake", FarmArea(-7, -5, 4, 3), LAKE_COL, LAKE_ROW)
+    val LAKE = FarmThing("lake", FarmArea(-7, -7, 4, 3), LAKE_COL, LAKE_ROW)
 
     /**
      * The wood-fired oven (backlog item 32): one tile of meadow next to the mill, on its right,
-     * in front of the lake and clear of the tree at the left of the house. It stands on the middle
-     * of its tile, like every new thing.
+     * in front of the lake and clear of the tree at the left of the house. Its isometric picture
+     * stands on its tile (see [FarmThing.isoFoot]).
      */
     val OVEN = FarmThing("oven", FarmArea(-3, 0))
 
@@ -190,8 +180,8 @@ object FarmMap {
     /** The gravel tile under the truck. */
     val driveway: List<Pair<Int, Int>> get() = TRUCK.area.tiles
 
-    /** Foot of the mill (the middle of its base) on the screen. */
-    fun millFoot(grid: IsoGrid): Offset = MILL.spot(grid)
+    /** Foot of the mill (the bottom middle of its picture) on the screen. */
+    fun millFoot(grid: IsoGrid): Offset = MILL.isoFoot(grid)
 
     /** The mill's picture at level [tier] on the screen, as a rectangle: where a tap counts as a tap on the mill. */
     fun millBounds(grid: IsoGrid, tier: Int = 0): Rect {
@@ -220,14 +210,14 @@ object FarmMap {
         return Rect(left, top, left + art.width * px, top + art.height * px)
     }
 
-    /** Foot of the oven (the middle of its base) on the screen. */
-    fun ovenFoot(grid: IsoGrid): Offset = OVEN.spot(grid)
+    /** Foot of the oven (the bottom middle of its picture) on the screen. */
+    fun ovenFoot(grid: IsoGrid): Offset = OVEN.isoFoot(grid)
 
     /** The oven's picture on the screen: where a tap counts as a tap on it (it opens the mill's card). */
     fun ovenBounds(grid: IsoGrid): Rect = pictureBounds(FarmBuildingArt.oven, ovenFoot(grid), farmPixel(grid))
 
-    fun houseFoot(grid: IsoGrid): Offset = HOUSE.spot(grid)
-    fun barnFoot(grid: IsoGrid): Offset = BARN.spot(grid)
+    fun houseFoot(grid: IsoGrid): Offset = HOUSE.isoFoot(grid)
+    fun barnFoot(grid: IsoGrid): Offset = BARN.isoFoot(grid)
 
     /** Foot of the truck on the screen (see [TRUCK]). */
     fun truckFoot(grid: IsoGrid): Offset = TRUCK.spot(grid)
@@ -276,7 +266,7 @@ object FarmMap {
      * Where the trees stand (the feet of their trunks, in map cells): one at the left of the house,
      * and a few behind the lane past the barn, all clear of the beds, the animals and the buildings.
      */
-    val trees: List<Pair<Float, Float>> = listOf(-0.5f to 0.5f, 7f to -2f, 9f to -2f, 12f to 0f)
+    val trees: List<Pair<Float, Float>> = listOf(-0.5f to 0.5f, 10f to -2f, 12f to -2f, 12f to 0f)
 
     /** Where the bushes stand: on the strip of grass between the lane and the field. */
     val bushes: List<Pair<Float, Float>> = listOf(3f to 2f, 5f to 2f)
@@ -817,39 +807,11 @@ object FarmSprites {
         ),
     )
 
-    val house = pixelArt(
-        "$OUTLINE r=C0503A R=8E3A2A w=FFF3D6 W=E6D3AE d=7A5230 g=A8D8F5 c=8D8D8D",
-        "...........cc.........",
-        "......oooooccoo.......",
-        ".....orrrrrrrrro......",
-        "....orrRrrrrRrrro.....",
-        "...orrrrrrRrrrrrro....",
-        "..orRrrrrrrrrrRrrro...",
-        ".oooooooooooooooooo...",
-        "..owwwwwwwwwwwwwwo....",
-        "..owggowwwwwowggwo....",
-        "..owggowwddwowggwo....",
-        "..owwwwwwddwwwwwwo....",
-        "..oWWWWWWddWWWWWWo....",
-        "..oooooooooooooooo....",
-    )
+    /** The house at its first level, in isometric pixel art (see [FarmBuildingPixels]). */
+    val house: PixelArt get() = FarmBuildingArt.houses[0]
 
-    val barn = pixelArt(
-        "$OUTLINE r=B3402F R=8A2E21 w=FFFFFF d=6E3A26",
-        ".........ooooo..........",
-        ".......oorrrrroo........",
-        ".....oorrrrrrrrroo......",
-        "...oorrrrrrrrrrrrroo....",
-        "..orrrrroooooooorrrro...",
-        ".orrrrrowwwwwwwworrrro..",
-        "oooorrrowdwwwwdworrooo..",
-        "...orrrowwdwwdwworrro...",
-        "...orRrowwwddwwworRro...",
-        "...orrrowwdwwdwworrro...",
-        "...orRrowdwwwwdworRro...",
-        "...orrrowwwwwwwworrro...",
-        "...oooooooooooooooooo...",
-    )
+    /** The barn at its first level. */
+    val barn: PixelArt get() = FarmBuildingArt.barns[0]
 
     /**
      * The truck at its first level: an old farm cart, small enough for one tile between the house and
@@ -858,124 +820,11 @@ object FarmSprites {
     val truck: PixelArt get() = FarmBuildingArt.trucks[0]
 
     /**
-     * The mill: a round tower with a red cap and four sails, drawn in [MILL_FRAMES] turns of a
+     * The mill at its first level: a stone tower with a cap and four sails, drawn in [MILL_FRAMES] turns of a
      * quarter of a circle (the sails look the same every quarter turn). The first frame is the
      * mill at rest; the others follow it while the mill works.
      */
-    val mill: List<PixelArt> = listOf(
-        pixelArt(
-            "$OUTLINE w=EAD9B5 s=C9B58A b=B79C6A r=5B7FA6 R=466385 g=A8D8F5 d=6E3A26 t=7A5230 c=E8CF8A k=3B2A20",
-            "...........tccc........",
-            "...........tccc........",
-            "...........tccc........",
-            "...........tccc........",
-            "...........tcc.........",
-            "...cccc...otcc.........",
-            "...ccccccortro.........",
-            "...ccccccrrtrRo........",
-            "...ttttttttktttttttt...",
-            "......orrrrtrRcccccc...",
-            ".......owwwtwwcccccc...",
-            ".......owcctwwsocccc...",
-            ".......obcctbbso.......",
-            ".......occctwwso.......",
-            "......owccctgwwso......",
-            "......owccctgwwso......",
-            "......owccctwwwso......",
-            "......owwwwwwwwso......",
-            "......obbbbbbbbso......",
-            "......owwwwwwwwso......",
-            "......owwwdddwwso......",
-            ".....owwwwdddwwwso.....",
-            ".....owwwwdddwwwso.....",
-            ".....owwwwdddwwwso.....",
-            ".....ooooooooooooo.....",
-        ),
-        pixelArt(
-            "$OUTLINE w=EAD9B5 s=C9B58A b=B79C6A r=5B7FA6 R=466385 g=A8D8F5 d=6E3A26 t=7A5230 c=E8CF8A k=3B2A20",
-            ".......................",
-            "........tccc...........",
-            "........ttccc..........",
-            ".........tccc..........",
-            ".........tcc...........",
-            "..........tcc....tt....",
-            ".........otrro.tttc....",
-            ".....cc.crrtrttcccc....",
-            "....cccccrtktRccccc....",
-            "....ccccttrtrRcRcc.....",
-            "....ctttwwwwtwso.......",
-            "....tt.owwcctwso.......",
-            ".......obbbcctso.......",
-            ".......owwccctso.......",
-            "......owwwcccttso......",
-            "......owwwgccctso......",
-            "......owwwwwwwwso......",
-            "......owwwwwwwwso......",
-            "......obbbbbbbbso......",
-            "......owwwwwwwwso......",
-            "......owwwdddwwso......",
-            ".....owwwwdddwwwso.....",
-            ".....owwwwdddwwwso.....",
-            ".....owwwwdddwwwso.....",
-            ".....ooooooooooooo.....",
-        ),
-        pixelArt(
-            "$OUTLINE w=EAD9B5 s=C9B58A b=B79C6A r=5B7FA6 R=466385 g=A8D8F5 d=6E3A26 t=7A5230 c=E8CF8A k=3B2A20",
-            ".......................",
-            ".......................",
-            ".....tccc........t.....",
-            "......tccc......tc.....",
-            ".......tccc....tcc.....",
-            "........tccoo.tccc.....",
-            ".........tccrtccc......",
-            "........ortrtccc.......",
-            ".......orcrkrcRo.......",
-            "......occctrtRRRo......",
-            "......ccctwcctso.......",
-            ".....ccctwwwccto.......",
-            ".....cctbbbbccct.......",
-            ".....ctowwwwwccct......",
-            ".....towwwgggwccct.....",
-            "......owwwgggwwso......",
-            "......owwwwwwwwso......",
-            "......owwwwwwwwso......",
-            "......obbbbbbbbso......",
-            "......owwwwwwwwso......",
-            "......owwwdddwwso......",
-            ".....owwwwdddwwwso.....",
-            ".....owwwwdddwwwso.....",
-            ".....owwwwdddwwwso.....",
-            ".....ooooooooooooo.....",
-        ),
-        pixelArt(
-            "$OUTLINE w=EAD9B5 s=C9B58A b=B79C6A r=5B7FA6 R=466385 g=A8D8F5 d=6E3A26 t=7A5230 c=E8CF8A k=3B2A20",
-            ".......................",
-            "..............tccc.....",
-            "....cc.......ttccc.....",
-            "....ccc......tccc......",
-            "....cccc.....tcc.......",
-            "....ttccc.ootcc........",
-            ".....tttcorrto.........",
-            "........ttrtrRo........",
-            ".......orrtktRRo.......",
-            "......orrrrtrttRo......",
-            ".......owwtwwwcttt.....",
-            ".......occtwwwccctt....",
-            ".......cctbbbbscccc....",
-            "......ccctwwwwsoccc....",
-            ".....cccttgggwwsocc....",
-            ".....ccctwgggwwso......",
-            "......owwwwwwwwso......",
-            "......owwwwwwwwso......",
-            "......obbbbbbbbso......",
-            "......owwwwwwwwso......",
-            "......owwwdddwwso......",
-            ".....owwwwdddwwwso.....",
-            ".....owwwwdddwwwso.....",
-            ".....owwwwdddwwwso.....",
-            ".....ooooooooooooo.....",
-        ),
-    )
+    val mill: List<PixelArt> get() = FarmBuildingArt.mills[0]
 
     val tree = pixelArt(
         "$OUTLINE g=4E9A3E l=6BBF4A d=2E6B2A t=7A5230",
@@ -1532,7 +1381,7 @@ private fun DrawScope.drawMill(scene: FarmScene, p: Palette, grid: IsoGrid, px: 
     val foot = FarmMap.millFoot(grid)
     val frames = FarmBuildingArt.mills[tier]
     val art = frames[scene.sail.mod(frames.size)].sharp(p)
-    stand(art, foot + Offset(0f, px), px)
+    stand(art, foot, px)
     val job = FarmRules.millCurrent(w, scene.now)
     if (job != null) {
         // A small bar shows how far the job being ground has come, like the one on the beds.

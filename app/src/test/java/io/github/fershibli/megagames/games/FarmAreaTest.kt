@@ -104,7 +104,7 @@ class FarmAreaTest {
         for ((c, r) in FarmMap.plots + FarmMap.pens) assertTrue("$c,$r", FarmMap.isReserved(c, r))
         for (c in 0 until FarmMap.COLUMNS) assertTrue("lane $c", FarmMap.isReserved(c, 1))
         assertTrue(FarmMap.isReserved(0, FarmMap.PADDOCK_TOP))
-        // The meadow off the map is free, and so is the strip behind the lane where the buildings stand.
+        // The meadow off the map is free, and so is the yard between the lane and the buildings.
         assertFalse(FarmMap.isReserved(-8, 1))
         assertFalse(FarmMap.isReserved(6, 0))
         // Each kind of problem is found.
@@ -125,30 +125,46 @@ class FarmAreaTest {
     }
 
     @Test
-    fun theBuildingsTheMillAndTheLakeKeepTheSpotsTheyHadAndTheirPicturesFitTheirAreas() {
-        // The spots are the ones from #135 and item 29: the old cell plus half a tile (the truck a little toward the barn).
-        val before = mapOf(
-            FarmMap.HOUSE to (FarmMap.HOUSE_COL + 0.5f to FarmMap.HOUSE_ROW + 0.5f),
-            FarmMap.BARN to (FarmMap.BARN_COL + 0.5f to FarmMap.BARN_ROW + 0.5f),
+    fun theBuildingsTheMillAndTheLakeStandOnTheirAreasAndTheirPicturesFitThem() {
+        // Issue #111: the house, the barn, the mill and the oven are isometric pictures standing on the middle of their
+        // areas; the truck keeps its spot from #135 (its old cell plus a little toward the barn) and the lake the middle
+        // of its first oval.
+        val spots = mapOf(
+            FarmMap.HOUSE to (1.5f to -1.5f),
+            FarmMap.BARN to (6.5f to -1.5f),
             FarmMap.TRUCK to (FarmMap.TRUCK_COL + 0.6f to FarmMap.TRUCK_ROW + 0.4f),
-            FarmMap.MILL to (FarmMap.MILL_COL + 0.5f to FarmMap.MILL_ROW + 0.5f),
+            FarmMap.MILL to (-5.5f to -0.5f),
             FarmMap.LAKE to (FarmMap.LAKE_COL to FarmMap.LAKE_ROW),
-            // The oven is new (backlog item 32): it stands on the middle of its tile.
             FarmMap.OVEN to (-2.5f to 0.5f),
         )
-        assertEquals(FarmMap.things.toSet(), before.keys)
-        for ((thing, spot) in before) {
+        assertEquals(FarmMap.things.toSet(), spots.keys)
+        for ((thing, spot) in spots) {
             assertEquals(thing.name, grid.toScreen(spot.first, spot.second), thing.spot(grid))
             assertTrue(thing.name, thing.area.contains(thing.spotCol, thing.spotRow))
         }
-        assertEquals(grid.toScreen(1.7f, 0.2f).x, FarmMap.houseFoot(grid).x, 0.001f)
-        // The areas: the house, the barn and the mill 2 × 2, the truck one tile, the lake 4 × 3.
-        assertEquals(FarmArea(1, -1, 2, 2), FarmMap.HOUSE.area)
-        assertEquals(FarmArea(4, -1, 2, 2), FarmMap.BARN.area)
+        // An isometric picture stands below the middle of its area by a quarter of the diamond's width: with squares a
+        // 14th of a tile wide (as on this grid), its bottom is the diamond's front corner.
+        for (thing in listOf(FarmMap.HOUSE, FarmMap.BARN, FarmMap.MILL, FarmMap.OVEN)) {
+            val front = grid.toScreen((thing.area.col + thing.area.cols).toFloat(), (thing.area.row + thing.area.rows).toFloat())
+            assertEquals(thing.name, front.x, thing.isoFoot(grid).x, 0.001f)
+            assertEquals(thing.name, front.y, thing.isoFoot(grid).y, 0.001f)
+        }
+        assertEquals(FarmMap.HOUSE.isoFoot(grid), FarmMap.houseFoot(grid))
+        assertEquals(FarmMap.BARN.isoFoot(grid), FarmMap.barnFoot(grid))
+        assertEquals(FarmMap.MILL.isoFoot(grid), FarmMap.millFoot(grid))
+        assertEquals(FarmMap.OVEN.isoFoot(grid), FarmMap.ovenFoot(grid))
+        // The areas: the house, the barn and the mill 3 × 3, the truck and the oven one tile, the lake 4 × 3.
+        assertEquals(FarmArea(0, -3, 3, 3), FarmMap.HOUSE.area)
+        assertEquals(FarmArea(5, -3, 3, 3), FarmMap.BARN.area)
         assertEquals(FarmArea(3, 0), FarmMap.TRUCK.area)
-        assertEquals(FarmArea(-6, 0, 2, 2), FarmMap.MILL.area)
-        assertEquals(FarmArea(-7, -5, 4, 3), FarmMap.LAKE.area)
+        assertEquals(FarmArea(-7, -2, 3, 3), FarmMap.MILL.area)
+        assertEquals(FarmArea(-8, -9, 4, 3), FarmMap.LAKE.area)
         assertEquals(FarmArea(-3, 0), FarmMap.OVEN.area)
+        // The isometric pictures are exactly as wide as the diamonds of their areas, at every level.
+        for ((thing, list) in mapOf(
+            FarmMap.HOUSE to FarmBuildingArt.houses, FarmMap.BARN to FarmBuildingArt.barns,
+            FarmMap.MILL to FarmBuildingArt.mills.flatten(), FarmMap.OVEN to FarmBuildingArt.ovenBaking + FarmBuildingArt.oven,
+        )) for (art in list) assertEquals(thing.name, thing.area.widthSquares, art.width)
         // Every picture, at every level, is no wider than the diamond of its area.
         val widths = mapOf(
             FarmMap.HOUSE to FarmBuildingArt.houses.map { it.width },

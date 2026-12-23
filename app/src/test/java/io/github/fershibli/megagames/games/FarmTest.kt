@@ -852,14 +852,13 @@ class FarmTest {
         // picture over ripe crops, bubbles, trees, bushes, the mill and the lake is checked square by square in FarmLookTest.
         assertEquals(1, FarmMap.TRUCK.area.tiles.size)
         assertTrue(FarmMap.isFree(FarmMap.TRUCK.area, FarmMap.things - FarmMap.TRUCK))
-        // The row along the lane is the same as before the farm grew (backlog item 29): the house, the truck on its one
-        // tile and the barn keep their places and their spacing.
-        assertEquals(1.2f, FarmMap.HOUSE_COL, 0f)
-        assertEquals(-0.3f, FarmMap.HOUSE_ROW, 0f)
+        // The row along the lane (issue #111): the house and the barn on 3 × 3 blocks behind the yard, the truck on its
+        // one tile of the yard between them, with a tile of yard between the truck and the barn so the barn never hides it.
         assertEquals(3f, FarmMap.TRUCK_COL, 0f)
         assertEquals(0f, FarmMap.TRUCK_ROW, 0f)
-        assertEquals(4.6f, FarmMap.BARN_COL, 0f)
-        assertEquals(-0.6f, FarmMap.BARN_ROW, 0f)
+        assertEquals(FarmMap.TRUCK.area.col, FarmMap.HOUSE.area.col + FarmMap.HOUSE.area.cols)
+        assertEquals(FarmMap.TRUCK.area.col + 2, FarmMap.BARN.area.col)
+        assertEquals(FarmMap.TRUCK.area.row, FarmMap.HOUSE.area.row + FarmMap.HOUSE.area.rows)
         // The truck is drawn for one tile, and the touch target grows a small picture to the minimum.
         assertTrue(FarmSprites.truck.width <= 14)
         val small = Rect(0f, 0f, 30f, 20f)
