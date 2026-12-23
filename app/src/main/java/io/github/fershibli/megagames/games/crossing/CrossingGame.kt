@@ -237,7 +237,8 @@ private fun CrossingScreen(state: MutableState<CrossingState>, host: GameHost, s
     ) {
         val description = stringResource(R.string.crossing_board, s.crossing + 1)
         Box(Modifier.fillMaxSize().padding(6.dp), contentAlignment = Alignment.Center) {
-            Box(contentAlignment = Alignment.BottomCenter) {
+            // The waiting message sits on the half of the crossing away from the animal, so it stays in sight.
+            Box(contentAlignment = if (run.row < Crossing.ROWS / 2) Alignment.TopCenter else Alignment.BottomCenter) {
                 Canvas(
                     Modifier
                         .fillMaxSize()
@@ -284,7 +285,7 @@ private fun CrossingScreen(state: MutableState<CrossingState>, host: GameHost, s
                 if (!running && !s.over && guide == null) {
                     val first = run.hops == 0 && run.tick == 0
                     Column(
-                        Modifier.padding(bottom = 24.dp).background(p.surface.copy(alpha = 0.92f), RoundedCornerShape(18.dp)).padding(16.dp),
+                        Modifier.padding(vertical = 24.dp).background(p.surface.copy(alpha = 0.92f), RoundedCornerShape(18.dp)).padding(16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {

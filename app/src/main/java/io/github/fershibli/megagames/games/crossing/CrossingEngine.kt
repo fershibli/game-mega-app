@@ -168,7 +168,7 @@ object Crossing {
     )
 
     private fun plan(d: Difficulty) = when (d) {
-        Difficulty.EASY -> Plan(3, 5, 2, 8, 5, 2, 4 * STEPS..7 * STEPS, 3..4, 2 * STEPS..3 * STEPS, margin = 3, grip = 3)
+        Difficulty.EASY -> Plan(4, 6, 2, 8, 5, 2, 4 * STEPS..7 * STEPS, 3..4, 2 * STEPS..3 * STEPS, margin = 3, grip = 3)
         Difficulty.MEDIUM -> Plan(4, 6, 3, 6, 4, 2, 3 * STEPS..6 * STEPS, 2..4, 2 * STEPS..4 * STEPS, margin = 2, grip = 2)
         Difficulty.HARD, Difficulty.VERY_HARD -> Plan(5, 6, 3, 5, 3, 3, 5 * STEPS / 2..5 * STEPS, 2..3, 2 * STEPS..4 * STEPS, margin = 2, grip = 1)
     }

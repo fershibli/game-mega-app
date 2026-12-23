@@ -1641,7 +1641,7 @@ class ScreenshotTest {
     // Crossing roads: the lesson's crossing (a road, two rivers, two more roads), at a moment of play.
     @Test fun crossing() = crossingShot("game_crossing", Settings(), "bunny", 5, listOf("up"), 700)
     @Test fun crossingPt() = crossingShot("game_crossing_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), "chick", 2, listOf("up"), 900)
-    @Test fun crossingDark() = crossingShot("game_crossing_dark", Settings(darkMode = true), "turtle", 2, listOf("up", "up"), 600)
+    @Test fun crossingDark() = crossingShot("game_crossing_dark", Settings(darkMode = true), "turtle", 2, listOf("up"), 600)
     @Test fun crossingHighContrast() = crossingShot("game_crossing_high_contrast", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST), "hedgehog", 5, listOf("up"), 700)
     @Test fun crossingColorblind() = crossingShot("game_crossing_colorblind", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.COLORBLIND), "bunny", 2, listOf("up"), 700)
     @Test fun crossingBigTextPt() = crossingShot("game_crossing_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX), "chick", 5, listOf("up"), 700)
