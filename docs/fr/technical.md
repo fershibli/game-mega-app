@@ -96,7 +96,7 @@ docs/<lang>/games/<game>.md       the Learn to play pages (copied into the app a
 app/src/test/                     unit, UI-flow, translation, screenshot and benchmark tests
 ```
 
-Éléments partagés : `cards/` (jeu de cartes, dessin des cartes, places autour d’une table, aides pour les solitaires), `tricks/` (jeux de levées : Sueca, Bisca, Cœurs), `words/` (`WordKit` : dictionnaires et claviers des jeux de mots), `numbers/` (pavé numérique et logique des sommes du Kakuro et du Sudoku des sommes), `arcade/` (démarrage et pause des jeux en mouvement, et meilleur score de chaque niveau) et `eastern/` (un seul moteur pour les Échecs chinois, les Échecs coréens et le Shōgi).
+Éléments partagés : `cards/` (jeu de cartes, dessin des cartes, places autour d’une table, aides pour les solitaires), `tricks/` (jeux de levées : Sueca, Bisca, Dame de pique), `words/` (`WordKit` : dictionnaires et claviers des jeux de mots), `numbers/` (pavé numérique et logique des sommes du Kakuro et du Sudoku des sommes), `arcade/` (démarrage et pause des jeux en mouvement, et meilleur score de chaque niveau) et `eastern/` (un seul moteur pour les Échecs chinois, les Échecs coréens et le Shōgi).
 
 ## Navigation, configuration au premier lancement et réglages
 
@@ -203,7 +203,7 @@ Les autres adversaires, en bref :
 | Go | Facile joue presque au hasard mais prend les pierres en atari ; Moyen et Difficile lancent une recherche arborescente Monte-Carlo légère (UCT) dans un budget de temps. Aucun niveau ne remplit ses propres yeux. |
 | Ludo | Tous les niveaux jouent un coup gagnant ; ensuite Facile joue au hasard, Moyen de façon gloutonne, et Difficile anticipe un lancer (expectimax). |
 | Truco | Imagine de nombreuses donnes des cartes non vues, les joue jusqu’au bout avec une stratégie raisonnable et compte sa « chance de gagner » ; à partir de là, il demande truco, accepte, relance et bluffe parfois. |
-| Sueca, Bisca, Cœurs, Escova, Cacheta | Sens des cartes écrit à la main (prendre des points à peu de frais, charger la levée sûre d’un partenaire, garder atouts et as) ; en Difficile, la Sueca et la Bisca essaient aussi chaque carte contre des donnes imaginées. |
+| Sueca, Bisca, Dame de pique, Escova, Cacheta | Sens des cartes écrit à la main (prendre des points à peu de frais, charger la levée sûre d’un partenaire, garder atouts et as) ; en Difficile, la Sueca et la Bisca essaient aussi chaque carte contre des donnes imaginées. |
 | Bataille navale | Facile ne touche les navires que par hasard ; Moyen cherche au hasard puis achève un navire touché ; Difficile vise en plus là où les navires encore à flot ont le plus de place. |
 
 ### Benchmarks

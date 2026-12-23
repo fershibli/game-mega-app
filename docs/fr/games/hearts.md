@@ -1,6 +1,6 @@
-# Cœurs
+# Dame de pique
 
-Les Cœurs (*Hearts*, aussi appelé *la dame de pique*) est le jeu classique où l’on cherche à **ne pas** marquer de points : évitez les cœurs et surtout la dame de pique. Quatre joueurs, chacun pour soi : **vous contre trois joueurs de l’ordinateur**, ou quatre personnes **chacune son tour sur ce téléphone**.
+La Dame de pique (*Hearts*, aussi appelée *les Cœurs*) est le jeu classique où l’on cherche à **ne pas** marquer de points : évitez les cœurs et surtout la dame de pique. Quatre joueurs, chacun pour soi : **vous contre trois joueurs de l’ordinateur**, ou quatre personnes **chacune son tour sur ce téléphone**.
 
 ## Les cartes
 - Le jeu complet de 52 cartes, **13 chacun**. L’as est la plus forte carte.
