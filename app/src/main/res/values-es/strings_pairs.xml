@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_pairs">Gotas de color</string>
-    <string name="howto_pairs">Un par de gotas cae despacio. Muévelo con las flechas (o deslizando), gíralo o déjalo caer. Cuando 3 o más gotas del mismo color se tocan, estallan y las de arriba caen: varios estallidos seguidos forman una cadena que vale más. La partida termina cuando se llena la parte alta de la columna central.</string>
+    <string name="howto_pairs">Gira y suelta pares de gotas. Junta 3 o más del mismo color para que estallen antes de que se llene la columna del medio.</string>
     <string name="pairs_score">Puntos: %1$d · Récord: %2$d</string>
     <string name="pairs_chain">¡Cadena ×%1$d!</string>
     <string name="pairs_next">Siguiente</string>

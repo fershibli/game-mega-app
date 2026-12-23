@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_spider">Solitario Spider</string>
-    <string name="howto_spider">Forma escaleras del Rey al As del mismo palo: una escalera completa sale de la mesa. Toca una carta para moverla con las cartas que tiene encima, y tócala otra vez para probar otro sitio. Toca el mazo para repartir una nueva fila.</string>
+    <string name="howto_spider">Forma escaleras del Rey al As del mismo palo para quitarlas de la mesa. Toca el mazo para repartir más cartas.</string>
     <string name="spider_variant_one">Un palo</string>
     <string name="spider_variant_one_desc">Solo picas. La forma más fácil, buena para aprender.</string>
     <string name="spider_variant_two">Dos palos</string>

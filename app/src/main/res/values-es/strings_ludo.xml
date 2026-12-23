@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_ludo">Parchís</string>
-    <string name="howto_ludo">Tira el dado y lleva tus cuatro fichas alrededor del tablero hasta el centro. Necesitas un 6 para sacar una ficha de casa. Cae sobre una ficha rival para mandarla de vuelta a casa. Gana quien lleve primero sus cuatro fichas al centro.</string>
+    <string name="howto_ludo">Tira el dado y lleva tus cuatro fichas al centro. Saca un 6 para salir de casa y manda de vuelta las fichas rivales.</string>
     <string name="ludo_variant_classic">Clásico</string>
     <string name="ludo_variant_classic_desc">Las casillas con estrella son seguras, un 6 da otra tirada y tres 6 seguidos pierden el turno.</string>
     <string name="ludo_variant_simple">Sencillo</string>
