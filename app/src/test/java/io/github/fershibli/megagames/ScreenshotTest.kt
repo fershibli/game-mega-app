@@ -1811,4 +1811,72 @@ class ScreenshotTest {
     @Test fun waterRingsTiltLimited() = waterRingsShot("game_waterrings_tilt_limited", Settings(), placed = 2, variant = "tilt_limited", tilt = 0.9f, settle = 9_000)
     @Test fun waterRingsStartPt() = startShot("start_waterrings_pt", GameId.WATER_RINGS, GameChoices(variant = GameId.WATER_RINGS.variant("tilt_partial")), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun tutorialWaterRingsPt() = lessonShot("tutorial_waterrings_pt", GameId.WATER_RINGS, io.github.fershibli.megagames.games.waterrings.waterRingsTutorial, tryStep = 2)
+
+    // Platforms: a stage of the game (or the lesson's, with its pond and flag), the cat walking with the right arm held.
+    private fun platformsShot(
+        name: String, settings: Settings, difficulty: Difficulty = Difficulty.MEDIUM, lesson: Boolean = false, stage: Int = 4,
+        flag: Int = 0, walk: Long = 1_200, jumpAt: Long = -1, after: Long = 0,
+    ) {
+        val pf = io.github.fershibli.megagames.games.platforms.Platforms
+        val fresh = pf.newGame(difficulty, 5L).copy(lesson = lesson, stage = if (lesson) 0 else stage, cleared = if (lesson) 2 else stage, recordToBeat = 6, hearts = pf.heartsFor(difficulty) - 1)
+        // [flag] is which flag of the stage the cat stands at (-1: the start); in the lesson, any flag is its only one.
+        val checkpoint = when {
+            flag < 0 -> 0
+            lesson -> pf.LESSON_FLAG
+            else -> pf.stageOf(fresh).flags.getOrElse(flag) { 0 }
+        }
+        val state = fresh.copy(checkpoint = checkpoint)
+        val json = io.github.fershibli.megagames.core.AppJson.encodeToJsonElement(io.github.fershibli.megagames.games.platforms.PlatformsState.serializer(), state)
+        rule.mainClock.autoAdvance = false
+        rule.setContent {
+            MegaGamesTheme(settings) {
+                Column(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
+                    TopBar(stringResource(GameId.PLATFORMS.title), {})
+                    Box(Modifier.weight(1f)) { GameContent(GameId.PLATFORMS, GameHost(GameId.PLATFORMS, difficulty, json, null) {}) }
+                }
+            }
+        }
+        repeat(100) { if (rule.onAllNodesWithTag("platforms-board").fetchSemanticsNodes().isEmpty()) rule.mainClock.advanceTimeBy(100) }
+        rule.waitForIdle()
+        if (walk <= 0) {
+            rule.mainClock.advanceTimeBy(300)
+            save(name)
+            return
+        }
+        // The picture is taken while the right arm is still held, so it shows pressed into the plastic.
+        rule.onNodeWithTag("platforms-right").performTouchInput { down(center) }
+        rule.waitForIdle()
+        if (jumpAt >= 0) {
+            rule.mainClock.advanceTimeBy(jumpAt)
+            rule.waitForIdle()
+            rule.onNodeWithTag("platforms-jump").performTouchInput { down(1, center) }
+            rule.waitForIdle()
+            rule.mainClock.advanceTimeBy(walk)
+            rule.waitForIdle()
+            save(name)
+            rule.onNodeWithTag("platforms-jump").performTouchInput { up(1) }
+        } else {
+            rule.mainClock.advanceTimeBy(walk)
+            rule.waitForIdle()
+            if (after > 0) {
+                rule.onNodeWithTag("platforms-right").performTouchInput { up() }
+                rule.mainClock.advanceTimeBy(after)
+                rule.waitForIdle()
+            }
+            save(name)
+        }
+        if (after == 0L) rule.onNodeWithTag("platforms-right").performTouchInput { up() }
+    }
+    @Test fun platforms() = platformsShot("game_platforms", Settings())
+    @Test fun platformsJumpPt() = platformsShot("game_platforms_jump_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), Difficulty.EASY, lesson = true, flag = -1, walk = 480, jumpAt = 2_200)
+    @Test fun platformsPt() = platformsShot("game_platforms_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), stage = 7, flag = 1, walk = 1_800)
+    @Test fun platformsDark() = platformsShot("game_platforms_dark", Settings(darkMode = true), stage = 5)
+    @Test fun platformsHighContrast() = platformsShot("game_platforms_high_contrast", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST), Difficulty.HARD, stage = 3)
+    @Test fun platformsColorblind() = platformsShot("game_platforms_colorblind", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.COLORBLIND), stage = 6, flag = 1)
+    @Test fun platformsBigTextPt() = platformsShot("game_platforms_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX), Difficulty.EASY, stage = 2)
+    @Test fun platformsSplashPt() = platformsShot("game_platforms_splash_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), Difficulty.EASY, lesson = true, flag = -1, walk = 3_300, after = 300)
+    @Test fun platformsSnailPt() = platformsShot("game_platforms_snail_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), Difficulty.EASY, lesson = true, flag = 1, walk = 2_400, after = 400)
+    @Test fun platformsReadyPt() = platformsShot("game_platforms_ready_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), Difficulty.EASY, stage = 0, flag = -1, walk = 0)
+    @Test fun platformsStartPt() = startShot("start_platforms_pt", GameId.PLATFORMS, GameChoices(), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun tutorialPlatformsPt() = lessonShot("tutorial_platforms_pt", GameId.PLATFORMS, io.github.fershibli.megagames.games.platforms.platformsTutorial, tryStep = 4)
 }

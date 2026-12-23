@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_platforms">Plattformen</string>
+    <string name="howto_platforms">Führe dein Kätzchen von links nach rechts durch kurze Etappen, bis zum Häuschen am Ende jeder Etappe. Halte einen Pfeil des Kreuzes gedrückt, um zu laufen, und drücke Springen (oder den Pfeil nach oben, oder tippe auf die Szene), um über Teiche, Stufen hinauf und über langsame Schnecken zu springen. Ein Teich oder eine Schnecke erschreckt das Kätzchen: Es verliert ein Herz und kehrt zur letzten erreichten Fahne zurück, nie zum Anfang. Jedes Häuschen zählt eine Etappe, gibt ein Herz zurück und öffnet eine neue, etwas längere Etappe; die Etappen gehen nie aus. Leicht ist langsam und hat 5 Herzen; Mittel hat 4 und Schwer 3, mit breiteren Teichen und mehr Schnecken. Das Spiel pausiert von selbst, wenn du es verlässt.</string>
+    <string name="platforms_score">Etappen: %1$d · Rekord: %2$d</string>
+    <string name="platforms_hearts">Herzen: %1$d von %2$d</string>
+    <string name="platforms_bump">Huch, eine Schnecke! Zurück zur Fahne.</string>
+    <string name="platforms_splash">Platsch! Zurück zur Fahne.</string>
+    <string name="platforms_flag">Eine Fahne! Dein Platz wird hier gemerkt.</string>
+    <string name="platforms_home">Das Häuschen! Weiter zur nächsten Etappe.</string>
+    <string name="platforms_over">Keine Herzen mehr. Gut gemacht!</string>
+    <string name="platforms_final">Etappen: %1$d\nRekord: %2$d</string>
+    <string name="platforms_new_best">Dein Rekord an Etappen!</string>
+    <string name="platforms_board">Etappe von der Seite, mit Boden, Teichen und Brettern. Etappe Nummer: %1$d</string>
+    <string name="platforms_left">Nach links laufen</string>
+    <string name="platforms_right">Nach rechts laufen</string>
+    <string name="platforms_up">Springen</string>
+    <string name="platforms_jump">Springen</string>
+    <string name="platforms_pause">Pause</string>
+    <string name="platforms_continue">Weiter</string>
+    <string name="platforms_start">Starten</string>
+    <string name="platforms_paused">Pause. Lass dir Zeit.</string>
+    <string name="platforms_ready">Los geht’s, wann du willst</string>
+    <string name="tutorial_platforms_goal">Führe das Kätzchen von links nach rechts, bis zum Häuschen am Ende der Etappe.</string>
+    <string name="tutorial_platforms_cat">Das ist dein Kätzchen. Es läuft, solange du einen Pfeil gedrückt hältst, und bleibt stehen, wenn du loslässt.</string>
+    <string name="tutorial_platforms_walk">Mit dem rechten Pfeil läuft es vorwärts. Hier läuft es von selbst bis zum Teich.</string>
+    <string name="tutorial_platforms_pond">Teiche überquert man mit einem Sprung. Das Wasser macht nur Platsch und einen Schreck.</string>
+    <string name="tutorial_platforms_jump">Du bist dran: Drücke Springen, um über den Teich zu springen.</string>
+    <string name="tutorial_platforms_flag">Fahnen merken sich deinen Platz: Nach einem Schreck kehrt das Kätzchen zur letzten Fahne zurück, nie zum Anfang.</string>
+    <string name="tutorial_platforms_your_walk">Lauf jetzt mit dem rechten Pfeil bis zur Fahne.</string>
+    <string name="tutorial_platforms_snail">Schnecken kriechen langsam. Spring über sie: Wer eine berührt, erschrickt.</string>
+    <string name="tutorial_platforms_hearts">Jeder Schreck kostet ein Herz. Jedes Häuschen gibt eins zurück und öffnet eine neue Etappe. Die Etappen gehen nie aus.</string>
+    <string name="tutorial_platforms_pause">Pause hält alles an, und das Spiel pausiert von selbst, wenn du es verlässt. Lass dir Zeit.</string>
+    <string name="tutorial_platforms_end">Viel Spaß beim Spaziergang!</string>
+</resources>

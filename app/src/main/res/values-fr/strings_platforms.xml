@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_platforms">Plateformes</string>
+    <string name="howto_platforms">Faites marcher votre petit chat de gauche à droite à travers de courts niveaux, jusqu’à la maisonnette au bout de chacun. Maintenez une flèche de la croix pour marcher, et appuyez sur Sauter (ou sur la flèche du haut, ou touchez la scène) pour sauter par-dessus les mares, monter les marches et passer au-dessus des escargots lents. Une mare ou un escargot fait peur au chat : il perd un cœur et revient au dernier drapeau atteint, jamais au début. Chaque maisonnette compte un niveau, rend un cœur et ouvre un nouveau niveau, un peu plus long ; les niveaux ne s’arrêtent jamais. Facile est lent et a 5 cœurs ; Moyen en a 4 et Difficile 3, avec des mares plus larges et plus d’escargots. Le jeu se met en pause tout seul quand vous partez.</string>
+    <string name="platforms_score">Niveaux : %1$d · Record : %2$d</string>
+    <string name="platforms_hearts">Cœurs : %1$d sur %2$d</string>
+    <string name="platforms_bump">Oh, un escargot ! Retour au drapeau.</string>
+    <string name="platforms_splash">Plouf ! Retour au drapeau.</string>
+    <string name="platforms_flag">Un drapeau ! Votre place est gardée ici.</string>
+    <string name="platforms_home">La maisonnette ! Au niveau suivant.</string>
+    <string name="platforms_over">Plus de cœurs. Bravo !</string>
+    <string name="platforms_final">Niveaux : %1$d\nRecord : %2$d</string>
+    <string name="platforms_new_best">Votre record de niveaux !</string>
+    <string name="platforms_board">Niveau vu de côté, avec le sol, des mares et des planches. Niveau numéro : %1$d</string>
+    <string name="platforms_left">Marcher à gauche</string>
+    <string name="platforms_right">Marcher à droite</string>
+    <string name="platforms_up">Sauter</string>
+    <string name="platforms_jump">Sauter</string>
+    <string name="platforms_pause">Pause</string>
+    <string name="platforms_continue">Reprendre</string>
+    <string name="platforms_start">Commencer</string>
+    <string name="platforms_paused">En pause. Prenez votre temps.</string>
+    <string name="platforms_ready">Commencez quand vous voulez</string>
+    <string name="tutorial_platforms_goal">Faites marcher le chat de gauche à droite, jusqu’à la maisonnette au bout du niveau.</string>
+    <string name="tutorial_platforms_cat">Voici votre chat. Il marche tant que vous maintenez une flèche et s’arrête quand vous la lâchez.</string>
+    <string name="tutorial_platforms_walk">Maintenir la flèche de droite le fait avancer. Ici, il marche tout seul jusqu’à la mare.</string>
+    <string name="tutorial_platforms_pond">Les mares se traversent d’un saut. L’eau ne fait qu’un plouf et une peur.</string>
+    <string name="tutorial_platforms_jump">À vous : appuyez sur Sauter pour sauter par-dessus la mare.</string>
+    <string name="tutorial_platforms_flag">Les drapeaux gardent votre place : après une peur, le chat revient au dernier drapeau, jamais au début.</string>
+    <string name="tutorial_platforms_your_walk">Maintenant, marchez jusqu’au drapeau avec la flèche de droite.</string>
+    <string name="tutorial_platforms_snail">Les escargots avancent lentement. Sautez par-dessus : en toucher un fait peur.</string>
+    <string name="tutorial_platforms_hearts">Chaque peur coûte un cœur. Chaque maisonnette en rend un et ouvre un nouveau niveau. Les niveaux ne s’arrêtent jamais.</string>
+    <string name="tutorial_platforms_pause">Pause arrête tout, et le jeu se met en pause tout seul quand vous partez. Prenez votre temps.</string>
+    <string name="tutorial_platforms_end">Bonne promenade !</string>
+</resources>
