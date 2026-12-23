@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Aquarium -->
+    <string name="game_aquarium">Acquario</string>
+    <string name="howto_aquarium">Prenditi cura di pesciolini tranquilli: dai loro da mangiare, pulisci il vetro e decora la vasca. Nuotano piano e nessuno muore mai.</string>
+    <string name="aquarium_fish_goldfish">Pesce rosso</string>
+    <string name="aquarium_fish_guppy">Guppy</string>
+    <string name="aquarium_fish_neon">Neon</string>
+    <string name="aquarium_fish_angel">Pesce angelo</string>
+    <string name="aquarium_fish_clown">Pesce pagliaccio</string>
+    <string name="aquarium_fish_puffer">Pesce palla</string>
+    <string name="aquarium_deco_plant">Pianta acquatica</string>
+    <string name="aquarium_deco_rocks">Rocce</string>
+    <string name="aquarium_deco_shell">Conchiglia</string>
+    <string name="aquarium_deco_coral">Corallo</string>
+    <string name="aquarium_deco_chest">Forziere</string>
+    <string name="aquarium_deco_castle">Castello</string>
+    <string name="aquarium_need_food">Cibo</string>
+    <string name="aquarium_need_clean">Pulizia</string>
+    <string name="aquarium_feed">Nutri</string>
+    <string name="aquarium_clean">Pulisci</string>
+    <string name="aquarium_decorate">Decora</string>
+    <string name="aquarium_new_fish">Nuovo pesce</string>
+    <string name="aquarium_pearls">Perle: %1$d</string>
+    <string name="aquarium_msg_calm">I pesci nuotano tranquilli.</string>
+    <string name="aquarium_msg_hungry">I pesci vorrebbero mangiare.</string>
+    <string name="aquarium_msg_dirty">Il vetro ha bisogno di una pulita.</string>
+    <string name="aquarium_msg_fed">Gnam! I pesci mordicchiano il mangime.</string>
+    <string name="aquarium_msg_fed_pearls">Gnam! Perle trovate nella sabbia: %1$d.</string>
+    <string name="aquarium_msg_cleaned">Splendente!</string>
+    <string name="aquarium_msg_cleaned_pearls">Splendente! Perle trovate: %1$d.</string>
+    <string name="aquarium_msg_hello">%1$s ti saluta!</string>
+    <string name="aquarium_msg_decorate">Tocca un oggetto per comprarlo, o per mostrare o mettere via quello che hai.</string>
+    <string name="aquarium_msg_shop">Scegli un nuovo amico per l\'acquario.</string>
+    <string name="aquarium_msg_all_fish">Ogni tipo di pesce vive già qui.</string>
+    <string name="aquarium_msg_new">Nuovo nell\'acquario: %1$s</string>
+    <string name="aquarium_msg_shown">Di nuovo nell\'acquario: %1$s</string>
+    <string name="aquarium_msg_put_away">Messo via: %1$s</string>
+    <string name="aquarium_status_shown">Nell\'acquario</string>
+    <string name="aquarium_status_hidden">Messo via</string>
+    <string name="aquarium_status_here">Vive qui</string>
+    <string name="aquarium_buy_text">Prezzo in perle: %1$d. Ne hai: %2$d.</string>
+    <string name="aquarium_buy">Compra</string>
+    <string name="aquarium_not_enough">Servono ancora alcune perle. Nutri i pesci e pulisci il vetro per trovarne.</string>
+    <string name="aquarium_scene">Un acquario. Pesci che nuotano: %1$d.</string>
+    <string name="tutorial_aquarium_tank">Questo è il tuo acquario. I pesci nuotano piano e qui nessuno muore mai.</string>
+    <string name="tutorial_aquarium_bars">Queste barre mostrano il cibo e quanto è pulito il vetro. Scendono piano, anche con l\'app chiusa.</string>
+    <string name="tutorial_aquarium_feed">I pesci hanno fame. Tocca Nutri per dare loro un pizzico di mangime.</string>
+    <string name="tutorial_aquarium_clean">Ora tocca Pulisci per togliere le macchie verdi dal vetro.</string>
+    <string name="tutorial_aquarium_pearls">Prendersi cura di pesci affamati o di un vetro sporco fa trovare perle nella sabbia.</string>
+    <string name="tutorial_aquarium_decorate">Con le perle compri decorazioni e nuovi pesci. Tocca Decora.</string>
+    <string name="tutorial_aquarium_rocks">Tocca le rocce per metterle sulla sabbia.</string>
+    <string name="tutorial_aquarium_end">È tutto! Torna quando vuoi: non c\'è fretta.</string>
+</resources>
