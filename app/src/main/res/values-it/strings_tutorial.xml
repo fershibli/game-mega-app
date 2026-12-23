@@ -84,4 +84,15 @@
     <string name="tutorial_bottles_hint_to">Ora versala nella bottiglia tratteggiata, sopra l’altro rosso.</string>
     <string name="tutorial_bottles_undo">Versato per sbaglio? Annulla mossa lo rimette a posto. Una bottiglia piena di un solo colore riceve un tappo.</string>
     <string name="tutorial_bottles_end">Ecco fatto! Separa ogni colore, un travaso alla volta. Buon divertimento!</string>
+    <string name="tutorial_crossing_goal">Aiuta il tuo animaletto ad attraversare, dal prato in basso fino al giardino in alto.</string>
+    <string name="tutorial_crossing_animal">Questo è il tuo animaletto. Lo scegli prima di ogni partita.</string>
+    <string name="tutorial_crossing_hop">Ogni tocco su una freccia lo fa saltare di una casella. La freccia in su va avanti.</string>
+    <string name="tutorial_crossing_road">Le auto passano sulle strade. Salta quando la via è libera: in Facile sono lente.</string>
+    <string name="tutorial_crossing_your_hop">Tocca a te: salta sulla striscia d’erba.</string>
+    <string name="tutorial_crossing_grass">L’erba è sicura. Dopo uno spavento, il tuo animaletto torna all’ultima striscia d’erba, mai all’inizio.</string>
+    <string name="tutorial_crossing_river">Nel fiume resta sui tronchi: ti portano con sé. L’acqua fa splash.</string>
+    <string name="tutorial_crossing_log">Salta sul tronco.</string>
+    <string name="tutorial_crossing_hearts">Ogni spavento costa un cuore. Ogni giardino raggiunto ne restituisce uno e porta un nuovo attraversamento.</string>
+    <string name="tutorial_crossing_pause">Pausa ferma tutto, e il gioco si mette in pausa da solo quando esci. Con calma.</string>
+    <string name="tutorial_crossing_end">Buon attraversamento!</string>
 </resources>

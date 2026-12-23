@@ -84,4 +84,15 @@
     <string name="tutorial_bottles_hint_to">Теперь налейте в пунктирную бутылку, на другую красную.</string>
     <string name="tutorial_bottles_undo">Налили по ошибке? Отменить ход переливает обратно. Бутылка, полная одного цвета, получает пробку.</string>
     <string name="tutorial_bottles_end">Вот и всё! Разделите все цвета, по одному переливанию. Приятной игры!</string>
+    <string name="tutorial_crossing_goal">Помогите зверьку перейти с луга внизу в сад наверху.</string>
+    <string name="tutorial_crossing_animal">Это ваш зверёк. Вы выбираете его перед каждой игрой.</string>
+    <string name="tutorial_crossing_hop">Каждое нажатие на стрелку — прыжок на одну клетку. Стрелка вверх ведёт вперёд.</string>
+    <string name="tutorial_crossing_road">По дорогам ездят машины. Прыгайте, когда путь свободен: на уровне «Легко» они медленные.</string>
+    <string name="tutorial_crossing_your_hop">Ваш ход: прыгните на полосу травы.</string>
+    <string name="tutorial_crossing_grass">Трава безопасна. После испуга зверёк возвращается на последнюю полосу травы, но никогда не в начало.</string>
+    <string name="tutorial_crossing_river">В реке стойте на брёвнах: они несут вас с собой. Вода делает плюх.</string>
+    <string name="tutorial_crossing_log">Прыгните на бревно.</string>
+    <string name="tutorial_crossing_hearts">Каждый испуг стоит сердечка. Каждый сад возвращает одно и открывает новый переход.</string>
+    <string name="tutorial_crossing_pause">«Пауза» останавливает всё, а игра сама ставится на паузу, когда вы выходите. Не торопитесь.</string>
+    <string name="tutorial_crossing_end">Удачного перехода!</string>
 </resources>

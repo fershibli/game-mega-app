@@ -21,5 +21,6 @@ fun tutorialOf(game: GameId): Tutorial? = when (game) {
     GameId.CHECKERS -> checkersTutorial
     GameId.CROSSWORD -> crosswordTutorial
     GameId.BOTTLES -> bottlesTutorial
+    GameId.CROSSING -> io.github.fershibli.megagames.games.crossing.crossingTutorial
     else -> null
 }

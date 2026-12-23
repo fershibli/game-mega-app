@@ -84,4 +84,15 @@
     <string name="tutorial_bottles_hint_to">Ahora viértela en la botella de línea discontinua, sobre el otro rojo.</string>
     <string name="tutorial_bottles_undo">¿Vertiste por error? Deshacer lo devuelve. Una botella llena de un color recibe un corcho.</string>
     <string name="tutorial_bottles_end">¡Eso es todo! Separa todos los colores, un vertido a la vez. ¡Buen juego!</string>
+    <string name="tutorial_crossing_goal">Ayuda a tu animalito a cruzar, desde el prado de abajo hasta el jardín de arriba.</string>
+    <string name="tutorial_crossing_animal">Este es tu animalito. Lo eliges antes de cada partida.</string>
+    <string name="tutorial_crossing_hop">Cada toque en una flecha lo hace saltar una casilla. La flecha hacia arriba va hacia delante.</string>
+    <string name="tutorial_crossing_road">Los coches pasan por las calles. Salta cuando el camino esté libre: en Fácil van despacio.</string>
+    <string name="tutorial_crossing_your_hop">Tu turno: salta a la franja de hierba.</string>
+    <string name="tutorial_crossing_grass">La hierba es segura. Tras un susto, tu animalito vuelve a la última franja de hierba, nunca al principio.</string>
+    <string name="tutorial_crossing_river">En el río, quédate sobre los troncos: te llevan con ellos. El agua da un chapuzón.</string>
+    <string name="tutorial_crossing_log">Salta al tronco.</string>
+    <string name="tutorial_crossing_hearts">Cada susto cuesta un corazón. Cada jardín alcanzado devuelve uno y trae un cruce nuevo.</string>
+    <string name="tutorial_crossing_pause">Pausa lo detiene todo, y el juego se pausa solo cuando sales. Sin prisa.</string>
+    <string name="tutorial_crossing_end">¡Buen cruce!</string>
 </resources>

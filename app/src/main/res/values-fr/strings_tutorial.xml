@@ -84,4 +84,15 @@
     <string name="tutorial_bottles_hint_to">Versez-la maintenant dans la bouteille en pointillés, sur l’autre rouge.</string>
     <string name="tutorial_bottles_undo">Une erreur ? Annuler reverse le liquide. Une bouteille pleine d’une seule couleur reçoit un bouchon.</string>
     <string name="tutorial_bottles_end">C’est tout ! Triez chaque couleur, un versement à la fois. Bonne partie !</string>
+    <string name="tutorial_crossing_goal">Aidez votre animal à traverser, du pré en bas jusqu’au jardin en haut.</string>
+    <string name="tutorial_crossing_animal">Voici votre animal. Vous le choisissez avant chaque partie.</string>
+    <string name="tutorial_crossing_hop">Chaque touche sur une flèche le fait sauter d’une case. La flèche du haut avance.</string>
+    <string name="tutorial_crossing_road">Les voitures roulent sur les routes. Sautez quand la voie est libre : en Facile, elles sont lentes.</string>
+    <string name="tutorial_crossing_your_hop">À vous : sautez sur la bande d’herbe.</string>
+    <string name="tutorial_crossing_grass">L’herbe est sûre. Après une peur, votre animal revient à la dernière bande d’herbe, jamais au départ.</string>
+    <string name="tutorial_crossing_river">Dans une rivière, restez sur les troncs : ils vous emportent. L’eau fait plouf.</string>
+    <string name="tutorial_crossing_log">Sautez sur le tronc.</string>
+    <string name="tutorial_crossing_hearts">Chaque peur coûte un cœur. Chaque jardin atteint en rend un et amène une nouvelle traversée.</string>
+    <string name="tutorial_crossing_pause">Pause arrête tout, et le jeu se met en pause tout seul quand vous partez. Prenez votre temps.</string>
+    <string name="tutorial_crossing_end">Bonne traversée !</string>
 </resources>

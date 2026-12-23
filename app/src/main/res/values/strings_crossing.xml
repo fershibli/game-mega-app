@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_crossing">Crossing roads</string>
+    <string name="howto_crossing">Help your little animal across, from the meadow at the bottom to the garden at the top. Each touch of an arrow (or a swipe, or a touch on the crossing) makes it hop one square. On roads, wait for a gap between the cars; in rivers, hop onto the logs, which carry you along. A car or the water gives your animal a fright: it loses a heart and goes back to the last strip of grass, never to the start. Each garden you reach counts one crossing and gives back a heart; the game ends when the hearts run out. Easy is slow and has 5 hearts; Medium has 4 and Hard 3, with busier roads. The game pauses by itself when you leave.</string>
+    <string name="crossing_score">Crossings: %1$d · Best: %2$d</string>
+    <string name="crossing_hearts">Hearts: %1$d of %2$d</string>
+    <string name="crossing_bump">Oops, a fright! Back to the grass.</string>
+    <string name="crossing_splash">Splash! Back to the grass.</string>
+    <string name="crossing_home">Home! On to the next crossing.</string>
+    <string name="crossing_over">No hearts left. Well done!</string>
+    <string name="crossing_final">Crossings: %1$d\nBest: %2$d</string>
+    <string name="crossing_new_best">Your most crossings yet!</string>
+    <string name="crossing_board">Crossing with roads and rivers. Crossing number: %1$d</string>
+    <string name="crossing_up">Up</string>
+    <string name="crossing_down">Down</string>
+    <string name="crossing_left">Left</string>
+    <string name="crossing_right">Right</string>
+    <string name="crossing_pause">Pause</string>
+    <string name="crossing_continue">Continue</string>
+    <string name="crossing_start">Start</string>
+    <string name="crossing_paused">Paused. Take your time.</string>
+    <string name="crossing_ready">Ready when you are</string>
+    <string name="crossing_variant_chick">Chick</string>
+    <string name="crossing_variant_chick_desc">A round yellow chick. Every animal plays the same way.</string>
+    <string name="crossing_variant_bunny">Bunny</string>
+    <string name="crossing_variant_bunny_desc">A white bunny with long pink ears.</string>
+    <string name="crossing_variant_turtle">Turtle</string>
+    <string name="crossing_variant_turtle_desc">A green turtle peeking out of its shell.</string>
+    <string name="crossing_variant_hedgehog">Hedgehog</string>
+    <string name="crossing_variant_hedgehog_desc">A little hedgehog with soft spines.</string>
+</resources>

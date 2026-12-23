@@ -110,6 +110,7 @@ fun GameThumbnail(game: GameId, modifier: Modifier = Modifier) {
             GameId.BISCA -> io.github.fershibli.megagames.games.bisca.biscaThumbnail(this, p, m)
             GameId.HEARTS -> io.github.fershibli.megagames.games.hearts.heartsThumbnail(this, p, m)
             GameId.ESCOVA -> io.github.fershibli.megagames.games.escova.escovaThumbnail(this, p, m)
+            GameId.CROSSING -> io.github.fershibli.megagames.games.crossing.crossingThumbnail(this, p)
         }
     }
 }

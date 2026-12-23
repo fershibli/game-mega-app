@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_crossing">道わたり</string>
+    <string name="howto_crossing">小さな動物を、下の野原から上の庭までわたらせてあげましょう。矢印を1回押す（または指でなぞる、道をタッチする）と1マス跳びます。道路では車のすき間を待ち、川では丸太に跳び乗りましょう。丸太はあなたを運んでくれます。車や水にびっくりすると、ハートが1つ減り、最後の草地に戻ります。スタートに戻ることはありません。庭に着くたびに1回わたったことになり、ハートが1つ戻ります。ハートがなくなるとゲーム終了です。かんたんはゆっくりでハート5つ、ふつうは4つ、むずかしいは3つで車が多めです。アプリを離れると自動で一時停止します。</string>
+    <string name="crossing_score">わたった回数: %1$d · 最高: %2$d</string>
+    <string name="crossing_hearts">ハート: %1$d / %2$d</string>
+    <string name="crossing_bump">わっ、びっくり！草地に戻ります。</string>
+    <string name="crossing_splash">ポチャン！草地に戻ります。</string>
+    <string name="crossing_home">到着！次の道わたりへ。</string>
+    <string name="crossing_over">ハートがなくなりました。よくできました！</string>
+    <string name="crossing_final">わたった回数: %1$d\n最高: %2$d</string>
+    <string name="crossing_new_best">わたった回数の新記録です！</string>
+    <string name="crossing_board">道路と川のある道。何回目: %1$d</string>
+    <string name="crossing_up">上</string>
+    <string name="crossing_down">下</string>
+    <string name="crossing_left">左</string>
+    <string name="crossing_right">右</string>
+    <string name="crossing_pause">一時停止</string>
+    <string name="crossing_continue">続ける</string>
+    <string name="crossing_start">スタート</string>
+    <string name="crossing_paused">一時停止中。ごゆっくりどうぞ。</string>
+    <string name="crossing_ready">準備ができたらどうぞ</string>
+    <string name="crossing_variant_chick">ひよこ</string>
+    <string name="crossing_variant_chick_desc">まるい黄色のひよこ。どの動物も遊び方は同じです。</string>
+    <string name="crossing_variant_bunny">うさぎ</string>
+    <string name="crossing_variant_bunny_desc">耳の長い白いうさぎ。</string>
+    <string name="crossing_variant_turtle">かめ</string>
+    <string name="crossing_variant_turtle_desc">甲らから顔を出す緑のかめ。</string>
+    <string name="crossing_variant_hedgehog">はりねずみ</string>
+    <string name="crossing_variant_hedgehog_desc">やわらかいトゲの小さなはりねずみ。</string>
+</resources>

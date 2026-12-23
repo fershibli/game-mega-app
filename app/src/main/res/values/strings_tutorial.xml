@@ -85,4 +85,15 @@
     <string name="tutorial_bottles_hint_to">Now pour it into the dashed bottle, onto the other red.</string>
     <string name="tutorial_bottles_undo">Poured by mistake? Undo pours it back. A bottle full of one color gets a cork.</string>
     <string name="tutorial_bottles_end">That’s it! Sort every color, a pour at a time. Have a good game!</string>
+    <string name="tutorial_crossing_goal">Help your animal across, from the meadow at the bottom to the garden at the top.</string>
+    <string name="tutorial_crossing_animal">This is your animal. You choose it before each game.</string>
+    <string name="tutorial_crossing_hop">Each touch of an arrow makes it hop one square. Up goes forward.</string>
+    <string name="tutorial_crossing_road">Cars drive along the roads. Hop when the way ahead is clear: on Easy they are slow.</string>
+    <string name="tutorial_crossing_your_hop">Your turn: hop onto the strip of grass.</string>
+    <string name="tutorial_crossing_grass">Grass is safe. After a fright, your animal comes back to the last strip of grass, never to the start.</string>
+    <string name="tutorial_crossing_river">In a river, stand on the logs: they carry you along. The water gives a splash.</string>
+    <string name="tutorial_crossing_log">Hop onto the log.</string>
+    <string name="tutorial_crossing_hearts">Each fright costs a heart. Each garden you reach gives one back and brings a new crossing.</string>
+    <string name="tutorial_crossing_pause">Pause stops everything, and the game pauses by itself when you leave. Take your time.</string>
+    <string name="tutorial_crossing_end">Have a good crossing!</string>
 </resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_crossing">过马路</string>
+    <string name="howto_crossing">帮你的小动物从下面的草地走到上面的花园。每按一次箭头（或滑动手指，或点一下路面），它就跳一格。在马路上，等车与车之间出现空隙；在河里，跳到木头上，木头会带着你漂。被车或水吓一跳时，它会失去一颗心，回到最后一条草地，绝不会回到起点。每到一次花园算过了一次，并找回一颗心；心用完时游戏结束。简单很慢，有 5 颗心；中等 4 颗，困难 3 颗，车更多。离开应用时游戏会自动暂停。</string>
+    <string name="crossing_score">过河次数：%1$d · 最佳：%2$d</string>
+    <string name="crossing_hearts">心：%1$d / %2$d</string>
+    <string name="crossing_bump">哎呀，吓一跳！回到草地。</string>
+    <string name="crossing_splash">扑通！回到草地。</string>
+    <string name="crossing_home">到家了！前往下一段路。</string>
+    <string name="crossing_over">心用完了。做得好！</string>
+    <string name="crossing_final">过河次数：%1$d\n最佳：%2$d</string>
+    <string name="crossing_new_best">你的最佳纪录！</string>
+    <string name="crossing_board">有马路和河流的路。第几段：%1$d</string>
+    <string name="crossing_up">上</string>
+    <string name="crossing_down">下</string>
+    <string name="crossing_left">左</string>
+    <string name="crossing_right">右</string>
+    <string name="crossing_pause">暂停</string>
+    <string name="crossing_continue">继续</string>
+    <string name="crossing_start">开始</string>
+    <string name="crossing_paused">已暂停，慢慢来。</string>
+    <string name="crossing_ready">准备好了就开始吧</string>
+    <string name="crossing_variant_chick">小鸡</string>
+    <string name="crossing_variant_chick_desc">圆圆的黄色小鸡。每种动物玩法都一样。</string>
+    <string name="crossing_variant_bunny">小兔</string>
+    <string name="crossing_variant_bunny_desc">长耳朵的小白兔。</string>
+    <string name="crossing_variant_turtle">乌龟</string>
+    <string name="crossing_variant_turtle_desc">从壳里探出头的绿乌龟。</string>
+    <string name="crossing_variant_hedgehog">刺猬</string>
+    <string name="crossing_variant_hedgehog_desc">刺软软的小刺猬。</string>
+</resources>

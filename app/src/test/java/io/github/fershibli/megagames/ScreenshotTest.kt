@@ -1637,4 +1637,41 @@ class ScreenshotTest {
         rule.mainClock.advanceTimeBy((io.github.fershibli.megagames.games.bottles.pourMillis(io.github.fershibli.megagames.games.bottles.Bottles.SMALL, 2) * at).toLong())
         save(name)
     }
+
+    // Crossing roads: the lesson's crossing (a road, two rivers, two more roads), at a moment of play.
+    @Test fun crossing() = crossingShot("game_crossing", Settings(), "bunny", 5, listOf("up"), 700)
+    @Test fun crossingPt() = crossingShot("game_crossing_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), "chick", 2, listOf("up"), 900)
+    @Test fun crossingDark() = crossingShot("game_crossing_dark", Settings(darkMode = true), "turtle", 2, listOf("up", "up"), 600)
+    @Test fun crossingHighContrast() = crossingShot("game_crossing_high_contrast", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST), "hedgehog", 5, listOf("up"), 700)
+    @Test fun crossingColorblind() = crossingShot("game_crossing_colorblind", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.COLORBLIND), "bunny", 2, listOf("up"), 700)
+    @Test fun crossingBigTextPt() = crossingShot("game_crossing_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX), "chick", 5, listOf("up"), 700)
+    @Test fun crossingFrightPt() = crossingShot("game_crossing_fright_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), "bunny", 0, listOf("up", "right", "right", "right"), 420)
+    @Test fun crossingSplashPt() = crossingShot("game_crossing_splash_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), "hedgehog", 2, listOf("up", "left", "left"), 480)
+    @Test fun crossingHomePt() = crossingShot("game_crossing_home_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), "turtle", 8, listOf("up"), 600)
+    @Test fun crossingReady() = gameShot("game_crossing_ready", GameId.CROSSING, Difficulty.EASY, variant = "chick")
+    @Test fun tutorialCrossingPt() = lessonShot("tutorial_crossing_pt", GameId.CROSSING, io.github.fershibli.megagames.games.crossing.crossingTutorial, tryStep = 4)
+
+    /** The lesson's crossing in a game, the animal on the grass of [safeRow], after the [hops] and [millis] of play. */
+    private fun crossingShot(name: String, settings: Settings, animal: String, safeRow: Int, hops: List<String>, millis: Long) {
+        val start = io.github.fershibli.megagames.games.crossing.Crossing.newGame(Difficulty.EASY, 1)
+            .copy(lesson = true, safeRow = safeRow, crossed = 2, crossing = 2, hearts = 4, recordToBeat = 5)
+        val json = io.github.fershibli.megagames.core.AppJson.encodeToJsonElement(io.github.fershibli.megagames.games.crossing.CrossingState.serializer(), start)
+        rule.mainClock.autoAdvance = false
+        rule.setContent {
+            MegaGamesTheme(settings) {
+                Column(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
+                    TopBar(stringResource(GameId.CROSSING.title), {})
+                    Box(Modifier.weight(1f)) { GameContent(GameId.CROSSING, GameHost(GameId.CROSSING, Difficulty.EASY, json, null, GameId.CROSSING.variant(animal)) {}) }
+                }
+            }
+        }
+        repeat(100) { if (rule.onAllNodes(androidx.compose.ui.test.hasTestTag("crossing-board")).fetchSemanticsNodes().isEmpty()) rule.mainClock.advanceTimeBy(100) }
+        for (hop in hops) {
+            rule.onNodeWithTag("crossing-$hop").performClick()
+            rule.mainClock.advanceTimeByFrame()
+        }
+        rule.mainClock.advanceTimeBy(millis)
+        save(name)
+        rule.mainClock.autoAdvance = true
+    }
 }

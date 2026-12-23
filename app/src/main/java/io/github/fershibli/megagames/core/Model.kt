@@ -166,6 +166,7 @@ enum class GameId(
     JOURNEY("journey", R.string.game_journey, R.string.howto_journey, GameCategory.PASTIMES, hasDifficulty = false),
     BATTLESHIP("battleship", R.string.game_battleship, R.string.howto_battleship, GameCategory.BOARD, takeTurns = true),
     BOTTLES("bottles", R.string.game_bottles, R.string.howto_bottles, GameCategory.PUZZLES, io.github.fershibli.megagames.games.bottles.Bottles.VARIANTS),
+    CROSSING("crossing", R.string.game_crossing, R.string.howto_crossing, GameCategory.CALM_ACTION, io.github.fershibli.megagames.games.crossing.Crossing.VARIANTS),
     ;
 
     fun variant(key: String?): GameVariant? = variants.firstOrNull { it.key == key } ?: variants.firstOrNull()
