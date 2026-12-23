@@ -125,7 +125,7 @@ Pensée pour les personnes âgées :
 
 ## Tous les jeux
 
-Il y a 57 jeux, dans les mêmes groupes que sur l’écran d’accueil. Chaque nom ouvre la page Apprendre à jouer du jeu, la même que dans l’application.
+Il y a 61 jeux, dans les mêmes groupes que sur l’écran d’accueil. Chaque nom ouvre la page Apprendre à jouer du jeu, la même que dans l’application.
 
 - **Cartes (11) :** [Solitaire](games/solitaire.md) · [Buraco (canasta)](games/buraco.md) · [Cacheta (rami)](games/cacheta.md) · [Truco (bluff)](games/truco.md) · [Araignée](games/spider.md) · [Cellules libres](games/freecell.md) · [Pyramide](games/pyramid.md) · [Sueca (atout)](games/sueca.md) · [Bisca (briscola)](games/bisca.md) · [Dame de pique](games/hearts.md) · [Escova (scopa)](games/escova.md)
 - **Jeux de plateau (14) :** [Backgammon](games/backgammon.md) · [Reversi](games/reversi.md) · [Dames](games/checkers.md) · [Échecs](games/chess.md) · [Échecs chinois](games/xiangqi.md) · [Échecs coréens](games/janggi.md) · [Shōgi](games/shogi.md) · [Go](games/go.md) · [Gomoku](games/gomoku.md) · [Quatre en ligne](games/fourinrow.md) · [Ludo](games/ludo.md) · [Jeu du moulin](games/morris.md) · [Mancala](games/mancala.md) · [Bataille navale](games/battleship.md)

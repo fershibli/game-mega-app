@@ -125,7 +125,7 @@ Mili Games はアプリストアにはなく、GitHub のページからイン�
 
 ## すべてのゲーム
 
-ゲームは全部で57種類あり、ホーム画面と同じグループに分かれています。名前のリンクから、そのゲームの「遊び方」のページが開けます。アプリに出るページと同じものです。
+ゲームは全部で61種類あり、ホーム画面と同じグループに分かれています。名前のリンクから、そのゲームの「遊び方」のページが開けます。アプリに出るページと同じものです。
 
 - **トランプ（11）：** [ソリティア](games/solitaire.md) · [ブラコ（カナスタ）](games/buraco.md) · [カシェタ（ラミー）](games/cacheta.md) · [トルーコ（ブラフ）](games/truco.md) · [スパイダー](games/spider.md) · [フリーセル](games/freecell.md) · [ピラミッド](games/pyramid.md) · [スエカ（切り札）](games/sueca.md) · [ビスカ（ブリスコラ）](games/bisca.md) · [ハーツ](games/hearts.md) · [エスコバ（スコパ）](games/escova.md)
 - **ボードゲーム（14）：** [バックギャモン](games/backgammon.md) · [リバーシ](games/reversi.md) · [チェッカー](games/checkers.md) · [チェス](games/chess.md) · [シャンチー（中国象棋）](games/xiangqi.md) · [チャンギ（朝鮮将棋）](games/janggi.md) · [将棋](games/shogi.md) · [囲碁](games/go.md) · [五目並べ](games/gomoku.md) · [四目並べ](games/fourinrow.md) · [ルドー](games/ludo.md) · [ナイン・メンズ・モリス](games/morris.md) · [マンカラ](games/mancala.md) · [海戦ゲーム](games/battleship.md)

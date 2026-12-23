@@ -125,7 +125,7 @@ Mili Games 没有上架应用商店，而是从 GitHub 页面安装。只要从�
 
 ## 全部游戏
 
-共有 57 款游戏，分组和主屏幕上一样。点击名称可以打开该游戏的“玩法说明”页面，与应用里显示的页面相同。
+共有 61 款游戏，分组和主屏幕上一样。点击名称可以打开该游戏的“玩法说明”页面，与应用里显示的页面相同。
 
 - **纸牌（11）：** [纸牌接龙](games/solitaire.md) · [巴西拉米（Buraco）](games/buraco.md) · [卡舍塔（拉米）](games/cacheta.md) · [特鲁科（诈唬）](games/truco.md) · [蜘蛛纸牌](games/spider.md) · [空当接龙](games/freecell.md) · [金字塔纸牌](games/pyramid.md) · [苏埃卡（将牌）](games/sueca.md) · [比斯卡（吃墩）](games/bisca.md) · [红心大战](games/hearts.md) · [埃斯科瓦（凑十五）](games/escova.md)
 - **棋类（14）：** [双陆棋](games/backgammon.md) · [黑白棋](games/reversi.md) · [西洋跳棋](games/checkers.md) · [国际象棋](games/chess.md) · [中国象棋](games/xiangqi.md) · [韩国象棋](games/janggi.md) · [日本将棋](games/shogi.md) · [围棋](games/go.md) · [五子棋](games/gomoku.md) · [四子棋](games/fourinrow.md) · [鲁多](games/ludo.md) · [九子棋](games/morris.md) · [播棋](games/mancala.md) · [海战棋](games/battleship.md)

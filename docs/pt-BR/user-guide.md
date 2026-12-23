@@ -141,7 +141,7 @@ Pensado para pessoas idosas:
 
 ## Todos os jogos
 
-São 57 jogos, nos mesmos grupos da tela inicial. Cada nome abre a página Aprenda a jogar do jogo, a mesma que aparece no app.
+São 61 jogos, nos mesmos grupos da tela inicial. Cada nome abre a página Aprenda a jogar do jogo, a mesma que aparece no app.
 
 - **Cartas (11):** [Paciência](games/solitaire.md) · [Buraco](games/buraco.md) · [Cacheta](games/cacheta.md) · [Truco](games/truco.md) · [Paciência Spider](games/spider.md) · [Células livres](games/freecell.md) · [Pirâmide](games/pyramid.md) · [Sueca](games/sueca.md) · [Bisca](games/bisca.md) · [Copas](games/hearts.md) · [Escova](games/escova.md)
 - **Tabuleiro (14):** [Gamão](games/backgammon.md) · [Reversi](games/reversi.md) · [Damas](games/checkers.md) · [Xadrez](games/chess.md) · [Xadrez chinês](games/xiangqi.md) · [Xadrez coreano](games/janggi.md) · [Shogi](games/shogi.md) · [Go](games/go.md) · [Cinco em linha](games/gomoku.md) · [Quatro em linha](games/fourinrow.md) · [Ludo](games/ludo.md) · [Trilha](games/morris.md) · [Mancala](games/mancala.md) · [Batalha naval](games/battleship.md)

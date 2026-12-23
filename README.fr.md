@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**57 jeux classiques dans une petite application Android respectueuse de la vie privée, pensée pour les personnes âgées.**
+**61 jeux classiques dans une petite application Android respectueuse de la vie privée, pensée pour les personnes âgées.**
 
-Cartes (11) · Jeux de plateau (14) · Casse-tête (26) · Jeux d’adresse (3) · Passe-temps (4)
+Cartes (11) · Jeux de plateau (14) · Casse-tête (27) · Jeux d’adresse (4) · Passe-temps (5)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · **Français** · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -37,7 +37,7 @@ Cartes (11) · Jeux de plateau (14) · Casse-tête (26) · Jeux d’adresse (3) 
 
 ## Points forts
 
-- **57 jeux** en cinq catégories, la plupart en **Facile / Moyen / Difficile**.
+- **61 jeux** en cinq catégories, la plupart en **Facile / Moyen / Difficile**.
 - **Les grilles sont générées à la volée** (Sudoku, Mahjong, Tuyaux, Relie les couleurs, Mots croisés…) : elles ne se répètent jamais, et chacune **a une solution garantie**.
 - **Des adversaires à l’ordinateur** dans tous les jeux de cartes et de plateau à plusieurs, ou **passez-vous le téléphone** pour jouer avec d’autres personnes.
 - **Zoom à deux doigts dans tous les jeux**, et zoom à un doigt en mode une main.
@@ -50,8 +50,8 @@ Cartes (11) · Jeux de plateau (14) · Casse-tête (26) · Jeux d’adresse (3) 
 - **Cartes :** Solitaire · Buraco (canasta) · Cacheta (rami) · Truco (bluff) · Araignée · Cellules libres · Pyramide · Sueca (atout) · Bisca (briscola) · Dame de pique · Escova (scopa)
 - **Jeux de plateau :** Backgammon · Reversi · Dames · Échecs · Échecs chinois · Échecs coréens · Shōgi · Go · Gomoku · Quatre en ligne · Ludo · Jeu du moulin · Mancala · Bataille navale
 - **Casse-tête :** Sudoku · Mahjong · Mots croisés · Tuyaux · Relie les couleurs · Points · Cube magique · Puzzle de blocs · Gouttes de couleur · Solitaire à billes · Jeu des paires · Suis les couleurs · Nonogramme · Kakuro · Sudoku des sommes · Mots mêlés · Anagrammes · Mot du jour · Devine le mot · Cryptogramme · Labyrinthe · Éteins les lumières · Pousse-caisses · Fusion de nombres · Tangram · Parking · Bouteilles de couleurs
-- **Jeux d’adresse :** Serpent · Flipper · Traverser les voies
-- **Passe-temps :** Petit compagnon · Ferme · Chemin de vie · Périple
+- **Jeux d’adresse :** Serpent · Flipper · Traverser les voies · Anneaux dans l’eau
+- **Passe-temps :** Petit compagnon · Ferme · Chemin de vie · Périple · Aquarium
 
 Les dix premiers jeux, en détail :
 

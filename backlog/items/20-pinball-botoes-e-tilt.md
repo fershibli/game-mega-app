@@ -2,7 +2,7 @@
 
 **Issue:** [#110](https://github.com/fershibli/game-mega-app/issues/110). **Área:** jogo (Pinball). **Independente** dos demais.
 
-**Status:** em andamento (branch `feat/pinball-buttons`).
+**Status:** feito.
 
 ## Problema
 - Erra-se com facilidade o toque nos botões de seta (flippers).

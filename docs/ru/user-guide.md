@@ -125,7 +125,7 @@ Mili Games нет в магазине приложений: его устана�
 
 ## Все игры
 
-В приложении 57 игр, в тех же группах, что и на главном экране. Каждое название открывает страницу «Как играть» этой игры, ту же самую, что и в приложении.
+В приложении 61 игра, в тех же группах, что и на главном экране. Каждое название открывает страницу «Как играть» этой игры, ту же самую, что и в приложении.
 
 - **Карты (11):** [Пасьянс «Косынка»](games/solitaire.md) · [Бурако (канаста)](games/buraco.md) · [Кашета (рамми)](games/cacheta.md) · [Труко (блеф)](games/truco.md) · [Паук](games/spider.md) · [Свободные ячейки](games/freecell.md) · [Пирамида](games/pyramid.md) · [Суэка (козыри)](games/sueca.md) · [Биска (брискола)](games/bisca.md) · [Червы](games/hearts.md) · [Эскова (скопа)](games/escova.md)
 - **Настольные игры (14):** [Нарды](games/backgammon.md) · [Реверси](games/reversi.md) · [Шашки](games/checkers.md) · [Шахматы](games/chess.md) · [Китайские шахматы](games/xiangqi.md) · [Корейские шахматы](games/janggi.md) · [Сёги](games/shogi.md) · [Го](games/go.md) · [Гомоку](games/gomoku.md) · [Четыре в ряд](games/fourinrow.md) · [Лудо](games/ludo.md) · [Мельница](games/morris.md) · [Манкала](games/mancala.md) · [Морской бой](games/battleship.md)

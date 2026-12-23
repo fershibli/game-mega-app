@@ -125,7 +125,7 @@ Pensada para personas mayores:
 
 ## Todos los juegos
 
-Son 57 juegos, en los mismos grupos que en la pantalla de inicio. Cada nombre abre la página Aprende a jugar del juego, la misma que muestra la aplicación.
+Son 61 juegos, en los mismos grupos que en la pantalla de inicio. Cada nombre abre la página Aprende a jugar del juego, la misma que muestra la aplicación.
 
 - **Cartas (11):** [Solitario](games/solitaire.md) · [Buraco (canasta)](games/buraco.md) · [Cacheta (rummy)](games/cacheta.md) · [Truco brasileño](games/truco.md) · [Solitario Spider](games/spider.md) · [Carta blanca](games/freecell.md) · [Pirámide](games/pyramid.md) · [Sueca (triunfo)](games/sueca.md) · [Brisca](games/bisca.md) · [Corazones](games/hearts.md) · [Escoba](games/escova.md)
 - **Juegos de mesa (14):** [Backgammon](games/backgammon.md) · [Reversi](games/reversi.md) · [Damas](games/checkers.md) · [Ajedrez](games/chess.md) · [Ajedrez chino](games/xiangqi.md) · [Ajedrez coreano](games/janggi.md) · [Shogi](games/shogi.md) · [Go](games/go.md) · [Cinco en raya](games/gomoku.md) · [Cuatro en línea](games/fourinrow.md) · [Parchís](games/ludo.md) · [Juego del molino](games/morris.md) · [Mancala](games/mancala.md) · [Batalla naval](games/battleship.md)
