@@ -45,6 +45,8 @@ Compra animales con **Comprar un animal** (en **Comprar**). Cada uno produce sol
 | Vaca | Maíz | 4 h | Pienso para vacas | 12 h |
 | Oveja | Zanahoria | 4 h | Pienso para ovejas | 12 h |
 
+**Comedero automático.** Una mejora del corral, el **Comedero automático** (**1500** monedas, con 56 estrellas; en **Construir**), pone un pequeño comedero de madera en la esquina del fondo del corral, con la etiqueta **Comedero** encima. Toca la etiqueta para elegir cuánta comida reservar para los animales: cada comida de los animales que tienes tiene **Sacar 1**, **Poner 1** y **Poner todo**, y el comedero guarda hasta **30** porciones en total. La comida pasa del granero al comedero (y vuelve con **Sacar 1**), así que no se vende ni la usa el molino. Cuando se acaba la comida de un animal, come solo del comedero en ese momento, primero su pienso, y ya no hace falta tocarlo para alimentarlo. Un animal que ya tiene hambre come en cuanto pones su comida. Un animal con todos sus productos esperando no produce nada más y no come, así que el comedero no se vacía mientras no estás: come en cuanto los recoges. El comedero muestra comida mientras tenga.
+
 **Cariño.** Toca un bancal sembrado o un animal y responde con un saltito o un meneo, y un corazoncito sube flotando sobre él. Cada animal tiene de **1 a 5 corazones** de cariño ("Cariño: 3 de 5" en su descripción, para lectores de pantalla), y al tocarlo se ven juntos tantos corazones como tenga. Crece cuando lo acaricias (una caricia cuenta una vez cada **2 horas** por animal, así que tocar sin parar no lo llena de golpe) y con el paso de los días. Nunca baja, y no se pierde ni falta nada de ningún modo: es solo para mimar. El toque sigue haciendo lo de siempre (recoger, cosechar, leer la tarjeta). Con las animaciones desactivadas nada se mueve y el corazón se queda quieto un momento. Cada corazón necesita **10** puntos: uno por cada caricia que cuenta y uno por cada día en la granja, así que los cinco corazones llevan días de cuidado. Al tocar un animal, la tarjeta sobre la granja muestra sus corazones de la misma forma.
 
 ## Construir y el molino
@@ -116,6 +118,7 @@ Cuando la granja ha crecido, las monedas compran **mejoras**. Están en la lista
 | Huerto | **Construir** | 86 estrellas | sitio para 2 bancales más (12 → 18) | 3 | 3000 | 18800 |
 | Pasto | **Construir** | 56 estrellas | un punto más de cariño por día en la granja | 3 | 1200 | 7500 |
 | Corral | **Construir** | 86 estrellas | sitio para un animal más (6 → 9) | 3 | 4000 | 25000 |
+| Comedero automático | **Construir** | 56 estrellas | los animales con hambre comen solos de hasta 30 porciones | 1 | 1500 | 1500 |
 | Molino | tarjeta del molino, **Construir** | con el molino | muele uno más a la vez (1 → 5) y guarda uno más en la cola | 4 | 5000 | 40000 |
 | Horno de leña | tarjeta del molino, **Construir** | con el molino | construye el horno al lado del molino: se pueden hacer las recetas horneadas | 1 | 3000 | 3000 |
 | Lago | menú del lago, **Construir** | con el lago | cada paso hace que el cebo vuelva unos minutos antes (30 → 5 min) y que la lata guarde unos cuantos más (5 → 30); los pasos 2.º, 5.º y 8.º añaden una caña (hasta 4) | 9 | 5000 | 142500 |

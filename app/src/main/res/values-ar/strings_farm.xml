@@ -212,4 +212,23 @@
     <string name="farm_shop_title">الشراء والبناء</string>
     <string name="farm_back_to_farm">العودة إلى المزرعة</string>
     <string name="farm_orders_ready">جاهزة للتسليم: %1$d</string>
+    <string name="farm_up_track_feeder">المعلف الآلي</string>
+    <string name="farm_up_feeder">الحيوانات تأكل وحدها</string>
+    <string name="farm_up_feeder_value">المكان في المعلف: %1$d</string>
+    <string name="farm_feeder">المعلف</string>
+    <string name="farm_feeder_title">المعلف الآلي</string>
+    <string name="farm_feeder_help">الحيوانات الجائعة تأكل من هنا وحدها: علفها أولًا لأنه يدوم أطول، ثم طعامها. الحيوان الذي تنتظر كل منتجاته يأكل حالما تُجمع.</string>
+    <string name="farm_feeder_room">في المعلف: %1$d من %2$d</string>
+    <string name="farm_feeder_row">في المعلف: %1$d · في الحظيرة: %2$d</string>
+    <string name="farm_feeder_for">لـ: %1$s</string>
+    <string name="farm_feeder_take">أخرِج 1</string>
+    <string name="farm_feeder_put">ضع 1</string>
+    <string name="farm_feeder_put_all">ضع الكل</string>
+    <string name="farm_feeder_take_spoken">أخرِج حصة واحدة من %1$s من المعلف</string>
+    <string name="farm_feeder_put_spoken">ضع حصة واحدة من %1$s في المعلف</string>
+    <string name="farm_feeder_put_all_spoken">ضع في المعلف كل ما يتسع من %1$s</string>
+    <string name="farm_feeder_no_animals">لا توجد حيوانات في الحظيرة بعد. سيظهر طعامها هنا عندما تشتري واحدًا.</string>
+    <string name="farm_feeder_full">المعلف ممتلئ.</string>
+    <string name="farm_feeder_tap">المس للملء</string>
+    <string name="farm_fed_feeder">أكل من المعلف: %1$s · الوجبة التالية بعد: %2$s</string>
 </resources>

@@ -207,4 +207,23 @@
     <string name="farm_shop_title">购买与建造</string>
     <string name="farm_back_to_farm">返回农场</string>
     <string name="farm_orders_ready">可交付：%1$d</string>
+    <string name="farm_up_track_feeder">自动喂食槽</string>
+    <string name="farm_up_feeder">动物自己吃</string>
+    <string name="farm_up_feeder_value">喂食槽空位：%1$d</string>
+    <string name="farm_feeder">喂食槽</string>
+    <string name="farm_feeder_title">自动喂食槽</string>
+    <string name="farm_feeder_help">饿了的动物会自己从这里吃：先吃更耐饱的饲料，再吃自己的食物。产品全都等着收的动物，收完后马上会吃。</string>
+    <string name="farm_feeder_room">喂食槽里：%1$d / %2$d</string>
+    <string name="farm_feeder_row">喂食槽：%1$d · 谷仓：%2$d</string>
+    <string name="farm_feeder_for">给：%1$s</string>
+    <string name="farm_feeder_take">取出 1 个</string>
+    <string name="farm_feeder_put">放入 1 个</string>
+    <string name="farm_feeder_put_all">全部放入</string>
+    <string name="farm_feeder_take_spoken">从喂食槽取出 1 份%1$s</string>
+    <string name="farm_feeder_put_spoken">往喂食槽放入 1 份%1$s</string>
+    <string name="farm_feeder_put_all_spoken">把能放下的%1$s都放进喂食槽</string>
+    <string name="farm_feeder_no_animals">围栏里还没有动物。买了动物后，它们的食物会出现在这里。</string>
+    <string name="farm_feeder_full">喂食槽满了。</string>
+    <string name="farm_feeder_tap">点一下放食物</string>
+    <string name="farm_fed_feeder">从喂食槽吃了：%1$s · 下一顿：%2$s后</string>
 </resources>

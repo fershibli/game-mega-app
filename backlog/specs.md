@@ -40,6 +40,7 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 30 | [Janelas (diálogos) seguem o tamanho da letra](items/30-dialogos-tamanho-da-letra.md) | acessibilidade | — | feito (letreiro) |
 | 31 | [Fazenda: objetos que ocupam mais de um tile](items/31-fazenda-objetos-de-varios-tiles.md) | motor da cena | — | feito |
 | 32 | [Fazenda: forno a lenha ao lado do moinho](items/32-fazenda-forno-a-lenha.md) | jogo + visual | 31 | feito |
+| 33 | [Fazenda: comedouro automático no cercado](items/33-fazenda-comedouro-automatico.md) | jogo | 24, 26 | feito |
 
 ### Fazenda (issue #111): ordem sugerida
 

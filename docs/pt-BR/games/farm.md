@@ -45,6 +45,8 @@ Compre animais em **Comprar animal** (em **Comprar**). Cada um produz sozinho e 
 | Vaca | Milho | 4 h | Ração de vaca | 12 h |
 | Ovelha | Cenoura | 4 h | Ração de ovelha | 12 h |
 
+**Comedouro automático.** Uma melhoria do cercado, o **Comedouro automático** (**1500** moedas, com 56 estrelas; no **Construir**), põe um pequeno cocho de madeira no canto do fundo do cercado, com a etiqueta **Comedouro** em cima. Toque na etiqueta para escolher quanta comida reservar para os animais: cada comida dos animais que você tem ganha **Tirar 1**, **Pôr 1** e **Pôr tudo**, e o comedouro guarda até **30** porções ao todo. A comida sai do celeiro para o comedouro (e volta com **Tirar 1**), então não é vendida nem usada pelo moinho. Quando a refeição de um animal acaba, ele come do comedouro sozinho, na hora, primeiro a ração, e você não precisa mais tocar nele para alimentá-lo. Um animal que já está com fome come assim que você põe a comida dele. Um animal com todos os produtos esperando não produz mais nada e não come, então o comedouro não esvazia enquanto você está longe: ele come assim que você recolhe. O cocho mostra comida enquanto tiver alguma.
+
 **Afeto.** Toque num canteiro plantado ou num animal e ele responde com um pulinho ou uma balançada, e um coraçãozinho sobe flutuando acima dele. Cada animal tem de **1 a 5 corações** de afeto ("Afeto: 3 de 5" na descrição, para leitores de tela), e o toque mostra juntos tantos corações quantos ele tem. O afeto cresce quando você faz carinho (um carinho conta uma vez a cada **2 horas** por animal, então tocar sem parar não enche tudo de uma vez) e com o passar dos dias. Ele nunca diminui, e nada se perde nem falta de nenhum jeito: é só para dar carinho. O toque continua fazendo o que fazia (recolher, colher, ler o cartão). Com as animações desligadas nada se mexe e o coração só fica parado um instante. Cada coração precisa de **10** pontos: um por carinho que conta e um por dia na fazenda; por isso os cinco corações levam dias de cuidado. Ao tocar num animal, o cartão sobre a fazenda mostra os corações dele do mesmo jeito.
 
 ## Construir e o moinho
@@ -116,6 +118,7 @@ Com a fazenda crescida, as moedas compram **melhorias**. Elas ficam na lista do 
 | Canteiros | **Construir** | 86 estrelas | lugar para mais 2 canteiros (12 → 18) | 3 | 3000 | 18800 |
 | Pasto | **Construir** | 56 estrelas | mais um ponto de afeto por dia na fazenda | 3 | 1200 | 7500 |
 | Cercado | **Construir** | 86 estrelas | lugar para mais um animal (6 → 9) | 3 | 4000 | 25000 |
+| Comedouro automático | **Construir** | 56 estrelas | os animais com fome comem sozinhos de até 30 porções | 1 | 1500 | 1500 |
 | Moinho | cartão do moinho, **Construir** | com o moinho | mói mais um ao mesmo tempo (1 → 5) e guarda mais um na fila | 4 | 5000 | 40000 |
 | Forno a lenha | cartão do moinho, **Construir** | com o moinho | constrói o forno ao lado do moinho: as receitas assadas podem ser feitas | 1 | 3000 | 3000 |
 | Lago | menu do lago, **Construir** | com o lago | cada passo faz a isca voltar alguns minutos mais rápido (30 → 5 min) e a lata guardar algumas a mais (5 → 30); o 2º, o 5º e o 8º passos trazem mais uma vara (até 4) | 9 | 5000 | 142500 |

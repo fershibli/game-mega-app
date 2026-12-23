@@ -45,6 +45,8 @@ Compra gli animali con **Compra un animale** (in **Compra**). Ognuno produce da 
 | Mucca | Mais | 4 h | Mangime per mucche | 12 h |
 | Pecora | Carota | 4 h | Mangime per pecore | 12 h |
 
+**Mangiatoia automatica.** Un miglioramento del recinto, la **Mangiatoia automatica** (**1500** monete, con 56 stelle; in **Costruisci**), mette una piccola mangiatoia di legno nell’angolo in fondo al recinto, con l’etichetta **Mangiatoia** sopra. Tocca l’etichetta per scegliere quanto cibo riservare agli animali: ogni cibo degli animali che hai ha **Togli 1**, **Metti 1** e **Metti tutto**, e la mangiatoia contiene fino a **30** porzioni in tutto. Il cibo passa dal fienile alla mangiatoia (e torna indietro con **Togli 1**), quindi non viene venduto né usato dal mulino. Quando il pasto di un animale finisce, mangia da solo dalla mangiatoia, subito, prima il suo mangime: non serve più toccarlo per dargli da mangiare. Un animale già affamato mangia appena metti il suo cibo. Un animale con tutti i prodotti in attesa non produce altro e non mangia, così la mangiatoia non si svuota mentre sei via: mangia appena li raccogli. La mangiatoia mostra il cibo finché ne ha.
+
 **Affetto.** Tocca un’aiuola seminata o un animale: risponde con un saltello o una dondolata, e un cuoricino sale fluttuando sopra di lui. Ogni animale ha da **1 a 5 cuori** di affetto («Affetto: 3 su 5» nella descrizione, per i lettori di schermo), e un tocco mostra insieme tanti cuori quanti ne ha. Cresce quando lo accarezzi (una carezza conta una volta ogni **2 ore** per animale, quindi toccare di continuo non lo riempie in un colpo) e con il passare dei giorni. Non cala mai, e non si perde né manca nulla in nessun caso: è solo per le coccole. Il tocco fa sempre ciò che faceva (raccogliere, mietere, leggere la scheda). Con le animazioni spente nulla si muove e il cuore resta fermo un momento. Ogni cuore richiede **10** punti: uno per ogni carezza che conta e uno per ogni giorno nella fattoria, quindi i cinque cuori richiedono giorni di cure. Quando tocchi un animale, la scheda sopra la fattoria mostra i suoi cuori allo stesso modo.
 
 ## Costruire e il mulino
@@ -116,6 +118,7 @@ Quando la fattoria è cresciuta, le monete comprano **migliorie**. Sono nell’e
 | Orto | **Costruisci** | 86 stelle | spazio per 2 aiuole in più (12 → 18) | 3 | 3000 | 18800 |
 | Pascolo | **Costruisci** | 56 stelle | un punto di affetto in più al giorno nella fattoria | 3 | 1200 | 7500 |
 | Recinto | **Costruisci** | 86 stelle | spazio per un animale in più (6 → 9) | 3 | 4000 | 25000 |
+| Mangiatoia automatica | **Costruisci** | 56 stelle | gli animali affamati mangiano da soli, fino a 30 porzioni | 1 | 1500 | 1500 |
 | Mulino | scheda del mulino, **Costruisci** | con il mulino | macina uno in più insieme (1 → 5) e ne tiene uno in più in coda | 4 | 5000 | 40000 |
 | Forno a legna | scheda del mulino, **Costruisci** | con il mulino | costruisce il forno accanto al mulino: si possono fare le ricette al forno | 1 | 3000 | 3000 |
 | Lago | menu del lago, **Costruisci** | con il lago | ogni passo fa tornare l’esca qualche minuto prima (30 → 5 min) e il barattolo ne tiene qualcuna in più (5 → 30); il 2º, il 5º e l’8º passo aggiungono una canna (fino a 4) | 9 | 5000 | 142500 |

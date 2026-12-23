@@ -209,4 +209,23 @@
     <string name="farm_shop_title">Compra e costruisci</string>
     <string name="farm_back_to_farm">Torna alla fattoria</string>
     <string name="farm_orders_ready">Pronti da consegnare: %1$d</string>
+    <string name="farm_up_track_feeder">Mangiatoia automatica</string>
+    <string name="farm_up_feeder">Gli animali mangiano da soli</string>
+    <string name="farm_up_feeder_value">Posto nella mangiatoia: %1$d</string>
+    <string name="farm_feeder">Mangiatoia</string>
+    <string name="farm_feeder_title">Mangiatoia automatica</string>
+    <string name="farm_feeder_help">Gli animali affamati mangiano da soli da qui: prima il loro mangime, che dura di più, poi il loro cibo. Un animale con tutti i prodotti in attesa mangia appena vengono raccolti.</string>
+    <string name="farm_feeder_room">Nella mangiatoia: %1$d su %2$d</string>
+    <string name="farm_feeder_row">Nella mangiatoia: %1$d · Nel fienile: %2$d</string>
+    <string name="farm_feeder_for">Per: %1$s</string>
+    <string name="farm_feeder_take">Togli 1</string>
+    <string name="farm_feeder_put">Metti 1</string>
+    <string name="farm_feeder_put_all">Metti tutto</string>
+    <string name="farm_feeder_take_spoken">Togli una porzione di %1$s dalla mangiatoia</string>
+    <string name="farm_feeder_put_spoken">Metti una porzione di %1$s nella mangiatoia</string>
+    <string name="farm_feeder_put_all_spoken">Metti nella mangiatoia tutto quello che ci sta di %1$s</string>
+    <string name="farm_feeder_no_animals">Ancora nessun animale nel recinto. Il loro cibo apparirà qui quando ne comprerai uno.</string>
+    <string name="farm_feeder_full">La mangiatoia è piena.</string>
+    <string name="farm_feeder_tap">tocca per riempire</string>
+    <string name="farm_fed_feeder">ha mangiato dalla mangiatoia: %1$s · prossimo pasto tra: %2$s</string>
 </resources>
