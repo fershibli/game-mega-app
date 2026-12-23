@@ -14,7 +14,7 @@ Uma paciência de somar. 28 cartas formam uma pirâmide de sete fileiras; as out
 
 ## Níveis
 
-Toda distribuição pode ser limpa se você pudesse passar pelo monte quantas vezes quisesse (o app verifica isso antes de você jogar).
+Toda distribuição pode ser limpa com as voltas no monte que o seu nível permite. Antes de dar as cartas, o app joga cada baralho várias vezes sozinho com essas voltas e fica com um que combina: no Fácil a maioria dos jeitos de jogar limpa a pirâmide, no Médio boa parte deles, e no Difícil dá para limpar, mas uma volta só deixa pouca margem.
 
 - **Fácil**: passe pelo monte quantas vezes quiser.
 - **Médio**: três voltas no monte.

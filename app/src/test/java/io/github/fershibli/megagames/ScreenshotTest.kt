@@ -1692,4 +1692,7 @@ class ScreenshotTest {
     @Test fun startSolitaireEnglish() = solitaireStartShot("start_solitaire", Settings())
     /** An Easy deal turning three cards. */
     @Test fun solitaireDraw3EasyPt() = gameShot("game_solitaire_draw3_easy_pt", GameId.SOLITAIRE, Difficulty.EASY, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), variant = "draw3")
+    /** A Hard pyramid (one pass through the deck), now always a deal that can be cleared with that one pass. */
+    @Test fun pyramidHardPt() = gameShot("game_pyramid_hard_pt", GameId.PYRAMID, Difficulty.HARD, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun pyramidHardDarkPt() = gameShot("game_pyramid_hard_dark_pt", GameId.PYRAMID, Difficulty.HARD, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
 }
