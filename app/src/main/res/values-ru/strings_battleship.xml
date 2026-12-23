@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_battleship">Морской бой</string>
-    <string name="howto_battleship">Каждая сторона прячет флот в своём море. В свой ход стреляйте по клетке чужого моря: белые брызги — мимо, красный крестик — попадание. Кто первым потопит весь флот, тот и победил. Ваши корабли уже расставлены: перетащите корабль, чтобы передвинуть его, нажмите на него, чтобы повернуть, или нажмите «Расставить заново».</string>
+    <string name="howto_battleship">Каждая сторона прячет флот в своём море. Стреляйте по чужому морю и первыми потопите весь флот.</string>
     <string name="battleship_sea_afloat">%1$s · кораблей на плаву: %2$d</string>
     <string name="battleship_you">Вы</string>
     <string name="battleship_computer">Компьютер</string>

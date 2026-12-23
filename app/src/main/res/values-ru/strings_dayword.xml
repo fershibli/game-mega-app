@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_dayword">Слово дня</string>
-    <string name="howto_dayword">Отгадайте спрятанное слово. Напишите слово на строке и нажмите «Проверить»: каждая буква получит знак. ● на своём месте, ○ есть в слове, но в другом месте, — нет в слове.</string>
+    <string name="howto_dayword">Отгадайте спрятанное слово. Каждая попытка показывает, какие буквы на своём месте, в другом месте или их нет.</string>
     <string name="dayword_today">Слово дня · строка %1$d из %2$d</string>
     <string name="dayword_practice">Тренировочное слово · строка %1$d из %2$d</string>
     <string name="dayword_today_done">Сегодняшнее слово вы уже сыграли. Вот тренировочное слово; новое слово дня будет завтра.</string>

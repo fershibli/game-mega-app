@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_farm">Ферма</string>
-    <string name="howto_farm">Сажайте, поливайте и собирайте урожай; собирайте яйца, молоко и шерсть; продавайте в амбаре и выполняйте заказы соседей. Растения растут в реальном времени и никогда не вянут.</string>
+    <string name="howto_farm">Сажайте, собирайте урожай и заботьтесь о животных. Продавайте в амбаре и выполняйте заказы соседей без спешки.</string>
     <string name="farm_coins">Монеты: %1$d</string>
     <string name="farm_stars">Звёзды: %1$d</string>
     <string name="farm_tab_orders">Заказы</string>
