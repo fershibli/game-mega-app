@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# سويكا
+# سويكا (الحكم)
 
 🌐 [English](../../en/games/sueca.md) · [Português](../../pt-BR/games/sueca.md) · [Español](../../es/games/sueca.md) · [Français](../../fr/games/sueca.md) · [Italiano](../../it/games/sueca.md) · [Deutsch](../../de/games/sueca.md) · [Русский](../../ru/games/sueca.md) · [日本語](../../ja/games/sueca.md) · [中文](../../zh-CN/games/sueca.md) · **العربية**
 

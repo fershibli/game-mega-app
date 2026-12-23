@@ -1,4 +1,4 @@
-# Cacheta
+# Cacheta (ramino)
 
 La cacheta è il ramino brasiliano delle tavole di casa: pesca, scarta e sii il primo ad avere tutte le carte in combinazione. In Mili Games si gioca **in 2, 3 o 4**: prima di ogni partita l’app chiede **Quanti al tavolo?** (e ricorda la scelta). Giochi contro 1, 2 o 3 computer, oppure con altre persone **a turno su un solo telefono**.
 

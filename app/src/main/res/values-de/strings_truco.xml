@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_truco">Truco</string>
+    <string name="game_truco">Truco (Bluff)</string>
     <string name="howto_truco">Gewinne zwei von drei Stichen mit den stärksten Karten. Rufe Truco!, um die Punkte zu erhöhen. Wer zuerst 12 hat, gewinnt.</string>
     <string name="truco_variant_paulista">Paulista</string>
     <string name="truco_variant_paulista_desc">40 Karten; die aufgedeckte Karte (Vira) bestimmt die Manilhas, die stärksten Karten.</string>

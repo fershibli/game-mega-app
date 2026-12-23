@@ -1,4 +1,4 @@
-# Биска
+# Биска (брискола)
 
 🌐 [English](../../en/games/bisca.md) · [Português](../../pt-BR/games/bisca.md) · [Español](../../es/games/bisca.md) · [Français](../../fr/games/bisca.md) · [Italiano](../../it/games/bisca.md) · [Deutsch](../../de/games/bisca.md) · **Русский** · [日本語](../../ja/games/bisca.md) · [中文](../../zh-CN/games/bisca.md) · [العربية](../../ar/games/bisca.md)
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_escova">Escova</string>
+    <string name="game_escova">Escova (scopa)</string>
     <string name="howto_escova">Jouez une carte et prenez les cartes de la table qui font 15 avec elle. Videz la table pour faire une escova. Points pour le plus de cartes, de carreaux, de sept et le 7♦. Le premier à 15 gagne.</string>
     <string name="escova_table_pairs">Deux contre deux, partenaires face à face</string>
     <string name="escova_prompt_card">À vous : touchez une carte de votre main</string>

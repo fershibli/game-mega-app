@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_truco">Truco</string>
+    <string name="game_truco">Truco (bluff)</string>
     <string name="howto_truco">Gagnez deux plis sur trois avec les cartes les plus fortes. Criez Truco ! pour monter les points. Le premier camp à 12 gagne.</string>
     <string name="truco_variant_paulista">Paulista</string>
     <string name="truco_variant_paulista_desc">40 cartes ; la carte retournée (vira) choisit les manilhas, les plus fortes.</string>

@@ -47,7 +47,7 @@ Cartas (11) · Juegos de mesa (14) · Rompecabezas (26) · Juegos de destreza (2
 
 ## Los juegos
 
-- **Cartas:** Solitario · Buraco · Cacheta · Truco · Solitario Spider · Celdas libres · Pirámide · Sueca · Bisca · Corazones · Escoba
+- **Cartas:** Solitario · Buraco (canasta) · Cacheta (rummy) · Truco brasileño · Solitario Spider · Carta blanca · Pirámide · Sueca (triunfo) · Brisca · Corazones · Escoba
 - **Juegos de mesa:** Backgammon · Reversi · Damas · Ajedrez · Ajedrez chino · Ajedrez coreano · Shogi · Go · Cinco en raya · Cuatro en línea · Parchís · Juego del molino · Mancala · Batalla naval
 - **Rompecabezas:** Sudoku · Mahjong · Crucigrama · Tuberías · Une los colores · Puntos · Cubo mágico · Puzle de bloques · Gotas de color · Senku · Parejas · Sigue los colores · Nonograma · Kakuro · Sudoku de sumas · Sopa de letras · Anagramas · Palabra del día · Adivina la palabra · Criptograma · Laberinto · Apaga las luces · Empuja cajas · Une números · Tangram · Aparcamiento · Botellas de colores
 - **Juegos de destreza:** Serpiente · Pinball

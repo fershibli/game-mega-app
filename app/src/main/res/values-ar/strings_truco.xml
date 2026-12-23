@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_truco">تروكو</string>
+    <string name="game_truco">تروكو (خداع)</string>
     <string name="howto_truco">اربح لمتين من ثلاث بأقوى الأوراق. اصرخ Truco! لرفع النقاط. أول فريق يصل إلى 12 يفوز.</string>
     <string name="truco_variant_paulista">باوليستا</string>
     <string name="truco_variant_paulista_desc">40 ورقة؛ الورقة المكشوفة (الفيرا) تحدد المانيليا، أقوى الأوراق.</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_truco">Truco</string>
+    <string name="game_truco">Truco brasileño</string>
     <string name="howto_truco">Gana dos de tres bazas con las cartas más fuertes. Grita ¡Truco! para subir los puntos. Gana quien llega antes a 12.</string>
     <string name="truco_variant_paulista">Paulista</string>
     <string name="truco_variant_paulista_desc">40 cartas; la carta vuelta (vira) elige las manilhas, las cartas más fuertes.</string>

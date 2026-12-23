@@ -1,4 +1,4 @@
-# Truco
+# Truco (Bluff)
 
 Truco ist das fröhlichste Kartenspiel Brasiliens: Gewinne zwei von drei Stichen mit den stärksten Karten und rufe **„Truco!“**, damit die Runde mehr zählt. In Mili Games fragt die App vor jedem Spiel **Wie viele am Tisch?**: **2** (einer gegen einen) oder **4** (zwei gegen zwei, Partner sitzen sich gegenüber). Gegen den Computer ist zu viert auch dein Partner ein Computer; ihr könnt auch als Menschen **abwechselnd an einem Telefon** spielen.
 

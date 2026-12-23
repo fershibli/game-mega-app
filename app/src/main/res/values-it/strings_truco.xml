@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_truco">Truco</string>
+    <string name="game_truco">Truco brasiliano</string>
     <string name="howto_truco">Vinci due prese su tre con le carte più forti. Grida Truco! per alzare i punti. Vince chi arriva prima a 12.</string>
     <string name="truco_variant_paulista">Paulista</string>
     <string name="truco_variant_paulista_desc">40 carte; la carta scoperta (vira) sceglie le manilhas, le più forti.</string>
