@@ -27,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.rememberTextMeasurer
 import io.github.fershibli.megagames.R
 import io.github.fershibli.megagames.core.AppLanguage
+import io.github.fershibli.megagames.core.DealMaker
 import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.GameOutcome
 import io.github.fershibli.megagames.games.cards.Card
@@ -57,7 +58,10 @@ import io.github.fershibli.megagames.ui.components.tutorialSpot
 
 @Composable
 fun SolitaireGame(host: GameHost) {
-    LoadGame(host, SolitaireState.serializer(), { SolitaireState.deal(host.difficulty, Random.Default) }) { state ->
+    LoadGame(host, SolitaireState.serializer(), {
+        // A deal picked for how winnable it is (see SolitaireDeals), not pure luck.
+        DealMaker.make(SolitaireDeals(SolitaireStyles.drawCountOf(host.variant?.key)), host.difficulty, Random.Default).deal
+    }) { state ->
         SolitaireScreen(state, host)
     }
 }

@@ -130,6 +130,10 @@
     <string name="solitaire_passes">Осталось проходов колоды: %1$d</string>
     <string name="solitaire_finish">Завершить</string>
     <string name="solitaire_no_hint">Явного хода нет. Откройте карту из колоды.</string>
+    <string name="solitaire_variant_draw1">Открывать 1 карту</string>
+    <string name="solitaire_variant_draw1_desc">По одной карте из колоды. До любой карты колоды легко добраться.</string>
+    <string name="solitaire_variant_draw3">Открывать 3 карты</string>
+    <string name="solitaire_variant_draw3_desc">По три карты сразу, играть можно только верхнюю. Классический способ, чуть сложнее.</string>
 
     <!-- Reversi -->
     <string name="reversi_tie">Ничья!</string>
