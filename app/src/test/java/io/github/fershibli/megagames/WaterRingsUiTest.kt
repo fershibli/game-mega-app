@@ -96,7 +96,7 @@ class WaterRingsUiTest {
         val result = checkNotNull(outcome)
         assertTrue(result.won)
         val detail = result.detail.orEmpty()
-        assertTrue(detail, detail.contains("8 of 10 points, with 9 presses"))
+        assertTrue(detail, detail.contains("Points: 8 of 10 · Presses: 9"))
         assertTrue(detail.contains("Best score so far!"))
         world.flush()
         assertEquals(WaterRingsBest(8, 9), world.load("waterrings_best", WaterRingsRecords.serializer())?.best?.get(Difficulty.EASY.name))

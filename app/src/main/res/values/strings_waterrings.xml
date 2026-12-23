@@ -7,8 +7,8 @@
     <string name="waterrings_presses">Presses: %1$d</string>
     <string name="waterrings_points">Points: %1$d/%2$d</string>
     <string name="waterrings_best">Best: %1$d</string>
-    <string name="waterrings_best_game">Best so far: %1$d points with %2$d presses</string>
-    <string name="waterrings_final">%1$d of %2$d points, with %3$d presses</string>
+    <string name="waterrings_best_game">Best so far: points %1$d, presses %2$d</string>
+    <string name="waterrings_final">Points: %1$d of %2$d · Presses: %3$d</string>
     <string name="waterrings_new_best">Best score so far!</string>
     <string name="waterrings_left">Left pump</string>
     <string name="waterrings_right">Right pump</string>
