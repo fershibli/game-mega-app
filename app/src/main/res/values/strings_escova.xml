@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_escova">Escova</string>
+    <string name="game_escova">Escova (scopa)</string>
     <string name="howto_escova">Play a card and take table cards that add up to 15 with it. Clear the table for an escova. Points for most cards, diamonds, sevens and the 7♦. First to 15 wins.</string>
     <string name="escova_table_pairs">Two against two, partners sit across</string>
     <string name="escova_prompt_card">Your turn: tap a card in your hand</string>
