@@ -38,6 +38,7 @@ import io.github.fershibli.megagames.games.journey.Status as JourneyStatus
 import androidx.compose.ui.test.onNodeWithTag
 
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.core.SaveStore
 import io.github.fershibli.megagames.ui.screens.GameChoices
@@ -83,7 +84,7 @@ class ScreenshotTest {
     private val trucoChoices = GameChoices(variant = GameId.TRUCO.variants.first(), table = GameId.TRUCO.tables[1])
 
     /** A game's start page with [choices] chosen, scrolled to the question tagged [scrollTo] if given. */
-    private fun startShot(name: String, game: GameId, choices: GameChoices, settings: Settings = Settings(), scrollTo: String? = null) {
+    private fun startShot(name: String, game: GameId, choices: GameChoices, settings: Settings = Settings(), scrollTo: String? = null, toEnd: Boolean = false) {
         rule.setContent {
             MegaGamesTheme(settings) {
                 Box(Modifier.fillMaxSize().background(LocalPalette.current.background)) { StartScreen(game, choices, {}, {}, {}, {}) }
@@ -92,6 +93,11 @@ class ScreenshotTest {
         rule.waitForIdle()
         if (scrollTo != null) {
             rule.onNodeWithTag(scrollTo).performScrollTo()
+            rule.waitForIdle()
+        }
+        if (toEnd) {
+            // All the way down, where the sign that the page goes on is gone.
+            repeat(6) { rule.onNodeWithTag("start-page").performTouchInput { swipeUp() } }
             rule.waitForIdle()
         }
         save(name)
@@ -213,7 +219,7 @@ class ScreenshotTest {
     @Test fun startTrucoHighContrastPt() = startShot("start_truco_high_contrast_pt", GameId.TRUCO, trucoChoices, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST))
     @Test fun startTrucoBigTextPt() = startShot("start_truco_big_text_pt", GameId.TRUCO, trucoChoices, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = 1.4f))
     /** The same page with big text, scrolled to its last question. */
-    @Test fun startTrucoBigTextEndPt() = startShot("start_truco_big_text_end_pt", GameId.TRUCO, trucoChoices, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = 1.4f), scrollTo = "start-match")
+    @Test fun startTrucoBigTextEndPt() = startShot("start_truco_big_text_end_pt", GameId.TRUCO, trucoChoices, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = 1.4f), toEnd = true)
     @Test fun startBuracoPt() = startShot("start_buraco_pt", GameId.BURACO, GameChoices(table = GameId.BURACO.tables[2]), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), scrollTo = "start-table")
     @Test fun startPetPt() = startShot("start_pet_pt", GameId.PET, GameChoices(), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun howToSolitairePt() = shot("howto_solitaire_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
