@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Aquarium -->
+    <string name="game_aquarium">حوض السمك</string>
+    <string name="howto_aquarium">اعتنِ بأسماك صغيرة هادئة: أطعمها، وامسح الزجاج، وزيّن الحوض. تسبح ببطء ولا يموت شيء أبدًا.</string>
+    <string name="aquarium_fish_goldfish">سمكة ذهبية</string>
+    <string name="aquarium_fish_guppy">غوبي</string>
+    <string name="aquarium_fish_neon">سمكة النيون</string>
+    <string name="aquarium_fish_angel">سمكة الملاك</string>
+    <string name="aquarium_fish_clown">سمكة المهرج</string>
+    <string name="aquarium_fish_puffer">السمكة المنتفخة</string>
+    <string name="aquarium_deco_plant">نبتة مائية</string>
+    <string name="aquarium_deco_rocks">صخور</string>
+    <string name="aquarium_deco_shell">صدفة</string>
+    <string name="aquarium_deco_coral">مرجان</string>
+    <string name="aquarium_deco_chest">صندوق كنز</string>
+    <string name="aquarium_deco_castle">قلعة</string>
+    <string name="aquarium_need_food">الطعام</string>
+    <string name="aquarium_need_clean">النظافة</string>
+    <string name="aquarium_feed">إطعام</string>
+    <string name="aquarium_clean">تنظيف</string>
+    <string name="aquarium_decorate">تزيين</string>
+    <string name="aquarium_new_fish">سمكة جديدة</string>
+    <string name="aquarium_pearls">اللآلئ: %1$d</string>
+    <string name="aquarium_msg_calm">الأسماك تسبح بهدوء.</string>
+    <string name="aquarium_msg_hungry">الأسماك تريد بعض الطعام.</string>
+    <string name="aquarium_msg_dirty">الزجاج يحتاج إلى مسح.</string>
+    <string name="aquarium_msg_fed">لذيذ! الأسماك تقضم الرقائق.</string>
+    <string name="aquarium_msg_fed_pearls">لذيذ! لآلئ في الرمل: %1$d.</string>
+    <string name="aquarium_msg_cleaned">نظيف ولامع!</string>
+    <string name="aquarium_msg_cleaned_pearls">نظيف ولامع! لآلئ وجدتها: %1$d.</string>
+    <string name="aquarium_msg_hello">%1$s يحيّيك!</string>
+    <string name="aquarium_msg_decorate">اضغط شيئًا لشرائه، أو لإظهار ما لديك أو وضعه جانبًا.</string>
+    <string name="aquarium_msg_shop">اختر صديقًا جديدًا للحوض.</string>
+    <string name="aquarium_msg_all_fish">كل أنواع الأسماك تعيش هنا بالفعل.</string>
+    <string name="aquarium_msg_new">جديد في الحوض: %1$s</string>
+    <string name="aquarium_msg_shown">عاد إلى الحوض: %1$s</string>
+    <string name="aquarium_msg_put_away">وُضع جانبًا: %1$s</string>
+    <string name="aquarium_status_shown">في الحوض</string>
+    <string name="aquarium_status_hidden">موضوع جانبًا</string>
+    <string name="aquarium_status_here">يعيش هنا</string>
+    <string name="aquarium_buy_text">السعر باللآلئ: %1$d. لديك: %2$d.</string>
+    <string name="aquarium_buy">شراء</string>
+    <string name="aquarium_not_enough">تحتاج إلى بضع لآلئ أخرى. أطعم الأسماك وامسح الزجاج لتجدها.</string>
+    <string name="aquarium_scene">حوض سمك. أسماك تسبح: %1$d.</string>
+    <string name="tutorial_aquarium_tank">هذا حوض السمك الخاص بك. الأسماك تسبح ببطء، ولا يموت شيء هنا أبدًا.</string>
+    <string name="tutorial_aquarium_bars">هذان الشريطان يبيّنان الطعام ونظافة الزجاج. ينخفضان ببطء، حتى والتطبيق مغلق.</string>
+    <string name="tutorial_aquarium_feed">الأسماك جائعة. اضغط إطعام لتعطيها قليلًا من الرقائق.</string>
+    <string name="tutorial_aquarium_clean">الآن اضغط تنظيف لتمسح البقع الخضراء عن الزجاج.</string>
+    <string name="tutorial_aquarium_pearls">العناية بأسماك جائعة أو بزجاج متّسخ تجعلك تجد لآلئ في الرمل.</string>
+    <string name="tutorial_aquarium_decorate">باللآلئ تشتري زينة وأسماكًا جديدة. اضغط تزيين.</string>
+    <string name="tutorial_aquarium_rocks">اضغط الصخور لتضعها على الرمل.</string>
+    <string name="tutorial_aquarium_end">هذا كل شيء! زُرنا متى شئت: لا عجلة.</string>
+</resources>

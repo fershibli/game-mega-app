@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Aquarium -->
+    <string name="game_aquarium">Aquarium</string>
+    <string name="howto_aquarium">Prenez soin de petits poissons calmes : nourrissez-les, essuyez la vitre et décorez le bac. Ils nagent lentement et rien ne meurt jamais.</string>
+    <string name="aquarium_fish_goldfish">Poisson rouge</string>
+    <string name="aquarium_fish_guppy">Guppy</string>
+    <string name="aquarium_fish_neon">Néon</string>
+    <string name="aquarium_fish_angel">Scalaire</string>
+    <string name="aquarium_fish_clown">Poisson-clown</string>
+    <string name="aquarium_fish_puffer">Poisson-globe</string>
+    <string name="aquarium_deco_plant">Plante aquatique</string>
+    <string name="aquarium_deco_rocks">Rochers</string>
+    <string name="aquarium_deco_shell">Coquillage</string>
+    <string name="aquarium_deco_coral">Corail</string>
+    <string name="aquarium_deco_chest">Coffre au trésor</string>
+    <string name="aquarium_deco_castle">Château</string>
+    <string name="aquarium_need_food">Nourriture</string>
+    <string name="aquarium_need_clean">Propreté</string>
+    <string name="aquarium_feed">Nourrir</string>
+    <string name="aquarium_clean">Nettoyer</string>
+    <string name="aquarium_decorate">Décorer</string>
+    <string name="aquarium_new_fish">Nouveau poisson</string>
+    <string name="aquarium_pearls">Perles : %1$d</string>
+    <string name="aquarium_msg_calm">Les poissons nagent tranquillement.</string>
+    <string name="aquarium_msg_hungry">Les poissons aimeraient manger.</string>
+    <string name="aquarium_msg_dirty">La vitre aurait besoin d\'un coup d\'éponge.</string>
+    <string name="aquarium_msg_fed">Miam ! Les poissons grignotent les paillettes.</string>
+    <string name="aquarium_msg_fed_pearls">Miam ! Perles trouvées dans le sable : %1$d.</string>
+    <string name="aquarium_msg_cleaned">Tout propre !</string>
+    <string name="aquarium_msg_cleaned_pearls">Tout propre ! Perles trouvées : %1$d.</string>
+    <string name="aquarium_msg_hello">%1$s vous dit bonjour !</string>
+    <string name="aquarium_msg_decorate">Touchez un objet pour l\'acheter, ou pour montrer ou ranger ce que vous avez.</string>
+    <string name="aquarium_msg_shop">Choisissez un nouvel ami pour l\'aquarium.</string>
+    <string name="aquarium_msg_all_fish">Toutes les sortes de poissons vivent déjà ici.</string>
+    <string name="aquarium_msg_new">Nouveau dans l\'aquarium : %1$s</string>
+    <string name="aquarium_msg_shown">De retour dans l\'aquarium : %1$s</string>
+    <string name="aquarium_msg_put_away">Rangé : %1$s</string>
+    <string name="aquarium_status_shown">Dans l\'aquarium</string>
+    <string name="aquarium_status_hidden">Rangé</string>
+    <string name="aquarium_status_here">Vit ici</string>
+    <string name="aquarium_buy_text">Prix en perles : %1$d. Vous en avez : %2$d.</string>
+    <string name="aquarium_buy">Acheter</string>
+    <string name="aquarium_not_enough">Il manque quelques perles. Nourrissez les poissons et essuyez la vitre pour en trouver.</string>
+    <string name="aquarium_scene">Un aquarium. Poissons qui nagent : %1$d.</string>
+    <string name="tutorial_aquarium_tank">Voici votre aquarium. Les poissons nagent lentement, et ici rien ne meurt jamais.</string>
+    <string name="tutorial_aquarium_bars">Ces barres montrent la nourriture et la propreté de la vitre. Elles baissent lentement, même application fermée.</string>
+    <string name="tutorial_aquarium_feed">Les poissons ont faim. Touchez Nourrir pour leur donner une pincée de paillettes.</string>
+    <string name="tutorial_aquarium_clean">Touchez maintenant Nettoyer pour effacer les taches vertes de la vitre.</string>
+    <string name="tutorial_aquarium_pearls">S\'occuper de poissons affamés ou d\'une vitre sale fait trouver des perles dans le sable.</string>
+    <string name="tutorial_aquarium_decorate">Les perles achètent des décorations et de nouveaux poissons. Touchez Décorer.</string>
+    <string name="tutorial_aquarium_rocks">Touchez les rochers pour les poser sur le sable.</string>
+    <string name="tutorial_aquarium_end">C\'est tout ! Revenez quand vous voulez : rien ne presse.</string>
+</resources>

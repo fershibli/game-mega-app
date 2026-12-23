@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Aquarium -->
+    <string name="game_aquarium">Aquarium</string>
+    <string name="howto_aquarium">Look after calm little fish: feed them, wipe the glass and decorate the tank. They swim slowly and nothing ever dies.</string>
+    <string name="aquarium_fish_goldfish">Goldfish</string>
+    <string name="aquarium_fish_guppy">Guppy</string>
+    <string name="aquarium_fish_neon">Neon tetra</string>
+    <string name="aquarium_fish_angel">Angelfish</string>
+    <string name="aquarium_fish_clown">Clownfish</string>
+    <string name="aquarium_fish_puffer">Pufferfish</string>
+    <string name="aquarium_deco_plant">Water plant</string>
+    <string name="aquarium_deco_rocks">Rocks</string>
+    <string name="aquarium_deco_shell">Shell</string>
+    <string name="aquarium_deco_coral">Coral</string>
+    <string name="aquarium_deco_chest">Treasure chest</string>
+    <string name="aquarium_deco_castle">Castle</string>
+    <string name="aquarium_need_food">Food</string>
+    <string name="aquarium_need_clean">Clean</string>
+    <string name="aquarium_feed">Feed</string>
+    <string name="aquarium_clean">Clean</string>
+    <string name="aquarium_decorate">Decorate</string>
+    <string name="aquarium_new_fish">New fish</string>
+    <string name="aquarium_pearls">Pearls: %1$d</string>
+    <string name="aquarium_msg_calm">The fish swim calmly.</string>
+    <string name="aquarium_msg_hungry">The fish would like some food.</string>
+    <string name="aquarium_msg_dirty">The glass could use a wipe.</string>
+    <string name="aquarium_msg_fed">Yum! The fish nibble the flakes.</string>
+    <string name="aquarium_msg_fed_pearls">Yum! Pearls found in the sand: %1$d.</string>
+    <string name="aquarium_msg_cleaned">Sparkling clean!</string>
+    <string name="aquarium_msg_cleaned_pearls">Sparkling clean! Pearls found: %1$d.</string>
+    <string name="aquarium_msg_hello">%1$s says hello!</string>
+    <string name="aquarium_msg_decorate">Tap something to buy it, or to show or put away what you have.</string>
+    <string name="aquarium_msg_shop">Choose a new friend for the aquarium.</string>
+    <string name="aquarium_msg_all_fish">Every kind of fish already lives here.</string>
+    <string name="aquarium_msg_new">New in the aquarium: %1$s</string>
+    <string name="aquarium_msg_shown">Back in the aquarium: %1$s</string>
+    <string name="aquarium_msg_put_away">Put away: %1$s</string>
+    <string name="aquarium_status_shown">Shown</string>
+    <string name="aquarium_status_hidden">Put away</string>
+    <string name="aquarium_status_here">Lives here</string>
+    <string name="aquarium_buy_text">Price in pearls: %1$d. You have: %2$d.</string>
+    <string name="aquarium_buy">Buy</string>
+    <string name="aquarium_not_enough">A few more pearls are needed. Feed the fish and wipe the glass to find them.</string>
+    <string name="aquarium_scene">An aquarium. Fish swimming: %1$d.</string>
+    <string name="tutorial_aquarium_tank">This is your aquarium. The fish swim slowly, and nothing here ever dies.</string>
+    <string name="tutorial_aquarium_bars">These bars show the food and how clean the glass is. They go down slowly, even with the app closed.</string>
+    <string name="tutorial_aquarium_feed">The fish are hungry. Tap Feed to give them a pinch of flakes.</string>
+    <string name="tutorial_aquarium_clean">Now tap Clean to wipe the green spots off the glass.</string>
+    <string name="tutorial_aquarium_pearls">Caring for hungry fish or a dirty glass finds pearls in the sand.</string>
+    <string name="tutorial_aquarium_decorate">Pearls buy decorations and new fish. Tap Decorate.</string>
+    <string name="tutorial_aquarium_rocks">Tap the rocks to put them on the sand.</string>
+    <string name="tutorial_aquarium_end">That is all! Visit whenever you like: there is no hurry.</string>
+</resources>
