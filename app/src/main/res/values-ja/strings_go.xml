@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_go">囲碁</string>
-    <string name="howto_go">交互に交点へ石を置きます。空いた点を囲み、相手の石の呼吸点をすべてふさぐと取れます。両者がパスしたら、石と囲んだ点を数え、多いほうの勝ちです。</string>
+    <string name="howto_go">交互に交点へ石を置きます。陣地を囲み、石を取りましょう。多く囲んだほうの勝ちです。</string>
     <string name="go_variant_9">9路盤</string>
     <string name="go_variant_9_desc">小さくて早い。はじめるのに最適です。</string>
     <string name="go_variant_13">13路盤</string>

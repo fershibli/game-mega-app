@@ -2,7 +2,7 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">水中わなげ</string>
-    <string name="howto_waterrings">2つのポンプを押して水を動かし、輪をすべて棒に入れましょう。棒の台にある点の数が、そこに入れた輪の点数です（1〜3点）。輪はゆっくり沈み、失うものもなく、急ぐ必要もありません。ゲームの前に、スマホを回すと水が動くかどうかを選べます。</string>
+    <string name="howto_waterrings">2つのポンプを押して水を動かし、輪をすべて棒に入れましょう。急がなくて大丈夫、何も失いません。</string>
     <string name="waterrings_status">輪：%1$d/%2$d</string>
     <string name="waterrings_presses">押した回数：%1$d</string>
     <string name="waterrings_points">点数：%1$d/%2$d</string>

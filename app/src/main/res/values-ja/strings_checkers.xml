@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_checkers">チェッカー</string>
-    <string name="howto_checkers">黒いマスを斜めに進み、コンピューターの駒を飛び越えて取ります。相手の端まで進むとキングになります。相手の駒をすべて取るか、動けなくすれば勝ちです。</string>
+    <string name="howto_checkers">斜めに進み、相手の駒を飛び越えて取ります。相手の端まで進むとキングになります。</string>
     <string name="checkers_variant_brazilian">ブラジル式チェッカー</string>
     <string name="checkers_variant_brazilian_desc">8×8。駒は後ろにも取れ、キングは遠くまで動けます。一番多く取れる手が必須です。</string>
     <string name="checkers_variant_international">国際ドラフツ</string>

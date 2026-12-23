@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_xiangqi">シャンチー（中国象棋）</string>
-    <string name="howto_xiangqi">中国の将棋、シャンチーです。自分の赤い駒をタップし、緑の点をタップして動かします。駒の印が動き方を表しています。黒の将が逃げられないように追いつめれば勝ちです。</string>
+    <string name="howto_xiangqi">中国の将棋、シャンチーです。駒の印が動き方を表しています。黒の将を追いつめれば勝ちです。</string>
     <string name="xiangqi_pick_piece">あなたの番です：自分の赤い駒をタップしてください</string>
     <string name="xiangqi_pick_target">緑の点をタップするとそこへ動きます</string>
     <string name="xiangqi_check">王手！あなたの将がねらわれています。守りましょう</string>

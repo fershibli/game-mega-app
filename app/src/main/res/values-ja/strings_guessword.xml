@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_guessword">言葉あて</string>
-    <string name="howto_guessword">かくれた言葉を1文字ずつ当てましょう。言葉にない文字を選ぶと、花びらが1枚落ちます。最後の花びらが落ちる前に言葉を見つけましょう。1回に5つの言葉があります。</string>
+    <string name="howto_guessword">最後の花びらが落ちる前に、かくれた言葉を1文字ずつ当てましょう。</string>
     <string name="guessword_progress">%2$d問中%1$d問目 · 花びら：%3$d</string>
     <string name="guessword_clue">ヒント：%1$s</string>
     <string name="guessword_clue_hidden">このレベルではヒントは最初は出ません。「ヒント」をタップすると見られます。</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_janggi">チャンギ（朝鮮将棋）</string>
-    <string name="howto_janggi">韓国の将棋、チャンギです。自分の青い駒をタップし、緑の点をタップします。宮殿の中では斜めの線にそっても動けます。指す代わりにパスもできます。赤の将を追いつめれば勝ちです。</string>
+    <string name="howto_janggi">韓国の将棋、チャンギです。宮殿の中では斜めにも動けます。赤の将を追いつめれば勝ちです。</string>
     <string name="janggi_pick_piece">あなたの番です：自分の青い駒をタップしてください</string>
     <string name="janggi_pick_target">緑の点をタップするとそこへ動きます</string>
     <string name="janggi_check">王手！あなたの将がねらわれています。守りましょう</string>

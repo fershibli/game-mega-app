@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_farm">農場</string>
-    <string name="howto_farm">種をまき、水をやり、収穫しましょう。たまご・牛乳・羊毛を集め、納屋で売ったり、近所の人の注文に応えたりします。作物は本当の時間で育ち、枯れることはありません。</string>
+    <string name="howto_farm">種をまいて収穫し、動物の世話をしましょう。納屋で売ったり、近所の人の注文に応えたりします。急がなくて大丈夫。</string>
     <string name="farm_coins">コイン：%1$d</string>
     <string name="farm_stars">星：%1$d</string>
     <string name="farm_tab_orders">注文</string>

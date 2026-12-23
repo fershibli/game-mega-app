@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_journey">たびの物語</string>
-    <string name="howto_journey">ゆっくり遊べるターン制の冒険です。主人公と名前を選び、地図を旅して、宝箱を開け、仲間に出会いましょう。戦いはあわてなくて大丈夫。「こうげき」「まほう」「ぼうぎょ」「どうぐ」から選びます。敵にはそれぞれ弱点があり、「おすすめ」がよい手を教えてくれます。全員が倒れても、宿屋で元気に目覚め、何もなくしません。</string>
+    <string name="howto_journey">ゆっくり遊べるターン制の冒険です。地図を旅し、宝箱を開け、あわてずに戦いましょう。全員倒れても何も失いません。</string>
     <string name="journey_create_title">だれが旅に出ますか？</string>
     <string name="journey_name">名前</string>
     <string name="journey_start">出発</string>

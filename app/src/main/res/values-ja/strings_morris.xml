@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_morris">ナイン・メンズ・モリス</string>
-    <string name="howto_morris">交互にコマを点に置き、そのあと線に沿って動かします。3つ並べる（ミル）とコンピューターのコマを1つ取れます。相手のコマを2つにするか、動けなくすれば勝ちです。</string>
+    <string name="howto_morris">コマを点に置き、線に沿って動かします。3つ並べると相手のコマを1つ取れます。</string>
     <string name="morris_variant_nine">9個のミル</string>
     <string name="morris_variant_nine_desc">それぞれ9個、3つの正方形の盤。残り3個になると、どの点へも飛べます。</string>
     <string name="morris_variant_six">6個のミル</string>
