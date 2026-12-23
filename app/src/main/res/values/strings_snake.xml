@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_snake">Snake</string>
-    <string name="howto_snake">Guide the slow snake with the four arrows (or swipe) to eat the fruit; each fruit makes it one longer. On Easy it passes through the edges and only loses its tail if it touches itself; on Medium touching itself ends the game; on Hard the edges are walls too.</string>
+    <string name="howto_snake">Guide the snake with the arrows or a swipe to eat the fruit. Each fruit makes it longer: keep it from bumping into itself.</string>
     <string name="snake_length">Length: %1$d · Best: %2$d</string>
     <string name="snake_bump">Bump! The snake stops here</string>
     <string name="snake_final">Length: %1$d\nBest length: %2$d</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_farm">Farm</string>
-    <string name="howto_farm">Sow, water and harvest; collect eggs, milk and wool; sell in the barn and fill the neighbours\' orders. Crops grow in real time and never wilt.</string>
+    <string name="howto_farm">Sow, harvest and care for the animals. Sell in the barn and fill the neighbours\' orders, at your own pace.</string>
     <string name="farm_coins">Coins: %1$d</string>
     <string name="farm_stars">Stars: %1$d</string>
     <string name="farm_tab_orders">Orders</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_pyramid">Pyramid</string>
-    <string name="howto_pyramid">Remove two uncovered cards that add up to 13: Queen and Ace, Jack and 2, 10 and 3… A King goes on its own. Tap the deck to turn a new card. Clear the whole pyramid to win.</string>
+    <string name="howto_pyramid">Remove pairs of cards that add up to 13; a King goes on its own. Clear the whole pyramid to win.</string>
     <string name="pyramid_values">A = 1 · J = 11 · Q = 12 · K = 13</string>
     <string name="pyramid_left">Cards in the pyramid: %1$d</string>
     <string name="pyramid_passes">Deck turns left: %1$d</string>

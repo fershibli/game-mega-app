@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_xiangqi">Chinese chess</string>
-    <string name="howto_xiangqi">Chinese chess (xiangqi). Tap one of your red pieces, then a green dot to move it. The marks on each piece show how it moves. Trap the black general so that it cannot escape.</string>
+    <string name="howto_xiangqi">Chinese chess. The marks on each piece show how it moves. Trap the black general to win.</string>
     <string name="xiangqi_pick_piece">Your turn: tap one of your red pieces</string>
     <string name="xiangqi_pick_target">Tap a green dot to move there</string>
     <string name="xiangqi_check">Check! Your general is attacked: protect it</string>

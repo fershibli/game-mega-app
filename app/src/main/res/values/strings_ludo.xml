@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_ludo">Ludo</string>
-    <string name="howto_ludo">Roll the die and race your four pieces around the board to the center. You need a 6 to bring a piece out. Land on a rival piece to send it back home. Get all four pieces to the center first to win.</string>
+    <string name="howto_ludo">Roll the die and bring your four pieces to the center. Roll a 6 to leave home, and send rival pieces back.</string>
     <string name="ludo_variant_classic">Classic</string>
     <string name="ludo_variant_classic_desc">Star squares are safe, a 6 gives another roll, and three 6s in a row lose the turn.</string>
     <string name="ludo_variant_simple">Simple</string>

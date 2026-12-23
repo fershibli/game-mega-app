@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_checkers">Checkers</string>
-    <string name="howto_checkers">Move your pieces diagonally on the dark squares and jump over the computer’s pieces to capture them. Reach the far side to get a king. Take all its pieces or leave it without moves to win.</string>
+    <string name="howto_checkers">Move diagonally and jump over the other side\'s pieces to capture them. Reach the far side to get a king.</string>
     <string name="checkers_variant_brazilian">Brazilian checkers</string>
     <string name="checkers_variant_brazilian_desc">8×8. Men also capture backwards, kings move far, and you must take the most pieces.</string>
     <string name="checkers_variant_international">International draughts</string>
