@@ -1641,14 +1641,13 @@ class ScreenshotTest {
         save(name)
     }
 
-    /** Solitaire: the style of play (turn 1 or 3 cards) is chosen before the level, which now says how winnable the deal is. */
-    private fun solitaireStyleShot(name: String, settings: Settings) = shot(name, settings) {
-        io.github.fershibli.megagames.ui.screens.VariantScreen(GameId.SOLITAIRE, GameId.SOLITAIRE.variants.first(), {}, {}, {})
-    }
-    @Test fun solitaireStylePt() = solitaireStyleShot("solitaire_style_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
-    @Test fun solitaireStyleDarkPt() = solitaireStyleShot("solitaire_style_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
-    @Test fun solitaireStyleBigTextPt() = solitaireStyleShot("solitaire_style_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
-    @Test fun solitaireStyleEnglish() = solitaireStyleShot("solitaire_style", Settings())
+    /** Solitaire: the style of play (turn 1 or 3 cards) sits with the level, which now says how winnable the deal is. */
+    private fun solitaireStartShot(name: String, settings: Settings) =
+        startShot(name, GameId.SOLITAIRE, GameChoices(variant = GameId.SOLITAIRE.variants.first()), settings)
+    @Test fun startSolitairePt() = solitaireStartShot("start_solitaire_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun startSolitaireDarkPt() = solitaireStartShot("start_solitaire_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    @Test fun startSolitaireBigTextPt() = solitaireStartShot("start_solitaire_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+    @Test fun startSolitaireEnglish() = solitaireStartShot("start_solitaire", Settings())
     /** An Easy deal turning three cards. */
     @Test fun solitaireDraw3EasyPt() = gameShot("game_solitaire_draw3_easy_pt", GameId.SOLITAIRE, Difficulty.EASY, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), variant = "draw3")
 }
