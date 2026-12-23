@@ -1,7 +1,7 @@
 57 juegos clásicos en una app pequeña, pensada para que las personas mayores jueguen con comodidad: piezas grandes, buen contraste, zoom en todos los tableros y botones al alcance del pulgar.
 
 JUEGOS
-• Cartas: Solitario · Buraco · Cacheta · Truco · Solitario Spider · Celdas libres · Pirámide · Sueca · Bisca · Corazones · Escoba
+• Cartas: Solitario · Buraco · Cacheta · Truco · Solitario Spider · Carta blanca · Pirámide · Sueca · Bisca · Corazones · Escoba
 • Juegos de mesa: Backgammon · Reversi · Damas · Ajedrez · Ajedrez chino · Ajedrez coreano · Shogi · Go · Cinco en raya · Cuatro en línea · Parchís · Juego del molino · Mancala · Batalla naval
 • Rompecabezas: Sudoku · Mahjong · Crucigrama · Tuberías · Une los colores · Puntos · Cubo mágico · Puzle de bloques · Gotas de color · Senku · Parejas · Sigue los colores · Nonograma · Kakuro · Sudoku de sumas · Sopa de letras · Anagramas · Palabra del día · Adivina la palabra · Criptograma · Laberinto · Apaga las luces · Empuja cajas · Une números · Tangram · Aparcamiento · Botellas de colores
 • Juegos de destreza: Serpiente · Pinball
