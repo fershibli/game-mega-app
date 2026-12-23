@@ -1,5 +1,6 @@
 package io.github.fershibli.megagames
 
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -50,7 +51,7 @@ class WaterRingsUiTest {
         rule.waitForIdle()
         rule.mainClock.advanceTimeBy(800)
         // While held, the round button shows pushed in.
-        rule.onNodeWithTag("waterrings-left").assert(androidx.compose.ui.test.isSelected())
+        rule.onNodeWithTag("waterrings-left").assertIsSelected()
         rule.onNodeWithTag("waterrings-left").performTouchInput { up() }
         rule.waitForIdle()
         rule.waitUntil(5_000) { shown("Presses: 1") }
