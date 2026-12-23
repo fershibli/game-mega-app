@@ -1545,6 +1545,12 @@ class ScreenshotTest {
     /** No pour left, in Portuguese: Undo offered with how many are left (Medium), then none left (Hard). */
     @Test fun bottlesNoMovesPt() = noMovesShot("game_bottles_no_moves_pt", Difficulty.MEDIUM, 0, "Você ainda pode desfazer")
     @Test fun bottlesNoUndoPt() = noMovesShot("game_bottles_no_undo_pt", Difficulty.HARD, 2, "não pode mais desfazer")
+    // The dexterity group (Snake and Pinball) at the top of the home screen.
+    private val dexterityFirst = io.github.fershibli.megagames.ui.screens.HomeOrder.Default.let { d ->
+        d.copy(categories = listOf(io.github.fershibli.megagames.core.GameCategory.CALM_ACTION) + d.categories.filter { it != io.github.fershibli.megagames.core.GameCategory.CALM_ACTION })
+    }
+    @Test fun homeDexterity() = shot("home_dexterity") { HomeScreen({}, {}, order = dexterityFirst) }
+    @Test fun homeDexterityPt() = shot("home_dexterity_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) { HomeScreen({}, {}, order = dexterityFirst) }
 
     private fun noMovesShot(name: String, difficulty: Difficulty, undos: Int, waitText: String) {
         val store = SaveStore(org.robolectric.RuntimeEnvironment.getApplication()).apply { clear() }
