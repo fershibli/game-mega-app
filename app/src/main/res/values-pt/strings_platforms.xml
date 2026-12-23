@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_platforms">Plataformas</string>
-    <string name="howto_platforms">Leve seu gatinho da esquerda para a direita por fases curtas, até a casinha no fim de cada uma. Segure uma seta da cruz para andar e aperte Pular (ou a seta para cima, ou toque na cena) para pular laguinhos, subir degraus e passar por cima de caracóis lentos. Um laguinho ou um caracol dá um susto no gatinho: ele perde um coração e volta para a última bandeira que alcançou, nunca para o começo. Cada casinha conta uma fase, devolve um coração e abre uma fase nova, um pouco mais longa; as fases nunca acabam. O Fácil é lento e tem 5 corações; o Médio tem 4 e o Difícil 3, com laguinhos mais largos e mais caracóis. O jogo pausa sozinho quando você sai.</string>
+    <string name="howto_platforms">Leve o gatinho até a casinha no fim de cada fase. Segure uma seta para andar e aperte Pular nos laguinhos e caracóis.</string>
     <string name="platforms_score">Fases: %1$d · Recorde: %2$d</string>
     <string name="platforms_hearts">Corações: %1$d de %2$d</string>
     <string name="platforms_bump">Ops, um caracol! De volta à bandeira.</string>

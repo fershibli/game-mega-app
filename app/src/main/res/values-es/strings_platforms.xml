@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_platforms">Plataformas</string>
-    <string name="howto_platforms">Lleva a tu gatito de izquierda a derecha por fases cortas, hasta la casita al final de cada una. Mantén pulsada una flecha de la cruz para caminar y pulsa Saltar (o la flecha de arriba, o toca la escena) para saltar charcas, subir escalones y pasar por encima de caracoles lentos. Una charca o un caracol le dan un susto al gatito: pierde un corazón y vuelve a la última bandera que alcanzó, nunca al principio. Cada casita cuenta una fase, devuelve un corazón y abre una fase nueva, un poco más larga; las fases nunca se acaban. Fácil es lento y tiene 5 corazones; Medio tiene 4 y Difícil 3, con charcas más anchas y más caracoles. El juego se pausa solo cuando sales.</string>
+    <string name="howto_platforms">Lleva a tu gatito hasta la casita al final de cada fase. Mantén pulsada una flecha para caminar y pulsa Saltar sobre charcos y caracoles.</string>
     <string name="platforms_score">Fases: %1$d · Récord: %2$d</string>
     <string name="platforms_hearts">Corazones: %1$d de %2$d</string>
     <string name="platforms_bump">¡Uy, un caracol! De vuelta a la bandera.</string>
