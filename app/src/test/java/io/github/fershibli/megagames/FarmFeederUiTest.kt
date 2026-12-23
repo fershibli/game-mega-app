@@ -99,7 +99,7 @@ class FarmFeederUiTest {
         assertEquals(1, w.upgrades.feeder)
         assertEquals(25, w.coins)
         assertEquals(mapOf("lettuce" to 5, "corn" to 2), w.barn)
-        // Bought once, it leaves the list and stands in the paddock with its pin.
+        // Bought once, it leaves the list.
         rule.onNodeWithTag("farm-upgrade-feeder").assertDoesNotExist()
     }
 
@@ -109,7 +109,6 @@ class FarmFeederUiTest {
         show()
         rule.onNodeWithTag("farm-feeder").assertContentDescriptionContains("Feeder", substring = true)
             .assertContentDescriptionContains("In the feeder: 0 of ${FarmUpgradeValues.FEEDER_PORTIONS}", substring = true)
-        rule.onAllNodes(hasTestTag("farm-pin-feeder")).fetchSemanticsNodes().let { assertEquals(1, it.size) }
         rule.onNodeWithTag("farm-feeder").performClick()
         rule.waitForIdle()
         // The foods of the hen and of the cow, crop first; nothing else from the barn.
@@ -147,12 +146,25 @@ class FarmFeederUiTest {
     }
 
     @Test
-    fun theFeederCanBeOpenedFromItsPin() {
-        seed(farm())
+    fun theFeederCanBeOpenedFromTheBuyMenuToo() {
+        seed(farm(feederFood = mapOf("corn" to 2)))
         show()
-        rule.onNodeWithTag("farm-pin-feeder").performClick()
+        rule.onNodeWithTag("farm-shop").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-shop-feeder").performScrollTo().performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-feeder-list").assertExists()
+        rule.onNodeWithTag("farm-feeder-room").assertTextEquals("In the feeder: 2 of ${FarmUpgradeValues.FEEDER_PORTIONS}")
+    }
+
+    @Test
+    fun aTapOnTheCowBesideTheTroughStillTapsTheCow() {
+        // Three animals: the cow stands third, beside the trough.
+        seed(farm().let { it.copy(pens = it.pens + Pen("cow", t - 10 * min, adopted = t - 5 * hour, fedUntil = t + 3 * hour)) })
+        show()
+        rule.onNodeWithTag("farm-pen-2").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-feeder-list").assertDoesNotExist()
     }
 
     @Test

@@ -111,17 +111,6 @@ object FarmMap {
     fun penBounds(grid: IsoGrid, index: Int, art: PixelArt): Rect = pictureBounds(art, penFoot(grid, index), farmPixel(grid))
 
     /**
-     * Where the animal at [index] and the bubbles over it may reach on the screen: no pin label
-     * covers it, so a hungry animal's bubble always stays in sight.
-     */
-    fun penReach(grid: IsoGrid, index: Int): Rect {
-        val (c, r) = pens[index]
-        val f = grid.center(c, r)
-        val px = farmPixel(grid)
-        return Rect(f.x - px * 18, f.y - px * 34, f.x + px * 18, f.y + px * 3)
-    }
-
-    /**
      * The cell of the automatic feeder: inside the paddock, in its back corner on the field's side,
      * beside the third animal and never under one, whatever the size of the paddock.
      */
@@ -1075,26 +1064,31 @@ object FarmSprites {
     /**
      * The automatic feeder in the paddock: a small wooden trough on two legs, empty, and with food
      * heaped in it (greens and grain, whatever was put in). Narrow enough to stand next to an animal.
+     * Both are the same size, so the feeder's place on the screen never moves.
      */
     val trough = pixelArt(
-        "$OUTLINE w=C8955A W=8B5E34 e=5D4030",
-        "........",
-        "oooooooo",
-        "owwwwwwo",
-        "oeeeeeeo",
-        ".oWWWWo.",
-        ".oW..Wo.",
-        ".oo..oo.",
+        "$OUTLINE w=C8955A W=8B5E34 l=E0B27A e=5D4030",
+        "..........",
+        "..........",
+        "oooooooooo",
+        "olllllllwo",
+        "oeeeeeeeeo",
+        "owwwwwwwwo",
+        ".oWWWWWWo.",
+        ".oWo..oWo.",
+        ".oo....oo.",
     )
     val troughFull = pixelArt(
         "$OUTLINE w=C8955A W=8B5E34 g=6BBF4A y=FBC02D G=4E9A3E",
-        "..ogyo..",
-        "oyggyGyo",
-        "owwwwwwo",
-        "oGygyGgo",
-        ".oWWWWo.",
-        ".oW..Wo.",
-        ".oo..oo.",
+        "...oggo...",
+        ".oogyGyoo.",
+        "oyGgygGgyo",
+        "oGygGyGygo",
+        "oyGgyGgyGo",
+        "owwwwwwwwo",
+        ".oWWWWWWo.",
+        ".oWo..oWo.",
+        ".oo....oo.",
     )
 }
 

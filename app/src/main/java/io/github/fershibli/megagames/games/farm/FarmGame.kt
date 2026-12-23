@@ -272,7 +272,6 @@ private data class Spot(val tag: String, val bounds: Rect, val label: String, va
 /** The pins of the mill and the lake (the others use their window's key). */
 private const val PIN_MILL = "mill"
 private const val PIN_LAKE = "lake"
-private const val PIN_FEEDER = "feeder"
 
 /** The gap between a pin and its building, or between two pins that had to stack. */
 private val PIN_GAP = 6.dp
@@ -700,6 +699,7 @@ private fun SceneTab(
     val onPen by rememberUpdatedState<(Int) -> Unit> { tapPen(it) }
     val onMill by rememberUpdatedState<() -> Unit> { tapMill() }
     val onLake by rememberUpdatedState<() -> Unit> { tapLake() }
+    val onFeeder by rememberUpdatedState<() -> Unit> { time(); feeding = true }
     val onOpen by rememberUpdatedState(open)
     // Orders that can go now, sacks waiting at the mill and fish in the net: the pins show them as a number.
     val deliverable = w.orders.count { FarmRules.canDeliver(w, it, now) } + w.specials.count { FarmRules.canDeliver(w, it, now) }
@@ -715,7 +715,6 @@ private fun SceneTab(
             Panel.ACHIEVEMENTS.key to { open(Panel.ACHIEVEMENTS) },
             PIN_MILL to { tapMill() },
             PIN_LAKE to { tapLake() },
-            PIN_FEEDER to { feeding = true },
         ),
     )
     // Back first brings a scrolled or zoomed scene home, and only then opens the settings (below this game).
@@ -752,16 +751,18 @@ private fun SceneTab(
                     // The wood-fired oven next to the mill (backlog item 32) opens the mill's card, where it bakes.
                     val hasOven = FarmRules.hasOven(w)
                     val oven = FarmTarget.of(grid, FarmMap.OVEN, FarmMap.ovenBounds(grid), minTargetPx)
-                    // The automatic feeder in the paddock: its pin opens it (a tap around it is for the animal beside it).
+                    // The automatic feeder in the paddock opens its window. It stands next to an animal: a tap
+                    // near both goes to whichever middle is nearer.
                     val hasFeeder = FarmRules.hasFeeder(w)
                     val feeder = FarmMap.feederBounds(grid)
+                    val feederTarget = FarmMap.touchTarget(feeder, minTargetPx)
                     val description = stringResource(R.string.farm_scene, w.plots.size, w.pens.size)
                     Canvas(
                         Modifier
                             .fillMaxSize()
                             .testTag("farm-scene")
                             .semantics { contentDescription = description }
-                            .pointerInput(w.plots.size, w.pens.size, w.mill != null, w.lake != null, hasOven, grid.origin, grid.tileW, house, barn, truck, mill, lake, oven, mailbox) {
+                            .pointerInput(w.plots.size, w.pens.size, w.mill != null, w.lake != null, hasOven, hasFeeder, grid.origin, grid.tileW, house, barn, truck, mill, lake, oven, mailbox) {
                                 detectTapGestures { pos ->
                                     // The pins stand above everything else, with a big enough target each.
                                     pinBoxes.entries.firstOrNull { pos in FarmMap.touchTarget(it.value, minTargetPx) }
@@ -780,6 +781,13 @@ private fun SceneTab(
                                         .filter { pos in it.first }
                                         .minByOrNull { (it.first.center - pos).getDistanceSquared() }
                                         ?.let { return@detectTapGestures it.second() }
+                                    if (hasFeeder && pos in feederTarget) {
+                                        val toFeeder = (feeder.center - pos).getDistanceSquared()
+                                        val toAnimal = w.pens.indices.filter { it < FarmMap.pens.size }
+                                            .minOfOrNull { i -> (FarmMap.penBounds(grid, i, FarmSprites.animals.getValue(w.pens[i].kind)[0]).center - pos).getDistanceSquared() }
+                                            ?: Float.MAX_VALUE
+                                        if (toFeeder <= toAnimal) return@detectTapGestures onFeeder()
+                                    }
                                     val hit = FarmMap.hit(grid, pos, w.plots.size, w.pens.size) ?: return@detectTapGestures
                                     if (hit.first) onPlot(hit.second) else onPen(hit.second)
                                 }
@@ -911,11 +919,10 @@ private fun SceneTab(
                             FarmPin(Panel.BARN.key, stringResource(Panel.BARN.label), barn.box, 0),
                             if (w.mill != null) FarmPin(PIN_MILL, millName, mill.box, sacksReady) else null,
                             if (w.lake != null) FarmPin(PIN_LAKE, lakeName, lake.box, fishReady) else null,
-                            if (hasFeeder) FarmPin(PIN_FEEDER, feederName, feeder, 0) else null,
                         ),
                         // The oven and the mailbox have no pin (they open the mill's card and the orders), but no
-                        // label may cover them either, nor an animal with its bubbles (a hungry one shows what it eats).
-                        listOfNotNull(if (hasOven) oven.box else null, mailbox.box) + w.pens.indices.filter { it < FarmMap.pens.size }.map { FarmMap.penReach(grid, it) },
+                        // label may cover them either, nor the feeder in the paddock.
+                        listOfNotNull(if (hasOven) oven.box else null, mailbox.box, if (hasFeeder) feeder else null),
                         p, minTargetPx, pinBoxes,
                     )
                 }
@@ -977,6 +984,13 @@ private fun SceneTab(
                 if (FarmRules.toBuild(w).isNotEmpty() || openUpgrades(w).isNotEmpty()) {
                     val label = if (FarmRules.toBuild(w).isNotEmpty()) R.string.farm_build else R.string.farm_upgrades
                     BigButton(stringResource(label), { shopping = false; building = true }, Modifier.fillMaxWidth().testTag("farm-build"), style = ButtonStyle.SECONDARY)
+                }
+                // The automatic feeder, once built: the same window as a tap on its trough.
+                if (FarmRules.hasFeeder(w)) {
+                    MenuButton(
+                        feederName, feederRoom.format(FarmRules.feederTotal(w), FarmRules.feederPortions(w)),
+                        { shopping = false; feeding = true }, Modifier.testTag("farm-shop-feeder"),
+                    )
                 }
                 BigButton(stringResource(R.string.close), { shopping = false }, Modifier.fillMaxWidth().testTag("farm-shop-close"), style = ButtonStyle.SECONDARY)
             }
