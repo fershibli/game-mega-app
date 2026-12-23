@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_crossing">Wege überqueren</string>
+    <string name="howto_crossing">Hilf deinem kleinen Tier hinüber, von der Wiese unten bis zum Garten oben. Jede Berührung eines Pfeils (oder ein Wischen, oder eine Berührung des Weges) lässt es ein Feld weit hüpfen. Auf Straßen wartest du auf eine Lücke zwischen den Autos; in Flüssen hüpfst du auf die Baumstämme, die dich mitnehmen. Ein Auto oder das Wasser erschrecken dein Tier: Es verliert ein Herz und kehrt zum letzten Grasstreifen zurück, nie zum Anfang. Jeder erreichte Garten zählt eine Überquerung und gibt ein Herz zurück; das Spiel endet, wenn die Herzen aufgebraucht sind. Leicht ist langsam und hat 5 Herzen; Mittel hat 4 und Schwer 3, mit mehr Verkehr. Das Spiel pausiert von selbst, wenn du es verlässt.</string>
+    <string name="crossing_score">Überquerungen: %1$d · Rekord: %2$d</string>
+    <string name="crossing_hearts">Herzen: %1$d von %2$d</string>
+    <string name="crossing_bump">Huch, ein Schreck! Zurück aufs Gras.</string>
+    <string name="crossing_splash">Platsch! Zurück aufs Gras.</string>
+    <string name="crossing_home">Angekommen! Weiter zur nächsten Überquerung.</string>
+    <string name="crossing_over">Keine Herzen mehr. Gut gemacht!</string>
+    <string name="crossing_final">Überquerungen: %1$d\nRekord: %2$d</string>
+    <string name="crossing_new_best">Dein Rekord an Überquerungen!</string>
+    <string name="crossing_board">Weg mit Straßen und Flüssen. Überquerung Nummer: %1$d</string>
+    <string name="crossing_up">Hoch</string>
+    <string name="crossing_down">Runter</string>
+    <string name="crossing_left">Links</string>
+    <string name="crossing_right">Rechts</string>
+    <string name="crossing_pause">Pause</string>
+    <string name="crossing_continue">Weiter</string>
+    <string name="crossing_start">Starten</string>
+    <string name="crossing_paused">Pause. Lass dir Zeit.</string>
+    <string name="crossing_ready">Los geht’s, wann du willst</string>
+    <string name="crossing_variant_chick">Küken</string>
+    <string name="crossing_variant_chick_desc">Ein rundes gelbes Küken. Alle Tiere spielen gleich.</string>
+    <string name="crossing_variant_bunny">Häschen</string>
+    <string name="crossing_variant_bunny_desc">Ein weißes Häschen mit langen Ohren.</string>
+    <string name="crossing_variant_turtle">Schildkröte</string>
+    <string name="crossing_variant_turtle_desc">Eine grüne Schildkröte, die aus ihrem Panzer schaut.</string>
+    <string name="crossing_variant_hedgehog">Igel</string>
+    <string name="crossing_variant_hedgehog_desc">Ein kleiner Igel mit weichen Stacheln.</string>
+</resources>

@@ -1,6 +1,6 @@
 # 12 — Ação calma: jogos novos
 
-Aprovados; ainda não começados. Sempre **calmos**: velocidade baixa no Fácil, pausa automática (`rememberRunning`) e nada de reflexo exigente. Usam `games/arcade/` (`GameTicker`, `Records`, `KeepBest`, `PadButton`) e, depois do item 01, pixel art.
+Aprovados; o primeiro (Atravessar vias) está em andamento, os outros ainda não começaram. Sempre **calmos**: velocidade baixa no Fácil, pausa automática (`rememberRunning`) e nada de reflexo exigente. Usam `games/arcade/` (`GameTicker`, `Records`, `KeepBest`, `PadButton`) e, depois do item 01, pixel art.
 
 | Jogo | Notas |
 |---|---|
@@ -14,4 +14,5 @@ Aprovados; ainda não começados. Sempre **calmos**: velocidade baixa no Fácil,
 | Quebra-tijolos | Raquete grande e bola lenta; fases desenhadas |
 | Invasores | Naves que descem devagar; sem morte instantânea (escudos) |
 | Plataforma | Personagem que anda e pula com botões grandes; fases curtas, sem inimigos rápidos e com pontos de retorno frequentes |
+| Atravessar vias | Pedido de quem decide o produto (23/12/2026): "atravessar faixas, atravessar obstáculos... atravessar vias" e "deixar escolher o bichinho". Um bichinho escolhido (pintinho, coelhinho, tartaruga ou ouriço) pula do campo até o jardim, por ruas com carros lentos e rios com troncos; susto tira um coração e volta para a última faixa de grama, nunca para o começo. Em andamento na branch `feat/crossing` |
 | ~~Pinball~~ | Feito no PR #64; a evolução visual está no item 04 |

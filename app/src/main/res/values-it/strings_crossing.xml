@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_crossing">Attraversare le vie</string>
+    <string name="howto_crossing">Aiuta il tuo animaletto ad attraversare, dal prato in basso fino al giardino in alto. Ogni tocco su una freccia (o uno scorrimento del dito, o un tocco sull’attraversamento) lo fa saltare di una casella. Sulle strade aspetta uno spazio tra le auto; nei fiumi salta sui tronchi, che ti portano con sé. Un’auto o l’acqua spaventano il tuo animaletto: perde un cuore e torna all’ultima striscia d’erba, mai all’inizio. Ogni giardino raggiunto conta un attraversamento e restituisce un cuore; la partita finisce quando i cuori finiscono. Facile è lento e ha 5 cuori; Medio ne ha 4 e Difficile 3, con strade più trafficate. Il gioco si mette in pausa da solo quando esci.</string>
+    <string name="crossing_score">Attraversamenti: %1$d · Record: %2$d</string>
+    <string name="crossing_hearts">Cuori: %1$d su %2$d</string>
+    <string name="crossing_bump">Ops, che spavento! Di nuovo sull’erba.</string>
+    <string name="crossing_splash">Splash! Di nuovo sull’erba.</string>
+    <string name="crossing_home">Arrivato! Al prossimo attraversamento.</string>
+    <string name="crossing_over">Niente più cuori. Bravo!</string>
+    <string name="crossing_final">Attraversamenti: %1$d\nRecord: %2$d</string>
+    <string name="crossing_new_best">Il tuo record di attraversamenti!</string>
+    <string name="crossing_board">Attraversamento con strade e fiumi. Attraversamento numero: %1$d</string>
+    <string name="crossing_up">Su</string>
+    <string name="crossing_down">Giù</string>
+    <string name="crossing_left">Sinistra</string>
+    <string name="crossing_right">Destra</string>
+    <string name="crossing_pause">Pausa</string>
+    <string name="crossing_continue">Continua</string>
+    <string name="crossing_start">Inizia</string>
+    <string name="crossing_paused">In pausa. Con calma.</string>
+    <string name="crossing_ready">Inizia quando vuoi</string>
+    <string name="crossing_variant_chick">Pulcino</string>
+    <string name="crossing_variant_chick_desc">Un pulcino giallo e rotondo. Tutti gli animali giocano allo stesso modo.</string>
+    <string name="crossing_variant_bunny">Coniglietto</string>
+    <string name="crossing_variant_bunny_desc">Un coniglietto bianco dalle lunghe orecchie.</string>
+    <string name="crossing_variant_turtle">Tartaruga</string>
+    <string name="crossing_variant_turtle_desc">Una tartaruga verde che spunta dal guscio.</string>
+    <string name="crossing_variant_hedgehog">Riccio</string>
+    <string name="crossing_variant_hedgehog_desc">Un piccolo riccio dagli aculei morbidi.</string>
+</resources>

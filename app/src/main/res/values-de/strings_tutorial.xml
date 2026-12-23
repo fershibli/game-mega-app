@@ -84,4 +84,15 @@
     <string name="tutorial_bottles_hint_to">Gieße sie jetzt in die gestrichelte Flasche, auf das andere Rot.</string>
     <string name="tutorial_bottles_undo">Versehen? Rückgängig gießt zurück. Eine Flasche voll mit einer Farbe bekommt einen Korken.</string>
     <string name="tutorial_bottles_end">Das war’s! Sortiere jede Farbe, Zug um Zug. Viel Spaß!</string>
+    <string name="tutorial_crossing_goal">Hilf deinem Tier hinüber, von der Wiese unten bis zum Garten oben.</string>
+    <string name="tutorial_crossing_animal">Das ist dein Tier. Du wählst es vor jedem Spiel.</string>
+    <string name="tutorial_crossing_hop">Jede Berührung eines Pfeils lässt es ein Feld weit hüpfen. Hoch geht nach vorn.</string>
+    <string name="tutorial_crossing_road">Auf den Straßen fahren Autos. Hüpf, wenn der Weg frei ist: auf Leicht sind sie langsam.</string>
+    <string name="tutorial_crossing_your_hop">Du bist dran: Hüpf auf den Grasstreifen.</string>
+    <string name="tutorial_crossing_grass">Gras ist sicher. Nach einem Schreck kehrt dein Tier zum letzten Grasstreifen zurück, nie zum Anfang.</string>
+    <string name="tutorial_crossing_river">Im Fluss bleibst du auf den Baumstämmen: Sie nehmen dich mit. Das Wasser macht platsch.</string>
+    <string name="tutorial_crossing_log">Hüpf auf den Baumstamm.</string>
+    <string name="tutorial_crossing_hearts">Jeder Schreck kostet ein Herz. Jeder erreichte Garten gibt eins zurück und bringt eine neue Überquerung.</string>
+    <string name="tutorial_crossing_pause">Pause hält alles an, und das Spiel pausiert von selbst, wenn du es verlässt. Lass dir Zeit.</string>
+    <string name="tutorial_crossing_end">Gute Überquerung!</string>
 </resources>
