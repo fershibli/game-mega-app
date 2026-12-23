@@ -3,7 +3,6 @@
     <!-- Navigation -->
     <string name="choose_game">Wähle ein Spiel</string>
     <string name="choose_difficulty">Wähle den Schwierigkeitsgrad</string>
-    <string name="confirm">Bestätigen</string>
     <string name="back">Zurück</string>
     <string name="settings">Einstellungen</string>
     <string name="close">Schließen</string>
@@ -105,6 +104,7 @@
     <string name="onehand_rotate">Drücken und kreisen</string>
     <string name="onehand_rotate_desc">Gedrückt halten und Kreise zeichnen: im Uhrzeigersinn vergrößern, gegen den Uhrzeigersinn verkleinern. Zweimal tippen und ziehen zum Verschieben.</string>
     <string name="default_difficulty">Standard-Schwierigkeit</string>
+    <string name="default_difficulty_desc">Für Spiele, die du noch nicht gespielt hast. Danach merkt sich jedes Spiel den zuletzt gewählten Schwierigkeitsgrad.</string>
     <string name="section_about">Über</string>
     <string name="about_text">Mili Games ist kostenlos und quelloffen. Es gibt keine Werbung, keine Konten und keine In-App-Käufe.</string>
     <string name="about_privacy">Datenschutz: Die App nutzt kein Internet und sammelt keine Daten. Deine Einstellungen und dein laufendes Spiel bleiben nur auf diesem Telefon.</string>
@@ -130,6 +130,10 @@
     <string name="solitaire_passes">Verbleibende Durchgänge: %1$d</string>
     <string name="solitaire_finish">Zu Ende spielen</string>
     <string name="solitaire_no_hint">Kein klarer Zug. Versuch es mit dem Stapel.</string>
+    <string name="solitaire_variant_draw1">1 Karte aufdecken</string>
+    <string name="solitaire_variant_draw1_desc">Eine Karte nach der anderen vom Stapel. Jede Karte im Stapel ist leicht zu erreichen.</string>
+    <string name="solitaire_variant_draw3">3 Karten aufdecken</string>
+    <string name="solitaire_variant_draw3_desc">Drei Karten auf einmal, und nur die oberste darf gespielt werden. Die klassische Art, etwas schwerer.</string>
 
     <!-- Reversi -->
     <string name="reversi_tie">Unentschieden!</string>
@@ -218,7 +222,7 @@
     <string name="vibrate_moves">In den Spielen</string>
     <string name="vibrate_moves_desc">Ein leichtes Vibrieren beim Berühren des Spielbretts oder einer Karte.</string>
     <string name="vibrate_buttons">Tasten und Menüs</string>
-    <string name="vibrate_buttons_desc">Ein Vibrieren bei Tasten, Schaltern und dem Stufenrad.</string>
+    <string name="vibrate_buttons_desc">Ein Vibrieren bei Tasten, Schaltern und Optionen.</string>
     <string name="vibrate_alerts">Spielende</string>
     <string name="vibrate_alerts_desc">Ein anderes Vibrieren, wenn du gewinnst oder verlierst.</string>
     <string name="learn_to_play">So wird gespielt</string>

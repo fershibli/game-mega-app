@@ -1,12 +1,14 @@
 package io.github.fershibli.megagames.games
 
-import io.github.fershibli.megagames.core.Difficulty
+import io.github.fershibli.megagames.core.GameId
 import io.github.fershibli.megagames.games.cards.Card
+import io.github.fershibli.megagames.games.cards.Decks
 import io.github.fershibli.megagames.games.cards.Suit
 import io.github.fershibli.megagames.games.solitaire.Move
 import io.github.fershibli.megagames.games.solitaire.Pile
 import io.github.fershibli.megagames.games.solitaire.Solitaire
 import io.github.fershibli.megagames.games.solitaire.SolitaireState
+import io.github.fershibli.megagames.games.solitaire.SolitaireStyles
 import io.github.fershibli.megagames.games.solitaire.TCard
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -19,7 +21,7 @@ import kotlin.random.Random
 class SolitaireTest {
     @Test
     fun dealHas52UniqueCardsInTheRightShape() {
-        val s = SolitaireState.deal(Difficulty.EASY, Random(3))
+        val s = SolitaireState.deal(Decks.standard(Random(3)), drawCount = 1)
         val all = s.stock + s.tableau.flatten().map { it.card }
         assertEquals(52, all.toSet().size)
         assertEquals((1..7).toList(), s.tableau.map { it.size })
@@ -28,11 +30,22 @@ class SolitaireTest {
     }
 
     @Test
-    fun drawCountsAndPassesFollowDifficulty() {
-        assertEquals(1, SolitaireState.deal(Difficulty.EASY, Random(1)).drawCount)
-        assertEquals(3, SolitaireState.deal(Difficulty.MEDIUM, Random(1)).drawCount)
-        val hard = SolitaireState.deal(Difficulty.HARD, Random(1))
-        var s = hard
+    fun theStyleOfPlaySetsHowManyCardsAreTurned() {
+        assertEquals(1, SolitaireStyles.drawCountOf("draw1"))
+        assertEquals(3, SolitaireStyles.drawCountOf("draw3"))
+        assertEquals(1, SolitaireStyles.drawCountOf(null)) // a game saved before the styles existed
+        assertEquals(listOf("draw1", "draw3"), GameId.SOLITAIRE.variants.map { it.key })
+        for (draw in listOf(1, 3)) {
+            val s = SolitaireState.deal(Decks.standard(Random(1)), draw)
+            assertEquals(draw, s.drawCount)
+            assertEquals(-1, s.passesLeft) // both styles: unlimited passes through the deck
+        }
+    }
+
+    @Test
+    fun aGameSavedWithALimitOfPassesKeepsIt() {
+        // Before the styles, Hard allowed 3 passes; such a saved game still plays by its rules.
+        var s = SolitaireState.deal(Decks.standard(Random(1)), 3).copy(passesLeft = 2)
         repeat(8) { s = Solitaire.tapStock(s)!! } // 24 cards, 3 at a time
         assertTrue(s.stock.isEmpty())
         s = Solitaire.tapStock(s)!! // recycle 1

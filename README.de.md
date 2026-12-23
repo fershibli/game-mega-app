@@ -72,7 +72,7 @@ Alle Regeln und Tipps: **[Anleitung](docs/de/user-guide.md)**.
 
 ## Für ältere Menschen gemacht
 
-- **Ganz einfache Bedienung**: Spiel wählen (nur ein Bild, kein Lesen nötig) → ein paar kurze Fragen beantworten, eine pro Bildschirm (Regeln lesen oder weiter zum Spiel, wer spielt, der Schwierigkeitsgrad) → spielen. Das Zahnrad (⚙) ist immer in derselben Ecke.
+- **Ganz einfache Bedienung**: Spiel wählen (nur ein Bild, kein Lesen nötig) → seine Seite, mit allen Fragen auf einmal (wer spielt, der Schwierigkeitsgrad...) und deinen letzten Antworten schon ausgewählt → **Spielen**. Das Zahnrad (⚙) ist immer in derselben Ecke.
 - **Tasten dort, wo der Daumen ist**: Fast alle Tasten liegen in der unteren Hälfte des Bildschirms. Der **Linkshänder-Modus** spiegelt sie.
 - **Einhand-Modus**: Das Zahnrad wird zu einer schwebenden Blase, die sich an den Bildschirmrand schmiegt; der Zoom funktioniert mit **Doppeltippen** oder **Drücken und kreisen**.
 - **Einstellbare Textgröße und Größe von Spielsteinen und Tasten** (80 % bis 160 %).
@@ -109,7 +109,7 @@ Einzelheiten: **[Vertrauen, Datenschutz und Sicherheit](docs/de/trust.md)** · [
 
 | Schwierigkeitsgrad | Einstellungen | Weiterspielen? | Buraco (Portugiesisch) |
 |---|---|---|---|
-| <img src="docs/screenshots/difficulty.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_buraco_pt.png" width="180"> |
+| <img src="docs/screenshots/start_mahjong.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_buraco_pt.png" width="180"> |
 
 Alle Bildschirmfotos werden automatisch aus dem echten Code erzeugt (siehe [Building](docs/en/building.md#screenshots), auf Englisch).
 

@@ -13,3 +13,6 @@
 *.p12
 *.p12.enc
 keystore.properties
+
+# Python bytecode
+__pycache__/

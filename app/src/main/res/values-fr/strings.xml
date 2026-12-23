@@ -3,7 +3,6 @@
 <resources>
     <string name="choose_game">Choisissez votre jeu</string>
     <string name="choose_difficulty">Choisissez la difficulté</string>
-    <string name="confirm">Confirmer</string>
     <string name="back">Retour</string>
     <string name="settings">Réglages</string>
     <string name="close">Fermer</string>
@@ -101,6 +100,7 @@
     <string name="onehand_rotate">Appuyer et tourner</string>
     <string name="onehand_rotate_desc">Gardez le doigt appuyé, puis faites des cercles : dans le sens des aiguilles d’une montre pour agrandir, dans l’autre sens pour réduire. Touchez deux fois et glissez pour vous déplacer.</string>
     <string name="default_difficulty">Difficulté par défaut</string>
+    <string name="default_difficulty_desc">Pour les jeux auxquels vous n’avez pas encore joué. Ensuite, chaque jeu garde le dernier niveau choisi.</string>
     <string name="section_about">À propos</string>
     <string name="about_text">Mili Games est gratuit et open source. Pas de publicité, pas de compte, pas d’achats intégrés.</string>
     <string name="about_privacy">Confidentialité : l’application n’utilise pas Internet et ne collecte aucune donnée. Vos réglages et la partie en cours restent uniquement sur ce téléphone.</string>
@@ -124,6 +124,10 @@
     <string name="solitaire_passes">Tours de talon restants : %1$d</string>
     <string name="solitaire_finish">Terminer</string>
     <string name="solitaire_no_hint">Pas de coup évident. Essayez le talon.</string>
+    <string name="solitaire_variant_draw1">Retourner 1 carte</string>
+    <string name="solitaire_variant_draw1_desc">Une carte à la fois du talon. Chaque carte du talon est facile à atteindre.</string>
+    <string name="solitaire_variant_draw3">Retourner 3 cartes</string>
+    <string name="solitaire_variant_draw3_desc">Trois cartes à la fois, et seule celle du dessus se joue. La façon classique, un peu plus difficile.</string>
 
     <string name="reversi_tie">Égalité !</string>
     <string name="reversi_ai_passed">L’ordinateur n’avait aucun coup. À vous de nouveau.</string>
@@ -205,7 +209,7 @@
     <string name="vibrate_moves">Dans les jeux</string>
     <string name="vibrate_moves_desc">Une légère vibration quand vous touchez le plateau ou une carte.</string>
     <string name="vibrate_buttons">Boutons et menus</string>
-    <string name="vibrate_buttons_desc">Une vibration sur les boutons, les interrupteurs et la roue des niveaux.</string>
+    <string name="vibrate_buttons_desc">Une vibration sur les boutons, les interrupteurs et les options.</string>
     <string name="vibrate_alerts">Fin de partie</string>
     <string name="vibrate_alerts_desc">Une vibration différente quand vous gagnez ou perdez.</string>
     <string name="learn_to_play">Apprendre à jouer</string>

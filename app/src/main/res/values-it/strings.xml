@@ -3,7 +3,6 @@
     <!-- Navigation -->
     <string name="choose_game">Scegli il gioco</string>
     <string name="choose_difficulty">Scegli la difficoltà</string>
-    <string name="confirm">Conferma</string>
     <string name="back">Indietro</string>
     <string name="settings">Impostazioni</string>
     <string name="close">Chiudi</string>
@@ -105,6 +104,7 @@
     <string name="onehand_rotate">Premi e gira</string>
     <string name="onehand_rotate_desc">Tieni premuto e disegna dei cerchi: in senso orario ingrandisci, in senso antiorario rimpicciolisci. Tocca due volte e trascina per spostarti.</string>
     <string name="default_difficulty">Difficoltà predefinita</string>
+    <string name="default_difficulty_desc">Per i giochi che non hai ancora provato. Poi ogni gioco ricorda l’ultimo livello scelto.</string>
     <string name="section_about">Informazioni</string>
     <string name="about_text">Mili Games è gratuito e open source. Non ha pubblicità, account né acquisti nell’app.</string>
     <string name="about_privacy">Privacy: l’app non usa internet e non raccoglie dati. Le tue impostazioni e la partita in corso restano solo su questo telefono.</string>
@@ -130,6 +130,10 @@
     <string name="solitaire_passes">Giri del mazzo rimasti: %1$d</string>
     <string name="solitaire_finish">Completa</string>
     <string name="solitaire_no_hint">Nessuna mossa utile. Pesca dal mazzo.</string>
+    <string name="solitaire_variant_draw1">Girare 1 carta</string>
+    <string name="solitaire_variant_draw1_desc">Una carta alla volta dal mazzo. Ogni carta del mazzo è facile da raggiungere.</string>
+    <string name="solitaire_variant_draw3">Girare 3 carte</string>
+    <string name="solitaire_variant_draw3_desc">Tre carte alla volta, e si gioca solo quella in cima. Il modo classico, un po\' più difficile.</string>
 
     <!-- Reversi -->
     <string name="reversi_tie">Pareggio!</string>
@@ -219,7 +223,7 @@
     <string name="vibrate_moves">Nei giochi</string>
     <string name="vibrate_moves_desc">Una vibrazione leggera quando tocchi il tavoliere o una carta.</string>
     <string name="vibrate_buttons">Pulsanti e menu</string>
-    <string name="vibrate_buttons_desc">Una vibrazione su pulsanti, interruttori e ruota del livello.</string>
+    <string name="vibrate_buttons_desc">Una vibrazione su pulsanti, interruttori e opzioni.</string>
     <string name="vibrate_alerts">Fine della partita</string>
     <string name="vibrate_alerts_desc">Una vibrazione diversa quando vinci o perdi.</string>
     <string name="learn_to_play">Impara a giocare</string>

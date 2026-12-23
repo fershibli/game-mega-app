@@ -49,7 +49,7 @@ MainActivity
  └─ MegaGamesApp (state machine, see "Navigation")
      ├─ MegaGamesTheme ── palette (6 variants), language, text and piece size, settings as CompositionLocals
      ├─ SetupScreen (first run) / HomeScreen / SettingsScreen
-     ├─ IntroScreen → VariantScreen → ModeScreen → DifficultyScreen → TableScreen
+     ├─ StartScreen
      ├─ HowToScreen (Learn to play page) / TutorialScreen (lesson on the game's own board)
      └─ GameScreen ── TopBar + gear, in-game settings, "continue?", restart and end-of-game dialogs
           └─ GameContent(game) ── one composable per game
@@ -100,7 +100,7 @@ Gemeinsame Teile: `cards/` (Kartenspiel, Zeichnen der Karten, Plätze um einen T
 
 ## Navigation, Ersteinrichtung und Einstellungen
 
-- Die **Navigation** ist ein `sealed interface Screen`. Vom Menü bis zum Spiel fragt jeder Bildschirm genau eine Sache, und ein Spiel zeigt nur die Schritte, die es hat: `Intro` (So wird gespielt oder Weiter zum Spiel) → `ChooseVariant` (die Regeln) → `ChooseMode` (mit dem Computer oder abwechselnd) → `ChooseDifficulty` (mit der Länge des Matches und dem Zeitlimit) → `ChooseTable` (wie viele am Tisch). Die Zurück-Taste des Telefons geht einen Schritt zurück und schaltet innerhalb eines Spiels die Spieleinstellungen ein und aus, damit niemand ein Spiel versehentlich verlässt.
+- Die **Navigation** ist ein `sealed interface Screen`. Vom Menü bis zum Spiel gibt es eine einzige Seite, `Start` (`StartScreen`): So wird gespielt und alle Fragen, die das Spiel hat (die Regeln, mit dem Computer oder abwechselnd, der Schwierigkeitsgrad, wie viele am Tisch, die Länge des Matches und das Zeitlimit), jede als Reihe großer Optionen mit den letzten Antworten schon ausgewählt (`ChoiceStore`, der auch die Stufe jedes Spiels speichert), sodass **Spielen** das Spiel startet. Ein Spiel zeigt nur die Fragen, die es hat. Die Zurück-Taste des Telefons führt zurück zur Liste und schaltet innerhalb eines Spiels die Spieleinstellungen ein und aus, damit niemand ein Spiel versehentlich verlässt.
 - **Ersteinrichtung**: Nach einer Neuinstallation stellt `SetupScreen` ein paar Fragen, eine pro Bildschirm (Schriftgröße, Hand, wie die Spiele aufgelistet werden, hell oder dunkel, Schwierigkeitsgrad). Jede Antwort wird sofort als Einstellung gespeichert. `skipSetupForExistingUser` läuft ein einziges Mal: Wer von einer Version ohne Ersteinrichtung aktualisiert (eine gespeicherte Einstellung, eine angefangene Partie oder eine Welt ist schon auf dem Telefon), sieht sie nie.
 - **Einstellungen** sind eine unveränderliche `data class`, die bei jeder Änderung in `SharedPreferences` gespeichert und der ganzen Oberfläche über `CompositionLocal`s bereitgestellt wird. Unbekannte Werte fallen auf den Standard zurück, sodass alte Einstellungsdateien weiter geladen werden.
 - **Gemerkte Auswahlen** (`ChoiceStore`) sind keine Einstellungen: die Regeln, die Spielweise, die Plätze, die Länge des Matches und das Zeitlimit, die beim letzten Mal für jedes Spiel gewählt wurden (vorausgewählt, damit ein Tippen das Spiel startet), die Sprache, die für ein Spiel gewählt wurde, das es in der App-Sprache nicht gibt, wie oft jeder Zoom-Hinweis gezeigt wurde, und die Reihenfolge auf dem Startbildschirm („das zuletzt gespielte zuerst“, getrennt für die Liste in Gruppen und für die einzige Liste gespeichert).

@@ -12,6 +12,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.performTouchInput
 import io.github.fershibli.megagames.core.AppJson
@@ -29,10 +30,10 @@ import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.core.SettingsStore
 import io.github.fershibli.megagames.core.TableSize
 import io.github.fershibli.megagames.games.reversi.ReversiGame
-import io.github.fershibli.megagames.ui.screens.DifficultyScreen
+import io.github.fershibli.megagames.ui.screens.GameChoices
 import io.github.fershibli.megagames.ui.screens.InGameActions
 import io.github.fershibli.megagames.ui.screens.SettingsScreen
-import io.github.fershibli.megagames.ui.screens.TableScreen
+import io.github.fershibli.megagames.ui.screens.StartScreen
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
 import io.github.fershibli.megagames.ui.theme.wait
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -56,29 +57,42 @@ class TakeTurnsTest {
     private val english = Settings(language = AppLanguage.ENGLISH)
 
     @Test
-    fun theModeScreenOffersTakingTurnsAndExplainsIt() {
+    fun theStartPageOffersTakingTurnsAndExplainsIt() {
         var together: Boolean? = null
         rule.setContent {
-            MegaGamesTheme(english) {
-                io.github.fershibli.megagames.ui.screens.ModeScreen(GameId.REVERSI, initialTogether = true, onConfirm = { together = it }, onBack = {}, onSettings = {})
-            }
+            MegaGamesTheme(english) { StartScreen(GameId.REVERSI, GameChoices(together = true), { together = it.together }, {}, {}, {}) }
         }
         rule.onNodeWithText("How do you want to play?").assertIsDisplayed()
         rule.onNodeWithText("Nobody plays against the computer", substring = true).assertIsDisplayed()
-        // The way played last time comes chosen: one tap confirms it.
-        rule.onNodeWithText("Confirm").performClick()
+        // People taking turns need no level: the computer doesn't play.
+        assertEquals(0, rule.onAllNodesWithText("Choose the difficulty").fetchSemanticsNodes().size)
+        // The way played last time comes chosen: one tap on Play starts it.
+        rule.onNodeWithTag("start-play").performClick()
         assertEquals(true, together)
         rule.onNodeWithText("Play with the computer").performClick()
-        rule.onNodeWithText("Confirm").performClick()
+        rule.onNodeWithText("Choose the difficulty").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithTag("start-play").performClick()
         assertEquals(false, together)
     }
 
     @Test
-    fun theLevelScreenOnlyAsksTheDifficulty() {
-        rule.setContent { MegaGamesTheme(english) { DifficultyScreen(GameId.REVERSI, Difficulty.EASY, {}, {}, {}) } }
+    fun theStartPageOnlyAsksWhatTheGameHas() {
+        rule.setContent { MegaGamesTheme(english) { StartScreen(GameId.SUDOKU, GameChoices(), {}, {}, {}, {}) } }
+        rule.onNodeWithText("Learn to play").assertIsDisplayed()
         rule.onNodeWithText("Choose the difficulty").assertIsDisplayed()
-        assertEquals(0, rule.onAllNodesWithText("Take turns on this phone").fetchSemanticsNodes().size)
-        assertEquals(0, rule.onAllNodesWithText("Learn to play").fetchSemanticsNodes().size)
+        for (question in listOf("How do you want to play?", "Which rules do you play?", "How many at the table?", "Match")) {
+            assertEquals(question, 0, rule.onAllNodesWithText(question).fetchSemanticsNodes().size)
+        }
+    }
+
+    @Test
+    fun aPastimeStartPageHasNoQuestions() {
+        var played = false
+        rule.setContent { MegaGamesTheme(english) { StartScreen(GameId.PET, GameChoices(), { played = true }, {}, {}, {}) } }
+        assertEquals(0, rule.onAllNodesWithText("Choose the difficulty").fetchSemanticsNodes().size)
+        assertEquals(0, rule.onAllNodesWithText("How do you want to play?").fetchSemanticsNodes().size)
+        rule.onNodeWithTag("start-play").performClick()
+        assertTrue(played)
     }
 
     @Test
@@ -110,16 +124,17 @@ class TakeTurnsTest {
     }
 
     @Test
-    fun tableScreenPreselectsAndConfirms() {
-        val tables = listOf(TableSize(2), TableSize(4, R.string.reversi_dark))
+    fun theTableIsPreselectedAndExplained() {
+        val tables = GameId.TRUCO.tables
         var picked: TableSize? = null
-        rule.setContent { MegaGamesTheme(english) { TableScreen(GameId.SUDOKU, false, tables[1], { picked = it }, {}, {}, tables) } }
-        rule.onNodeWithText("How many at the table?").assertIsDisplayed()
-        rule.onNodeWithText("You and 3 computer players").assertIsDisplayed()
-        rule.onNodeWithText("Confirm").performClick()
+        rule.setContent { MegaGamesTheme(english) { StartScreen(GameId.TRUCO, GameChoices(variant = GameId.TRUCO.variants.first(), table = tables[1]), { picked = it.table }, {}, {}, {}) } }
+        rule.onNodeWithText("How many at the table?").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("You and 3 computer players").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithTag("start-play").performClick()
         assertEquals(tables[1], picked)
-        rule.onNodeWithText("You and 1 computer player").performClick()
-        rule.onNodeWithText("Confirm").performClick()
+        rule.onNodeWithTag("start-table-0").performScrollTo().performClick()
+        rule.onNodeWithText("You and 1 computer player").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithTag("start-play").performClick()
         assertEquals(tables[0], picked)
     }
 

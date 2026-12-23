@@ -72,7 +72,7 @@ Reglas completas y consejos: **[Guía de uso](docs/es/user-guide.md)**.
 
 ## Pensada para personas mayores
 
-- **Navegación muy sencilla**: elige el juego (solo imágenes, no hace falta leer) → responde a unas pocas preguntas cortas, una por pantalla (aprender a jugar o ir al juego, quién juega, la dificultad) → juega. El engranaje (⚙) siempre está en la misma esquina.
+- **Navegación muy sencilla**: elige el juego (solo imágenes, no hace falta leer) → su página, con todas las preguntas a la vez (quién juega, la dificultad…) y tus últimas respuestas ya elegidas → **Jugar**. El engranaje (⚙) siempre está en la misma esquina.
 - **Botones al alcance del pulgar**: casi todos los botones de acción están en la mitad inferior de la pantalla. El **modo zurdo** los refleja.
 - **Modo una mano**: el engranaje se convierte en una burbuja flotante que se esconde en el borde; el zoom funciona con **doble toque** o **mantener y girar**.
 - **Tamaño de texto y de piezas/botones ajustable** (del 80 % al 160 %).
@@ -109,7 +109,7 @@ Detalles: **[Confianza, privacidad y seguridad](docs/es/trust.md)** · [SECURITY
 
 | Dificultad | Ajustes | ¿Continuar? | Conectar (daltonismo) |
 |---|---|---|---|
-| <img src="docs/screenshots/difficulty.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_connect_colorblind.png" width="180"> |
+| <img src="docs/screenshots/start_mahjong.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_connect_colorblind.png" width="180"> |
 
 Todas las capturas se generan automáticamente desde el código real (ver [Compilar](docs/es/building.md#capturas)).
 

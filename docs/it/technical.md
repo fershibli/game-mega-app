@@ -49,7 +49,7 @@ MainActivity
  └─ MegaGamesApp (state machine, see "Navigation")
      ├─ MegaGamesTheme ── palette (6 variants), language, text and piece size, settings as CompositionLocals
      ├─ SetupScreen (first run) / HomeScreen / SettingsScreen
-     ├─ IntroScreen → VariantScreen → ModeScreen → DifficultyScreen → TableScreen
+     ├─ StartScreen
      ├─ HowToScreen (Learn to play page) / TutorialScreen (lesson on the game's own board)
      └─ GameScreen ── TopBar + gear, in-game settings, "continue?", restart and end-of-game dialogs
           └─ GameContent(game) ── one composable per game
@@ -100,7 +100,7 @@ Parti condivise: `cards/` (mazzo, disegno delle carte, posti intorno al tavolo, 
 
 ## Navigazione, configurazione iniziale e impostazioni
 
-- La **navigazione** è una `sealed interface Screen`. Dal menu a un gioco ogni schermata chiede una sola cosa, e un gioco mostra solo i passaggi che ha: `Intro` (Impara a giocare o Vai al gioco) → `ChooseVariant` (le regole) → `ChooseMode` (con il computer o a turno) → `ChooseDifficulty` (con la durata della sfida e il limite di tempo) → `ChooseTable` (quanti al tavolo). Il pulsante Indietro del telefono torna indietro di un passaggio e, dentro un gioco, apre e chiude le impostazioni di gioco, così nessuno esce da una partita per errore.
+- La **navigazione** è una `sealed interface Screen`. Dal menu a un gioco c’è una sola pagina, `Start` (`StartScreen`): Impara a giocare e tutte le domande che il gioco ha (le regole, con il computer o a turno, la difficoltà, quanti al tavolo, la durata della sfida e il limite di tempo), ognuna come una fila di grandi opzioni con le ultime risposte già scelte (`ChoiceStore`, che conserva anche il livello di ogni gioco), così **Gioca** avvia la partita. Un gioco mostra solo le domande che ha. Il pulsante Indietro del telefono torna all’elenco e, dentro un gioco, apre e chiude le impostazioni di gioco, così nessuno esce da una partita per errore.
 - **Configurazione iniziale**: dopo una nuova installazione `SetupScreen` fa poche domande, una per schermata (dimensione del testo, mano, come sono elencati i giochi, chiaro o scuro, difficoltà). Ogni risposta viene salvata subito come impostazione. `skipSetupForExistingUser` viene eseguito una sola volta: chi aggiorna da una versione senza la configurazione (un’impostazione salvata, una partita in corso o un mondo già presente sul telefono) non la vede mai.
 - Le **impostazioni** sono una `data class` immutabile, salvata in `SharedPreferences` a ogni modifica e fornita a tutta l’interfaccia tramite `CompositionLocal`. I valori sconosciuti tornano al valore predefinito, così i vecchi file delle impostazioni continuano a caricarsi.
 - Le **scelte ricordate** (`ChoiceStore`) non sono impostazioni: le regole, il modo di giocare, i posti, la durata della sfida e il limite di tempo scelti l’ultima volta per ogni gioco (già selezionati, così un tocco avvia il gioco), la lingua scelta per un gioco che non è disponibile nella lingua dell’app, quante volte è stato mostrato ogni avviso di zoom e l’ordine della schermata iniziale (“prima l’ultimo giocato”, conservato sia per l’elenco a gruppi sia per l’elenco unico).

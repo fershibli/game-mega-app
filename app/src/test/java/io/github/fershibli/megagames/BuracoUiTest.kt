@@ -35,7 +35,8 @@ import io.github.fershibli.megagames.games.buraco.Buraco
 import io.github.fershibli.megagames.games.buraco.BuracoAi
 import io.github.fershibli.megagames.games.buraco.BuracoRules
 import io.github.fershibli.megagames.games.buraco.BuracoState
-import io.github.fershibli.megagames.ui.screens.TableScreen
+import io.github.fershibli.megagames.ui.screens.GameChoices
+import io.github.fershibli.megagames.ui.screens.StartScreen
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -86,7 +87,7 @@ class BuracoUiTest {
             MegaGamesTheme(english) {
                 val chosen = setup
                 if (chosen == null) {
-                    TableScreen(GameId.BURACO, false, GameId.BURACO.tables.first(), { setup = PlaySetup(seats = it.seats, teams = it.teams) }, {}, {})
+                    StartScreen(GameId.BURACO, GameChoices(table = GameId.BURACO.tables.first()), { setup = PlaySetup(seats = it.table!!.seats, teams = it.table!!.teams) }, {}, {}, {})
                 } else {
                     val host = remember(chosen) { GameHost(GameId.BURACO, Difficulty.EASY, null, store, null, chosen) {} }
                     GameContent(GameId.BURACO, host)
@@ -95,7 +96,7 @@ class BuracoUiTest {
         }
         rule.onNodeWithText("Three pairs: partners sit opposite each other").assertExists()
         rule.onNodeWithText("Two teams of three: partners sit in every other seat").performScrollTo().performClick()
-        rule.onNodeWithText("Confirm").performClick()
+        rule.onNodeWithTag("start-play").performClick()
         val start = await(store) { it.players == 6 }!!
         assertEquals(2, start.sides)
         assertEquals(List(6) { 11 }, start.hands.map { it.size })
@@ -111,18 +112,18 @@ class BuracoUiTest {
             MegaGamesTheme(english) {
                 val chosen = setup
                 if (chosen == null) {
-                    TableScreen(GameId.BURACO, false, GameId.BURACO.tables.first(), { setup = PlaySetup(seats = it.seats, teams = it.teams) }, {}, {})
+                    StartScreen(GameId.BURACO, GameChoices(table = GameId.BURACO.tables.first()), { setup = PlaySetup(seats = it.table!!.seats, teams = it.table!!.teams) }, {}, {}, {})
                 } else {
                     val host = remember(chosen) { GameHost(GameId.BURACO, Difficulty.EASY, null, store, null, chosen) {} }
                     GameContent(GameId.BURACO, host)
                 }
             }
         }
-        rule.onNodeWithText("How many at the table?").assertIsDisplayed()
-        rule.onNodeWithText("In pairs: partners sit opposite each other").assertIsDisplayed()
+        rule.onNodeWithText("How many at the table?").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("In pairs: partners sit opposite each other").performScrollTo().assertIsDisplayed()
         // Four are offered in pairs and each for themselves: pick the pairs by their note.
         rule.onNodeWithText("In pairs: partners sit opposite each other").performClick()
-        rule.onNodeWithText("Confirm").performClick()
+        rule.onNodeWithTag("start-play").performClick()
         val start = await(store) { it.players == 4 }!!
         assertEquals(2, start.sides)
         assertEquals(listOf(11, 11, 11, 11), start.hands.map { it.size })

@@ -44,7 +44,7 @@ The first time it opens on a fresh install (not after an update), the app asks a
 After that, the app has only three kinds of screens.
 
 1. **Choose your game.** A grid of pictures, two per row. Each picture *is* the game (a sudoku grid, cards, a backgammon board…), with its name on a soft strip at the bottom. A name too long for the strip ends in "…": tap and hold the picture to read the rest. The list scrolls endlessly in both directions — keep scrolling and the games come round again. Tap a picture to choose it.
-2. **A few short questions, one per screen.** First the game's picture with a sentence about it: **Learn to play** opens the whole page of rules (in games that have a lesson, such as Solitaire, it first teaches on the board itself: a hand shows each move, then it is your turn to try), and **Go to the game** moves on. Then, only when the game has them: which rules to play, **How do you want to play?** (with the computer, or people taking turns on this phone) and the difficulty, on a scroll wheel with **Easy / Medium / Hard** (the block puzzle also has **Very hard**). What you chose last time, and your default difficulty, are already selected, so **Confirm** is enough. **Back** returns one step.
+2. **The game's page.** The game's picture with a sentence about it and **Learn to play**, which opens the whole page of rules (in games that have a lesson, such as Solitaire, it first teaches on the board itself: a hand shows each move, then it is your turn to try). Below, on the same page, come the questions the game has, each as a row of big buttons: which rules to play, **How do you want to play?** (with the computer, or people taking turns on this phone), the difficulty (**Easy / Medium / Hard**; the block puzzle also has **Very hard**), **How many at the table?**, the match length or the time limit. What you chose the last time you played that game is already selected, so **Play** starts it with one tap; to change something, tap another button first. A game you have never played starts on your default difficulty. **Back** returns to the list.
 3. **The game.** The game name is at the top and the **gear ⚙** is in the top-right corner, exactly where it was on the first screen. Game buttons (undo, hint…) are at the bottom, near your thumb.
 
 The **gear** opens the settings. Inside a game, settings also show three big buttons at the bottom:
@@ -57,7 +57,7 @@ The phone's **Back** button/gesture inside a game opens (or closes) the settings
 
 ## Playing together on one phone
 
-Some games can also be played by people sitting together, taking turns on the same phone. On the screen **How do you want to play?**, choose **Take turns on this phone** (on a tablet: *…on this tablet*). Nobody plays against the computer.
+Some games can also be played by people sitting together, taking turns on the same phone. On the game's page, under **How do you want to play?**, choose **Take turns on this phone** (on a tablet: *…on this tablet*). Nobody plays against the computer, so the difficulty is not asked.
 
 Games you can play this way: Reversi, Checkers, Chess, Backgammon, Chinese chess, Korean chess, Shogi, Go, Gomoku, Four in a row, Nine Men’s Morris, Mancala, Ludo. In Backgammon each player rolls their own dice; Ludo is for 2 to 4 people; Chess takes turns in a normal game, not with the famous games. In these board games everything is in view of both players, so the cover between turns only says who plays next. **Undo** takes back one move, and at the end of Go both players agree on the same screen which stones are dead.
 
@@ -65,11 +65,11 @@ Card games can be played this way too: Buraco (canasta), Cacheta (rummy), Truco 
 
 When a turn ends, the screen covers what belongs to that player (for example the cards in hand) and shows a big button with two hands holding a phone, **Pass to the next player** and who that is (a color or a number). The next person taps the button: the scene dims, switches to their side of the table and, after a short pause (see *Waiting time* in the settings), shows their things. The board never turns around, so nobody gets dizzy.
 
-Games that can be played with different numbers of people ask **How many at the table?** first; the last choice comes preselected.
+Games that can be played with different numbers of people also ask **How many at the table?** on the game's page; the last choice comes preselected.
 
 ## Best of 3, best of 5 and against the clock
 
-On the level screen, games against the computer (backgammon, checkers, chess, buraco, truco...) show **Match: Single game / Best of 3 / Best of 5**. In a match the score is shown at the end of each game and **Next game** carries on; whoever wins most of the games takes the match. If the app is closed halfway, the score comes back with the saved game.
+On the game's page, games against the computer (backgammon, checkers, chess, buraco, truco...) show **Match: Single game / Best of 3 / Best of 5**. In a match the score is shown at the end of each game and **Next game** carries on; whoever wins most of the games takes the match. If the app is closed halfway, the score comes back with the saved game.
 
 Games played alone (sudoku, solitaire, crossword...) show **Time: No limit / 5 / 10 / 20 / 30 min**, at any level. With a limit a clock counts down at the top (red in the last minute) and stops while the settings are open or the app is in the background; when the time runs out the game is lost. The app remembers the last choice of each game. The clock only starts once the game has finished loading. If you leave a game with a time limit and come back to it later, the clock goes on from the time that was left, not from the full time; time outside the game (the app closed, the main menu, the settings) never counts, and a new game starts with the full time. In games with a Restart button, Restart always asks first, with the clock paused: you can restart the positions and the time (the clock goes back to the full time), restart only the positions (the time left stays), or go back.
 
@@ -108,7 +108,7 @@ Every game board can be enlarged.
 | **One-hand mode** | The gear becomes a floating bubble near the thumb that tucks itself half into the edge after a few seconds (tap once to bring it out, tap again to open settings; drag it up or down). Zoom works with one finger: |
 | ↳ *Double tap* | Double tap to zoom in: 2×, then 3×, then back to normal. Double tap **and drag** to move around. |
 | ↳ *Press and rotate* | Touch and hold until the phone vibrates, then draw circles: clockwise zooms in, counter-clockwise zooms out. Double tap and drag to move; double tap to reset. |
-| **Default difficulty** | The level pre-selected on the difficulty wheel. |
+| **Default difficulty** | The level chosen for a game you have not played yet; after that, each game keeps the level you chose last. |
 | **Waiting time** | Quick, Normal or Calm: how long the app waits between moves (the computer's turns, passing the phone) and before messages go away. Calm doubles every wait. |
 | **Animations** | Off (pieces and cards go straight to their place), Gentle (slow, small movements) or Full. |
 | **Group by category** | On: games appear under headings (cards, board games, puzzles…). Off: one single list. |

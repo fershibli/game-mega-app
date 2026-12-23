@@ -49,7 +49,7 @@ MainActivity
  └─ MegaGamesApp (state machine, see "Navigation")
      ├─ MegaGamesTheme ── palette (6 variants), language, text and piece size, settings as CompositionLocals
      ├─ SetupScreen (first run) / HomeScreen / SettingsScreen
-     ├─ IntroScreen → VariantScreen → ModeScreen → DifficultyScreen → TableScreen
+     ├─ StartScreen
      ├─ HowToScreen (Learn to play page) / TutorialScreen (lesson on the game's own board)
      └─ GameScreen ── TopBar + gear, in-game settings, "continue?", restart and end-of-game dialogs
           └─ GameContent(game) ── one composable per game
@@ -100,7 +100,7 @@ Piezas compartidas: `cards/` (baraja, dibujo de las cartas, asientos alrededor d
 
 ## Navegación, configuración inicial y ajustes
 
-- La **navegación** es una `sealed interface Screen`. Del menú a un juego, cada pantalla pregunta una sola cosa, y un juego solo muestra los pasos que tiene: `Intro` (Aprende a jugar o Ir al juego) → `ChooseVariant` (las reglas) → `ChooseMode` (con el ordenador o por turnos) → `ChooseDifficulty` (con la duración de la serie y el límite de tiempo) → `ChooseTable` (cuántos en la mesa). El botón Atrás del teléfono retrocede un paso y, dentro de un juego, abre/cierra los ajustes de la partida, así que nunca se abandona un juego sin querer.
+- La **navegación** es una `sealed interface Screen`. Del menú a un juego hay una sola página, `Start` (`StartScreen`): Aprende a jugar y todas las preguntas que tiene el juego (las reglas, con el ordenador o por turnos, la dificultad, cuántos en la mesa, la duración de la serie y el límite de tiempo), cada una como una fila de opciones grandes con las últimas respuestas elegidas (`ChoiceStore`, que también guarda el nivel de cada juego), así que **Jugar** inicia el juego. Un juego solo muestra las preguntas que tiene. El botón Atrás del teléfono vuelve a la lista y, dentro de un juego, abre/cierra los ajustes de la partida, así que nunca se abandona un juego sin querer.
 - **Configuración inicial**: en una instalación nueva, `SetupScreen` hace unas pocas preguntas, una por pantalla (tamaño del texto, mano, cómo se listan los juegos, claro u oscuro, dificultad). Cada respuesta se guarda al momento como un ajuste. `skipSetupForExistingUser` se ejecuta una sola vez: quien actualiza desde una versión sin la configuración inicial (con un ajuste guardado, una partida sin terminar o un mundo ya en el teléfono) nunca la ve.
 - Los **ajustes** son una `data class` inmutable que se guarda en `SharedPreferences` en cada cambio y se entrega a toda la interfaz mediante `CompositionLocal`s. Los valores desconocidos vuelven al valor predeterminado, así que los archivos de ajustes antiguos se siguen cargando.
 - Las **elecciones recordadas** (`ChoiceStore`) no son ajustes: las reglas, la forma de jugar, los asientos, la duración de la serie y el límite de tiempo elegidos la última vez en cada juego (ya seleccionados, para que un toque inicie el juego), el idioma elegido para un juego que no está disponible en el idioma de la aplicación, cuántas veces se mostró cada aviso de zoom y el orden de la pantalla de inicio ("Últimos jugados primero", guardado tanto para la lista por grupos como para la lista única).
