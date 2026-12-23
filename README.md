@@ -4,7 +4,7 @@
 
 **57 classic games in one tiny, private Android app — designed for older adults.**
 
-Cards (11) · Board games (14) · Puzzles (26) · Calm action (2) · Pastimes (4)
+Cards (11) · Board games (14) · Puzzles (26) · Dexterity games (2) · Pastimes (4)
 
 🌐 **English** · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -50,7 +50,7 @@ Cards (11) · Board games (14) · Puzzles (26) · Calm action (2) · Pastimes (4
 - **Cards:** Solitaire · Buraco · Cacheta · Truco · Spider · Free Cells · Pyramid · Sueca · Bisca · Hearts · Escova
 - **Board games:** Backgammon · Reversi · Checkers · Chess · Chinese chess · Korean chess · Shogi · Go · Gomoku · Four in a row · Ludo · Nine Men’s Morris · Mancala · Battleship
 - **Puzzles:** Sudoku · Mahjong · Crossword · Pipes · Connect · Dots · Magic cube · Block puzzle · Color drops · Peg solitaire · Find the pairs · Follow the colors · Nonogram · Kakuro · Killer sudoku · Word search · Anagrams · Word of the day · Guess the word · Cryptogram · Maze · Switch off the lights · Box pusher · Number merge · Tangram · Parking lot · Color bottles
-- **Calm action:** Snake · Pinball
+- **Dexterity games:** Snake · Pinball
 - **Pastimes:** Pet friend · Farm · Life trail · Journey
 
 The first ten games, in more detail:
