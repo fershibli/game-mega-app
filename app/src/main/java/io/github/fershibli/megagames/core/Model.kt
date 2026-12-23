@@ -105,7 +105,7 @@ enum class GameId(
     val levels: List<Difficulty> = Difficulty.STANDARD,
 ) {
     SUDOKU("sudoku", R.string.game_sudoku, R.string.howto_sudoku, GameCategory.PUZZLES),
-    SOLITAIRE("solitaire", R.string.game_solitaire, R.string.howto_solitaire, GameCategory.CARDS),
+    SOLITAIRE("solitaire", R.string.game_solitaire, R.string.howto_solitaire, GameCategory.CARDS, io.github.fershibli.megagames.games.solitaire.SolitaireStyles.VARIANTS),
     BURACO("buraco", R.string.game_buraco, R.string.howto_buraco, GameCategory.CARDS, takeTurns = true, tables = listOf(
         TableSize(2), TableSize(3, R.string.buraco_table_alone, 3), TableSize(4, R.string.buraco_table_pairs, 2),
         TableSize(4, R.string.buraco_table_alone, 4), TableSize(6, R.string.buraco_table_three_pairs, 3),

@@ -130,6 +130,10 @@
     <string name="solitaire_passes">山札をめくれる残り回数：%1$d</string>
     <string name="solitaire_finish">自動で仕上げる</string>
     <string name="solitaire_no_hint">よい手がありません。山札をめくりましょう。</string>
+    <string name="solitaire_variant_draw1">1枚ずつめくる</string>
+    <string name="solitaire_variant_draw1_desc">山札を1枚ずつめくります。山札のどのカードにも届きやすい遊び方です。</string>
+    <string name="solitaire_variant_draw3">3枚ずつめくる</string>
+    <string name="solitaire_variant_draw3_desc">山札を3枚ずつめくり、いちばん上のカードだけを使えます。昔ながらの遊び方で、少しむずかしめです。</string>
 
     <!-- Reversi -->
     <string name="reversi_tie">引き分けです！</string>
