@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_escova">Эскова</string>
+    <string name="game_escova">Эскова (скопа)</string>
     <string name="howto_escova">Сыграйте карту и заберите со стола карты, которые вместе с ней дают 15. Очистите стол — это эскова. Очки за большинство карт, бубен, семёрок и 7♦. Кто первым наберёт 15, побеждает.</string>
     <string name="escova_table_pairs">Двое на двое, партнёры сидят напротив</string>
     <string name="escova_prompt_card">Ваш ход: коснитесь карты в руке</string>

@@ -27,7 +27,7 @@
     <!-- Games -->
     <string name="game_sudoku">Судоку</string>
     <string name="game_solitaire">Пасьянс «Косынка»</string>
-    <string name="game_buraco">Бурако</string>
+    <string name="game_buraco">Бурако (канаста)</string>
     <string name="game_backgammon">Нарды</string>
     <string name="game_mahjong">Маджонг</string>
     <string name="game_reversi">Реверси</string>
