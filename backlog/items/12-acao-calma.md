@@ -14,4 +14,5 @@ Aprovados; ainda não começados. Sempre **calmos**: velocidade baixa no Fácil,
 | Quebra-tijolos | Raquete grande e bola lenta; fases desenhadas |
 | Invasores | Naves que descem devagar; sem morte instantânea (escudos) |
 | Plataforma | Personagem que anda e pula com botões grandes; fases curtas, sem inimigos rápidos e com pontos de retorno frequentes |
+| Argolas na água | Pedido de quem decide o produto (23/12/2026): o brinquedo de lembrancinha de festa "de pressão e água para mover argolas", "com toda a física e mecânica de fluidos (não necessariamente todo o cálculo, mas de tal forma que seja convincente, com sprites de bolhas)", pinos em lugares aleatórios e "fundo animado, tipo uns corais e tal, bichinhos bem devagar no fundo". Em andamento na branch `clean-authorship/project-thread-j3v2el` |
 | ~~Pinball~~ | Feito no PR #64; a evolução visual está no item 04 |

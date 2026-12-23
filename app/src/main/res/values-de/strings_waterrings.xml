@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Water rings -->
+    <string name="game_waterrings">Wasserringe</string>
+    <string name="howto_waterrings">Drücke die zwei Pumpen, um das Wasser zu bewegen und jeden Ring auf einen Stab zu bringen. Die Ringe sinken langsam, nichts geht verloren und es gibt keine Eile. Die Stäbe stehen in jedem Spiel an einer neuen Stelle.</string>
+    <string name="waterrings_status">Ringe auf den Stäben: %1$d/%2$d</string>
+    <string name="waterrings_presses">Pumpstöße: %1$d</string>
+    <string name="waterrings_best">Wenigste Pumpstöße: %1$d</string>
+    <string name="waterrings_final">Pumpstöße gebraucht: %1$d</string>
+    <string name="waterrings_new_best">So wenige Pumpstöße wie noch nie!</string>
+    <string name="waterrings_left">Linke Pumpe</string>
+    <string name="waterrings_right">Rechte Pumpe</string>
+    <string name="waterrings_left_description">Halten, um das Wasser von links zu schieben</string>
+    <string name="waterrings_right_description">Halten, um das Wasser von rechts zu schieben</string>
+    <string name="waterrings_tank">Wasserbecken mit Ringen und Stäben. Ringe auf den Stäben: %1$d/%2$d</string>
+    <string name="waterrings_ready">Drücke eine Pumpe, um das Wasser zu bewegen. Die Ringe sinken langsam; bring sie auf die Stäbe.</string>
+    <string name="waterrings_paused">Pause</string>
+    <string name="waterrings_start">Los geht’s</string>
+    <string name="waterrings_continue">Weiter</string>
+    <string name="waterrings_done">Alle Ringe sind auf den Stäben!</string>
+    <string name="tutorial_waterrings_goal">Dieses kleine Becken ist voll Wasser. Das Ziel ist, jeden Ring auf einen Stab zu bringen.</string>
+    <string name="tutorial_waterrings_pegs">Das sind die Stäbe. Jeder hält zwei Ringe, und sie stehen in jedem Spiel an einer neuen Stelle.</string>
+    <string name="tutorial_waterrings_left">Drücke die linke Pumpe: Das Wasser schiebt die Ringe nach oben.</string>
+    <string name="tutorial_waterrings_rings">Die Ringe sinken langsam. Ein Ring, der flach über einem Stab herunterkommt, rutscht darauf und bleibt dort.</string>
+    <string name="tutorial_waterrings_right">Drücke jetzt die rechte Pumpe. Kurz drücken gibt einen kleinen Schub, gedrückt halten schiebt stärker.</string>
+    <string name="tutorial_waterrings_status">Hier siehst du, wie viele Ringe auf den Stäben sind und wie viele Pumpstöße du gebraucht hast.</string>
+    <string name="tutorial_waterrings_end">Es gibt keine Eile und nichts zu verlieren. Viel Spaß!</string>
+</resources>

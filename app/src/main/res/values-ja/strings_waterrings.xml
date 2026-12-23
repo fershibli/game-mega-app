@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Water rings -->
+    <string name="game_waterrings">水中わなげ</string>
+    <string name="howto_waterrings">2つのポンプを押して水を動かし、輪をすべて棒に入れましょう。輪はゆっくり沈み、失うものもなく、急ぐ必要もありません。棒の場所は毎回変わります。</string>
+    <string name="waterrings_status">棒に入った輪：%1$d/%2$d</string>
+    <string name="waterrings_presses">押した回数：%1$d</string>
+    <string name="waterrings_best">最少回数：%1$d</string>
+    <string name="waterrings_final">押した回数：%1$d</string>
+    <string name="waterrings_new_best">これまでで一番少ない回数です！</string>
+    <string name="waterrings_left">左のポンプ</string>
+    <string name="waterrings_right">右のポンプ</string>
+    <string name="waterrings_left_description">長押しで左から水を押します</string>
+    <string name="waterrings_right_description">長押しで右から水を押します</string>
+    <string name="waterrings_tank">輪と棒が入った水槽。棒に入った輪：%1$d/%2$d</string>
+    <string name="waterrings_ready">ポンプを押して水を動かしましょう。輪はゆっくり沈みます。棒の上に落としてください。</string>
+    <string name="waterrings_paused">一時停止中</string>
+    <string name="waterrings_start">スタート</string>
+    <string name="waterrings_continue">つづける</string>
+    <string name="waterrings_done">輪がぜんぶ棒に入りました！</string>
+    <string name="tutorial_waterrings_goal">この小さな水槽には水がいっぱいです。輪をすべて棒に入れるのが目標です。</string>
+    <string name="tutorial_waterrings_pegs">これが棒です。1本に輪が2つ入り、棒の場所は毎回変わります。</string>
+    <string name="tutorial_waterrings_left">左のポンプを押してください。水が輪を上へ押し上げます。</string>
+    <string name="tutorial_waterrings_rings">輪はゆっくり沈みます。棒の真上に平らに落ちてきた輪は、棒にすべりこんでそこに残ります。</string>
+    <string name="tutorial_waterrings_right">次は右のポンプを押してください。短く押すと少し、長押しすると強く押します。</string>
+    <string name="tutorial_waterrings_status">ここで、棒に入った輪の数と押した回数がわかります。</string>
+    <string name="tutorial_waterrings_end">急ぐ必要も、失うものもありません。楽しんでください！</string>
+</resources>

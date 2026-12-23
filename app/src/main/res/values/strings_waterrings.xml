@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Water rings -->
+    <string name="game_waterrings">Water rings</string>
+    <string name="howto_waterrings">Press the two pumps to push the water and bring every ring down onto a peg. The rings sink slowly, nothing is lost and there is no hurry. The pegs stand in a new place every game.</string>
+    <string name="waterrings_status">Rings on the pegs: %1$d/%2$d</string>
+    <string name="waterrings_presses">Presses: %1$d</string>
+    <string name="waterrings_best">Fewest: %1$d</string>
+    <string name="waterrings_final">Presses used: %1$d</string>
+    <string name="waterrings_new_best">Fewest presses so far!</string>
+    <string name="waterrings_left">Left pump</string>
+    <string name="waterrings_right">Right pump</string>
+    <string name="waterrings_left_description">Hold to push the water from the left</string>
+    <string name="waterrings_right_description">Hold to push the water from the right</string>
+    <string name="waterrings_tank">Tank of water with rings and pegs. Rings on the pegs: %1$d/%2$d</string>
+    <string name="waterrings_ready">Press a pump to push the water. The rings sink slowly; bring them down onto the pegs.</string>
+    <string name="waterrings_paused">Paused</string>
+    <string name="waterrings_start">Start</string>
+    <string name="waterrings_continue">Continue</string>
+    <string name="waterrings_done">Every ring is on a peg!</string>
+    <string name="tutorial_waterrings_goal">This little tank is full of water. The goal is to put every ring on a peg.</string>
+    <string name="tutorial_waterrings_pegs">These are the pegs. Each one holds two rings, and they stand in a new place every game.</string>
+    <string name="tutorial_waterrings_left">Press the left pump: the water pushes the rings up.</string>
+    <string name="tutorial_waterrings_rings">The rings sink slowly. A ring that comes down flat over a peg slides onto it and stays there.</string>
+    <string name="tutorial_waterrings_right">Now press the right pump. A short press gives a little push; holding it pushes harder.</string>
+    <string name="tutorial_waterrings_status">Here you see how many rings are on the pegs and how many presses you have used.</string>
+    <string name="tutorial_waterrings_end">There is no hurry and nothing to lose. Have fun!</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Water rings -->
+    <string name="game_waterrings">Кольца в воде</string>
+    <string name="howto_waterrings">Нажимайте на два насоса, чтобы толкать воду и опустить каждое кольцо на штырёк. Кольца тонут медленно, ничего не теряется и спешить некуда. В каждой игре штырьки стоят на новых местах.</string>
+    <string name="waterrings_status">Колец на штырьках: %1$d/%2$d</string>
+    <string name="waterrings_presses">Нажатий: %1$d</string>
+    <string name="waterrings_best">Меньше всего нажатий: %1$d</string>
+    <string name="waterrings_final">Использовано нажатий: %1$d</string>
+    <string name="waterrings_new_best">Меньше нажатий, чем когда-либо!</string>
+    <string name="waterrings_left">Левый насос</string>
+    <string name="waterrings_right">Правый насос</string>
+    <string name="waterrings_left_description">Удерживайте, чтобы толкать воду слева</string>
+    <string name="waterrings_right_description">Удерживайте, чтобы толкать воду справа</string>
+    <string name="waterrings_tank">Аквариум с водой, кольцами и штырьками. Колец на штырьках: %1$d/%2$d</string>
+    <string name="waterrings_ready">Нажмите на насос, чтобы толкнуть воду. Кольца тонут медленно; опускайте их на штырьки.</string>
+    <string name="waterrings_paused">Пауза</string>
+    <string name="waterrings_start">Начать</string>
+    <string name="waterrings_continue">Продолжить</string>
+    <string name="waterrings_done">Все кольца на штырьках!</string>
+    <string name="tutorial_waterrings_goal">Этот маленький аквариум полон воды. Цель — надеть каждое кольцо на штырёк.</string>
+    <string name="tutorial_waterrings_pegs">Это штырьки. На каждом помещаются два кольца, и в каждой игре они стоят на новых местах.</string>
+    <string name="tutorial_waterrings_left">Нажмите на левый насос: вода толкает кольца вверх.</string>
+    <string name="tutorial_waterrings_rings">Кольца тонут медленно. Кольцо, которое опускается плашмя над штырьком, соскальзывает на него и остаётся там.</string>
+    <string name="tutorial_waterrings_right">Теперь нажмите на правый насос. Короткое нажатие слегка толкает, а если удерживать — толкает сильнее.</string>
+    <string name="tutorial_waterrings_status">Здесь видно, сколько колец уже на штырьках и сколько нажатий вы использовали.</string>
+    <string name="tutorial_waterrings_end">Спешить некуда и терять нечего. Приятной игры!</string>
+</resources>

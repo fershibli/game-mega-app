@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Water rings -->
+    <string name="game_waterrings">Anneaux dans l’eau</string>
+    <string name="howto_waterrings">Appuyez sur les deux pompes pour pousser l’eau et faire descendre chaque anneau sur une tige. Les anneaux coulent lentement, rien ne se perd et rien ne presse. Les tiges changent de place à chaque partie.</string>
+    <string name="waterrings_status">Anneaux sur les tiges : %1$d/%2$d</string>
+    <string name="waterrings_presses">Pressions : %1$d</string>
+    <string name="waterrings_best">Moins de pressions : %1$d</string>
+    <string name="waterrings_final">Pressions utilisées : %1$d</string>
+    <string name="waterrings_new_best">Votre plus petit nombre de pressions !</string>
+    <string name="waterrings_left">Pompe gauche</string>
+    <string name="waterrings_right">Pompe droite</string>
+    <string name="waterrings_left_description">Maintenir pour pousser l’eau depuis la gauche</string>
+    <string name="waterrings_right_description">Maintenir pour pousser l’eau depuis la droite</string>
+    <string name="waterrings_tank">Aquarium avec de l’eau, des anneaux et des tiges. Anneaux sur les tiges : %1$d/%2$d</string>
+    <string name="waterrings_ready">Appuyez sur une pompe pour pousser l’eau. Les anneaux coulent lentement ; faites-les descendre sur les tiges.</string>
+    <string name="waterrings_paused">En pause</string>
+    <string name="waterrings_start">Commencer</string>
+    <string name="waterrings_continue">Continuer</string>
+    <string name="waterrings_done">Tous les anneaux sont sur les tiges !</string>
+    <string name="tutorial_waterrings_goal">Ce petit aquarium est plein d’eau. Le but est de mettre chaque anneau sur une tige.</string>
+    <string name="tutorial_waterrings_pegs">Voici les tiges. Chacune porte deux anneaux, et elles changent de place à chaque partie.</string>
+    <string name="tutorial_waterrings_left">Appuyez sur la pompe gauche : l’eau pousse les anneaux vers le haut.</string>
+    <string name="tutorial_waterrings_rings">Les anneaux coulent lentement. Un anneau qui descend à plat au-dessus d’une tige glisse le long d’elle et y reste.</string>
+    <string name="tutorial_waterrings_right">Appuyez maintenant sur la pompe droite. Une pression courte donne une petite poussée ; en maintenant, la poussée est plus forte.</string>
+    <string name="tutorial_waterrings_status">Ici, vous voyez combien d’anneaux sont sur les tiges et combien de pressions vous avez utilisées.</string>
+    <string name="tutorial_waterrings_end">Rien ne presse et il n’y a rien à perdre. Amusez-vous bien !</string>
+</resources>
