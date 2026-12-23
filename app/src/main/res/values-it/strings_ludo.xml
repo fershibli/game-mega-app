@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_ludo">Ludo</string>
-    <string name="howto_ludo">Tira il dado e porta le tue quattro pedine intorno al tabellone fino al centro. Serve un 6 per far uscire una pedina. Fermati su una pedina avversaria per rimandarla a casa. Vince chi porta per primo tutte e quattro le pedine al centro.</string>
+    <string name="howto_ludo">Tira il dado e porta le tue quattro pedine al centro. Fai 6 per uscire e rimanda a casa le pedine avversarie.</string>
     <string name="ludo_variant_classic">Classico</string>
     <string name="ludo_variant_classic_desc">Le caselle con la stella sono sicure, il 6 fa ritirare e tre 6 di fila fanno perdere il turno.</string>
     <string name="ludo_variant_simple">Semplice</string>

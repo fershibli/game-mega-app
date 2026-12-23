@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_pyramid">Piramide</string>
-    <string name="howto_pyramid">Togli due carte scoperte che sommano 13: Regina e Asso, Fante e 2, 10 e 3… Il Re va via da solo. Tocca il mazzo per girare una nuova carta. Svuota tutta la piramide per vincere.</string>
+    <string name="howto_pyramid">Togli coppie di carte che sommano 13; il Re va via da solo. Svuota tutta la piramide per vincere.</string>
     <string name="pyramid_values">A = 1 · J = 11 · Q = 12 · K = 13</string>
     <string name="pyramid_left">Carte nella piramide: %1$d</string>
     <string name="pyramid_passes">Giri del mazzo rimasti: %1$d</string>

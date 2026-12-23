@@ -2,7 +2,7 @@
 <resources>
     <!-- Magic cube (color cube puzzle) -->
     <string name="game_cube">Cubo magico</string>
-    <string name="howto_cube">Gira gli strati finché ogni faccia ha un solo colore. Scorri il dito su un quadratino per girare la sua fila, trascina nello spazio vuoto per guardare il cubo da un altro lato, oppure scegli una faccia qui sotto e tocca le frecce rotonde.</string>
+    <string name="howto_cube">Gira gli strati finché ogni faccia ha un solo colore. Scorri su una fila per girarla o sullo sfondo per girare il cubo.</string>
     <string name="cube_variant_2">2×2×2</string>
     <string name="cube_variant_2_desc">Cubo piccolo di 8 pezzi: l’inizio più dolce.</string>
     <string name="cube_variant_3">3×3×3</string>

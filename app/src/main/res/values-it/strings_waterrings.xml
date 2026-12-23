@@ -2,7 +2,7 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">Anelli nell’acqua</string>
-    <string name="howto_waterrings">Premi le due pompe per spingere l’acqua e far scendere ogni anello su un’asta. La base di ogni asta mostra quanto vale un anello lì: uno, due o tre pallini. Gli anelli affondano piano, non si perde niente e non c’è fretta. Prima della partita, scegli se girare il telefono muove l’acqua.</string>
+    <string name="howto_waterrings">Premi le due pompe per spingere l’acqua e portare ogni anello su un’asta. Senza fretta: non si perde nulla.</string>
     <string name="waterrings_status">Anelli: %1$d/%2$d</string>
     <string name="waterrings_presses">Pressioni: %1$d</string>
     <string name="waterrings_points">Punti: %1$d/%2$d</string>

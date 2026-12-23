@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_farm">Fattoria</string>
-    <string name="howto_farm">Semina, annaffia e raccogli; prendi uova, latte e lana; vendi nel fienile e soddisfa gli ordini dei vicini. Le piante crescono in tempo reale e non appassiscono mai.</string>
+    <string name="howto_farm">Semina, raccogli e cura gli animali. Vendi nel fienile e soddisfa gli ordini dei vicini, senza fretta.</string>
     <string name="farm_coins">Monete: %1$d</string>
     <string name="farm_stars">Stelle: %1$d</string>
     <string name="farm_tab_orders">Ordini</string>

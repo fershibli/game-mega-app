@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_nonogram">Nonogramma</string>
-    <string name="howto_nonogram">Colora con i numeri: i numeri accanto a ogni riga e sopra ogni colonna dicono quanti quadrati di fila vanno colorati, in ordine, con uno spazio tra i gruppi. Colora i quadrati giusti e scopri il disegno.</string>
+    <string name="howto_nonogram">I numeri di ogni riga e colonna dicono quanti quadrati di fila colorare. Colora quelli giusti e scopri la figura.</string>
     <string name="nonogram_tap_cell">Tocca un quadrato per colorarlo. Tienilo premuto per segnare ✕. Trascina per colorare una riga.</string>
     <string name="nonogram_cross_on">Modalità segna: tocca i quadrati che restano vuoti (✕).</string>
     <string name="nonogram_cross">Segna</string>

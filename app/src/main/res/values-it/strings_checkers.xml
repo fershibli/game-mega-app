@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_checkers">Dama</string>
-    <string name="howto_checkers">Muovi le tue pedine in diagonale sulle case scure e salta sopra le pedine del computer per catturarle. Arriva in fondo per avere una dama. Vinci catturando tutti i suoi pezzi o lasciandolo senza mosse.</string>
+    <string name="howto_checkers">Muovi in diagonale e salta sopra le pedine dell’altro per catturarle. Arriva in fondo per avere una dama.</string>
     <string name="checkers_variant_brazilian">Dama brasiliana</string>
     <string name="checkers_variant_brazilian_desc">8×8. Le pedine catturano anche all’indietro, la dama vola ed è obbligatorio prendere più pezzi possibile.</string>
     <string name="checkers_variant_international">Dama internazionale</string>
