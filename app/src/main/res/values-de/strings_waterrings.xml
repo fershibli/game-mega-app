@@ -2,7 +2,7 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">Wasserringe</string>
-    <string name="howto_waterrings">Drücke die beiden Pumpen, um das Wasser zu bewegen, und bring jeden Ring auf einen Stab. Der Sockel unter jedem Stab zeigt, wie viel ein Ring dort wert ist: ein, zwei oder drei Punkte. Die Ringe sinken langsam, nichts geht verloren und es gibt keine Eile.</string>
+    <string name="howto_waterrings">Drücke die beiden Pumpen, um das Wasser zu bewegen, und bring jeden Ring auf einen Stab. Der Sockel unter jedem Stab zeigt, wie viel ein Ring dort wert ist: ein, zwei oder drei Punkte. Die Ringe sinken langsam, nichts geht verloren und es gibt keine Eile. Wähle vor dem Spiel, ob das Drehen des Handys das Wasser bewegt.</string>
     <string name="waterrings_status">Ringe: %1$d/%2$d</string>
     <string name="waterrings_presses">Pumpstöße: %1$d</string>
     <string name="waterrings_points">Punkte: %1$d/%2$d</string>
@@ -25,4 +25,12 @@
     <string name="tutorial_waterrings_right">Drücke jetzt die rechte Pumpe. Kurz drücken gibt einen kleinen Schub, gedrückt halten schiebt stärker.</string>
     <string name="tutorial_waterrings_status">Hier siehst du, wie viele Ringe auf den Stäben sind, deine Punkte und wie viele Pumpstöße du gebraucht hast.</string>
     <string name="tutorial_waterrings_end">Es gibt keine Eile und nichts zu verlieren. Viel Spaß!</string>
+    <string name="waterrings_variant_none">Ohne Drehen</string>
+    <string name="waterrings_variant_none_desc">Das Handy zu drehen ändert nichts: Die Ringe sinken immer nach unten.</string>
+    <string name="waterrings_variant_limited">Begrenztes Drehen</string>
+    <string name="waterrings_variant_limited_desc">Das Handy bis zu 45° zu jeder Seite neigen (90° insgesamt) zieht Ringe und Blasen dorthin.</string>
+    <string name="waterrings_variant_partial">Teilweises Drehen</string>
+    <string name="waterrings_variant_partial_desc">Bis zu 90° zu jeder Seite (180° insgesamt): Das Becken kann auf der Seite liegen.</string>
+    <string name="waterrings_variant_total">Volles Drehen</string>
+    <string name="waterrings_variant_total_desc">Alle 360°: Kopfüber fallen die Ringe an den Deckel, die Blasen steigen nach unten und das Wasser folgt.</string>
 </resources>

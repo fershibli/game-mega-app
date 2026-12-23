@@ -162,6 +162,63 @@ class WaterRingsTest {
     }
 
     @Test
+    fun turningTheTankTurnsThePullOnRingsBubblesAndTheSurface() {
+        val s = WaterRings.newGame(Difficulty.EASY, 3L).let { it.copy(onPeg = it.onPeg.toMutableList().also { o -> o[0] = 0 }) }
+        val tank = RingsTank(s)
+        // Upright, the air is under the lid.
+        assertTrue(tank.isAir(0.5f, 0.03f))
+        assertFalse(tank.isAir(0.5f, 0.5f))
+        // On its right side: the loose rings slide to the right wall, the air gathers by the left one.
+        tank.tilt(Math.PI.toFloat() / 2)
+        assertTrue(tank.isAir(0.02f, 0.75f))
+        assertFalse(tank.isAir(0.98f, 0.75f))
+        repeat(30 * 30) { tank.step(1 / 30f) }
+        for (i in 1 until tank.count) assertTrue("ring $i by the right wall", tank.x[i] > 0.7f)
+        // Bubbles from the right pump rise towards the air, now by the left wall.
+        tank.press(WaterRings.RIGHT, true)
+        repeat(45) { tank.step(1 / 30f) }
+        tank.press(WaterRings.RIGHT, false)
+        var leftmost = 1f
+        for (b in 0 until RingsTank.BUBBLES) if (tank.bubbleAlive[b]) leftmost = minOf(leftmost, tank.bubbleX[b])
+        assertTrue("bubbles head left, the first already at $leftmost", leftmost < 0.5f)
+        repeat(30 * 20) { tank.step(1 / 30f) }
+        assertEquals("the ring on its peg stays where it is", 0, tank.peg[0])
+        // Upside down: loose rings fall to the lid, the ring on the peg slides to the tip and stays on.
+        tank.tilt(Math.PI.toFloat())
+        assertTrue("the air is now at the bottom", tank.isAir(0.5f, WaterRings.HEIGHT - 0.03f))
+        repeat(30 * 40) { tank.step(1 / 30f) }
+        for (i in 1 until tank.count) {
+            assertTrue("ring $i under the lid", tank.y[i] < 0.3f)
+            assertFalse("ring $i out of the air", tank.isAir(tank.x[i], tank.y[i]))
+        }
+        assertEquals(0, tank.peg[0])
+        assertTrue("at the tip", tank.y[0] < s.pegs[0].tip + 0.06f && tank.y[0] > s.pegs[0].tip)
+        // Upright again: the ring goes back down its peg to the plaque.
+        tank.tilt(0f)
+        repeat(30 * 25) { tank.step(1 / 30f) }
+        assertTrue(tank.y[0] > s.pegs[0].base - 0.08f)
+        assertFalse(tank.busy)
+    }
+
+    @Test
+    fun theAirKeepsTheSameRoomWhicheverWayTheTankTurns() {
+        val scratch = FloatArray(16)
+        for (k in 0 until 24) {
+            val a = k * Math.PI.toFloat() / 12
+            val c = WaterRings.surfaceLevel(kotlin.math.sin(a), kotlin.math.cos(a), scratch)
+            // Count the air on a fine grid.
+            var air = 0
+            val n = 200
+            for (i in 0 until n) for (j in 0 until n) {
+                val x = (i + 0.5f) / n
+                val y = (j + 0.5f) / n * WaterRings.HEIGHT
+                if (-(x * kotlin.math.sin(a) + y * kotlin.math.cos(a)) > c) air++
+            }
+            assertEquals("angle $k", WaterRings.SURFACE, air.toFloat() / (n * n) * WaterRings.HEIGHT, 0.004f)
+        }
+    }
+
+    @Test
     fun ringsNeverLeaveTheTankAndRingsOnPegsNeverFallOff() {
         for (d in levels) {
             val s = WaterRings.newGame(d, 9L).let { it.copy(onPeg = it.onPeg.toMutableList().also { o -> o[0] = 0 }) }

@@ -2,7 +2,7 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">水中わなげ</string>
-    <string name="howto_waterrings">2つのポンプを押して水を動かし、輪をすべて棒に入れましょう。棒の台にある点の数が、そこに入れた輪の点数です（1〜3点）。輪はゆっくり沈み、失うものもなく、急ぐ必要もありません。</string>
+    <string name="howto_waterrings">2つのポンプを押して水を動かし、輪をすべて棒に入れましょう。棒の台にある点の数が、そこに入れた輪の点数です（1〜3点）。輪はゆっくり沈み、失うものもなく、急ぐ必要もありません。ゲームの前に、スマホを回すと水が動くかどうかを選べます。</string>
     <string name="waterrings_status">輪：%1$d/%2$d</string>
     <string name="waterrings_presses">押した回数：%1$d</string>
     <string name="waterrings_points">点数：%1$d/%2$d</string>
@@ -25,4 +25,12 @@
     <string name="tutorial_waterrings_right">次は右のポンプを押してください。短く押すと少し、長押しすると強く押します。</string>
     <string name="tutorial_waterrings_status">ここで、棒に入った輪の数、点数、押した回数がわかります。</string>
     <string name="tutorial_waterrings_end">急ぐ必要も、失うものもありません。楽しんでください！</string>
+    <string name="waterrings_variant_none">回転なし</string>
+    <string name="waterrings_variant_none_desc">スマホを回しても何も変わりません。輪はいつも底へ沈みます。</string>
+    <string name="waterrings_variant_limited">回転を制限</string>
+    <string name="waterrings_variant_limited_desc">スマホを左右に45°まで（合計90°）傾けると、輪と泡がそちらへ動きます。</string>
+    <string name="waterrings_variant_partial">回転を一部</string>
+    <string name="waterrings_variant_partial_desc">左右に90°まで（合計180°）。水槽を横に倒せます。</string>
+    <string name="waterrings_variant_total">回転すべて</string>
+    <string name="waterrings_variant_total_desc">360°すべて。逆さにすると輪はふたへ落ち、泡は下へ向かい、水もついていきます。</string>
 </resources>

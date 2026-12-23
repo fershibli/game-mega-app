@@ -13,6 +13,15 @@ Una piccola vasca come i giochini delle feste: due pompe sul fondo spingono l’
 - In alto vedi quanti anelli sono sulle aste, i tuoi **punti** e quante pressioni hai usato. La partita migliore di ogni livello viene conservata: più punti e, a pari punti, meno pressioni.
 - Il gioco va in pausa da solo quando apri le impostazioni o esci dall’app; premi **Continua** per andare avanti.
 
+## Girare il telefono
+Prima di ogni partita scegli quanto girare il telefono muove l’acqua. Gli angoli si contano dal telefono tenuto dritto, e la scelta resta selezionata la volta dopo.
+- **Senza rotazione:** gli anelli affondano sempre verso il fondo, comunque tieni il telefono.
+- **Rotazione limitata:** inclinare fino a 45° per lato (90° in tutto) porta anelli e bolle da quella parte.
+- **Rotazione parziale:** fino a 90° per lato (180° in tutto); la vasca può stare su un fianco.
+- **Rotazione completa:** tutti i 360°. A testa in giù gli anelli liberi cadono sul coperchio, quelli su un’asta scivolano fino alla punta arrotondata (non escono mai), le bolle salgono verso l’aria, che si raccoglie dove sta l’alto, e la superficie, le alghe e la medusa seguono.
+
+Con il telefono appoggiato piatto, l’acqua si comporta come se fosse dritto. La lezione non usa mai la rotazione.
+
 ## Livelli
 - **Facile:** 2 aste e 4 anelli grandi. Un anello che affonda appena sopra un’asta libera si avvicina a lei. Aste da 1 e 3 punti: al massimo 10 punti.
 - **Medio:** 3 aste e 6 anelli. L’avvicinamento è più leggero. Aste da 1, 2 e 3 punti: al massimo 15.

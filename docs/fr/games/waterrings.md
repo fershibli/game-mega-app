@@ -13,6 +13,15 @@ Un petit aquarium comme les jouets des pochettes-surprises : deux pompes au fond
 - En haut, vous voyez combien d’anneaux sont sur les tiges, vos **points** et combien de pressions vous avez utilisées. La meilleure partie de chaque niveau est gardée : le plus de points et, à points égaux, le moins de pressions.
 - Le jeu se met en pause tout seul quand vous ouvrez les réglages ou quittez l’app ; appuyez sur **Continuer** pour reprendre.
 
+## Tourner le téléphone
+Avant chaque partie, vous choisissez à quel point tourner le téléphone fait bouger l’eau. Les angles se comptent depuis le téléphone tenu droit, et le choix est présélectionné la fois suivante.
+- **Sans rotation :** les anneaux coulent toujours au fond, quelle que soit la façon de tenir le téléphone.
+- **Rotation limitée :** pencher jusqu’à 45° de chaque côté (90° en tout) attire les anneaux et les bulles de ce côté.
+- **Rotation partielle :** jusqu’à 90° de chaque côté (180° en tout) ; l’aquarium peut se coucher sur le côté.
+- **Rotation complète :** les 360°. À l’envers, les anneaux libres tombent sur le couvercle, ceux qui sont sur une tige glissent jusqu’à son bout arrondi (ils n’en tombent jamais), les bulles montent vers l’air, qui se rassemble là où est le haut, et la surface, les algues et la méduse suivent.
+
+Le téléphone posé à plat, l’eau se comporte comme s’il était droit. La leçon n’utilise jamais la rotation.
+
 ## Niveaux
 - **Facile :** 2 tiges et 4 grands anneaux. Un anneau qui coule juste au-dessus d’une tige libre glisse vers elle. Tiges de 1 et 3 points : 10 points au maximum.
 - **Moyen :** 3 tiges et 6 anneaux. Le glissement est plus doux. Tiges de 1, 2 et 3 points : 15 au maximum.

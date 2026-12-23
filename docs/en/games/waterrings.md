@@ -13,6 +13,15 @@ A little tank of water like the party-favor toys: two pumps at the bottom push t
 - The top shows how many rings are on the pegs, your **points** and how many presses you used. The best game of each level is kept: the most points, and with the same points, the fewest presses.
 - The game pauses by itself when you open the settings or leave the app; press **Continue** to go on.
 
+## Turning the phone
+Before each game you choose how much turning the phone moves the water. The angles count from the phone held upright, and the choice comes preselected next time.
+- **No turning:** the rings always sink to the bottom, however you hold the phone.
+- **Limited turning:** tilting up to 45° to each side (90° in all) pulls the rings and bubbles that way.
+- **Partial turning:** up to 90° to each side (180° in all); the tank can lie on its side.
+- **Full turning:** all 360°. Upside down, the loose rings fall to the lid, the rings on a peg slide to its round tip (they never fall off), the bubbles rise towards the air, which gathers wherever up is, and the surface, the weed and the jellyfish follow.
+
+With the phone lying flat, the water behaves as if it were upright. The lesson never uses turning.
+
 ## Levels
 - **Easy:** 2 pegs and 4 big rings. A ring sinking just above a free peg drifts towards it. Pegs worth 1 and 3 points: 10 points at most.
 - **Medium:** 3 pegs and 6 rings. The drift is gentler. Pegs worth 1, 2 and 3 points: 15 at most.

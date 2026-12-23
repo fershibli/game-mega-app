@@ -13,6 +13,15 @@ Ein kleines Wasserbecken wie die Spielzeuge aus der Partytüte: Zwei Pumpen unte
 - Oben siehst du, wie viele Ringe auf den Stäben sind, deine **Punkte** und wie viele Pumpstöße du gebraucht hast. Das beste Spiel jeder Stufe wird gespeichert: die meisten Punkte und bei gleichen Punkten die wenigsten Pumpstöße.
 - Das Spiel pausiert von selbst, wenn du die Einstellungen öffnest oder die App verlässt; drücke **Weiter**, um fortzufahren.
 
+## Das Handy drehen
+Vor jedem Spiel wählst du, wie stark das Drehen des Handys das Wasser bewegt. Die Winkel zählen vom aufrecht gehaltenen Handy aus, und die Wahl ist beim nächsten Mal schon markiert.
+- **Ohne Drehen:** Die Ringe sinken immer nach unten, egal wie du das Handy hältst.
+- **Begrenztes Drehen:** Bis zu 45° zu jeder Seite neigen (90° insgesamt) zieht Ringe und Blasen dorthin.
+- **Teilweises Drehen:** Bis zu 90° zu jeder Seite (180° insgesamt); das Becken kann auf der Seite liegen.
+- **Volles Drehen:** Alle 360°. Kopfüber fallen die losen Ringe an den Deckel, Ringe auf einem Stab rutschen zu seiner runden Spitze (sie fallen nie herunter), die Blasen steigen zur Luft, die sich dort sammelt, wo oben ist, und die Oberfläche, die Pflanzen und die Qualle folgen.
+
+Liegt das Handy flach, verhält sich das Wasser, als stünde es aufrecht. Die Lektion nutzt das Drehen nie.
+
 ## Stufen
 - **Leicht:** 2 Stäbe und 4 große Ringe. Ein Ring, der knapp über einem freien Stab sinkt, treibt zu ihm hin. Stäbe mit 1 und 3 Punkten: höchstens 10 Punkte.
 - **Mittel:** 3 Stäbe und 6 Ringe. Das Treiben ist sanfter. Stäbe mit 1, 2 und 3 Punkten: höchstens 15.

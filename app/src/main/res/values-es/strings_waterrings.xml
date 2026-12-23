@@ -2,7 +2,7 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">Aros en el agua</string>
-    <string name="howto_waterrings">Pulsa las dos bombas para empujar el agua y llevar cada aro hasta un palito. La base de cada palito muestra cuánto vale un aro allí: uno, dos o tres puntitos. Los aros se hunden despacio, nada se pierde y no hay prisa.</string>
+    <string name="howto_waterrings">Pulsa las dos bombas para empujar el agua y llevar cada aro hasta un palito. La base de cada palito muestra cuánto vale un aro allí: uno, dos o tres puntitos. Los aros se hunden despacio, nada se pierde y no hay prisa. Antes de la partida, elige si girar el teléfono mueve el agua.</string>
     <string name="waterrings_status">Aros: %1$d/%2$d</string>
     <string name="waterrings_presses">Pulsaciones: %1$d</string>
     <string name="waterrings_points">Puntos: %1$d/%2$d</string>
@@ -25,4 +25,12 @@
     <string name="tutorial_waterrings_right">Ahora pulsa la bomba derecha. Una pulsación corta da un empujoncito; si la mantienes, empuja más fuerte.</string>
     <string name="tutorial_waterrings_status">Aquí ves cuántos aros hay en los palitos, tus puntos y cuántas pulsaciones has usado.</string>
     <string name="tutorial_waterrings_end">No hay prisa y no hay nada que perder. ¡Diviértete!</string>
+    <string name="waterrings_variant_none">Sin giro</string>
+    <string name="waterrings_variant_none_desc">Girar el teléfono no cambia nada: los aros siempre se hunden hasta el fondo.</string>
+    <string name="waterrings_variant_limited">Giro limitado</string>
+    <string name="waterrings_variant_limited_desc">Inclinar el teléfono hasta 45° a cada lado (90° en total) lleva los aros y las burbujas hacia ese lado.</string>
+    <string name="waterrings_variant_partial">Giro parcial</string>
+    <string name="waterrings_variant_partial_desc">Hasta 90° a cada lado (180° en total): la pecera puede quedar de costado.</string>
+    <string name="waterrings_variant_total">Giro total</string>
+    <string name="waterrings_variant_total_desc">Los 360°: boca abajo, los aros caen a la tapa, las burbujas bajan y el agua las sigue.</string>
 </resources>

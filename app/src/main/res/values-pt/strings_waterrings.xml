@@ -2,7 +2,7 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">Argolas na água</string>
-    <string name="howto_waterrings">Aperte as duas bombas para empurrar a água e levar cada argola até um pino. A base de cada pino mostra quanto vale uma argola ali: uma, duas ou três bolinhas. As argolas afundam devagar, nada se perde e não tem pressa.</string>
+    <string name="howto_waterrings">Aperte as duas bombas para empurrar a água e levar cada argola até um pino. A base de cada pino mostra quanto vale uma argola ali: uma, duas ou três bolinhas. As argolas afundam devagar, nada se perde e não tem pressa. Antes do jogo, escolha se girar o celular mexe na água.</string>
     <string name="waterrings_status">Argolas: %1$d/%2$d</string>
     <string name="waterrings_presses">Bombeadas: %1$d</string>
     <string name="waterrings_points">Pontos: %1$d/%2$d</string>
@@ -25,4 +25,12 @@
     <string name="tutorial_waterrings_right">Agora aperte a bomba direita. Uma apertada rápida dá um empurrãozinho; segurando, empurra mais forte.</string>
     <string name="tutorial_waterrings_status">Aqui você vê quantas argolas já estão nos pinos, seus pontos e quantas bombeadas você usou.</string>
     <string name="tutorial_waterrings_end">Não tem pressa e não há nada a perder. Divirta-se!</string>
+    <string name="waterrings_variant_none">Sem giro</string>
+    <string name="waterrings_variant_none_desc">Girar o celular não muda nada: as argolas sempre afundam para o fundo.</string>
+    <string name="waterrings_variant_limited">Giro limitado</string>
+    <string name="waterrings_variant_limited_desc">Inclinar o celular até 45° para cada lado (90° ao todo) puxa as argolas e as bolhas para aquele lado.</string>
+    <string name="waterrings_variant_partial">Giro parcial</string>
+    <string name="waterrings_variant_partial_desc">Até 90° para cada lado (180° ao todo): dá para deitar o aquário de lado.</string>
+    <string name="waterrings_variant_total">Giro total</string>
+    <string name="waterrings_variant_total_desc">Os 360°: de cabeça para baixo, as argolas caem na tampa, as bolhas descem e a água vai junto.</string>
 </resources>

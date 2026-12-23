@@ -189,6 +189,55 @@ object WaterRings {
         }
     }
 
+    /**
+     * Where the water's surface lies when the pull is ([gx], [gy]): the level `c` such that the air,
+     * the part of the tank where `-(x * gx + y * gy) > c`, keeps the same room as under the lid of
+     * an upright tank. [scratch] (16 floats) is reused so nothing is created.
+     */
+    fun surfaceLevel(gx: Float, gy: Float, scratch: FloatArray): Float {
+        val air = SURFACE * 1f
+        // Height along "up" of each corner of the tank.
+        val ux = -gx
+        val uy = -gy
+        val h0 = 0f
+        val h1 = ux
+        val h2 = ux + uy * HEIGHT
+        val h3 = uy * HEIGHT
+        var lo = minOf(minOf(h0, h1), minOf(h2, h3))
+        var hi = maxOf(maxOf(h0, h1), maxOf(h2, h3))
+        repeat(40) {
+            val mid = (lo + hi) / 2
+            if (areaAbove(mid, ux, uy, scratch) > air) lo = mid else hi = mid
+        }
+        return (lo + hi) / 2
+    }
+
+    /** Area of the tank where `x * ux + y * uy > c`, by clipping its rectangle (a polygon of up to 8 corners in [s]). */
+    private fun areaAbove(c: Float, ux: Float, uy: Float, s: FloatArray): Float {
+        var n = 0
+        for (k in 0 until 4) {
+            val ax = if (k == 1 || k == 2) 1f else 0f
+            val ay = if (k >= 2) HEIGHT else 0f
+            val bx = if (k == 0 || k == 1) 1f else 0f
+            val by = if (k == 1 || k == 2) HEIGHT else 0f
+            val da = ax * ux + ay * uy - c
+            val db = bx * ux + by * uy - c
+            if (da > 0f) {
+                s[2 * n] = ax; s[2 * n + 1] = ay; n++
+            }
+            if ((da > 0f) != (db > 0f)) {
+                val t = da / (da - db)
+                s[2 * n] = ax + (bx - ax) * t; s[2 * n + 1] = ay + (by - ay) * t; n++
+            }
+        }
+        var area = 0f
+        for (k in 0 until n) {
+            val j = (k + 1) % n
+            area += s[2 * k] * s[2 * j + 1] - s[2 * j] * s[2 * k + 1]
+        }
+        return abs(area) / 2
+    }
+
     /** The state after [ring] went onto [peg]. */
     fun hook(state: WaterRingsState, ring: Int, peg: Int): WaterRingsState =
         if (state.onPeg.getOrNull(ring) != -1 || peg !in state.pegs.indices) state
@@ -269,6 +318,34 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
     // The water's movement at the point last asked of [flow].
     private var fu = 0f
     private var fv = 0f
+
+    /**
+     * Which way is down, as an angle from the bottom of the tank (radians, positive towards the
+     * right wall): turning the phone turns the pull on the rings and bubbles. [gx] and [gy] are the
+     * pull itself, and the water's surface lies across it, where [surfaceLevel] says (see [isAir]).
+     */
+    var tilt = 0f
+        private set
+    var gx = 0f
+        private set
+    var gy = 1f
+        private set
+    var surfaceLevel = -WaterRings.SURFACE
+        private set
+    private val corners = FloatArray(16)
+
+    /** Turns the pull to [angle] (see [tilt]): the rings start moving again, and the surface moves with the water. */
+    fun tilt(angle: Float) {
+        if (abs(angle - tilt) < 1e-4f) return
+        tilt = angle
+        gx = sin(angle)
+        gy = cos(angle)
+        surfaceLevel = WaterRings.surfaceLevel(gx, gy, corners)
+        if (abs(gx) < 1e-6f && gy > 0f) surfaceLevel = -WaterRings.SURFACE
+    }
+
+    /** True above the water, in the little air left in the tank (it gathers wherever up is). */
+    fun isAir(px: Float, py: Float): Boolean = -(px * gx + py * gy) > surfaceLevel
 
     init {
         // Rings already on a peg are stacked on it; the others rest side by side on the bottom.
@@ -352,22 +429,43 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
         }
     }
 
-    /** A ring on a peg goes down the rod to its place, lying flat. */
+    /**
+     * A ring on a peg goes along the rod to its place, lying flat: down to the plaque, or, with the
+     * tank upside down, up to the round tip, which keeps it on. Lying on its side, it stays put.
+     */
     private fun slide(i: Int, dt: Float) {
-        if (!sliding[i]) return
         val p = pegs[peg[i]]
+        val to = when {
+            gy > 0.15f -> restY[i]
+            gy < -0.15f -> tipY(i)
+            else -> y[i]
+        }
+        val dy = to - y[i]
+        if (!sliding[i] && abs(dy) < 1e-4f) return
+        sliding[i] = true
         x[i] += (p.x - x[i]) * min(1f, dt * 14f)
         angle[i] *= max(0f, 1f - dt * 9f)
         spin[i] = 0f
-        vy[i] = min(vy[i] + dt * 1.2f, SLIDE_SPEED)
-        y[i] += vy[i] * dt
-        if (y[i] >= restY[i]) {
-            y[i] = restY[i]
+        val speed = min(abs(vy[i]) + dt * 1.2f * max(0.3f, abs(gy)), SLIDE_SPEED)
+        val move = speed * dt
+        if (abs(dy) <= move) {
+            y[i] = to
             vy[i] = 0f
             x[i] = p.x
             angle[i] = 0f
             sliding[i] = false
+        } else {
+            vy[i] = if (dy > 0f) speed else -speed
+            y[i] += vy[i] * dt
         }
+    }
+
+    /** Where ring [i] comes to rest against its peg's tip, with the tank upside down: the rings stack the other way. */
+    private fun tipY(i: Int): Float {
+        val p = peg[i]
+        var above = 0
+        for (j in 0 until count) if (j != i && peg[j] == p && restY[j] < restY[i]) above++
+        return pegs[p].tip + 0.012f + thickness + above * (2 * thickness + 0.004f)
     }
 
     private fun swim(i: Int, dt: Float) {
@@ -383,20 +481,20 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
         flow(x[i] + r * ca, y[i] + r * sa)
         val rightV = fv * ca - fu * sa
         // A ring sinking just above a free peg drifts towards it.
-        if (guide > 0f && vy[i] > -0.02f) {
+        if (guide > 0f && gy > 0.5f && vy[i] > -0.02f) {
             val p = nearestFreePeg(x[i])
             if (p >= 0) {
                 val g = pegs[p]
                 val above = g.tip - y[i]
                 val dx = g.x - x[i]
-                if (above > 0f && above < 0.32f && abs(dx) < 2.6f * r) u += dx * guide * (1f - above / 0.32f)
+                if (above > 0f && above < 0.32f && abs(dx) < 2.6f * r) u += dx * guide * gy * (1f - above / 0.32f)
             }
         }
-        vx[i] += ((u - vx[i]) * DRAG) * dt
-        vy[i] += ((v - vy[i]) * DRAG + SINK * DRAG) * dt
-        // The difference of the currents across the ring turns it; it slowly settles flat as it sinks.
+        vx[i] += ((u - vx[i]) * DRAG + SINK * DRAG * gx) * dt
+        vy[i] += ((v - vy[i]) * DRAG + SINK * DRAG * gy) * dt
+        // The difference of the currents across the ring turns it; it slowly settles flat (across the pull) as it sinks.
         val target = (rightV - leftV) / (2 * r) * TURN
-        spin[i] += ((target - spin[i]) * SPIN_DRAG - FLATTEN * sin(2 * angle[i])) * dt
+        spin[i] += ((target - spin[i]) * SPIN_DRAG - FLATTEN * sin(2 * (angle[i] + tilt))) * dt
         angle[i] += spin[i] * dt
         if (angle[i] > PI_F / 2) angle[i] -= PI_F
         if (angle[i] < -PI_F / 2) angle[i] += PI_F
@@ -430,13 +528,37 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
             if (vy[i] > 0f) vy[i] *= -0.15f
             vx[i] *= 0.9f
             // Lying on the bottom, a ring falls flat.
-            angle[i] *= 0.9f
-            spin[i] *= 0.7f
+            if (gy > 0.3f) {
+                angle[i] *= 0.9f
+                spin[i] *= 0.7f
+            }
         }
-        val ceiling = WaterRings.SURFACE + hh
-        if (y[i] < ceiling) {
-            y[i] = ceiling
-            if (vy[i] < 0f) vy[i] = 0f
+        if (y[i] < hh) {
+            y[i] = hh
+            if (vy[i] < 0f) vy[i] *= -0.15f
+            vx[i] *= 0.9f
+            if (gy < -0.3f) {
+                angle[i] *= 0.9f
+                spin[i] *= 0.7f
+            }
+        }
+        // Against a side wall the tank leans on, a ring lies along the wall.
+        if (abs(gx) > 0.3f && (x[i] <= hw + 1e-4f || x[i] >= 1f - hw - 1e-4f)) {
+            val along = if (angle[i] >= 0f) PI_F / 2 else -PI_F / 2
+            angle[i] += (along - angle[i]) * 0.1f
+            spin[i] *= 0.7f
+            vy[i] *= 0.9f
+        }
+        // Never into the air: the water's surface lies across the pull.
+        val out = -(x[i] * gx + y[i] * gy) - (surfaceLevel - hh)
+        if (out > 0f) {
+            x[i] += gx * out
+            y[i] += gy * out
+            val up = -(vx[i] * gx + vy[i] * gy)
+            if (up > 0f) {
+                vx[i] += gx * up
+                vy[i] += gy * up
+            }
         }
     }
 
@@ -624,27 +746,32 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
         for (b in 0 until BUBBLES) {
             if (!bubbleAlive[b]) continue
             flow(bubbleX[b], bubbleY[b])
-            // Bubbles rise by themselves, the bigger ones faster, and ride the water.
-            val rise = -0.18f - 9f * bubbleSize[b]
-            bubbleVx[b] += (fu - bubbleVx[b]) * 3f * dt
-            bubbleVy[b] += (fv + rise - bubbleVy[b]) * 3f * dt
+            // Bubbles rise by themselves (against the pull), the bigger ones faster, and ride the water.
+            val rise = 0.18f + 9f * bubbleSize[b]
+            bubbleVx[b] += (fu - rise * gx - bubbleVx[b]) * 3f * dt
+            bubbleVy[b] += (fv - rise * gy - bubbleVy[b]) * 3f * dt
             bubblePhase[b] += dt * 9f
-            bubbleX[b] += (bubbleVx[b] + sin(bubblePhase[b]) * 0.04f) * dt
-            bubbleY[b] += bubbleVy[b] * dt
-            if (bubbleX[b] < 0.01f) bubbleX[b] = 0.01f
-            if (bubbleX[b] > 0.99f) bubbleX[b] = 0.99f
-            if (bubbleY[b] <= WaterRings.SURFACE + bubbleSize[b]) bubbleAlive[b] = false
+            val wobble = sin(bubblePhase[b]) * 0.04f
+            bubbleX[b] += (bubbleVx[b] + wobble * gy) * dt
+            bubbleY[b] += (bubbleVy[b] - wobble * gx) * dt
+            bubbleX[b] = bubbleX[b].coerceIn(0.01f, 0.99f)
+            bubbleY[b] = bubbleY[b].coerceIn(0.01f, WaterRings.HEIGHT - 0.01f)
+            if (-(bubbleX[b] * gx + bubbleY[b] * gy) >= surfaceLevel - bubbleSize[b]) bubbleAlive[b] = false
         }
     }
 
     private fun specks(dt: Float) {
         for (s in 0 until SPECKS) {
             flow(speckX[s], speckY[s])
-            speckX[s] += fu * 0.9f * dt
-            speckY[s] += (fv * 0.9f + 0.006f) * dt
-            if (speckX[s] < 0.02f || speckX[s] > 0.98f || speckY[s] < WaterRings.SURFACE + 0.02f || speckY[s] > WaterRings.HEIGHT - 0.02f) {
-                speckX[s] = 0.04f + 0.92f * random.nextFloat()
-                speckY[s] = WaterRings.SURFACE + 0.05f + (WaterRings.HEIGHT - WaterRings.SURFACE - 0.1f) * random.nextFloat()
+            // Specks sink very slowly, the way the pull goes.
+            speckX[s] += (fu * 0.9f + 0.006f * gx) * dt
+            speckY[s] += (fv * 0.9f + 0.006f * gy) * dt
+            if (speckX[s] < 0.02f || speckX[s] > 0.98f || speckY[s] < 0.02f || speckY[s] > WaterRings.HEIGHT - 0.02f || -(speckX[s] * gx + speckY[s] * gy) > surfaceLevel - 0.02f) {
+                var tries = 0
+                do {
+                    speckX[s] = 0.04f + 0.92f * random.nextFloat()
+                    speckY[s] = 0.05f + (WaterRings.HEIGHT - 0.1f) * random.nextFloat()
+                } while (isAir(speckX[s], speckY[s]) && ++tries < 8)
             }
         }
     }

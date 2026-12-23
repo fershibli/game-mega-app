@@ -89,6 +89,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
+import kotlin.math.abs
+import kotlin.math.min
 import kotlin.random.Random
 
 /** Milliseconds between two frames while the water moves, and while everything rests. */
@@ -154,12 +156,27 @@ private fun WaterRingsScreen(state: MutableState<WaterRingsState>, host: GameHos
     // Which pumps are held, from their buttons or from a half of the tank: the button shows pushed in.
     val held = remember { mutableStateListOf(false, false) }
     val amplitude by rememberUpdatedState(motion.amplitude)
+    // Turning the phone turns the water, as far as the mode chosen before the game allows (never in the lesson).
+    val mode = if (lesson) TiltMode.NONE else TiltMode.of(host.variant?.key)
+    val phone = rememberPhoneTilt(mode != TiltMode.NONE && running && !finishing)
 
     // A lesson's tank keeps moving while it is explained.
     LaunchedEffect(guide) { if (guide != null) running = true }
 
     GameTicker(running && !finishing, if (moving) FRAME_MS else REST_MS) {
         val dt = (if (moving) FRAME_MS else REST_MS) / 1000f
+        var turning = false
+        if (mode != TiltMode.NONE) {
+            val forced = WaterRingsTiltOverride.angle
+            val target = if (forced != null) mode.clamp(forced) else tiltTarget(mode, phone.angle, phone.strength)
+            val turn = wrapAngle(target - tank.tilt)
+            // The water follows the phone smoothly, not with every tremble of the hand.
+            val next = if (forced != null || abs(turn) < 0.002f) target else wrapAngle(tank.tilt + turn * min(1f, dt * 5f))
+            if (abs(next - tank.tilt) > 0.0005f) {
+                tank.tilt(next)
+                turning = abs(turn) > 0.003f
+            }
+        }
         tank.step(dt)
         scene.decor += dt * amplitude
         var next = state.value
@@ -170,7 +187,7 @@ private fun WaterRingsScreen(state: MutableState<WaterRingsState>, host: GameHos
             haptics.button()
         }
         if (next != state.value) state.value = next
-        moving = tank.busy
+        moving = tank.busy || turning
         frame++
     }
 

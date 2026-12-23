@@ -309,17 +309,34 @@ private fun DrawScope.drawTank(tank: RingsTank, scene: WaterRingsScene, look: Wa
     val u = ringsUnit(w)
     val surfaceY = WaterRings.SURFACE * s
 
-    // Air under the lid, then the water, lighter near the surface.
-    drawRect(look.air, Offset.Zero, Size(w, surfaceY))
-    val bandH = (h - surfaceY) / look.waterBands.size
-    for (b in look.waterBands.indices) drawRect(look.waterBands[b], Offset(0f, surfaceY + b * bandH), Size(w, bandH + 1f))
-
-    // Slanted rays of light that drift slowly.
     val t = scene.decor
-    for (k in 0 until 3) {
-        val x0 = w * (0.15f + 0.32f * k) + sin(t * 0.13f + k * 2.1f) * w * 0.05f
-        rotate(-14f, Offset(x0, surfaceY)) {
-            drawRect(look.ray, Offset(x0, surfaceY), Size(w * (0.06f + 0.02f * k), h * 0.75f), alpha = 0.07f)
+    val upright = abs(tank.tilt) < 0.002f
+    if (upright) {
+        // Air under the lid, then the water, lighter near the surface.
+        drawRect(look.air, Offset.Zero, Size(w, surfaceY))
+        val bandH = (h - surfaceY) / look.waterBands.size
+        for (b in look.waterBands.indices) drawRect(look.waterBands[b], Offset(0f, surfaceY + b * bandH), Size(w, bandH + 1f))
+        // Slanted rays of light that drift slowly.
+        for (k in 0 until 3) {
+            val x0 = w * (0.15f + 0.32f * k) + sin(t * 0.13f + k * 2.1f) * w * 0.05f
+            rotate(-14f, Offset(x0, surfaceY)) {
+                drawRect(look.ray, Offset(x0, surfaceY), Size(w * (0.06f + 0.02f * k), h * 0.75f), alpha = 0.07f)
+            }
+        }
+    } else {
+        // The phone is turned: the water settles across the pull, with the air wherever up is now.
+        // Drawn in a frame turned with the pull, where down is down again.
+        withPull(tank, w, h) { line, reach, depth ->
+            drawRect(look.air, Offset(-reach, -reach), Size(2 * reach, line + reach))
+            val bandH = depth / look.waterBands.size
+            for (b in look.waterBands.indices) drawRect(look.waterBands[b], Offset(-reach, line + b * bandH), Size(2 * reach, bandH + 1f))
+            drawRect(look.waterBands.last(), Offset(-reach, line + depth), Size(2 * reach, reach))
+            for (k in 0 until 3) {
+                val x0 = w * (-0.35f + 0.32f * k) + sin(t * 0.13f + k * 2.1f) * w * 0.05f
+                rotate(-14f, Offset(x0, line)) {
+                    drawRect(look.ray, Offset(x0, line), Size(w * (0.06f + 0.02f * k), depth * 0.75f), alpha = 0.07f)
+                }
+            }
         }
     }
 
@@ -349,13 +366,24 @@ private fun DrawScope.drawTank(tank: RingsTank, scene: WaterRingsScene, look: Wa
         pic.draw(this, snap(tank.bubbleX[b] * s, u) - pic.width * px / 2, snap(tank.bubbleY[b] * s, u) - pic.height * px / 2, px, alpha = 0.9f)
     }
 
-    // The surface ripples, more while the pumps are working.
+    // The surface ripples, more while the pumps are working, along the surface wherever it lies.
     val stir = min(1f, tank.pressure[0] + tank.pressure[1]) * 2.5f + 0.6f
-    var x = 0f
-    while (x < w) {
-        val wave = sin(x / w * 14f + tank.time * 3f + t * 0.4f) * stir
-        drawRect(look.surface, Offset(x, snap(surfaceY + wave * u * 0.5f, u)), Size(2 * u, u))
-        x += 2 * u
+    if (upright) {
+        var x = 0f
+        while (x < w) {
+            val wave = sin(x / w * 14f + tank.time * 3f + t * 0.4f) * stir
+            drawRect(look.surface, Offset(x, snap(surfaceY + wave * u * 0.5f, u)), Size(2 * u, u))
+            x += 2 * u
+        }
+    } else {
+        withPull(tank, w, h) { line, reach, _ ->
+            var x = -reach
+            while (x < reach) {
+                val wave = sin(x / w * 14f + tank.time * 3f + t * 0.4f) * stir
+                drawRect(look.surface, Offset(x, line + wave * u * 0.5f), Size(2 * u, u))
+                x += 2 * u
+            }
+        }
     }
 
     // The plastic frame and the lid: a toy tank.
@@ -370,6 +398,24 @@ private fun DrawScope.drawTank(tank: RingsTank, scene: WaterRingsScene, look: Wa
     if (look.dim) drawRect(Color.Black, Offset.Zero, Size(w, h), alpha = 0.1f)
 }
 
+/**
+ * Draws [block] in a frame turned with the tank's pull, centred on the tank: there down is the way
+ * the rings fall, `line` is the water's surface (y), `reach` is far enough to cover the whole tank
+ * and `depth` is how deep the water goes below the surface.
+ */
+private inline fun DrawScope.withPull(tank: RingsTank, w: Float, h: Float, block: DrawScope.(line: Float, reach: Float, depth: Float) -> Unit) {
+    val cx = w / 2
+    val cy = h / 2
+    // Height along "up" of the tank's middle, in tank units, then where the surface is from it.
+    val mid = -(0.5f * tank.gx + WaterRings.HEIGHT / 2 * tank.gy)
+    val line = -(tank.surfaceLevel - mid) * w
+    val half = (abs(tank.gx) * 0.5f + abs(tank.gy) * WaterRings.HEIGHT / 2) * w
+    val reach = h * 1.2f
+    translate(cx, cy) {
+        rotate(-tank.tilt * 180f / Math.PI.toFloat(), Offset.Zero) { block(line, reach, max(1f, half - line)) }
+    }
+}
+
 /** Sand, rocks, corals, swaying weed and the slow animals behind everything that matters. */
 private fun DrawScope.drawSeaLife(tank: RingsTank, scene: WaterRingsScene, look: WaterRingsLook, u: Float, w: Float, h: Float) {
     val t = scene.decor
@@ -378,12 +424,23 @@ private fun DrawScope.drawSeaLife(tank: RingsTank, scene: WaterRingsScene, look:
     // Far away: a turtle gliding across, very slowly, and a jellyfish bobbing.
     val turtleX = ((t * 0.012f + 0.3f) % 1.4f) * (w + 20 * u) - 18 * u
     look.turtle.draw(this, snap(turtleX, u), snap(h * 0.28f + sin(t * 0.2f) * 3 * u, u), u, alpha = 0.45f)
-    val jx = w * 0.72f + sin(t * 0.05f) * w * 0.08f
-    val jy = h * 0.45f + sin(t * 0.18f) * h * 0.06f
+    // It bobs along the pull and its tails hang the way the pull goes.
+    val bob = sin(t * 0.18f) * h * 0.06f
+    val jx = w * 0.72f + sin(t * 0.05f) * w * 0.08f + bob * tank.gx
+    val jy = h * 0.45f + bob * tank.gy
     look.jelly.draw(this, snap(jx, u), snap(jy, u), u, alpha = 0.55f)
+    val bellX = jx + 5 * u
+    val bellY = jy + 3 * u
     for (k in 0 until 4) {
         val sway = sin(t * 0.9f + k) * u
-        drawRect(look.jellyTail, Offset(snap(jx + (1 + 3 * k) * u * 0.8f + sway, u), jy + 5 * u), Size(u, 4 * u + (k % 2) * 2 * u), alpha = 0.45f)
+        val from = (k - 1.5f) * 2.4f * u + sway
+        val long = 4 + (k % 2) * 2
+        for (d in 0 until long) {
+            val along = 2 * u + d * u
+            val px = bellX + from * tank.gy + along * tank.gx
+            val py = bellY - from * tank.gx + along * tank.gy
+            drawRect(look.jellyTail, Offset(snap(px, u), snap(py, u)), Size(u, u), alpha = 0.45f)
+        }
     }
 
     // Two small fish crossing at their own depths, in opposite directions.
@@ -415,8 +472,10 @@ private fun DrawScope.drawSeaLife(tank: RingsTank, scene: WaterRingsScene, look:
         val base = w * (0.42f + 0.11f * k + shift * 0.3f)
         val tall = 10 + 3 * k
         for (seg in 0 until tall) {
-            val bend = (sin(t * 0.8f + k * 1.7f + seg * 0.35f) * 0.6f + push) * seg * u * 0.18f
-            drawRect(if (seg % 3 == 0) look.weedLight else look.weed, Offset(snap(base + bend, u), sandTop - (seg + 1) * u), Size(u, u))
+            // Weed floats: it leans away from the pull, and folds over when up is down.
+            val bend = (sin(t * 0.8f + k * 1.7f + seg * 0.35f) * 0.6f + push) * seg * u * 0.18f - tank.gx * seg * u * 0.75f
+            val rise = (seg + 1) * u * (0.35f + 0.65f * max(0f, tank.gy))
+            drawRect(if (seg % 3 == 0) look.weedLight else look.weed, Offset(snap(base + bend, u), snap(sandTop - rise, u)), Size(u, u))
         }
     }
 

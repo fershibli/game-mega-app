@@ -13,6 +13,15 @@ Um aquário pequeno como os brinquedos de lembrancinha de festa: duas bombas no 
 - No alto aparecem quantas argolas já estão nos pinos, seus **pontos** e quantas bombeadas você usou. O melhor jogo de cada nível fica guardado: mais pontos e, com os mesmos pontos, menos bombeadas.
 - O jogo pausa sozinho quando você abre as configurações ou sai do app; aperte **Continuar** para seguir.
 
+## Girar o celular
+Antes de cada jogo você escolhe quanto girar o celular mexe na água. Os ângulos contam a partir do celular em pé, e a escolha já vem marcada na próxima vez.
+- **Sem giro:** as argolas sempre afundam para o fundo, não importa como você segura o celular.
+- **Giro limitado:** inclinar até 45° para cada lado (90° ao todo) puxa as argolas e as bolhas para aquele lado.
+- **Giro parcial:** até 90° para cada lado (180° ao todo); dá para deitar o aquário de lado.
+- **Giro total:** os 360°. De cabeça para baixo, as argolas soltas caem na tampa, as argolas num pino escorregam até a ponta redonda (nunca saem dele), as bolhas sobem em direção ao ar, que se junta onde for o alto, e a superfície, as plantas e a água-viva acompanham.
+
+Com o celular deitado na mesa, a água fica como se ele estivesse em pé. A lição nunca usa o giro.
+
 ## Níveis
 - **Fácil:** 2 pinos e 4 argolas grandes. Uma argola que afunda logo acima de um pino livre vai sendo puxada até ele. Pinos valendo 1 e 3 pontos: no máximo 10 pontos.
 - **Médio:** 3 pinos e 6 argolas. A puxadinha é mais suave. Pinos valendo 1, 2 e 3 pontos: no máximo 15.

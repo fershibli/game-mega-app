@@ -2,7 +2,7 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">Anneaux dans l’eau</string>
-    <string name="howto_waterrings">Appuyez sur les deux pompes pour pousser l’eau et faire descendre chaque anneau sur une tige. Le socle de chaque tige montre ce que vaut un anneau posé dessus : un, deux ou trois points. Les anneaux coulent lentement, rien ne se perd et rien ne presse.</string>
+    <string name="howto_waterrings">Appuyez sur les deux pompes pour pousser l’eau et faire descendre chaque anneau sur une tige. Le socle de chaque tige montre ce que vaut un anneau posé dessus : un, deux ou trois points. Les anneaux coulent lentement, rien ne se perd et rien ne presse. Avant la partie, choisissez si tourner le téléphone fait bouger l’eau.</string>
     <string name="waterrings_status">Anneaux : %1$d/%2$d</string>
     <string name="waterrings_presses">Pressions : %1$d</string>
     <string name="waterrings_points">Points : %1$d/%2$d</string>
@@ -25,4 +25,12 @@
     <string name="tutorial_waterrings_right">Appuyez maintenant sur la pompe droite. Une pression courte donne une petite poussée ; en maintenant, la poussée est plus forte.</string>
     <string name="tutorial_waterrings_status">Ici, vous voyez combien d’anneaux sont sur les tiges, vos points et combien de pressions vous avez utilisées.</string>
     <string name="tutorial_waterrings_end">Rien ne presse et il n’y a rien à perdre. Amusez-vous bien !</string>
+    <string name="waterrings_variant_none">Sans rotation</string>
+    <string name="waterrings_variant_none_desc">Tourner le téléphone ne change rien : les anneaux coulent toujours au fond.</string>
+    <string name="waterrings_variant_limited">Rotation limitée</string>
+    <string name="waterrings_variant_limited_desc">Pencher le téléphone jusqu’à 45° de chaque côté (90° en tout) attire les anneaux et les bulles de ce côté.</string>
+    <string name="waterrings_variant_partial">Rotation partielle</string>
+    <string name="waterrings_variant_partial_desc">Jusqu’à 90° de chaque côté (180° en tout) : l’aquarium peut se coucher sur le côté.</string>
+    <string name="waterrings_variant_total">Rotation complète</string>
+    <string name="waterrings_variant_total_desc">Les 360° : à l’envers, les anneaux tombent sur le couvercle, les bulles descendent et l’eau suit.</string>
 </resources>

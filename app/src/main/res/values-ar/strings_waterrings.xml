@@ -2,7 +2,7 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">حلقات في الماء</string>
-    <string name="howto_waterrings">اضغط على المضختين لدفع الماء وإنزال كل حلقة على عمود. تُظهر القاعدة تحت كل عمود قيمة الحلقة عليه: نقطة أو نقطتان أو ثلاث. تغوص الحلقات ببطء، ولا يضيع شيء ولا داعي للعجلة.</string>
+    <string name="howto_waterrings">اضغط على المضختين لدفع الماء وإنزال كل حلقة على عمود. تُظهر القاعدة تحت كل عمود قيمة الحلقة عليه: نقطة أو نقطتان أو ثلاث. تغوص الحلقات ببطء، ولا يضيع شيء ولا داعي للعجلة. قبل اللعب، اختر ما إذا كان تدوير الهاتف يحرّك الماء.</string>
     <string name="waterrings_status">الحلقات: %1$d/%2$d</string>
     <string name="waterrings_presses">الضغطات: %1$d</string>
     <string name="waterrings_points">النقاط: %1$d/%2$d</string>
@@ -25,4 +25,12 @@
     <string name="tutorial_waterrings_right">والآن اضغط على المضخة اليمنى. الضغطة القصيرة تدفع قليلًا، والضغط المطوّل يدفع بقوة أكبر.</string>
     <string name="tutorial_waterrings_status">هنا ترى عدد الحلقات على الأعمدة ونقاطك وعدد الضغطات التي استخدمتها.</string>
     <string name="tutorial_waterrings_end">لا داعي للعجلة ولا شيء تخسره. استمتع!</string>
+    <string name="waterrings_variant_none">دون تدوير</string>
+    <string name="waterrings_variant_none_desc">تدوير الهاتف لا يغيّر شيئًا: تغوص الحلقات دائمًا إلى القاع.</string>
+    <string name="waterrings_variant_limited">تدوير محدود</string>
+    <string name="waterrings_variant_limited_desc">إمالة الهاتف حتى 45° لكل جهة (90° إجمالًا) تسحب الحلقات والفقاعات إلى تلك الجهة.</string>
+    <string name="waterrings_variant_partial">تدوير جزئي</string>
+    <string name="waterrings_variant_partial_desc">حتى 90° لكل جهة (180° إجمالًا): يمكن وضع الحوض على جانبه.</string>
+    <string name="waterrings_variant_total">تدوير كامل</string>
+    <string name="waterrings_variant_total_desc">كل الـ360°: عند قلبه تسقط الحلقات نحو الغطاء، وتنزل الفقاعات، ويتبعها الماء.</string>
 </resources>

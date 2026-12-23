@@ -2,7 +2,7 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">水中套圈</string>
-    <string name="howto_waterrings">按两个水泵推动水流，把每个圈都套到小棒上。每根小棒底座上的圆点数就是套在那里的一个圈的分数：一、二或三分。圈会慢慢下沉，不会丢失任何东西，也不用着急。</string>
+    <string name="howto_waterrings">按两个水泵推动水流，把每个圈都套到小棒上。每根小棒底座上的圆点数就是套在那里的一个圈的分数：一、二或三分。圈会慢慢下沉，不会丢失任何东西，也不用着急。开局前，可以选择转动手机是否会带动水流。</string>
     <string name="waterrings_status">圈：%1$d/%2$d</string>
     <string name="waterrings_presses">按压次数：%1$d</string>
     <string name="waterrings_points">得分：%1$d/%2$d</string>
@@ -25,4 +25,12 @@
     <string name="tutorial_waterrings_right">现在按右水泵。轻按一下推一点，按住会推得更用力。</string>
     <string name="tutorial_waterrings_status">这里显示已经套上几个圈、你的得分，以及你按了几次。</string>
     <string name="tutorial_waterrings_end">不用着急，也没有什么会失去。玩得开心！</string>
+    <string name="waterrings_variant_none">不旋转</string>
+    <string name="waterrings_variant_none_desc">转动手机不会有变化：圈总是沉到底部。</string>
+    <string name="waterrings_variant_limited">有限旋转</string>
+    <string name="waterrings_variant_limited_desc">把手机向两侧各倾斜最多45°（共90°），圈和气泡会往那边移动。</string>
+    <string name="waterrings_variant_partial">部分旋转</string>
+    <string name="waterrings_variant_partial_desc">两侧各最多90°（共180°）：可以把水箱侧放。</string>
+    <string name="waterrings_variant_total">完全旋转</string>
+    <string name="waterrings_variant_total_desc">整整360°：倒过来时，圈会落向盖子，气泡往下走，水也跟着流。</string>
 </resources>
