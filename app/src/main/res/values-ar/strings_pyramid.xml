@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_pyramid">الهرم</string>
-    <string name="howto_pyramid">أزِل ورقتين مكشوفتين مجموعهما 13: الملكة والآس، الولد و2، و10 و3… الملك يُزال وحده. المس الرزمة لكشف ورقة جديدة. أزِل الهرم كله لتفوز.</string>
+    <string name="howto_pyramid">أزِل كل ورقتين مجموعهما 13؛ الملك يُزال وحده. أفرغ الهرم كله لتفوز.</string>
     <string name="pyramid_values">A = 1 · J = 11 · Q = 12 · K = 13</string>
     <string name="pyramid_left">الأوراق في الهرم: %1$d</string>
     <string name="pyramid_passes">دورات الرزمة المتبقية: %1$d</string>

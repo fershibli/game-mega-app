@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_morris">لعبة الطاحونة</string>
-    <string name="howto_morris">ضعا القطع على النقاط بالتناوب، ثم حرّكاها على الخطوط. ثلاث قطع في صف (طاحونة) تسمح لك بإزالة قطعة من قطع الحاسوب. اترك له قطعتين فقط أو لا حركة لديه لتفوز.</string>
+    <string name="howto_morris">ضع القطع وحرّكها على الخطوط. ثلاث قطع في صف تزيل قطعة من الطرف الآخر.</string>
     <string name="morris_variant_nine">الطاحونة (9 قطع)</string>
     <string name="morris_variant_nine_desc">9 قطع لكل لاعب على ثلاثة مربعات. عندما تبقى 3 قطع فقط يمكن لقطعك القفز إلى أي نقطة.</string>
     <string name="morris_variant_six">الطاحونة (6 قطع)</string>

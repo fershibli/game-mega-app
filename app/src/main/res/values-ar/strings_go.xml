@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_go">غو</string>
-    <string name="howto_go">يضع اللاعبان الأحجار بالتناوب على نقاط التقاطع. طوّق النقاط الفارغة، وأسِر الأحجار بسدّ كل منافذها الحرة. عندما يمرّر اللاعبان، تُعدّ الأحجار والنقاط المطوّقة، ويفوز صاحب العدد الأكبر.</string>
+    <string name="howto_go">يضع اللاعبان الأحجار بالتناوب على نقاط التقاطع. طوّق المساحات وأسِر الأحجار: يفوز من يطوّق أكثر.</string>
     <string name="go_variant_9">لوحة 9×9</string>
     <string name="go_variant_9_desc">صغيرة وسريعة، وهي الأفضل للبداية.</string>
     <string name="go_variant_13">لوحة 13×13</string>

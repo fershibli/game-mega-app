@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_janggi">الشطرنج الكوري</string>
-    <string name="howto_janggi">الشطرنج الكوري (جانغي). المس إحدى قطعك الزرقاء ثم نقطة خضراء. داخل القصرين يمكن للقطع أيضًا أن تسير على الخطوط القطرية. يمكنك أن تمرّر دورك بدل أن تلعب. حاصر الجنرال الأحمر لتفوز.</string>
+    <string name="howto_janggi">الشطرنج الكوري. داخل القصرين تسير القطع أيضًا قطريًا. حاصر الجنرال الأحمر لتفوز.</string>
     <string name="janggi_pick_piece">دورك: المس إحدى قطعك الزرقاء</string>
     <string name="janggi_pick_target">المس نقطة خضراء للانتقال إليها</string>
     <string name="janggi_check">كش! جنرالك مهدَّد: احمِه</string>

@@ -2,7 +2,7 @@
 <resources>
     <!-- Magic cube (color cube puzzle) -->
     <string name="game_cube">المكعب السحري</string>
-    <string name="howto_cube">أدِر الطبقات حتى يصبح لكل وجه لون واحد. اسحب إصبعك فوق مربع لتدوير صفّه، أو اسحب في المساحة الفارغة لرؤية المكعب من جهة أخرى، أو اختر وجهًا في الأسفل والمس الأسهم المستديرة.</string>
+    <string name="howto_cube">أدِر الطبقات حتى يصبح لكل وجه لون واحد. اسحب على صف لتدويره أو على الخلفية لتدوير المكعب.</string>
     <string name="cube_variant_2">2×2×2</string>
     <string name="cube_variant_2_desc">مكعب صغير من 8 قطع: أسهل بداية.</string>
     <string name="cube_variant_3">3×3×3</string>

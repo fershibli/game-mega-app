@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_mancala">المنقلة</string>
-    <string name="howto_mancala">اختر إحدى حفرك: تُوزَّع بذورها واحدة واحدة على الحفر التالية عكس اتجاه عقارب الساعة. اربح البذور كما تسمح القواعد. يفوز من ينهي اللعبة ومعه بذور أكثر.</string>
+    <string name="howto_mancala">اختر حفرة ووزّع بذورها على الحفر التالية. يفوز من ينتهي ومعه بذور أكثر.</string>
     <string name="mancala_variant_kalah">كالاه</string>
     <string name="mancala_variant_kalah_desc">6 حفر في كل منها 4 بذور ومخزن. آخر بذرة في مخزنك تمنحك دورًا آخر، وفي حفرة فارغة لك تأخذ البذور المقابلة.</string>
     <string name="mancala_variant_oware">أواري</string>

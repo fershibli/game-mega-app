@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_tangram">تانغرام</string>
-    <string name="howto_tangram">املأ الشكل بالقطع السبع كلها دون تداخل. اسحب القطعة لتحريكها، والمسها لتدويرها، واستخدم اقلب لمتوازي الأضلاع. تستقر القطع في مكانها عندما تقترب منه. التلميح يضع قطعة واحدة.</string>
+    <string name="howto_tangram">املأ الشكل بالقطع السبع كلها دون تداخل. اسحب للتحريك والمس للتدوير.</string>
     <string name="tangram_shape">الشكل: %1$s</string>
     <string name="tangram_how">اسحب القطع إلى داخل الشكل. المس القطعة لتدويرها.</string>
     <string name="tangram_done">أحسنت! صنعت: %1$s.</string>
