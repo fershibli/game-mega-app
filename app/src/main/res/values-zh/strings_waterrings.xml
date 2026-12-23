@@ -2,25 +2,26 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">水中套圈</string>
-    <string name="howto_waterrings">按两个水泵推动水流，把每个圈都套到小棒上。圈会慢慢下沉，不会丢失任何东西，也不用着急。每局的小棒位置都不一样。</string>
+    <string name="howto_waterrings">按两个水泵推动水流，把每个圈都套到小棒上。每根小棒底座上的圆点数就是套在那里的一个圈的分数：一、二或三分。圈会慢慢下沉，不会丢失任何东西，也不用着急。</string>
     <string name="waterrings_status">套上的圈：%1$d/%2$d</string>
     <string name="waterrings_presses">按压次数：%1$d</string>
-    <string name="waterrings_best">最少次数：%1$d</string>
-    <string name="waterrings_final">用掉的次数：%1$d</string>
-    <string name="waterrings_new_best">这是你目前最少的次数！</string>
+    <string name="waterrings_points">得分：%1$d/%2$d</string>
+    <string name="waterrings_best">最高：%1$d分（%2$d次）</string>
+    <string name="waterrings_final">%2$d分中得了%1$d分，按了%3$d次</string>
+    <string name="waterrings_new_best">这是你目前的最高分！</string>
     <string name="waterrings_left">左水泵</string>
     <string name="waterrings_right">右水泵</string>
-    <string name="waterrings_tank">装着水、圈和小棒的水箱。套上的圈：%1$d/%2$d</string>
-    <string name="waterrings_ready">按一下水泵来推动水。圈会慢慢下沉，让它们落到小棒上。</string>
+    <string name="waterrings_tank">装着水、圈和小棒的水箱。小棒从左到右分别值%1$s分。套上的圈：%2$d/%3$d，得分：%4$d。</string>
+    <string name="waterrings_ready">按一下水泵来推动水，让圈落到小棒上：底座上的圆点越多，分数越高。</string>
     <string name="waterrings_paused">已暂停</string>
     <string name="waterrings_start">开始</string>
     <string name="waterrings_continue">继续</string>
     <string name="waterrings_done">所有的圈都套上了！</string>
-    <string name="tutorial_waterrings_goal">这个小水箱里装满了水。目标是把每个圈都套到小棒上。</string>
-    <string name="tutorial_waterrings_pegs">这些是小棒。每根能套两个圈，每局的位置都不一样。</string>
+    <string name="tutorial_waterrings_goal">这个小水箱里装满了水。目标是把每个圈都套到小棒上，并尽量多得分。</string>
+    <string name="tutorial_waterrings_pegs">这些是小棒。底座上的圆点数就是套在那里的一个圈的分数：一、二或三分。每根能套三个圈。</string>
     <string name="tutorial_waterrings_left">按左水泵：水会把圈往上推。</string>
     <string name="tutorial_waterrings_rings">圈会慢慢下沉。平平地落在小棒正上方的圈会滑进去并留在那里。</string>
     <string name="tutorial_waterrings_right">现在按右水泵。轻按一下推一点，按住会推得更用力。</string>
-    <string name="tutorial_waterrings_status">这里显示已经套上几个圈，以及你按了几次。</string>
+    <string name="tutorial_waterrings_status">这里显示已经套上几个圈、你的得分，以及你按了几次。</string>
     <string name="tutorial_waterrings_end">不用着急，也没有什么会失去。玩得开心！</string>
 </resources>

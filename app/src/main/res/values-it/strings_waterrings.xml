@@ -2,25 +2,26 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">Anelli nell’acqua</string>
-    <string name="howto_waterrings">Premi le due pompe per spingere l’acqua e far scendere ogni anello su un’asta. Gli anelli affondano piano, non si perde niente e non c’è fretta. Le aste cambiano posto a ogni partita.</string>
+    <string name="howto_waterrings">Premi le due pompe per spingere l’acqua e far scendere ogni anello su un’asta. La base di ogni asta mostra quanto vale un anello lì: uno, due o tre pallini. Gli anelli affondano piano, non si perde niente e non c’è fretta.</string>
     <string name="waterrings_status">Anelli sulle aste: %1$d/%2$d</string>
     <string name="waterrings_presses">Pressioni: %1$d</string>
-    <string name="waterrings_best">Meno pressioni: %1$d</string>
-    <string name="waterrings_final">Pressioni usate: %1$d</string>
-    <string name="waterrings_new_best">Il tuo numero più basso di pressioni!</string>
+    <string name="waterrings_points">Punti: %1$d su %2$d</string>
+    <string name="waterrings_best">Record: %1$d (%2$d pressioni)</string>
+    <string name="waterrings_final">%1$d punti su %2$d, con %3$d pressioni</string>
+    <string name="waterrings_new_best">Il tuo miglior punteggio finora!</string>
     <string name="waterrings_left">Pompa sinistra</string>
     <string name="waterrings_right">Pompa destra</string>
-    <string name="waterrings_tank">Vasca con acqua, anelli e aste. Anelli sulle aste: %1$d/%2$d</string>
-    <string name="waterrings_ready">Premi una pompa per spingere l’acqua. Gli anelli affondano piano; falli scendere sulle aste.</string>
+    <string name="waterrings_tank">Vasca con acqua, anelli e aste. Da sinistra a destra le aste valgono %1$s punti. Anelli sulle aste: %2$d/%3$d, punti: %4$d.</string>
+    <string name="waterrings_ready">Premi una pompa per spingere l’acqua. Fai scendere gli anelli sulle aste: più pallini ha la base, più punti.</string>
     <string name="waterrings_paused">In pausa</string>
     <string name="waterrings_start">Inizia</string>
     <string name="waterrings_continue">Continua</string>
     <string name="waterrings_done">Tutti gli anelli sono sulle aste!</string>
-    <string name="tutorial_waterrings_goal">Questa piccola vasca è piena d’acqua. Lo scopo è mettere ogni anello su un’asta.</string>
-    <string name="tutorial_waterrings_pegs">Queste sono le aste. Ognuna regge due anelli, e cambiano posto a ogni partita.</string>
+    <string name="tutorial_waterrings_goal">Questa vaschetta è piena d’acqua. Lo scopo è mettere ogni anello su un’asta e fare più punti possibile.</string>
+    <string name="tutorial_waterrings_pegs">Queste sono le aste. La base di ognuna mostra quanto vale un anello lì: uno, due o tre pallini. Ogni asta regge tre anelli.</string>
     <string name="tutorial_waterrings_left">Premi la pompa sinistra: l’acqua spinge gli anelli verso l’alto.</string>
     <string name="tutorial_waterrings_rings">Gli anelli affondano piano. Un anello che scende piatto sopra un’asta ci scivola sopra e resta lì.</string>
     <string name="tutorial_waterrings_right">Ora premi la pompa destra. Una pressione breve dà una piccola spinta; tenendo premuto spinge più forte.</string>
-    <string name="tutorial_waterrings_status">Qui vedi quanti anelli sono sulle aste e quante pressioni hai usato.</string>
+    <string name="tutorial_waterrings_status">Qui vedi quanti anelli sono sulle aste, i tuoi punti e quante pressioni hai usato.</string>
     <string name="tutorial_waterrings_end">Non c’è fretta e non c’è niente da perdere. Buon divertimento!</string>
 </resources>

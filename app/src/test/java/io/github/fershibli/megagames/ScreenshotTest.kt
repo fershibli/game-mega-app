@@ -1742,7 +1742,9 @@ class ScreenshotTest {
     private fun waterRingsShot(name: String, settings: Settings, difficulty: Difficulty = Difficulty.MEDIUM, placed: Int = 2, hold: Long = 1_300, after: Long = 0, side: String = "left") {
         val wr = io.github.fershibli.megagames.games.waterrings.WaterRings
         val fresh = wr.newGame(difficulty, 7L)
+        // Rings already home, from the left peg on, and an earlier best game to beat once the tank has started.
         val state = fresh.copy(onPeg = fresh.onPeg.mapIndexed { i, _ -> if (i < placed) i / 2 else -1 }, pumps = if (hold > 0) 14 else 0)
+            .let { if (hold > 0) it.copy(bestPoints = it.maxPoints - 3, bestPumps = 31) else it }
         val json = io.github.fershibli.megagames.core.AppJson.encodeToJsonElement(io.github.fershibli.megagames.games.waterrings.WaterRingsState.serializer(), state)
         rule.mainClock.autoAdvance = false
         rule.setContent {

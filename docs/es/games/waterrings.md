@@ -7,16 +7,18 @@ Una pequeña pecera como los juguetes de recuerdo de fiesta: dos bombas en el fo
 ## Cómo se juega
 - Mantén uno de los dos botones redondos de goma de abajo, la **bomba izquierda** o la **bomba derecha**; se hunde mientras lo pulsas (o mantén la mitad izquierda o derecha de la pecera). Un chorro de agua con burbujas sube desde esa esquina y mueve toda la pecera.
 - Una **pulsación corta** da un empujoncito; si la **mantienes**, empuja más fuerte. El agua sigue girando un momento después de soltar.
-- Los aros se hunden despacio y quedan planos. Un aro que baja plano sobre un palito se desliza por él. Cada palito sostiene **dos aros**.
+- Los aros se hunden despacio y quedan planos. Un aro que baja plano sobre un palito se desliza por él. Cada palito sostiene **tres aros**. Hay menos aros que lugares, así que tú eliges dónde van.
+- La **base de cada palito** muestra cuánto vale un aro allí: la redonda de bronce con **un puntito** vale 1 punto, la alargada de plata con **dos puntitos** vale 2 y la corona dorada con **tres puntitos** vale 3. Los puntos cambian de palito en cada partida.
 - Los palitos están en un **lugar nuevo en cada partida**, y la computadora terminó cada pecera antes de ofrecerla, así que se puede llegar a todos los palitos.
-- Arriba se ven los aros que ya están en los palitos y las pulsaciones usadas. Se guarda el menor número de pulsaciones de cada nivel.
+- Arriba se ven los aros que ya están en los palitos, tus **puntos** y las pulsaciones usadas. Se guarda la mejor partida de cada nivel: más puntos y, con los mismos puntos, menos pulsaciones.
 - El juego se pausa solo al abrir los ajustes o salir de la app; pulsa **Continuar** para seguir.
 
 ## Niveles
-- **Fácil:** 2 palitos y 4 aros grandes. Un aro que se hunde justo encima de un palito libre se acerca a él.
-- **Medio:** 3 palitos y 6 aros. El acercamiento es más suave.
-- **Difícil:** 4 palitos y 8 aros más pequeños, palitos más cortos y solo un ligero acercamiento.
+- **Fácil:** 2 palitos y 4 aros grandes. Un aro que se hunde justo encima de un palito libre se acerca a él. Palitos de 1 y 3 puntos: 10 puntos como máximo.
+- **Medio:** 3 palitos y 6 aros. El acercamiento es más suave. Palitos de 1, 2 y 3 puntos: 15 como máximo.
+- **Difícil:** 4 palitos y 8 aros más pequeños, palitos más cortos y solo un ligero acercamiento. Palitos de 1, 2, 2 y 3 puntos: 19 como máximo.
 
 ## Consejos
+- Un aro en la corona vale lo que tres en la base de bronce: apunta los primeros aros a los palitos que más valen.
 - Sube un aro con la bomba de su lado y déjalo hundirse: una pulsación corta de la otra bomba lo mueve de lado cerca de arriba.
 - Mira las burbujas y las motitas: muestran hacia dónde va el agua.

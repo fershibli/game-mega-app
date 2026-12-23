@@ -16,6 +16,7 @@ import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.core.WorldStore
 import io.github.fershibli.megagames.games.GameContent
 import io.github.fershibli.megagames.games.waterrings.WaterRings
+import io.github.fershibli.megagames.games.waterrings.WaterRingsBest
 import io.github.fershibli.megagames.games.waterrings.WaterRingsRecords
 import io.github.fershibli.megagames.games.waterrings.WaterRingsState
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
@@ -81,10 +82,11 @@ class WaterRingsUiTest {
     }
 
     @Test
-    fun aTankWithEveryRingOnAPegEndsTheGameAndKeepsTheFewestPresses() {
+    fun aTankWithEveryRingOnAPegEndsTheGameAndKeepsTheBestScore() {
         val world = WorldStore(app)
         val fresh = WaterRings.newGame(Difficulty.EASY, 4L)
-        val done = fresh.copy(onPeg = listOf(0, 0, 1, 1), pumps = 9, record = 12)
+        // Easy pegs are worth 1 and 3: two rings on each make 8 of the 10 points possible.
+        val done = fresh.copy(onPeg = listOf(0, 0, 1, 1), pumps = 9, bestPoints = 6, bestPumps = 5)
         val json = AppJson.encodeToJsonElement(WaterRingsState.serializer(), done)
         var outcome: GameOutcome? = null
         rule.setContent {
@@ -92,9 +94,9 @@ class WaterRingsUiTest {
         }
         rule.waitUntil(20_000) { outcome != null }
         assertTrue(outcome!!.won)
-        assertTrue(outcome!!.detail!!.contains("Presses used: 9"))
-        assertTrue(outcome!!.detail!!.contains("Fewest presses so far!"))
+        assertTrue(outcome!!.detail!!, outcome!!.detail!!.contains("8 of 10 points, with 9 presses"))
+        assertTrue(outcome!!.detail!!.contains("Best score so far!"))
         world.flush()
-        assertEquals(9, world.load("waterrings_fewest", WaterRingsRecords.serializer())?.fewest?.get(Difficulty.EASY.name))
+        assertEquals(WaterRingsBest(8, 9), world.load("waterrings_best", WaterRingsRecords.serializer())?.best?.get(Difficulty.EASY.name))
     }
 }

@@ -2,25 +2,26 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">Argolas na água</string>
-    <string name="howto_waterrings">Aperte as duas bombas para empurrar a água e levar cada argola até um pino. As argolas afundam devagar, nada se perde e não tem pressa. Os pinos mudam de lugar a cada jogo.</string>
+    <string name="howto_waterrings">Aperte as duas bombas para empurrar a água e levar cada argola até um pino. A base de cada pino mostra quanto vale uma argola ali: uma, duas ou três bolinhas. As argolas afundam devagar, nada se perde e não tem pressa.</string>
     <string name="waterrings_status">Argolas nos pinos: %1$d/%2$d</string>
     <string name="waterrings_presses">Bombeadas: %1$d</string>
-    <string name="waterrings_best">Menos bombeadas: %1$d</string>
-    <string name="waterrings_final">Bombeadas usadas: %1$d</string>
-    <string name="waterrings_new_best">Seu menor número de bombeadas até agora!</string>
+    <string name="waterrings_points">Pontos: %1$d de %2$d</string>
+    <string name="waterrings_best">Melhor: %1$d (%2$d bombeadas)</string>
+    <string name="waterrings_final">%1$d de %2$d pontos, com %3$d bombeadas</string>
+    <string name="waterrings_new_best">Sua melhor pontuação até agora!</string>
     <string name="waterrings_left">Bomba esquerda</string>
     <string name="waterrings_right">Bomba direita</string>
-    <string name="waterrings_tank">Aquário com água, argolas e pinos. Argolas nos pinos: %1$d/%2$d</string>
-    <string name="waterrings_ready">Aperte uma bomba para empurrar a água. As argolas afundam devagar; leve-as até os pinos.</string>
+    <string name="waterrings_tank">Aquário com água, argolas e pinos. Da esquerda para a direita, os pinos valem %1$s pontos. Argolas nos pinos: %2$d/%3$d, pontos: %4$d.</string>
+    <string name="waterrings_ready">Aperte uma bomba para empurrar a água. Leve as argolas até os pinos: quanto mais bolinhas na base, mais pontos.</string>
     <string name="waterrings_paused">Pausado</string>
     <string name="waterrings_start">Começar</string>
     <string name="waterrings_continue">Continuar</string>
     <string name="waterrings_done">Todas as argolas estão nos pinos!</string>
-    <string name="tutorial_waterrings_goal">Este aquário pequeno está cheio de água. O objetivo é colocar cada argola num pino.</string>
-    <string name="tutorial_waterrings_pegs">Estes são os pinos. Cada um segura duas argolas, e eles mudam de lugar a cada jogo.</string>
+    <string name="tutorial_waterrings_goal">Este aquário pequeno está cheio de água. O objetivo é colocar cada argola num pino e fazer o máximo de pontos.</string>
+    <string name="tutorial_waterrings_pegs">Estes são os pinos. A base de cada um mostra quanto vale uma argola ali: uma, duas ou três bolinhas. Cada pino segura três argolas.</string>
     <string name="tutorial_waterrings_left">Aperte a bomba esquerda: a água empurra as argolas para cima.</string>
     <string name="tutorial_waterrings_rings">As argolas afundam devagar. Uma argola que desce deitada em cima de um pino escorrega por ele e fica lá.</string>
     <string name="tutorial_waterrings_right">Agora aperte a bomba direita. Uma apertada rápida dá um empurrãozinho; segurando, empurra mais forte.</string>
-    <string name="tutorial_waterrings_status">Aqui você vê quantas argolas já estão nos pinos e quantas bombeadas você usou.</string>
+    <string name="tutorial_waterrings_status">Aqui você vê quantas argolas já estão nos pinos, seus pontos e quantas bombeadas você usou.</string>
     <string name="tutorial_waterrings_end">Não tem pressa e não há nada a perder. Divirta-se!</string>
 </resources>

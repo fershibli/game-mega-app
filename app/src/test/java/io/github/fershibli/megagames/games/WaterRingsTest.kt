@@ -25,12 +25,14 @@ class WaterRingsTest {
         WaterRingsState(Difficulty.MEDIUM, 1L, listOf(RingPeg(0.5f, 0.9f, 1.2f)), onPeg)
 
     @Test
-    fun eachLevelHasItsPegsAndTwoRingsForEachPeg() {
+    fun eachLevelHasItsPegsTwoRingsForEachPegAndRoomForMore() {
         for ((d, pegs) in levels.zip(listOf(2, 3, 4))) {
             val s = WaterRings.newGame(d, 5L)
             assertEquals(pegs, s.pegs.size)
-            assertEquals(pegs * WaterRings.PER_PEG, s.rings)
+            assertEquals(pegs * 2, s.rings)
+            assertTrue("more places than rings, so the peg is a choice", pegs * WaterRings.PER_PEG > s.rings)
             assertEquals(0, s.placed)
+            assertEquals(0, s.points)
             assertFalse(s.done)
         }
         // Harder levels have smaller rings, a narrower hole and shorter pegs.
@@ -61,6 +63,22 @@ class WaterRingsTest {
     }
 
     @Test
+    fun eachPegIsWorthOneTwoOrThreePointsDealtAtRandom() {
+        for ((d, best) in levels.zip(listOf(10, 15, 19))) {
+            val orders = HashSet<List<Int>>()
+            repeat(40) { seed ->
+                val pegs = WaterRings.layout(d, Random(seed.toLong()))
+                assertEquals(WaterRings.values(d), pegs.map { it.points }.sorted())
+                orders += pegs.map { it.points }
+                // The best score is the same in every tank of a level, so records compare fairly.
+                assertEquals(best, WaterRings.maxPoints(pegs, WaterRings.rings(d)))
+            }
+            assertTrue("$d: the points move from game to game", orders.size > 1)
+            assertTrue(WaterRings.fallback(d).map { it.points }.sorted() == WaterRings.values(d))
+        }
+    }
+
+    @Test
     fun everyTankOfferedCanBeFinishedAndQuickly() {
         for (d in levels) {
             repeat(6) { seed ->
@@ -68,11 +86,11 @@ class WaterRingsTest {
                 val s = WaterRings.newGame(d, seed * 101L)
                 val ms = (System.nanoTime() - started) / 1_000_000
                 assertTrue("$d seed $seed took $ms ms to prepare", ms < 8_000)
-                assertNotNull("$d seed $seed can be finished", RingsBot.finish(s, WaterRings.CHECK_SECONDS))
+                assertNotNull("$d seed $seed can be finished with a ring on every peg", RingsBot.finish(s, WaterRings.CHECK_SECONDS, everyPeg = true))
             }
             // Even the tidy row kept for the worst case can be finished.
             val tidy = WaterRingsState(d, 0L, WaterRings.fallback(d), List(WaterRings.rings(d)) { -1 })
-            assertNotNull("$d tidy row", RingsBot.finish(tidy, WaterRings.CHECK_SECONDS))
+            assertNotNull("$d tidy row", RingsBot.finish(tidy, WaterRings.CHECK_SECONDS, everyPeg = true))
         }
     }
 
@@ -109,14 +127,15 @@ class WaterRingsTest {
 
     @Test
     fun aFullPegTakesNoMoreRings() {
-        val tank = RingsTank(onePeg(3, listOf(0, 0, -1)))
+        val tank = RingsTank(onePeg(4, listOf(0, 0, 0, -1)))
         assertEquals(0, tank.peg[0])
-        assertEquals(0, tank.peg[1])
-        assertTrue("stacked", tank.y[1] < tank.y[0])
-        tank.x[2] = 0.5f
-        tank.y[2] = 0.6f
+        assertEquals(0, tank.peg[2])
+        assertTrue("stacked", tank.y[2] < tank.y[1] && tank.y[1] < tank.y[0])
+        assertTrue("the top ring is still on the rod", tank.y[2] > 0.9f)
+        tank.x[3] = 0.5f
+        tank.y[3] = 0.6f
         repeat(300) { tank.step(1 / 30f) }
-        assertEquals(-1, tank.peg[2])
+        assertEquals(-1, tank.peg[3])
         assertEquals(-1, tank.takeHooked())
     }
 
@@ -162,22 +181,33 @@ class WaterRingsTest {
 
     @Test
     fun aRingThatGoesOnAPegIsSavedAndTheGameEndsWithAllOfThem() {
-        var s = onePeg(2)
-        s = WaterRings.hook(s, 1, 0)
-        assertEquals(listOf(-1, 0), s.onPeg)
+        var s = WaterRingsState(Difficulty.EASY, 1L, listOf(RingPeg(0.3f, 0.9f, 1.2f, 1), RingPeg(0.7f, 0.9f, 1.2f, 3)), List(3) { -1 })
+        s = WaterRings.hook(s, 1, 1)
+        assertEquals(listOf(-1, 1, -1), s.onPeg)
         assertEquals(s, WaterRings.hook(s, 1, 0))
+        assertEquals(3, s.points)
         assertFalse(s.done)
-        s = WaterRings.hook(s, 0, 0)
+        s = WaterRings.hook(WaterRings.hook(s, 0, 0), 2, 1)
         assertTrue(s.done)
-        assertEquals(2, s.ringsOn(0))
-        assertEquals(12, WaterRings.bestAfter(s.copy(pumps = 12)))
-        assertEquals(9, WaterRings.bestAfter(s.copy(pumps = 12, record = 9)))
-        assertEquals(7, WaterRings.bestAfter(s.copy(pumps = 7, record = 9)))
+        assertEquals(2, s.ringsOn(1))
+        assertEquals("one ring on the round plaque, two on the crown", 7, s.points)
+        assertEquals(9, s.maxPoints)
+    }
+
+    @Test
+    fun theBestGameHasMorePointsAndThenFewerPresses() {
+        val s = WaterRingsState(Difficulty.EASY, 1L, listOf(RingPeg(0.5f, 0.9f, 1.2f, 2)), listOf(0, 0), pumps = 12)
+        assertEquals(4, s.points)
+        assertTrue("the first game is always the best so far", WaterRings.beatsBest(s))
+        assertTrue("more points", WaterRings.beatsBest(s.copy(bestPoints = 3, bestPumps = 5)))
+        assertFalse("fewer points", WaterRings.beatsBest(s.copy(bestPoints = 5, bestPumps = 30)))
+        assertTrue("as many points with fewer presses", WaterRings.beatsBest(s.copy(bestPoints = 4, bestPumps = 13)))
+        assertFalse("as many points with as many presses", WaterRings.beatsBest(s.copy(bestPoints = 4, bestPumps = 12)))
     }
 
     @Test
     fun theSaveIsSmallAndComesBackTheSame() {
-        val s = WaterRings.newGame(Difficulty.HARD, 1L).copy(pumps = 37, record = 20)
+        val s = WaterRings.newGame(Difficulty.HARD, 1L).copy(pumps = 37, bestPoints = 15, bestPumps = 20)
         val text = AppJson.encodeToString(WaterRingsState.serializer(), s)
         assertTrue("${text.length} characters", text.length < 1_000)
         assertEquals(s, AppJson.decodeFromString(WaterRingsState.serializer(), text))

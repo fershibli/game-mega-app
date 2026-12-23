@@ -97,21 +97,26 @@ private const val REST_MS = 100L
 /** How long a press stays down when it comes from a screen reader's tap: a short puff. */
 private const val PUFF_MS = 300L
 
-/** Fewest presses that finished a tank, for each level. Kept in the [WorldStore], so a new game never erases it. */
+/** The best game of a level: the most points, and the presses it took. */
 @Serializable
-data class WaterRingsRecords(val fewest: Map<String, Int> = emptyMap())
+data class WaterRingsBest(val points: Int, val presses: Int)
 
-private const val RECORDS_KEY = "waterrings_fewest"
+/** The best game of each level. Kept in the [WorldStore], so a new game never erases it. */
+@Serializable
+data class WaterRingsRecords(val best: Map<String, WaterRingsBest> = emptyMap())
+
+private const val RECORDS_KEY = "waterrings_best"
 
 internal object WaterRingsRecordsStore {
-    fun fewest(store: WorldStore?, difficulty: Difficulty): Int =
-        store?.load(RECORDS_KEY, WaterRingsRecords.serializer())?.fewest?.getOrElse(difficulty.name) { 0 } ?: 0
+    fun best(store: WorldStore?, difficulty: Difficulty): WaterRingsBest? =
+        store?.load(RECORDS_KEY, WaterRingsRecords.serializer())?.best?.get(difficulty.name)
 
-    fun offer(store: WorldStore, difficulty: Difficulty, presses: Int) {
+    /** Keeps [points] and [presses] as the level's best when they beat it: more points, or as many with fewer presses. */
+    fun offer(store: WorldStore, difficulty: Difficulty, points: Int, presses: Int) {
         val now = store.load(RECORDS_KEY, WaterRingsRecords.serializer()) ?: WaterRingsRecords()
-        val best = now.fewest.getOrElse(difficulty.name) { 0 }
-        if (best != 0 && best <= presses) return
-        store.save(RECORDS_KEY, WaterRingsRecords.serializer(), now.copy(fewest = now.fewest + (difficulty.name to presses)))
+        val best = now.best[difficulty.name]
+        if (best != null && (best.points > points || best.points == points && best.presses <= presses)) return
+        store.save(RECORDS_KEY, WaterRingsRecords.serializer(), now.copy(best = now.best + (difficulty.name to WaterRingsBest(points, presses))))
     }
 }
 
@@ -123,7 +128,8 @@ internal object WaterRingsRecordsStore {
 fun WaterRingsGame(host: GameHost, random: Random = Random.Default) {
     val store = rememberWorldStore()
     LoadGame(host, WaterRingsState.serializer(), {
-        WaterRings.newGame(host.difficulty, random.nextLong(), WaterRingsRecordsStore.fewest(store, host.difficulty))
+        val best = WaterRingsRecordsStore.best(store, host.difficulty)
+        WaterRings.newGame(host.difficulty, random.nextLong(), best?.points ?: 0, best?.presses ?: 0)
     }) { state -> WaterRingsScreen(state, host, store) }
 }
 
@@ -180,19 +186,20 @@ private fun WaterRingsScreen(state: MutableState<WaterRingsState>, host: GameHos
         frame++
     }
 
-    // Every ring on a peg: the rings hop for a moment, then the game ends with the presses it took.
-    val newBest = s.done && (s.record == 0 || s.pumps < s.record)
+    // Every ring on a peg: the rings hop for a moment, then the game ends with its points and presses.
+    val hadBest = s.bestPoints > 0
+    val newBest = s.done && WaterRings.beatsBest(s)
     val detail = listOfNotNull(
-        stringResource(R.string.waterrings_final, s.pumps),
-        if (newBest && s.record > 0) stringResource(R.string.waterrings_new_best) else null,
-        if (!newBest && s.record > 0) stringResource(R.string.waterrings_best, s.record) else null,
+        stringResource(R.string.waterrings_final, s.points, s.maxPoints, s.pumps),
+        if (newBest && hadBest) stringResource(R.string.waterrings_new_best) else null,
+        if (!newBest && hadBest) stringResource(R.string.waterrings_best, s.bestPoints, s.bestPumps) else null,
     ).joinToString("\n")
     LaunchedEffect(s.done) {
         if (!s.done || lesson || host.finished) return@LaunchedEffect
         finishing = true
         tank.press(0, false)
         tank.press(1, false)
-        withContext(Dispatchers.Default) { WaterRingsRecordsStore.offer(store, s.difficulty, s.pumps) }
+        withContext(Dispatchers.Default) { WaterRingsRecordsStore.offer(store, s.difficulty, s.points, s.pumps) }
         repeat(30) {
             pace.wait(50)
             scene.celebrate += 0.05f * amplitude
@@ -229,9 +236,10 @@ private fun WaterRingsScreen(state: MutableState<WaterRingsState>, host: GameHos
 
     val status = buildString {
         append(stringResource(R.string.waterrings_status, s.placed, s.rings))
+        append(" · ").append(stringResource(R.string.waterrings_points, s.points, s.maxPoints))
         append('\n')
         append(stringResource(R.string.waterrings_presses, s.pumps))
-        if (s.record > 0) append(" · ").append(stringResource(R.string.waterrings_best, s.record))
+        if (hadBest) append(" · ").append(stringResource(R.string.waterrings_best, s.bestPoints, s.bestPumps))
     }
 
     GameLayout(
@@ -246,7 +254,7 @@ private fun WaterRingsScreen(state: MutableState<WaterRingsState>, host: GameHos
             }
         },
     ) {
-        val description = stringResource(R.string.waterrings_tank, s.placed, s.rings)
+        val description = stringResource(R.string.waterrings_tank, s.pegs.joinToString(", ") { it.points.toString() }, s.placed, s.rings, s.points)
         BoxWithConstraints(Modifier.fillMaxSize().padding(8.dp), contentAlignment = Alignment.Center) {
             val w = minOf(maxWidth, maxHeight / WaterRings.HEIGHT)
             Box(contentAlignment = Alignment.Center) {

@@ -2,25 +2,26 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">حلقات في الماء</string>
-    <string name="howto_waterrings">اضغط على المضختين لدفع الماء وإنزال كل حلقة على عمود. تغوص الحلقات ببطء، ولا يضيع شيء ولا داعي للعجلة. تتغير أماكن الأعمدة في كل لعبة.</string>
+    <string name="howto_waterrings">اضغط على المضختين لدفع الماء وإنزال كل حلقة على عمود. تُظهر القاعدة تحت كل عمود قيمة الحلقة عليه: نقطة أو نقطتان أو ثلاث. تغوص الحلقات ببطء، ولا يضيع شيء ولا داعي للعجلة.</string>
     <string name="waterrings_status">الحلقات على الأعمدة: %1$d/%2$d</string>
     <string name="waterrings_presses">الضغطات: %1$d</string>
-    <string name="waterrings_best">أقل عدد ضغطات: %1$d</string>
-    <string name="waterrings_final">الضغطات المستخدمة: %1$d</string>
-    <string name="waterrings_new_best">أقل عدد ضغطات حتى الآن!</string>
+    <string name="waterrings_points">النقاط: %1$d من %2$d</string>
+    <string name="waterrings_best">الأفضل: %1$d (%2$d ضغطة)</string>
+    <string name="waterrings_final">%1$d من %2$d نقطة، بـ %3$d ضغطة</string>
+    <string name="waterrings_new_best">أفضل نتيجة حتى الآن!</string>
     <string name="waterrings_left">المضخة اليسرى</string>
     <string name="waterrings_right">المضخة اليمنى</string>
-    <string name="waterrings_tank">حوض ماء فيه حلقات وأعمدة. الحلقات على الأعمدة: %1$d/%2$d</string>
-    <string name="waterrings_ready">اضغط على مضخة لدفع الماء. تغوص الحلقات ببطء؛ أنزِلها على الأعمدة.</string>
+    <string name="waterrings_tank">حوض ماء فيه حلقات وأعمدة. قيم الأعمدة من اليسار إلى اليمين: %1$s نقاط. الحلقات على الأعمدة: %2$d/%3$d، النقاط: %4$d.</string>
+    <string name="waterrings_ready">اضغط على مضخة لدفع الماء. أنزِل الحلقات على الأعمدة: كلما زادت النقاط على القاعدة زادت النتيجة.</string>
     <string name="waterrings_paused">متوقف مؤقتًا</string>
     <string name="waterrings_start">ابدأ</string>
     <string name="waterrings_continue">متابعة</string>
     <string name="waterrings_done">كل الحلقات على الأعمدة!</string>
-    <string name="tutorial_waterrings_goal">هذا الحوض الصغير مليء بالماء. الهدف هو وضع كل حلقة على عمود.</string>
-    <string name="tutorial_waterrings_pegs">هذه هي الأعمدة. يحمل كل عمود حلقتين، وتتغير أماكنها في كل لعبة.</string>
+    <string name="tutorial_waterrings_goal">هذا الحوض الصغير مليء بالماء. الهدف هو وضع كل حلقة على عمود وجمع أكبر عدد من النقاط.</string>
+    <string name="tutorial_waterrings_pegs">هذه هي الأعمدة. تُظهر القاعدة تحت كل عمود قيمة الحلقة عليه: نقطة أو نقطتان أو ثلاث. يحمل كل عمود ثلاث حلقات.</string>
     <string name="tutorial_waterrings_left">اضغط على المضخة اليسرى: يدفع الماء الحلقات إلى الأعلى.</string>
     <string name="tutorial_waterrings_rings">تغوص الحلقات ببطء. الحلقة التي تنزل مستوية فوق عمود تنزلق عليه وتبقى هناك.</string>
     <string name="tutorial_waterrings_right">والآن اضغط على المضخة اليمنى. الضغطة القصيرة تدفع قليلًا، والضغط المطوّل يدفع بقوة أكبر.</string>
-    <string name="tutorial_waterrings_status">هنا ترى عدد الحلقات الموجودة على الأعمدة وعدد الضغطات التي استخدمتها.</string>
+    <string name="tutorial_waterrings_status">هنا ترى عدد الحلقات على الأعمدة ونقاطك وعدد الضغطات التي استخدمتها.</string>
     <string name="tutorial_waterrings_end">لا داعي للعجلة ولا شيء تخسره. استمتع!</string>
 </resources>

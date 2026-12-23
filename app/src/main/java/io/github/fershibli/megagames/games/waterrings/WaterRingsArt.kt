@@ -29,6 +29,44 @@ private fun art(spec: String, vararg rows: String) = pixelArt(rows.toList(), pal
 
 /** The sea life behind the tank, the pump outlets and the bubbles, in their day colors. */
 object WaterRingsPics {
+    /** The plaque under a peg worth 1 point: a round bronze one with one dot. */
+    val plaque1 = art(
+        "o=3A2414 l=EBB07A b=C27A3A d=7E4A1E k=2A1608",
+        "..oooooo..",
+        ".ollllllo.",
+        "olbbbbbbdo",
+        "olbbkkbbdo",
+        "olbbkkbbdo",
+        ".obbbbbdo.",
+        "..oooooo..",
+    )
+
+    /** The plaque under a peg worth 2 points: a long silver one with two dots. */
+    val plaque2 = art(
+        "o=2A3040 l=F2F5FA s=B4BDCB d=74808F k=1E2430",
+        ".oooooooooooo.",
+        "ollllllllllllo",
+        "olssssssssssdo",
+        "olskksssskksdo",
+        "olskksssskksdo",
+        "olssssssssssdo",
+        ".oooooooooooo.",
+    )
+
+    /** The plaque under a peg worth 3 points: a golden crown with three dots. */
+    val plaque3 = art(
+        "o=4A3208 l=FFE98A g=F2C230 d=B07E10 k=3A2404",
+        ".o.....o.....o.",
+        "ogo...ogo...ogo",
+        "oggo.ogggo.oggo",
+        "ogggogggggogggo",
+        "olllllllllllllo",
+        "ogkkggkkggkkgdo",
+        "ogkkggkkggkkgdo",
+        "oggggggggggggdo",
+        ".ooooooooooooo.",
+    )
+
     /** A small striped fish facing right. */
     val stripy = art(
         "o=3A3A5A y=F6C744 w=FFFFFF e=1E1E1E s=2A2A4A",
@@ -224,8 +262,8 @@ class WaterRingsLook(p: Palette) {
     val speck: Color = Color.White
     val rod: Color = PixelColors.adapt(Color(0xFFF4F1EA), p)
     val rodShade: Color = PixelColors.adapt(Color(0xFFB8B2A7), p)
-    val mount: Color = PixelColors.adapt(Color(0xFF9AA0AA), p)
-    val mountLight: Color = PixelColors.adapt(Color(0xFFD5D9DF), p)
+    /** The plaques under the pegs, by the points they show (1, 2, 3). */
+    val plaques = listOf(WaterRingsPics.plaque1.adaptedTo(p), WaterRingsPics.plaque2.adaptedTo(p), WaterRingsPics.plaque3.adaptedTo(p))
     val outline: Color = if (p.mode == ColorMode.HIGH_CONTRAST) Color.Black else c.outline
     val strong: Boolean = p.strongOutlines
     val dim: Boolean = p.isDark
@@ -250,11 +288,14 @@ fun ringsUnit(w: Float): Float = max(2f, floor(w / 110f))
 
 private fun snap(v: Float, u: Float) = floor(v / u) * u
 
-/** Where a peg is on screen, for the lesson: the rod and its mount, with a little room around. */
+/** Where a peg is on screen, for the lesson: the rod and its plaque, with a little room around. */
 fun pegArea(peg: RingPeg, w: Float): Rect {
     val pad = 0.06f * w
-    return Rect(peg.x * w - pad, peg.tip * w - pad, peg.x * w + pad, (peg.base + WaterRings.MOUNT) * w + pad)
+    return Rect(peg.x * w - pad, peg.tip * w - pad, peg.x * w + pad, (peg.base + PLAQUE_DEPTH) * w + pad)
 }
+
+/** How far a plaque reaches below its peg's base, in tank units (7 picture squares at most). */
+private const val PLAQUE_DEPTH = 7f / 110f
 
 /** The whole tank, [w] pixels wide from the top-left corner: water, light, sea life, pegs, rings, bubbles and the plastic frame. */
 fun DrawScope.drawWaterRings(tank: RingsTank, scene: WaterRingsScene, look: WaterRingsLook, w: Float = size.width) {
@@ -397,11 +438,11 @@ private fun DrawScope.drawPeg(p: RingPeg, look: WaterRingsLook, u: Float, s: Flo
     drawRect(look.rodShade, Offset(x + rodW / 2 - u, top + u), Size(u, bottom - top - u))
     // A rounded tip.
     drawRect(look.rod, Offset(x - rodW / 2 + u * 0.5f, top - u), Size(max(u, rodW - u), u))
-    // The round mount holding the peg to the back of the tank.
-    val m = snap(WaterRings.MOUNT * s, u)
-    drawRect(look.outline, Offset(x - m, bottom - m * 0.6f), Size(2 * m, m * 1.4f))
-    drawRect(look.mount, Offset(x - m + u, bottom - m * 0.6f + u), Size(2 * m - 2 * u, m * 1.4f - 2 * u))
-    drawRect(look.mountLight, Offset(x - m + u, bottom - m * 0.6f + u), Size(2 * m - 2 * u, u))
+    // The plaque holding the peg to the back of the tank: its shape and its dots tell its points.
+    // Its body starts just under the rings resting at the bottom; a crown's points stand behind them.
+    val plaque = look.plaques[(p.points - 1).coerceIn(0, 2)]
+    val body = if (p.points >= 3) 3 else 0
+    plaque.draw(this, snap(x - plaque.width * u / 2, u), bottom - (2 + body) * u, u)
 }
 
 /** Number of dots that make up a ring. */
@@ -453,7 +494,7 @@ private fun DrawScope.drawRing(tank: RingsTank, i: Int, look: WaterRingsLook, u:
 
 /** The tank of the home screen picture: three pegs, four rings home and two on their way. */
 private val thumbnailTank: RingsTank by lazy {
-    val pegs = listOf(RingPeg(0.25f, 0.95f, 1.2f), RingPeg(0.52f, 1.08f, 1.32f), RingPeg(0.78f, 0.88f, 1.12f))
+    val pegs = listOf(RingPeg(0.25f, 0.95f, 1.2f, 2), RingPeg(0.52f, 1.08f, 1.32f, 1), RingPeg(0.78f, 0.88f, 1.12f, 3))
     val state = WaterRingsState(Difficulty.MEDIUM, 7L, pegs, listOf(0, 0, 1, 2, -1, -1))
     RingsTank(state).apply {
         x[4] = 0.5f; y[4] = 0.55f; angle[4] = 0.4f

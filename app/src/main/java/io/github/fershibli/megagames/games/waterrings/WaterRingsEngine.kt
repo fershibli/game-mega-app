@@ -13,11 +13,13 @@ import kotlin.math.sqrt
 import kotlin.random.Random
 
 /**
- * A peg standing in the tank: a thin rod from its [tip] down to its [base], where a round mount
- * holds it to the back of the tank. Coordinates are those of the tank (1 wide, y downwards).
+ * A peg standing in the tank: a thin rod from its [tip] down to its [base], where a plaque holds it
+ * to the back of the tank. The plaque shows how many [points] each ring on this peg is worth: a
+ * round one with one dot, a long one with two, a crown with three. Coordinates are those of the
+ * tank (1 wide, y downwards).
  */
 @Serializable
-data class RingPeg(val x: Float, val tip: Float, val base: Float)
+data class RingPeg(val x: Float, val tip: Float, val base: Float, val points: Int = 1)
 
 /**
  * What is kept between sessions: the pegs of this game and which peg holds each ring ([onPeg],
@@ -32,8 +34,9 @@ data class WaterRingsState(
     val onPeg: List<Int>,
     /** Presses of the pumps so far. */
     val pumps: Int = 0,
-    /** Fewest presses that finished a tank of this level before this game (0: none yet). */
-    val record: Int = 0,
+    /** The best game of this level before this one: its points (0: none yet) and its presses. */
+    val bestPoints: Int = 0,
+    val bestPumps: Int = 0,
     /** The lesson's tank: it never ends by itself. */
     val lesson: Boolean = false,
 ) {
@@ -41,6 +44,10 @@ data class WaterRingsState(
     val placed: Int get() = onPeg.count { it >= 0 }
     val done: Boolean get() = onPeg.all { it >= 0 }
     fun ringsOn(peg: Int): Int = onPeg.count { it == peg }
+    /** Points of the rings on the pegs: each ring is worth what its peg's plaque shows. */
+    val points: Int get() = onPeg.sumOf { if (it >= 0) pegs[it].points else 0 }
+    /** The most points this tank can give: the pegs worth most filled first. */
+    val maxPoints: Int get() = WaterRings.maxPoints(pegs, rings)
 }
 
 /**
@@ -62,10 +69,29 @@ object WaterRings {
     /** Half the width of a peg's rod, and the radius of its round mount. */
     const val ROD = 0.011f
     const val MOUNT = 0.024f
-    /** How many rings a peg holds. */
-    const val PER_PEG = 2
+    /** How many rings a peg holds. There are fewer rings than places, so choosing the peg matters. */
+    const val PER_PEG = 3
 
-    fun rings(d: Difficulty): Int = pegs(d) * PER_PEG
+    fun rings(d: Difficulty): Int = pegs(d) * 2
+
+    /** What the pegs of each level are worth; each tank deals them out at random. */
+    fun values(d: Difficulty): List<Int> = when (d) {
+        Difficulty.EASY -> listOf(1, 3)
+        Difficulty.MEDIUM -> listOf(1, 2, 3)
+        else -> listOf(1, 2, 2, 3)
+    }
+
+    /** The most points [rings] rings can give on [pegs]: the pegs worth most filled first. */
+    fun maxPoints(pegs: List<RingPeg>, rings: Int): Int {
+        var left = rings
+        var total = 0
+        for (p in pegs.sortedByDescending { it.points }) {
+            val n = min(left, PER_PEG)
+            total += n * p.points
+            left -= n
+        }
+        return total
+    }
     fun pegs(d: Difficulty): Int = when (d) {
         Difficulty.EASY -> 2
         Difficulty.MEDIUM -> 3
@@ -114,16 +140,17 @@ object WaterRings {
 
     /**
      * A new tank for [difficulty]. The pegs are placed at random from [seed], and every tank offered
-     * has first been finished by the computer pumping on its own ([RingsBot]), so every peg can be
-     * reached. A tank it could not finish is drawn again.
+     * has first been finished by the computer pumping on its own ([RingsBot]) with a ring on every
+     * peg, so every peg can be reached, the one worth most included. A tank it could not finish
+     * that way is drawn again.
      */
-    fun newGame(difficulty: Difficulty, seed: Long, record: Int = 0): WaterRingsState {
+    fun newGame(difficulty: Difficulty, seed: Long, bestPoints: Int = 0, bestPumps: Int = 0): WaterRingsState {
         val random = Random(seed)
         repeat(30) {
-            val state = WaterRingsState(difficulty, seed, layout(difficulty, random), List(rings(difficulty)) { -1 }, record = record)
-            if (RingsBot.finish(state, CHECK_SECONDS) != null) return state
+            val state = WaterRingsState(difficulty, seed, layout(difficulty, random), List(rings(difficulty)) { -1 }, bestPoints = bestPoints, bestPumps = bestPumps)
+            if (RingsBot.finish(state, CHECK_SECONDS, everyPeg = true) != null) return state
         }
-        return WaterRingsState(difficulty, seed, fallback(difficulty), List(rings(difficulty)) { -1 }, record = record)
+        return WaterRingsState(difficulty, seed, fallback(difficulty), List(rings(difficulty)) { -1 }, bestPoints = bestPoints, bestPumps = bestPumps)
     }
 
     /**
@@ -147,16 +174,18 @@ object WaterRings {
             pegs += RingPeg(x, base - length, base)
             x += gap + slack * parts[i + 1] / sum
         }
-        return pegs
+        val points = values(d).shuffled(random)
+        return pegs.mapIndexed { i, p -> p.copy(points = points[i]) }
     }
 
     /** A tidy row of pegs, used only if no random tank could be finished. */
     fun fallback(d: Difficulty): List<RingPeg> {
         val n = pegs(d)
         val length = rodLength(d)
+        val points = values(d)
         return List(n) { i ->
             val base = HEIGHT * (if (i % 2 == 0) 0.7f else 0.62f)
-            RingPeg(0.2f + 0.6f * (i + 0.5f) / n, base - length, base)
+            RingPeg(0.2f + 0.6f * (i + 0.5f) / n, base - length, base, points[i])
         }
     }
 
@@ -165,8 +194,12 @@ object WaterRings {
         if (state.onPeg.getOrNull(ring) != -1 || peg !in state.pegs.indices) state
         else state.copy(onPeg = state.onPeg.toMutableList().also { it[ring] = peg })
 
-    /** The fewest presses to beat after this game, once it is finished. */
-    fun bestAfter(state: WaterRingsState): Int = if (state.record == 0) state.pumps else min(state.record, state.pumps)
+    /**
+     * Whether this finished game beats the best one of its level: more points, or as many points
+     * with fewer presses.
+     */
+    fun beatsBest(state: WaterRingsState): Boolean =
+        state.bestPoints == 0 || state.points > state.bestPoints || (state.points == state.bestPoints && state.pumps < state.bestPumps)
 }
 
 /**
@@ -664,8 +697,11 @@ object RingsBot {
     /** Press pump [side] (-1: none) for [hold] seconds, then watch for [then] seconds. */
     private class Move(val side: Int, val hold: Float, val then: Float)
 
-    /** Plays [state] until every ring is on a peg; the seconds it took, or `null` past [limit]. */
-    fun finish(state: WaterRingsState, limit: Float, watch: ((RingsTank, Float) -> Unit)? = null): Float? {
+    /**
+     * Plays [state] until every ring is on a peg; the seconds it took, or `null` past [limit]. With
+     * [everyPeg], an ending that left a peg empty counts as not finished.
+     */
+    fun finish(state: WaterRingsState, limit: Float, everyPeg: Boolean = false, watch: ((RingsTank, Float) -> Unit)? = null): Float? {
         val tank = RingsTank(state, visuals = false)
         var placed = state.placed
         var side = -1
@@ -686,15 +722,22 @@ object RingsBot {
             hold -= STEP
             wait -= STEP
             while (tank.takeHooked() >= 0) placed++
-            if (placed >= state.rings) return elapsed
+            if (placed >= state.rings) {
+                val empty = everyPeg && tank.pegs.indices.any { p -> (0 until tank.count).none { tank.peg[it] == p } }
+                return if (empty) null else elapsed
+            }
         }
         return null
     }
 
     /** Which pump to press and for how long (side -1: wait and watch the rings sink). */
     private fun decide(tank: RingsTank): Move {
-        val free = tank.pegs.indices.filter { p -> (0 until tank.count).count { tank.peg[it] == p } < WaterRings.PER_PEG }
-        if (free.isEmpty()) return Move(-1, 0f, WATCH)
+        // It spreads the rings out, aiming at the pegs that hold fewest, so it reaches every peg.
+        val held = IntArray(tank.pegs.size) { p -> (0 until tank.count).count { tank.peg[it] == p } }
+        val open = tank.pegs.indices.filter { held[it] < WaterRings.PER_PEG }
+        if (open.isEmpty()) return Move(-1, 0f, WATCH)
+        val fewest = open.minOf { held[it] }
+        val free = open.filter { held[it] == fewest }
         val loose = (0 until tank.count).filter { tank.peg[it] < 0 }
         if (loose.isEmpty()) return Move(-1, 0f, WATCH)
         val highestTip = free.minOf { tank.pegs[it].tip }

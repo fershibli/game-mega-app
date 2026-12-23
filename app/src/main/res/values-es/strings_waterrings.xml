@@ -2,25 +2,26 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">Aros en el agua</string>
-    <string name="howto_waterrings">Pulsa las dos bombas para empujar el agua y llevar cada aro hasta un palito. Los aros se hunden despacio, nada se pierde y no hay prisa. Los palitos cambian de lugar en cada partida.</string>
+    <string name="howto_waterrings">Pulsa las dos bombas para empujar el agua y llevar cada aro hasta un palito. La base de cada palito muestra cuánto vale un aro allí: uno, dos o tres puntitos. Los aros se hunden despacio, nada se pierde y no hay prisa.</string>
     <string name="waterrings_status">Aros en los palitos: %1$d/%2$d</string>
     <string name="waterrings_presses">Pulsaciones: %1$d</string>
-    <string name="waterrings_best">Menos pulsaciones: %1$d</string>
-    <string name="waterrings_final">Pulsaciones usadas: %1$d</string>
-    <string name="waterrings_new_best">¡Tu menor número de pulsaciones!</string>
+    <string name="waterrings_points">Puntos: %1$d de %2$d</string>
+    <string name="waterrings_best">Mejor: %1$d (%2$d pulsaciones)</string>
+    <string name="waterrings_final">%1$d de %2$d puntos, con %3$d pulsaciones</string>
+    <string name="waterrings_new_best">¡Tu mejor puntuación hasta ahora!</string>
     <string name="waterrings_left">Bomba izquierda</string>
     <string name="waterrings_right">Bomba derecha</string>
-    <string name="waterrings_tank">Pecera con agua, aros y palitos. Aros en los palitos: %1$d/%2$d</string>
-    <string name="waterrings_ready">Pulsa una bomba para empujar el agua. Los aros se hunden despacio; llévalos hasta los palitos.</string>
+    <string name="waterrings_tank">Pecera con agua, aros y palitos. De izquierda a derecha, los palitos valen %1$s puntos. Aros en los palitos: %2$d/%3$d, puntos: %4$d.</string>
+    <string name="waterrings_ready">Pulsa una bomba para empujar el agua. Lleva los aros hasta los palitos: cuantos más puntitos en la base, más puntos.</string>
     <string name="waterrings_paused">En pausa</string>
     <string name="waterrings_start">Empezar</string>
     <string name="waterrings_continue">Continuar</string>
     <string name="waterrings_done">¡Todos los aros están en los palitos!</string>
-    <string name="tutorial_waterrings_goal">Esta pecera pequeña está llena de agua. El objetivo es poner cada aro en un palito.</string>
-    <string name="tutorial_waterrings_pegs">Estos son los palitos. Cada uno sostiene dos aros, y cambian de lugar en cada partida.</string>
+    <string name="tutorial_waterrings_goal">Esta pecera pequeña está llena de agua. El objetivo es poner cada aro en un palito y sumar todos los puntos que puedas.</string>
+    <string name="tutorial_waterrings_pegs">Estos son los palitos. La base de cada uno muestra cuánto vale un aro allí: uno, dos o tres puntitos. Cada palito sostiene tres aros.</string>
     <string name="tutorial_waterrings_left">Pulsa la bomba izquierda: el agua empuja los aros hacia arriba.</string>
     <string name="tutorial_waterrings_rings">Los aros se hunden despacio. Un aro que baja plano sobre un palito se desliza por él y se queda allí.</string>
     <string name="tutorial_waterrings_right">Ahora pulsa la bomba derecha. Una pulsación corta da un empujoncito; si la mantienes, empuja más fuerte.</string>
-    <string name="tutorial_waterrings_status">Aquí ves cuántos aros hay en los palitos y cuántas pulsaciones has usado.</string>
+    <string name="tutorial_waterrings_status">Aquí ves cuántos aros hay en los palitos, tus puntos y cuántas pulsaciones has usado.</string>
     <string name="tutorial_waterrings_end">No hay prisa y no hay nada que perder. ¡Diviértete!</string>
 </resources>
