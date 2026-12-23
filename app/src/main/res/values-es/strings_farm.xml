@@ -210,4 +210,23 @@
     <string name="farm_shop_title">Comprar y construir</string>
     <string name="farm_back_to_farm">Volver a la granja</string>
     <string name="farm_orders_ready">Listos para entregar: %1$d</string>
+    <string name="farm_up_track_feeder">Comedero automático</string>
+    <string name="farm_up_feeder">Los animales comen solos</string>
+    <string name="farm_up_feeder_value">Espacio en el comedero: %1$d</string>
+    <string name="farm_feeder">Comedero</string>
+    <string name="farm_feeder_title">Comedero automático</string>
+    <string name="farm_feeder_help">Los animales con hambre comen solos de aquí: primero su pienso, que dura más, y luego su comida. Un animal con todos sus productos esperando come en cuanto se recogen.</string>
+    <string name="farm_feeder_room">En el comedero: %1$d de %2$d</string>
+    <string name="farm_feeder_row">En el comedero: %1$d · En el granero: %2$d</string>
+    <string name="farm_feeder_for">Para: %1$s</string>
+    <string name="farm_feeder_take">Sacar 1</string>
+    <string name="farm_feeder_put">Poner 1</string>
+    <string name="farm_feeder_put_all">Poner todo</string>
+    <string name="farm_feeder_take_spoken">Sacar una unidad de %1$s del comedero</string>
+    <string name="farm_feeder_put_spoken">Poner una unidad de %1$s en el comedero</string>
+    <string name="farm_feeder_put_all_spoken">Poner en el comedero todo lo que quepa de %1$s</string>
+    <string name="farm_feeder_no_animals">Todavía no hay animales en el corral. Su comida aparecerá aquí cuando compres uno.</string>
+    <string name="farm_feeder_full">El comedero está lleno.</string>
+    <string name="farm_feeder_tap">toca para llenar</string>
+    <string name="farm_fed_feeder">comió del comedero: %1$s · próxima comida en: %2$s</string>
 </resources>

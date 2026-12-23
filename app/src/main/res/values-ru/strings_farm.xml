@@ -211,4 +211,23 @@
     <string name="farm_shop_title">Купить и построить</string>
     <string name="farm_back_to_farm">Вернуться на ферму</string>
     <string name="farm_orders_ready">Готово к отправке: %1$d</string>
+    <string name="farm_up_track_feeder">Автокормушка</string>
+    <string name="farm_up_feeder">Животные едят сами</string>
+    <string name="farm_up_feeder_value">Места в кормушке: %1$d</string>
+    <string name="farm_feeder">Кормушка</string>
+    <string name="farm_feeder_title">Автокормушка</string>
+    <string name="farm_feeder_help">Голодные животные едят отсюда сами: сначала свой корм, которого хватает дольше, потом свою еду. Животное, у которого ждут все продукты, поест, как только их соберут.</string>
+    <string name="farm_feeder_room">В кормушке: %1$d из %2$d</string>
+    <string name="farm_feeder_row">В кормушке: %1$d · В амбаре: %2$d</string>
+    <string name="farm_feeder_for">Для: %1$s</string>
+    <string name="farm_feeder_take">Убрать 1</string>
+    <string name="farm_feeder_put">Положить 1</string>
+    <string name="farm_feeder_put_all">Положить всё</string>
+    <string name="farm_feeder_take_spoken">Убрать одну порцию: %1$s из кормушки</string>
+    <string name="farm_feeder_put_spoken">Положить одну порцию: %1$s в кормушку</string>
+    <string name="farm_feeder_put_all_spoken">Положить в кормушку всё, что поместится: %1$s</string>
+    <string name="farm_feeder_no_animals">В загоне пока нет животных. Их еда появится здесь, когда вы купите первое.</string>
+    <string name="farm_feeder_full">Кормушка полна.</string>
+    <string name="farm_feeder_tap">нажмите, чтобы наполнить</string>
+    <string name="farm_fed_feeder">поело из кормушки: %1$s · следующая еда через: %2$s</string>
 </resources>

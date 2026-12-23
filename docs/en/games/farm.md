@@ -45,6 +45,8 @@ Buy animals with **Buy an animal** (in the **Shop**). Each one makes its product
 | Cow | Corn | 4 h | Cow feed | 12 h |
 | Sheep | Carrot | 4 h | Sheep feed | 12 h |
 
+**Automatic feeder.** An upgrade of the paddock, the **Automatic feeder** (**1500** coins, with 56 stars; in **Build**), puts a small wooden trough in the paddock's back corner. Tap the trough, or **Feeder** in the **Shop**, to choose how much food to set aside for the animals: each food of the animals you have gets **Take 1**, **Put 1** and **Put all**, and the feeder holds up to **30** portions in all. The food goes from the barn into the feeder (and back with **Take 1**), so it is not sold or used by the mill. When an animal's meal runs out, it eats from the feeder by itself right then, its feed first, so you no longer need to tap it to feed it. An animal already hungry eats as soon as you put its food in. An animal with all its products waiting makes nothing more and does not eat, so the feeder is not emptied while you are away: it eats once you collect them. The trough shows food while it has some.
+
 **Affection.** Tap a planted bed or an animal and it answers with a little hop or wiggle, and a small heart floats up above it. Every animal has **1 to 5 hearts** of affection ("Affection: 3 of 5" in its description for screen readers), and a tap shows as many hearts together as it has. It grows when you pet it (a pat counts once every **2 hours** per animal, so tapping again and again does not fill it at once) and as the days go by. It never goes down, and nothing is lost or lacking either way: it is only for cuddles. The tap still does what it did before (collect, harvest, read the card). With animations off nothing moves and the heart just stays still for a moment. Each heart takes **10** points: one for every pat that counts and one for every day on the farm, so five hearts take days of care. When you tap an animal, the card over the farm shows its hearts the same way.
 
 ## Building and the mill
@@ -116,6 +118,7 @@ Once the farm has grown, coins buy **upgrades**. They are listed under the build
 | Field | **Build** | 86 stars | room for 2 more beds (12 → 18) | 3 | 3000 | 18800 |
 | Pasture | **Build** | 56 stars | one more point of affection per day on the farm | 3 | 1200 | 7500 |
 | Paddock | **Build** | 86 stars | room for one more animal (6 → 9) | 3 | 4000 | 25000 |
+| Automatic feeder | **Build** | 56 stars | the hungry animals eat by themselves from up to 30 portions | 1 | 1500 | 1500 |
 | Mill | mill card, **Build** | with the mill | grinds one more at once (1 → 5) and holds one more in its queue | 4 | 5000 | 40000 |
 | Wood-fired oven | mill card, **Build** | with the mill | builds the oven next to the mill: the baked recipes can be made | 1 | 3000 | 3000 |
 | Lake | lake menu, **Build** | with the lake | each step makes the bait come back a few minutes sooner (30 → 5 min) and the tin hold a few more (5 → 30); the 2nd, 5th and 8th steps add a rod (up to 4) | 9 | 5000 | 142500 |

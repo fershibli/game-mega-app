@@ -398,7 +398,7 @@ class FarmUiTest {
     @Test
     fun theBuildButtonGoesAwayWhenNothingIsLeftToBuildOrUpgrade() {
         val built = FarmWorld(coins = 0, stars = Building.NET.stars + 5, mill = Mill(), lake = Lake(FarmRules.BAITS, clock.time, net = clock.time))
-        seed(built.copy(upgrades = FarmUpgrades(mill = 4, soil = 4, beds = 3, pasture = 3, pens = 3, baitSpeed = 25, baitTin = 25, lines = 3, netSpeed = 3, netSize = 1, oven = 1)))
+        seed(built.copy(upgrades = FarmUpgrades(mill = 4, soil = 4, beds = 3, pasture = 3, pens = 3, baitSpeed = 25, baitTin = 25, lines = 3, netSpeed = 3, netSize = 1, oven = 1, feeder = 1)))
         show()
         rule.onNodeWithTag("farm-lake").assertExists()
         openShop()
