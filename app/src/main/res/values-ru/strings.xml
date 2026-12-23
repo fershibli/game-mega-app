@@ -3,7 +3,6 @@
     <!-- Navigation -->
     <string name="choose_game">Выберите игру</string>
     <string name="choose_difficulty">Выберите сложность</string>
-    <string name="confirm">Подтвердить</string>
     <string name="back">Назад</string>
     <string name="settings">Настройки</string>
     <string name="close">Закрыть</string>
@@ -105,6 +104,7 @@
     <string name="onehand_rotate">Нажать и вращать</string>
     <string name="onehand_rotate_desc">Нажмите и удерживайте, затем рисуйте круги: по часовой стрелке — увеличить, против часовой — уменьшить. Коснитесь дважды и ведите пальцем, чтобы двигать поле.</string>
     <string name="default_difficulty">Сложность по умолчанию</string>
+    <string name="default_difficulty_desc">Для игр, в которые вы ещё не играли. Потом каждая игра запоминает последний выбранный уровень.</string>
     <string name="section_about">О приложении</string>
     <string name="about_text">Mili Games — бесплатное приложение с открытым исходным кодом. В нём нет рекламы, учётных записей и покупок.</string>
     <string name="about_privacy">Конфиденциальность: приложение не пользуется интернетом и не собирает данные. Ваши настройки и текущая партия хранятся только на этом телефоне.</string>
@@ -220,7 +220,7 @@
     <string name="vibrate_moves">В играх</string>
     <string name="vibrate_moves_desc">Лёгкая вибрация при касании доски или карты.</string>
     <string name="vibrate_buttons">Кнопки и меню</string>
-    <string name="vibrate_buttons_desc">Вибрация на кнопках, переключателях и колесе уровня.</string>
+    <string name="vibrate_buttons_desc">Вибрация на кнопках, переключателях и вариантах выбора.</string>
     <string name="vibrate_alerts">Конец игры</string>
     <string name="vibrate_alerts_desc">Другая вибрация при победе или поражении.</string>
     <string name="learn_to_play">Как играть</string>

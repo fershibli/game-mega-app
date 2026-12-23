@@ -72,7 +72,7 @@
 
 ## ご年配の方のための工夫
 
-- **とてもかんたんな操作**：ゲームを選ぶ（絵だけなので、文字を読まなくても大丈夫）→ 短い質問に1画面に1つずつ答える（遊び方を見るかゲームへ進むか、だれが遊ぶか、むずかしさ） → 遊ぶ。歯車（⚙）はいつも同じすみにあります。
+- **とてもかんたんな操作**：ゲームを選ぶ（絵だけなので、文字を読まなくても大丈夫）→ そのゲームのページ。質問がぜんぶ1つの画面に並び（だれが遊ぶか、むずかしさなど）、前回の答えがはじめから選ばれています → **遊ぶ**。歯車（⚙）はいつも同じすみにあります。
 - **ボタンは親指の届くところに**：ほとんどの操作ボタンは画面の下半分にあります。**左利きモード**では左右が入れかわります。
 - **片手モード**：歯車が画面のはしにかくれる浮かぶボタンになり、**ダブルタップ**や**押して回す**で拡大できます。
 - **文字の大きさと、駒やボタンの大きさを調整できます**（80 %〜160 %）。
@@ -109,7 +109,7 @@ Android 7.0 以降が必要です。絵つきの手順はこちら：[使い方�
 
 | むずかしさ | 設定 | 続きから遊ぶ？ | ブラコ（ポルトガル語） |
 |---|---|---|---|
-| <img src="docs/screenshots/difficulty.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_buraco_pt.png" width="180"> |
+| <img src="docs/screenshots/start_mahjong.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_buraco_pt.png" width="180"> |
 
 画面の例はすべて、実際のプログラムから自動で作られています（[Building（英語）](docs/en/building.md#screenshots)をご覧ください）。
 

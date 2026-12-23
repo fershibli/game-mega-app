@@ -3,7 +3,6 @@
     <!-- Navigation -->
     <string name="choose_game">ゲームを選ぶ</string>
     <string name="choose_difficulty">むずかしさを選ぶ</string>
-    <string name="confirm">決定</string>
     <string name="back">戻る</string>
     <string name="settings">設定</string>
     <string name="close">閉じる</string>
@@ -105,6 +104,7 @@
     <string name="onehand_rotate">押して回す</string>
     <string name="onehand_rotate_desc">長押ししてから、指で円をえがきます。時計回りで拡大、反時計回りで縮小します。2回タップしてそのままなぞると移動します。</string>
     <string name="default_difficulty">いつものむずかしさ</string>
+    <string name="default_difficulty_desc">まだ遊んでいないゲームで使われます。その後は、ゲームごとに最後に選んだむずかしさを覚えます。</string>
     <string name="section_about">このアプリについて</string>
     <string name="about_text">Mili Gamesは無料のオープンソースアプリです。広告、アカウント、アプリ内課金はありません。</string>
     <string name="about_privacy">プライバシー：このアプリはインターネットを使わず、データも集めません。設定と遊んでいるゲームは、このスマホの中にだけ保存されます。</string>
@@ -217,7 +217,7 @@
     <string name="vibrate_moves">ゲーム中</string>
     <string name="vibrate_moves_desc">盤やカードに触れたときに軽く振動します。</string>
     <string name="vibrate_buttons">ボタンとメニュー</string>
-    <string name="vibrate_buttons_desc">ボタン、スイッチ、レベルの選択で振動します。</string>
+    <string name="vibrate_buttons_desc">ボタン、スイッチ、選択肢で振動します。</string>
     <string name="vibrate_alerts">ゲームの終わり</string>
     <string name="vibrate_alerts_desc">勝ったときと負けたときに違う振動をします。</string>
     <string name="learn_to_play">遊び方</string>

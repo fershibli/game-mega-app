@@ -3,7 +3,6 @@
     <!-- Navigation -->
     <string name="choose_game">اختر لعبتك</string>
     <string name="choose_difficulty">اختر مستوى الصعوبة</string>
-    <string name="confirm">تأكيد</string>
     <string name="back">رجوع</string>
     <string name="settings">الإعدادات</string>
     <string name="close">إغلاق</string>
@@ -105,6 +104,7 @@
     <string name="onehand_rotate">اضغط وأدِر</string>
     <string name="onehand_rotate_desc">المس الشاشة مع الاستمرار، ثم ارسم دوائر: مع عقارب الساعة للتكبير، وعكسها للتصغير. انقر مرتين واسحب للتحريك.</string>
     <string name="default_difficulty">الصعوبة الافتراضية</string>
+    <string name="default_difficulty_desc">للألعاب التي لم تلعبها بعد. بعد ذلك تتذكر كل لعبة آخر مستوى اخترته.</string>
     <string name="section_about">حول التطبيق</string>
     <string name="about_text">تطبيق Mili Games مجاني ومفتوح المصدر. لا إعلانات فيه، ولا حسابات، ولا مشتريات داخل التطبيق.</string>
     <string name="about_privacy">الخصوصية: التطبيق لا يستخدم الإنترنت ولا يجمع أي بيانات. تبقى إعداداتك ولعبتك الحالية على هذا الهاتف فقط.</string>
@@ -222,7 +222,7 @@
     <string name="vibrate_moves">في الألعاب</string>
     <string name="vibrate_moves_desc">اهتزاز خفيف عند لمس اللوحة أو ورقة لعب.</string>
     <string name="vibrate_buttons">الأزرار والقوائم</string>
-    <string name="vibrate_buttons_desc">اهتزاز عند الضغط على الأزرار والمفاتيح وعجلة المستوى.</string>
+    <string name="vibrate_buttons_desc">اهتزاز عند الضغط على الأزرار والمفاتيح والخيارات.</string>
     <string name="vibrate_alerts">نهاية اللعبة</string>
     <string name="vibrate_alerts_desc">اهتزاز مختلف عند الفوز أو الخسارة.</string>
     <string name="learn_to_play">تعلّم اللعب</string>

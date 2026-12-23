@@ -3,7 +3,6 @@
 <resources>
     <string name="choose_game">Elige tu juego</string>
     <string name="choose_difficulty">Elige la dificultad</string>
-    <string name="confirm">Confirmar</string>
     <string name="back">Volver</string>
     <string name="settings">Ajustes</string>
     <string name="close">Cerrar</string>
@@ -101,6 +100,7 @@
     <string name="onehand_rotate">Mantener y girar</string>
     <string name="onehand_rotate_desc">Mantén el dedo y luego dibuja círculos: en sentido horario acerca, en sentido antihorario aleja. Toca dos veces y arrastra para moverte.</string>
     <string name="default_difficulty">Dificultad predeterminada</string>
+    <string name="default_difficulty_desc">Para los juegos que aún no has jugado. Después, cada juego guarda el último nivel elegido.</string>
     <string name="section_about">Acerca de</string>
     <string name="about_text">Mili Games es gratuito y de código abierto. No tiene anuncios, ni cuentas, ni compras dentro de la aplicación.</string>
     <string name="about_privacy">Privacidad: la aplicación no usa internet y no recoge ningún dato. Tus ajustes y tu partida actual se quedan solo en este teléfono.</string>
@@ -205,7 +205,7 @@
     <string name="vibrate_moves">En los juegos</string>
     <string name="vibrate_moves_desc">Una vibración leve al tocar el tablero o una carta.</string>
     <string name="vibrate_buttons">Botones y menús</string>
-    <string name="vibrate_buttons_desc">Una vibración en los botones, interruptores y la rueda de nivel.</string>
+    <string name="vibrate_buttons_desc">Una vibración en los botones, interruptores y opciones.</string>
     <string name="vibrate_alerts">Fin del juego</string>
     <string name="vibrate_alerts_desc">Una vibración distinta cuando ganas o pierdes.</string>
     <string name="learn_to_play">Aprende a jugar</string>
