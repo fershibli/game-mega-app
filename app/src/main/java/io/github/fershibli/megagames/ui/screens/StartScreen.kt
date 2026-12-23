@@ -1,5 +1,6 @@
 package io.github.fershibli.megagames.ui.screens
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -31,17 +32,24 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -68,6 +76,8 @@ import io.github.fershibli.megagames.ui.components.takeTurnsIcon
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.ProvideGameLanguage
 import io.github.fershibli.megagames.ui.theme.currentHaptics
+import io.github.fershibli.megagames.ui.theme.currentMotion
+import io.github.fershibli.megagames.ui.theme.spec
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -124,108 +134,113 @@ fun StartScreen(
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             TopBar(stringResource(game.title), onSettings)
-            Column(
-                Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(18.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                if (anyQuestion) {
-                    // A small picture beside the sentence, so the questions fit under it.
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                        Picture(game, 96.dp)
+            val scroll = rememberScrollState()
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                Column(
+                    Modifier
+                        .fillMaxSize()
+                        .testTag("start-page")
+                        .verticalScroll(scroll)
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(18.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    if (anyQuestion) {
+                        // A small picture beside the sentence, so the questions fit under it.
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                            Picture(game, 96.dp)
+                            ProvideGameLanguage(language) {
+                                Text(stringResource(game.howTo), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = p.text)
+                            }
+                        }
+                    } else {
+                        Picture(game, 200.dp)
                         ProvideGameLanguage(language) {
-                            Text(stringResource(game.howTo), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = p.text)
+                            Text(stringResource(game.howTo), style = MaterialTheme.typography.bodyLarge, color = p.text, textAlign = TextAlign.Center)
                         }
                     }
-                } else {
-                    Picture(game, 200.dp)
-                    ProvideGameLanguage(language) {
-                        Text(stringResource(game.howTo), style = MaterialTheme.typography.bodyLarge, color = p.text, textAlign = TextAlign.Center)
+                    BigButton(stringResource(R.string.learn_to_play), onLearn, Modifier.fillMaxWidth(), icon = AppIcon.INFO, style = ButtonStyle.SECONDARY)
+    
+                    if (game.variants.isNotEmpty() && variant != null) {
+                        OptionGroup(
+                            stringResource(R.string.choose_variant), "start-rules", game.variants.size, game.variants.indexOf(variant).coerceAtLeast(0),
+                            onSelect = { i ->
+                                val picked = game.variants[i]
+                                // Rules nobody can play taking turns are played with the computer.
+                                choices = choices.copy(variant = picked, together = choices.together && game.offersMode(picked))
+                            },
+                            label = { i -> stringResource(game.variants[i].name) },
+                            // The rules are read in the language the game will be played in.
+                            language = language,
+                            note = { stringResource(variant.description) },
+                        )
                     }
-                }
-                BigButton(stringResource(R.string.learn_to_play), onLearn, Modifier.fillMaxWidth(), icon = AppIcon.INFO, style = ButtonStyle.SECONDARY)
-
-                if (game.variants.isNotEmpty() && variant != null) {
-                    OptionGroup(
-                        stringResource(R.string.choose_variant), "start-rules", game.variants.size, game.variants.indexOf(variant).coerceAtLeast(0),
-                        onSelect = { i ->
-                            val picked = game.variants[i]
-                            // Rules nobody can play taking turns are played with the computer.
-                            choices = choices.copy(variant = picked, together = choices.together && game.offersMode(picked))
-                        },
-                        label = { i -> stringResource(game.variants[i].name) },
-                        // The rules are read in the language the game will be played in.
-                        language = language,
-                        note = { stringResource(variant.description) },
-                    )
-                }
-                if (mode) {
-                    val names = listOf(stringResource(R.string.mode_computer), stringResource(R.string.take_turns))
-                    val icons = listOf(AppIcon.COMPUTER, takeTurnsIcon())
-                    OptionGroup(
-                        stringResource(R.string.how_to_play), "start-mode", 2, if (together) 1 else 0,
-                        onSelect = { choices = choices.copy(together = it == 1) },
-                        note = { stringResource(if (together) R.string.take_turns_desc else R.string.mode_computer_desc) },
-                        label = { names[it] },
-                    ) { i, _ ->
-                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            IconView(icons[i], p.primary, size = 32.dp)
-                            OptionText(names[i], i == (if (together) 1 else 0))
-                        }
-                    }
-                }
-                if (askLevel) {
-                    val levels = game.levels
-                    OptionGroup(
-                        stringResource(R.string.choose_difficulty), "start-level", levels.size, levels.indexOf(choices.difficulty).coerceAtLeast(0),
-                        onSelect = { choices = choices.copy(difficulty = levels[it]) },
-                        label = { stringResource(levels[it].label) },
-                    )
-                }
-                if (askTable) {
-                    val tables = game.tables
-                    val table = choices.table?.takeIf { it in tables } ?: tables.first()
-                    val who = if (together) pluralStringResource(R.plurals.seats_people, table.seats, table.seats)
-                    else pluralStringResource(R.plurals.seats_with_computer, table.seats - 1, table.seats - 1)
-                    OptionGroup(
-                        stringResource(R.string.seats_title), "start-table", tables.size, tables.indexOf(table),
-                        onSelect = { choices = choices.copy(table = tables[it]) },
-                        label = { i -> tables[i].seats.toString() },
-                        // The game's own notes ("in pairs") are read in the language the game will be played in.
-                        language = language,
-                        note = { who },
-                        perRow = 2,
-                    ) { i, chosen ->
-                        val t = tables[i]
-                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                SeatsPicture(t.seats, t.teams, p.primary, p.pieces, p.text, 40.dp)
-                                OptionText(t.seats.toString(), chosen, MaterialTheme.typography.headlineSmall)
-                            }
-                            t.note?.let {
-                                Text(stringResource(it), style = MaterialTheme.typography.bodyMedium, color = p.textMuted, textAlign = TextAlign.Center)
+                    if (mode) {
+                        val names = listOf(stringResource(R.string.mode_computer), stringResource(R.string.take_turns))
+                        val icons = listOf(AppIcon.COMPUTER, takeTurnsIcon())
+                        OptionGroup(
+                            stringResource(R.string.how_to_play), "start-mode", 2, if (together) 1 else 0,
+                            onSelect = { choices = choices.copy(together = it == 1) },
+                            note = { stringResource(if (together) R.string.take_turns_desc else R.string.mode_computer_desc) },
+                            label = { names[it] },
+                        ) { i, _ ->
+                            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                IconView(icons[i], p.primary, size = 32.dp)
+                                OptionText(names[i], i == (if (together) 1 else 0))
                             }
                         }
                     }
+                    if (askLevel) {
+                        val levels = game.levels
+                        OptionGroup(
+                            stringResource(R.string.choose_difficulty), "start-level", levels.size, levels.indexOf(choices.difficulty).coerceAtLeast(0),
+                            onSelect = { choices = choices.copy(difficulty = levels[it]) },
+                            label = { stringResource(levels[it].label) },
+                        )
+                    }
+                    if (askTable) {
+                        val tables = game.tables
+                        val table = choices.table?.takeIf { it in tables } ?: tables.first()
+                        val who = if (together) pluralStringResource(R.plurals.seats_people, table.seats, table.seats)
+                        else pluralStringResource(R.plurals.seats_with_computer, table.seats - 1, table.seats - 1)
+                        OptionGroup(
+                            stringResource(R.string.seats_title), "start-table", tables.size, tables.indexOf(table),
+                            onSelect = { choices = choices.copy(table = tables[it]) },
+                            label = { i -> tables[i].seats.toString() },
+                            // The game's own notes ("in pairs") are read in the language the game will be played in.
+                            language = language,
+                            note = { who },
+                            perRow = 2,
+                        ) { i, chosen ->
+                            val t = tables[i]
+                            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    SeatsPicture(t.seats, t.teams, p.primary, p.pieces, p.text, 40.dp)
+                                    OptionText(t.seats.toString(), chosen, MaterialTheme.typography.headlineSmall)
+                                }
+                                t.note?.let {
+                                    Text(stringResource(it), style = MaterialTheme.typography.bodyMedium, color = p.textMuted, textAlign = TextAlign.Center)
+                                }
+                            }
+                        }
+                    }
+                    if (askMatch) {
+                        OptionGroup(
+                            stringResource(R.string.options_match), "start-match", MATCH_LENGTHS.size, MATCH_LENGTHS.indexOf(choices.bestOf).coerceAtLeast(0),
+                            onSelect = { choices = choices.copy(bestOf = MATCH_LENGTHS[it]) },
+                            label = { MATCH_LENGTHS[it].let { n -> if (n == 1) stringResource(R.string.options_single) else stringResource(R.string.options_best_of, n) } },
+                        )
+                    }
+                    if (game.offersTimeLimit) {
+                        OptionGroup(
+                            stringResource(R.string.options_time), "start-time", TIME_LIMITS.size, TIME_LIMITS.indexOf(choices.minutes).coerceAtLeast(0),
+                            onSelect = { choices = choices.copy(minutes = TIME_LIMITS[it]) },
+                            label = { TIME_LIMITS[it].let { m -> if (m == 0) stringResource(R.string.options_no_limit) else stringResource(R.string.options_minutes, m) } },
+                        )
+                    }
                 }
-                if (askMatch) {
-                    OptionGroup(
-                        stringResource(R.string.options_match), "start-match", MATCH_LENGTHS.size, MATCH_LENGTHS.indexOf(choices.bestOf).coerceAtLeast(0),
-                        onSelect = { choices = choices.copy(bestOf = MATCH_LENGTHS[it]) },
-                        label = { MATCH_LENGTHS[it].let { n -> if (n == 1) stringResource(R.string.options_single) else stringResource(R.string.options_best_of, n) } },
-                    )
-                }
-                if (game.offersTimeLimit) {
-                    OptionGroup(
-                        stringResource(R.string.options_time), "start-time", TIME_LIMITS.size, TIME_LIMITS.indexOf(choices.minutes).coerceAtLeast(0),
-                        onSelect = { choices = choices.copy(minutes = TIME_LIMITS[it]) },
-                        label = { TIME_LIMITS[it].let { m -> if (m == 0) stringResource(R.string.options_no_limit) else stringResource(R.string.options_minutes, m) } },
-                    )
-                }
+                // Options below the fold fade out under the buttons, with an arrow, so nobody misses them.
+                MoreBelow(scroll.canScrollForward, Modifier.align(Alignment.BottomCenter))
             }
             Column(Modifier.fillMaxWidth().background(p.surface).padding(16.dp)) {
                 ActionBar {
@@ -268,6 +283,42 @@ private fun OptionText(text: String, chosen: Boolean, style: androidx.compose.ui
  * a radio button for screen readers; [option] draws it (its [label] by default). The options and
  * the note are shown in [language], the one the game will be played in; the title in the app's.
  */
+/**
+ * The sign that the page goes on below: the options fade into the background and a down arrow
+ * sits over them. It is gone once the last option is in view, and it takes no taps, so the
+ * option under it can still be chosen.
+ */
+@Composable
+private fun MoreBelow(visible: Boolean, modifier: Modifier = Modifier) {
+    val p = LocalPalette.current
+    val shown by animateFloatAsState(if (visible) 1f else 0f, currentMotion.spec(250), label = "more-below")
+    if (shown == 0f) return
+    Box(
+        modifier
+            .fillMaxWidth()
+            .height(56.dp)
+            .alpha(shown)
+            .background(Brush.verticalGradient(listOf(p.background.copy(alpha = 0f), p.background.copy(alpha = 0.85f), p.background)))
+            // Nothing to read aloud: a screen reader already says that the page scrolls.
+            .clearAndSetSemantics { testTag = "start-more" },
+        contentAlignment = Alignment.BottomCenter,
+    ) {
+        Canvas(Modifier.padding(bottom = 6.dp).size(28.dp)) {
+            val w = size.width
+            val h = size.height
+            drawPath(
+                Path().apply {
+                    moveTo(w * 0.18f, h * 0.36f)
+                    lineTo(w * 0.5f, h * 0.66f)
+                    lineTo(w * 0.82f, h * 0.36f)
+                },
+                p.primary,
+                style = Stroke(width = w * 0.13f, cap = StrokeCap.Round, join = StrokeJoin.Round),
+            )
+        }
+    }
+}
+
 @Composable
 private fun OptionGroup(
     title: String,
