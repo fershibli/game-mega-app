@@ -205,7 +205,8 @@
     <string name="farm_mix_found_oven">Scoperta! Nuova ricetta: %1$s. Ha bisogno del forno a legna per cuocere: non è stato usato niente.</string>
     <string name="farm_mix_needs_oven">%1$s ha bisogno del forno a legna. Non è stato usato niente.</string>
     <string name="farm_mix_baking">Nel forno: %1$s</string>
-    <string name="farm_shop">Compra</string>
+    <string name="farm_shop_pin">Negozio</string>
+    <string name="farm_shop_button">Negozio agrario, tocca per comprare aiuole, animali e costruzioni</string>
     <string name="farm_shop_title">Compra e costruisci</string>
     <string name="farm_back_to_farm">Torna alla fattoria</string>
     <string name="farm_orders_ready">Pronti da consegnare: %1$d</string>

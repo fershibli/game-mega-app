@@ -94,7 +94,7 @@ class FarmNavigationUiTest {
     )
 
     @Test
-    fun theTopIsOnlyThePurseAndTheBarIsOneRowWithBuy() {
+    fun theTopIsOnlyThePurseAndTheBarIsOneRowWithoutBuy() {
         show()
         rule.onNodeWithTag("farm-status").assertExists()
         assertFalse("no tabs any more", shown("farm-tab-orders"))
@@ -102,12 +102,12 @@ class FarmNavigationUiTest {
         val scene = bounds("farm-scene")
         val purse = bounds("farm-status")
         assertTrue("$purse over $scene", purse.top >= scene.top && purse.bottom < scene.top + scene.height / 4)
-        // Collect all, water all and Buy share one row.
+        // Collect all and water all share one row; buying is done at the store, on the scene.
         val collect = bounds("farm-collect-all")
         val water = bounds("farm-water-all")
-        val buy = bounds("farm-shop")
+        val store = bounds("farm-shop")
         assertEquals(collect.top, water.top, 1f)
-        assertEquals(collect.top, buy.top, 1f)
+        assertTrue("$store on $scene", scene.contains(store.center) && store.bottom < collect.top)
         assertFalse(shown("farm-buy-plot"))
         assertFalse(shown("farm-buy-animal"))
     }
@@ -116,7 +116,7 @@ class FarmNavigationUiTest {
     fun buyHoldsTheNewBedTheAnimalsAndTheBuildListAndClosesWithBack() {
         seed(FarmWorld(coins = 200, stars = 10, plots = listOf(Plot("lettuce", clock.now()), Plot())))
         show()
-        rule.onNodeWithTag("farm-shop").assertTextEquals("Buy").performClick()
+        rule.onNodeWithTag("farm-shop").assertContentDescriptionEquals("Farm supply store, tap to buy beds, animals and buildings").performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-shop-menu").assertExists()
         rule.onNodeWithTag("farm-buy-plot").assertIsEnabled()
@@ -133,7 +133,7 @@ class FarmNavigationUiTest {
     fun thePinsNameTheBuildingsAndShowWhatWaitsThere() {
         seed(builtFarm())
         show()
-        for (pin in listOf("achievements", "orders", "barn", "mill", "lake")) assertTrue("pin $pin", shown("farm-pin-$pin"))
+        for (pin in listOf("achievements", "orders", "barn", "mill", "lake", "shop")) assertTrue("pin $pin", shown("farm-pin-$pin"))
         // The egg order can go, a sack waits at the mill and the net has fish: each pin shows its number.
         rule.onNodeWithTag("farm-pin-orders-badge", useUnmergedTree = true).assertTextEquals("1")
         rule.onNodeWithTag("farm-pin-mill-badge", useUnmergedTree = true).assertTextEquals("1")
@@ -144,13 +144,18 @@ class FarmNavigationUiTest {
         // Each pin stands above its building.
         assertTrue(bounds("farm-pin-barn").bottom <= bounds("farm-barn").top + 1f)
         assertTrue(bounds("farm-pin-orders").bottom <= bounds("farm-orders-truck").top + 1f)
+        // The store stands low, under the barn: its pin stands above it or, with no room there, on its top half.
+        val store = bounds("farm-shop")
+        val storePin = bounds("farm-pin-shop")
+        assertTrue("$storePin on $store", storePin.bottom <= store.center.y + 1f && storePin.center.x in store.left..store.right)
+        assertFalse("nothing waits at the store", shown("farm-pin-shop-badge"))
     }
 
     @Test
     fun thePinsNeverCoverEachOtherEvenAtTheLargestText() {
         seed(builtFarm())
         show(Settings(fontScale = Settings.SCALE_MAX))
-        val pins = listOf("achievements", "orders", "barn", "mill", "lake").map { bounds("farm-pin-$it") }
+        val pins = listOf("achievements", "orders", "barn", "mill", "lake", "shop").map { bounds("farm-pin-$it") }
         for (i in pins.indices) for (j in i + 1 until pins.size) assertFalse("${pins[i]} and ${pins[j]}", pins[i].overlaps(pins[j]))
         noPinCoversAnotherBuilding()
     }
@@ -165,7 +170,7 @@ class FarmNavigationUiTest {
     /** Each pin, with the margin of a 48 dp touch target, stays off every building but its own. */
     private fun noPinCoversAnotherBuilding() {
         val dp = RuntimeEnvironment.getApplication().resources.displayMetrics.density
-        val buildings = mapOf("achievements" to "farm-house", "orders" to "farm-orders-truck", "barn" to "farm-barn", "mill" to "farm-mill", "lake" to "farm-lake")
+        val buildings = mapOf("achievements" to "farm-house", "orders" to "farm-orders-truck", "barn" to "farm-barn", "mill" to "farm-mill", "lake" to "farm-lake", "shop" to "farm-shop")
         for ((pin, own) in buildings) {
             val label = bounds("farm-pin-$pin")
             val target = label.inflate(maxOf(0f, (48 * dp - label.height) / 2f) - 1f)
@@ -186,6 +191,11 @@ class FarmNavigationUiTest {
         rule.onNodeWithTag("farm-pin-barn", useUnmergedTree = true).performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("farm-barn-egg").assertExists()
+        rule.onNodeWithTag("farm-panel-close").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-pin-shop", useUnmergedTree = true).performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("farm-shop-menu").assertExists()
     }
 
     @Test

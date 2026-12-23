@@ -88,13 +88,13 @@ class FarmUiTest {
         flush()
     }
 
-    /** Opens "Buy", whose menu holds the new bed, the animals and the build list. */
+    /** Opens the farm supply store, whose menu holds the new bed, the animals and the build list. */
     private fun openShop() {
         rule.onNodeWithTag("farm-shop").performClick()
         rule.waitForIdle()
     }
 
-    /** Opens "Buy" and taps [tag] in its menu. */
+    /** Opens the store and taps [tag] in its menu. */
     private fun shop(tag: String) {
         openShop()
         rule.onNodeWithTag(tag).performClick()
@@ -867,11 +867,31 @@ class FarmUiTest {
     }
 
     @Test
+    fun aTapOnTheStoreAtTheEndOfTheLaneOpensTheShoppingList() {
+        show()
+        rule.onNodeWithTag("farm-shop").assertContentDescriptionEquals("Farm supply store, tap to buy beds, animals and buildings")
+        tapOn("farm-shop")
+        rule.onNodeWithTag("farm-shop-menu").assertExists()
+        rule.onNodeWithTag("farm-buy-plot").assertExists()
+        rule.onNodeWithTag("farm-buy-animal").assertExists()
+        rule.onNodeWithTag("farm-build").assertExists()
+    }
+
+    @Test
+    fun aTapOnTheBedNextToTheStoreIsTheBeds() {
+        show()
+        // The third bed (the last of the first row) stands next to the store: a tap on it sows, it does not shop.
+        tapOn("farm-plot-2")
+        rule.onNodeWithContentDescription("Lettuce · coins: 2 · 2 min").assertExists()
+        assertTrue(rule.onAllNodesWithTag("farm-shop-menu").fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
     fun theBuildingsAreAtLeast48DpToTouchAndATapOnTheirPictureReachesThem() {
         seed(FarmWorld(coins = 0, barn = mapOf("egg" to 2)))
         show()
         val dp = RuntimeEnvironment.getApplication().resources.displayMetrics.density
-        for (tag in listOf("farm-house", "farm-barn", "farm-orders-truck")) {
+        for (tag in listOf("farm-house", "farm-barn", "farm-orders-truck", "farm-shop")) {
             val b = buildingTarget(tag)
             assertTrue("$tag ${b.width / dp} x ${b.height / dp} dp", b.width >= 48 * dp - 1 && b.height >= 48 * dp - 1)
         }

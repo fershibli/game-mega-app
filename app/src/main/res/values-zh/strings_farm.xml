@@ -203,7 +203,8 @@
     <string name="farm_mix_found_oven">新发现！新配方：%1$s。它要用柴火烤炉来烤：什么都没用掉。</string>
     <string name="farm_mix_needs_oven">%1$s 需要柴火烤炉。什么都没用掉。</string>
     <string name="farm_mix_baking">放进烤炉：%1$s</string>
-    <string name="farm_shop">购买</string>
+    <string name="farm_shop_pin">商店</string>
+    <string name="farm_shop_button">农资商店，点按购买菜畦、动物和建筑</string>
     <string name="farm_shop_title">购买与建造</string>
     <string name="farm_back_to_farm">返回农场</string>
     <string name="farm_orders_ready">可交付：%1$d</string>

@@ -265,9 +265,10 @@ private fun FarmPanelSheet(panel: Panel, p: Palette, modifier: Modifier = Modifi
 /** A building of the scene that is a button: its tag, where it is touched, what it says and the window it opens. */
 private data class Spot(val tag: String, val bounds: Rect, val label: String, val panel: Panel)
 
-/** The pins of the mill and the lake (the others use their window's key). */
+/** The pins of the mill, the lake and the store (the others use their window's key). */
 private const val PIN_MILL = "mill"
 private const val PIN_LAKE = "lake"
+private const val PIN_SHOP = "shop"
 
 /** The gap between a pin and its building, or between two pins that had to stack. */
 private val PIN_GAP = 6.dp
@@ -279,8 +280,12 @@ private val PIN_DOT = 4.dp
 /** How far a label may slide sideways from its building, as a share of its own width, before it climbs instead. */
 private const val PIN_SLIDE = 0.75f
 
-/** A pin over a building: its [key], its [label], the [building]'s target (board pixels, the pin stands on its top) and a [badge] (0: none). */
-private class FarmPin(val key: String, val label: String, val building: Rect, val badge: Int) {
+/**
+ * A pin over a building: its [key], its [label], the [building]'s target (board pixels, the pin stands on its top) and
+ * a [badge] (0: none). A pin that [sinks] may come down over the top half of its own building rather than climb over
+ * another one (the store, low at the end of the lane, under the barn).
+ */
+private class FarmPin(val key: String, val label: String, val building: Rect, val badge: Int, val sinks: Boolean = false) {
     val anchor: Offset get() = building.topCenter
 }
 
@@ -337,6 +342,12 @@ private fun FarmPins(pins: List<FarmPin>, obstacles: List<Rect>, p: Palette, min
                 while (true) {
                     val clash = inTheWay(at(centered, top))
                     if (clash == null) { box = at(centered, top); break }
+                    // Just under what is in the way, over the top half of its own building.
+                    val lowered = clash.bottom + margin
+                    if (pin.sinks && lowered > top && lowered + h <= pin.building.center.y && inTheWay(at(centered, lowered)) == null) {
+                        box = at(centered, lowered)
+                        break
+                    }
                     val side = listOf(clash.left - gapPx - w, clash.right + gapPx)
                         .filter { it in 0f..maxX && kotlin.math.abs(it + w / 2f - pin.anchor.x) <= w * PIN_SLIDE }
                         .firstOrNull { inTheWay(at(it, top)) == null }
@@ -347,7 +358,9 @@ private fun FarmPins(pins: List<FarmPin>, obstacles: List<Rect>, p: Palette, min
                 placed[pin.key] = box
                 // The needle leaves the label where it is nearest to the building.
                 val inset = minOf(w / 2f, h / 2f)
-                needles += Offset(pin.anchor.x.coerceIn(box.left + inset, box.right - inset), box.bottom) to pin.anchor
+                // (A label that came down over its building points at the building right under it.)
+                val point = if (box.bottom + gapPx > pin.anchor.y) Offset(pin.anchor.x, box.bottom + gapPx) else pin.anchor
+                needles += Offset(point.x.coerceIn(box.left + inset, box.right - inset), box.bottom) to point
                 label.place(box.left.roundToInt(), box.top.roundToInt())
             }
             if (needles != stems) stems = needles
@@ -538,6 +551,8 @@ private fun SceneTab(
     val houseLabel = stringResource(R.string.farm_house_button)
     val barnLabel = stringResource(R.string.farm_barn_button)
     val truckLabel = stringResource(R.string.farm_truck_button)
+    val shopLabel = stringResource(R.string.farm_shop_button)
+    val shopName = stringResource(R.string.farm_shop_pin)
     val hungryText = stringResource(R.string.farm_hungry)
     val ateText = stringResource(R.string.farm_fed)
     val noFood = stringResource(R.string.farm_no_food)
@@ -685,6 +700,7 @@ private fun SceneTab(
     val onPen by rememberUpdatedState<(Int) -> Unit> { tapPen(it) }
     val onMill by rememberUpdatedState<() -> Unit> { tapMill() }
     val onLake by rememberUpdatedState<() -> Unit> { tapLake() }
+    val onShop by rememberUpdatedState<() -> Unit> { shopping = true }
     val onOpen by rememberUpdatedState(open)
     // Orders that can go now, sacks waiting at the mill and fish in the net: the pins show them as a number.
     val deliverable = w.orders.count { FarmRules.canDeliver(w, it, now) } + w.specials.count { FarmRules.canDeliver(w, it, now) }
@@ -700,6 +716,7 @@ private fun SceneTab(
             Panel.ACHIEVEMENTS.key to { open(Panel.ACHIEVEMENTS) },
             PIN_MILL to { tapMill() },
             PIN_LAKE to { tapLake() },
+            PIN_SHOP to { shopping = true },
         ),
     )
     // Back first brings a scrolled or zoomed scene home, and only then opens the settings (below this game).
@@ -736,19 +753,24 @@ private fun SceneTab(
                     // The wood-fired oven next to the mill (backlog item 32) opens the mill's card, where it bakes.
                     val hasOven = FarmRules.hasOven(w)
                     val oven = FarmTarget.of(grid, FarmMap.OVEN, FarmMap.ovenBounds(grid), minTargetPx)
+                    // The farm supply store at the end of the lane opens the shopping list (beds, animals, buildings).
+                    val shop = FarmTarget.of(grid, FarmMap.SHOP, FarmMap.shopBounds(grid), minTargetPx)
                     val description = stringResource(R.string.farm_scene, w.plots.size, w.pens.size)
                     Canvas(
                         Modifier
                             .fillMaxSize()
                             .testTag("farm-scene")
                             .semantics { contentDescription = description }
-                            .pointerInput(w.plots.size, w.pens.size, w.mill != null, w.lake != null, hasOven, grid.origin, grid.tileW, house, barn, truck, mill, lake, oven, mailbox) {
+                            .pointerInput(w.plots.size, w.pens.size, w.mill != null, w.lake != null, hasOven, grid.origin, grid.tileW, house, barn, truck, mill, lake, oven, mailbox, shop) {
                                 detectTapGestures { pos ->
                                     // The pins stand above everything else, with a big enough target each.
                                     pinBoxes.entries.firstOrNull { pos in FarmMap.touchTarget(it.value, minTargetPx) }
                                         ?.let { pin -> pinTaps[pin.key]?.let { return@detectTapGestures it() } }
                                     if (w.mill != null && pos in mill) return@detectTapGestures onMill()
                                     if (w.lake != null && pos in lake) return@detectTapGestures onLake()
+                                    // The store stands next to the last bed of the first row: a tap on a bed's own
+                                    // tile is the bed's, even where the store's picture reaches over it.
+                                    if (pos in shop && grid.cellAt(pos) !in FarmMap.plots.take(w.plots.size)) return@detectTapGestures onShop()
                                     // The buildings stand close together, so their grown targets can touch: the one
                                     // whose middle is nearest to the tap wins. The oven opens the mill's card.
                                     listOfNotNull<Pair<FarmTarget, () -> Unit>>(
@@ -823,6 +845,20 @@ private fun SceneTab(
                                 },
                         )
                     }
+                    run {
+                        val bounds = shop.box
+                        Box(
+                            Modifier
+                                .offset { IntOffset(bounds.left.roundToInt(), bounds.top.roundToInt()) }
+                                .size(with(density) { bounds.width.toDp() }, with(density) { bounds.height.toDp() })
+                                .testTag("farm-shop")
+                                .semantics {
+                                    contentDescription = shopLabel
+                                    role = Role.Button
+                                    onClick { shopping = true; true }
+                                },
+                        )
+                    }
                     if (hasOven) {
                         val bounds = oven.box
                         val label = ovenText(now)
@@ -878,6 +914,7 @@ private fun SceneTab(
                             FarmPin(Panel.BARN.key, stringResource(Panel.BARN.label), barn.box, 0),
                             if (w.mill != null) FarmPin(PIN_MILL, millName, mill.box, sacksReady) else null,
                             if (w.lake != null) FarmPin(PIN_LAKE, lakeName, lake.box, fishReady) else null,
+                            FarmPin(PIN_SHOP, shopName, shop.box, 0, sinks = true),
                         ),
                         // The oven and the mailbox have no pin (they open the mill's card and the orders), but no
                         // label may cover them either.
@@ -914,9 +951,8 @@ private fun SceneTab(
                 ) { st, fg ->
                     PricedText(stringResource(R.string.farm_water_all_shown, price(waterCost)), stringResource(R.string.farm_water_all_cost, waterCost), st, fg, maxLines = 2, shrink = true, textAlign = TextAlign.Center)
                 }
-                // Buying a bed or an animal and building are occasional: they wait behind one button, so the
-                // whole bar is a single row (two rows and four tabs above took much of the screen).
-                BigButton(stringResource(R.string.farm_shop), { shopping = true }, Modifier.testTag("farm-shop"), style = ButtonStyle.SECONDARY, compact = true)
+                // Buying a bed or an animal and building are occasional: they wait in the farm supply store
+                // at the end of the lane (its node above is the button for screen readers and tests).
             }
         }
     }

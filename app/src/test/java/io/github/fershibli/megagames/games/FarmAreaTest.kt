@@ -138,6 +138,7 @@ class FarmAreaTest {
             FarmMap.MILL to (-5.5f to -0.5f),
             FarmMap.LAKE to (FarmMap.LAKE_COL to FarmMap.LAKE_ROW),
             FarmMap.OVEN to (-2.5f to 0.5f),
+            FarmMap.SHOP to (14f to 3f),
         )
         assertEquals(FarmMap.things.toSet(), spots.keys)
         for ((thing, spot) in spots) {
@@ -148,7 +149,7 @@ class FarmAreaTest {
         // 14th of a tile wide (as on this grid), its bottom is the diamond's front corner.
         // (A block longer one way than the other has its front corner off the middle, side to side: the picture stays
         // centered on the middle.)
-        for (area in listOf(FarmMap.MILL, FarmMap.OVEN, FarmMap.MAILBOX).map { it.area } + FarmMap.houseAreas + FarmMap.barnAreas + FarmMap.truckSlots) {
+        for (area in listOf(FarmMap.MILL, FarmMap.OVEN, FarmMap.MAILBOX, FarmMap.SHOP).map { it.area } + FarmMap.houseAreas + FarmMap.barnAreas + FarmMap.truckSlots) {
             val front = grid.toScreen((area.col + area.cols).toFloat(), (area.row + area.rows).toFloat())
             assertEquals("$area", grid.toScreen(area.midCol, area.midRow).x, area.isoFoot(grid).x, 0.001f)
             assertEquals("$area", front.y, area.isoFoot(grid).y, 0.001f)
@@ -161,6 +162,7 @@ class FarmAreaTest {
         }
         assertEquals(FarmMap.MILL.isoFoot(grid), FarmMap.millFoot(grid))
         assertEquals(FarmMap.OVEN.isoFoot(grid), FarmMap.ovenFoot(grid))
+        assertEquals(FarmMap.SHOP.isoFoot(grid), FarmMap.shopFoot(grid))
         // The areas: the house 3 × 3 and then 4 × 3, a tile wider to the left; the barn 3 × 3 and then 3 × 4, a tile
         // longer backward (issue #111); the mill 3 × 3, the orders' yard 2 × 4 with three slots of 1 × 2 on it that do
         // not overlap, the oven and the mailbox one tile, the lake 4 × 3.
@@ -190,6 +192,7 @@ class FarmAreaTest {
         assertEquals(FarmArea(-7, -2, 3, 3), FarmMap.MILL.area)
         assertEquals(FarmArea(-8, -9, 4, 3), FarmMap.LAKE.area)
         assertEquals(FarmArea(-3, 0), FarmMap.OVEN.area)
+        assertEquals(FarmArea(13, 2, 2, 2), FarmMap.SHOP.area)
         // The isometric pictures are exactly as wide as the diamonds of their areas, at every level.
         for (tier in 0..4) {
             assertEquals(FarmMap.houseAreas[tier].widthSquares, FarmBuildingArt.houses[tier].width)
@@ -197,7 +200,7 @@ class FarmAreaTest {
         }
         for ((thing, list) in mapOf(
             FarmMap.MILL to FarmBuildingArt.mills.flatten(), FarmMap.OVEN to FarmBuildingArt.ovenBaking + FarmBuildingArt.oven,
-            FarmMap.MAILBOX to listOf(FarmBuildingArt.mailbox),
+            FarmMap.MAILBOX to listOf(FarmBuildingArt.mailbox), FarmMap.SHOP to listOf(FarmBuildingArt.shop),
         )) for (art in list) assertEquals(thing.name, thing.area.widthSquares, art.width)
         for (art in FarmBuildingArt.fleets.flatten()) assertEquals(FarmMap.truckSlots[0].widthSquares, art.width)
         // Every picture, at every level, is no wider than the diamond of its area.
@@ -209,6 +212,7 @@ class FarmAreaTest {
             FarmMap.MILL to FarmBuildingArt.mills.flatten().map { it.width },
             FarmMap.LAKE to FarmBuildingArt.lakes.map { look -> maxOf(look.pond.width, look.boat?.let { look.boatX + it.width } ?: 0) },
             FarmMap.OVEN to (FarmBuildingArt.ovenBaking + FarmBuildingArt.oven).map { it.width },
+            FarmMap.SHOP to listOf(FarmBuildingArt.shop.width),
         )
         for ((thing, list) in widths) for (w in list) {
             assertTrue("${thing.name}: $w squares on ${thing.area.widthSquares}", w <= thing.area.widthSquares)
@@ -237,5 +241,22 @@ class FarmAreaTest {
             // Two targets for the same scene are equal, so the tap handler is not restarted on every frame.
             assertEquals(target, FarmTarget.of(IsoGrid(grid.tileW, grid.tileH, grid.origin), FarmMap.barn(tier), picture, 48f))
         }
+    }
+
+    @Test
+    fun theStoreStandsAtTheEndOfTheLaneAndATapOnItsDrawnPartSkipsTheBedNextToIt() {
+        // Its own block, past the right edge of the field, touching the end of the lane at a corner.
+        assertTrue(FarmMap.isFree(FarmMap.SHOP.area, FarmMap.things - FarmMap.SHOP))
+        assertTrue(FarmMap.isLane(FarmMap.COLUMNS - 1, FarmMap.SHOP.area.row - 1))
+        assertEquals(FarmMap.COLUMNS, FarmMap.SHOP.area.col)
+        // Its tap is its drawn squares, inside its picture: the empty corner at the left is cut off, so the middle of
+        // the last bed of the first row, right next to it, is not the store's.
+        val px = farmPixel(grid)
+        val picture = standingBounds(FarmBuildingArt.shop.width, FarmBuildingArt.shop.height, FarmMap.shopFoot(grid), px)
+        val ink = FarmMap.shopBounds(grid)
+        assertTrue("$ink in $picture", ink.left > picture.left && ink.right <= picture.right && ink.top >= picture.top && ink.bottom <= picture.bottom)
+        val (c, r) = FarmMap.plots[2]
+        assertFalse(grid.center(c, r) in ink)
+        assertTrue(FarmMap.shopBounds(grid).center in FarmTarget.of(grid, FarmMap.SHOP, ink, 48f))
     }
 }

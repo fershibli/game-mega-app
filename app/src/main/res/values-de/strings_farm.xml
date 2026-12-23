@@ -204,7 +204,8 @@
     <string name="farm_mix_found_oven">Entdeckt! Neues Rezept: %1$s. Es braucht den Holzofen zum Backen: Nichts wurde verbraucht.</string>
     <string name="farm_mix_needs_oven">%1$s braucht den Holzofen. Nichts wurde verbraucht.</string>
     <string name="farm_mix_baking">Im Ofen: %1$s</string>
-    <string name="farm_shop">Kaufen</string>
+    <string name="farm_shop_pin">Laden</string>
+    <string name="farm_shop_button">Landhandel, tippen, um Beete, Tiere und Gebäude zu kaufen</string>
     <string name="farm_shop_title">Kaufen und bauen</string>
     <string name="farm_back_to_farm">Zurück zum Hof</string>
     <string name="farm_orders_ready">Bereit zum Liefern: %1$d</string>

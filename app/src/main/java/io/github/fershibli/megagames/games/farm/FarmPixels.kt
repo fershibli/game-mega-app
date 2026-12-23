@@ -199,8 +199,16 @@ object FarmMap {
      */
     val OVEN = FarmThing("oven", FarmArea(-3, 0))
 
+    /**
+     * The farm supply store, where beds, animals and buildings are bought: 2 × 2 tiles of meadow at
+     * the end of the lane, past the right edge of the field, its front toward the field. Every spot
+     * behind the lane is taken (the mill, the oven, the house, the vehicles and the barn fill the
+     * width of the screen), and here it hides neither a building nor a bed.
+     */
+    val SHOP = FarmThing("shop", FarmArea(13, 2, 2, 2))
+
     /** Every thing standing on the farm, whether built yet or not. */
-    val things: List<FarmThing> = listOf(HOUSE, TRUCK, BARN, MILL, LAKE, OVEN, MAILBOX)
+    val things: List<FarmThing> = listOf(HOUSE, TRUCK, BARN, MILL, LAKE, OVEN, MAILBOX, SHOP)
 
     /** The gravel under the vehicles: the whole orders' yard. */
     val driveway: List<Pair<Int, Int>> get() = TRUCK.area.tiles
@@ -269,6 +277,38 @@ object FarmMap {
 
     /** The mailbox's picture: a tap on it opens the orders too. */
     fun mailboxBounds(grid: IsoGrid): Rect = pictureBounds(FarmBuildingArt.mailbox, mailboxFoot(grid), farmPixel(grid))
+
+    /** Foot of the store on the screen. */
+    fun shopFoot(grid: IsoGrid): Offset = SHOP.isoFoot(grid)
+
+    /**
+     * The store's picture, cut to its drawn squares: a tap on it opens the shopping list. Cut, because
+     * its picture's empty corner at the left reaches over the last bed of the first row.
+     */
+    fun shopBounds(grid: IsoGrid): Rect {
+        val px = farmPixel(grid)
+        val picture = pictureBounds(FarmBuildingArt.shop, shopFoot(grid), px)
+        val ink = shopInk
+        return Rect(picture.left + ink.left * px, picture.top + ink.top * px, picture.left + ink.right * px, picture.top + ink.bottom * px)
+    }
+
+    /** The squares of the store's picture that are drawn, found once. */
+    private val shopInk: Rect by lazy { inkSquares(FarmBuildingArt.shop) }
+
+    /** The rectangle, in squares, around the squares of [art] that are drawn. */
+    fun inkSquares(art: PixelArt): Rect {
+        var left = art.width
+        var top = art.height
+        var right = 0
+        var bottom = 0
+        art.forEachRun { x, y, length, _ ->
+            left = minOf(left, x)
+            right = maxOf(right, x + length)
+            top = minOf(top, y)
+            bottom = maxOf(bottom, y + 1)
+        }
+        return if (left >= right) Rect(0f, 0f, art.width.toFloat(), art.height.toFloat()) else Rect(left.toFloat(), top.toFloat(), right.toFloat(), bottom.toFloat())
+    }
 
     /**
      * Whether the tile ([c], [r]) is kept free of things: a cell of a bed or an animal (of the
@@ -1383,6 +1423,8 @@ fun DrawScope.drawFarmScene(
     // The orders' vehicles, each on its own slot, and the mailbox by the lane.
     for ((art, slot) in FarmMap.fleet(truckTier)) things += Thing(slot.depth) { stand(art.sharp(p), slot.isoFoot(grid), px) }
     things += Thing(FarmMap.MAILBOX.depth) { stand(FarmBuildingArt.mailbox.sharp(p), FarmMap.mailboxFoot(grid), px) }
+    // The farm supply store at the end of the lane: where beds, animals and buildings are bought.
+    things += Thing(FarmMap.SHOP.depth) { stand(FarmBuildingArt.shop.sharp(p), FarmMap.shopFoot(grid), px) }
     for ((tc, tr) in FarmMap.trees) things += Thing(tc + tr + 0.1f) { stand(FarmSprites.tree.forPalette(p), foot(tc, tr), px) }
     for ((bc, br) in FarmMap.bushes) things += Thing(bc + br + 0.1f) { stand(FarmSprites.bush.forPalette(p), foot(bc, br), px) }
 
