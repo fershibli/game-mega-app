@@ -105,7 +105,7 @@ class CachetaUiTest {
     }
 
     @Test
-    fun theTableScreenChoosesHowManyPlayers() {
+    fun theTableChoiceDealsForHowManyPlayers() {
         val store = SaveStore(app).apply { clear() }
         val host = GameHost(GameId.CACHETA, Difficulty.EASY, null, store, GameId.CACHETA.variant("pife"), PlaySetup(seats = 4)) {}
         rule.setContent { MegaGamesTheme(Settings(language = AppLanguage.ENGLISH)) { GameContent(GameId.CACHETA, host) } }
@@ -118,7 +118,7 @@ class CachetaUiTest {
     }
 
     @Test
-    fun aGameSavedBeforeTheTableScreenIsDealt() {
+    fun aGameSavedBeforeTheTableChoiceIsDealt() {
         val store = SaveStore(app).apply { clear() }
         val old = AppJson.parseToJsonElement("""{"variant":"classic","players":0}""")
         val host = GameHost(GameId.CACHETA, Difficulty.EASY, old, store, GameId.CACHETA.variant("classic"), PlaySetup(seats = 3)) {}

@@ -110,7 +110,7 @@ class TrucoUiTest {
     }
 
     @Test
-    fun theTableScreenChoosesTwoAgainstTwo() {
+    fun theTableChoiceDealsTwoAgainstTwo() {
         val store = SaveStore(app).apply { clear() }
         val host = GameHost(GameId.TRUCO, Difficulty.EASY, null, store, GameId.TRUCO.variant("paulista"), PlaySetup(seats = 4)) {}
         rule.setContent { MegaGamesTheme(Settings(language = AppLanguage.ENGLISH)) { GameContent(GameId.TRUCO, host) } }
@@ -123,7 +123,7 @@ class TrucoUiTest {
     }
 
     @Test
-    fun aGameSavedBeforeTheTableScreenIsDealtForTheChosenTable() {
+    fun aGameSavedBeforeTheTableChoiceIsDealtForTheChosenTable() {
         val store = SaveStore(app).apply { clear() }
         val old = AppJson.parseToJsonElement("""{"variant":"mineiro","seats":0}""")
         val host = GameHost(GameId.TRUCO, Difficulty.EASY, old, store, GameId.TRUCO.variant("mineiro")) {}

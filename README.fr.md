@@ -72,7 +72,7 @@ Règles complètes et astuces : **[Guide d’utilisation](docs/fr/user-guide.md)
 
 ## Pensée pour les personnes âgées
 
-- **Navigation très simple** : choisissez le jeu (images seulement, pas besoin de lire) → répondez à quelques questions courtes, une par écran (apprendre à jouer ou aller au jeu, qui joue, la difficulté) → jouez. La roue dentée (⚙) est toujours dans le même coin.
+- **Navigation très simple** : choisissez le jeu (images seulement, pas besoin de lire) → sa page, avec toutes les questions d’un coup (qui joue, la difficulté…) et vos dernières réponses déjà choisies → **Jouer**. La roue dentée (⚙) est toujours dans le même coin.
 - **Boutons à portée de pouce** : presque tous les boutons d’action sont dans la moitié basse de l’écran. Le **mode gaucher** les inverse.
 - **Mode une main** : la roue dentée devient une bulle flottante qui se cache dans le bord de l’écran ; le zoom fonctionne par **double toucher** ou **appuyer et tourner**.
 - **Taille du texte et des pièces/boutons réglable** (de 80 % à 160 %).
@@ -109,7 +109,7 @@ Détails : **[Confiance, vie privée et sécurité](docs/fr/trust.md)** · [SECU
 
 | Difficulté | Réglages | Continuer ? | Sudoku (français, gaucher) |
 |---|---|---|---|
-| <img src="docs/screenshots/difficulty.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_sudoku_fr_left.png" width="180"> |
+| <img src="docs/screenshots/start_mahjong.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_sudoku_fr_left.png" width="180"> |
 
 Toutes les captures sont générées automatiquement à partir du vrai code (voir [Compiler](docs/fr/building.md#captures-décran)).
 

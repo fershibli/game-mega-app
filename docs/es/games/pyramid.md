@@ -14,7 +14,7 @@ Un solitario de sumar. 28 cartas forman una pirámide de siete filas; las otras 
 
 ## Niveles
 
-Todo reparto se puede vaciar si pudieras recorrer el mazo las veces que quisieras (la app lo comprueba antes de que juegues).
+Todo reparto se puede vaciar con las vueltas al mazo que permite tu nivel. Antes de repartir, la app juega cada mazo varias veces por su cuenta con esas vueltas y se queda con uno que encaje: en Fácil la mayoría de las formas de jugar lo vacía, en Medio buena parte, y en Difícil se puede, aunque una sola vuelta deja poco margen.
 
 - **Fácil**: recorre el mazo todas las veces que quieras.
 - **Medio**: tres vueltas al mazo.
