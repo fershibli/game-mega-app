@@ -107,6 +107,9 @@
     <string name="farm_special_delivered">Ordine speciale consegnato! Gli animali sono andati al compratore. +%1$d monete e una stella.</string>
     <string name="farm_special_sell">Vendi</string>
     <string name="farm_achievement_already">Già nella tua fattoria</string>
+    <string name="farm_award_mill_heading">Dai miglioramenti del mulino</string>
+    <string name="farm_award_recipes">Ricette con %1$d ingredienti</string>
+    <string name="farm_award_mill_step">Arriva con il miglioramento %1$d di %2$d del mulino</string>
     <string name="farm_collect_all_shown">Prendi tutto (%1$s)</string>
     <string name="farm_collect_all_cost">Prendi tutto (%1$d monete)</string>
     <string name="farm_water_all_shown">Annaffia tutto (%1$s)</string>

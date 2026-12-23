@@ -107,6 +107,9 @@
     <string name="farm_special_delivered">Sonderbestellung geliefert! Die Tiere gingen an den Käufer. +%1$d Münzen und ein Stern.</string>
     <string name="farm_special_sell">Verkaufen</string>
     <string name="farm_achievement_already">Schon auf Ihrem Hof</string>
+    <string name="farm_award_mill_heading">Durch die Verbesserungen der Mühle</string>
+    <string name="farm_award_recipes">Rezepte mit %1$d Zutaten</string>
+    <string name="farm_award_mill_step">Kommt mit Verbesserung %1$d von %2$d der Mühle</string>
     <string name="farm_collect_all_shown">Alles einsammeln (%1$s)</string>
     <string name="farm_collect_all_cost">Alles einsammeln (%1$d Münzen)</string>
     <string name="farm_water_all_shown">Alles gießen (%1$s)</string>

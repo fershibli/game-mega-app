@@ -259,6 +259,16 @@ sealed class Achievement(val key: String, @StringRes val label: Int, val stars: 
     class ForBuilding(val building: Building, needs: Building?) : Achievement("building-${building.key}", building.label, building.stars, needs)
 }
 
+/**
+ * An award of the mill's upgrades (issue #111, backlog item 26): recipes with up to [ingredients]
+ * different ingredients, which come with the mill's upgrade [step] (of [FarmRules.millSteps]), one
+ * after each step that grinds one more at once. It needs no stars: the mill already did. [key] is
+ * only for tags (it is never saved).
+ */
+data class MillAward(val ingredients: Int, val step: Int) {
+    val key: String get() = "mill-recipes-$ingredients"
+}
+
 /** One bed of the field: empty, or sown with [crop] at [plantedAt] (and maybe watered at [wateredAt]). */
 @Serializable
 data class Plot(val crop: String? = null, val plantedAt: Long = 0, val wateredAt: Long? = null) {
@@ -700,6 +710,18 @@ object FarmRules {
         is Achievement.ForCrop -> a.crop in unlocked(world)
         is Achievement.ForAnimal -> starsMissing(world, a) == 0
     }
+
+    /** How many upgrade steps the mill has: each grinds one more at once and opens a bigger recipe. */
+    val millSteps: Int get() = FarmUpgradeValues.MILL_MAX_AT_ONCE - FarmUpgradeValues.MILL_AT_ONCE
+
+    /**
+     * The awards of the mill's upgrades, in order (issue #111: "intercalar como conquista a cada aumento de
+     * capacidade do moinho"): each step of the mill opens recipes with one more ingredient, from 2 to 5.
+     */
+    fun millAwards(): List<MillAward> = (1..millSteps).map { step -> MillAward(1 + step, step) }
+
+    /** Whether the farm's mill is big enough for [award]: it stands and has had its step. */
+    fun isUnlocked(world: FarmWorld, award: MillAward): Boolean = world.mill != null && recipeIngredients(world) >= award.ingredients
 
     /** Stars still missing for [building] (0 when the farm has enough). */
     fun starsMissing(world: FarmWorld, building: Building): Int = (building.stars - world.stars).coerceAtLeast(0)

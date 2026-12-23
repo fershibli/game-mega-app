@@ -107,6 +107,9 @@
     <string name="farm_special_delivered">Pedido especial entregue! Os animais foram para o comprador. +%1$d moedas e uma estrela.</string>
     <string name="farm_special_sell">Vender</string>
     <string name="farm_achievement_already">Já está na sua fazenda</string>
+    <string name="farm_award_mill_heading">Das melhorias do moinho</string>
+    <string name="farm_award_recipes">Receitas com %1$d ingredientes</string>
+    <string name="farm_award_mill_step">Vem com a melhoria %1$d de %2$d do moinho</string>
     <string name="farm_collect_all_shown">Coletar tudo (%1$s)</string>
     <string name="farm_collect_all_cost">Coletar tudo (%1$d moedas)</string>
     <string name="farm_water_all_shown">Regar tudo (%1$s)</string>
