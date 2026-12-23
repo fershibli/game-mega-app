@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_cacheta">カシェタ</string>
+    <string name="game_cacheta">カシェタ（ラミー）</string>
     <string name="howto_cacheta">カードを引いて捨て、手札がすべて続き札と同じ数字の組になったら、コンピューターより先に「Bater!」を押して上がります。</string>
     <string name="cacheta_variant_classic">クラシック</string>
     <string name="cacheta_variant_classic_desc">トランプ2組、1人9枚、ワイルドカードなし。</string>

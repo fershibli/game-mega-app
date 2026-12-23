@@ -27,7 +27,7 @@
     <!-- Games -->
     <string name="game_sudoku">ナンプレ</string>
     <string name="game_solitaire">ソリティア</string>
-    <string name="game_buraco">ブラコ</string>
+    <string name="game_buraco">ブラコ（カナスタ）</string>
     <string name="game_backgammon">バックギャモン</string>
     <string name="game_mahjong">麻雀ソリティア</string>
     <string name="game_reversi">リバーシ</string>
