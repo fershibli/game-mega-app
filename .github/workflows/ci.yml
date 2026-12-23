@@ -113,3 +113,42 @@ jobs:
           path: |
             app/build/reports/tests/
             app/build/reports/lint-results-debug.html
+
+  # Temporary (single start page): renders the start page screenshots and commits them to this
+  # pull request's own branch, so they can be reviewed in it. Removed before the pull request is merged.
+  start-screenshots:
+    if: github.head_ref == 'feat/single-start-page' || github.ref == 'refs/heads/feat/single-start-page'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true
+      - name: Robolectric version
+        id: robolectric
+        run: echo "version=$(sed -n 's/^robolectric = "\(.*\)"$/\1/p' gradle/libs.versions.toml)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-jars-${{ steps.robolectric.outputs.version }}
+      - name: The start page screenshots
+        run: ./gradlew --no-daemon testDebugUnitTest -Pscreenshots=true --tests '*ScreenshotTest.start*' --tests '*ScreenshotTest.blocksLevels' || echo "::warning::some start page screenshot tests failed"
+      - name: Optimize them and commit them to the branch
+        run: |
+          pip install --quiet pillow
+          python3 scripts/optimize_screenshots.py
+          git config user.name "FerShibli"
+          git config user.email "fernandoluiz.1991@gmail.com"
+          git add docs/screenshots/start_*.png
+          git commit -q -m "docs(start): screenshots of the game start page" || exit 0
+          git push origin HEAD:${{ github.head_ref || github.ref_name }}
