@@ -27,7 +27,7 @@
     <!-- Games -->
     <string name="game_sudoku">Sudoku</string>
     <string name="game_solitaire">Solitario</string>
-    <string name="game_buraco">Buraco</string>
+    <string name="game_buraco">Buraco (canasta)</string>
     <string name="game_backgammon">Backgammon</string>
     <string name="game_mahjong">Mahjong</string>
     <string name="game_reversi">Reversi</string>
