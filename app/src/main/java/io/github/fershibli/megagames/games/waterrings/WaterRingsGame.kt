@@ -109,12 +109,12 @@ private const val RECORDS_KEY = "waterrings_best"
 
 internal object WaterRingsRecordsStore {
     fun best(store: WorldStore?, difficulty: Difficulty): WaterRingsBest? =
-        store?.load(RECORDS_KEY, WaterRingsRecords.serializer())?.best?.get(difficulty.name)
+        store?.load(RECORDS_KEY, WaterRingsRecords.serializer())?.best?.getOrElse(difficulty.name) { null }
 
     /** Keeps [points] and [presses] as the level's best when they beat it: more points, or as many with fewer presses. */
     fun offer(store: WorldStore, difficulty: Difficulty, points: Int, presses: Int) {
         val now = store.load(RECORDS_KEY, WaterRingsRecords.serializer()) ?: WaterRingsRecords()
-        val best = now.best[difficulty.name]
+        val best = now.best.getOrElse(difficulty.name) { null }
         if (best != null && (best.points > points || best.points == points && best.presses <= presses)) return
         store.save(RECORDS_KEY, WaterRingsRecords.serializer(), now.copy(best = now.best + (difficulty.name to WaterRingsBest(points, presses))))
     }

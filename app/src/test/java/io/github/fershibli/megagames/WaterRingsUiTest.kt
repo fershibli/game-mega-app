@@ -93,9 +93,11 @@ class WaterRingsUiTest {
             MegaGamesTheme(Settings()) { GameContent(GameId.WATER_RINGS, GameHost(GameId.WATER_RINGS, Difficulty.EASY, json, null) { outcome = it }) }
         }
         rule.waitUntil(20_000) { outcome != null }
-        assertTrue(outcome!!.won)
-        assertTrue(outcome!!.detail!!, outcome!!.detail!!.contains("8 of 10 points, with 9 presses"))
-        assertTrue(outcome!!.detail!!.contains("Best score so far!"))
+        val result = checkNotNull(outcome)
+        assertTrue(result.won)
+        val detail = result.detail.orEmpty()
+        assertTrue(detail, detail.contains("8 of 10 points, with 9 presses"))
+        assertTrue(detail.contains("Best score so far!"))
         world.flush()
         assertEquals(WaterRingsBest(8, 9), world.load("waterrings_best", WaterRingsRecords.serializer())?.best?.get(Difficulty.EASY.name))
     }
