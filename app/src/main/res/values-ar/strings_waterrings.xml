@@ -10,8 +10,6 @@
     <string name="waterrings_new_best">أقل عدد ضغطات حتى الآن!</string>
     <string name="waterrings_left">المضخة اليسرى</string>
     <string name="waterrings_right">المضخة اليمنى</string>
-    <string name="waterrings_left_description">اضغط مطولًا لدفع الماء من اليسار</string>
-    <string name="waterrings_right_description">اضغط مطولًا لدفع الماء من اليمين</string>
     <string name="waterrings_tank">حوض ماء فيه حلقات وأعمدة. الحلقات على الأعمدة: %1$d/%2$d</string>
     <string name="waterrings_ready">اضغط على مضخة لدفع الماء. تغوص الحلقات ببطء؛ أنزِلها على الأعمدة.</string>
     <string name="waterrings_paused">متوقف مؤقتًا</string>

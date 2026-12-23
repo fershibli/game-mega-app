@@ -10,8 +10,6 @@
     <string name="waterrings_new_best">Меньше нажатий, чем когда-либо!</string>
     <string name="waterrings_left">Левый насос</string>
     <string name="waterrings_right">Правый насос</string>
-    <string name="waterrings_left_description">Удерживайте, чтобы толкать воду слева</string>
-    <string name="waterrings_right_description">Удерживайте, чтобы толкать воду справа</string>
     <string name="waterrings_tank">Аквариум с водой, кольцами и штырьками. Колец на штырьках: %1$d/%2$d</string>
     <string name="waterrings_ready">Нажмите на насос, чтобы толкнуть воду. Кольца тонут медленно; опускайте их на штырьки.</string>
     <string name="waterrings_paused">Пауза</string>

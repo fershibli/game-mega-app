@@ -5,7 +5,7 @@
 A little tank of water like the party-favor toys: two pumps at the bottom push the water, and the rings floating in it have to come down onto the pegs. There is no hurry and nothing is ever lost: a ring on a peg stays there.
 
 ## How to play
-- Hold the **Left pump** or the **Right pump** (or hold the left or right half of the tank). A jet of water and bubbles rises from that corner and stirs the whole tank.
+- Hold one of the two round rubber buttons at the bottom, the **left pump** or the **right pump**; it sinks in while you press it (or hold the left or right half of the tank). A jet of water and bubbles rises from that corner and stirs the whole tank.
 - A **short press** gives a little push; **holding** pushes harder. The water keeps turning for a moment after you let go.
 - The rings sink slowly and settle flat. A ring that comes down flat over a peg slides onto it. Each peg holds **two rings**.
 - The pegs stand in a **new place every game**, and every tank was finished by the computer before it is offered, so every peg can be reached.

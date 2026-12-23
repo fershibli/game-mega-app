@@ -10,8 +10,6 @@
     <string name="waterrings_new_best">Fewest presses so far!</string>
     <string name="waterrings_left">Left pump</string>
     <string name="waterrings_right">Right pump</string>
-    <string name="waterrings_left_description">Hold to push the water from the left</string>
-    <string name="waterrings_right_description">Hold to push the water from the right</string>
     <string name="waterrings_tank">Tank of water with rings and pegs. Rings on the pegs: %1$d/%2$d</string>
     <string name="waterrings_ready">Press a pump to push the water. The rings sink slowly; bring them down onto the pegs.</string>
     <string name="waterrings_paused">Paused</string>

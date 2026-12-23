@@ -10,8 +10,6 @@
     <string name="waterrings_new_best">Seu menor número de bombeadas até agora!</string>
     <string name="waterrings_left">Bomba esquerda</string>
     <string name="waterrings_right">Bomba direita</string>
-    <string name="waterrings_left_description">Segure para empurrar a água pela esquerda</string>
-    <string name="waterrings_right_description">Segure para empurrar a água pela direita</string>
     <string name="waterrings_tank">Aquário com água, argolas e pinos. Argolas nos pinos: %1$d/%2$d</string>
     <string name="waterrings_ready">Aperte uma bomba para empurrar a água. As argolas afundam devagar; leve-as até os pinos.</string>
     <string name="waterrings_paused">Pausado</string>

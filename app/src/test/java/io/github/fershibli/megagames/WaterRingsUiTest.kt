@@ -47,7 +47,10 @@ class WaterRingsUiTest {
         assertTrue(shown("Presses: 0"))
         // Holding the left pump starts the water and counts one press.
         rule.onNodeWithTag("waterrings-left").performTouchInput { down(center) }
+        rule.waitForIdle()
         rule.mainClock.advanceTimeBy(800)
+        // While held, the round button shows pushed in.
+        rule.onNodeWithTag("waterrings-left").assert(androidx.compose.ui.test.isSelected())
         rule.onNodeWithTag("waterrings-left").performTouchInput { up() }
         rule.waitForIdle()
         rule.waitUntil(5_000) { shown("Presses: 1") }

@@ -10,8 +10,6 @@
     <string name="waterrings_new_best">これまでで一番少ない回数です！</string>
     <string name="waterrings_left">左のポンプ</string>
     <string name="waterrings_right">右のポンプ</string>
-    <string name="waterrings_left_description">長押しで左から水を押します</string>
-    <string name="waterrings_right_description">長押しで右から水を押します</string>
     <string name="waterrings_tank">輪と棒が入った水槽。棒に入った輪：%1$d/%2$d</string>
     <string name="waterrings_ready">ポンプを押して水を動かしましょう。輪はゆっくり沈みます。棒の上に落としてください。</string>
     <string name="waterrings_paused">一時停止中</string>

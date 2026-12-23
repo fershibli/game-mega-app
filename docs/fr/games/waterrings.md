@@ -5,7 +5,7 @@
 Un petit aquarium comme les jouets des pochettes-surprises : deux pompes au fond poussent l’eau, et les anneaux qui flottent doivent descendre sur les tiges. Rien ne presse et rien ne se perd : un anneau sur une tige y reste.
 
 ## Comment jouer
-- Maintenez la **Pompe gauche** ou la **Pompe droite** (ou maintenez la moitié gauche ou droite de l’aquarium). Un jet d’eau et de bulles monte de ce coin et remue tout l’aquarium.
+- Maintenez l’un des deux boutons ronds en caoutchouc du bas, la **pompe gauche** ou la **pompe droite** ; il s’enfonce pendant que vous appuyez (ou maintenez la moitié gauche ou droite de l’aquarium). Un jet d’eau et de bulles monte de ce coin et remue tout l’aquarium.
 - Une **pression courte** donne une petite poussée ; en **maintenant**, la poussée est plus forte. L’eau continue de tourner un moment après.
 - Les anneaux coulent lentement et se posent à plat. Un anneau qui descend à plat au-dessus d’une tige glisse le long d’elle. Chaque tige porte **deux anneaux**.
 - Les tiges sont à une **nouvelle place à chaque partie**, et l’ordinateur a terminé chaque aquarium avant de le proposer : toutes les tiges peuvent être atteintes.

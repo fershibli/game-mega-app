@@ -10,8 +10,6 @@
     <string name="waterrings_new_best">So wenige Pumpstöße wie noch nie!</string>
     <string name="waterrings_left">Linke Pumpe</string>
     <string name="waterrings_right">Rechte Pumpe</string>
-    <string name="waterrings_left_description">Halten, um das Wasser von links zu schieben</string>
-    <string name="waterrings_right_description">Halten, um das Wasser von rechts zu schieben</string>
     <string name="waterrings_tank">Wasserbecken mit Ringen und Stäben. Ringe auf den Stäben: %1$d/%2$d</string>
     <string name="waterrings_ready">Drücke eine Pumpe, um das Wasser zu bewegen. Die Ringe sinken langsam; bring sie auf die Stäbe.</string>
     <string name="waterrings_paused">Pause</string>

@@ -1,8 +1,18 @@
 package io.github.fershibli.megagames.games.waterrings
 
 import androidx.compose.foundation.Canvas
+import io.github.fershibli.megagames.ui.theme.spec
+import io.github.fershibli.megagames.core.ColorMode
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
@@ -11,15 +21,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -46,7 +53,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.onClick
@@ -99,11 +105,11 @@ private const val RECORDS_KEY = "waterrings_fewest"
 
 internal object WaterRingsRecordsStore {
     fun fewest(store: WorldStore?, difficulty: Difficulty): Int =
-        store?.load(RECORDS_KEY, WaterRingsRecords.serializer())?.fewest?.get(difficulty.name) ?: 0
+        store?.load(RECORDS_KEY, WaterRingsRecords.serializer())?.fewest?.getOrElse(difficulty.name) { 0 } ?: 0
 
     fun offer(store: WorldStore, difficulty: Difficulty, presses: Int) {
         val now = store.load(RECORDS_KEY, WaterRingsRecords.serializer()) ?: WaterRingsRecords()
-        val best = now.fewest[difficulty.name] ?: 0
+        val best = now.fewest.getOrElse(difficulty.name) { 0 }
         if (best != 0 && best <= presses) return
         store.save(RECORDS_KEY, WaterRingsRecords.serializer(), now.copy(fewest = now.fewest + (difficulty.name to presses)))
     }
@@ -139,6 +145,8 @@ private fun WaterRingsScreen(state: MutableState<WaterRingsState>, host: GameHos
     var moving by remember { mutableStateOf(true) }
     var finishing by remember { mutableStateOf(false) }
     var board by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    // Which pumps are held, from their buttons or from a half of the tank: the button shows pushed in.
+    val held = remember { mutableStateListOf(false, false) }
     val amplitude by rememberUpdatedState(motion.amplitude)
 
     // A lesson's tank keeps moving while it is explained.
@@ -168,6 +176,7 @@ private fun WaterRingsScreen(state: MutableState<WaterRingsState>, host: GameHos
             moving = true
         }
         tank.press(side, down)
+        held[side] = down
         frame++
     }
 
@@ -228,11 +237,11 @@ private fun WaterRingsScreen(state: MutableState<WaterRingsState>, host: GameHos
     GameLayout(
         status = { StatusPill(status, Modifier.testTag("waterrings-status").tutorialSpot("status")) },
         controls = {
-            // The pumps keep their sides in every language: left is the left pump.
+            // The pumps keep their sides in every language: left is the left pump, under the left thumb.
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                Row(Modifier.fillMaxWidth().height(88.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    PumpPad(WaterRings.LEFT, stringResource(R.string.waterrings_left), stringResource(R.string.waterrings_left_description), guide, !finishing, Modifier.weight(1f), ::pump)
-                    PumpPad(WaterRings.RIGHT, stringResource(R.string.waterrings_right), stringResource(R.string.waterrings_right_description), guide, !finishing, Modifier.weight(1f), ::pump)
+                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    PumpButton(WaterRings.LEFT, stringResource(R.string.waterrings_left), held[WaterRings.LEFT], guide, !finishing, ::pump)
+                    PumpButton(WaterRings.RIGHT, stringResource(R.string.waterrings_right), held[WaterRings.RIGHT], guide, !finishing, ::pump)
                 }
             }
         },
@@ -303,37 +312,48 @@ private fun sideOf(place: String): Int = when (place) {
     else -> -1
 }
 
+/** The rubber of the pump buttons: a warm, bright red that stands out from the blue water and the panels. */
+private val RUBBER = Color(0xFFFF5A36)
+/** In colorblind mode, the orange of its palette, which every kind of color vision tells apart from blue. */
+private val RUBBER_COLORBLIND = Color(0xFFE69F00)
+/** Size of a pump button's touch area, the rubber dome inside it, and how far the dome sinks. */
+private val PUMP_AREA = 104.dp
+private val PUMP_DOME = 80.dp
+private val PUMP_TRAVEL = 7.dp
+
 /**
- * A pump's big button: holding it anywhere pumps water from that side, a tap gives a short puff.
- * In a lesson only the step's pump answers. A screen reader's tap gives a puff too.
+ * A pump: a round rubber button, like the toy's, that sinks into its socket while pressed. Holding
+ * it pumps water from that side and a tap gives a short puff; a screen reader's tap gives a puff
+ * too. In a lesson only the step's pump answers.
  */
 @Composable
-private fun PumpPad(
+private fun PumpButton(
     side: Int,
-    label: String,
     description: String,
+    held: Boolean,
     guide: TutorialGuide?,
     enabled: Boolean,
-    modifier: Modifier,
     onPump: (Int, Boolean) -> Unit,
 ) {
     val p = LocalPalette.current
     val scope = rememberCoroutineScope()
     val pace = currentPace
+    val motion = currentMotion
     val place = if (side == WaterRings.LEFT) "left" else "right"
     var down by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(18.dp)
     val allowed = enabled && guide.lets(place)
-    val fill = if (down) p.primary.copy(alpha = 0.8f) else p.primary.copy(alpha = if (allowed) 1f else 0.5f)
+    val pressed = down || held
+    val sink by animateFloatAsState(if (pressed) 1f else 0f, motion.spec(90), label = "pump-$place")
+    val rubber = if (p.mode == ColorMode.COLORBLIND) RUBBER_COLORBLIND else RUBBER
     Box(
-        modifier
-            .fillMaxHeight()
+        Modifier
+            .size(PUMP_AREA)
             .tutorialSpot(place)
             .testTag("waterrings-$place")
             .semantics {
                 role = Role.Button
                 contentDescription = description
-                selected = down
+                selected = pressed
                 if (!allowed) disabled()
                 onClick {
                     if (allowed) {
@@ -362,19 +382,36 @@ private fun PumpPad(
                     onPump(side, false)
                     guide?.completed()
                 }
-            }
-            .clip(shape)
-            .background(fill)
-            .border(if (p.strongOutlines) 2.dp else 0.dp, p.outline, shape),
+            },
         contentAlignment = Alignment.Center,
     ) {
-        val style = MaterialTheme.typography.titleLarge
-        val arrow = if (side == WaterRings.LEFT) "◀ " else ""
-        val after = if (side == WaterRings.RIGHT) " ▶" else ""
-        BasicText(
-            arrow + label + after, Modifier.clearAndSetSemantics { }.padding(horizontal = 8.dp),
-            style = style.copy(color = p.onPrimary.copy(alpha = if (allowed) 1f else 0.5f), textAlign = TextAlign.Center),
-            maxLines = 2, autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
-        )
+        Canvas(Modifier.size(PUMP_DOME + 12.dp, PUMP_DOME + PUMP_TRAVEL + 12.dp)) {
+            drawRubberButton(rubber, sink, if (allowed) 1f else 0.45f, p.strongOutlines, p.outline, PUMP_TRAVEL.toPx())
+        }
     }
+}
+
+/**
+ * A round rubber button seen from the front and a little above: a dark socket, the rubber's side
+ * and its domed top with a soft shine. [sink] 0 is up, 1 is pushed all the way in.
+ */
+private fun DrawScope.drawRubberButton(rubber: Color, sink: Float, alpha: Float, strong: Boolean, outline: Color, travel: Float) {
+    val r = (size.width - 12.dp.toPx()) / 2
+    val cx = size.width / 2
+    val bottom = size.height - 6.dp.toPx() - r
+    val top = bottom - travel * (1f - sink)
+    // The socket the button sits in.
+    drawCircle(lerp(rubber, Color.Black, 0.65f), r + 5.dp.toPx(), Offset(cx, bottom + 2.dp.toPx()), alpha = alpha)
+    // The rubber's side, seen below the top while the button is up.
+    drawCircle(lerp(rubber, Color.Black, 0.35f), r, Offset(cx, bottom), alpha = alpha)
+    drawRect(lerp(rubber, Color.Black, 0.35f), Offset(cx - r, top), Size(2 * r, bottom - top), alpha = alpha)
+    // The domed top: lighter towards the light, a little darker when pressed.
+    val face = if (sink > 0.5f) lerp(rubber, Color.Black, 0.12f) else rubber
+    drawCircle(
+        Brush.radialGradient(listOf(lerp(face, Color.White, 0.35f), face, lerp(face, Color.Black, 0.18f)), Offset(cx - r * 0.35f, top - r * 0.4f), r * 1.6f),
+        r, Offset(cx, top), alpha = alpha,
+    )
+    // A soft shine, smaller when pushed in.
+    drawOval(Color.White, Offset(cx - r * 0.55f, top - r * 0.7f), Size(r * 0.7f, r * (0.38f - 0.12f * sink)), alpha = 0.35f * alpha)
+    if (strong) drawCircle(outline, r, Offset(cx, top), style = Stroke(3.dp.toPx()), alpha = alpha)
 }

@@ -1757,7 +1757,9 @@ class ScreenshotTest {
         if (hold > 0) {
             // The picture is taken while the pump is still held: the jet, its bubbles and rings on their way up.
             rule.onNodeWithTag("waterrings-$side").performTouchInput { down(center) }
+            rule.waitForIdle()
             rule.mainClock.advanceTimeBy(hold)
+            rule.waitForIdle()
             if (after > 0) {
                 rule.onNodeWithTag("waterrings-$side").performTouchInput { up() }
                 rule.mainClock.advanceTimeBy(after)

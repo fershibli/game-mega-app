@@ -5,7 +5,7 @@
 Una pequeña pecera como los juguetes de recuerdo de fiesta: dos bombas en el fondo empujan el agua, y los aros que flotan en ella tienen que bajar hasta los palitos. No hay prisa y nada se pierde: un aro en un palito se queda allí.
 
 ## Cómo se juega
-- Mantén la **Bomba izquierda** o la **Bomba derecha** (o mantén la mitad izquierda o derecha de la pecera). Un chorro de agua con burbujas sube desde esa esquina y mueve toda la pecera.
+- Mantén uno de los dos botones redondos de goma de abajo, la **bomba izquierda** o la **bomba derecha**; se hunde mientras lo pulsas (o mantén la mitad izquierda o derecha de la pecera). Un chorro de agua con burbujas sube desde esa esquina y mueve toda la pecera.
 - Una **pulsación corta** da un empujoncito; si la **mantienes**, empuja más fuerte. El agua sigue girando un momento después de soltar.
 - Los aros se hunden despacio y quedan planos. Un aro que baja plano sobre un palito se desliza por él. Cada palito sostiene **dos aros**.
 - Los palitos están en un **lugar nuevo en cada partida**, y la computadora terminó cada pecera antes de ofrecerla, así que se puede llegar a todos los palitos.

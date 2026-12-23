@@ -10,8 +10,6 @@
     <string name="waterrings_new_best">Il tuo numero più basso di pressioni!</string>
     <string name="waterrings_left">Pompa sinistra</string>
     <string name="waterrings_right">Pompa destra</string>
-    <string name="waterrings_left_description">Tieni premuto per spingere l’acqua da sinistra</string>
-    <string name="waterrings_right_description">Tieni premuto per spingere l’acqua da destra</string>
     <string name="waterrings_tank">Vasca con acqua, anelli e aste. Anelli sulle aste: %1$d/%2$d</string>
     <string name="waterrings_ready">Premi una pompa per spingere l’acqua. Gli anelli affondano piano; falli scendere sulle aste.</string>
     <string name="waterrings_paused">In pausa</string>

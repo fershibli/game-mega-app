@@ -5,7 +5,7 @@
 Um aquário pequeno como os brinquedos de lembrancinha de festa: duas bombas no fundo empurram a água, e as argolas que boiam nela precisam descer até os pinos. Não tem pressa e nada se perde: argola que entrou no pino fica lá.
 
 ## Como jogar
-- Segure a **Bomba esquerda** ou a **Bomba direita** (ou segure a metade esquerda ou direita do aquário). Um jato de água com bolhas sobe daquele canto e mexe o aquário inteiro.
+- Segure um dos dois botões redondos de borracha embaixo, a **bomba esquerda** ou a **bomba direita**; ele afunda enquanto você aperta (ou segure a metade esquerda ou direita do aquário). Um jato de água com bolhas sobe daquele canto e mexe o aquário inteiro.
 - Uma **apertada rápida** dá um empurrãozinho; **segurando**, empurra mais forte. A água continua girando um pouco depois que você solta.
 - As argolas afundam devagar e ficam deitadas. Uma argola que desce deitada em cima de um pino escorrega por ele. Cada pino segura **duas argolas**.
 - Os pinos ficam num **lugar novo a cada jogo**, e o computador terminou cada aquário antes de oferecê-lo, então todos os pinos podem ser alcançados.

@@ -10,8 +10,6 @@
     <string name="waterrings_new_best">¡Tu menor número de pulsaciones!</string>
     <string name="waterrings_left">Bomba izquierda</string>
     <string name="waterrings_right">Bomba derecha</string>
-    <string name="waterrings_left_description">Mantén para empujar el agua desde la izquierda</string>
-    <string name="waterrings_right_description">Mantén para empujar el agua desde la derecha</string>
     <string name="waterrings_tank">Pecera con agua, aros y palitos. Aros en los palitos: %1$d/%2$d</string>
     <string name="waterrings_ready">Pulsa una bomba para empujar el agua. Los aros se hunden despacio; llévalos hasta los palitos.</string>
     <string name="waterrings_paused">En pausa</string>

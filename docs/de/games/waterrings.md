@@ -5,7 +5,7 @@
 Ein kleines Wasserbecken wie die Spielzeuge aus der Partytüte: Zwei Pumpen unten bewegen das Wasser, und die schwimmenden Ringe sollen auf die Stäbe sinken. Es gibt keine Eile und nichts geht verloren: Ein Ring auf einem Stab bleibt dort.
 
 ## So wird gespielt
-- Halte die **Linke Pumpe** oder die **Rechte Pumpe** gedrückt (oder halte die linke oder rechte Hälfte des Beckens). Aus dieser Ecke steigt ein Wasserstrahl mit Blasen auf und bewegt das ganze Becken.
+- Halte einen der beiden runden Gummiknöpfe unten gedrückt, die **linke Pumpe** oder die **rechte Pumpe**; er sinkt ein, solange du drückst (oder halte die linke oder rechte Hälfte des Beckens). Aus dieser Ecke steigt ein Wasserstrahl mit Blasen auf und bewegt das ganze Becken.
 - **Kurz drücken** gibt einen kleinen Schub, **gedrückt halten** schiebt stärker. Das Wasser dreht sich nach dem Loslassen noch einen Moment weiter.
 - Die Ringe sinken langsam und legen sich flach. Ein Ring, der flach über einem Stab herunterkommt, rutscht darauf. Jeder Stab hält **zwei Ringe**.
 - Die Stäbe stehen in **jedem Spiel an einer neuen Stelle**, und der Computer hat jedes Becken geschafft, bevor es angeboten wird: Jeder Stab ist erreichbar.

@@ -10,8 +10,6 @@
     <string name="waterrings_new_best">这是你目前最少的次数！</string>
     <string name="waterrings_left">左水泵</string>
     <string name="waterrings_right">右水泵</string>
-    <string name="waterrings_left_description">按住从左边推水</string>
-    <string name="waterrings_right_description">按住从右边推水</string>
     <string name="waterrings_tank">装着水、圈和小棒的水箱。套上的圈：%1$d/%2$d</string>
     <string name="waterrings_ready">按一下水泵来推动水。圈会慢慢下沉，让它们落到小棒上。</string>
     <string name="waterrings_paused">已暂停</string>
