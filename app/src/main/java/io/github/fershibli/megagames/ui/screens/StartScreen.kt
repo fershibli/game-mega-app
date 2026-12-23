@@ -121,7 +121,6 @@ fun StartScreen(
     onBack: () -> Unit,
     onSettings: () -> Unit,
     language: AppLanguage? = null,
-    intro: StartIntro = StartIntro.CURRENT,
 ) {
     val p = LocalPalette.current
     var choices by remember(game) { mutableStateOf(initial.copy(difficulty = game.levelFor(initial.difficulty))) }
@@ -131,7 +130,6 @@ fun StartScreen(
     val askLevel = game.hasDifficulty && !together
     val askTable = game.tables.size > 1
     val askMatch = game.offersMatches && !together
-    val anyQuestion = game.variants.isNotEmpty() || mode || askLevel || askTable || askMatch || game.offersTimeLimit
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             TopBar(stringResource(game.title), onSettings)
@@ -146,7 +144,7 @@ fun StartScreen(
                     verticalArrangement = Arrangement.spacedBy(18.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Intro(game, intro, anyQuestion, language, onLearn)
+                    Intro(game, language, onLearn)
     
                     if (game.variants.isNotEmpty() && variant != null) {
                         OptionGroup(
@@ -240,62 +238,26 @@ fun StartScreen(
     }
 }
 
-/** Draft layouts for the top of the start page, to compare side by side before picking one. */
-enum class StartIntro { CURRENT, CENTERED, COMPACT, CARD }
-
-/** The top of the start page: the game's picture, what it is about and "Learn to play". */
+/**
+ * The top of the start page, the same in every game: a card with the game's picture in the middle,
+ * what it is about under it and "Learn to play". The picture is small and the sentence short, so
+ * the first question shows under the card and the player sees at once that there is more to pick.
+ */
 @Composable
-private fun Intro(game: GameId, intro: StartIntro, anyQuestion: Boolean, language: AppLanguage?, onLearn: () -> Unit) {
+private fun Intro(game: GameId, language: AppLanguage?, onLearn: () -> Unit) {
     val p = LocalPalette.current
-    val learn = stringResource(R.string.learn_to_play)
-    @Composable
-    fun About(modifier: Modifier = Modifier, center: Boolean = true) = ProvideGameLanguage(language) {
-        Text(
-            stringResource(game.howTo),
-            modifier,
-            style = MaterialTheme.typography.bodyLarge,
-            color = p.text,
-            textAlign = if (center) TextAlign.Center else TextAlign.Start,
-        )
-    }
-    when (intro) {
-        StartIntro.CURRENT -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(18.dp)) {
-            if (anyQuestion) {
-                // A small picture beside the sentence, so the questions fit under it.
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Picture(game, 96.dp)
-                    About(Modifier.weight(1f), center = false)
-                }
-            } else {
-                Picture(game, 200.dp)
-                About()
-            }
-            BigButton(learn, onLearn, Modifier.fillMaxWidth(), icon = AppIcon.INFO, style = ButtonStyle.SECONDARY)
-        }
-        // The same for every game: a picture in the middle, the sentence under it, then the button.
-        StartIntro.CENTERED -> Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Picture(game, 120.dp)
-            About()
-            BigButton(learn, onLearn, Modifier.fillMaxWidth(), icon = AppIcon.INFO, style = ButtonStyle.SECONDARY)
-        }
-        // A smaller picture and a smaller button, so the first question shows on any phone.
-        StartIntro.COMPACT -> Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Surface(
+        Modifier.fillMaxWidth().testTag("start-intro"),
+        shape = RoundedCornerShape(20.dp),
+        color = p.surface,
+        border = BorderStroke(if (p.strongOutlines) 2.dp else 1.dp, p.outline.copy(alpha = if (p.strongOutlines) 1f else 0.5f)),
+    ) {
+        Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Picture(game, 88.dp)
-            About()
-            BigButton(learn, onLearn, icon = AppIcon.INFO, style = ButtonStyle.SECONDARY, compact = true)
-        }
-        // Picture, sentence and "Learn to play" in one card, apart from the questions under it.
-        StartIntro.CARD -> Surface(
-            Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(20.dp),
-            color = p.surface,
-            border = BorderStroke(1.dp, p.outline.copy(alpha = 0.5f)),
-        ) {
-            Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Picture(game, 88.dp)
-                About()
-                BigButton(learn, onLearn, Modifier.fillMaxWidth(), icon = AppIcon.INFO, style = ButtonStyle.SECONDARY, compact = true)
+            ProvideGameLanguage(language) {
+                Text(stringResource(game.howTo), style = MaterialTheme.typography.bodyLarge, color = p.text, textAlign = TextAlign.Center)
             }
+            BigButton(stringResource(R.string.learn_to_play), onLearn, Modifier.fillMaxWidth(), icon = AppIcon.INFO, style = ButtonStyle.SECONDARY, compact = true)
         }
     }
 }
