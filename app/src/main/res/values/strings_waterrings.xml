@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Water rings -->
+    <string name="game_waterrings">Water rings</string>
+    <string name="howto_waterrings">Press the two pumps to push the water and bring every ring down onto a peg. The plaque under each peg shows what a ring there is worth: one, two or three dots. The rings sink slowly, nothing is lost and there is no hurry. Before the game, choose whether turning the phone moves the water.</string>
+    <string name="waterrings_status">Rings: %1$d/%2$d</string>
+    <string name="waterrings_presses">Presses: %1$d</string>
+    <string name="waterrings_points">Points: %1$d/%2$d</string>
+    <string name="waterrings_best">Best: %1$d</string>
+    <string name="waterrings_best_game">Best so far: points %1$d, presses %2$d</string>
+    <string name="waterrings_final">Points: %1$d/%2$d · Presses: %3$d</string>
+    <string name="waterrings_new_best">Best score so far!</string>
+    <string name="waterrings_left">Left pump</string>
+    <string name="waterrings_right">Right pump</string>
+    <string name="waterrings_tank">Tank of water with rings and pegs. Points of the pegs from left to right: %1$s. Rings on the pegs: %2$d/%3$d, points: %4$d.</string>
+    <string name="waterrings_ready">Press a pump to push the water. Bring the rings down onto the pegs: the more dots on a peg’s plaque, the more points.</string>
+    <string name="waterrings_paused">Paused</string>
+    <string name="waterrings_start">Start</string>
+    <string name="waterrings_continue">Continue</string>
+    <string name="waterrings_done">Every ring is on a peg!</string>
+    <string name="tutorial_waterrings_goal">This little tank is full of water. The goal is to put every ring on a peg and make as many points as you can.</string>
+    <string name="tutorial_waterrings_pegs">These are the pegs. The plaque under each one shows what a ring there is worth: one, two or three dots. A peg holds three rings.</string>
+    <string name="tutorial_waterrings_left">Press the left pump: the water pushes the rings up.</string>
+    <string name="tutorial_waterrings_rings">The rings sink slowly. A ring that comes down flat over a peg slides onto it and stays there.</string>
+    <string name="tutorial_waterrings_right">Now press the right pump. A short press gives a little push; holding it pushes harder.</string>
+    <string name="tutorial_waterrings_status">Here you see how many rings are on the pegs, your points and how many presses you have used.</string>
+    <string name="tutorial_waterrings_end">There is no hurry and nothing to lose. Have fun!</string>
+    <string name="waterrings_variant_none">No turning</string>
+    <string name="waterrings_variant_none_desc">Turning the phone changes nothing: the rings always sink to the bottom.</string>
+    <string name="waterrings_variant_limited">Limited turning</string>
+    <string name="waterrings_variant_limited_desc">Tilting the phone up to 45° to each side (90° in all) pulls the rings and bubbles that way.</string>
+    <string name="waterrings_variant_partial">Partial turning</string>
+    <string name="waterrings_variant_partial_desc">Up to 90° to each side (180° in all): the tank can lie on its side.</string>
+    <string name="waterrings_variant_total">Full turning</string>
+    <string name="waterrings_variant_total_desc">All 360°: upside down, the rings fall to the lid, the bubbles go down and the water follows.</string>
+</resources>

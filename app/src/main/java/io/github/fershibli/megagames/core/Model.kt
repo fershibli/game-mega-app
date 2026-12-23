@@ -168,6 +168,7 @@ enum class GameId(
     BOTTLES("bottles", R.string.game_bottles, R.string.howto_bottles, GameCategory.PUZZLES, io.github.fershibli.megagames.games.bottles.Bottles.VARIANTS),
     AQUARIUM("aquarium", R.string.game_aquarium, R.string.howto_aquarium, GameCategory.PASTIMES, hasDifficulty = false),
     CROSSING("crossing", R.string.game_crossing, R.string.howto_crossing, GameCategory.CALM_ACTION, io.github.fershibli.megagames.games.crossing.Crossing.VARIANTS),
+    WATER_RINGS("waterrings", R.string.game_waterrings, R.string.howto_waterrings, GameCategory.CALM_ACTION, io.github.fershibli.megagames.games.waterrings.TiltMode.VARIANTS),
     ;
 
     fun variant(key: String?): GameVariant? = variants.firstOrNull { it.key == key } ?: variants.firstOrNull()

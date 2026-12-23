@@ -11,6 +11,7 @@ import io.github.fershibli.megagames.games.journey.journeyTutorial
 import io.github.fershibli.megagames.games.mahjong.mahjongTutorial
 import io.github.fershibli.megagames.games.solitaire.solitaireTutorial
 import io.github.fershibli.megagames.games.sudoku.sudokuTutorial
+import io.github.fershibli.megagames.games.waterrings.waterRingsTutorial
 
 /** The lesson of each game that has one: "Learn to play" then starts with it. */
 fun tutorialOf(game: GameId): Tutorial? = when (game) {
@@ -24,5 +25,6 @@ fun tutorialOf(game: GameId): Tutorial? = when (game) {
     GameId.BOTTLES -> bottlesTutorial
     GameId.AQUARIUM -> aquariumTutorial
     GameId.CROSSING -> io.github.fershibli.megagames.games.crossing.crossingTutorial
+    GameId.WATER_RINGS -> waterRingsTutorial
     else -> null
 }

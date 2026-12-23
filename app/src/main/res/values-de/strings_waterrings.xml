@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Water rings -->
+    <string name="game_waterrings">Wasserringe</string>
+    <string name="howto_waterrings">Drücke die beiden Pumpen, um das Wasser zu bewegen, und bring jeden Ring auf einen Stab. Der Sockel unter jedem Stab zeigt, wie viel ein Ring dort wert ist: ein, zwei oder drei Punkte. Die Ringe sinken langsam, nichts geht verloren und es gibt keine Eile. Wähle vor dem Spiel, ob das Drehen des Handys das Wasser bewegt.</string>
+    <string name="waterrings_status">Ringe: %1$d/%2$d</string>
+    <string name="waterrings_presses">Pumpstöße: %1$d</string>
+    <string name="waterrings_points">Punkte: %1$d/%2$d</string>
+    <string name="waterrings_best">Bestwert: %1$d</string>
+    <string name="waterrings_best_game">Bestwert bisher: %1$d Punkte mit %2$d Pumpstößen</string>
+    <string name="waterrings_final">%1$d von %2$d Punkten, mit %3$d Pumpstößen</string>
+    <string name="waterrings_new_best">Dein bester Punktestand bisher!</string>
+    <string name="waterrings_left">Linke Pumpe</string>
+    <string name="waterrings_right">Rechte Pumpe</string>
+    <string name="waterrings_tank">Wasserbecken mit Ringen und Stäben. Von links nach rechts sind die Stäbe %1$s Punkte wert. Ringe auf den Stäben: %2$d/%3$d, Punkte: %4$d.</string>
+    <string name="waterrings_ready">Drücke eine Pumpe, um das Wasser zu bewegen. Bring die Ringe auf die Stäbe: je mehr Punkte auf dem Sockel, desto mehr zählt es.</string>
+    <string name="waterrings_paused">Pause</string>
+    <string name="waterrings_start">Los geht’s</string>
+    <string name="waterrings_continue">Weiter</string>
+    <string name="waterrings_done">Alle Ringe sind auf den Stäben!</string>
+    <string name="tutorial_waterrings_goal">Dieses kleine Becken ist voll Wasser. Das Ziel ist, jeden Ring auf einen Stab zu bringen und so viele Punkte wie möglich zu holen.</string>
+    <string name="tutorial_waterrings_pegs">Das sind die Stäbe. Der Sockel unter jedem zeigt, wie viel ein Ring dort wert ist: ein, zwei oder drei Punkte. Jeder Stab hält drei Ringe.</string>
+    <string name="tutorial_waterrings_left">Drücke die linke Pumpe: Das Wasser schiebt die Ringe nach oben.</string>
+    <string name="tutorial_waterrings_rings">Die Ringe sinken langsam. Ein Ring, der flach über einem Stab herunterkommt, rutscht darauf und bleibt dort.</string>
+    <string name="tutorial_waterrings_right">Drücke jetzt die rechte Pumpe. Kurz drücken gibt einen kleinen Schub, gedrückt halten schiebt stärker.</string>
+    <string name="tutorial_waterrings_status">Hier siehst du, wie viele Ringe auf den Stäben sind, deine Punkte und wie viele Pumpstöße du gebraucht hast.</string>
+    <string name="tutorial_waterrings_end">Es gibt keine Eile und nichts zu verlieren. Viel Spaß!</string>
+    <string name="waterrings_variant_none">Ohne Drehen</string>
+    <string name="waterrings_variant_none_desc">Das Handy zu drehen ändert nichts: Die Ringe sinken immer nach unten.</string>
+    <string name="waterrings_variant_limited">Begrenztes Drehen</string>
+    <string name="waterrings_variant_limited_desc">Das Handy bis zu 45° zu jeder Seite neigen (90° insgesamt) zieht Ringe und Blasen dorthin.</string>
+    <string name="waterrings_variant_partial">Teilweises Drehen</string>
+    <string name="waterrings_variant_partial_desc">Bis zu 90° zu jeder Seite (180° insgesamt): Das Becken kann auf der Seite liegen.</string>
+    <string name="waterrings_variant_total">Volles Drehen</string>
+    <string name="waterrings_variant_total_desc">Alle 360°: Kopfüber fallen die Ringe an den Deckel, die Blasen steigen nach unten und das Wasser folgt.</string>
+</resources>
