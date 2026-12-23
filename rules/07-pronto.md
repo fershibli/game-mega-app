@@ -19,6 +19,7 @@ Copie na descrição do PR as partes que se aplicam e marque item a item. Um ite
 
 ## Se mexeu em tela
 - [ ] Conferido em claro, escuro, alto contraste e daltonismo.
+- [ ] Se o visual de um jogo mudou de forma significativa, a miniatura da tela inicial foi atualizada (veja [`06`](06-visual-e-acessibilidade.md#miniatura-na-tela-inicial)).
 - [ ] Alvos de toque ≥ 48 dp; `contentDescription` e `testTag` em toda área tocável.
 - [ ] Capturas novas, conferidas uma a uma e otimizadas; as outras imagens revertidas.
 - [ ] Teste de tela novo passou 3 vezes seguidas.

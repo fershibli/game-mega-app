@@ -12,6 +12,10 @@
 - **Todo jogo funciona nos 4 modos:** claro, escuro, alto contraste (contornos fortes, `p.strongOutlines`) e daltonismo (paleta própria). Use as cores da `Palette` e `PixelColors.of(p)`, nunca cores fixas para coisas que mudam de significado.
 - **Tamanho da miniatura:** desenhe para qualquer proporção.
 
+## Miniatura na tela inicial
+- **Mudou o visual do jogo, atualize a miniatura.** Toda alteração visual significativa em um jogo (tabuleiro, peças, cenário, personagens, cores ou estilo da arte) deve atualizar, no mesmo PR, a miniatura correspondente da tela inicial (`ui/art/Thumbnails.kt` ou a função `…Thumbnail` do jogo). **Por quê:** a miniatura é o que a pessoa procura para achar o jogo; se ela mostra o visual antigo, o jogo parece outro quando abre.
+- **Prefira desenhar a miniatura com as mesmas funções de desenho do jogo** (como a Fazenda e as Garrafas já fazem), para ela acompanhar o jogo sem trabalho extra.
+
 ## Estilo
 - **Estilo pedido por quem decide o produto:** pixel art com cenário e apelo visual nos jogos de passatempo e de ação (Fazenda isométrica, tabuleiro de verdade na Trilha, Pinball temático). Quebra-cabeças e tabuleiros clássicos podem continuar em vetor, desde que caprichados (o papel cartográfico da Batalha naval).
 - **Nada de visual "painel de botões"** em jogos de tabuleiro: precisa parecer um tabuleiro.
