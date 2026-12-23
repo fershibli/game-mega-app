@@ -70,6 +70,7 @@ class TutorialTest {
     fun theBottlesLessonIsFollowedToTheEndByTouchingBottlesAndHint() = followToTheEnd(GameId.BOTTLES)
 
     @Test
+    fun theAquariumLessonIsFollowedToTheEndByTouchingTheButtons() = followToTheEnd(GameId.AQUARIUM)
     fun theCrossingLessonIsFollowedToTheEndByHoppingWithTheArrows() = followToTheEnd(GameId.CROSSING)
 
     private fun followToTheEnd(game: GameId) {
@@ -144,6 +145,7 @@ class TutorialTest {
         assertNotNull(tutorialOf(GameId.CHECKERS))
         assertNotNull(tutorialOf(GameId.CROSSWORD))
         assertNotNull(tutorialOf(GameId.BOTTLES))
+        assertNotNull(tutorialOf(GameId.AQUARIUM))
         assertNotNull(tutorialOf(GameId.CROSSING))
         assertEquals(null, tutorialOf(GameId.CHESS))
     }

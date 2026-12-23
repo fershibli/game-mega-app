@@ -84,6 +84,7 @@ fun GameContent(game: GameId, host: GameHost) {
         GameId.BATTLESHIP -> io.github.fershibli.megagames.games.battleship.BattleshipGame(host)
         GameId.BOTTLES -> io.github.fershibli.megagames.games.bottles.BottlesGame(host)
         GameId.ESCOVA -> io.github.fershibli.megagames.games.escova.EscovaGame(host)
+        GameId.AQUARIUM -> io.github.fershibli.megagames.games.aquarium.AquariumGame(host)
         GameId.CROSSING -> io.github.fershibli.megagames.games.crossing.CrossingGame(host)
     }
 }

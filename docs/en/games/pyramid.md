@@ -14,7 +14,7 @@ A patience game of adding up. 28 cards make a pyramid of seven rows; the other 2
 
 ## Levels
 
-Every deal can be cleared if you could go through the deck as many times as you like (the app checks this before you play).
+Every deal can be cleared with the passes through the deck that your level allows. Before dealing, the app plays each shuffled deck many times by itself with those passes and keeps one that fits: on Easy most ways of playing clear it, on Medium a good share do, and on Hard it can be done, though one pass leaves little room.
 
 - **Easy**: go through the deck as many times as you like.
 - **Medium**: three times through the deck.

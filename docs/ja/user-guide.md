@@ -131,7 +131,7 @@ Mili Games はアプリストアにはなく、GitHub のページからイン�
 - **ボードゲーム（14）：** [バックギャモン](games/backgammon.md) · [リバーシ](games/reversi.md) · [チェッカー](games/checkers.md) · [チェス](games/chess.md) · [シャンチー（中国象棋）](games/xiangqi.md) · [チャンギ（朝鮮将棋）](games/janggi.md) · [将棋](games/shogi.md) · [囲碁](games/go.md) · [五目並べ](games/gomoku.md) · [四目並べ](games/fourinrow.md) · [ルドー](games/ludo.md) · [ナイン・メンズ・モリス](games/morris.md) · [マンカラ](games/mancala.md) · [海戦ゲーム](games/battleship.md)
 - **パズル（27）：** [ナンプレ](games/sudoku.md) · [麻雀ソリティア](games/mahjong.md) · [クロスワード](games/crossword.md) · [パイプつなぎ](games/pipes.md) · [色つなぎ](games/connect.md) · [ドットつなぎ](games/dots.md) · [キューブパズル](games/cube.md) · [ブロックパズル](games/blocks.md) · [カラードロップ](games/pairs.md) · [ペグ・ソリテール](games/pegs.md) · [神経衰弱](games/memory.md) · [色をまねして](games/sequence.md) · [ノノグラム](games/nonogram.md) · [たし算クロス](games/kakuro.md) · [キラーナンプレ](games/killer.md) · [ワードサーチ](games/wordsearch.md) · [アナグラム](games/anagram.md) · [今日のことば](games/dayword.md) · [言葉あて](games/guessword.md) · [暗号パズル](games/cryptogram.md) · [迷路](games/maze.md) · [ライトを消そう](games/lights.md) · [箱押し](games/boxes.md) · [数字あわせ](games/merge.md) · [タングラム](games/tangram.md) · [駐車場](games/parking.md) · [色のびん](games/bottles.md)
 - **腕だめしゲーム（3）：** [ヘビ](games/snake.md) · [ピンボール](games/pinball.md) · [道わたり](games/crossing.md)
-- **おたのしみ（4）：** [ペットのおともだち](games/pet.md) · [農場](games/farm.md) · [人生の道](games/trail.md) · [たびの物語](games/journey.md)
+- **おたのしみ（5）：** [ペットのおともだち](games/pet.md) · [農場](games/farm.md) · [人生の道](games/trail.md) · [たびの物語](games/journey.md) · [水そう](games/aquarium.md)
 
 ## ゲームの遊び方
 

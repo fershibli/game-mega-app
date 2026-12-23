@@ -1,0 +1,363 @@
+"""The farm's buildings in isometric pixel art (issue #111): the house, the barn and the mill on 3 x 3
+tiles (21 squares a side) at levels 0 to 4, and the oven on one tile. Running this file draws them
+and writes app/src/main/java/.../games/farm/FarmBuildingPixels.kt; with --preview it also saves a
+PNG of every picture in /tmp. Needs numpy (and Pillow for the preview)."""
+import math
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from iso import *  # noqa: E402,F403
+
+O = '3B2A20'
+S = 21
+
+def thin_l(s, b, a0, a1, h0, h1, ch, depth=0.2):
+    s.add(box(a0, b, h0, a1, b + depth, h1, solid(ch), edge=False))
+
+def thin_r(s, a, b0, b1, h0, h1, ch, depth=0.2):
+    s.add(box(a, b0, h0, a + depth, b1, h1, solid(ch), edge=False))
+
+def window_l(s, b, a0, a1, h0, h1, glass='g', frame='t', shutters=None):
+    if shutters:
+        thin_l(s, b, a0 - 1, a0, h0, h1, shutters, 0.3)
+        thin_l(s, b, a1, a1 + 1, h0, h1, shutters, 0.3)
+    thin_l(s, b, a0, a1, h0, h1, frame)
+    thin_l(s, b + 0.2, a0 + 0.5, a1 - 0.5, h0 + 0.5, h1 - 0.5, glass)
+
+def window_r(s, a, b0, b1, h0, h1, glass='g', frame='t', shutters=None):
+    if shutters:
+        thin_r(s, a, b0 - 1, b0, h0, h1, shutters, 0.3)
+        thin_r(s, a, b1, b1 + 1, h0, h1, shutters, 0.3)
+    thin_r(s, a, b0, b1, h0, h1, frame)
+    thin_r(s, a + 0.2, b0 + 0.5, b1 - 0.5, h0 + 0.5, h1 - 0.5, glass)
+
+def chimney(s, a0, b0, a1, b1, h0, h1, light='b', dark='B'):
+    s.add(box(a0, b0, h0, a1, b1, h1, faces(light, light, dark), name='chimney'))
+    s.add(box(a0 - 0.3, b0 - 0.3, h1 - 1, a1 + 0.3, b1 + 0.3, h1, faces(light, light, dark), name='chimney-cap'))
+
+# ---------------------------------------------------------------- house
+HOUSE_PAL = dict(o=O, w='FFF3D6', W='E3CFA6', v='CDB68C', r='D0604A', R='A8402E', d='7A5230', D='4A2E18',
+                 g='A8D8F5', G='6FA8D6', s='4C7A4C', b='C0633F', B='8E3A2A', c='A3A3A3', C='7A7A7A',
+                 t='FFFFFF', T='D8D8D8', n='6F93BD', N='4F6E94', y='F2C14E')
+WALL = faces('w', 'w', 'W')
+ROOF = faces('r', 'r', 'R', slope_right='r', slope_left='R')
+SLATE = faces('n', 'n', 'N', slope_right='n', slope_left='N')
+WHITE = faces('t', 't', 'T')
+
+def house(level):
+    s = Scene(S, S, 80)
+    a0, b0, a1, b1 = 3, 2, 17, 18
+    roof = SLATE if level == 4 else ROOF
+    two = level >= 2
+    h = 12 if not two else 20
+    s.add(box(a0, b0, 0, a1, b1, h, WALL, name='walls'))
+    # the ground floor's base, a little darker
+    thin_l(s, b1, a0, a1, 0, 1, 'v'); thin_r(s, a1, b0, b1, 0, 1, 'v')
+    if two:
+        thin_l(s, b1, a0, a1, 10, 11, 'W'); thin_r(s, a1, b0, b1, 10, 11, 'W')
+    s.add(*gable_b(a0, b0, a1, b1, h, 7, roof, WALL, eave=1, ends=1))
+    sh = 's' if level in (1, 2) else None
+    glass = 'g' if level < 3 else 'G'
+    # the door under the gable, facing the lane
+    thin_l(s, b1, 8, 12, 0, 8, 'T' if level >= 3 else 'd')
+    thin_l(s, b1 + 0.2, 8.5, 11.5, 0, 7.5, 'd')
+    thin_l(s, b1 + 0.4, 10.5, 11, 3.5, 4, 'y')
+    if level in (1, 2):
+        s.add(*gable_b(7, b1, 13, b1 + 2.5, 8.5, 2.5, roof, WALL, eave=0.3, ends=0, th=0.7, name='awning'))
+    if level >= 3:
+        for x in (6, 13):
+            s.add(box(x, b1 + 1.5, 0, x + 1, b1 + 2.5, 10, WHITE, edge=False, name='column'))
+        s.add(box(5.5, b1, 10, 14.5, b1 + 3, 11, WHITE, name='beam'))
+        s.add(*gable_b(5.5, b1, 14.5, b1 + 3, 11, 3, roof, WHITE, eave=0.2, ends=0.2, th=0.7, name='pediment'))
+    tall = level == 4
+    floors = [(2, 8) if tall else (4, 8)] + ([(12, 18) if tall else (13, 17)] if two else [])
+    for (z0, z1) in floors:
+        for (x0, x1) in ((4, 6), (14, 16)):
+            window_l(s, b1, x0, x1, z0, z1, glass, shutters=sh)
+        for (y0, y1) in ((4, 7), (9, 12), (14, 17)):
+            window_r(s, a1, y0, y1, z0, z1, glass, shutters=sh)
+    if two:
+        window_l(s, b1, 8, 12, 13 if not tall else 12, 17 if not tall else 18, glass, shutters=sh if level == 2 else None)
+        window_l(s, b1, 9, 11, h + 1.5, h + 4, glass)
+    else:
+        window_l(s, b1, 9, 11, h + 1.5, h + 4.5, glass)
+    m = (a0 + a1) / 2
+    if level == 0:
+        chimney(s, 12, 5, 14, 7, h + 2, h + 9, 'c', 'C')
+    elif level <= 2:
+        chimney(s, 12, 5, 14, 7, h + 2, h + 9)
+    else:
+        chimney(s, m - 1, b0 + 1, m + 1, b0 + 3, h + 4, h + 10)
+        chimney(s, m - 1, b1 - 3, m + 1, b1 - 1, h + 4, h + 10)
+    if level == 4:
+        mb = (b0 + b1) / 2
+        s.add(box(m - 1.5, mb - 1.5, h + 5, m + 1.5, mb + 1.5, h + 10, WHITE, name='lantern'))
+        thin_r(s, m + 1.5, mb - 0.5, mb + 0.5, h + 6, h + 9, 'G')
+        thin_l(s, mb + 1.5, m - 0.5, m + 0.5, h + 6, h + 9, 'G')
+        s.add(pyramid(m - 2, mb - 2, m + 2, mb + 2, h + 10, (m, mb, m, mb, h + 13), SLATE, name='lantern-roof'))
+        s.add(box(m - 0.25, mb - 0.25, h + 13, m + 0.25, mb + 0.25, h + 16, solid('y'), edge=False))
+        s.add(box(m - 1.5, mb - 0.25, h + 14.5, m + 1.5, mb + 0.25, h + 15, solid('y'), edge=False))
+    return s
+
+# ---------------------------------------------------------------- barn
+BARN_PAL = dict(o=O, r='C24A36', R='8F3324', q='D85A43', Q='A13A29', x='9A5240', X='6E3528', p='C9CED3', P='979EA6',
+                c='B0AA9E', C='847E72', t='FFFFFF', T='D8D8D8', d='7A5230', D='4A2E18', k='E8C66A', K='C9A13F')
+
+def barn_door(s, b, a0, a1, h1, trim='t', fill='d', cross='T'):
+    """A big barn door on a left wall (the face at b): a white frame with a white cross on brown boards."""
+    thin_l(s, b, a0, a1, 0, h1, trim)
+    thin_l(s, b + 0.2, a0 + 1, a1 - 1, 0, h1 - 1, fill)
+    w = a1 - a0 - 2; hh = h1 - 1
+    n = int(max(w, hh) * 2)
+    for i in range(n + 1):
+        t = i / n
+        x = a0 + 1 + t * w
+        for z in (t * hh, (1 - t) * hh):
+            s.add(box(x - 0.45, b + 0.4, z - 0.45, x + 0.45, b + 0.6, z + 0.45, solid(cross), edge=False))
+
+def side_door(s, a, b0, b1, h1, trim='t', fill='d'):
+    thin_r(s, a, b0, b1, 0, h1, trim)
+    thin_r(s, a + 0.2, b0 + 1, b1 - 1, 0, h1 - 1, fill)
+
+def barn(level):
+    s = Scene(S, S, 80)
+    a0, b0, a1, b1 = 3, 1, 18, 18
+    new = level >= 2
+    wall = faces('q', 'q', 'Q') if new else faces('r', 'r', 'R')
+    metal = level >= 3
+    roof = faces('p', 'p', 'P', slope_right='p', slope_left='P') if metal else faces('x', 'x', 'X', slope_right='x', slope_left='X')
+    h = 10 if level == 0 else 13
+    s.add(box(a0, b0, 0, a1, b1, h, wall, name='walls'))
+    db = 0
+    if new:
+        # a stone base and white boards at the corners and along the eaves
+        s.add(box(a0 - 0.3, b0 - 0.3, 0, a1 + 0.3, b1 + 0.3, 2, faces('c', 'c', 'C'), name='base'))
+        s.add(box(a1 - 0.7, b1 - 0.7, 2, a1 + 0.3, b1 + 0.3, h, WHITE, edge=False))
+        s.add(box(a0, b1 - 0.7, 2, a0 + 1, b1 + 0.3, h, WHITE, edge=False))
+        s.add(box(a1 - 0.7, b0, 2, a1 + 0.3, b0 + 1, h, WHITE, edge=False))
+        db = 0.3
+    s.add(*gambrel_b(a0, b0, a1, b1, h, 6, 9.5, roof, wall, knee=0.22, eave=1, ends=1))
+    barn_door(s, b1 + db, 7, 14, 9)
+    if level >= 1:
+        # the hay window under the gable
+        thin_l(s, b1, 9, 12, h + 1, h + 5, 't')
+        thin_l(s, b1 + 0.2, 9.5, 11.5, h + 1.5, h + 4.5, 'D')
+        thin_l(s, b1 + 0.4, 9.5, 11.5, h + 1.5, h + 2.5, 'k')
+    if level >= 4:
+        barn_door(s, b1 + db, 3.5, 6.5, 7)
+        barn_door(s, b1 + db, 14.5, 17.5, 7)
+        side_door(s, a1 + db, 7, 12, 8)
+    else:
+        for (y0, y1) in ((4, 6), (13, 15)):
+            thin_r(s, a1 + db, y0, y1, 5, 8, 't')
+            thin_r(s, a1 + db + 0.2, y0 + 0.5, y1 - 0.5, 5.5, 7.5, 'D')
+    if metal:
+        m = (a0 + a1) / 2; mb = (b0 + b1) / 2
+        s.add(box(m - 1.5, mb - 1.5, h + 8, m + 1.5, mb + 1.5, h + 12, WHITE, name='vent'))
+        thin_r(s, m + 1.5, mb - 1, mb + 1, h + 9, h + 11, 'P')
+        thin_l(s, mb + 1.5, m - 1, m + 1, h + 9, h + 11, 'P')
+        s.add(pyramid(m - 2.2, mb - 2.2, m + 2.2, mb + 2.2, h + 12, (m, mb, m, mb, h + 15), faces('p', 'p', 'P', slope_right='p', slope_left='P'), name='vent-roof'))
+    return s
+
+# ---------------------------------------------------------------- mill
+MILL_PAL = dict(o=O, w='EAD9B5', W='C9B58A', V='A8936A', b='C0633F', B='8E3A2A', u='F4F4F0', U='CFCFC8', z='A9ABAD', Z='7E8184',
+                k='B5AFA6', K='8C877E', g='A8D8F5', G='5F8FBF', r='5B7FA6', R='466385', d='6E3A26', t='7A5230', T='5A3A20',
+                c='E8CF8A', C='C9A95E', m='C8CDD2', M='8E959C', s='D6D2C8', S='A9A398', y='F2C14E')
+
+def curved(chars):
+    """A paint for round things: a band of [chars] (light to dark) by how much the surface faces the light."""
+    def paint(p, n):
+        if n[2] > 0.95:
+            return chars[0]
+        return tone(chars, n)
+    return paint
+
+def mill(level, frame):
+    s = Scene(S, S, 90)
+    ca = cb = 10.5
+    # the tower: stone, then white, brick, and concrete with glass bands
+    tower = [('w', 'W', 'V'), ('w', 'W', 'V'), ('u', 'U', 'z'), ('b', 'b', 'B'), ('k', 'K', 'Z')][level]
+    cap = [('r', 'R'), ('r', 'R'), ('z', 'Z'), ('r', 'R'), ('m', 'M')][level]
+    top = 22 if level < 4 else 24
+    def tower_paint(p, n):
+        if level == 4 and int(p[2]) % 6 in (3, 4) and p[2] > 5:
+            return tone(('g', 'G', 'G'), n)
+        if level == 3 and (int(p[2]) % 3 == 0) and n[2] < 0.5:
+            return tone(('B', 'B', 'B'), n) if int(p[2] / 3) % 2 == 0 else tone(tower, n)
+        return tone(tower, n)
+    s.add(Cone(ca, cb, 6.0, 0, 4.6, top, tower_paint, name='tower'))
+    s.add(Cone(ca, cb, 5.4, top, 0.2, top + 6, lambda p, n: tone(cap + (cap[1],), n), name='cap'))
+    # the door and a window, facing the lane (toward +b, a little to the front)
+    door_n = np.array([0.35, 0.94, 0])
+    def opening(p, n, z0, z1, half):
+        return z0 <= p[2] <= z1 and abs(n[0] * door_n[1] - n[1] * door_n[0]) < half and n @ door_n > 0
+    base = s.shapes[0].paint
+    def tower_with_door(p, n):
+        if opening(p, n, 0, 6, 0.18):
+            return 'd'
+        if opening(p, n, 10, 13, 0.12) or opening(p, n, 16, 18.5, 0.1):
+            return 'G' if level < 4 else 'g'
+        return base(p, n)
+    s.shapes[0].paint = tower_with_door
+    # outbuildings
+    if level >= 1:
+        sa0, sb0, sa1, sb1 = 15, 8, 20, 14
+        walls = faces('w', 'w', 'W') if level == 1 else faces('u', 'u', 'U') if level == 2 else faces('s', 's', 'S')
+        roofp = faces('r', 'r', 'R', slope_right='r', slope_left='R') if level != 2 else faces('z', 'z', 'Z', slope_right='z', slope_left='Z')
+        s.add(box(sa0, sb0, 0, sa1, sb1, 6, walls, name='shed'))
+        s.add(*gable_b(sa0, sb0, sa1, sb1, 6, 3, roofp, walls, eave=0.6, ends=0.6, th=0.7, name='shed-roof'))
+        thin_l(s, sb1, 16.5, 18.5, 0, 4, 'd')
+        thin_r(s, sa1, 10, 12, 2, 4, 'G' if level < 4 else 'g')
+        if level == 2:
+            s.add(box(18, 9, 6, 19, 10, 11, faces('b', 'b', 'B'), name='flue'))
+    if level >= 3:
+        # silos: round, with a domed top
+        silos = [(17.0, 5.0)] if level == 3 else [(17.0, 5.0), (12.0, 2.8)]
+        for (sa, sb) in silos:
+            col = ('m', 'M', 'M') if level == 4 else ('s', 'S', 'S')
+            s.add(Cylinder(sa, sb, 2.4, 0, 14, curved(col), name='silo'))
+            s.add(Sphere(sa, sb, 14, 2.4, curved(('m', 'M', 'M')), hmin=14, name='silo-top'))
+    # the sails, in the plane facing the lane, turning a quarter of a circle over the frames
+    hb = cb + 5.6
+    hh = top - 1
+    ha = ca
+    cloth = ('c', 'C') if level < 2 else ('m', 'M')
+    spar = 't' if level < 2 else 'Z'
+    ang0 = math.radians(frame * 90 / 4 + 15)
+    L = 11.5
+    for k in range(4):
+        ang = ang0 + k * math.pi / 2
+        ux, uz = math.cos(ang), math.sin(ang)
+        vx, vz = -uz, ux
+        # the spar
+        pts = [(ha + ux * r + vx * w, hh + uz * r + vz * w) for (r, w) in ((0, -0.45), (L, -0.45), (L, 0.45), (0, 0.45))]
+        s.add(prism_b_poly(pts, hb, hb + 0.4, solid(spar)))
+        # the sail beside it
+        pts = [(ha + ux * r + vx * w, hh + uz * r + vz * w) for (r, w) in ((2.5, 0.6), (L, 0.6), (L, 3.4), (2.5, 3.4))]
+        s.add(prism_b_poly(pts, hb - 0.1, hb + 0.3, lambda p, n, ux=ux, uz=uz: cloth[0] if (int(((p[0] - ha) * ux + (p[2] - hh) * uz) * 0.75) % 2 == 0) else cloth[1]))
+    # the hub
+    s.add(box(ha - 0.8, hb, hh - 0.8, ha + 0.8, hb + 0.8, hh + 0.8, solid('T'), edge=False))
+    return s
+
+def prism_b_poly(pts, b0, b1, paint):
+    """A flat piece in the plane of constant b (from b0 to b1), with a convex outline of (a, h) points."""
+    return prism_b(pts, b0, b1, paint, edge=False)
+
+# ---------------------------------------------------------------- oven (one tile)
+OVEN_PAL = dict(o=O, l='E3A36B', c='C9773F', C='9E5A2C', k='2A1A12', b='B8AC98', B='8C8170', f='F7C948', F='E0602A', w='6B4220')
+
+def oven(fire=None):
+    """The clay oven on a stone base; [fire] is None (cold) or 0 / 1 (the two flames)."""
+    s = Scene(7, 7, 30)
+    s.add(box(1, 1, 0, 6, 6, 1.5, faces('b', 'b', 'B'), name='base'))
+    mouth = np.array([0.6, 0.8, 0.0]); mouth /= np.linalg.norm(mouth)
+    def dome(p, n):
+        side = n[0] * mouth[1] - n[1] * mouth[0]
+        if p[2] < 4.4 and n @ mouth > 0.55 and abs(side) < 0.42:
+            if fire is None:
+                return 'k'
+            z = p[2] - 1.5
+            if z < 0.8:
+                return 'w' if abs(side) > 0.2 else 'F'
+            if z < 1.6:
+                return 'F' if (abs(side) < 0.25) ^ (fire == 1 and side > 0) else 'f'
+            return 'f' if abs(side) < 0.15 + 0.1 * fire else 'k'
+        return tone(('l', 'c', 'C', 'C'), n)
+    s.add(Sphere(3.5, 3.5, 1.5, 3.2, dome, hmin=1.5, name='dome'))
+    return s
+
+# ---------------------------------------------------------------- output
+
+def pad_top(rows, height):
+    w = len(rows[0])
+    return ['.' * w] * (height - len(rows)) + rows
+
+def build():
+    out = {}
+    hs = [trim(house(l).render()) for l in range(5)]
+    bs = [trim(barn(l).render()) for l in range(5)]
+    ms = [[trim(mill(l, f).render()) for f in range(4)] for l in range(5)]
+    ov = [trim(oven(None).render()), trim(oven(0).render()), trim(oven(1).render())]
+    def mono(seq):
+        res, best = [], 0
+        for r in seq:
+            best = max(best, r if isinstance(r, int) else len(r)); res.append(best)
+        return res
+    hh = mono(hs); out['houses'] = [pad_top(r, h) for r, h in zip(hs, hh)]
+    bh = mono(bs); out['barns'] = [pad_top(r, h) for r, h in zip(bs, bh)]
+    lv = mono([max(len(f) for f in fr) for fr in ms])
+    out['mills'] = [[pad_top(f, h) for f in fr] for fr, h in zip(ms, lv)]
+    oh = max(len(r) for r in ov)
+    out['oven'] = [pad_top(r, oh) for r in ov]
+    return out
+
+def art(rows, pal, indent):
+    used = sorted({ch for r in rows for ch in r if ch not in '. '}, key=lambda c: (c != 'o', c))
+    p = ' '.join('%s=%s' % (c, pal[c]) for c in used)
+    pad = ' ' * indent
+    lines = [pad + 'pixelArt(', pad + '    "%s",' % p]
+    lines += [pad + '    "%s",' % r for r in rows]
+    lines.append(pad + ')')
+    return '\n'.join(lines)
+
+def write(d, path):
+    out = []
+    out.append('package io.github.fershibli.megagames.games.farm')
+    out.append('')
+    out.append('import io.github.fershibli.megagames.ui.art.PixelArt')
+    out.append('import io.github.fershibli.megagames.ui.art.pixelArt')
+    out.append('')
+    out.append('/*')
+    out.append(' * The buildings of the farm in isometric pixel art (issue #111): the house, the barn and the mill')
+    out.append(' * at each level of their upgrades, and the wood-fired oven. Each picture stands on its block of')
+    out.append(' * tiles ([FarmMap.HOUSE], [FarmMap.BARN], [FarmMap.MILL], [FarmMap.OVEN]): it is exactly as wide')
+    out.append(' * as the block\'s diamond, and its bottom middle is the diamond\'s front corner (see [FarmThing.isoFoot]).')
+    out.append(' *')
+    out.append(' * Generated by scripts/farm_iso/buildings.py, which draws them from boxes, roofs and round shapes')
+    out.append(' * seen from the farm\'s angle. Change the drawing there and run it again rather than editing here.')
+    out.append(' */')
+    out.append('object FarmBuildingPixels {')
+    def lst(name, doc, items, pal):
+        out.append('    /** %s */' % doc)
+        out.append('    val %s: List<PixelArt> = listOf(' % name)
+        for r in items:
+            out.append(art(r, pal, 8) + ',')
+        out.append('    )')
+        out.append('')
+    lst('houses', 'The house at levels 0 to 4: a cottage, then shutters and a little roof over the door, a second floor, a colonial front with columns, and a manor with a slate roof and a lantern.', d['houses'], HOUSE_PAL)
+    lst('barns', 'The barn at levels 0 to 4: the old one, taller with a hay window, new paint with white boards and a stone base, a metal roof with a vent, and more doors.', d['barns'], BARN_PAL)
+    out.append('    /** The mill at levels 0 to 4 (stone, with a shed, white with metal sails, brick with a silo, concrete with two silos), each in four turns of its sails. */')
+    out.append('    val mills: List<List<PixelArt>> = listOf(')
+    for frames in d['mills']:
+        out.append('        listOf(')
+        for r in frames:
+            out.append(art(r, MILL_PAL, 12) + ',')
+        out.append('        ),')
+    out.append('    )')
+    out.append('')
+    out.append('    /** The oven: cold, then baking with its fire in two flames that take turns. */')
+    out.append('    val oven: PixelArt =')
+    out.append(art(d['oven'][0], OVEN_PAL, 8))
+    out.append('')
+    out.append('    val ovenBaking: List<PixelArt> = listOf(')
+    for r in d['oven'][1:]:
+        out.append(art(r, OVEN_PAL, 8) + ',')
+    out.append('    )')
+    out.append('}')
+    open(path, 'w').write('\n'.join(out) + '\n')
+
+
+KOTLIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'app', 'src', 'main', 'java', 'io', 'github',
+                      'fershibli', 'megagames', 'games', 'farm', 'FarmBuildingPixels.kt')
+
+if __name__ == '__main__':
+    pictures = build()
+    write(pictures, os.path.normpath(KOTLIN))
+    if '--preview' in sys.argv:
+        sheet([(r, HOUSE_PAL) for r in pictures['houses']], '/tmp/farm_houses.png')
+        sheet([(r, BARN_PAL) for r in pictures['barns']], '/tmp/farm_barns.png')
+        sheet([(r, MILL_PAL) for fr in pictures['mills'] for r in fr], '/tmp/farm_mills.png', scale=3)
+        sheet([(r, OVEN_PAL) for r in pictures['oven']], '/tmp/farm_oven.png', scale=10)
