@@ -3,10 +3,11 @@
     <!-- Water rings -->
     <string name="game_waterrings">水中わなげ</string>
     <string name="howto_waterrings">2つのポンプを押して水を動かし、輪をすべて棒に入れましょう。棒の台にある点の数が、そこに入れた輪の点数です（1〜3点）。輪はゆっくり沈み、失うものもなく、急ぐ必要もありません。</string>
-    <string name="waterrings_status">棒に入った輪：%1$d/%2$d</string>
+    <string name="waterrings_status">輪：%1$d/%2$d</string>
     <string name="waterrings_presses">押した回数：%1$d</string>
     <string name="waterrings_points">点数：%1$d/%2$d</string>
-    <string name="waterrings_best">最高：%1$d点（%2$d回）</string>
+    <string name="waterrings_best">最高：%1$d点</string>
+    <string name="waterrings_best_game">これまでの最高：%1$d点（%2$d回）</string>
     <string name="waterrings_final">%2$d点中%1$d点、押した回数%3$d回</string>
     <string name="waterrings_new_best">これまでで最高の点数です！</string>
     <string name="waterrings_left">左のポンプ</string>

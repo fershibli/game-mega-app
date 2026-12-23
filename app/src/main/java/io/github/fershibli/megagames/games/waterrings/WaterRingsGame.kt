@@ -192,7 +192,7 @@ private fun WaterRingsScreen(state: MutableState<WaterRingsState>, host: GameHos
     val detail = listOfNotNull(
         stringResource(R.string.waterrings_final, s.points, s.maxPoints, s.pumps),
         if (newBest && hadBest) stringResource(R.string.waterrings_new_best) else null,
-        if (!newBest && hadBest) stringResource(R.string.waterrings_best, s.bestPoints, s.bestPumps) else null,
+        if (!newBest && hadBest) stringResource(R.string.waterrings_best_game, s.bestPoints, s.bestPumps) else null,
     ).joinToString("\n")
     LaunchedEffect(s.done) {
         if (!s.done || lesson || host.finished) return@LaunchedEffect
@@ -234,12 +234,13 @@ private fun WaterRingsScreen(state: MutableState<WaterRingsState>, host: GameHos
         }
     }
 
+    // Two short lines, so even the biggest text keeps it all: the points first, then the rings and presses.
     val status = buildString {
-        append(stringResource(R.string.waterrings_status, s.placed, s.rings))
-        append(" · ").append(stringResource(R.string.waterrings_points, s.points, s.maxPoints))
+        append(stringResource(R.string.waterrings_points, s.points, s.maxPoints))
+        if (hadBest) append(" · ").append(stringResource(R.string.waterrings_best, s.bestPoints))
         append('\n')
-        append(stringResource(R.string.waterrings_presses, s.pumps))
-        if (hadBest) append(" · ").append(stringResource(R.string.waterrings_best, s.bestPoints, s.bestPumps))
+        append(stringResource(R.string.waterrings_status, s.placed, s.rings))
+        append(" · ").append(stringResource(R.string.waterrings_presses, s.pumps))
     }
 
     GameLayout(

@@ -3,10 +3,11 @@
     <!-- Water rings -->
     <string name="game_waterrings">حلقات في الماء</string>
     <string name="howto_waterrings">اضغط على المضختين لدفع الماء وإنزال كل حلقة على عمود. تُظهر القاعدة تحت كل عمود قيمة الحلقة عليه: نقطة أو نقطتان أو ثلاث. تغوص الحلقات ببطء، ولا يضيع شيء ولا داعي للعجلة.</string>
-    <string name="waterrings_status">الحلقات على الأعمدة: %1$d/%2$d</string>
+    <string name="waterrings_status">الحلقات: %1$d/%2$d</string>
     <string name="waterrings_presses">الضغطات: %1$d</string>
-    <string name="waterrings_points">النقاط: %1$d من %2$d</string>
-    <string name="waterrings_best">الأفضل: %1$d (%2$d ضغطة)</string>
+    <string name="waterrings_points">النقاط: %1$d/%2$d</string>
+    <string name="waterrings_best">الأفضل: %1$d</string>
+    <string name="waterrings_best_game">الأفضل حتى الآن: %1$d نقطة بـ %2$d ضغطة</string>
     <string name="waterrings_final">%1$d من %2$d نقطة، بـ %3$d ضغطة</string>
     <string name="waterrings_new_best">أفضل نتيجة حتى الآن!</string>
     <string name="waterrings_left">المضخة اليسرى</string>

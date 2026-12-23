@@ -44,7 +44,7 @@ class WaterRingsUiTest {
         val store = SaveStore(app).apply { clear() }
         val host = GameHost(GameId.WATER_RINGS, Difficulty.EASY, null, store) {}
         rule.setContent { MegaGamesTheme(Settings()) { GameContent(GameId.WATER_RINGS, host) } }
-        rule.waitUntil(20_000) { shown("Rings on the pegs: 0/4") }
+        rule.waitUntil(20_000) { shown("Rings: 0/4") }
         rule.onNodeWithTag("waterrings-go").assertExists()
         assertTrue(shown("Presses: 0"))
         // Holding the left pump starts the water and counts one press.
@@ -71,7 +71,7 @@ class WaterRingsUiTest {
     fun theRightHalfOfTheTankWorksTheRightPump() {
         val host = GameHost(GameId.WATER_RINGS, Difficulty.MEDIUM, null, null) {}
         rule.setContent { MegaGamesTheme(Settings()) { GameContent(GameId.WATER_RINGS, host) } }
-        rule.waitUntil(20_000) { shown("Rings on the pegs: 0/6") }
+        rule.waitUntil(20_000) { shown("Rings: 0/6") }
         rule.onNodeWithTag("waterrings-go").performClick()
         rule.onNodeWithTag("waterrings-tank").performTouchInput {
             down(centerRight.copy(x = width * 0.8f))

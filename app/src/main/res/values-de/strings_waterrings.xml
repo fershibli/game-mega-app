@@ -3,10 +3,11 @@
     <!-- Water rings -->
     <string name="game_waterrings">Wasserringe</string>
     <string name="howto_waterrings">Drücke die beiden Pumpen, um das Wasser zu bewegen, und bring jeden Ring auf einen Stab. Der Sockel unter jedem Stab zeigt, wie viel ein Ring dort wert ist: ein, zwei oder drei Punkte. Die Ringe sinken langsam, nichts geht verloren und es gibt keine Eile.</string>
-    <string name="waterrings_status">Ringe auf den Stäben: %1$d/%2$d</string>
+    <string name="waterrings_status">Ringe: %1$d/%2$d</string>
     <string name="waterrings_presses">Pumpstöße: %1$d</string>
-    <string name="waterrings_points">Punkte: %1$d von %2$d</string>
-    <string name="waterrings_best">Bestwert: %1$d (%2$d Pumpstöße)</string>
+    <string name="waterrings_points">Punkte: %1$d/%2$d</string>
+    <string name="waterrings_best">Bestwert: %1$d</string>
+    <string name="waterrings_best_game">Bestwert bisher: %1$d Punkte mit %2$d Pumpstößen</string>
     <string name="waterrings_final">%1$d von %2$d Punkten, mit %3$d Pumpstößen</string>
     <string name="waterrings_new_best">Dein bester Punktestand bisher!</string>
     <string name="waterrings_left">Linke Pumpe</string>

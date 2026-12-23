@@ -3,10 +3,11 @@
     <!-- Water rings -->
     <string name="game_waterrings">Aros en el agua</string>
     <string name="howto_waterrings">Pulsa las dos bombas para empujar el agua y llevar cada aro hasta un palito. La base de cada palito muestra cuánto vale un aro allí: uno, dos o tres puntitos. Los aros se hunden despacio, nada se pierde y no hay prisa.</string>
-    <string name="waterrings_status">Aros en los palitos: %1$d/%2$d</string>
+    <string name="waterrings_status">Aros: %1$d/%2$d</string>
     <string name="waterrings_presses">Pulsaciones: %1$d</string>
-    <string name="waterrings_points">Puntos: %1$d de %2$d</string>
-    <string name="waterrings_best">Mejor: %1$d (%2$d pulsaciones)</string>
+    <string name="waterrings_points">Puntos: %1$d/%2$d</string>
+    <string name="waterrings_best">Mejor: %1$d</string>
+    <string name="waterrings_best_game">Mejor hasta ahora: %1$d puntos con %2$d pulsaciones</string>
     <string name="waterrings_final">%1$d de %2$d puntos, con %3$d pulsaciones</string>
     <string name="waterrings_new_best">¡Tu mejor puntuación hasta ahora!</string>
     <string name="waterrings_left">Bomba izquierda</string>

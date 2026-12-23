@@ -3,10 +3,11 @@
     <!-- Water rings -->
     <string name="game_waterrings">Anelli nell’acqua</string>
     <string name="howto_waterrings">Premi le due pompe per spingere l’acqua e far scendere ogni anello su un’asta. La base di ogni asta mostra quanto vale un anello lì: uno, due o tre pallini. Gli anelli affondano piano, non si perde niente e non c’è fretta.</string>
-    <string name="waterrings_status">Anelli sulle aste: %1$d/%2$d</string>
+    <string name="waterrings_status">Anelli: %1$d/%2$d</string>
     <string name="waterrings_presses">Pressioni: %1$d</string>
-    <string name="waterrings_points">Punti: %1$d su %2$d</string>
-    <string name="waterrings_best">Record: %1$d (%2$d pressioni)</string>
+    <string name="waterrings_points">Punti: %1$d/%2$d</string>
+    <string name="waterrings_best">Record: %1$d</string>
+    <string name="waterrings_best_game">Record finora: %1$d punti con %2$d pressioni</string>
     <string name="waterrings_final">%1$d punti su %2$d, con %3$d pressioni</string>
     <string name="waterrings_new_best">Il tuo miglior punteggio finora!</string>
     <string name="waterrings_left">Pompa sinistra</string>

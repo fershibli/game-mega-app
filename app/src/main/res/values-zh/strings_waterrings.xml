@@ -3,10 +3,11 @@
     <!-- Water rings -->
     <string name="game_waterrings">水中套圈</string>
     <string name="howto_waterrings">按两个水泵推动水流，把每个圈都套到小棒上。每根小棒底座上的圆点数就是套在那里的一个圈的分数：一、二或三分。圈会慢慢下沉，不会丢失任何东西，也不用着急。</string>
-    <string name="waterrings_status">套上的圈：%1$d/%2$d</string>
+    <string name="waterrings_status">圈：%1$d/%2$d</string>
     <string name="waterrings_presses">按压次数：%1$d</string>
     <string name="waterrings_points">得分：%1$d/%2$d</string>
-    <string name="waterrings_best">最高：%1$d分（%2$d次）</string>
+    <string name="waterrings_best">最高：%1$d分</string>
+    <string name="waterrings_best_game">目前最高：%1$d分（按了%2$d次）</string>
     <string name="waterrings_final">%2$d分中得了%1$d分，按了%3$d次</string>
     <string name="waterrings_new_best">这是你目前的最高分！</string>
     <string name="waterrings_left">左水泵</string>

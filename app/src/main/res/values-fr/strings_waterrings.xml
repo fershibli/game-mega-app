@@ -3,10 +3,11 @@
     <!-- Water rings -->
     <string name="game_waterrings">Anneaux dans l’eau</string>
     <string name="howto_waterrings">Appuyez sur les deux pompes pour pousser l’eau et faire descendre chaque anneau sur une tige. Le socle de chaque tige montre ce que vaut un anneau posé dessus : un, deux ou trois points. Les anneaux coulent lentement, rien ne se perd et rien ne presse.</string>
-    <string name="waterrings_status">Anneaux sur les tiges : %1$d/%2$d</string>
+    <string name="waterrings_status">Anneaux : %1$d/%2$d</string>
     <string name="waterrings_presses">Pressions : %1$d</string>
-    <string name="waterrings_points">Points : %1$d sur %2$d</string>
-    <string name="waterrings_best">Meilleur : %1$d (%2$d pressions)</string>
+    <string name="waterrings_points">Points : %1$d/%2$d</string>
+    <string name="waterrings_best">Meilleur : %1$d</string>
+    <string name="waterrings_best_game">Meilleur score : %1$d points en %2$d pressions</string>
     <string name="waterrings_final">%1$d points sur %2$d, en %3$d pressions</string>
     <string name="waterrings_new_best">Votre meilleur score !</string>
     <string name="waterrings_left">Pompe gauche</string>

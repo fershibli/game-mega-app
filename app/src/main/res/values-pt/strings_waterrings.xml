@@ -3,10 +3,11 @@
     <!-- Water rings -->
     <string name="game_waterrings">Argolas na água</string>
     <string name="howto_waterrings">Aperte as duas bombas para empurrar a água e levar cada argola até um pino. A base de cada pino mostra quanto vale uma argola ali: uma, duas ou três bolinhas. As argolas afundam devagar, nada se perde e não tem pressa.</string>
-    <string name="waterrings_status">Argolas nos pinos: %1$d/%2$d</string>
+    <string name="waterrings_status">Argolas: %1$d/%2$d</string>
     <string name="waterrings_presses">Bombeadas: %1$d</string>
-    <string name="waterrings_points">Pontos: %1$d de %2$d</string>
-    <string name="waterrings_best">Melhor: %1$d (%2$d bombeadas)</string>
+    <string name="waterrings_points">Pontos: %1$d/%2$d</string>
+    <string name="waterrings_best">Melhor: %1$d</string>
+    <string name="waterrings_best_game">Melhor até agora: %1$d pontos com %2$d bombeadas</string>
     <string name="waterrings_final">%1$d de %2$d pontos, com %3$d bombeadas</string>
     <string name="waterrings_new_best">Sua melhor pontuação até agora!</string>
     <string name="waterrings_left">Bomba esquerda</string>
