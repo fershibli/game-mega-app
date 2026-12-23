@@ -77,6 +77,7 @@ import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.ProvideGameLanguage
 import io.github.fershibli.megagames.ui.theme.currentHaptics
 import io.github.fershibli.megagames.ui.theme.currentMotion
+import io.github.fershibli.megagames.ui.theme.spec
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
