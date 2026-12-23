@@ -209,4 +209,8 @@
     <string name="farm_shop_title">Comprar e construir</string>
     <string name="farm_back_to_farm">Voltar à fazenda</string>
     <string name="farm_orders_ready">Prontos para entregar: %1$d</string>
+    <!-- When an order is delivered: the stamp on its card (word only, no number) and the line about the order that takes its place. -->
+    <string name="farm_order_done_stamp">Entregue</string>
+    <string name="farm_order_sold_stamp">Vendido</string>
+    <string name="farm_new_order">Chegou um pedido novo.</string>
 </resources>

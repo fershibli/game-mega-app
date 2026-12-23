@@ -10,6 +10,18 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.shape.CircleShape
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.runtime.key
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.testTag as semanticsTestTag
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.withInfiniteAnimationFrameMillis
 import androidx.compose.foundation.BorderStroke
@@ -1762,9 +1774,22 @@ private fun OrdersTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, cha
     val skips = FarmRules.skipsLeft(w, now)
     val lessMinute = stringResource(R.string.farm_less_minute)
     val minutesLeft = stringResource(R.string.farm_minutes_left)
+    val newOrder = stringResource(R.string.farm_new_order)
     // The number keeps its unit on the same line, even at the largest text.
     fun left(ms: Long): String =
         ((ms + 59_999L) / 60_000L).toInt().let { if (it <= 1) lessMinute else minutesLeft.format(it) }.replace(' ', '\u00A0')
+    // The cards on screen: a delivered order leaves as its own card and the next one comes in as a
+    // new card, instead of the same card changing what it says (only the screen keeps this).
+    var deck by remember { mutableStateOf(OrderDeck.of(w.orders.size)) }
+    val shown = if (deck.fits(w.orders)) deck else OrderDeck.of(w.orders.size)
+    // Applies [rule] to the latest farm and, when it changed the board, moves the cards with [move].
+    fun act(rule: (FarmWorld) -> FarmWorld, move: OrderDeck.(FarmWorld) -> OrderDeck): Boolean {
+        var before: FarmWorld? = null
+        change { old -> rule(old).also { if (it != old) before = old } }
+        val old = before ?: return false
+        deck = (if (deck.fits(old.orders)) deck else OrderDeck.of(old.orders.size)).move(old)
+        return true
+    }
     Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         // Special orders first: they are few, stay until delivered and are not part of the usual three.
         w.specials.forEachIndexed { i, order -> SpecialOrderCard(i, order, w, now, time, p, change, say) }
@@ -1775,52 +1800,183 @@ private fun OrdersTab(w: FarmWorld, now: Long, time: () -> Long, p: Palette, cha
                 style = MaterialTheme.typography.bodyLarge, color = p.text,
             )
         }
-        w.orders.forEachIndexed { i, order ->
-            val ok = FarmRules.canDeliver(w, order, now)
-            val kind = order.kind
-            val delivered = if (kind != null) stringResource(R.string.farm_animals_delivered, order.coins) else stringResource(R.string.farm_delivered, order.coins)
-            Card(Modifier.testTag("farm-order-$i")) {
-                order.items.forEach { (key, need) ->
-                    val item = Item.fromKey(key) ?: return@forEach
-                    val have = w.count(item)
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        ItemIcon(item, p)
-                        Spacer(Modifier.width(10.dp))
-                        Text(
-                            stringResource(R.string.farm_have_need, stringResource(item.label), minOf(have, need), need),
-                            style = MaterialTheme.typography.titleMedium, color = if (have >= need) p.success else p.text,
+        var live = 0
+        shown.cards.forEach { card ->
+            val i = if (card.departure == null) live++ else -1
+            key(card.key) {
+                MovingOrderCard(card, p, onGone = { deck = deck.removed(card.key) }) {
+                    val order = card.order ?: w.orders.getOrNull(i)
+                    if (order != null) {
+                        val note = if (order.kind != null) stringResource(R.string.farm_animals_delivered, order.coins) else stringResource(R.string.farm_delivered, order.coins)
+                        OrderCardBody(
+                            i, order, card.before ?: w, now, p, skips,
+                            deliver = { if (act({ FarmRules.deliver(it, i, time()) }) { this.delivered(i, it) }) say("$note $newOrder") },
+                            skip = { if (act({ FarmRules.skip(it, i, time()) }) { this.skipped(i, it) }) say(newOrder) },
                         )
                     }
                 }
-                if (kind != null) {
-                    // Animals with a given affection: how many the farm has like that, the hearts asked, and that they leave.
-                    val have = FarmRules.fondAnimals(w, kind, order.hearts, now)
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        val art = FarmSprites.animals.getValue(kind)[0].adaptedTo(p)
-                        Canvas(Modifier.size(48.dp)) { drawFitted(art) }
-                        Spacer(Modifier.width(10.dp))
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(
-                                stringResource(R.string.farm_have_need, stringResource(kind.label), minOf(have, order.count), order.count),
-                                style = MaterialTheme.typography.titleMedium, color = if (have >= order.count) p.success else p.text,
-                            )
-                            HeartRow(order.hearts, p, Modifier.testTag("farm-order-hearts-$i"))
-                        }
+            }
+        }
+    }
+}
+
+/** How long a delivered card shows its stamp before it leaves (scaled by the pace). */
+private const val STAMP_MS = 900L
+
+/** How long the stamp takes to land, and a card to leave or come in (scaled by the motion). */
+private const val STAMP_IN_MS = 250
+private const val CARD_MOVE_MS = 500
+
+/**
+ * An order card that comes in and leaves on its own: a delivered order first shows a stamp
+ * ("Delivered" or "Sold", with a tick) over the card, then the card slides away, fades and closes
+ * its gap; the new order opens its place and fades in. "Another order" skips the stamp. With
+ * movement off nothing moves: the stamp still shows for a moment and the cards just swap.
+ * [onGone] is called once a card that left is out of sight.
+ */
+@Composable
+private fun MovingOrderCard(card: DeckCard, p: Palette, onGone: () -> Unit, content: @Composable () -> Unit) {
+    val motion = currentMotion
+    val pace = currentPace
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    // 1: in place; 0: away (no height, no colour).
+    val there = remember { Animatable(if (card.arrival == Arrival.OPENED) 1f else 0f) }
+    var stamped by remember { mutableStateOf(false) }
+    val gone by rememberUpdatedState(onGone)
+    LaunchedEffect(card.departure) {
+        when (card.departure) {
+            Departure.DELIVERED -> {
+                stamped = true
+                pace.wait(STAMP_MS)
+                there.animateTo(0f, motion.spec(CARD_MOVE_MS))
+                gone()
+            }
+            Departure.SKIPPED -> {
+                there.animateTo(0f, motion.spec(CARD_MOVE_MS))
+                gone()
+            }
+            null -> if (there.value < 1f) {
+                // After a delivery the new order waits for the stamp, so the two do not mix.
+                if (card.arrival == Arrival.AFTER_DELIVERY) pace.wait(STAMP_MS)
+                there.animateTo(1f, motion.spec(CARD_MOVE_MS))
+            }
+        }
+    }
+    val stamp by animateFloatAsState(if (stamped) 1f else 0f, motion.spec(STAMP_IN_MS), label = "order-stamp")
+    val doneText = stringResource(if (card.order?.kind != null) R.string.farm_order_sold_stamp else R.string.farm_order_done_stamp)
+    val leaving = card.departure != null
+    Box(
+        Modifier.fillMaxWidth()
+            // The first half opens (or closes) the card's place, the second half slides and fades it.
+            .clipToBounds()
+            .layout { measurable, constraints ->
+                val placeable = measurable.measure(constraints)
+                val height = (placeable.height * (there.value * 2f).coerceAtMost(1f)).roundToInt()
+                layout(placeable.width, height) { placeable.placeRelative(0, 0) }
+            }
+            .graphicsLayer {
+                val shown = ((there.value - 0.5f) * 2f).coerceIn(0f, 1f)
+                alpha = shown
+                translationX = (1f - shown) * size.width * CARD_SLIDE * (if (rtl) -1f else 1f)
+            }
+            // A card on its way out is not an order any more: screen readers hear only the stamp.
+            .then(
+                if (leaving) {
+                    Modifier.clearAndSetSemantics {
+                        if (card.departure == Departure.DELIVERED) contentDescription = doneText
+                        semanticsTestTag = if (card.departure == Departure.DELIVERED) "farm-order-done" else "farm-order-leaving"
                     }
-                    Text(stringResource(R.string.farm_special_note), style = MaterialTheme.typography.bodyLarge, color = p.text)
+                } else Modifier,
+            ),
+    ) {
+        content()
+        if (stamp > 0f) OrderStamp(doneText, p, Modifier.matchParentSize().graphicsLayer { alpha = stamp; val grow = 1f + (1f - stamp) * STAMP_GROW; scaleX = grow; scaleY = grow })
+    }
+}
+
+/** How far a card slides as it leaves or comes in, as a share of its width. */
+private const val CARD_SLIDE = 0.35f
+
+/** How much bigger the stamp starts before it lands. */
+private const val STAMP_GROW = 0.3f
+
+/** The stamp over a delivered order: a veil over the card, a tick in a circle and the word, so colour is not the only sign. */
+@Composable
+private fun OrderStamp(text: String, p: Palette, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(16.dp)
+    Box(
+        modifier.clip(shape).background(p.surfaceAlt.copy(alpha = STAMP_VEIL)).border(BorderStroke(if (p.strongOutlines) 4.dp else 3.dp, p.success), shape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(12.dp)) {
+            Canvas(Modifier.size(48.dp)) {
+                drawCircle(p.success)
+                if (p.strongOutlines) drawCircle(p.outline, style = Stroke(width = 3.dp.toPx()))
+                val tick = Path().apply {
+                    moveTo(size.width * 0.27f, size.height * 0.52f)
+                    lineTo(size.width * 0.44f, size.height * 0.69f)
+                    lineTo(size.width * 0.74f, size.height * 0.35f)
                 }
-                PricedText(stringResource(R.string.farm_order_reward_shown, price("+${order.coins}")), stringResource(R.string.farm_order_reward, order.coins), MaterialTheme.typography.titleMedium, p.text)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    BigButton(
-                        stringResource(if (kind != null) R.string.farm_special_sell else R.string.farm_deliver),
-                        { change { FarmRules.deliver(it, i, time()) }; say(delivered) }, Modifier.weight(1f).testTag("farm-deliver-$i"), enabled = ok, compact = true,
+                drawPath(tick, p.surface, style = Stroke(width = size.minDimension * 0.11f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+            }
+            Text(text, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold), color = p.success)
+        }
+    }
+}
+
+/** How much the stamp's veil hides the card below it. */
+private const val STAMP_VEIL = 0.85f
+
+/**
+ * What an order card shows: what the order asks for, what the farm has, the reward and its two
+ * buttons. A card on its way out ([index] -1) keeps showing the order as it was, with its buttons
+ * off and no test tags, so it never takes the place of the live card in [index].
+ */
+@Composable
+private fun OrderCardBody(index: Int, order: Order, w: FarmWorld, now: Long, p: Palette, skips: Int, deliver: () -> Unit, skip: () -> Unit) {
+    val live = index >= 0
+    val ok = live && FarmRules.canDeliver(w, order, now)
+    val kind = order.kind
+    Card(if (live) Modifier.testTag("farm-order-$index") else Modifier) {
+        order.items.forEach { (key, need) ->
+            val item = Item.fromKey(key) ?: return@forEach
+            val have = w.count(item)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                ItemIcon(item, p)
+                Spacer(Modifier.width(10.dp))
+                Text(
+                    stringResource(R.string.farm_have_need, stringResource(item.label), minOf(have, need), need),
+                    style = MaterialTheme.typography.titleMedium, color = if (have >= need) p.success else p.text,
+                )
+            }
+        }
+        if (kind != null) {
+            // Animals with a given affection: how many the farm has like that, the hearts asked, and that they leave.
+            val have = FarmRules.fondAnimals(w, kind, order.hearts, now)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                val art = FarmSprites.animals.getValue(kind)[0].adaptedTo(p)
+                Canvas(Modifier.size(48.dp)) { drawFitted(art) }
+                Spacer(Modifier.width(10.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        stringResource(R.string.farm_have_need, stringResource(kind.label), minOf(have, order.count), order.count),
+                        style = MaterialTheme.typography.titleMedium, color = if (have >= order.count) p.success else p.text,
                     )
-                    BigButton(
-                        stringResource(R.string.farm_skip_charges, skips, FarmRules.SKIPS), { change { FarmRules.skip(it, i, time()) } },
-                        Modifier.weight(1f).testTag("farm-skip-$i"), style = ButtonStyle.SECONDARY, enabled = skips > 0, compact = true,
-                    )
+                    HeartRow(order.hearts, p, if (live) Modifier.testTag("farm-order-hearts-$index") else Modifier)
                 }
             }
+            Text(stringResource(R.string.farm_special_note), style = MaterialTheme.typography.bodyLarge, color = p.text)
+        }
+        PricedText(stringResource(R.string.farm_order_reward_shown, price("+${order.coins}")), stringResource(R.string.farm_order_reward, order.coins), MaterialTheme.typography.titleMedium, p.text)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            BigButton(
+                stringResource(if (kind != null) R.string.farm_special_sell else R.string.farm_deliver),
+                deliver, Modifier.weight(1f).then(if (live) Modifier.testTag("farm-deliver-$index") else Modifier), enabled = ok, compact = true,
+            )
+            BigButton(
+                stringResource(R.string.farm_skip_charges, skips, FarmRules.SKIPS), skip,
+                Modifier.weight(1f).then(if (live) Modifier.testTag("farm-skip-$index") else Modifier), style = ButtonStyle.SECONDARY, enabled = live && skips > 0, compact = true,
+            )
         }
     }
 }

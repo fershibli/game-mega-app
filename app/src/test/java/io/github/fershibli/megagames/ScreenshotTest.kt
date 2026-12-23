@@ -657,6 +657,37 @@ class ScreenshotTest {
         seedHarderOrders()
         gameShot("game_farm_harder_orders_dark_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), tab = "orders")
     }
+    /**
+     * A delivered order (issue: the next order used to appear in the same card at once): its card
+     * shows the "Delivered" stamp for a moment, then slides away while the new order opens its
+     * place at the end. [at] is how long after the tap the picture is taken.
+     */
+    private fun orderDoneShot(name: String, settings: Settings, at: Long) {
+        seedOrderToDeliver()
+        gameShot(name, GameId.FARM, settings = settings, tab = "orders")
+        rule.onNodeWithTag("farm-deliver-1").performScrollTo()
+        rule.waitForIdle()
+        rule.mainClock.autoAdvance = false
+        rule.onNodeWithTag("farm-deliver-1").performClick()
+        rule.mainClock.advanceTimeBy(at)
+        save(name)
+    }
+    @Test fun farmOrderDone() = orderDoneShot("game_farm_order_done", Settings(), ORDER_STAMP_AT)
+    @Test fun farmOrderDonePt() = orderDoneShot("game_farm_order_done_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), ORDER_STAMP_AT)
+    @Test fun farmOrderDoneDarkPt() = orderDoneShot("game_farm_order_done_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), ORDER_STAMP_AT)
+    @Test fun farmOrderDoneHighContrast() = orderDoneShot("game_farm_order_done_high_contrast", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST), ORDER_STAMP_AT)
+    @Test fun farmOrderDoneColorblindPt() = orderDoneShot("game_farm_order_done_colorblind_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, colorMode = io.github.fershibli.megagames.core.ColorMode.COLORBLIND), ORDER_STAMP_AT)
+    /** Half way: the delivered card slides away and fades while the new order opens its place at the end. */
+    @Test fun farmOrderSwapPt() = orderDoneShot("game_farm_order_swap_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), ORDER_SWAP_AT)
+    /** The order in the middle can go: the barn has its cheese, eggs and tomatoes. */
+    private fun seedOrderToDeliver() {
+        seedHarderOrders()
+        val store = WorldStore(RuntimeEnvironment.getApplication())
+        store.flush()
+        val world = store.load(io.github.fershibli.megagames.games.farm.FARM_WORLD_KEY, io.github.fershibli.megagames.games.farm.FarmWorld.serializer())!!
+        store.save(io.github.fershibli.megagames.games.farm.FARM_WORLD_KEY, io.github.fershibli.megagames.games.farm.FarmWorld.serializer(), world.copy(barn = mapOf("cheese" to 2, "egg" to 6, "tomato" to 7, "milk" to 1)))
+        store.flush()
+    }
     private fun seedHarderOrders() {
         val now = System.currentTimeMillis()
         val m = 60_000L
@@ -1812,3 +1843,7 @@ class ScreenshotTest {
     @Test fun waterRingsStartPt() = startShot("start_waterrings_pt", GameId.WATER_RINGS, GameChoices(variant = GameId.WATER_RINGS.variant("tilt_partial")), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun tutorialWaterRingsPt() = lessonShot("tutorial_waterrings_pt", GameId.WATER_RINGS, io.github.fershibli.megagames.games.waterrings.waterRingsTutorial, tryStep = 2)
 }
+
+/** When the pictures of a delivered order are taken: the stamp has landed, and half way out. */
+private const val ORDER_STAMP_AT = 500L
+private const val ORDER_SWAP_AT = 1_050L
