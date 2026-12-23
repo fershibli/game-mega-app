@@ -15,6 +15,7 @@ import io.github.fershibli.megagames.games.farm.FarmProgress
 import io.github.fershibli.megagames.games.farm.FarmOrderBands
 import io.github.fershibli.megagames.games.farm.SpecialOrder
 import io.github.fershibli.megagames.games.farm.FarmUpgrades
+import io.github.fershibli.megagames.games.farm.UpgradeTrack
 import io.github.fershibli.megagames.games.farm.FarmRules
 import io.github.fershibli.megagames.games.farm.Pen
 import io.github.fershibli.megagames.games.farm.FarmWorld
@@ -858,8 +859,9 @@ class FarmTest {
         // pictures over ripe crops, bubbles, trees, bushes, the mill and the lake are checked square by square in FarmLookTest.
         assertTrue(FarmMap.isFree(FarmMap.TRUCK.area, FarmMap.things - FarmMap.TRUCK))
         assertTrue(FarmMap.isFree(FarmMap.MAILBOX.area, FarmMap.things - FarmMap.MAILBOX))
-        // The row along the lane (issue #111): the house and the barn on 3 × 3 blocks behind a row of yard, the orders' yard
-        // between them, from the back of the house to the lane, and a free column between the yard and the barn.
+        // The row along the lane (issue #111): the house and the barn behind a row of yard, the orders' yard between them,
+        // from the back of the house to the lane, and a free column between the yard and the barn (at every level: the
+        // house grows to the left and the barn backward).
         assertEquals(FarmMap.TRUCK.area.col, FarmMap.HOUSE.area.col + FarmMap.HOUSE.area.cols)
         assertEquals(FarmMap.TRUCK.area.col + FarmMap.TRUCK.area.cols + 1, FarmMap.BARN.area.col)
         assertEquals(FarmMap.TRUCK.area.row, FarmMap.HOUSE.area.row)
@@ -1000,6 +1002,26 @@ class FarmTest {
                 if (a is Achievement.ForCrop && !a.crop.needsMill) assertEquals("${a.key} at $stars stars", a.crop in FarmRules.unlocked(w), FarmRules.isUnlocked(w, a))
                 if (a is Achievement.ForAnimal) assertEquals("${a.key} at $stars stars", a.animal.stars <= stars, FarmRules.isUnlocked(w, a))
             }
+        }
+    }
+
+    @Test
+    fun eachStepOfTheMillOpensABiggerRecipeAsAnAward() {
+        // Issue #111 (backlog item 26): an award after each step that grinds one more at once, from 2 to 5 ingredients.
+        val awards = FarmRules.millAwards()
+        assertEquals(FarmUpgradeValues.MILL_MAX_AT_ONCE - FarmUpgradeValues.MILL_AT_ONCE, FarmRules.millSteps)
+        assertEquals((2..5).toList(), awards.map { it.ingredients })
+        assertEquals((1..FarmRules.millSteps).toList(), awards.map { it.step })
+        assertEquals(UpgradeTrack.MILL.steps.size, awards.size)
+        // Their tags never clash with the awards the stars open.
+        assertTrue(awards.map { it.key }.intersect(FarmRules.achievements().map { it.key }.toSet()).isEmpty())
+        assertEquals(awards.size, awards.map { it.key }.toSet().size)
+        // Without the mill none is open, whatever the steps; with it, exactly the steps bought, as the mill mixes.
+        assertTrue(awards.none { FarmRules.isUnlocked(FarmWorld(stars = Building.NET.stars, upgrades = FarmUpgrades(mill = 4)), it) })
+        for (steps in 0..FarmRules.millSteps) {
+            val w = FarmWorld(mill = Mill(), upgrades = FarmUpgrades(mill = steps))
+            assertEquals("$steps", awards.filter { it.step <= steps }, awards.filter { FarmRules.isUnlocked(w, it) })
+            for (a in awards) assertEquals("$steps ${a.key}", a.ingredients <= FarmRules.recipeIngredients(w), FarmRules.isUnlocked(w, a))
         }
     }
 

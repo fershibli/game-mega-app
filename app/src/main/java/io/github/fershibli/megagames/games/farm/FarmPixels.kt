@@ -141,10 +141,18 @@ object FarmMap {
      */
 
     /**
-     * The house: 3 × 3 tiles behind the lane, at its left end, with a row of yard between it and
-     * the lane. It is a button: it leads to the awards.
+     * The blocks the house stands on at levels 0 to 4 (issue #111: "ligeiramente maior"): 3 × 3
+     * tiles behind the lane, at its left end, with a row of yard between it and the lane; from the
+     * first upgrade a tile wider, to the left. The front stays on the yard and the right side by the
+     * orders' yard; it never grows backward, where its roof would reach the lake.
      */
-    val HOUSE = FarmThing("house", FarmArea(0, -3, 3, 3))
+    val houseAreas: List<FarmArea> = listOf(FarmArea(0, -3, 3, 3)) + List(4) { FarmArea(-1, -3, 4, 3) }
+
+    /**
+     * The house, on the block of its biggest level (no other thing may take those tiles). It is a
+     * button: it leads to the awards. [house] gives the block it stands on at each level.
+     */
+    val HOUSE = FarmThing("house", houseAreas.last())
 
     /**
      * The orders' gravel yard between the house and the barn, 2 × 4 tiles: every slot of the
@@ -156,10 +164,24 @@ object FarmMap {
     val MAILBOX = FarmThing("mailbox", FarmArea(2, 0))
 
     /**
-     * The barn: 3 × 3 tiles behind the lane, past the orders' yard, so it never hides a vehicle.
-     * It leads to the barn.
+     * The blocks the barn stands on at levels 0 to 4 (issue #111: "esticar para trás, mais do que
+     * pros lados"): 3 × 3 tiles behind the lane, past the orders' yard, so it never hides a vehicle;
+     * from the first upgrade a tile longer, backward. It can't grow more: its back corner would
+     * leave the screen on the right.
      */
-    val BARN = FarmThing("barn", FarmArea(6, -3, 3, 3))
+    val barnAreas: List<FarmArea> = listOf(FarmArea(6, -3, 3, 3)) + List(4) { FarmArea(6, -4, 3, 4) }
+
+    /**
+     * The barn, on the block of its biggest level (no other thing may take those tiles). It leads
+     * to the barn. [barn] gives the block it stands on at each level.
+     */
+    val BARN = FarmThing("barn", barnAreas.last())
+
+    /** The house as it stands at level [tier]: on that level's block (see [houseAreas]). */
+    fun house(tier: Int): FarmThing = FarmThing(HOUSE.name, houseAreas[FarmLook.clamp(tier)])
+
+    /** The barn as it stands at level [tier]: on that level's block (see [barnAreas]). */
+    fun barn(tier: Int): FarmThing = FarmThing(BARN.name, barnAreas[FarmLook.clamp(tier)])
 
     /**
      * The mill: 3 × 3 tiles of meadow at the back left, to the left of the oven, clear of the
@@ -200,16 +222,15 @@ object FarmMap {
 
     /**
      * The lake's picture at level [tier] on the screen: where a tap counts as a tap on the lake.
-     * Every level keeps the left and top of the first oval (centered on [lakeCenter]) and grows
-     * to the right and down, where the meadow has room.
+     * Every level is centered on [lakeCenter], the middle of the first oval, and grows all around
+     * it (issue #111), inside the lake's block.
      */
     fun lakeBounds(grid: IsoGrid, tier: Int = 0): Rect {
         val px = farmPixel(grid)
-        val first = FarmSprites.pond
         val art = FarmBuildingArt.lakes[FarmLook.clamp(tier)].pond
         val c = lakeCenter(grid)
-        val left = floor(c.x - first.width * px / 2)
-        val top = floor(c.y - first.height * px / 2)
+        val left = floor(c.x - art.width * px / 2)
+        val top = floor(c.y - art.height * px / 2)
         return Rect(left, top, left + art.width * px, top + art.height * px)
     }
 
@@ -219,8 +240,9 @@ object FarmMap {
     /** The oven's picture on the screen: where a tap counts as a tap on it (it opens the mill's card). */
     fun ovenBounds(grid: IsoGrid): Rect = pictureBounds(FarmBuildingArt.oven, ovenFoot(grid), farmPixel(grid))
 
-    fun houseFoot(grid: IsoGrid): Offset = HOUSE.isoFoot(grid)
-    fun barnFoot(grid: IsoGrid): Offset = BARN.isoFoot(grid)
+    /** Feet of the house and the barn at level [tier] (the bottom middle of their pictures) on the screen. */
+    fun houseFoot(grid: IsoGrid, tier: Int = 0): Offset = house(tier).isoFoot(grid)
+    fun barnFoot(grid: IsoGrid, tier: Int = 0): Offset = barn(tier).isoFoot(grid)
 
     /** Foot of the vehicle in slot [slot] on the screen (see [truckSlots]). */
     fun truckFoot(grid: IsoGrid, slot: Int = 0): Offset = truckSlots[slot].isoFoot(grid)
@@ -234,9 +256,9 @@ object FarmMap {
     /** The picture of [art] standing at [foot], as [stand] draws it. */
     private fun pictureBounds(art: PixelArt, foot: Offset, px: Float): Rect = standingBounds(art.width, art.height, foot, px)
 
-    /** The pictures of the house, the barn and the truck at level [tier]: they keep their feet and grow upward. */
-    fun houseBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.houses[FarmLook.clamp(tier)], houseFoot(grid), farmPixel(grid))
-    fun barnBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.barns[FarmLook.clamp(tier)], barnFoot(grid), farmPixel(grid))
+    /** The pictures of the house and the barn at level [tier], each standing on that level's block. */
+    fun houseBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.houses[FarmLook.clamp(tier)], houseFoot(grid, tier), farmPixel(grid))
+    fun barnBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.barns[FarmLook.clamp(tier)], barnFoot(grid, tier), farmPixel(grid))
 
     /** The vehicles of level [tier] together: where a tap opens the orders, and where the Orders pin stands. */
     fun truckBounds(grid: IsoGrid, tier: Int = 0): Rect {
@@ -599,6 +621,18 @@ object FarmSprites {
      * edge and deeper water in the middle. Made from the shape of an ellipse, pixel by pixel.
      */
     val pond: PixelArt = pixelArt(pondRows(34, 17), palette("$OUTLINE s=D9C58F l=7EC8E3 d=4FA3E0 D=3F8FC9 g=5E9B3A p=8BC34A"))
+
+    /** The same natural pond, grown a little (the lake's third level, issue #111). */
+    val pondGrown: PixelArt = pixelArt(pondRows(38, 19), palette("$OUTLINE s=D9C58F l=7EC8E3 d=4FA3E0 D=3F8FC9 g=5E9B3A p=8BC34A"))
+
+    /**
+     * The lake made geometric (issue #111: "maior e mais geométrico"): a pool squared to the farm's
+     * tiles, so it is seen from the farm's angle like the buildings, with a stone rim, its inner wall
+     * in view at the back, glints on the water and deeper water in the middle. Bigger at the last
+     * level, with a rope of red and white floats.
+     */
+    val pool: PixelArt = pixelArt(poolRows(40, 20, floats = false), palette("$OUTLINE l=7EC8E3 d=4FA3E0 D=3F8FC9 h=D6D6D6 H=A9A9A9"))
+    val poolBig: PixelArt = pixelArt(poolRows(42, 21, floats = true), palette("$OUTLINE l=7EC8E3 d=4FA3E0 D=3F8FC9 h=D6D6D6 H=A9A9A9 R=D84315 w=FFFFFF"))
 
     /** Glints on the water, in turns: each spot grows, shines and fades. */
     val shimmer: List<PixelArt> = listOf(
@@ -1026,7 +1060,9 @@ private fun pondRows(w: Int, h: Int): List<String> {
         return dx * dx + dy * dy
     }
     fun inside(x: Int, y: Int) = x in 0 until w && y in 0 until h && d(x, y) <= 1f
-    val pads = setOf(9 to 7, 10 to 7, 9 to 8, 23 to 10, 24 to 10, 24 to 9)
+    // Lily pads, placed for the first pond (34 × 17) and moved along when it grows.
+    val pads = listOf(9 to 7, 10 to 7, 9 to 8, 23 to 10, 24 to 10, 24 to 9)
+        .map { (x, y) -> Math.rint(x * w / 34.0).toInt() to Math.rint(y * h / 17.0).toInt() }.toSet()
     return List(h) { y ->
         buildString {
             for (x in 0 until w) {
@@ -1039,6 +1075,49 @@ private fun pondRows(w: Int, h: Int): List<String> {
                         (x to y) in pads -> if (x % 2 == 0) 'g' else 'p'
                         v > 0.42f -> 'l'
                         y == h / 2 && x in w / 3 until w * 2 / 3 -> 'D'
+                        else -> 'd'
+                    },
+                )
+            }
+        }
+    }
+}
+
+/**
+ * The rows of the geometric lake, [w] × [h] squares: a square of the farm's map with rounded corners
+ * (a superellipse in the map's axes), seen at the farm's angle, so it fills its picture corner to
+ * corner. The stone rim is a few squares wide; at the back its inner wall shows above the water,
+ * with a shadow under it. [floats] adds a rope of red and white floats near the front right bank.
+ */
+private fun poolRows(w: Int, h: Int, floats: Boolean): List<String> {
+    val power = 3.2
+    val cx = w / 2.0
+    val cy = h / 2.0
+    val k = Math.pow(2.0, -1 / power)
+    fun u(x: Int, y: Int) = k * ((x + 0.5 - cx) / cx + (y + 0.5 - cy) / cy)
+    fun v(x: Int, y: Int) = k * ((x + 0.5 - cx) / cx - (y + 0.5 - cy) / cy)
+    fun n(x: Int, y: Int) = Math.pow(Math.pow(abs(u(x, y)), power) + Math.pow(abs(v(x, y)), power), 1 / power)
+    fun inside(x: Int, y: Int) = x in 0 until w && y in 0 until h && n(x, y) <= 1.0
+    val rim = 1 - 4.6 / h
+    val wall = rim - 2.6 / h
+    return List(h) { y ->
+        buildString {
+            for (x in 0 until w) {
+                val uu = u(x, y)
+                val vv = v(x, y)
+                val m = n(x, y)
+                val back = y + 0.5 < cy
+                append(
+                    when {
+                        !inside(x, y) -> '.'
+                        !inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) || !inside(x, y + 1) -> 'o'
+                        m > rim -> if (back || (x * 3 + y) % 9 != 0) 'h' else 'H'
+                        m > wall && back -> 'H'
+                        m > wall - 1.6 / h && back -> 'D'
+                        floats && abs(uu - 0.62) < 1.1 / h && vv > -0.5 && vv < 0.35 -> if ((x / 2) % 2 == 0) 'R' else 'w'
+                        abs(uu + 0.3) < 0.9 / h && abs(vv) < 0.45 && x % 3 != 0 -> 'l'
+                        abs(vv - 0.42) < 0.9 / h && abs(uu) < 0.35 && x % 3 != 0 -> 'l'
+                        m < 0.3 -> 'D'
                         else -> 'd'
                     },
                 )
@@ -1294,13 +1373,13 @@ fun DrawScope.drawFarmScene(
     val things = ArrayList<Thing>()
     var heartAnchor: Offset? = null
     fun foot(col: Float, row: Float) = grid.toScreen(col + 0.5f, row + 0.5f)
-    // The buildings grow with the upgrades (item 27): each keeps its foot, and only the picture changes.
+    // The buildings grow with the upgrades (item 27): the house and the barn take a bigger block (issue #111).
     val houseTier = FarmLook.clamp(FarmLook.house(w))
     val barnTier = FarmLook.clamp(FarmLook.barn(w))
     val truckTier = FarmLook.clamp(FarmLook.truck(w))
     // Each thing is drawn at the depth of its area (backlog item 31).
-    things += Thing(FarmMap.HOUSE.depth) { stand(FarmBuildingArt.houses[houseTier].sharp(p), FarmMap.houseFoot(grid), px) }
-    things += Thing(FarmMap.BARN.depth) { stand(FarmBuildingArt.barns[barnTier].sharp(p), FarmMap.barnFoot(grid), px) }
+    things += Thing(FarmMap.house(houseTier).depth) { stand(FarmBuildingArt.houses[houseTier].sharp(p), FarmMap.houseFoot(grid, houseTier), px) }
+    things += Thing(FarmMap.barn(barnTier).depth) { stand(FarmBuildingArt.barns[barnTier].sharp(p), FarmMap.barnFoot(grid, barnTier), px) }
     // The orders' vehicles, each on its own slot, and the mailbox by the lane.
     for ((art, slot) in FarmMap.fleet(truckTier)) things += Thing(slot.depth) { stand(art.sharp(p), slot.isoFoot(grid), px) }
     things += Thing(FarmMap.MAILBOX.depth) { stand(FarmBuildingArt.mailbox.sharp(p), FarmMap.mailboxFoot(grid), px) }
@@ -1426,8 +1505,8 @@ private fun DrawScope.drawMill(scene: FarmScene, p: Palette, grid: IsoGrid, px: 
     }
 }
 
-/** Spots of the lake's glints, in squares of its picture. */
-private val GLINTS = listOf(11 to 5, 21 to 8, 14 to 11)
+/** Spots of the lake's glints, in squares from the middle of its picture (on the first pond: 11,5, 21,8 and 14,11). */
+private val GLINTS = listOf(-6 to -3, 4 to 0, -3 to 3)
 
 /**
  * The lake at its place: the water with reeds, glints that come and go, now and then a fish
@@ -1437,22 +1516,22 @@ private fun DrawScope.drawLake(scene: FarmScene, p: Palette, grid: IsoGrid, px: 
     val w = scene.world
     val look = FarmBuildingArt.lakes[tier]
     val pond = look.pond
-    val center = FarmMap.lakeCenter(grid)
-    // Every level starts at the left and top of the first oval and grows to the right and down.
-    val left = floor(center.x - FarmSprites.pond.width * px / 2)
-    val top = floor(center.y - FarmSprites.pond.height * px / 2)
+    // Every level is centered on the middle of the first oval and grows all around it (issue #111).
+    val bounds = FarmMap.lakeBounds(grid, tier)
+    val left = bounds.left
+    val top = bounds.top
     pond.sharp(p).draw(this, left, top, px)
     for (reed in look.reeds) stand(FarmSprites.reeds.sharp(p), Offset(left + px * reed.x, top + px * reed.y), px, flip = reed.flip)
     GLINTS.forEachIndexed { k, (gx, gy) ->
         val glint = FarmSprites.shimmer[(scene.ripple + k) % FarmSprites.shimmer.size]
-        glint.draw(this, left + gx * px, top + gy * px, px, alpha = if (p.isDark) 0.5f else 0.85f)
+        glint.draw(this, left + (pond.width / 2 + gx) * px, top + (pond.height / 2 + gy) * px, px, alpha = if (p.isDark) 0.5f else 0.85f)
     }
     val turn = scene.ripple % FISH_EVERY
     if (scene.swim && turn < FISH_STEPS) {
         // From the right bank to the left one, slowly.
         val shadow = FarmSprites.fishShadow
         val x = (pond.width - shadow.width - 6) - (pond.width - shadow.width - 12) * turn / (FISH_STEPS - 1f)
-        shadow.draw(this, floor(left + x * px), top + px * 9, px, alpha = 0.55f)
+        shadow.draw(this, floor(left + x * px), top + px * (pond.height / 2 + 1), px, alpha = 0.55f)
     }
     // The pier over the water, then the net, then the boat (which rocks a little unless movement is off).
     look.pier?.let { it.sharp(p).draw(this, left + px * look.pierX, top + px * look.pierY, px) }

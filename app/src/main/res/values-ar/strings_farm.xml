@@ -107,6 +107,16 @@
     <string name="farm_special_delivered">تم تسليم الطلب الخاص! ذهبت الحيوانات إلى المشتري. ‎+%1$d عملة ونجمة.</string>
     <string name="farm_special_sell">بِع</string>
     <string name="farm_achievement_already">موجود في مزرعتك</string>
+    <string name="farm_award_mill_heading">من تحسينات الطاحونة</string>
+    <plurals name="farm_award_recipes">
+        <item quantity="zero">وصفات من %1$d مكونات</item>
+        <item quantity="one">وصفات من %1$d مكوّن</item>
+        <item quantity="two">وصفات من %1$d مكوّنين</item>
+        <item quantity="few">وصفات من %1$d مكونات</item>
+        <item quantity="many">وصفات من %1$d مكونًا</item>
+        <item quantity="other">وصفات من %1$d مكوّن</item>
+    </plurals>
+    <string name="farm_award_mill_step">تأتي مع تحسين الطاحونة %1$d من %2$d</string>
     <string name="farm_collect_all_shown">اجمع الكل (%1$s)</string>
     <string name="farm_collect_all_cost">اجمع الكل (%1$d عملة)</string>
     <string name="farm_water_all_shown">اسقِ الكل (%1$s)</string>
