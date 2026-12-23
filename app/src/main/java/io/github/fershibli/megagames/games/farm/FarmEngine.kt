@@ -371,8 +371,16 @@ data class FarmWorld(
      */
     val skips: Int = FarmRules.SKIPS,
     val skipSince: Long = 0,
+    /**
+     * What the person put in the automatic feeder, by item key: portions out of the barn that the
+     * hungry animals eat by themselves (see [FarmRules.autoFeed]). Absent in older saves (empty).
+     */
+    val feeder: Map<String, Int> = emptyMap(),
 ) {
     fun count(item: Item): Int = barn[item.key] ?: 0
+
+    /** Portions of [item] in the automatic feeder. */
+    fun inFeeder(item: Item): Int = feeder[item.key] ?: 0
 }
 
 /** What a bed shows. */
@@ -620,6 +628,112 @@ object FarmRules {
             left[meal] = (left[meal] ?: world.count(meal)) - 1
             true
         }
+    }
+
+    // The automatic feeder in the paddock.
+
+    /** Whether the farm has its automatic feeder. */
+    fun hasFeeder(world: FarmWorld): Boolean = world.upgrades.feeder > 0
+
+    /** How many portions the feeder holds in all (0 before it is built). */
+    fun feederPortions(world: FarmWorld): Int = if (hasFeeder(world)) FarmUpgradeValues.FEEDER_PORTIONS else 0
+
+    /** Portions in the feeder now, of every kind. */
+    fun feederTotal(world: FarmWorld): Int = world.feeder.values.sum()
+
+    /** Room left in the feeder, in portions. */
+    fun feederRoom(world: FarmWorld): Int = (feederPortions(world) - feederTotal(world)).coerceAtLeast(0)
+
+    /** Whether some animal eats [item]: its own food or its feed. Only those go in the feeder. */
+    fun isAnimalFood(item: Item): Boolean = Animal.entries.any { it.food == item || it.feed == item }
+
+    /**
+     * What the feeder offers to fill: the food and the feed of each kind of animal the farm has (in
+     * the order of the animals, the crop first), then anything left in it for an animal that is gone.
+     */
+    fun feederFoods(world: FarmWorld): List<Item> {
+        val kinds = world.pens.map { it.kind }.toSet()
+        val mine = Animal.entries.filter { it in kinds }.flatMap { listOf(it.food, it.feed) }
+        return (mine + Item.entries.filter { world.inFeeder(it) > 0 && it !in mine }).distinct()
+    }
+
+    /** What [pen] would eat from the feeder now: its feed if there is some (it lasts longer), else its own food; null when it has neither. */
+    fun feederMealFor(world: FarmWorld, pen: Pen): Item? = listOf(pen.kind.feed, pen.kind.food).firstOrNull { world.inFeeder(it) > 0 }
+
+    /** Whether one more [item] can go from the barn into the feeder. */
+    fun canPutInFeeder(world: FarmWorld, item: Item): Boolean =
+        hasFeeder(world) && isAnimalFood(item) && world.count(item) > 0 && feederRoom(world) > 0
+
+    /**
+     * Moves up to [n] of [item] from the barn into the feeder at [now] (as much as the barn has and
+     * the feeder fits). Every animal already hungry then eats from it at once, like a tap would feed
+     * it: the product it was making goes on from where it stopped. One with all its products
+     * waiting eats once they are collected (see [autoFeed]).
+     */
+    fun putInFeeder(world: FarmWorld, item: Item, n: Int, now: Long): FarmWorld {
+        val w = autoFeed(world, now)
+        if (!canPutInFeeder(w, item) || n <= 0) return w
+        val k = minOf(n, w.count(item), feederRoom(w))
+        var filled = w.copy(barn = w.barn.add(item, -k), feeder = w.feeder.add(item, k))
+        filled.pens.indices.forEach { i ->
+            val pen = filled.pens[i]
+            if (isHungry(pen, now) && waiting(pen, now) < MAX_WAITING && feederMealFor(filled, pen) != null) filled = eatFromFeeder(filled, i, now)
+        }
+        return filled
+    }
+
+    /** Takes up to [n] of [item] out of the feeder, back to the barn (after the animals had their meals up to [now]). */
+    fun takeFromFeeder(world: FarmWorld, item: Item, n: Int, now: Long): FarmWorld {
+        val w = autoFeed(world, now)
+        val k = minOf(n, w.inFeeder(item))
+        if (k <= 0) return w
+        return w.copy(barn = w.barn.add(item, k), feeder = w.feeder.add(item, -k))
+    }
+
+    /**
+     * The animal in [index] eats one portion from the feeder at [at]: its feed first, then its own
+     * food. When it had been hungry before [at], that time is skipped, as with [feed].
+     */
+    private fun eatFromFeeder(world: FarmWorld, index: Int, at: Long): FarmWorld {
+        val pen = world.pens[index]
+        val meal = feederMealFor(world, pen) ?: return world
+        val stopped = pen.fedUntil ?: at
+        val since = if (pen.since <= stopped && stopped < at) pen.since + (at - stopped) else pen.since
+        val fed = pen.copy(since = since, fedUntil = maxOf(stopped, at) + mealMinutes(pen.kind, meal) * MINUTE)
+        return world.copy(pens = world.pens.replace(index, fed), feeder = world.feeder.add(meal, -1))
+    }
+
+    /**
+     * The meals the animals had from the feeder up to [now]: each time a meal runs out, the animal
+     * eats the next portion right then, so it never stops making its product while the feeder has
+     * something for it. An animal with all its products waiting ([MAX_WAITING]) makes nothing more
+     * and does not eat, so a farm left alone for days does not empty the feeder for nothing: it eats
+     * once they are collected. The meals are taken in the order they came (the one that got hungry
+     * first eats first), so it does not matter how long the farm was left alone. Without the
+     * feeder, or with nothing in it for a hungry animal, nothing changes: that animal waits, as before.
+     *
+     * Anything put in the feeder feeds the animals already hungry at once (see [putInFeeder]), so a
+     * meal here starts when the last one ran out, or when a full animal's products were collected.
+     */
+    fun autoFeed(world: FarmWorld, now: Long): FarmWorld {
+        if (!hasFeeder(world) || world.feeder.isEmpty()) return world
+        var w = world
+        while (true) {
+            val next = w.pens.indices.mapNotNull { i -> feederMealAt(w, w.pens[i], now)?.let { i to it } }.minByOrNull { it.second } ?: return w
+            w = eatFromFeeder(w, next.first, next.second)
+        }
+    }
+
+    /**
+     * When [pen] eats its next meal from the feeder, if that is by [now]: when its last meal ran out,
+     * or when its products were collected if it was full then. Null when it is fed, full, or the
+     * feeder has nothing for it.
+     */
+    private fun feederMealAt(world: FarmWorld, pen: Pen, now: Long): Long? {
+        val until = pen.fedUntil ?: return null
+        val at = maxOf(until, pen.since)
+        if (at > now || waiting(pen, at) >= MAX_WAITING || feederMealFor(world, pen) == null) return null
+        return at
     }
 
     // Affection.
@@ -1104,6 +1218,7 @@ object FarmRules {
             UpgradeKind.NET_SPEED -> netMinutes(w)
             UpgradeKind.NET_SIZE -> netMax(w)
             UpgradeKind.OVEN -> if (w.upgrades.oven > 0) Recipe.entries.count { it.baked } else 0
+            UpgradeKind.FEEDER -> feederPortions(w)
         }
     }
 
@@ -1136,17 +1251,18 @@ object FarmRules {
 
     /**
      * The level every upgrade has reached (the lowest [tier]): the truck's look follows it (backlog
-     * item 27). The oven (backlog item 32) has a single step and no levels of its own, so it is left
-     * out: a farm that had every upgrade before the oven came keeps its truck.
+     * item 27). The oven (backlog item 32) and the feeder have a single step and no levels of their
+     * own, so they are left out: a farm that had every upgrade before they came keeps its truck.
      */
-    fun farmTier(world: FarmWorld): Int = UpgradeTrack.entries.filter { it != UpgradeTrack.OVEN }.minOf { tier(world, it) }
+    fun farmTier(world: FarmWorld): Int = UpgradeTrack.entries.filter { it != UpgradeTrack.OVEN && it != UpgradeTrack.FEEDER }.minOf { tier(world, it) }
 
     // Gathering everything at once.
 
     /**
      * Brings into the barn everything that is ready: every ripe bed, every animal's products,
      * what the mill has ground and the fish in the lake's net; then every hungry animal eats one
-     * portion from the barn (see [feed]), so what was just harvested can feed it. Returns the new
+     * portion from the feeder (see [autoFeed]) or else from the barn (see [feed]), so what was just
+     * harvested can feed it. Returns the new
      * farm and what entered the barn, by item. It costs [gatherAllCost]; without something to do
      * or enough coins nothing changes and nothing is charged (one by one is always free).
      */
@@ -1157,7 +1273,8 @@ object FarmRules {
             val n = taken.count(item) - world.count(item)
             if (n > 0) item to n else null
         }.toMap()
-        val fed = feedAll(taken, now)
+        // An animal that waited with all its products eats from the feeder first, if it has something for it.
+        val fed = feedAll(autoFeed(taken, now), now)
         return fed.copy(coins = fed.coins - gatherAllCost(world)) to brought
     }
 

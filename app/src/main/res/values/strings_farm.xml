@@ -208,4 +208,23 @@
     <string name="farm_shop_title">Buy and build</string>
     <string name="farm_back_to_farm">Back to the farm</string>
     <string name="farm_orders_ready">Ready to deliver: %1$d</string>
+    <string name="farm_up_track_feeder">Automatic feeder</string>
+    <string name="farm_up_feeder">Animals eat by themselves</string>
+    <string name="farm_up_feeder_value">Room in the feeder: %1$d</string>
+    <string name="farm_feeder">Feeder</string>
+    <string name="farm_feeder_title">Automatic feeder</string>
+    <string name="farm_feeder_help">Hungry animals eat from here by themselves: their feed first, which lasts longer, then their own food. An animal with all its products waiting eats once they are collected.</string>
+    <string name="farm_feeder_room">In the feeder: %1$d of %2$d</string>
+    <string name="farm_feeder_row">In the feeder: %1$d · In the barn: %2$d</string>
+    <string name="farm_feeder_for">For: %1$s</string>
+    <string name="farm_feeder_take">Take 1</string>
+    <string name="farm_feeder_put">Put 1</string>
+    <string name="farm_feeder_put_all">Put all</string>
+    <string name="farm_feeder_take_spoken">Take one %1$s out of the feeder</string>
+    <string name="farm_feeder_put_spoken">Put one %1$s in the feeder</string>
+    <string name="farm_feeder_put_all_spoken">Put all the %1$s that fits in the feeder</string>
+    <string name="farm_feeder_no_animals">No animals in the paddock yet. Their food shows up here once you buy one.</string>
+    <string name="farm_feeder_full">The feeder is full.</string>
+    <string name="farm_feeder_tap">tap to fill</string>
+    <string name="farm_fed_feeder">ate from the feeder: %1$s · next meal in: %2$s</string>
 </resources>

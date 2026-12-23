@@ -91,6 +91,16 @@ object FarmUpgradeValues {
      */
     val OVEN_PRICE = Price(first = 3_000, growthPercent = 0)
 
+    /**
+     * The automatic feeder in the paddock: one step, shown once the farm has the stars of the sheep
+     * (its third animal, when feeding them one by one starts to take time). Its price and stars are
+     * placeholders for the product owners to choose (see the table in the pull request).
+     */
+    val FEEDER_PRICE = Price(first = 1_500, growthPercent = 0, stars = FarmProgress.SHEEP_STARS)
+
+    /** How many portions the feeder holds in all, whatever they are (crops and feed together). */
+    const val FEEDER_PORTIONS = 30
+
     /** How many steps make one level of the scene's look (backlog item 27): every upgrade goes through the same [TIERS] levels. */
     const val TIERS = 4
 }
@@ -108,6 +118,7 @@ enum class UpgradeKind(@StringRes val label: Int, @StringRes val value: Int) {
     NET_SPEED(R.string.farm_up_net_speed, R.string.farm_up_net_speed_value),
     NET_SIZE(R.string.farm_up_net_size, R.string.farm_up_net_size_value),
     OVEN(R.string.farm_up_oven, R.string.farm_up_oven_value),
+    FEEDER(R.string.farm_up_feeder, R.string.farm_up_feeder_value),
 }
 
 /**
@@ -122,6 +133,8 @@ enum class UpgradeTrack(val key: String, @StringRes val label: Int, val steps: L
     BEDS("beds", R.string.farm_up_track_beds, oneKind(UpgradeKind.MORE_BEDS, FarmUpgradeValues.BEDS_STEPS), FarmUpgradeValues.BEDS_PRICE),
     PASTURE("pasture", R.string.farm_up_track_pasture, oneKind(UpgradeKind.PASTURE, FarmUpgradeValues.PASTURE_STEPS), FarmUpgradeValues.PASTURE_PRICE),
     PENS("pens", R.string.farm_up_track_pens, oneKind(UpgradeKind.MORE_PENS, FarmUpgradeValues.PENS_STEPS), FarmUpgradeValues.PENS_PRICE),
+    /** The automatic feeder in the paddock: one step, and the hungry animals eat by themselves from what the person puts in it. */
+    FEEDER("feeder", R.string.farm_up_track_feeder, oneKind(UpgradeKind.FEEDER, 1), FarmUpgradeValues.FEEDER_PRICE),
     MILL("mill", R.string.farm_building_mill, oneKind(UpgradeKind.MILL_AT_ONCE, FarmUpgradeValues.MILL_MAX_AT_ONCE - FarmUpgradeValues.MILL_AT_ONCE), FarmUpgradeValues.MILL_PRICE, Building.MILL),
     /** The wood-fired oven next to the mill (backlog item 32): one step, and the baked recipes can be made. */
     OVEN("oven", R.string.farm_up_track_oven, oneKind(UpgradeKind.OVEN, 1), FarmUpgradeValues.OVEN_PRICE, Building.MILL),
@@ -208,6 +221,8 @@ data class FarmUpgrades(
     val netSize: Int = 0,
     /** The wood-fired oven next to the mill: 1 once it is built (backlog item 32). */
     val oven: Int = 0,
+    /** The automatic feeder in the paddock: 1 once it is built. */
+    val feeder: Int = 0,
 ) {
     fun level(kind: UpgradeKind): Int = when (kind) {
         UpgradeKind.MILL_AT_ONCE -> mill
@@ -221,6 +236,7 @@ data class FarmUpgrades(
         UpgradeKind.NET_SPEED -> netSpeed
         UpgradeKind.NET_SIZE -> netSize
         UpgradeKind.OVEN -> oven
+        UpgradeKind.FEEDER -> feeder
     }
 
     /** The same upgrades with [kind] at [level] at least (a level never goes down). */
@@ -238,6 +254,7 @@ data class FarmUpgrades(
             UpgradeKind.NET_SPEED -> copy(netSpeed = n)
             UpgradeKind.NET_SIZE -> copy(netSize = n)
             UpgradeKind.OVEN -> copy(oven = n)
+            UpgradeKind.FEEDER -> copy(feeder = n)
         }
     }
 

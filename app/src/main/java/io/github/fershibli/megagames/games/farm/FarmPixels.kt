@@ -110,6 +110,24 @@ object FarmMap {
     /** The picture of [art] for the animal at [index] on the screen, as the scene draws it. */
     fun penBounds(grid: IsoGrid, index: Int, art: PixelArt): Rect = pictureBounds(art, penFoot(grid, index), farmPixel(grid))
 
+    /**
+     * The cell of the automatic feeder: inside the paddock, in its back corner on the field's side,
+     * beside the third animal and never under one, whatever the size of the paddock.
+     */
+    val FEEDER_CELL: Pair<Int, Int> = PADDOCK_RIGHT - 1 to PADDOCK_TOP
+
+    /**
+     * Where the feeder stands on the screen: the bottom middle of its picture, on the middle of its
+     * cell, so both legs stand inside the fence of that narrow corner.
+     */
+    fun feederFoot(grid: IsoGrid): Offset {
+        val (c, r) = FEEDER_CELL
+        return grid.center(c, r)
+    }
+
+    /** The feeder's picture on the screen (full or empty, both the same size): where its pin stands. */
+    fun feederBounds(grid: IsoGrid): Rect = pictureBounds(FarmSprites.troughFull, feederFoot(grid), farmPixel(grid))
+
     /** Rows of the map for [plots] beds and [pens] animals: at least [BASE_ROWS], and more as the field or the paddock grows. */
     fun rows(plots: Int, pens: Int): Int {
         val lastBed = this.plots.take(plots).maxOfOrNull { it.second } ?: 0
@@ -1045,6 +1063,36 @@ object FarmSprites {
         "owooGgglGggglgoowo",
         "....oooooooooo....",
     )
+
+    /**
+     * The automatic feeder in the paddock: a small wooden trough on two legs, empty, and with food
+     * heaped in it (greens and grain, whatever was put in). Narrow enough to stand next to an animal.
+     * Both are the same size, so the feeder's place on the screen never moves.
+     */
+    val trough = pixelArt(
+        "$OUTLINE w=C8955A W=8B5E34 l=E0B27A e=5D4030",
+        "..........",
+        "..........",
+        "oooooooooo",
+        "olllllllwo",
+        "oeeeeeeeeo",
+        "owwwwwwwwo",
+        ".oWWWWWWo.",
+        ".oWo..oWo.",
+        ".oo....oo.",
+    )
+    val troughFull = pixelArt(
+        "$OUTLINE w=C8955A W=8B5E34 g=6BBF4A y=FBC02D G=4E9A3E",
+        "...oggo...",
+        ".oogyGyoo.",
+        "oyGgygGgyo",
+        "oGygGyGygo",
+        "oyGgyGgyGo",
+        "owwwwwwwwo",
+        ".oWWWWWWo.",
+        ".oWo..oWo.",
+        ".oo....oo.",
+    )
 }
 
 /**
@@ -1393,6 +1441,15 @@ fun DrawScope.drawFarmScene(
         val baking = FarmRules.ovenBaking(w, scene.now)
         val art = if (!baking) FarmBuildingArt.oven else FarmBuildingArt.ovenBaking[if (scene.swim) scene.tick.mod(FarmBuildingArt.ovenBaking.size) else 0]
         stand(art.sharp(p), FarmMap.ovenFoot(grid), px)
+    }
+
+    // The automatic feeder in the paddock's back corner, heaped with food while it has some; the
+    // animal beside it stands in front of it.
+    if (FarmRules.hasFeeder(w)) {
+        val (fc, fr) = FarmMap.FEEDER_CELL
+        things += Thing(fc + fr + 0.4f) {
+            stand((if (FarmRules.feederTotal(w) > 0) FarmSprites.troughFull else FarmSprites.trough).forPalette(p), FarmMap.feederFoot(grid), px)
+        }
     }
 
     w.plots.forEachIndexed { i, plot ->

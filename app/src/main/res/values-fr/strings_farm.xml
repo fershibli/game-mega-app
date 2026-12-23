@@ -209,4 +209,23 @@
     <string name="farm_shop_title">Acheter et construire</string>
     <string name="farm_back_to_farm">Retour à la ferme</string>
     <string name="farm_orders_ready">Prêtes à livrer : %1$d</string>
+    <string name="farm_up_track_feeder">Mangeoire automatique</string>
+    <string name="farm_up_feeder">Les animaux mangent seuls</string>
+    <string name="farm_up_feeder_value">Place dans la mangeoire : %1$d</string>
+    <string name="farm_feeder">Mangeoire</string>
+    <string name="farm_feeder_title">Mangeoire automatique</string>
+    <string name="farm_feeder_help">Les animaux affamés mangent seuls ici : d’abord leur aliment, qui dure plus longtemps, puis leur nourriture. Un animal dont tous les produits attendent mange dès qu’ils sont ramassés.</string>
+    <string name="farm_feeder_room">Dans la mangeoire : %1$d sur %2$d</string>
+    <string name="farm_feeder_row">Dans la mangeoire : %1$d · Dans la grange : %2$d</string>
+    <string name="farm_feeder_for">Pour : %1$s</string>
+    <string name="farm_feeder_take">Retirer 1</string>
+    <string name="farm_feeder_put">Mettre 1</string>
+    <string name="farm_feeder_put_all">Tout mettre</string>
+    <string name="farm_feeder_take_spoken">Retirer une portion de %1$s de la mangeoire</string>
+    <string name="farm_feeder_put_spoken">Mettre une portion de %1$s dans la mangeoire</string>
+    <string name="farm_feeder_put_all_spoken">Mettre dans la mangeoire tout ce qui tient de %1$s</string>
+    <string name="farm_feeder_no_animals">Pas encore d’animaux dans l’enclos. Leur nourriture apparaîtra ici quand vous en achèterez un.</string>
+    <string name="farm_feeder_full">La mangeoire est pleine.</string>
+    <string name="farm_feeder_tap">touchez pour remplir</string>
+    <string name="farm_fed_feeder">a mangé à la mangeoire : %1$s · prochain repas dans : %2$s</string>
 </resources>
