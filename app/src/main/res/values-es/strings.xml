@@ -124,6 +124,10 @@
     <string name="solitaire_passes">Vueltas al mazo restantes: %1$d</string>
     <string name="solitaire_finish">Terminar</string>
     <string name="solitaire_no_hint">No hay jugada clara. Prueba con el mazo.</string>
+    <string name="solitaire_variant_draw1">Voltear 1 carta</string>
+    <string name="solitaire_variant_draw1_desc">Una carta cada vez del mazo. Todas las cartas del mazo quedan fáciles de alcanzar.</string>
+    <string name="solitaire_variant_draw3">Voltear 3 cartas</string>
+    <string name="solitaire_variant_draw3_desc">Tres cartas cada vez, y solo se puede jugar la de arriba. La forma clásica, un poco más difícil.</string>
 
     <string name="reversi_tie">¡Empate!</string>
     <string name="reversi_ai_passed">El ordenador no tenía jugada. Vuelve a ser tu turno.</string>
