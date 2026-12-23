@@ -631,8 +631,8 @@ object FarmSprites {
      * in view at the back, glints on the water and deeper water in the middle. Bigger at the last
      * level, with a rope of red and white floats.
      */
-    val pool: PixelArt = pixelArt(poolRows(42, 21, floats = false), palette("$OUTLINE l=7EC8E3 d=4FA3E0 D=3F8FC9 h=D6D6D6 H=A9A9A9"))
-    val poolBig: PixelArt = pixelArt(poolRows(44, 22, floats = true), palette("$OUTLINE l=7EC8E3 d=4FA3E0 D=3F8FC9 h=D6D6D6 H=A9A9A9 R=D84315 w=FFFFFF"))
+    val pool: PixelArt = pixelArt(poolRows(40, 20, floats = false), palette("$OUTLINE l=7EC8E3 d=4FA3E0 D=3F8FC9 h=D6D6D6 H=A9A9A9"))
+    val poolBig: PixelArt = pixelArt(poolRows(42, 21, floats = true), palette("$OUTLINE l=7EC8E3 d=4FA3E0 D=3F8FC9 h=D6D6D6 H=A9A9A9 R=D84315 w=FFFFFF"))
 
     /** Glints on the water, in turns: each spot grows, shines and fades. */
     val shimmer: List<PixelArt> = listOf(

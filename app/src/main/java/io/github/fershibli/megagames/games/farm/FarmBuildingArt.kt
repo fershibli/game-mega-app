@@ -143,7 +143,7 @@ object FarmBuildingArt {
         LakeArt(FarmSprites.pond, null, 0, 0, null, 0, 0, 24, 8, listOf(Reed(3, 9, false), Reed(30, 12, true))),
         LakeArt(FarmSprites.pond, oldPier, 1, 9, null, 0, 0, 24, 8, listOf(Reed(5, 6, false), Reed(30, 12, true))),
         LakeArt(FarmSprites.pondGrown, modernPier, 1, 9, null, 0, 0, 27, 9, listOf(Reed(6, 7, false), Reed(34, 13, true))),
-        LakeArt(FarmSprites.pool, longPier, 4, 8, null, 0, 0, 30, 10, emptyList()),
-        LakeArt(FarmSprites.poolBig, longPier, 4, 8, boat, 22, 10, 33, 10, emptyList()),
+        LakeArt(FarmSprites.pool, longPier, 3, 8, null, 0, 0, 29, 9, emptyList()),
+        LakeArt(FarmSprites.poolBig, longPier, 4, 8, boat, 21, 10, 31, 10, emptyList()),
     )
 }
