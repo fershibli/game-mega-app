@@ -1,4 +1,4 @@
-# Escova
+# Escova (scopa)
 
 Escova (also called escopa, the Brazilian and Portuguese cousin of the Italian scopa) is a calm game of adding up: play a card and take the cards on the table that add up to **15** with it. Before starting you choose **How many at the table?**: **2** (you against the computer) or **4** (you and a computer partner against two computers). People can also **take turns on one phone**.
 

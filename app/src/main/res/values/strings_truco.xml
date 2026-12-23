@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_truco">Truco</string>
+    <string name="game_truco">Truco (bluff)</string>
     <string name="howto_truco">Win two of three tricks with the strongest cards. Shout Truco! to raise the points. First side to 12 wins.</string>
     <string name="truco_variant_paulista">Paulista</string>
     <string name="truco_variant_paulista_desc">40 cards; the turned card (vira) chooses the manilhas, the strongest cards.</string>

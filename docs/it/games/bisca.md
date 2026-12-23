@@ -1,6 +1,8 @@
-# Bisca
+# Briscola
 
 🌐 [English](../../en/games/bisca.md) · [Português](../../pt-BR/games/bisca.md) · [Español](../../es/games/bisca.md) · [Français](../../fr/games/bisca.md) · **Italiano** · [Deutsch](../../de/games/bisca.md) · [Русский](../../ru/games/bisca.md) · [日本語](../../ja/games/bisca.md) · [中文](../../zh-CN/games/bisca.md) · [العربية](../../ar/games/bisca.md)
+
+La briscola come si gioca in Portogallo e in Brasile, dove si chiama *bisca*: è quasi uguale a quella italiana, ma il **7** prende il posto del 3 come seconda carta più forte.
 
 ## Le carte
 - 40 carte: un mazzo normale senza gli 8, i 9 e i 10. Ognuno riceve **3 carte**.

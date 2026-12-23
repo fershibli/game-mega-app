@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_escova">埃斯科瓦（Escova）</string>
+    <string name="game_escova">埃斯科瓦（凑十五）</string>
     <string name="howto_escova">出一张牌，拿走桌上和它加起来正好15的牌。把桌面清空就是一次“扫桌”。牌最多、方块最多、7最多和方块7都能得分。先到15分的一方获胜。</string>
     <string name="escova_table_pairs">二对二，搭档面对面坐</string>
     <string name="escova_prompt_card">轮到你：点一张手里的牌</string>

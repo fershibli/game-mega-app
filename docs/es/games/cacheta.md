@@ -1,4 +1,4 @@
-# Cacheta
+# Cacheta (rummy)
 
 La cacheta es el rummy brasileño de toda la vida: roba, descarta y sé el primero en tener todas las cartas en grupos. En Mili Games juegan **2, 3 o 4**: antes de cada partida la app pregunta **¿Cuántos en la mesa?** (y recuerda tu elección). Juegas contra 1 a 3 jugadores del ordenador, o con otras personas **por turnos en un solo teléfono**.
 

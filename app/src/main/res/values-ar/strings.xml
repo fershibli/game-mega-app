@@ -26,7 +26,7 @@
     <!-- Games -->
     <string name="game_sudoku">سودوكو</string>
     <string name="game_solitaire">سوليتير</string>
-    <string name="game_buraco">بوراكو</string>
+    <string name="game_buraco">بوراكو (كاناستا)</string>
     <string name="game_backgammon">طاولة الزهر</string>
     <string name="game_mahjong">ماهجونغ</string>
     <string name="game_reversi">ريفيرسي</string>

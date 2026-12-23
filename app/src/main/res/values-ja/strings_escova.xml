@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_escova">エスコバ</string>
+    <string name="game_escova">エスコバ（スコパ）</string>
     <string name="howto_escova">カードを1枚出し、合わせて15になる場のカードを取ります。場を空にすればエスコバ。カードの枚数、ダイヤ、7、♦7でも点が入ります。先に15点の人の勝ちです。</string>
     <string name="escova_table_pairs">2対2、パートナーは向かい合わせ</string>
     <string name="escova_prompt_card">あなたの番：手札のカードをタップします</string>

@@ -1,4 +1,4 @@
-# Sueca
+# Sueca (trumps)
 
 Sueca is Portugal's favourite partnership card game, played in cafés and family gatherings: you and the partner sitting across from you try to collect more than half of the 120 points. In Mili Games you play with a **computer partner against two computer players**, or four people **take turns on one phone**.
 

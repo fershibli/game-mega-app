@@ -1,4 +1,4 @@
-# 红心
+# 红心大战
 
 🌐 [English](../../en/games/hearts.md) · [Português](../../pt-BR/games/hearts.md) · [Español](../../es/games/hearts.md) · [Français](../../fr/games/hearts.md) · [Italiano](../../it/games/hearts.md) · [Deutsch](../../de/games/hearts.md) · [Русский](../../ru/games/hearts.md) · [日本語](../../ja/games/hearts.md) · **中文** · [العربية](../../ar/games/hearts.md)
 

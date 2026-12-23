@@ -1,4 +1,4 @@
-# Эскова
+# Эскова (скопа)
 
 🌐 [English](../../en/games/escova.md) · [Português](../../pt-BR/games/escova.md) · [Español](../../es/games/escova.md) · [Français](../../fr/games/escova.md) · [Italiano](../../it/games/escova.md) · [Deutsch](../../de/games/escova.md) · **Русский** · [日本語](../../ja/games/escova.md) · [中文](../../zh-CN/games/escova.md) · [العربية](../../ar/games/escova.md)
 
