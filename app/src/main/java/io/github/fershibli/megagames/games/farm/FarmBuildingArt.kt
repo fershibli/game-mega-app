@@ -77,30 +77,6 @@ object FarmBuildingArt {
     /** The mill, at each level, with its four turns of the sails: stone, with a shed, white with metal sails, brick with a silo, concrete with two silos. */
     val mills: List<List<PixelArt>> get() = FarmBuildingPixels.mills
 
-    /** The bigger lake of the last levels: straight sides, rounded corners, a stone rim and bands of tiles in the water. It keeps the left and top of the oval and grows to the right and down. */
-    private val geometricPond: PixelArt =
-        pixelArt(
-            "$OUTLINE l=7EC8E3 d=4FA3E0 D=3F8FC9 h=D6D6D6 H=A9A9A9",
-            ".....oooooooooooooooooooooooooooooooooo.....",
-            "..ooohhHhhhhhhhHhhhhhhhHhhhhhhhHhhhhhhhooo..",
-            ".ohhhddddddddddddddddddddddddddddddddddhhho.",
-            ".ohddddllllllllllllllllllllllllllllllddddho.",
-            ".ohddddddddddddddddddddddddddddddddddddddho.",
-            "ohddddddddddddddddddddddddddddddddddddddddho",
-            "ohddddddddddddddddddddddddddddddddddddddddHo",
-            "oHdddddlllllllllllllllllllllllllllllldddddho",
-            "ohddddddddddddddddddddddddddddddddddddddddho",
-            "ohddddddddddddddddddddddddddddddddddddddddho",
-            "ohddddddddddddDDDDDDDDDDDDDDDDDDDdddddddddho",
-            "ohdddddlllllllllllllllllllllllllllllldddddho",
-            "ohddddddddddddddddddddddddddddddddddddddddho",
-            "ohddddddddddddddddddddddddddddddddddddddddho",
-            ".oHddddddddddddddddddddddddddddddddddddddho.",
-            ".ohddddllllllllllllllllllllllllllllllddddHo.",
-            ".ohhhddddddddddddddddddddddddddddddddddhHho.",
-            "..ooohhHhhhhhhhHhhhhhhhHhhhhhhhHhhhhhhhooo..",
-            ".....oooooooooooooooooooooooooooooooooo.....",
-        )
     /** An old wooden pier from the left bank: weathered planks with a gap, crooked posts. */
     private val oldPier: PixelArt =
         pixelArt(
@@ -158,15 +134,16 @@ object FarmBuildingArt {
     val ovenBaking: List<PixelArt> get() = FarmBuildingPixels.ovenBaking
 
     /**
-     * The lake at each level: the old oval, the oval with an old pier, with the pier made new, the
-     * bigger geometric lake, and the same with a small fishing boat. All of them keep the oval's left
-     * and top, so the lake grows only to the right and down (see [FarmMap.lakeBounds]).
+     * The lake at each level (issue #111): the old oval, the oval with an old pier, a bigger oval with
+     * the pier made new, the lake made geometric (a pool squared to the farm's tiles) with a longer
+     * pier, and the biggest pool with a small fishing boat at the pier and a rope of floats. Each is
+     * centered on the middle of the first oval and grows all around it (see [FarmMap.lakeBounds]).
      */
     val lakes: List<LakeArt> = listOf(
         LakeArt(FarmSprites.pond, null, 0, 0, null, 0, 0, 24, 8, listOf(Reed(3, 9, false), Reed(30, 12, true))),
         LakeArt(FarmSprites.pond, oldPier, 1, 9, null, 0, 0, 24, 8, listOf(Reed(5, 6, false), Reed(30, 12, true))),
-        LakeArt(FarmSprites.pond, modernPier, 1, 8, null, 0, 0, 24, 8, listOf(Reed(5, 6, false), Reed(30, 12, true))),
-        LakeArt(geometricPond, longPier, 1, 9, null, 0, 0, 22, 9, emptyList()),
-        LakeArt(geometricPond, longPier, 1, 9, boat, 30, 10, 22, 9, emptyList()),
+        LakeArt(FarmSprites.pondGrown, modernPier, 1, 9, null, 0, 0, 27, 9, listOf(Reed(6, 7, false), Reed(34, 13, true))),
+        LakeArt(FarmSprites.pool, longPier, 4, 8, null, 0, 0, 30, 10, emptyList()),
+        LakeArt(FarmSprites.poolBig, longPier, 4, 8, boat, 22, 10, 33, 10, emptyList()),
     )
 }

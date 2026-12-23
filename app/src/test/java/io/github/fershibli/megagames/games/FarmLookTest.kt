@@ -137,11 +137,21 @@ class FarmLookTest {
         for (i in 1 until 4) assertNotEquals("truck $i", content(fleets[i - 1][0]), content(fleets[i][0]))
         assertEquals(3, fleets[4].map { content(it) }.toSet().size)
         assertEquals(fleets.map { it[0] }, FarmBuildingArt.trucks)
-        // The lake: the oval for three levels, then the bigger geometric one; it never gets smaller.
+        // The lake (issue #111): the oval, the same with a pier, then bigger at every level: a bigger oval, the
+        // geometric pool and the biggest pool.
         val lakes = FarmBuildingArt.lakes
-        assertTrue(lakes.zipWithNext().all { (a, b) -> b.pond.width >= a.pond.width && b.pond.height >= a.pond.height })
-        assertTrue(lakes[3].pond.width > lakes[0].pond.width && lakes[3].pond.height > lakes[0].pond.height)
         assertEquals(FarmSprites.pond, lakes[0].pond)
+        assertEquals(lakes[0].pond, lakes[1].pond)
+        for (i in 2 until lakes.size) {
+            assertTrue("lake $i", lakes[i].pond.width > lakes[i - 1].pond.width && lakes[i].pond.height > lakes[i - 1].pond.height)
+        }
+        assertEquals(listOf(FarmSprites.pondGrown, FarmSprites.pool, FarmSprites.poolBig), lakes.drop(2).map { it.pond })
+        // The pier, the boat and the net stand on the water (or the bank) of their own level's picture.
+        for ((i, look) in lakes.withIndex()) {
+            look.pier?.let { assertTrue("pier $i", look.pierX + it.width <= look.pond.width && look.pierY + it.height <= look.pond.height) }
+            look.boat?.let { assertTrue("boat $i", look.boatX + it.width <= look.pond.width && look.boatY + it.height + 1 <= look.pond.height) }
+            assertTrue("net $i", look.netX in 0 until look.pond.width && look.netY in 0 until look.pond.height)
+        }
         // The pier comes first, the boat last.
         assertEquals(listOf(false, true, true, true, true), lakes.map { it.pier != null })
         assertEquals(listOf(false, false, false, false, true), lakes.map { it.boat != null })
@@ -208,9 +218,9 @@ class FarmLookTest {
         // The sails turn: every turn counts.
         out += Piece("mill", FarmMap.MILL.depth, FarmBuildingArt.mills[mill].flatMap { squares(it, FarmMap.millFoot(grid), px) })
         val look = FarmBuildingArt.lakes[lake]
-        val center = FarmMap.lakeCenter(grid)
-        val left = floor(center.x - FarmSprites.pond.width * px / 2)
-        val topLeft = floor(center.y - FarmSprites.pond.height * px / 2)
+        val bounds = FarmMap.lakeBounds(grid, lake)
+        val left = bounds.left
+        val topLeft = bounds.top
         val water = squaresAt(look.pond, left, topLeft, px) +
             (look.pier?.let { squaresAt(it, left + px * look.pierX, topLeft + px * look.pierY, px) } ?: emptyList()) +
             // The boat rocks by one square.
@@ -274,13 +284,14 @@ class FarmLookTest {
                     assertTrue("$name $where", now.top <= was.top + 0.01f)
                     assertTrue("$name $where $now", now.left >= 0f && now.top >= 0f && now.right <= w && now.bottom <= h)
                 }
-                // The lake keeps its left and top and grows right and down, inside the screen.
+                // The lake stays centered on the middle of the first oval and grows all around it (issue #111),
+                // inside the screen.
                 val lake0 = FarmMap.lakeBounds(grid, 0)
                 val lake = FarmMap.lakeBounds(grid, t)
-                assertEquals("lake $where", lake0.left, lake.left, 0.01f)
-                assertEquals("lake $where", lake0.top, lake.top, 0.01f)
-                assertTrue("lake $where", lake.right >= lake0.right && lake.bottom >= lake0.bottom)
-                assertTrue("lake $where $lake", lake.right <= w && lake.bottom <= h)
+                assertEquals("lake $where", lake0.center.x, lake.center.x, px)
+                assertEquals("lake $where", lake0.center.y, lake.center.y, px)
+                assertTrue("lake $where", lake.left <= lake0.left && lake.top <= lake0.top && lake.right >= lake0.right && lake.bottom >= lake0.bottom)
+                assertTrue("lake $where $lake", lake.left >= 0f && lake.top >= 0f && lake.right <= w && lake.bottom <= h)
                 // Every vehicle stays on its own slot, side to side, and stands on it.
                 for ((k, pair) in FarmMap.fleet(t).withIndex()) {
                     val (art, slot) = pair
