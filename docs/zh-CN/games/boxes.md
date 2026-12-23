@@ -1,4 +1,4 @@
-# 搬箱子
+# 推箱子
 
 🌐 [English](../../en/games/boxes.md) · [Português](../../pt-BR/games/boxes.md) · [Español](../../es/games/boxes.md) · [Français](../../fr/games/boxes.md) · [Italiano](../../it/games/boxes.md) · [Deutsch](../../de/games/boxes.md) · [Русский](../../ru/games/boxes.md) · [日本語](../../ja/games/boxes.md) · **中文** · [العربية](../../ar/games/boxes.md)
 
