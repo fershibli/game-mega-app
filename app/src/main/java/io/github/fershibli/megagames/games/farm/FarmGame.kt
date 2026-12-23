@@ -728,6 +728,8 @@ private fun SceneTab(
                     val house = FarmTarget.of(grid, FarmMap.HOUSE, FarmMap.houseBounds(grid, FarmLook.house(w)), minTargetPx)
                     val barn = FarmTarget.of(grid, FarmMap.BARN, FarmMap.barnBounds(grid, FarmLook.barn(w)), minTargetPx)
                     val truck = FarmTarget.of(grid, FarmMap.TRUCK, FarmMap.truckBounds(grid, FarmLook.truck(w)), minTargetPx)
+                    // The mailbox next to the truck (issue #111) opens the orders too.
+                    val mailbox = FarmTarget.of(grid, FarmMap.MAILBOX, FarmMap.mailboxBounds(grid), minTargetPx)
                     val mill = FarmTarget.of(grid, FarmMap.MILL, FarmMap.millBounds(grid, FarmLook.mill(w)), minTargetPx)
                     val lake = FarmTarget.of(grid, FarmMap.LAKE, FarmMap.lakeBounds(grid, FarmLook.lake(w)), minTargetPx)
                     // The wood-fired oven next to the mill (backlog item 32) opens the mill's card, where it bakes.
@@ -739,7 +741,7 @@ private fun SceneTab(
                             .fillMaxSize()
                             .testTag("farm-scene")
                             .semantics { contentDescription = description }
-                            .pointerInput(w.plots.size, w.pens.size, w.mill != null, w.lake != null, hasOven, grid.origin, grid.tileW, house, barn, truck, mill, lake, oven) {
+                            .pointerInput(w.plots.size, w.pens.size, w.mill != null, w.lake != null, hasOven, grid.origin, grid.tileW, house, barn, truck, mill, lake, oven, mailbox) {
                                 detectTapGestures { pos ->
                                     // The pins stand above everything else, with a big enough target each.
                                     pinBoxes.entries.firstOrNull { pos in FarmMap.touchTarget(it.value, minTargetPx) }
@@ -751,6 +753,7 @@ private fun SceneTab(
                                     listOfNotNull<Pair<FarmTarget, () -> Unit>>(
                                         house to { onOpen(Panel.ACHIEVEMENTS) },
                                         truck to { onOpen(Panel.ORDERS) },
+                                        mailbox to { onOpen(Panel.ORDERS) },
                                         barn to { onOpen(Panel.BARN) },
                                         if (hasOven) oven to { onMill() } else null,
                                     )
@@ -875,8 +878,9 @@ private fun SceneTab(
                             if (w.mill != null) FarmPin(PIN_MILL, millName, mill.box, sacksReady) else null,
                             if (w.lake != null) FarmPin(PIN_LAKE, lakeName, lake.box, fishReady) else null,
                         ),
-                        // The oven has no pin (it opens the mill's card), but no label may cover it either.
-                        if (hasOven) listOf(oven.box) else emptyList(),
+                        // The oven and the mailbox have no pin (they open the mill's card and the orders), but no
+                        // label may cover them either.
+                        listOfNotNull(if (hasOven) oven.box else null, mailbox.box),
                         p, minTargetPx, pinBoxes,
                     )
                 }

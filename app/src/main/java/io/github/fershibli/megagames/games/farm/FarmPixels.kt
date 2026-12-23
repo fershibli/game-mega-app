@@ -238,13 +238,15 @@ object FarmMap {
     fun houseBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.houses[FarmLook.clamp(tier)], houseFoot(grid), farmPixel(grid))
     fun barnBounds(grid: IsoGrid, tier: Int = 0): Rect = pictureBounds(FarmBuildingArt.barns[FarmLook.clamp(tier)], barnFoot(grid), farmPixel(grid))
 
-    /** The vehicles of level [tier] and the mailbox together: where a tap opens the orders. */
+    /** The vehicles of level [tier] together: where a tap opens the orders, and where the Orders pin stands. */
     fun truckBounds(grid: IsoGrid, tier: Int = 0): Rect {
         val px = farmPixel(grid)
-        val all = fleet(tier).map { (art, slot) -> pictureBounds(art, slot.isoFoot(grid), px) } +
-            pictureBounds(FarmBuildingArt.mailbox, mailboxFoot(grid), px)
+        val all = fleet(tier).map { (art, slot) -> pictureBounds(art, slot.isoFoot(grid), px) }
         return Rect(all.minOf { it.left }, all.minOf { it.top }, all.maxOf { it.right }, all.maxOf { it.bottom })
     }
+
+    /** The mailbox's picture: a tap on it opens the orders too. */
+    fun mailboxBounds(grid: IsoGrid): Rect = pictureBounds(FarmBuildingArt.mailbox, mailboxFoot(grid), farmPixel(grid))
 
     /**
      * Whether the tile ([c], [r]) is kept free of things: a cell of a bed or an animal (of the

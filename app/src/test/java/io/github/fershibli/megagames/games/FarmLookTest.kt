@@ -352,7 +352,7 @@ class FarmLookTest {
             val grid = board(w, h, plots, pens).grid
             for (t in 0..top) for (picture in listOf(
                 FarmMap.houseBounds(grid, t), FarmMap.barnBounds(grid, t), FarmMap.truckBounds(grid, t),
-                FarmMap.millBounds(grid, t), FarmMap.lakeBounds(grid, t), FarmMap.ovenBounds(grid),
+                FarmMap.millBounds(grid, t), FarmMap.lakeBounds(grid, t), FarmMap.ovenBounds(grid), FarmMap.mailboxBounds(grid),
             )) {
                 val target = FarmMap.touchTarget(picture, 48f)
                 assertTrue(target.width >= 48f && target.height >= 48f)
