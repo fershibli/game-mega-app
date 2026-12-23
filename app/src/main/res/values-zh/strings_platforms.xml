@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_platforms">跳跳平台</string>
+    <string name="howto_platforms">带着小猫从左往右走过一段段短短的关卡，走到每一关尽头的小屋。按住十字键的箭头就会走，按“跳”（或向上的箭头，或点一下画面）就能跳过池塘、跳上台阶、跳过慢慢爬的蜗牛。碰到池塘或蜗牛，小猫会吓一跳：失去一颗心，回到最后到过的旗子那里，绝不会回到起点。每到一间小屋算一关，找回一颗心，并开始稍长一点的新关卡；关卡永远不会结束。简单很慢，有5颗心；中等有4颗，困难有3颗，池塘更宽，蜗牛更多。离开应用时游戏会自动暂停。</string>
+    <string name="platforms_score">关卡：%1$d · 最佳：%2$d</string>
+    <string name="platforms_hearts">心：%1$d / %2$d</string>
+    <string name="platforms_bump">哎呀，蜗牛！回到旗子那里。</string>
+    <string name="platforms_splash">扑通！回到旗子那里。</string>
+    <string name="platforms_flag">旗子！你的位置会记在这里。</string>
+    <string name="platforms_home">小屋到了！去下一关。</string>
+    <string name="platforms_over">心用完了。做得好！</string>
+    <string name="platforms_final">关卡：%1$d\n最佳：%2$d</string>
+    <string name="platforms_new_best">你的关卡最佳纪录！</string>
+    <string name="platforms_board">从侧面看的关卡，有地面、池塘和木板。第几关：%1$d</string>
+    <string name="platforms_left">向左走</string>
+    <string name="platforms_right">向右走</string>
+    <string name="platforms_up">跳</string>
+    <string name="platforms_jump">跳</string>
+    <string name="platforms_pause">暂停</string>
+    <string name="platforms_continue">继续</string>
+    <string name="platforms_start">开始</string>
+    <string name="platforms_paused">已暂停，慢慢来。</string>
+    <string name="platforms_ready">准备好了就开始吧</string>
+    <string name="tutorial_platforms_goal">带着小猫从左往右走，走到这一关尽头的小屋。</string>
+    <string name="tutorial_platforms_cat">这是你的小猫。按住箭头它就走，松开就停。</string>
+    <string name="tutorial_platforms_walk">按住向右的箭头它就往前走。这里它会自己走到池塘边。</string>
+    <string name="tutorial_platforms_pond">池塘要跳过去。水只会扑通一下，吓小猫一跳。</string>
+    <string name="tutorial_platforms_jump">轮到你了：按“跳”跳过池塘。</string>
+    <string name="tutorial_platforms_flag">旗子会记住你的位置：吓一跳以后，小猫会回到最后一面旗子，绝不会回到起点。</string>
+    <string name="tutorial_platforms_your_walk">现在用向右的箭头走到旗子那里。</string>
+    <string name="tutorial_platforms_snail">蜗牛爬得很慢。从它上面跳过去：碰到蜗牛会吓一跳。</string>
+    <string name="tutorial_platforms_hearts">每吓一跳失去一颗心。每到一间小屋找回一颗，并开始新的一关。关卡永远不会结束。</string>
+    <string name="tutorial_platforms_pause">「暂停」会停下一切，离开应用时游戏也会自动暂停。慢慢来。</string>
+    <string name="tutorial_platforms_end">散步愉快！</string>
+</resources>
