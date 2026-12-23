@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_cacheta">Cacheta</string>
+    <string name="game_cacheta">Cacheta (rummy)</string>
     <string name="howto_cacheta">Roba y descarta hasta que todas tus cartas formen escaleras y tríos; entonces pulsa ¡Bater! antes que el ordenador.</string>
     <string name="cacheta_variant_classic">Clásica</string>
     <string name="cacheta_variant_classic_desc">Dos barajas, 9 cartas cada uno, sin comodines.</string>

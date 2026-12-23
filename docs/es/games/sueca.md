@@ -1,4 +1,4 @@
-# Sueca
+# Sueca (triunfo)
 
 La sueca es el juego de parejas favorito de Portugal: tú y el compañero que tienes enfrente intentáis reunir más de la mitad de los 120 puntos. En Mili Games juegas con un **compañero (ordenador) contra dos jugadores del ordenador**, o cuatro personas juegan **por turnos en este teléfono**.
 

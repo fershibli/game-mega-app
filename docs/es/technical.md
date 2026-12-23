@@ -96,7 +96,7 @@ docs/<lang>/games/<game>.md       the Learn to play pages (copied into the app a
 app/src/test/                     unit, UI-flow, translation, screenshot and benchmark tests
 ```
 
-Piezas compartidas: `cards/` (baraja, dibujo de las cartas, asientos alrededor de una mesa, ayudas para los solitarios), `tricks/` (juegos de bazas: Sueca, Bisca, Corazones), `words/` (`WordKit`: diccionarios y teclados de los juegos de palabras), `numbers/` (teclado numérico y la lógica de sumas del Kakuro y del Sudoku de sumas), `arcade/` (inicio y pausa de los juegos en movimiento, y la mejor puntuación de cada nivel) y `eastern/` (un solo motor para el Ajedrez chino, el Ajedrez coreano y el Shogi).
+Piezas compartidas: `cards/` (baraja, dibujo de las cartas, asientos alrededor de una mesa, ayudas para los solitarios), `tricks/` (juegos de bazas: Sueca, Brisca, Corazones), `words/` (`WordKit`: diccionarios y teclados de los juegos de palabras), `numbers/` (teclado numérico y la lógica de sumas del Kakuro y del Sudoku de sumas), `arcade/` (inicio y pausa de los juegos en movimiento, y la mejor puntuación de cada nivel) y `eastern/` (un solo motor para el Ajedrez chino, el Ajedrez coreano y el Shogi).
 
 ## Navegación, configuración inicial y ajustes
 
@@ -203,7 +203,7 @@ Los demás rivales, en resumen:
 | Go | Fácil juega casi al azar pero captura las piedras en atari; Medio y Difícil ejecutan una búsqueda de árbol Monte Carlo ligera (UCT) dentro de un presupuesto de tiempo. Ningún nivel rellena sus propios ojos. |
 | Parchís | Todos los niveles hacen una jugada ganadora si la hay; después, Fácil juega al azar, Medio de forma voraz y Difícil mira una tirada por delante (expectimax). |
 | Truco | Imagina muchos repartos de las cartas no vistas, los juega hasta el final con una política sensata y cuenta su "probabilidad de ganar"; a partir de ella pide truco, acepta, sube y a veces farolea. |
-| Sueca, Bisca, Corazones, Escoba, Cacheta | Sentido de las cartas escrito a mano (llevarse puntos barato, cargar la baza segura de un compañero, guardar triunfos y ases); en Difícil, la Sueca y la Bisca también prueban cada carta contra repartos imaginados. |
+| Sueca, Brisca, Corazones, Escoba, Cacheta | Sentido de las cartas escrito a mano (llevarse puntos barato, cargar la baza segura de un compañero, guardar triunfos y ases); en Difícil, la Sueca y la Brisca también prueban cada carta contra repartos imaginados. |
 | Batalla naval | Fácil acierta los barcos solo por casualidad; Medio busca al azar y luego termina un barco que ha tocado; Difícil además apunta donde mejor caben los barcos que siguen a flote. |
 
 ### Benchmarks

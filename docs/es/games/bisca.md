@@ -1,6 +1,6 @@
-# Bisca
+# Brisca
 
-La bisca es el juego rápido de Portugal y Brasil, prima de la brisca: tres cartas en la mano, se roba después de cada baza y hay que reunir más de 60 de los 120 puntos. Antes de empezar eliges **¿Cuántos en la mesa?**: **2** (tú contra el ordenador) o **4** (tú y un compañero contra dos jugadores del ordenador). También se puede jugar **por turnos en este teléfono**.
+La brisca de Portugal y Brasil (allí la llaman *bisca*) es casi igual a la española, pero el **7** ocupa el lugar del 3 como segunda carta más fuerte. Es un juego rápido: tres cartas en la mano, se roba después de cada baza y hay que reunir más de 60 de los 120 puntos. Antes de empezar eliges **¿Cuántos en la mesa?**: **2** (tú contra el ordenador) o **4** (tú y un compañero contra dos jugadores del ordenador). También se puede jugar **por turnos en este teléfono**.
 
 ## Las cartas
 - 40 cartas: baraja normal sin los 8, 9 y 10. Cada uno recibe **3 cartas**.
