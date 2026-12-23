@@ -1738,8 +1738,8 @@ class ScreenshotTest {
     /** A Hard pyramid (one pass through the deck), now always a deal that can be cleared with that one pass. */
     @Test fun pyramidHardPt() = gameShot("game_pyramid_hard_pt", GameId.PYRAMID, Difficulty.HARD, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun pyramidHardDarkPt() = gameShot("game_pyramid_hard_dark_pt", GameId.PYRAMID, Difficulty.HARD, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
-    // Water rings: a Medium tank with two rings on a peg, a moment after holding the left pump.
-    private fun waterRingsShot(name: String, settings: Settings, difficulty: Difficulty = Difficulty.MEDIUM, placed: Int = 2, hold: Long = 1_300, after: Long = 500, side: String = "left") {
+    // Water rings: a Medium tank with two rings on a peg, while a pump is held (or a moment after it is let go).
+    private fun waterRingsShot(name: String, settings: Settings, difficulty: Difficulty = Difficulty.MEDIUM, placed: Int = 2, hold: Long = 1_300, after: Long = 0, side: String = "left") {
         val wr = io.github.fershibli.megagames.games.waterrings.WaterRings
         val fresh = wr.newGame(difficulty, 7L)
         val state = fresh.copy(onPeg = fresh.onPeg.mapIndexed { i, _ -> if (i < placed) i / 2 else -1 }, pumps = if (hold > 0) 14 else 0)
@@ -1755,17 +1755,22 @@ class ScreenshotTest {
         }
         repeat(100) { if (rule.onAllNodesWithTag("waterrings-left").fetchSemanticsNodes().isEmpty()) rule.mainClock.advanceTimeBy(100) }
         if (hold > 0) {
+            // The picture is taken while the pump is still held: the jet, its bubbles and rings on their way up.
             rule.onNodeWithTag("waterrings-$side").performTouchInput { down(center) }
             rule.mainClock.advanceTimeBy(hold)
-            rule.onNodeWithTag("waterrings-$side").performTouchInput { up() }
-            rule.mainClock.advanceTimeBy(after)
+            if (after > 0) {
+                rule.onNodeWithTag("waterrings-$side").performTouchInput { up() }
+                rule.mainClock.advanceTimeBy(after)
+            }
+            save(name)
+            if (after == 0L) rule.onNodeWithTag("waterrings-$side").performTouchInput { up() }
         } else {
             rule.mainClock.advanceTimeBy(300)
+            save(name)
         }
-        save(name)
     }
     @Test fun waterRings() = waterRingsShot("game_waterrings", Settings())
-    @Test fun waterRingsPt() = waterRingsShot("game_waterrings_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), hold = 2_400, after = 1_200)
+    @Test fun waterRingsPt() = waterRingsShot("game_waterrings_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), hold = 1_800, after = 1_500)
     @Test fun waterRingsDark() = waterRingsShot("game_waterrings_dark", Settings(darkMode = true), side = "right")
     @Test fun waterRingsHighContrast() = waterRingsShot("game_waterrings_high_contrast", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST))
     @Test fun waterRingsColorblind() = waterRingsShot("game_waterrings_colorblind", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.COLORBLIND), side = "right")

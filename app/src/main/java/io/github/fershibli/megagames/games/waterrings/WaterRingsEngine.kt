@@ -155,7 +155,7 @@ object WaterRings {
         val n = pegs(d)
         val length = rodLength(d)
         return List(n) { i ->
-            val base = HEIGHT * (if (i % 2 == 0) 0.8f else 0.7f)
+            val base = HEIGHT * (if (i % 2 == 0) 0.7f else 0.62f)
             RingPeg(0.2f + 0.6f * (i + 0.5f) / n, base - length, base)
         }
     }
@@ -240,7 +240,8 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
     init {
         // Rings already on a peg are stacked on it; the others rest side by side on the bottom.
         val loose = (0 until count).filter { state.onPeg[it] < 0 }
-        val spacing = min(2.15f * radius, 0.74f / max(1, loose.size))
+        // Spread from pump to pump, so the first press already lifts a ring.
+        val spacing = min(2.6f * radius, 0.8f / max(1, loose.size - 1))
         for ((k, i) in loose.withIndex()) {
             x[i] = 0.5f + (k - (loose.size - 1) / 2f) * spacing
             y[i] = WaterRings.HEIGHT - thickness
@@ -544,6 +545,12 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
             val turn = if (s == 0) 1f else -1f
             u += turn * k * (-dy)
             v += turn * k * dx
+            // Along the bottom the water is drawn towards the working pump, feeding its jet.
+            if (pr > 0f) {
+                val toPump = WaterRings.NOZZLE_X[s] - px
+                val nearFloor = exp(-(WaterRings.HEIGHT - py) / 0.09f)
+                u += pr * SUCK * toPump / (abs(toPump) + 0.04f) * nearFloor * exp(-abs(toPump) / 0.55f)
+            }
             // Where the jet meets the surface, the water spreads out to both sides.
             val hit = WaterRings.NOZZLE_X[s] + dirX / JET_COS * (WaterRings.NOZZLE_Y - WaterRings.SURFACE)
             val sx = px - hit
@@ -610,7 +617,7 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
     }
 
     companion object {
-        const val BUBBLES = 48
+        const val BUBBLES = 80
         const val SPECKS = 28
         private const val PI_F = PI.toFloat()
         /** Longest step of the physics, in seconds. */
@@ -632,6 +639,7 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
         private const val WHIRL_SIZE = 0.65f
         private const val WHIRL_Y = WaterRings.HEIGHT * 0.45f
         private const val SPREAD = 0.9f
+        private const val SUCK = 0.55f
         private const val STIR = 0.012f
         /** How quickly a ring follows the water (per second), and its sinking speed in still water. */
         private const val DRAG = 4f
