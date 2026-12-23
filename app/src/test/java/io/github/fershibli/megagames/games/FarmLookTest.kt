@@ -118,8 +118,9 @@ class FarmLookTest {
             assertEquals(1, arts.map { it.width }.toSet().size)
             assertTrue(arts.zipWithNext().all { (a, b) -> b.height >= a.height })
         }
-        assertEquals(22, FarmBuildingArt.houses[0].width)
-        assertEquals(24, FarmBuildingArt.barns[0].width)
+        // Isometric pictures as wide as the diamonds of their 3 × 3 blocks (issue #111).
+        assertEquals(FarmMap.HOUSE.area.widthSquares, FarmBuildingArt.houses[0].width)
+        assertEquals(FarmMap.BARN.area.widthSquares, FarmBuildingArt.barns[0].width)
         // The truck fits one tile (a tile is 14 squares wide), whatever the level.
         assertTrue(FarmBuildingArt.trucks.all { it.width <= 10 })
         // The lake: the oval for three levels, then the bigger geometric one; it never gets smaller.
@@ -186,7 +187,7 @@ class FarmLookTest {
         out += Piece("barn", FarmMap.BARN.depth, squares(FarmBuildingArt.barns[barn], FarmMap.barnFoot(grid), px))
         out += Piece("truck", FarmMap.TRUCK.depth, squares(FarmBuildingArt.trucks[truck], FarmMap.truckFoot(grid), px))
         // The sails turn: every turn counts.
-        out += Piece("mill", FarmMap.MILL.depth, FarmBuildingArt.mills[mill].flatMap { squares(it, FarmMap.millFoot(grid) + Offset(0f, px), px) })
+        out += Piece("mill", FarmMap.MILL.depth, FarmBuildingArt.mills[mill].flatMap { squares(it, FarmMap.millFoot(grid), px) })
         val look = FarmBuildingArt.lakes[lake]
         val center = FarmMap.lakeCenter(grid)
         val left = floor(center.x - FarmSprites.pond.width * px / 2)
@@ -285,8 +286,11 @@ class FarmLookTest {
             for (levels in combos) {
                 val pieces = buildings(grid, px, levels)
                 val where = "levels $levels at ${w}x$h, $plots beds, $pens animals"
-                // Buildings, the mill and the lake never touch each other (the barn eave and the truck are the old exception, kept as it was).
+                // Buildings, the mill and the lake never touch each other more than at the first level. The truck stands in the
+                // yard in front of the house and the barn, so its taller levels may cover more of them, drawn in front.
+                val row = setOf("house", "truck", "barn")
                 for (i in pieces.indices) for (j in i + 1 until pieces.size) {
+                    if (pieces[i].name in row && pieces[j].name in row && "truck" in setOf(pieces[i].name, pieces[j].name)) continue
                     val was = firstPieces[i].squares.count(firstPieces[j].squares)
                     val now = pieces[i].squares.count(pieces[j].squares)
                     assertTrue("${pieces[i].name} and ${pieces[j].name}: $now squares touch, $was at the first level; $where", now <= was)
@@ -308,7 +312,7 @@ class FarmLookTest {
     fun atEveryLevelAndFarmSizeNothingStandsOverAnythingElse() {
         // Backlog item 29: the lake behind the house and the mill, the field and the paddock side by side. No building,
         // the mill or the lake touches a bed with its ripe crop, an animal with its bubbles, a tree, a bush or each
-        // other (only the house, the truck and the barn keep the little touch they always had, see above).
+        // other (only the truck, parked in the yard in front of the house and the barn, may stand over them).
         val row = setOf("house", "truck", "barn")
         for ((w, h) in sizes) for ((plots, pens) in farms) {
             val grid = board(w, h, plots, pens).grid
@@ -321,7 +325,7 @@ class FarmLookTest {
                     assertFalse("${piece.name} over ${thing.name}; $where", piece.squares.touches(thing.squares))
                 }
                 for (i in pieces.indices) for (j in i + 1 until pieces.size) {
-                    if (pieces[i].name in row && pieces[j].name in row) continue
+                    if (pieces[i].name in row && pieces[j].name in row && "truck" in setOf(pieces[i].name, pieces[j].name)) continue
                     assertFalse("${pieces[i].name} and ${pieces[j].name}; $where", pieces[i].squares.touches(pieces[j].squares))
                 }
             }

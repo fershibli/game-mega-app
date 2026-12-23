@@ -83,7 +83,7 @@ data class FarmArea(val col: Int, val row: Int, val cols: Int = 1, val rows: Int
 /**
  * Something standing on the farm: the [area] it takes up and the spot ([spotCol], [spotRow], in
  * map cells) where its picture stands, which is the middle of the area unless the thing kept an
- * older spot inside it (the buildings keep the places they have had since #135).
+ * older spot inside it (the truck keeps the place it has had since #135).
  */
 class FarmThing(
     val name: String,
@@ -96,6 +96,14 @@ class FarmThing(
 
     /** How near the front the thing is drawn (see [FarmArea.depth]). */
     val depth: Float get() = area.depth
+
+    /**
+     * Where an isometric picture of the thing stands (the bottom middle of the picture): below the
+     * middle of its area by a quarter of the diamond's width in squares, so a picture as wide as the
+     * diamond has its own diamond centered on the area, and on its very corners when a square is
+     * exactly a 14th of a tile (issue #111: the house, the barn, the mill and the oven).
+     */
+    fun isoFoot(grid: IsoGrid): Offset = spot(grid) + Offset(0f, area.widthSquares / 4f * farmPixel(grid))
 
     override fun toString() = "$name $area"
 }
