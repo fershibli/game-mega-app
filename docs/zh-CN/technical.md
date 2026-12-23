@@ -49,7 +49,7 @@ MainActivity
  └─ MegaGamesApp (state machine, see "Navigation")
      ├─ MegaGamesTheme ── palette (6 variants), language, text and piece size, settings as CompositionLocals
      ├─ SetupScreen (first run) / HomeScreen / SettingsScreen
-     ├─ IntroScreen → VariantScreen → ModeScreen → DifficultyScreen → TableScreen
+     ├─ StartScreen
      ├─ HowToScreen (Learn to play page) / TutorialScreen (lesson on the game's own board)
      └─ GameScreen ── TopBar + gear, in-game settings, "continue?", restart and end-of-game dialogs
           └─ GameContent(game) ── one composable per game
@@ -100,7 +100,7 @@ app/src/test/                     unit, UI-flow, translation, screenshot and ben
 
 ## 导航、初始设置与设置项
 
-- **导航** 是一个 `sealed interface Screen`。从菜单到游戏，每个界面只问一件事，而且游戏只显示自己有的步骤：`Intro`（玩法说明或进入游戏）→ `ChooseVariant`（规则）→ `ChooseMode`（和电脑一起玩或轮流玩）→ `ChooseDifficulty`（同时选择比赛局数和时间限制）→ `ChooseTable`（几个人一起玩）。手机的返回键退回一步；在游戏中则打开/关闭游戏内设置，所以不会误离开一局游戏。
+- **导航** 是一个 `sealed interface Screen`。从菜单到游戏只有一个页面，`Start`（`StartScreen`）：玩法说明和这个游戏的所有问题（规则、和电脑一起玩或轮流玩、难度、几个人一起玩、比赛局数和时间限制），每个问题是一排大选项，上次的选择已经选好（`ChoiceStore`，它也保存每个游戏的难度），所以按 **开始玩** 就开始游戏。游戏只显示自己有的问题。手机的返回键回到游戏列表；在游戏中则打开/关闭游戏内设置，所以不会误离开一局游戏。
 - **初始设置**：全新安装时，`SetupScreen` 会问几个问题，一屏一个（文字大小、用哪只手、游戏怎样排列、浅色还是深色、难度）。每个回答都会立即保存为一项设置。`skipSetupForExistingUser` 只运行一次：从没有初始设置的版本升级上来的人（手机上已经有保存的设置、进行中的游戏或世界）永远不会看到它。
 - **设置** 是一个不可变的 `data class`，每次修改都写入 `SharedPreferences`，并通过 `CompositionLocal` 提供给整个界面。未知的值会回退到默认值，因此旧的设置文件仍能正常读取。
 - **记住的选择**（`ChoiceStore`）不属于设置：每款游戏上次选的规则、玩法、座位、比赛局数和时间限制（预先选好，点一下就能开始游戏），在应用语言下不可用的游戏所选的语言，每个缩放提示已经显示过的次数，以及主屏幕的排列顺序（“最近玩的在前”，分组列表和单一列表各保存一份）。

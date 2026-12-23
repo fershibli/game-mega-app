@@ -238,6 +238,7 @@ fun SettingsScreen(
                             )
                         }
                     }
+                    Text(stringResource(R.string.default_difficulty_desc), style = MaterialTheme.typography.bodyMedium, color = p.textMuted)
                 }
 
                 Section(stringResource(R.string.section_pace_motion)) {

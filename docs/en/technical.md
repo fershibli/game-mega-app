@@ -49,7 +49,7 @@ MainActivity
  └─ MegaGamesApp (state machine, see "Navigation")
      ├─ MegaGamesTheme ── palette (6 variants), language, text and piece size, settings as CompositionLocals
      ├─ SetupScreen (first run) / HomeScreen / SettingsScreen
-     ├─ IntroScreen → VariantScreen → ModeScreen → DifficultyScreen → TableScreen
+     ├─ StartScreen
      ├─ HowToScreen (Learn to play page) / TutorialScreen (lesson on the game's own board)
      └─ GameScreen ── TopBar + gear, in-game settings, "continue?", restart and end-of-game dialogs
           └─ GameContent(game) ── one composable per game
@@ -100,7 +100,7 @@ Shared pieces: `cards/` (deck, card drawing, seats around a table, solitaire hel
 
 ## Navigation, first-run setup and settings
 
-- **Navigation** is a `sealed interface Screen`. From the menu to a game each screen asks one thing, and a game only shows the steps it has: `Intro` (Learn to play or Go to the game) → `ChooseVariant` (the rules) → `ChooseMode` (with the computer or taking turns) → `ChooseDifficulty` (with the match length and the time limit) → `ChooseTable` (how many at the table). The phone's Back button goes one step back, and inside a game it toggles the in-game settings, so a game is never left by accident.
+- **Navigation** is a `sealed interface Screen`. From the menu to a game there is one page, `Start` (`StartScreen`): Learn to play and every question the game has (the rules, with the computer or taking turns, the difficulty, how many at the table, the match length and the time limit), each a row of big options with the last answers chosen (`ChoiceStore`, which also keeps the level of each game), so **Play** starts the game. A game only shows the questions it has. The phone's Back button goes back to the list, and inside a game it toggles the in-game settings, so a game is never left by accident.
 - **First-run setup**: on a fresh install `SetupScreen` asks a few questions, one per screen (text size, hand, how the games are listed, light or dark, difficulty). Each answer is saved as a setting at once. `skipSetupForExistingUser` runs once: someone updating from a version without the setup (a stored setting, a game in progress or a world already on the phone) never sees it.
 - **Settings** are an immutable `data class` saved to `SharedPreferences` on every change and provided to the whole UI through `CompositionLocal`s. Unknown values fall back to the default, so old settings files keep loading.
 - **Remembered choices** (`ChoiceStore`) are not settings: the rules, the way of playing, the seats, the match length and the time limit picked last time for each game (preselected, so one tap starts the game), the language picked for a game that is not available in the app language, how many times each zoom hint was shown, and the order of the home screen ("recently played first", kept both for the grouped list and for the single list).

@@ -33,19 +33,18 @@ import io.github.fershibli.megagames.core.rememberChoiceStore
 import io.github.fershibli.megagames.core.rememberWorldStore
 import io.github.fershibli.megagames.games.tutorialOf
 import io.github.fershibli.megagames.ui.components.BigDialog
-import io.github.fershibli.megagames.ui.screens.DifficultyScreen
+import io.github.fershibli.megagames.ui.screens.GameChoices
 import io.github.fershibli.megagames.ui.screens.GameScreen
 import io.github.fershibli.megagames.ui.screens.HomeOrder
 import io.github.fershibli.megagames.ui.screens.HomeScreen
 import io.github.fershibli.megagames.ui.screens.HowToScreen
-import io.github.fershibli.megagames.ui.screens.IntroScreen
 import io.github.fershibli.megagames.ui.screens.LanguageFallbackDialog
-import io.github.fershibli.megagames.ui.screens.ModeScreen
+import io.github.fershibli.megagames.ui.screens.levelFor
+import io.github.fershibli.megagames.ui.screens.offersMode
 import io.github.fershibli.megagames.ui.screens.SettingsScreen
 import io.github.fershibli.megagames.ui.screens.SetupScreen
-import io.github.fershibli.megagames.ui.screens.TableScreen
+import io.github.fershibli.megagames.ui.screens.StartScreen
 import io.github.fershibli.megagames.ui.screens.TutorialScreen
-import io.github.fershibli.megagames.ui.screens.VariantScreen
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
 
@@ -53,21 +52,16 @@ import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
  * Screens of the app. Navigation is a tiny state machine: no navigation library is needed.
  * [language] is the language a game is pinned to (see [GameLanguages]); `null` follows the app.
  *
- * From the menu to a game, each screen asks one thing: [Intro] (learn to play, or go to the game),
- * then [ChooseVariant] (the rules), [ChooseMode] (with the computer or taking turns),
- * [ChooseDifficulty] and [ChooseTable]. A game only shows the steps it has.
+ * From the menu to a game there is one page, [Start]: the game's picture, "Learn to play" and
+ * every question the game has (rules, who plays, level, table, match, time limit), with the last
+ * answers chosen, so "Play" starts it.
  */
 sealed interface Screen {
     data object Home : Screen
     data object Settings : Screen
     /** The questions of the first time the app opens (also opened again from the settings). */
     data object Setup : Screen
-    data class Intro(val game: GameId, val language: AppLanguage? = null) : Screen
-    data class ChooseVariant(val game: GameId, val language: AppLanguage? = null) : Screen
-    /** [together] is the way to preselect when coming back from a later step; `null` is the way played last time. */
-    data class ChooseMode(val game: GameId, val variant: GameVariant?, val language: AppLanguage? = null, val together: Boolean? = null) : Screen
-    data class ChooseDifficulty(val game: GameId, val variant: GameVariant?, val language: AppLanguage? = null) : Screen
-    data class ChooseTable(val game: GameId, val variant: GameVariant?, val difficulty: Difficulty, val together: Boolean, val language: AppLanguage? = null) : Screen
+    data class Start(val game: GameId, val language: AppLanguage? = null) : Screen
     data class HowTo(val game: GameId, val language: AppLanguage?, val back: Screen) : Screen
     /** The lesson played on the game's board, for the games that have one. */
     data class Tutorial(val game: GameId, val language: AppLanguage?, val back: Screen) : Screen
@@ -128,56 +122,52 @@ fun MegaGamesApp(
         screen = Screen.Playing(game, saved.difficulty, game.variant(saved.variant), saved.setup, saved, language)
     }
 
-    // Match length and time limit chosen with the level (kept until the game starts).
-    var options by remember { mutableStateOf(1 to 0) }
-
-    fun start(game: GameId, difficulty: Difficulty, variant: GameVariant?, chosen: PlaySetup = PlaySetup(), language: AppLanguage? = null) {
-        val setup = chosen.copy(
-            bestOf = if (game.offersMatches && !chosen.together) options.first else 1,
-            minutes = if (game.offersTimeLimit) options.second else 0,
+    // The answers of a game's start page, from what was chosen the last time it was played.
+    fun lastChoices(game: GameId): GameChoices {
+        val variant = game.variant(choiceStore.lastVariant(game))
+        val seats = choiceStore.lastSeats(game)
+        val teams = choiceStore.lastTeams(game)
+        val table = if (game.tables.size > 1) {
+            game.tables.firstOrNull { it.seats == seats && it.teams == teams } ?: game.tables.firstOrNull { it.seats == seats } ?: game.tables.first()
+        } else {
+            game.tables.firstOrNull()
+        }
+        return GameChoices(
+            variant = variant,
+            together = game.offersMode(variant) && choiceStore.lastTogether(game),
+            // A game never played starts on the default level of the settings.
+            difficulty = game.levelFor(choiceStore.lastDifficulty(game) ?: settings.defaultDifficulty),
+            table = table,
+            bestOf = choiceStore.lastBestOf(game),
+            minutes = choiceStore.lastMinutes(game),
         )
+    }
+
+    // A new game with the answers of its start page, which are remembered for next time.
+    fun start(game: GameId, choices: GameChoices, language: AppLanguage?) {
+        val together = choices.together && game.offersMode(choices.variant)
+        // People taking turns need no level: the computer doesn't play.
+        val vsComputer = game.hasDifficulty && !together
+        val difficulty = if (vsComputer) game.levelFor(choices.difficulty) else settings.defaultDifficulty
+        val table = choices.table?.takeIf { it in game.tables } ?: game.tables.firstOrNull()
+        val setup = PlaySetup(
+            together = together,
+            seats = table?.seats ?: 0,
+            teams = table?.teams ?: 0,
+            bestOf = if (game.offersMatches && !together) choices.bestOf else 1,
+            minutes = if (game.offersTimeLimit) choices.minutes else 0,
+        )
+        choices.variant?.let { choiceStore.rememberVariant(game, it) }
+        if (vsComputer) choiceStore.rememberDifficulty(game, difficulty)
         choiceStore.recordPlayed(game)
         choiceStore.rememberSetup(game, setup)
         // Pastimes (a pet, a farm) keep their own lasting world and leave the game in progress alone.
         if (game.hasDifficulty) saveStore.clear(game)
-        screen = Screen.Playing(game, difficulty, variant, setup, null, language)
-    }
-
-    // Then how many sit at the table, when the game offers a choice.
-    fun afterDifficulty(game: GameId, variant: GameVariant?, difficulty: Difficulty, together: Boolean, language: AppLanguage?) {
-        if (game.tables.size > 1) screen = Screen.ChooseTable(game, variant, difficulty, together, language)
-        else start(game, difficulty, variant, game.tables.firstOrNull().let { PlaySetup(together, it?.seats ?: 0, it?.teams ?: 0) }, language)
-    }
-
-    // People taking turns need no level: the computer doesn't play.
-    fun afterMode(game: GameId, variant: GameVariant?, together: Boolean, language: AppLanguage?) {
-        if (!together && game.hasDifficulty) screen = Screen.ChooseDifficulty(game, variant, language)
-        else afterDifficulty(game, variant, settings.defaultDifficulty, together, language)
-    }
-
-    fun offersMode(game: GameId, variant: GameVariant?) = game.takeTurns && variant?.takeTurns != false
-
-    // After the rules, who plays (when the game can be played taking turns), then the level.
-    fun afterVariant(game: GameId, variant: GameVariant?, language: AppLanguage?) {
-        if (offersMode(game, variant)) screen = Screen.ChooseMode(game, variant, language)
-        else afterMode(game, variant, together = false, language = language)
-    }
-
-    // The choices of a game, from the first one it has.
-    fun choose(game: GameId, language: AppLanguage?) {
-        options = choiceStore.lastBestOf(game) to choiceStore.lastMinutes(game)
-        if (game.variants.isNotEmpty()) screen = Screen.ChooseVariant(game, language) else afterVariant(game, null, language)
-    }
-
-    // The step before the level (and before the table, for people taking turns).
-    fun beforeLevel(game: GameId, variant: GameVariant?, language: AppLanguage?, together: Boolean): Screen = when {
-        offersMode(game, variant) -> Screen.ChooseMode(game, variant, language, together)
-        game.variants.isNotEmpty() -> Screen.ChooseVariant(game, language)
-        else -> Screen.Intro(game, language)
+        screen = Screen.Playing(game, difficulty, choices.variant, setup, null, language)
     }
 
     fun open(game: GameId, language: AppLanguage?) {
-        screen = Screen.Intro(game, language)
+        screen = Screen.Start(game, language)
     }
 
     // A new game of [game]: one not available in the app language asks which language to play in first.
@@ -213,56 +203,17 @@ fun MegaGamesApp(
                     settingsStore.setupDone = true
                     screen = Screen.Home
                 })
-                is Screen.Intro -> {
+                is Screen.Start -> {
                     BackHandler { screen = Screen.Home }
-                    IntroScreen(
+                    StartScreen(
                         game = s.game,
-                        onPlay = { choose(s.game, s.language) },
+                        initial = remember(s.game) { lastChoices(s.game) },
+                        onPlay = { start(s.game, it, s.language) },
                         // A game with a lesson teaches on its board first; the page of rules is one tap away from there.
                         onLearn = { screen = if (tutorialOf(s.game) != null) Screen.Tutorial(s.game, s.language, s) else Screen.HowTo(s.game, s.language, s) },
                         onBack = { screen = Screen.Home },
                         onSettings = { screen = Screen.Settings },
                         language = s.language,
-                    )
-                }
-                is Screen.ChooseVariant -> {
-                    val back = { screen = Screen.Intro(s.game, s.language) }
-                    BackHandler { back() }
-                    VariantScreen(
-                        game = s.game,
-                        initial = s.game.variant(choiceStore.lastVariant(s.game))!!,
-                        onConfirm = {
-                            choiceStore.rememberVariant(s.game, it)
-                            afterVariant(s.game, it, s.language)
-                        },
-                        onBack = back,
-                        onSettings = { screen = Screen.Settings },
-                        language = s.language,
-                    )
-                }
-                is Screen.ChooseMode -> {
-                    val back = { screen = if (s.game.variants.isNotEmpty()) Screen.ChooseVariant(s.game, s.language) else Screen.Intro(s.game, s.language) }
-                    BackHandler { back() }
-                    ModeScreen(
-                        game = s.game,
-                        initialTogether = s.together ?: choiceStore.lastTogether(s.game),
-                        onConfirm = { afterMode(s.game, s.variant, it, s.language) },
-                        onBack = back,
-                        onSettings = { screen = Screen.Settings },
-                    )
-                }
-                is Screen.ChooseDifficulty -> {
-                    val back = { screen = beforeLevel(s.game, s.variant, s.language, together = false) }
-                    BackHandler { back() }
-                    DifficultyScreen(
-                        game = s.game,
-                        initial = settings.defaultDifficulty,
-                        onConfirm = { afterDifficulty(s.game, s.variant, it, together = false, language = s.language) },
-                        onBack = back,
-                        onSettings = { screen = Screen.Settings },
-                        initialBestOf = choiceStore.lastBestOf(s.game).takeIf { s.game.offersMatches },
-                        initialMinutes = choiceStore.lastMinutes(s.game).takeIf { s.game.offersTimeLimit },
-                        onOptions = { bestOf, minutes -> options = bestOf to minutes },
                     )
                 }
                 is Screen.HowTo -> {
@@ -276,25 +227,6 @@ fun MegaGamesApp(
                         lesson = tutorialOf(s.game)!!,
                         onExit = { screen = s.back },
                         onRules = { screen = Screen.HowTo(s.game, s.language, s.back) },
-                        onSettings = { screen = Screen.Settings },
-                        language = s.language,
-                    )
-                }
-                is Screen.ChooseTable -> {
-                    val back = {
-                        screen = if (!s.together && s.game.hasDifficulty) Screen.ChooseDifficulty(s.game, s.variant, s.language)
-                        else beforeLevel(s.game, s.variant, s.language, s.together)
-                    }
-                    BackHandler { back() }
-                    val last = choiceStore.lastSeats(s.game)
-                    val lastTeams = choiceStore.lastTeams(s.game)
-                    TableScreen(
-                        game = s.game,
-                        together = s.together,
-                        initial = s.game.tables.firstOrNull { it.seats == last && it.teams == lastTeams }
-                            ?: s.game.tables.firstOrNull { it.seats == last } ?: s.game.tables.first(),
-                        onConfirm = { start(s.game, s.difficulty, s.variant, PlaySetup(s.together, it.seats, it.teams), s.language) },
-                        onBack = back,
                         onSettings = { screen = Screen.Settings },
                         language = s.language,
                     )
@@ -317,10 +249,10 @@ fun MegaGamesApp(
                     },
                     // Leaving keeps the game in progress (a finished game has already been forgotten).
                     onExit = { screen = Screen.Home },
-                    // Back to the rules / mode / level / table choice of the same game, the last choices preselected.
+                    // Back to the start page of the same game, the last choices chosen.
                     onNewOptions = {
                         saveStore.clear(s.game)
-                        choose(s.game, s.language)
+                        screen = Screen.Start(s.game, s.language)
                     }.takeIf { s.game.hasDifficulty || s.game.variants.isNotEmpty() },
                 )
             }
