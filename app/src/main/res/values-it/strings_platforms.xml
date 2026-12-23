@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_platforms">Piattaforme</string>
+    <string name="howto_platforms">Accompagna il tuo gattino da sinistra a destra attraverso livelli brevi, fino alla casetta alla fine di ognuno. Tieni premuta una freccia della croce per camminare e premi Salta (o la freccia in alto, o tocca la scena) per saltare gli stagni, salire i gradini e passare sopra le lumache lente. Uno stagno o una lumaca fanno spaventare il gattino: perde un cuore e torna all’ultima bandiera raggiunta, mai all’inizio. Ogni casetta conta un livello, restituisce un cuore e apre un nuovo livello, un po’ più lungo; i livelli non finiscono mai. Facile è lento e ha 5 cuori; Medio ne ha 4 e Difficile 3, con stagni più larghi e più lumache. Il gioco si mette in pausa da solo quando esci.</string>
+    <string name="platforms_score">Livelli: %1$d · Record: %2$d</string>
+    <string name="platforms_hearts">Cuori: %1$d su %2$d</string>
+    <string name="platforms_bump">Ops, una lumaca! Di nuovo alla bandiera.</string>
+    <string name="platforms_splash">Splash! Di nuovo alla bandiera.</string>
+    <string name="platforms_flag">Una bandiera! Il tuo posto è conservato qui.</string>
+    <string name="platforms_home">La casetta! Al livello successivo.</string>
+    <string name="platforms_over">Niente più cuori. Bravo!</string>
+    <string name="platforms_final">Livelli: %1$d\nRecord: %2$d</string>
+    <string name="platforms_new_best">Il tuo record di livelli!</string>
+    <string name="platforms_board">Livello visto di lato, con terreno, stagni e assi. Livello numero: %1$d</string>
+    <string name="platforms_left">Cammina a sinistra</string>
+    <string name="platforms_right">Cammina a destra</string>
+    <string name="platforms_up">Salta</string>
+    <string name="platforms_jump">Salta</string>
+    <string name="platforms_pause">Pausa</string>
+    <string name="platforms_continue">Continua</string>
+    <string name="platforms_start">Inizia</string>
+    <string name="platforms_paused">In pausa. Con calma.</string>
+    <string name="platforms_ready">Inizia quando vuoi</string>
+    <string name="tutorial_platforms_goal">Accompagna il gattino da sinistra a destra, fino alla casetta alla fine del livello.</string>
+    <string name="tutorial_platforms_cat">Questo è il tuo gattino. Cammina mentre tieni premuta una freccia e si ferma quando la lasci.</string>
+    <string name="tutorial_platforms_walk">Tenere premuta la freccia destra lo fa avanzare. Qui cammina da solo fino allo stagno.</string>
+    <string name="tutorial_platforms_pond">Gli stagni si attraversano con un salto. L’acqua dà solo uno splash e uno spavento.</string>
+    <string name="tutorial_platforms_jump">Tocca a te: premi Salta per saltare lo stagno.</string>
+    <string name="tutorial_platforms_flag">Le bandiere conservano il tuo posto: dopo uno spavento, il gattino torna all’ultima bandiera, mai all’inizio.</string>
+    <string name="tutorial_platforms_your_walk">Ora cammina fino alla bandiera con la freccia destra.</string>
+    <string name="tutorial_platforms_snail">Le lumache avanzano piano. Saltale: toccarne una fa spaventare.</string>
+    <string name="tutorial_platforms_hearts">Ogni spavento costa un cuore. Ogni casetta ne restituisce uno e apre un nuovo livello. I livelli non finiscono mai.</string>
+    <string name="tutorial_platforms_pause">Pausa ferma tutto, e il gioco si mette in pausa da solo quando esci. Con calma.</string>
+    <string name="tutorial_platforms_end">Buona passeggiata!</string>
+</resources>
