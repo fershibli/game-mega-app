@@ -1637,4 +1637,15 @@ class ScreenshotTest {
         rule.mainClock.advanceTimeBy((io.github.fershibli.megagames.games.bottles.pourMillis(io.github.fershibli.megagames.games.bottles.Bottles.SMALL, 2) * at).toLong())
         save(name)
     }
+
+    /** Solitaire: the style of play (turn 1 or 3 cards) is chosen before the level, which now says how winnable the deal is. */
+    private fun solitaireStyleShot(name: String, settings: Settings) = shot(name, settings) {
+        io.github.fershibli.megagames.ui.screens.VariantScreen(GameId.SOLITAIRE, GameId.SOLITAIRE.variants.first(), {}, {}, {})
+    }
+    @Test fun solitaireStylePt() = solitaireStyleShot("solitaire_style_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun solitaireStyleDarkPt() = solitaireStyleShot("solitaire_style_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    @Test fun solitaireStyleBigTextPt() = solitaireStyleShot("solitaire_style_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+    @Test fun solitaireStyleEnglish() = solitaireStyleShot("solitaire_style", Settings())
+    /** An Easy deal turning three cards. */
+    @Test fun solitaireDraw3EasyPt() = gameShot("game_solitaire_draw3_easy_pt", GameId.SOLITAIRE, Difficulty.EASY, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), variant = "draw3")
 }

@@ -130,6 +130,10 @@
     <string name="solitaire_passes">دورات الرزمة المتبقية: %1$d</string>
     <string name="solitaire_finish">إنهاء</string>
     <string name="solitaire_no_hint">لا توجد حركة واضحة. جرّب الرزمة.</string>
+    <string name="solitaire_variant_draw1">اقلب ورقة واحدة</string>
+    <string name="solitaire_variant_draw1_desc">ورقة واحدة في كل مرة من الرزمة. كل ورقة في الرزمة سهلة الوصول.</string>
+    <string name="solitaire_variant_draw3">اقلب 3 أوراق</string>
+    <string name="solitaire_variant_draw3_desc">ثلاث أوراق في كل مرة، ولا يُلعب إلا بالورقة العليا. الطريقة الكلاسيكية، أصعب قليلًا.</string>
 
     <!-- Reversi -->
     <string name="reversi_tie">تعادل!</string>

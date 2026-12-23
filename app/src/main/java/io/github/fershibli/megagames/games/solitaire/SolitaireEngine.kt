@@ -1,11 +1,8 @@
 package io.github.fershibli.megagames.games.solitaire
 
-import io.github.fershibli.megagames.core.Difficulty
 import io.github.fershibli.megagames.games.cards.Card
-import io.github.fershibli.megagames.games.cards.Decks
 import io.github.fershibli.megagames.games.cards.Suit
 import kotlinx.serialization.Serializable
-import kotlin.random.Random
 
 @Serializable
 data class TCard(val card: Card, val faceUp: Boolean)
@@ -21,10 +18,9 @@ sealed interface Pile {
 data class Move(val from: Pile, val cardIndex: Int, val to: Pile)
 
 /**
- * Klondike solitaire rules.
- * - Easy: draw 1 card, unlimited passes through the stock.
- * - Medium: draw 3 cards, unlimited passes.
- * - Hard: draw 3 cards, at most 3 passes.
+ * Klondike solitaire rules. [drawCount] (1 or 3 cards) is the style of play chosen before the game
+ * ([SolitaireStyles]); the level only picks how winnable the deal is ([SolitaireDeals]). Games
+ * saved before that may still have a limit of passes through the stock ([passesLeft]).
  */
 @Serializable
 data class SolitaireState(
@@ -46,18 +42,19 @@ data class SolitaireState(
     val canRecycle: Boolean get() = stock.isEmpty() && waste.isNotEmpty() && passesLeft != 0
 
     companion object {
-        fun deal(difficulty: Difficulty, random: Random): SolitaireState {
-            val deck = Decks.standard(random).toMutableList()
+        /** Deals [deck] (a shuffled 52-card deck, dealt from its end): seven columns, the rest is the stock. */
+        fun deal(deck: List<Card>, drawCount: Int): SolitaireState {
+            val rest = deck.toMutableList()
             val tableau = (0 until 7).map { col ->
-                (0..col).map { row -> TCard(deck.removeAt(deck.lastIndex), faceUp = row == col) }
+                (0..col).map { row -> TCard(rest.removeAt(rest.lastIndex), faceUp = row == col) }
             }
             return SolitaireState(
-                stock = deck,
+                stock = rest,
                 waste = emptyList(),
                 foundations = List(4) { emptyList() },
                 tableau = tableau,
-                drawCount = if (difficulty == Difficulty.EASY) 1 else 3,
-                passesLeft = if (difficulty == Difficulty.HARD) 2 else -1,
+                drawCount = drawCount,
+                passesLeft = -1,
             )
         }
     }
