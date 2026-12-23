@@ -840,7 +840,8 @@ class FarmTest {
                 }
                 // Left to right along the lane: the house, the truck, the barn.
                 assertTrue("$house $truck $barn", house.center.x < truck.center.x && truck.center.x < barn.center.x)
-                assertFalse(house.overlaps(barn))
+                // Their pictures never touch (checked square by square in FarmLookTest); their frames may, on the yard.
+                assertTrue("$house $barn", house.right <= barn.left + grid.tileW)
                 // The truck fits one tile and stands in the middle of its gravel tile, on the strip behind the lane.
                 assertTrue("$truck", truck.width <= grid.tileW + px)
                 val tile = grid.cellAt(FarmMap.truckFoot(grid) - androidx.compose.ui.geometry.Offset(0f, 1f))

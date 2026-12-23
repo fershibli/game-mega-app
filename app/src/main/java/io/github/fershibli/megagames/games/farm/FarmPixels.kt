@@ -122,8 +122,8 @@ object FarmMap {
      * the mill, it is off the map, so the farm does not grow. This is the middle of the first lake
      * (the oval); its area ([LAKE]) is the 4 × 3 block of meadow under the biggest lake.
      */
-    const val LAKE_COL = -5.3f
-    const val LAKE_ROW = -5.4f
+    const val LAKE_COL = -6.3f
+    const val LAKE_ROW = -7.4f
 
     /**
      * The tile of the pickup truck: on the yard in front of the house and the barn, between them,
@@ -162,10 +162,10 @@ object FarmMap {
      * The mill: 3 × 3 tiles of meadow at the back left, to the left of the oven, clear of the
      * paddock below it (and of the bubbles over its animals).
      */
-    val MILL = FarmThing("mill", FarmArea(-7, -1, 3, 3))
+    val MILL = FarmThing("mill", FarmArea(-7, -2, 3, 3))
 
     /** The lake: 4 × 3 tiles of meadow behind the house and the mill; its spot is the middle of the first oval. */
-    val LAKE = FarmThing("lake", FarmArea(-7, -7, 4, 3), LAKE_COL, LAKE_ROW)
+    val LAKE = FarmThing("lake", FarmArea(-8, -9, 4, 3), LAKE_COL, LAKE_ROW)
 
     /**
      * The wood-fired oven (backlog item 32): one tile of meadow next to the mill, on its right,

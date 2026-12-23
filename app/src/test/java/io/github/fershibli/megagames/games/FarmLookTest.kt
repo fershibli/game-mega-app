@@ -290,7 +290,7 @@ class FarmLookTest {
                 // yard in front of the house and the barn, so its taller levels may cover more of them, drawn in front.
                 val row = setOf("house", "truck", "barn")
                 for (i in pieces.indices) for (j in i + 1 until pieces.size) {
-                    if (pieces[i].name in row && pieces[j].name in row) continue
+                    if (pieces[i].name in row && pieces[j].name in row && "truck" in setOf(pieces[i].name, pieces[j].name)) continue
                     val was = firstPieces[i].squares.count(firstPieces[j].squares)
                     val now = pieces[i].squares.count(pieces[j].squares)
                     assertTrue("${pieces[i].name} and ${pieces[j].name}: $now squares touch, $was at the first level; $where", now <= was)
@@ -312,7 +312,7 @@ class FarmLookTest {
     fun atEveryLevelAndFarmSizeNothingStandsOverAnythingElse() {
         // Backlog item 29: the lake behind the house and the mill, the field and the paddock side by side. No building,
         // the mill or the lake touches a bed with its ripe crop, an animal with its bubbles, a tree, a bush or each
-        // other (only the house, the truck and the barn keep the little touch they always had, see above).
+        // other (only the truck, parked in the yard in front of the house and the barn, may stand over them).
         val row = setOf("house", "truck", "barn")
         for ((w, h) in sizes) for ((plots, pens) in farms) {
             val grid = board(w, h, plots, pens).grid
@@ -325,7 +325,7 @@ class FarmLookTest {
                     assertFalse("${piece.name} over ${thing.name}; $where", piece.squares.touches(thing.squares))
                 }
                 for (i in pieces.indices) for (j in i + 1 until pieces.size) {
-                    if (pieces[i].name in row && pieces[j].name in row) continue
+                    if (pieces[i].name in row && pieces[j].name in row && "truck" in setOf(pieces[i].name, pieces[j].name)) continue
                     assertFalse("${pieces[i].name} and ${pieces[j].name}; $where", pieces[i].squares.touches(pieces[j].squares))
                 }
             }
