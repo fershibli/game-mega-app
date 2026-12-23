@@ -878,15 +878,6 @@ class FarmUiTest {
     }
 
     @Test
-    fun aTapOnTheBedNextToTheStoreIsTheBeds() {
-        show()
-        // The third bed (the last of the first row) stands next to the store: a tap on it sows, it does not shop.
-        tapOn("farm-plot-2")
-        rule.onNodeWithContentDescription("Lettuce · coins: 2 · 2 min").assertExists()
-        assertTrue(rule.onAllNodesWithTag("farm-shop-menu").fetchSemanticsNodes().isEmpty())
-    }
-
-    @Test
     fun theBuildingsAreAtLeast48DpToTouchAndATapOnTheirPictureReachesThem() {
         seed(FarmWorld(coins = 0, barn = mapOf("egg" to 2)))
         show()

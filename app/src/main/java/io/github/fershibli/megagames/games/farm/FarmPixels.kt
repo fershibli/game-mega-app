@@ -117,13 +117,13 @@ object FarmMap {
     }
 
     /**
-     * Where the lake lies: behind the house and the mill, on the diagonal between the two, in the
-     * meadow at the back (above the roof of the biggest house and to the right of the mill). Like
-     * the mill, it is off the map, so the farm does not grow. This is the middle of the first lake
-     * (the oval); its area ([LAKE]) is the 4 × 3 block of meadow under the biggest lake.
+     * Where the lake lies: in the meadow behind the barn, to the right of the biggest house, low
+     * enough to stay off the far fields of the horizon and clear of every building at every level.
+     * Like the mill, it is off the map, so the farm does not grow. This is the middle of the first
+     * lake (the oval); its area ([LAKE]) is the 4 × 3 block of meadow under the biggest lake.
      */
-    const val LAKE_COL = -6.3f
-    const val LAKE_ROW = -7.4f
+    const val LAKE_COL = 2f
+    const val LAKE_ROW = -8f
 
     /**
      * Where the orders' vehicles park (issue #111), one per tile, each on a 1 × 2 block pointing at
@@ -189,8 +189,8 @@ object FarmMap {
      */
     val MILL = FarmThing("mill", FarmArea(-7, -2, 3, 3))
 
-    /** The lake: 4 × 3 tiles of meadow behind the house and the mill; its spot is the middle of the first oval. */
-    val LAKE = FarmThing("lake", FarmArea(-8, -9, 4, 3), LAKE_COL, LAKE_ROW)
+    /** The lake: 4 × 3 tiles of meadow behind the barn; its spot is the middle of the first oval. */
+    val LAKE = FarmThing("lake", FarmArea(0, -10, 4, 3), LAKE_COL, LAKE_ROW)
 
     /**
      * The wood-fired oven (backlog item 32): one tile of meadow next to the mill, on its right,
@@ -200,12 +200,11 @@ object FarmMap {
     val OVEN = FarmThing("oven", FarmArea(-3, 0))
 
     /**
-     * The farm supply store, where beds, animals and buildings are bought: 2 × 2 tiles of meadow at
-     * the end of the lane, past the right edge of the field, its front toward the field. Every spot
-     * behind the lane is taken (the mill, the oven, the house, the vehicles and the barn fill the
-     * width of the screen), and here it hides neither a building nor a bed.
+     * The farm supply store, where beds, animals and buildings are bought: 3 × 2 tiles of meadow at
+     * the back right, behind the house and next to the lake, away from the field and clear of every
+     * building at every level.
      */
-    val SHOP = FarmThing("shop", FarmArea(13, 2, 2, 2))
+    val SHOP = FarmThing("shop", FarmArea(-3, -10, 3, 2))
 
     /** Every thing standing on the farm, whether built yet or not. */
     val things: List<FarmThing> = listOf(HOUSE, TRUCK, BARN, MILL, LAKE, OVEN, MAILBOX, SHOP)
@@ -282,8 +281,8 @@ object FarmMap {
     fun shopFoot(grid: IsoGrid): Offset = SHOP.isoFoot(grid)
 
     /**
-     * The store's picture, cut to its drawn squares: a tap on it opens the shopping list. Cut, because
-     * its picture's empty corner at the left reaches over the last bed of the first row.
+     * The store's picture, cut to its drawn squares: a tap on it opens the shopping list, and a tap on
+     * the empty corners of its picture is not the store's.
      */
     fun shopBounds(grid: IsoGrid): Rect {
         val px = farmPixel(grid)
@@ -1426,7 +1425,7 @@ fun DrawScope.drawFarmScene(
     // The orders' vehicles, each on its own slot, and the mailbox by the lane.
     for ((art, slot) in FarmMap.fleet(truckTier)) things += Thing(slot.depth) { stand(art.sharp(p), slot.isoFoot(grid), px) }
     things += Thing(FarmMap.MAILBOX.depth) { stand(FarmBuildingArt.mailbox.sharp(p), FarmMap.mailboxFoot(grid), px) }
-    // The farm supply store at the end of the lane: where beds, animals and buildings are bought.
+    // The farm supply store at the back right, behind the house: where beds, animals and buildings are bought.
     things += Thing(FarmMap.SHOP.depth) { stand(FarmBuildingArt.shop.sharp(p), FarmMap.shopFoot(grid), px) }
     for ((tc, tr) in FarmMap.trees) things += Thing(tc + tr + 0.1f) { stand(FarmSprites.tree.forPalette(p), foot(tc, tr), px) }
     for ((bc, br) in FarmMap.bushes) things += Thing(bc + br + 0.1f) { stand(FarmSprites.bush.forPalette(p), foot(bc, br), px) }

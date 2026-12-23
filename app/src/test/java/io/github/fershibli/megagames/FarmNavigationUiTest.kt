@@ -144,10 +144,7 @@ class FarmNavigationUiTest {
         // Each pin stands above its building.
         assertTrue(bounds("farm-pin-barn").bottom <= bounds("farm-barn").top + 1f)
         assertTrue(bounds("farm-pin-orders").bottom <= bounds("farm-orders-truck").top + 1f)
-        // The store stands low, under the barn: its pin stands above it or, with no room there, on its top half.
-        val store = bounds("farm-shop")
-        val storePin = bounds("farm-pin-shop")
-        assertTrue("$storePin on $store", storePin.bottom <= store.center.y + 1f && storePin.center.x in store.left..store.right)
+        assertTrue(bounds("farm-pin-shop").bottom <= bounds("farm-shop").top + 1f)
         assertFalse("nothing waits at the store", shown("farm-pin-shop-badge"))
     }
 

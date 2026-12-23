@@ -74,7 +74,7 @@ object FarmBuildingArt {
     /** The mailbox next to the truck, by the lane (issue #111). */
     val mailbox: PixelArt get() = FarmBuildingPixels.mailbox
 
-    /** The farm supply store at the end of the lane, where the shopping is done (see [FarmMap.SHOP]). */
+    /** The farm supply store at the back right, where the shopping is done (see [FarmMap.SHOP]). */
     val shop: PixelArt get() = FarmBuildingPixels.shop
 
     /** The mill, at each level, with its four turns of the sails: stone, with a shed, white with metal sails, brick with a silo, concrete with two silos. */

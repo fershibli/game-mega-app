@@ -138,7 +138,7 @@ class FarmAreaTest {
             FarmMap.MILL to (-5.5f to -0.5f),
             FarmMap.LAKE to (FarmMap.LAKE_COL to FarmMap.LAKE_ROW),
             FarmMap.OVEN to (-2.5f to 0.5f),
-            FarmMap.SHOP to (14f to 3f),
+            FarmMap.SHOP to (-1.5f to -9f),
         )
         assertEquals(FarmMap.things.toSet(), spots.keys)
         for ((thing, spot) in spots) {
@@ -190,9 +190,9 @@ class FarmAreaTest {
             for (other in FarmMap.truckSlots.drop(i + 1)) assertFalse("$slot $other", slot.overlaps(other))
         }
         assertEquals(FarmArea(-7, -2, 3, 3), FarmMap.MILL.area)
-        assertEquals(FarmArea(-8, -9, 4, 3), FarmMap.LAKE.area)
+        assertEquals(FarmArea(0, -10, 4, 3), FarmMap.LAKE.area)
         assertEquals(FarmArea(-3, 0), FarmMap.OVEN.area)
-        assertEquals(FarmArea(13, 2, 2, 2), FarmMap.SHOP.area)
+        assertEquals(FarmArea(-3, -10, 3, 2), FarmMap.SHOP.area)
         // The isometric pictures are exactly as wide as the diamonds of their areas, at every level.
         for (tier in 0..4) {
             assertEquals(FarmMap.houseAreas[tier].widthSquares, FarmBuildingArt.houses[tier].width)
@@ -244,19 +244,16 @@ class FarmAreaTest {
     }
 
     @Test
-    fun theStoreStandsAtTheEndOfTheLaneAndATapOnItsDrawnPartSkipsTheBedNextToIt() {
-        // Its own block, past the right edge of the field, touching the end of the lane at a corner.
+    fun theStoreStandsAtTheBackRightAndATapOnItsDrawnPartOpensIt() {
+        // Its own block of meadow at the back right, behind the house and the lake, off the map.
         assertTrue(FarmMap.isFree(FarmMap.SHOP.area, FarmMap.things - FarmMap.SHOP))
-        assertTrue(FarmMap.isLane(FarmMap.COLUMNS - 1, FarmMap.SHOP.area.row - 1))
-        assertEquals(FarmMap.COLUMNS, FarmMap.SHOP.area.col)
-        // Its tap is its drawn squares, inside its picture: the empty corner at the left is cut off, so the middle of
-        // the last bed of the first row, right next to it, is not the store's.
+        assertTrue(FarmMap.SHOP.area.tiles.all { (c, r) -> c < 0 || r < 0 })
+        assertTrue(FarmMap.SHOP.area.isBehind(FarmMap.HOUSE.area) && FarmMap.SHOP.area.isBehind(FarmMap.LAKE.area))
+        // Its tap is its drawn squares, inside its picture.
         val px = farmPixel(grid)
         val picture = standingBounds(FarmBuildingArt.shop.width, FarmBuildingArt.shop.height, FarmMap.shopFoot(grid), px)
         val ink = FarmMap.shopBounds(grid)
-        assertTrue("$ink in $picture", ink.left > picture.left && ink.right <= picture.right && ink.top >= picture.top && ink.bottom <= picture.bottom)
-        val (c, r) = FarmMap.plots[2]
-        assertFalse(grid.center(c, r) in ink)
-        assertTrue(FarmMap.shopBounds(grid).center in FarmTarget.of(grid, FarmMap.SHOP, ink, 48f))
+        assertTrue("$ink in $picture", ink.left >= picture.left && ink.right <= picture.right && ink.top >= picture.top && ink.bottom <= picture.bottom)
+        assertTrue(ink.center in FarmTarget.of(grid, FarmMap.SHOP, ink, 48f))
     }
 }

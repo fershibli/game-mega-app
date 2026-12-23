@@ -1,5 +1,5 @@
 """The farm's buildings in isometric pixel art (issue #111): the house, the barn and the mill on 3 x 3
-tiles (21 squares a side) at levels 0 to 4, the oven on one tile and the farm supply store on 2 x 2. Running this file draws them
+tiles (21 squares a side) at levels 0 to 4, the oven on one tile and the farm supply store on 3 x 2. Running this file draws them
 and writes app/src/main/java/.../games/farm/FarmBuildingPixels.kt; with --preview it also saves a
 PNG of every picture in /tmp. Needs numpy (and Pillow for the preview)."""
 import math
@@ -392,42 +392,82 @@ def fleets():
     yellow = road_truck(('y', 'Y'), cargo=('m', 'M'), stripe='y')
     return [[cart0], [old], [new], [red, green], [red, green, yellow]]
 
-# ---------------------------------------------------------------- the farm supply store (two by two tiles)
-SHOP_PAL = dict(o=O, w='F2D98C', W='CFB363', v='A99F8A', p='C9CED3', P='979EA6', t='FFFFFF', T='D8D8D8',
-                g='3E8E41', G='2B6A2F', m='B8BEC4', M='7E858C', k='EFE3C0', K='C7B488', y='F7D348',
-                q='A8D8F5', Q='6FA8D6')
+# ---------------------------------------------------------------- the farm supply store (three by two tiles)
+# Two looks were drawn: the small-town farm supply store (shop) and a Japanese convenience store (konbini).
+# SHOP_LOOK says which one goes into the app; both are saved in the preview.
+SHOP_PAL = dict(o=O, w='FBF3E0', W='E2D6B8', b='4FB3A0', B='3A8C7C', r='D9503F', R='A83A2C', t='FFFFFF', T='D8D8D8',
+                c='D2774A', C='A65532', D='3A2418', g='3E8E41', G='2B6A2F', y='F7D348', k='EFE3C0', K='C7B488',
+                h='8A5A32', m='B8BEC4', M='7E858C', Q='6FA8D6', f='7BAF4A')
 
 def shop():
-    """The farm supply store on 2 x 2 tiles, its front toward the field: a straw-yellow shed with a metal
-    roof behind a false front with a green sign, a roll-up door, sacks of feed by it and a window on the
-    side."""
-    s = Scene(14, 14, 60)
-    a0, b0, a1, b1 = 2.0, 1.0, 13.0, 10.0
-    h = 8
+    """A small-town farm supply store on 3 x 2 tiles: a cream false front with a sea-green band at the bottom
+    and a green sign, a clay tile roof behind it, two wide open doors under a red and white striped awning,
+    sacks of feed and a rack of seedlings on the sidewalk, and a hoe and a rake leaning by the door."""
+    s = Scene(21, 14, 70)
+    a0, b0, a1, b1 = 2.0, 1.5, 19.5, 9.5
+    h = 7
     wall = faces('w', 'w', 'W')
     s.add(box(a0, b0, 0, a1, b1, h, wall, name='walls'))
-    thin_r(s, a1, b0, b1, 0, 1, 'v')
-    s.add(*gable_b(a0, b0, a1, b1, h, 3, faces('p', 'p', 'P', slope_right='p', slope_left='P'), wall, eave=0.5, ends=0.3, th=0.6))
-    # the false front, past the roof's ridge, with a white top and the sign
+    thin_r(s, a1, b0, b1, 0, 2, 'B')
+    s.add(*gable_a(a0, b0, a1, b1, h, 3, faces('c', 'c', 'C', slope_right='c', slope_left='C'), wall, eave=0.6, ends=0.4, th=0.6))
     f = b1 + 0.4
-    top = h + 5
-    s.add(box(a0 - 0.7, b1, 0, a1 + 0.7, f, top, wall, name='front'))
-    thin_l(s, f, a0 - 0.7, a1 + 0.7, 0, 1, 'v')
-    s.add(box(a0 - 0.9, b1 - 0.2, top, a1 + 0.9, f + 0.3, top + 0.8, faces('t', 't', 'T'), name='cornice'))
-    thin_l(s, f, a0 + 0.8, a1 - 0.8, h + 0.6, top - 0.6, 'g')
-    # on the sign, a yellow sprout and a white line of lettering
-    thin_l(s, f + 0.2, a0 + 1.8, a0 + 3.2, h + 1.4, h + 3.6, 'y')
-    thin_l(s, f + 0.2, a0 + 4.2, a1 - 1.8, h + 2.0, h + 3.0, 't')
-    # the roll-up door, a window on the side, and sacks of feed stacked at the door's left
-    d0, d1 = a0 + 4.4, a1 - 0.8
-    thin_l(s, f, d0 - 0.5, d1 + 0.5, 0, 6.4, 'T')
-    s.add(box(d0, f + 0.2, 0, d1, f + 0.4, 6.0, lambda p, n: 'M' if p[2] < 1.0 else ('m' if int(p[2]) % 2 else 'M'), edge=False, name='door'))
-    thin_r(s, a1, 3.5, 6.5, 2.0, 5.0, 't')
-    thin_r(s, a1 + 0.2, 4.0, 6.0, 2.5, 4.5, 'Q')
+    top = h + 4.5
+    s.add(box(a0 - 0.6, b1, 0, a1 + 0.6, f, top, wall, name='front'))
+    thin_l(s, f, a0 - 0.6, a1 + 0.6, 0, 2, 'B')
+    s.add(box(a0 - 0.8, b1 - 0.2, top, a1 + 0.8, f + 0.3, top + 0.8, faces('b', 'b', 'B'), name='cornice'))
+    # the upper part of the front painted green as the sign, with a yellow sprout and a white line of letters
+    thin_l(s, f, a0 - 0.6, a1 + 0.6, h + 0.4, top, 'g')
+    thin_l(s, f + 0.2, a0 + 1.6, a0 + 3.4, h + 1.0, h + 3.6, 'y')
+    thin_l(s, f + 0.2, a0 + 5.0, a1 - 2.0, h + 1.8, h + 2.8, 't')
+    # two wide open doors, dark inside, their steel shutters rolled up at the top
+    doors = ((a0 + 1.2, a0 + 6.8), (a0 + 9.0, a0 + 14.6))
+    for (d0, d1) in doors:
+        thin_l(s, f, d0 - 0.5, d1 + 0.5, 0, 6.0, 'M')
+        thin_l(s, f + 0.2, d0, d1, 0, 5.0, 'D')
+        thin_l(s, f + 0.2, d0, d1, 5.0, 5.8, 'm')
+    # sacks of feed on the sidewalk by the second door, a rack of seedlings by the first, and two tools
     sack = faces('k', 'k', 'K')
-    for (sa, z) in ((a0 + 0.4, 0), (a0 + 2.0, 0), (a0 + 1.2, 1.4)):
-        s.add(box(sa, f + 0.5, z, sa + 1.5, f + 1.9, z + 1.4, sack, name='sack'))
+    for (sa, sb, z) in ((a0 + 15.4, f + 0.6, 0), (a0 + 16.8, f + 0.6, 0), (a0 + 16.1, f + 0.6, 1.4), (a0 + 15.4, f + 2.2, 0)):
+        s.add(box(sa, sb, z, sa + 1.3, sb + 1.4, z + 1.4, sack, name='sack'))
+    s.add(box(a0 + 1.6, f + 0.5, 0, a0 + 5.6, f + 2.0, 1.2, faces('h', 'h', 'h'), name='rack'))
+    s.add(box(a0 + 1.8, f + 0.7, 1.2, a0 + 5.4, f + 1.8, 2.2, lambda p, n: 'f' if int(p[0]) % 2 else 'G', edge=False, name='seedlings'))
+    for (ta, head) in ((a0 + 7.4, 'm'), (a0 + 8.2, 'M')):
+        s.add(box(ta, f + 0.4, 0.0, ta + 0.4, f + 0.8, 4.4, solid('h'), edge=False, name='handle'))
+        s.add(box(ta - 0.4, f + 0.4, 4.4, ta + 0.8, f + 0.8, 5.0, solid(head), edge=False, name='tool'))
+    thin_r(s, a1, 3.5, 6.5, 2.5, 5.0, 't')
+    thin_r(s, a1 + 0.2, 4.0, 6.0, 3.0, 4.5, 'Q')
     return s
+
+KONBINI_PAL = dict(o=O, w='FFFFFF', W='DCDCDC', s='2BA6A0', S='1F7F7A', y='F5C842', Y='C99E28', q='BFE6F7', Q='86C2DE',
+                   p='E0605A', g='5FB35A', u='F2A93B', m='B8BEC4', M='7E858C', r='D9503F', R='A83A2C')
+
+def konbini():
+    """A Japanese convenience store (konbini), original, on 3 x 2 tiles: a white box with a flat roof, a teal
+    and yellow band along the top, a wide glass front with the lit shelves inside, a glass door, and a red
+    vending machine against the side."""
+    s = Scene(21, 14, 70)
+    a0, b0, a1, b1 = 2.0, 1.5, 18.5, 10.0
+    h = 9
+    wall = faces('w', 'w', 'W')
+    s.add(box(a0, b0, 0, a1, b1, h, wall, name='walls'))
+    s.add(box(a0 - 0.3, b0 - 0.3, h, a1 + 0.3, b1 + 0.3, h + 0.8, faces('W', 'W', 'm'), name='roof-edge'))
+    s.add(box(a0 - 0.1, b0 - 0.1, h - 3.0, a1 + 0.1, b1 + 0.1, h - 1.2, faces('s', 's', 'S'), edge=False, name='band'))
+    s.add(box(a0 - 0.15, b0 - 0.15, h - 1.2, a1 + 0.15, b1 + 0.15, h - 0.2, faces('y', 'y', 'Y'), edge=False, name='band2'))
+    thin_l(s, b1 + 0.1, a0 + 0.6, a1 - 0.6, 0.3, h - 3.2, 'M')
+    def glass(p, n):
+        z = p[2]
+        if 1.6 < z < 2.0 or 3.4 < z < 3.8:
+            return 'm'
+        if 1.0 < z < 1.6 or 2.0 < z < 3.4:
+            return 'pgu'[int(p[0]) % 3] if int(p[0] * 2) % 2 == 0 else 'q'
+        return 'q'
+    s.add(box(a0 + 1.0, b1 + 0.3, 0.6, a1 - 5.0, b1 + 0.5, h - 3.6, glass, edge=False, name='window'))
+    s.add(box(a1 - 4.4, b1 + 0.3, 0.0, a1 - 1.0, b1 + 0.5, h - 3.6, faces('Q', 'Q', 'Q'), edge=False, name='door'))
+    s.add(box(a1 + 0.1, b1 - 2.8, 0, a1 + 1.4, b1 - 0.6, 4.8, faces('r', 'r', 'R'), name='vending'))
+    thin_r(s, a1 + 1.4, b1 - 2.5, b1 - 0.9, 2.6, 4.2, 'q')
+    return s
+
+SHOP_LOOK = 'shop'
 
 # ---------------------------------------------------------------- output
 
@@ -462,7 +502,9 @@ def build():
     out['fleets'] = [[pad_top(r, th) for r in level] for level in fl]
     mb = trim(mailbox().render())
     out['mailbox'] = mb
-    out['shop'] = trim(shop().render())
+    out['shop'] = trim((konbini if SHOP_LOOK == 'konbini' else shop)().render())
+    out['konbini'] = trim(konbini().render())
+    out['farm_store'] = trim(shop().render())
     return out
 
 def art(rows, pal, indent):
@@ -535,9 +577,9 @@ def write(d, path):
     out.append('    val mailbox: PixelArt =')
     out.append(art(d['mailbox'], TRUCK_PAL, 8))
     out.append('')
-    out.append('    /** The farm supply store at the end of the lane: a false front with a sign, a roll-up door and sacks of feed. */')
+    out.append('    /** The farm supply store behind the barn: a green sign over two open doors, a clay tile roof, sacks of feed and seedlings outside. */')
     out.append('    val shop: PixelArt =')
-    out.append(art(d['shop'], SHOP_PAL, 8))
+    out.append(art(d['shop'], KONBINI_PAL if SHOP_LOOK == 'konbini' else SHOP_PAL, 8))
     out.append('}')
     open(path, 'w').write('\n'.join(out) + '\n')
 
@@ -554,4 +596,4 @@ if __name__ == '__main__':
         sheet([(r, MILL_PAL) for fr in pictures['mills'] for r in fr], '/tmp/farm_mills.png', scale=3)
         sheet([(r, OVEN_PAL) for r in pictures['oven']], '/tmp/farm_oven.png', scale=10)
         sheet([(r, TRUCK_PAL) for lv in pictures['fleets'] for r in lv] + [(pictures['mailbox'], TRUCK_PAL)], '/tmp/farm_trucks.png', scale=10)
-        sheet([(pictures['shop'], SHOP_PAL)], '/tmp/farm_shop.png', scale=10)
+        sheet([(pictures['farm_store'], SHOP_PAL), (pictures['konbini'], KONBINI_PAL)], '/tmp/farm_shop.png', scale=10)
