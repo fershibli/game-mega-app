@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_morris">Jeu du moulin</string>
-    <string name="howto_morris">Posez vos pions à tour de rôle sur les points, puis déplacez-les le long des lignes. Trois pions alignés (un moulin) vous permettent de retirer un pion de l’ordinateur. Laissez-lui deux pions ou aucun coup pour gagner.</string>
+    <string name="howto_morris">Posez puis déplacez vos pions le long des lignes. Trois pions alignés en retirent un à l’autre camp.</string>
     <string name="morris_variant_nine">Moulin à 9</string>
     <string name="morris_variant_nine_desc">9 pions chacun sur trois carrés. Avec 3 pions seulement, les vôtres peuvent sauter sur n’importe quel point.</string>
     <string name="morris_variant_six">Moulin à 6</string>

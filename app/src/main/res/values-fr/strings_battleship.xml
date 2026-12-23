@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_battleship">Bataille navale</string>
-    <string name="howto_battleship">Chaque camp cache une flotte sur sa mer. À votre tour, tirez sur une case de l’autre mer : une éclaboussure blanche, c’est dans l’eau ; une croix rouge, c’est touché. Coulez toute la flotte en premier pour gagner. Vos navires sont déjà placés : faites glisser un navire pour le déplacer, touchez-le pour le tourner, ou touchez Replacer.</string>
+    <string name="howto_battleship">Chaque camp cache une flotte sur sa mer. Tirez sur la mer de l’autre et coulez toute la flotte en premier pour gagner.</string>
     <string name="battleship_sea_afloat">%1$s · navires à flot : %2$d</string>
     <string name="battleship_you">Vous</string>
     <string name="battleship_computer">L’ordinateur</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_tangram">Tangram</string>
-    <string name="howto_tangram">Remplis la forme avec les sept pièces, sans chevauchement. Fais glisser une pièce pour la déplacer, touche-la pour la tourner et utilise Retourner pour le parallélogramme. Les pièces s’emboîtent quand elles sont proches. L’indice place une pièce.</string>
+    <string name="howto_tangram">Remplis la forme avec les sept pièces, sans chevauchement. Fais glisser pour déplacer et touche pour tourner.</string>
     <string name="tangram_shape">Forme : %1$s</string>
     <string name="tangram_how">Fais glisser les pièces dans la forme. Touche une pièce pour la tourner.</string>
     <string name="tangram_done">Bravo ! Tu as fait : %1$s.</string>

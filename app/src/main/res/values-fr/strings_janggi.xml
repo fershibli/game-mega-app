@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_janggi">Échecs coréens</string>
-    <string name="howto_janggi">Échecs coréens (janggi). Touchez une de vos pièces bleues, puis un point vert. Dans les palais, les pièces peuvent aussi suivre les lignes diagonales. Vous pouvez passer au lieu de jouer. Enfermez le général rouge pour gagner.</string>
+    <string name="howto_janggi">Échecs coréens. Dans les palais, les pièces suivent aussi les diagonales. Enfermez le général rouge pour gagner.</string>
     <string name="janggi_pick_piece">À vous : touchez une de vos pièces bleues</string>
     <string name="janggi_pick_target">Touchez un point vert pour y aller</string>
     <string name="janggi_check">Échec ! Votre général est attaqué : protégez-le</string>
