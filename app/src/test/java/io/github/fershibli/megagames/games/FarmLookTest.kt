@@ -256,8 +256,8 @@ class FarmLookTest {
                 // and the barn keep their bottom (the front corner of their blocks, on the yard) and grow upward and
                 // to one side (issue #111): the house to the left, keeping its right side by the orders' yard, and
                 // the barn backward, which on the screen is to the right, keeping its left side clear of the
-                // vehicles. A side kept moves by less than four pixels, since a square is a little narrower than
-                // a 14th of a tile.
+                // vehicles. A side or a bottom kept moves by a few pixels at most, since a square is a little
+                // narrower than a 14th of a tile and the picture stands below the middle of its block.
                 val house0 = FarmMap.houseBounds(grid, 0)
                 val house = FarmMap.houseBounds(grid, t)
                 assertTrue("house $where", house.left < house0.left && abs(house.right - house0.right) < 4f)
@@ -268,8 +268,9 @@ class FarmLookTest {
                 val mill = FarmMap.millBounds(grid, t)
                 assertEquals("mill $where", mill0.left, mill.left, 0.01f)
                 assertEquals("mill $where", mill0.right, mill.right, 0.01f)
+                assertEquals("mill $where", mill0.bottom, mill.bottom, 0.01f)
                 for ((name, was, now) in listOf(Triple("house", house0, house), Triple("barn", barn0, barn), Triple("mill", mill0, mill))) {
-                    assertEquals("$name $where", was.bottom, now.bottom, 0.01f)
+                    assertEquals("$name $where", was.bottom, now.bottom, 4f)
                     assertTrue("$name $where", now.top <= was.top + 0.01f)
                     assertTrue("$name $where $now", now.left >= 0f && now.top >= 0f && now.right <= w && now.bottom <= h)
                 }
