@@ -14,7 +14,7 @@ Un solitario di somme. 28 carte formano una piramide di sette file; le altre 24 
 
 ## Livelli
 
-Ogni distribuzione si può svuotare se si potesse passare il mazzo quante volte si vuole (l’app lo controlla prima che tu giochi).
+Ogni distribuzione si può svuotare con i giri del mazzo che il tuo livello permette. Prima di distribuire, l’app gioca ogni mazzo più volte da sola con quei giri e tiene quello adatto: in Facile la maggior parte dei modi di giocare la svuota, in Medio buona parte, e in Difficile si può, ma un solo giro lascia poco margine.
 
 - **Facile**: passa il mazzo quante volte vuoi.
 - **Medio**: tre giri del mazzo.

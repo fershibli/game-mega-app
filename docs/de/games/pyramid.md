@@ -14,7 +14,7 @@ Eine Patience zum Rechnen. 28 Karten bilden eine Pyramide aus sieben Reihen; die
 
 ## Stufen
 
-Jedes Spiel ist lösbar, wenn man den Stapel beliebig oft durchgehen darf (die App prüft das, bevor du spielst).
+Jedes Spiel ist mit den Durchgängen lösbar, die deine Stufe erlaubt. Vor dem Austeilen spielt die App jedes gemischte Spiel mehrmals selbst mit diesen Durchgängen und behält eines, das passt: bei Leicht führen die meisten Spielweisen zum Ziel, bei Mittel ein guter Teil, und bei Schwer geht es, aber ein einziger Durchgang lässt wenig Spielraum.
 
 - **Leicht**: Geh den Stapel so oft durch, wie du willst.
 - **Mittel**: dreimal durch den Stapel.
