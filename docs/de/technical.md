@@ -96,7 +96,7 @@ docs/<lang>/games/<game>.md       the Learn to play pages (copied into the app a
 app/src/test/                     unit, UI-flow, translation, screenshot and benchmark tests
 ```
 
-Gemeinsame Teile: `cards/` (Kartenspiel, Zeichnen der Karten, Plätze um einen Tisch, Hilfsfunktionen für Patiencen), `tricks/` (Stichspiele: Sueca, Bisca, Herzen), `words/` (`WordKit`: Wörterbücher und Tastaturen der Wortspiele), `numbers/` (Zahlenfeld und die Summenlogik von Kakuro und Summen-Sudoku), `arcade/` (Start und Pause der Bewegungsspiele und der Rekord jeder Stufe) und `eastern/` (eine Engine für Chinesisches Schach, Koreanisches Schach und Shogi).
+Gemeinsame Teile: `cards/` (Kartenspiel, Zeichnen der Karten, Plätze um einen Tisch, Hilfsfunktionen für Patiencen), `tricks/` (Stichspiele: Sueca, Bisca, Hearts), `words/` (`WordKit`: Wörterbücher und Tastaturen der Wortspiele), `numbers/` (Zahlenfeld und die Summenlogik von Kakuro und Summen-Sudoku), `arcade/` (Start und Pause der Bewegungsspiele und der Rekord jeder Stufe) und `eastern/` (eine Engine für Chinesisches Schach, Koreanisches Schach und Shogi).
 
 ## Navigation, Ersteinrichtung und Einstellungen
 
@@ -203,7 +203,7 @@ Die anderen Gegner in Kürze:
 | Go | Leicht spielt fast zufällig, schlägt aber Steine im Atari; Mittel und Schwer führen eine leichte Monte-Carlo-Baumsuche (UCT) innerhalb eines Zeitbudgets aus. Keine Stufe füllt ihre eigenen Augen. |
 | Ludo | Jede Stufe nimmt einen Gewinnzug; danach spielt Leicht zufällig, Mittel gierig (greedy), Schwer schaut einen Wurf voraus (Expectimax). |
 | Truco | Stellt sich viele Verteilungen der ungesehenen Karten vor, spielt sie mit einer vernünftigen Strategie durch und zählt seine „Gewinnchance“; danach ruft er Truco, nimmt an, erhöht und blufft manchmal. |
-| Sueca, Bisca, Herzen, Escova, Cacheta | Von Hand geschriebenes Kartengespür (Punkte billig holen, einen sicheren Stich des Partners anreichern, Trümpfe und Asse behalten); bei Sueca und Bisca probiert die Stufe Schwer zusätzlich jede Karte gegen vorgestellte Verteilungen aus. |
+| Sueca, Bisca, Hearts, Escova, Cacheta | Von Hand geschriebenes Kartengespür (Punkte billig holen, einen sicheren Stich des Partners anreichern, Trümpfe und Asse behalten); bei Sueca und Bisca probiert die Stufe Schwer zusätzlich jede Karte gegen vorgestellte Verteilungen aus. |
 | Schiffe versenken | Leicht trifft Schiffe nur zufällig; Mittel sucht zufällig und versenkt dann ein getroffenes Schiff; Schwer zielt zusätzlich dorthin, wo die noch schwimmenden Schiffe am besten hinpassen. |
 
 ### Benchmarks
