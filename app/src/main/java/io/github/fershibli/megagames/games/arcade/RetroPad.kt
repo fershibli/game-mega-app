@@ -248,7 +248,7 @@ private fun PressArea(description: String, enabled: Boolean, pressed: Boolean, o
 // ---------------------------------------------------------------------------------------------
 
 /** A plus shape [3 * arm] wide with softly rounded ends, its top left at ([x], [y]). */
-private fun crossPath(arm: Float, x: Float, y: Float, round: Float): Path = Path().apply {
+private fun crossPath(arm: Float, x: Float, y: Float, round: Float = arm * 0.22f): Path = Path().apply {
     val a = arm
     moveTo(x + a, y + round)
     quadraticTo(x + a, y, x + a + round, y)
