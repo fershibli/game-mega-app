@@ -3,6 +3,7 @@ package io.github.fershibli.megagames.games
 import androidx.compose.ui.geometry.Rect
 import io.github.fershibli.megagames.core.AppJson
 import io.github.fershibli.megagames.games.farm.farmPixel
+import io.github.fershibli.megagames.games.farm.standingBounds
 import io.github.fershibli.megagames.games.farm.FarmUpgradeValues
 import io.github.fershibli.megagames.games.farm.Achievement
 import io.github.fershibli.megagames.games.farm.Animal
@@ -821,13 +822,12 @@ class FarmTest {
     }
 
     @Test
-    fun theTruckStandsOnOneTileBetweenTheHouseAndTheBarnClearOfEverythingAtAnyFarmSize() {
+    fun theVehiclesParkOnTheirOwnTilesBetweenTheHouseAndTheBarnClearOfEverythingAtAnyFarmSize() {
         for ((w, h) in listOf(800f to 1200f, 400f to 700f)) {
             for ((plots, pens) in listOf(FarmRules.START_PLOTS to 0, FarmRules.START_PLOTS to 3, FarmRules.MAX_PLOTS to FarmRules.MAX_PENS, FarmMap.plots.size to FarmMap.pens.size)) {
                 val board = FarmMap.board(w, h, plots, pens)
                 val grid = board.grid
                 val px = farmPixel(grid)
-                val truck = FarmMap.truckBounds(grid)
                 val house = FarmMap.houseBounds(grid)
                 val barn = FarmMap.barnBounds(grid)
                 // In the part of the scene shown before any scrolling, at every level of the three pictures.
@@ -837,31 +837,38 @@ class FarmTest {
                     for (r in listOf(FarmMap.houseBounds(grid, tier), FarmMap.truckBounds(grid, tier), FarmMap.barnBounds(grid, tier))) {
                         assertTrue("$r $tier", r.left >= left && r.top >= 0f && r.right <= left + w && r.bottom <= h)
                     }
+                    // Every vehicle stands over its own slot, side to side, and the slot is on the gravel.
+                    for ((k, pair) in FarmMap.fleet(tier).withIndex()) {
+                        val (art, slot) = pair
+                        val picture = standingBounds(art.width, art.height, FarmMap.truckFoot(grid, k), px)
+                        val ground = slot.bounds(grid)
+                        assertTrue("$tier $k $picture $ground", picture.left >= ground.left - 1f && picture.right <= ground.right + 1f)
+                        assertTrue("$tier $k", slot.tiles.all { it in FarmMap.driveway })
+                    }
                 }
-                // Left to right along the lane: the house, the truck, the barn.
-                assertTrue("$house $truck $barn", house.center.x < truck.center.x && truck.center.x < barn.center.x)
-                // Their pictures never touch (checked square by square in FarmLookTest); their frames may, on the yard.
-                assertTrue("$house $barn", house.right <= barn.left + grid.tileW)
-                // The truck fits one tile and stands in the middle of its gravel tile, on the strip behind the lane.
-                assertTrue("$truck", truck.width <= grid.tileW + px)
-                val tile = grid.cellAt(FarmMap.truckFoot(grid) - androidx.compose.ui.geometry.Offset(0f, 1f))
-                assertEquals(FarmMap.TRUCK_COL.toInt() to FarmMap.TRUCK_ROW.toInt(), tile)
-                assertTrue(tile in FarmMap.driveway)
+                // Left to right along the lane: the house, the first vehicle, the barn.
+                val (art, slot) = FarmMap.fleet(0).first()
+                val first = standingBounds(art.width, art.height, slot.isoFoot(grid), px)
+                assertTrue("$house $first $barn", house.center.x < first.center.x && first.center.x < barn.center.x)
+                // Their pictures never touch (checked square by square in FarmLookTest).
+                assertTrue("$house $barn", house.right <= barn.left + px)
             }
         }
-        // Its one tile (backlog item 31) is clear of every bed, animal, the paddock, the lane and the other things. Its
-        // picture over ripe crops, bubbles, trees, bushes, the mill and the lake is checked square by square in FarmLookTest.
-        assertEquals(1, FarmMap.TRUCK.area.tiles.size)
+        // The yard (backlog item 31) is clear of every bed, animal, the paddock, the lane and the other things. The
+        // pictures over ripe crops, bubbles, trees, bushes, the mill and the lake are checked square by square in FarmLookTest.
         assertTrue(FarmMap.isFree(FarmMap.TRUCK.area, FarmMap.things - FarmMap.TRUCK))
-        // The row along the lane (issue #111): the house and the barn on 3 × 3 blocks behind the yard, the truck on its
-        // one tile of the yard between them, with a tile of yard between the truck and the barn so the barn never hides it.
-        assertEquals(3f, FarmMap.TRUCK_COL, 0f)
-        assertEquals(0f, FarmMap.TRUCK_ROW, 0f)
+        assertTrue(FarmMap.isFree(FarmMap.MAILBOX.area, FarmMap.things - FarmMap.MAILBOX))
+        // The row along the lane (issue #111): the house and the barn on 3 × 3 blocks behind a row of yard, the orders' yard
+        // between them, from the back of the house to the lane, and a free column between the yard and the barn.
         assertEquals(FarmMap.TRUCK.area.col, FarmMap.HOUSE.area.col + FarmMap.HOUSE.area.cols)
-        assertEquals(FarmMap.TRUCK.area.col + 2, FarmMap.BARN.area.col)
-        assertEquals(FarmMap.TRUCK.area.row, FarmMap.HOUSE.area.row + FarmMap.HOUSE.area.rows)
-        // The truck is drawn for one tile, and the touch target grows a small picture to the minimum.
-        assertTrue(FarmSprites.truck.width <= 14)
+        assertEquals(FarmMap.TRUCK.area.col + FarmMap.TRUCK.area.cols + 1, FarmMap.BARN.area.col)
+        assertEquals(FarmMap.TRUCK.area.row, FarmMap.HOUSE.area.row)
+        assertEquals(FarmMap.TRUCK.area.row + FarmMap.TRUCK.area.rows, FarmMap.HOUSE.area.row + FarmMap.HOUSE.area.rows + 1)
+        // The mailbox stands next to the first vehicle, by the lane, in front of the house.
+        assertEquals(FarmMap.truckSlots[0].col - 1, FarmMap.MAILBOX.area.col)
+        assertEquals(FarmMap.HOUSE.area.row + FarmMap.HOUSE.area.rows, FarmMap.MAILBOX.area.row)
+        assertEquals(FarmMap.truckSlots[0].widthSquares, FarmSprites.truck.width)
+        // The touch target grows a small picture to the minimum.
         val small = Rect(0f, 0f, 30f, 20f)
         val target = FarmMap.touchTarget(small, 48f)
         assertEquals(48f, target.width, 0.01f)
