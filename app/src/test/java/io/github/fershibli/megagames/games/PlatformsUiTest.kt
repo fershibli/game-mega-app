@@ -1,5 +1,6 @@
 package io.github.fershibli.megagames.games
 
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -69,7 +70,8 @@ class PlatformsUiTest {
 
         // Holding the arm starts the game and walks the cat to the pond, which it can't cross walking.
         rule.onNodeWithTag("platforms-right").performTouchInput { down(center) }
-        advance(4_500)
+        rule.waitForIdle()
+        repeat(60) { if (rule.onAllNodes(hasContentDescription("Hearts: 4 of 5")).fetchSemanticsNodes().isEmpty()) advance(100) }
         rule.onNodeWithText("Splash! Back to the flag.").assertExists()
         rule.onNodeWithContentDescription("Hearts: 4 of 5").assertExists()
         rule.onNodeWithTag("platforms-right").performTouchInput { up() }
@@ -88,6 +90,7 @@ class PlatformsUiTest {
         val store = SaveStore(app).apply { clear() }
         open(store)
         rule.onNodeWithTag("platforms-right").performTouchInput { down(center) }
+        rule.waitForIdle()
         // At the edge of the pond (about 2 seconds of walking), a press of Jump.
         advance(2_200)
         rule.onNodeWithTag("platforms-jump").performTouchInput { down(1, center) }
