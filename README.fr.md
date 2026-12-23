@@ -47,7 +47,7 @@ Cartes (11) · Jeux de plateau (14) · Casse-tête (26) · Jeux d’adresse (2) 
 
 ## Les jeux
 
-- **Cartes :** Solitaire · Buraco · Cacheta · Truco · Araignée · Cellules libres · Pyramide · Sueca · Bisca · Dame de pique · Escova
+- **Cartes :** Solitaire · Buraco (canasta) · Cacheta (rami) · Truco (bluff) · Araignée · Cellules libres · Pyramide · Sueca (atout) · Bisca (briscola) · Dame de pique · Escova (scopa)
 - **Jeux de plateau :** Backgammon · Reversi · Dames · Échecs · Échecs chinois · Échecs coréens · Shōgi · Go · Gomoku · Quatre en ligne · Ludo · Jeu du moulin · Mancala · Bataille navale
 - **Casse-tête :** Sudoku · Mahjong · Mots croisés · Tuyaux · Relie les couleurs · Points · Cube magique · Puzzle de blocs · Gouttes de couleur · Solitaire à billes · Jeu des paires · Suis les couleurs · Nonogramme · Kakuro · Sudoku des sommes · Mots mêlés · Anagrammes · Mot du jour · Devine le mot · Cryptogramme · Labyrinthe · Éteins les lumières · Pousse-caisses · Fusion de nombres · Tangram · Parking · Bouteilles de couleurs
 - **Jeux d’adresse :** Serpent · Flipper

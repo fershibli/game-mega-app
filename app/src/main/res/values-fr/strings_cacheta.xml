@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_cacheta">Cacheta</string>
+    <string name="game_cacheta">Cacheta (rami)</string>
     <string name="howto_cacheta">Piochez et défaussez jusqu’à ce que toutes vos cartes forment des suites et des brelans, puis appuyez sur Bater ! avant les ordinateurs.</string>
     <string name="cacheta_variant_classic">Classique</string>
     <string name="cacheta_variant_classic_desc">Deux jeux, 9 cartes chacun, sans joker.</string>

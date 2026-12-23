@@ -1,4 +1,4 @@
-# Sueca
+# Sueca (atout)
 
 La sueca est le jeu d’équipe préféré du Portugal : vous et le partenaire assis en face cherchez à réunir plus de la moitié des 120 points. Dans Mili Games, vous jouez avec un **partenaire (ordinateur) contre deux joueurs de l’ordinateur**, ou bien quatre personnes jouent **chacune son tour sur ce téléphone**.
 
