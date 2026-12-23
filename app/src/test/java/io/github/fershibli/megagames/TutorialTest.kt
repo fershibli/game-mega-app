@@ -71,6 +71,8 @@ class TutorialTest {
 
     @Test
     fun theAquariumLessonIsFollowedToTheEndByTouchingTheButtons() = followToTheEnd(GameId.AQUARIUM)
+
+    @Test
     fun theCrossingLessonIsFollowedToTheEndByHoppingWithTheArrows() = followToTheEnd(GameId.CROSSING)
 
     private fun followToTheEnd(game: GameId) {
