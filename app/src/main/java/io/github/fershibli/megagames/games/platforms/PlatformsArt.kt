@@ -213,7 +213,7 @@ private fun DrawScope.drawSky(v: PlatformsView, tick: Float, c: PixelColors, p: 
     val step = 2f
     while (x < v.width / d) {
         val wx = x + far
-        val h = 14f + 7f * sin(wx / 23f).toFloat() + 4f * sin(wx / 9f + 1.3f).toFloat()
+        val h = 14f + 7f * sin(wx / 23f) + 4f * sin(wx / 9f + 1.3f)
         val top = v.top + v.height - (h + 2.2f * TILE_DOTS) * d
         drawRect(hill, Offset(v.left + x * d, floor(top / d) * d), Size(step * d, v.top + v.height - floor(top / d) * d))
         x += step

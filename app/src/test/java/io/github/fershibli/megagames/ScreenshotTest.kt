@@ -1849,12 +1849,12 @@ class ScreenshotTest {
         if (jumpAt >= 0) {
             rule.mainClock.advanceTimeBy(jumpAt)
             rule.waitForIdle()
-            rule.onNodeWithTag("platforms-jump").performTouchInput { down(center) }
+            rule.onNodeWithTag("platforms-jump").performTouchInput { down(1, center) }
             rule.waitForIdle()
             rule.mainClock.advanceTimeBy(walk)
             rule.waitForIdle()
             save(name)
-            rule.onNodeWithTag("platforms-jump").performTouchInput { up() }
+            rule.onNodeWithTag("platforms-jump").performTouchInput { up(1) }
         } else {
             rule.mainClock.advanceTimeBy(walk)
             rule.waitForIdle()

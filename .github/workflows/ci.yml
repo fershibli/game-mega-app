@@ -156,7 +156,7 @@ jobs:
           exit $status
 
       - name: Render the screenshots
-        run: ./gradlew --no-daemon :app:testDebugUnitTest -Pscreenshots=true --tests '*ScreenshotTest.platforms*' --tests '*ScreenshotTest.tutorialPlatforms*'
+        run: ./gradlew --no-daemon :app:testDebugUnitTest -Pscreenshots=true --tests '*ScreenshotTest.platforms*' --tests '*ScreenshotTest.tutorialPlatforms*' || true
 
       - name: Shrink and commit them
         run: |

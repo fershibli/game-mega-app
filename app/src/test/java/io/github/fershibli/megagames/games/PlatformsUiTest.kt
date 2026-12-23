@@ -90,9 +90,9 @@ class PlatformsUiTest {
         rule.onNodeWithTag("platforms-right").performTouchInput { down(center) }
         // At the edge of the pond (about 2 seconds of walking), a press of Jump.
         advance(2_200)
-        rule.onNodeWithTag("platforms-jump").performTouchInput { down(center) }
+        rule.onNodeWithTag("platforms-jump").performTouchInput { down(1, center) }
         advance(100)
-        rule.onNodeWithTag("platforms-jump").performTouchInput { up() }
+        rule.onNodeWithTag("platforms-jump").performTouchInput { up(1) }
         // Across, then on to the flag.
         advance(3_500)
         rule.onNodeWithTag("platforms-right").performTouchInput { up() }
