@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_merge">Zahlen vereinen</string>
-    <string name="howto_merge">Wische oder nutze die Pfeile, um alle Steine zu schieben. Zwei gleiche Zahlen, die sich treffen, werden zu ihrer Summe. Nach jedem Zug erscheint eine neue 2 (oder 4). Erreiche die Zielzahl; danach kannst du weiterspielen. Ohne Uhr.</string>
+    <string name="howto_merge">Wische, um alle Steine zu schieben. Gleiche Zahlen, die sich treffen, werden addiert. Erreiche die Zielzahl.</string>
     <string name="merge_score">Punkte: %1$d · Bestwert: %2$d</string>
     <string name="merge_goal">Vereine gleiche Zahlen bis %1$d.</string>
     <string name="merge_keep_going">Weiter zu einer noch größeren Zahl!</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_spider">Spider</string>
-    <string name="howto_spider">Bilde Folgen vom König bis zum Ass in einer Farbe: Eine vollständige Folge verlässt den Tisch. Tippe auf eine Karte, um sie mit den Karten darauf zu verschieben, und tippe noch einmal, um einen anderen Platz zu versuchen. Tippe auf den Stapel, um eine neue Reihe zu geben.</string>
+    <string name="howto_spider">Bilde Folgen vom König bis zum Ass in einer Farbe, um sie abzulegen. Tippe auf den Stapel, um neue Karten auszuteilen.</string>
     <string name="spider_variant_one">Eine Farbe</string>
     <string name="spider_variant_one_desc">Nur Pik. Am einfachsten, gut zum Lernen.</string>
     <string name="spider_variant_two">Zwei Farben</string>

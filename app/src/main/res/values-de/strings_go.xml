@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_go">Go</string>
-    <string name="howto_go">Abwechselnd werden Steine auf die Kreuzungspunkte gesetzt. Umschließe leere Punkte und schlage Steine, indem du ihnen alle Freiheiten nimmst. Wenn beide passen, werden Steine und umschlossene Punkte gezählt: Wer mehr hat, gewinnt.</string>
+    <string name="howto_go">Abwechselnd werden Steine auf die Kreuzungspunkte gesetzt. Umschließe Gebiet und schlage Steine: Wer mehr umschließt, gewinnt.</string>
     <string name="go_variant_9">Brett 9×9</string>
     <string name="go_variant_9_desc">Klein und schnell. Ideal für den Anfang.</string>
     <string name="go_variant_13">Brett 13×13</string>

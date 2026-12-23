@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_journey">Reise</string>
-    <string name="howto_journey">Ein ruhiges Abenteuer in Runden. Wähle einen Helden und einen Namen, reise über die Karte, öffne Truhen und triff Freunde. Im Kampf hat niemand Eile: Angreifen, Magie, Verteidigen oder einen Gegenstand nutzen. Jeder Gegner hat eine Schwachstelle, und Bester Zug schlägt einen guten Zug vor. Wird die Gruppe ohnmächtig, wacht sie ausgeruht im Gasthaus auf und verliert nichts.</string>
+    <string name="howto_journey">Ein ruhiges Abenteuer in Runden: Reise über die Karte, öffne Truhen und kämpfe ohne Eile. Fällt die Gruppe um, geht nichts verloren.</string>
     <string name="journey_create_title">Wer macht sich auf die Reise?</string>
     <string name="journey_name">Name</string>
     <string name="journey_start">Aufbrechen</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_xiangqi">Chinesisches Schach</string>
-    <string name="howto_xiangqi">Chinesisches Schach (Xiangqi). Tippe auf eine deiner roten Figuren und dann auf einen grünen Punkt, um sie zu ziehen. Die Zeichen auf jeder Figur zeigen, wie sie zieht. Setze den schwarzen General so fest, dass er nicht mehr entkommen kann.</string>
+    <string name="howto_xiangqi">Chinesisches Schach. Die Zeichen auf jeder Figur zeigen, wie sie zieht. Setze den schwarzen General fest, um zu gewinnen.</string>
     <string name="xiangqi_pick_piece">Du bist dran: tippe auf eine deiner roten Figuren</string>
     <string name="xiangqi_pick_target">Tippe auf einen grünen Punkt, um dorthin zu ziehen</string>
     <string name="xiangqi_check">Schach! Dein General wird angegriffen: schütze ihn</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_trail">Lebensweg</string>
-    <string name="howto_trail">Würfle und geh ein Leben entlang, von der Kindheit bis zu den ruhigen Jahren. Geschichten und Herzen am Weg geben Herzen; an einer Kreuzung bleibst du für Herzen oder gehst weiter, um früher anzukommen. Wer am Ende die meisten Herzen hat, gewinnt.</string>
+    <string name="howto_trail">Würfle und geh ein Leben entlang, von der Kindheit bis zu den ruhigen Jahren. Wer unterwegs die meisten Herzen sammelt, gewinnt.</string>
     <string name="trail_stage_childhood">Kindheit</string>
     <string name="trail_stage_youth">Jugend</string>
     <string name="trail_stage_work">Arbeit</string>

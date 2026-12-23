@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_pairs">Farbtropfen</string>
-    <string name="howto_pairs">Ein Tropfenpaar fällt langsam. Bewege es mit den Pfeilen (oder durch Wischen), drehe es oder lass es fallen. Berühren sich 3 oder mehr Tropfen derselben Farbe, platzen sie und die Tropfen darüber fallen nach: Mehrere Treffer hintereinander sind eine Kette und bringen mehr Punkte. Das Spiel endet, wenn die mittlere Spalte oben voll ist.</string>
+    <string name="howto_pairs">Dreh Tropfenpaare und lass sie fallen. Bring 3 oder mehr einer Farbe zusammen, damit sie platzen, bevor die mittlere Spalte voll ist.</string>
     <string name="pairs_score">Punkte: %1$d · Rekord: %2$d</string>
     <string name="pairs_chain">Kette ×%1$d!</string>
     <string name="pairs_next">Nächstes</string>

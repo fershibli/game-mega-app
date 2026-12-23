@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_crossing">Wege überqueren</string>
-    <string name="howto_crossing">Hilf deinem kleinen Tier hinüber, von der Wiese unten bis zum Garten oben. Jede Berührung eines Pfeils (oder ein Wischen, oder eine Berührung des Weges) lässt es ein Feld weit hüpfen. Auf Straßen wartest du auf eine Lücke zwischen den Autos; in Flüssen hüpfst du auf die Baumstämme, die dich mitnehmen. Ein Auto oder das Wasser erschrecken dein Tier: Es verliert ein Herz und kehrt zum letzten Grasstreifen zurück, nie zum Anfang. Jeder erreichte Garten zählt eine Überquerung und gibt ein Herz zurück; das Spiel endet, wenn die Herzen aufgebraucht sind. Leicht ist langsam und hat 5 Herzen; Mittel hat 4 und Schwer 3, mit mehr Verkehr. Das Spiel pausiert von selbst, wenn du es verlässt.</string>
+    <string name="howto_crossing">Bring dein kleines Tier von der Wiese zum Garten, ein Feld pro Tipp. Warte auf Lücken im Verkehr und spring auf die Baumstämme im Fluss.</string>
     <string name="crossing_score">Überquerungen: %1$d · Rekord: %2$d</string>
     <string name="crossing_hearts">Herzen: %1$d von %2$d</string>
     <string name="crossing_bump">Huch, ein Schreck! Zurück aufs Gras.</string>

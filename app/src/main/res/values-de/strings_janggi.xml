@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_janggi">Koreanisches Schach</string>
-    <string name="howto_janggi">Koreanisches Schach (Janggi). Tippe auf eine deiner blauen Figuren und dann auf einen grünen Punkt. In den Palästen dürfen die Figuren auch den Diagonalen folgen. Du darfst passen statt zu ziehen. Setze den roten General fest, um zu gewinnen.</string>
+    <string name="howto_janggi">Koreanisches Schach. In den Palästen ziehen die Figuren auch diagonal. Setze den roten General fest, um zu gewinnen.</string>
     <string name="janggi_pick_piece">Du bist dran: tippe auf eine deiner blauen Figuren</string>
     <string name="janggi_pick_target">Tippe auf einen grünen Punkt, um dorthin zu ziehen</string>
     <string name="janggi_check">Schach! Dein General wird angegriffen: schütze ihn</string>

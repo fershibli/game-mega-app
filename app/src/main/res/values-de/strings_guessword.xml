@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_guessword">Errate das Wort</string>
-    <string name="howto_guessword">Errate das versteckte Wort Buchstabe für Buchstabe. Jeder Buchstabe, der nicht im Wort steht, lässt ein Blütenblatt von der Blume fallen. Finde das Wort, bevor das letzte Blatt fällt. Fünf Wörter pro Runde.</string>
+    <string name="howto_guessword">Errate das Wort Buchstabe für Buchstabe, bevor das letzte Blütenblatt von der Blume fällt.</string>
     <string name="guessword_progress">Wort %1$d von %2$d · Blätter: %3$d</string>
     <string name="guessword_clue">Hinweis: %1$s</string>
     <string name="guessword_clue_hidden">Auf dieser Stufe gibt es keinen Hinweis. Tippe auf Tipp, um ihn zu sehen.</string>

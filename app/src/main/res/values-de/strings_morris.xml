@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_morris">Mühle</string>
-    <string name="howto_morris">Setzt abwechselnd eure Steine auf die Punkte und zieht sie dann entlang der Linien. Drei in einer Reihe (eine Mühle) erlauben dir, einen Stein des Computers wegzunehmen. Lass ihm nur zwei Steine oder keinen Zug, dann gewinnst du.</string>
+    <string name="howto_morris">Setze und ziehe deine Steine entlang der Linien. Drei in einer Reihe nehmen der anderen Seite einen Stein weg.</string>
     <string name="morris_variant_nine">Mühle mit 9 Steinen</string>
     <string name="morris_variant_nine_desc">9 Steine pro Person auf drei Quadraten. Mit nur 3 Steinen dürfen deine auf jeden Punkt springen.</string>
     <string name="morris_variant_six">Mühle mit 6 Steinen</string>
