@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_truco">Труко</string>
+    <string name="game_truco">Труко (блеф)</string>
     <string name="howto_truco">Возьмите две взятки из трёх самыми сильными картами. Крикните «Truco!», чтобы поднять ставку очков. Побеждает тот, кто первым наберёт 12.</string>
     <string name="truco_variant_paulista">Паулиста</string>
     <string name="truco_variant_paulista_desc">40 карт; открытая карта (вира) задаёт манильи — самые сильные карты.</string>

@@ -1,4 +1,4 @@
-# Escova
+# Escova (scopa)
 
 L’escova (ou escopa, cousine brésilienne et portugaise de la scopa italienne) est un jeu calme d’additions : jouez une carte et prenez les cartes de la table qui font **15** avec elle. Avant de commencer, vous choisissez **Combien à table ?** : **2** (vous contre l’ordinateur) ou **4** (vous et un partenaire contre deux joueurs de l’ordinateur). On peut aussi jouer **chacun son tour sur ce téléphone**.
 

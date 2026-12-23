@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_truco">特鲁科（Truco）</string>
+    <string name="game_truco">特鲁科（诈唬）</string>
     <string name="howto_truco">用最大的牌赢下三墩中的两墩。喊“Truco!”可以加分。先到12分的一方获胜。</string>
     <string name="truco_variant_paulista">圣保罗式</string>
     <string name="truco_variant_paulista_desc">40张牌；翻开的牌（vira）决定最大的牌“manilha”。</string>

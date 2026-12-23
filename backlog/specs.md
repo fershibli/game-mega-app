@@ -19,7 +19,7 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 09 | [Jogos novos de cartas](items/09-jogos-cartas.md) | jogos novos | — | livre |
 | 10 | [Jogos novos de tabuleiro](items/10-jogos-tabuleiro.md) | jogos novos | — | livre |
 | 11 | [Quebra-cabeças novos](items/11-quebra-cabecas.md) | jogos novos | — | livre |
-| 12 | [Ação calma: jogos novos](items/12-acao-calma.md) | jogos novos | 01 (visual) | em andamento: Argolas na água na branch `clean-authorship/project-thread-j3v2el`; os outros livres |
+| 12 | [Ação calma: jogos novos](items/12-acao-calma.md) | jogos novos | 01 (visual) | em andamento: Argolas na água na branch `clean-authorship/project-thread-j3v2el`; Atravessar vias entrou (PR #179); os outros livres |
 | 13 | [Passatempos novos](items/13-passatempos.md) | jogos novos | 01 | Aquário em PR; Colorir livre |
 | 14 | [Documentação técnica nos outros idiomas](items/14-docs-tecnicas.md) | docs | — | feito |
 | 15 | [Revisão dos dicionários](items/15-dicionarios.md) | conteúdo | — | aguardando decisão |

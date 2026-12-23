@@ -1,4 +1,4 @@
-# Cacheta
+# Cacheta (Rommé)
 
 Cacheta ist das brasilianische Rommé vom Küchentisch: ziehen, abwerfen und als Erster alle Karten in Gruppen haben. In Mili Games spielen **2, 3 oder 4**: Vor jedem Spiel fragt die App **Wie viele am Tisch?** (und merkt sich die Wahl). Du spielst gegen 1 bis 3 Computer oder mit anderen Menschen **abwechselnd an einem Telefon**.
 

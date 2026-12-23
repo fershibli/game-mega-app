@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_escova">إسكوفا</string>
+    <string name="game_escova">إسكوفا (سكوبا)</string>
     <string name="howto_escova">العب ورقة وخذ من الطاولة أوراقًا مجموعها معها 15. إذا أفرغت الطاولة فهذه «إسكوفا». نقاط لأكثر الأوراق والديناري والسبعات وللورقة 7♦. أول من يصل إلى 15 يفوز.</string>
     <string name="escova_table_pairs">اثنان ضد اثنين، والشريكان متقابلان</string>
     <string name="escova_prompt_card">دورك: المس ورقة من يدك</string>

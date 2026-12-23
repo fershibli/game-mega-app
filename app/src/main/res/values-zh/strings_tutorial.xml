@@ -84,4 +84,15 @@
     <string name="tutorial_bottles_hint_to">现在把它倒进虚线框的瓶子，倒在另一层红色上。</string>
     <string name="tutorial_bottles_undo">倒错了？“撤销”会倒回去。装满一种颜色的瓶子会盖上瓶塞。</string>
     <string name="tutorial_bottles_end">就是这样！一次倒一下，把所有颜色分开。祝你玩得开心！</string>
+    <string name="tutorial_crossing_goal">帮你的小动物从下面的草地走到上面的花园。</string>
+    <string name="tutorial_crossing_animal">这是你的小动物。每局开始前都可以选。</string>
+    <string name="tutorial_crossing_hop">每按一次箭头，它就跳一格。向上的箭头是向前。</string>
+    <string name="tutorial_crossing_road">马路上有车经过。前面没车时再跳：简单难度下车很慢。</string>
+    <string name="tutorial_crossing_your_hop">轮到你了：跳到草地上。</string>
+    <string name="tutorial_crossing_grass">草地很安全。被吓一跳后，小动物会回到最后一条草地，绝不会回到起点。</string>
+    <string name="tutorial_crossing_river">在河里要站在木头上：木头会带着你漂。掉进水里会扑通一声。</string>
+    <string name="tutorial_crossing_log">跳到木头上。</string>
+    <string name="tutorial_crossing_hearts">每吓一跳失去一颗心。每到一次花园找回一颗，并开始新的一段路。</string>
+    <string name="tutorial_crossing_pause">「暂停」会停下一切，离开应用时游戏也会自动暂停。慢慢来。</string>
+    <string name="tutorial_crossing_end">一路顺利！</string>
 </resources>

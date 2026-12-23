@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_cacheta">كاشيتا</string>
+    <string name="game_cacheta">كاشيتا (رامي)</string>
     <string name="howto_cacheta">اسحب وارمِ الأوراق حتى تكوّن كل أوراقك متتاليات وثلاثيات، ثم اضغط Bater! لتنهي قبل الكمبيوتر.</string>
     <string name="cacheta_variant_classic">كلاسيكية</string>
     <string name="cacheta_variant_classic_desc">مجموعتا ورق، 9 أوراق لكل لاعب، بلا جوكر.</string>

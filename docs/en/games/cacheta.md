@@ -1,4 +1,4 @@
-# Cacheta
+# Cacheta (rummy)
 
 Cacheta is the Brazilian rummy game played at so many kitchen tables: draw, throw away, and be the first to have every card in a group. In Mili Games **2, 3 or 4 play**: the app asks **How many at the table?** before each game (and remembers your choice). You play against 1 to 3 computer players, or with people **taking turns on one phone**.
 

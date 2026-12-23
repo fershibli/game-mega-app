@@ -1,4 +1,4 @@
-# Herzen
+# Hearts
 
 🌐 [English](../../en/games/hearts.md) · [Português](../../pt-BR/games/hearts.md) · [Español](../../es/games/hearts.md) · [Français](../../fr/games/hearts.md) · [Italiano](../../it/games/hearts.md) · **Deutsch** · [Русский](../../ru/games/hearts.md) · [日本語](../../ja/games/hearts.md) · [中文](../../zh-CN/games/hearts.md) · [العربية](../../ar/games/hearts.md)
 

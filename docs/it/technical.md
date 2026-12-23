@@ -96,7 +96,7 @@ docs/<lang>/games/<game>.md       the Learn to play pages (copied into the app a
 app/src/test/                     unit, UI-flow, translation, screenshot and benchmark tests
 ```
 
-Parti condivise: `cards/` (mazzo, disegno delle carte, posti intorno al tavolo, funzioni di supporto per i solitari), `tricks/` (giochi a prese: Sueca, Bisca, Cuori), `words/` (`WordKit`: dizionari e tastiere dei giochi di parole), `numbers/` (tastierino numerico e logica delle somme di Kakuro e Sudoku delle somme), `arcade/` (avvio e pausa dei giochi in movimento, e il record di ogni livello) ed `eastern/` (un solo motore per Scacchi cinesi, Scacchi coreani e Shogi).
+Parti condivise: `cards/` (mazzo, disegno delle carte, posti intorno al tavolo, funzioni di supporto per i solitari), `tricks/` (giochi a prese: Sueca, Briscola, Cuori), `words/` (`WordKit`: dizionari e tastiere dei giochi di parole), `numbers/` (tastierino numerico e logica delle somme di Kakuro e Sudoku delle somme), `arcade/` (avvio e pausa dei giochi in movimento, e il record di ogni livello) ed `eastern/` (un solo motore per Scacchi cinesi, Scacchi coreani e Shogi).
 
 ## Navigazione, configurazione iniziale e impostazioni
 
@@ -203,7 +203,7 @@ Gli altri avversari, in breve:
 | Go | Facile gioca quasi a caso ma cattura le pietre in atari; Medio e Difficile eseguono una leggera ricerca ad albero Monte Carlo (UCT) entro un budget di tempo. Nessun livello riempie i propri occhi. |
 | Ludo | Ogni livello prende una mossa vincente; poi Facile gioca a caso, Medio in modo greedy, Difficile guarda un lancio avanti (expectimax). |
 | Truco | Immagina molte distribuzioni delle carte non viste, le gioca fino in fondo con una strategia sensata e conta la sua “probabilità di vittoria”; in base a questa chiama truco, accetta, rilancia e a volte bluffa. |
-| Sueca, Bisca, Cuori, Scopa a 15, Cacheta | Senso delle carte scritto a mano (prendere punti spendendo poco, caricare la presa sicura del compagno, tenere briscole e assi); Sueca e Bisca a livello Difficile provano anche ogni carta contro distribuzioni immaginate. |
+| Sueca, Briscola, Cuori, Scopa a 15, Cacheta | Senso delle carte scritto a mano (prendere punti spendendo poco, caricare la presa sicura del compagno, tenere briscole e assi); Sueca e Briscola a livello Difficile provano anche ogni carta contro distribuzioni immaginate. |
 | Battaglia navale | Facile colpisce le navi solo per caso; Medio caccia a caso e poi finisce una nave colpita; Difficile mira anche dove le navi ancora a galla stanno meglio. |
 
 ### Benchmark

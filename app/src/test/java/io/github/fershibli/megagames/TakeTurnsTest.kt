@@ -15,6 +15,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeUp
 import io.github.fershibli.megagames.core.AppJson
 import io.github.fershibli.megagames.core.AppLanguage
 import io.github.fershibli.megagames.core.ChoiceStore
@@ -93,6 +95,26 @@ class TakeTurnsTest {
         assertEquals(0, rule.onAllNodesWithText("How do you want to play?").fetchSemanticsNodes().size)
         rule.onNodeWithTag("start-play").performClick()
         assertTrue(played)
+    }
+
+    @Test
+    fun aLongStartPageShowsThereIsMoreBelowUntilTheEnd() {
+        val choices = GameChoices(variant = GameId.TRUCO.variants.first(), table = GameId.TRUCO.tables[1])
+        rule.setContent { MegaGamesTheme(english.copy(fontScale = Settings.SCALE_MAX)) { StartScreen(GameId.TRUCO, choices, {}, {}, {}, {}) } }
+        rule.onNodeWithTag("start-more").assertExists()
+        repeat(6) { rule.onNodeWithTag("start-page").performTouchInput { swipeUp() } }
+        rule.waitForIdle()
+        rule.onNodeWithTag("start-more").assertDoesNotExist()
+        // Back up the page, the sign comes back.
+        rule.onNodeWithTag("start-page").performTouchInput { swipeDown() }
+        rule.waitForIdle()
+        rule.onNodeWithTag("start-more").assertExists()
+    }
+
+    @Test
+    fun aShortStartPageHasNoSignOfMoreBelow() {
+        rule.setContent { MegaGamesTheme(english) { StartScreen(GameId.PET, GameChoices(), {}, {}, {}, {}) } }
+        rule.onNodeWithTag("start-more").assertDoesNotExist()
     }
 
     @Test

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_cacheta">Кашета</string>
+    <string name="game_cacheta">Кашета (рамми)</string>
     <string name="howto_cacheta">Берите и сбрасывайте карты, пока все ваши карты не сложатся в последовательности и тройки, и нажмите «Bater!» раньше компьютеров.</string>
     <string name="cacheta_variant_classic">Классика</string>
     <string name="cacheta_variant_classic_desc">Две колоды, по 9 карт, без джокеров.</string>

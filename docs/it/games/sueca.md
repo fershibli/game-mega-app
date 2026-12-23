@@ -1,4 +1,4 @@
-# Sueca
+# Sueca (briscola a coppie)
 
 🌐 [English](../../en/games/sueca.md) · [Português](../../pt-BR/games/sueca.md) · [Español](../../es/games/sueca.md) · [Français](../../fr/games/sueca.md) · **Italiano** · [Deutsch](../../de/games/sueca.md) · [Русский](../../ru/games/sueca.md) · [日本語](../../ja/games/sueca.md) · [中文](../../zh-CN/games/sueca.md) · [العربية](../../ar/games/sueca.md)
 

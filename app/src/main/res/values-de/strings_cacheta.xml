@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_cacheta">Cacheta</string>
+    <string name="game_cacheta">Cacheta (Rommé)</string>
     <string name="howto_cacheta">Ziehe und wirf ab, bis alle deine Karten Folgen und Drillinge bilden, und drücke dann vor den Computern auf Bater!.</string>
     <string name="cacheta_variant_classic">Klassisch</string>
     <string name="cacheta_variant_classic_desc">Zwei Kartenspiele, je 9 Karten, ohne Joker.</string>

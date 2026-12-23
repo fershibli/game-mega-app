@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_boxes">搬箱子</string>
+    <string name="game_boxes">推箱子</string>
     <string name="howto_boxes">带着圆圆的小伙伴在房间里走动，把每个箱子推到圆点上。箱子只能推，一次推一个。滑动、用箭头或点要去的地方。可以随意撤销。</string>
     <string name="boxes_counts">步数：%1$d · 推动：%2$d</string>
     <string name="boxes_goal">把每个箱子推到圆点上。</string>

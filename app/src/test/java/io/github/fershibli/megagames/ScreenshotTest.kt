@@ -38,6 +38,7 @@ import io.github.fershibli.megagames.games.journey.Status as JourneyStatus
 import androidx.compose.ui.test.onNodeWithTag
 
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.core.SaveStore
 import io.github.fershibli.megagames.ui.screens.GameChoices
@@ -83,7 +84,7 @@ class ScreenshotTest {
     private val trucoChoices = GameChoices(variant = GameId.TRUCO.variants.first(), table = GameId.TRUCO.tables[1])
 
     /** A game's start page with [choices] chosen, scrolled to the question tagged [scrollTo] if given. */
-    private fun startShot(name: String, game: GameId, choices: GameChoices, settings: Settings = Settings(), scrollTo: String? = null) {
+    private fun startShot(name: String, game: GameId, choices: GameChoices, settings: Settings = Settings(), scrollTo: String? = null, toEnd: Boolean = false) {
         rule.setContent {
             MegaGamesTheme(settings) {
                 Box(Modifier.fillMaxSize().background(LocalPalette.current.background)) { StartScreen(game, choices, {}, {}, {}, {}) }
@@ -92,6 +93,11 @@ class ScreenshotTest {
         rule.waitForIdle()
         if (scrollTo != null) {
             rule.onNodeWithTag(scrollTo).performScrollTo()
+            rule.waitForIdle()
+        }
+        if (toEnd) {
+            // All the way down, where the sign that the page goes on is gone.
+            repeat(6) { rule.onNodeWithTag("start-page").performTouchInput { swipeUp() } }
             rule.waitForIdle()
         }
         save(name)
@@ -213,7 +219,7 @@ class ScreenshotTest {
     @Test fun startTrucoHighContrastPt() = startShot("start_truco_high_contrast_pt", GameId.TRUCO, trucoChoices, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST))
     @Test fun startTrucoBigTextPt() = startShot("start_truco_big_text_pt", GameId.TRUCO, trucoChoices, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = 1.4f))
     /** The same page with big text, scrolled to its last question. */
-    @Test fun startTrucoBigTextEndPt() = startShot("start_truco_big_text_end_pt", GameId.TRUCO, trucoChoices, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = 1.4f), scrollTo = "start-match")
+    @Test fun startTrucoBigTextEndPt() = startShot("start_truco_big_text_end_pt", GameId.TRUCO, trucoChoices, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = 1.4f), toEnd = true)
     @Test fun startBuracoPt() = startShot("start_buraco_pt", GameId.BURACO, GameChoices(table = GameId.BURACO.tables[2]), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), scrollTo = "start-table")
     @Test fun startPetPt() = startShot("start_pet_pt", GameId.PET, GameChoices(), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun howToSolitairePt() = shot("howto_solitaire_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
@@ -1682,6 +1688,43 @@ class ScreenshotTest {
         rule.onNodeWithTag("aquarium-decorate").performClick()
         rule.waitForIdle()
         save("game_aquarium_decorate_pt")
+    }
+
+    // Crossing roads: the lesson's crossing (a road, two rivers, two more roads), at a moment of play.
+    @Test fun crossing() = crossingShot("game_crossing", Settings(), "bunny", 5, listOf("up"), 700)
+    @Test fun crossingPt() = crossingShot("game_crossing_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), "chick", 2, listOf("up"), 900)
+    @Test fun crossingDark() = crossingShot("game_crossing_dark", Settings(darkMode = true), "turtle", 2, listOf("up"), 600)
+    @Test fun crossingHighContrast() = crossingShot("game_crossing_high_contrast", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST), "hedgehog", 5, listOf("up"), 700)
+    @Test fun crossingColorblind() = crossingShot("game_crossing_colorblind", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.COLORBLIND), "bunny", 2, listOf("up"), 700)
+    @Test fun crossingBigTextPt() = crossingShot("game_crossing_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX), "chick", 5, listOf("up"), 700)
+    @Test fun crossingFrightPt() = crossingShot("game_crossing_fright_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), "bunny", 0, listOf("up", "right", "right", "right"), 420)
+    @Test fun crossingSplashPt() = crossingShot("game_crossing_splash_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), "hedgehog", 2, listOf("up", "left", "left"), 480)
+    @Test fun crossingHomePt() = crossingShot("game_crossing_home_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), "turtle", 8, listOf("up"), 600)
+    @Test fun crossingReady() = gameShot("game_crossing_ready", GameId.CROSSING, Difficulty.EASY, variant = "chick")
+    @Test fun tutorialCrossingPt() = lessonShot("tutorial_crossing_pt", GameId.CROSSING, io.github.fershibli.megagames.games.crossing.crossingTutorial, tryStep = 4)
+
+    /** The lesson's crossing in a game, the animal on the grass of [safeRow], after the [hops] and [millis] of play. */
+    private fun crossingShot(name: String, settings: Settings, animal: String, safeRow: Int, hops: List<String>, millis: Long) {
+        val start = io.github.fershibli.megagames.games.crossing.Crossing.newGame(Difficulty.EASY, 1)
+            .copy(lesson = true, safeRow = safeRow, crossed = 2, crossing = 2, hearts = 4, recordToBeat = 5)
+        val json = io.github.fershibli.megagames.core.AppJson.encodeToJsonElement(io.github.fershibli.megagames.games.crossing.CrossingState.serializer(), start)
+        rule.mainClock.autoAdvance = false
+        rule.setContent {
+            MegaGamesTheme(settings) {
+                Column(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
+                    TopBar(stringResource(GameId.CROSSING.title), {})
+                    Box(Modifier.weight(1f)) { GameContent(GameId.CROSSING, GameHost(GameId.CROSSING, Difficulty.EASY, json, null, GameId.CROSSING.variant(animal)) {}) }
+                }
+            }
+        }
+        repeat(100) { if (rule.onAllNodes(androidx.compose.ui.test.hasTestTag("crossing-board")).fetchSemanticsNodes().isEmpty()) rule.mainClock.advanceTimeBy(100) }
+        for (hop in hops) {
+            rule.onNodeWithTag("crossing-$hop").performClick()
+            rule.mainClock.advanceTimeByFrame()
+        }
+        rule.mainClock.advanceTimeBy(millis)
+        save(name)
+        rule.mainClock.autoAdvance = true
     }
     /** Solitaire: the style of play (turn 1 or 3 cards) sits with the level, which now says how winnable the deal is. */
     private fun solitaireStartShot(name: String, settings: Settings) =

@@ -1,4 +1,4 @@
-# Bisca
+# Bisca (briscola)
 
 Bisca is the quick two-player game of Portugal and Brazil, a cousin of the Italian briscola: three cards in hand, draw after every trick, and collect more than 60 of the 120 points. Before starting you choose **How many at the table?**: **2** (you against the computer) or **4** (you and a computer partner against two computers). People can also **take turns on one phone**.
 

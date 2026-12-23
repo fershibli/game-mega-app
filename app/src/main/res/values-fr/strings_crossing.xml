@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_crossing">Traverser les voies</string>
+    <string name="howto_crossing">Aidez votre petit animal à traverser, du pré en bas jusqu’au jardin en haut. Chaque touche sur une flèche (ou un glissement du doigt, ou une touche sur la traversée) le fait sauter d’une case. Sur les routes, attendez un espace entre les voitures ; dans les rivières, sautez sur les troncs, qui vous emportent. Une voiture ou l’eau font peur à votre animal : il perd un cœur et revient à la dernière bande d’herbe, jamais au départ. Chaque jardin atteint compte une traversée et rend un cœur ; la partie se termine quand il n’y a plus de cœurs. Facile est lent et a 5 cœurs ; Moyen en a 4 et Difficile 3, avec des routes plus animées. Le jeu se met en pause tout seul quand vous partez.</string>
+    <string name="crossing_score">Traversées : %1$d · Record : %2$d</string>
+    <string name="crossing_hearts">Cœurs : %1$d sur %2$d</string>
+    <string name="crossing_bump">Oh, quelle peur ! Retour à l’herbe.</string>
+    <string name="crossing_splash">Plouf ! Retour à l’herbe.</string>
+    <string name="crossing_home">Arrivé ! En route pour la traversée suivante.</string>
+    <string name="crossing_over">Plus de cœurs. Bravo !</string>
+    <string name="crossing_final">Traversées : %1$d\nRecord : %2$d</string>
+    <string name="crossing_new_best">Votre record de traversées !</string>
+    <string name="crossing_board">Traversée avec des routes et des rivières. Traversée numéro : %1$d</string>
+    <string name="crossing_up">Haut</string>
+    <string name="crossing_down">Bas</string>
+    <string name="crossing_left">Gauche</string>
+    <string name="crossing_right">Droite</string>
+    <string name="crossing_pause">Pause</string>
+    <string name="crossing_continue">Reprendre</string>
+    <string name="crossing_start">Commencer</string>
+    <string name="crossing_paused">En pause. Prenez votre temps.</string>
+    <string name="crossing_ready">Commencez quand vous voulez</string>
+    <string name="crossing_variant_chick">Poussin</string>
+    <string name="crossing_variant_chick_desc">Un poussin jaune tout rond. Tous les animaux jouent de la même façon.</string>
+    <string name="crossing_variant_bunny">Lapin</string>
+    <string name="crossing_variant_bunny_desc">Un lapin blanc aux longues oreilles.</string>
+    <string name="crossing_variant_turtle">Tortue</string>
+    <string name="crossing_variant_turtle_desc">Une tortue verte qui sort de sa carapace.</string>
+    <string name="crossing_variant_hedgehog">Hérisson</string>
+    <string name="crossing_variant_hedgehog_desc">Un petit hérisson aux piquants tout doux.</string>
+</resources>

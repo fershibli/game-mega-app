@@ -1,4 +1,4 @@
-# Escova
+# Escova (Scopa)
 
 🌐 [English](../../en/games/escova.md) · [Português](../../pt-BR/games/escova.md) · [Español](../../es/games/escova.md) · [Français](../../fr/games/escova.md) · [Italiano](../../it/games/escova.md) · **Deutsch** · [Русский](../../ru/games/escova.md) · [日本語](../../ja/games/escova.md) · [中文](../../zh-CN/games/escova.md) · [العربية](../../ar/games/escova.md)
 

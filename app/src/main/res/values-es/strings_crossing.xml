@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_crossing">Cruzar caminos</string>
+    <string name="howto_crossing">Ayuda a tu animalito a cruzar, desde el prado de abajo hasta el jardín de arriba. Cada toque en una flecha (o deslizar el dedo, o tocar el camino) lo hace saltar una casilla. En las calles, espera un hueco entre los coches; en los ríos, salta sobre los troncos, que te llevan con ellos. Un coche o el agua le dan un susto a tu animalito: pierde un corazón y vuelve a la última franja de hierba, nunca al principio. Cada jardín alcanzado cuenta un cruce y devuelve un corazón; el juego termina cuando se acaban los corazones. Fácil es lento y tiene 5 corazones; Medio tiene 4 y Difícil 3, con calles más transitadas. El juego se pausa solo cuando sales.</string>
+    <string name="crossing_score">Cruces: %1$d · Récord: %2$d</string>
+    <string name="crossing_hearts">Corazones: %1$d de %2$d</string>
+    <string name="crossing_bump">¡Uy, qué susto! De vuelta a la hierba.</string>
+    <string name="crossing_splash">¡Chapuzón! De vuelta a la hierba.</string>
+    <string name="crossing_home">¡Llegó! Al siguiente cruce.</string>
+    <string name="crossing_over">Se acabaron los corazones. ¡Muy bien!</string>
+    <string name="crossing_final">Cruces: %1$d\nRécord: %2$d</string>
+    <string name="crossing_new_best">¡Tu récord de cruces!</string>
+    <string name="crossing_board">Camino con calles y ríos. Cruce número: %1$d</string>
+    <string name="crossing_up">Arriba</string>
+    <string name="crossing_down">Abajo</string>
+    <string name="crossing_left">Izquierda</string>
+    <string name="crossing_right">Derecha</string>
+    <string name="crossing_pause">Pausa</string>
+    <string name="crossing_continue">Continuar</string>
+    <string name="crossing_start">Empezar</string>
+    <string name="crossing_paused">En pausa. Sin prisa.</string>
+    <string name="crossing_ready">Empieza cuando quieras</string>
+    <string name="crossing_variant_chick">Pollito</string>
+    <string name="crossing_variant_chick_desc">Un pollito amarillo y redondo. Todos los animalitos juegan igual.</string>
+    <string name="crossing_variant_bunny">Conejito</string>
+    <string name="crossing_variant_bunny_desc">Un conejito blanco de orejas largas.</string>
+    <string name="crossing_variant_turtle">Tortuga</string>
+    <string name="crossing_variant_turtle_desc">Una tortuga verde que se asoma de su caparazón.</string>
+    <string name="crossing_variant_hedgehog">Erizo</string>
+    <string name="crossing_variant_hedgehog_desc">Un erizo pequeño de púas suaves.</string>
+</resources>

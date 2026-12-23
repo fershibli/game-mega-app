@@ -1,4 +1,4 @@
-# Truco
+# Truco brasiliano
 
 Il truco è il gioco di carte più allegro del Brasile: vinci due prese su tre con le carte più forti e grida **«Truco!»** per far valere di più la mano. In Mili Games l’app chiede **Quanti al tavolo?** prima di ogni partita: **2** (uno contro uno) o **4** (due contro due, compagni uno di fronte all’altro). Contro il computer, in quattro anche il compagno è il computer; potete anche giocare tra persone **a turno su un solo telefono**.
 

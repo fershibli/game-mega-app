@@ -1,4 +1,4 @@
-# Celdas libres
+# Carta blanca
 
 🌐 [English](../../en/games/freecell.md) · [Português](../../pt-BR/games/freecell.md) · **Español** · [Français](../../fr/games/freecell.md) · [Italiano](../../it/games/freecell.md) · [Deutsch](../../de/games/freecell.md) · [Русский](../../ru/games/freecell.md) · [日本語](../../ja/games/freecell.md) · [中文](../../zh-CN/games/freecell.md) · [العربية](../../ar/games/freecell.md)
 

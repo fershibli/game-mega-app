@@ -44,7 +44,7 @@ Mili Games 没有上架应用商店，而是从 GitHub 页面安装。只要从�
 之后，应用只有三种界面。
 
 1. **选择游戏。** 一个图片网格，每行两个。每张图片*就是*这个游戏（数独格、扑克牌、双陆棋盘……），底部的浅色条带上写着游戏名称。名称太长放不下时以“…”结尾：长按图片即可看到其余部分。列表可以朝两个方向无限滚动——一直滑，游戏会循环出现。点一张图片即可选择。
-2. **游戏的页面。** 页面上有游戏的图片、一句简介和 **玩法说明**。**玩法说明** 打开完整的规则页面（有课程的游戏，比如纸牌接龙，会先在牌桌上教你：一只手演示每一步，然后轮到你来试）。下面在同一页上，是这个游戏有的问题，每个问题都是一排大按钮：按哪种规则玩、**你想怎么玩？**（和电脑一起玩，或几个人在这部手机上轮流玩）、难度（**简单 / 中等 / 困难**；方块拼图还有 **非常困难**）、**几个人一起玩？**、比赛局数或时间限制。上次玩这个游戏时的选择已经选好，所以按一下 **开始玩** 就能开始；想改什么，先点别的按钮。没玩过的游戏会用你的默认难度。**返回** 回到游戏列表。
+2. **游戏的页面。** 页面上有游戏的图片、一句简介和 **玩法说明**。**玩法说明** 打开完整的规则页面（有课程的游戏，比如纸牌接龙，会先在牌桌上教你：一只手演示每一步，然后轮到你来试）。下面在同一页上，是这个游戏有的问题，每个问题都是一排大按钮：按哪种规则玩、**你想怎么玩？**（和电脑一起玩，或几个人在这部手机上轮流玩）、难度（**简单 / 中等 / 困难**；方块拼图还有 **非常困难**）、**几个人一起玩？**、比赛局数或时间限制。上次玩这个游戏时的选择已经选好，所以按一下 **开始玩** 就能开始；想改什么，先点别的按钮。没玩过的游戏会用你的默认难度。**返回** 回到游戏列表。 屏幕放不下时，页面底部会渐渐变淡，并出现一个向下的箭头：把页面往上滑就能看到其余内容。到底后箭头就会消失。
 3. **游戏。** 游戏名在顶部，**齿轮 ⚙** 在右上角，和第一个界面的位置完全一样。游戏按钮（撤销、提示……）在底部，靠近拇指。
 
 **齿轮** 用来打开设置。在游戏中打开设置时，底部还会有三个大按钮：
@@ -59,7 +59,7 @@ Mili Games 没有上架应用商店，而是从 GitHub 页面安装。只要从�
 
 有些游戏可以几个人坐在一起，轮流用同一部手机玩：在游戏页面的“**你想怎么玩？**”下面选择**在这部手机上轮流玩**。没有人和电脑对战，所以不会问难度。每次换人时，屏幕会显示轮到谁；棋盘不会转动。**撤销**只退回一步。支持的游戏：黑白棋、西洋跳棋、国际象棋、双陆棋、中国象棋、韩国象棋、日本将棋、围棋、五子棋、四子棋、九子棋、播棋、鲁多。双陆棋里每人自己掷骰子；鲁多可以 2 到 4 人玩，游戏页面上也会问**几个人一起玩？**，上次的选择已经选好。
 
-纸牌游戏也可以这样玩：巴西拉米（Buraco）、卡舍塔（Cacheta）、特鲁科（Truco）、苏埃卡（Sueca）、比斯卡（Bisca）、红心、埃斯科瓦（Escova），另外还有人生之路和海战棋。在这些游戏里，换人时的遮挡画面会盖住每位玩家的手牌或战舰，直到下一个人点按钮。
+纸牌游戏也可以这样玩：巴西拉米（Buraco）、卡舍塔（拉米）、特鲁科（诈唬）、苏埃卡（将牌）、比斯卡（吃墩）、红心大战、埃斯科瓦（凑十五），另外还有人生之路和海战棋。在这些游戏里，换人时的遮挡画面会盖住每位玩家的手牌或战舰，直到下一个人点按钮。
 
 ## 自动保存与“继续吗？”
 
@@ -127,10 +127,10 @@ Mili Games 没有上架应用商店，而是从 GitHub 页面安装。只要从�
 
 共有 57 款游戏，分组和主屏幕上一样。点击名称可以打开该游戏的“玩法说明”页面，与应用里显示的页面相同。
 
-- **纸牌（11）：** [纸牌接龙](games/solitaire.md) · [巴西拉米（Buraco）](games/buraco.md) · [卡舍塔（Cacheta）](games/cacheta.md) · [特鲁科（Truco）](games/truco.md) · [蜘蛛纸牌](games/spider.md) · [空当接龙](games/freecell.md) · [金字塔纸牌](games/pyramid.md) · [苏埃卡（Sueca）](games/sueca.md) · [比斯卡（Bisca）](games/bisca.md) · [红心](games/hearts.md) · [埃斯科瓦（Escova）](games/escova.md)
+- **纸牌（11）：** [纸牌接龙](games/solitaire.md) · [巴西拉米（Buraco）](games/buraco.md) · [卡舍塔（拉米）](games/cacheta.md) · [特鲁科（诈唬）](games/truco.md) · [蜘蛛纸牌](games/spider.md) · [空当接龙](games/freecell.md) · [金字塔纸牌](games/pyramid.md) · [苏埃卡（将牌）](games/sueca.md) · [比斯卡（吃墩）](games/bisca.md) · [红心大战](games/hearts.md) · [埃斯科瓦（凑十五）](games/escova.md)
 - **棋类（14）：** [双陆棋](games/backgammon.md) · [黑白棋](games/reversi.md) · [西洋跳棋](games/checkers.md) · [国际象棋](games/chess.md) · [中国象棋](games/xiangqi.md) · [韩国象棋](games/janggi.md) · [日本将棋](games/shogi.md) · [围棋](games/go.md) · [五子棋](games/gomoku.md) · [四子棋](games/fourinrow.md) · [鲁多](games/ludo.md) · [九子棋](games/morris.md) · [播棋](games/mancala.md) · [海战棋](games/battleship.md)
-- **益智（27）：** [数独](games/sudoku.md) · [麻将连连看](games/mahjong.md) · [填字游戏](games/crossword.md) · [接水管](games/pipes.md) · [颜色连线](games/connect.md) · [点点消除](games/dots.md) · [魔方](games/cube.md) · [方块拼图](games/blocks.md) · [彩色水滴](games/pairs.md) · [孔明棋](games/pegs.md) · [翻牌配对](games/memory.md) · [跟着颜色](games/sequence.md) · [数织](games/nonogram.md) · [数和](games/kakuro.md) · [杀手数独](games/killer.md) · [找词游戏](games/wordsearch.md) · [词语重组](games/anagram.md) · [每日一词](games/dayword.md) · [猜词](games/guessword.md) · [密码谜题](games/cryptogram.md) · [迷宫](games/maze.md) · [关灯](games/lights.md) · [搬箱子](games/boxes.md) · [数字合并](games/merge.md) · [七巧板](games/tangram.md) · [停车场](games/parking.md) · [彩色瓶子](games/bottles.md)
-- **技巧游戏（3）：** [贪吃蛇](games/snake.md) · [弹球](games/pinball.md) · [水中套圈](games/waterrings.md)
+- **益智（27）：** [数独](games/sudoku.md) · [麻将连连看](games/mahjong.md) · [填字游戏](games/crossword.md) · [接水管](games/pipes.md) · [颜色连线](games/connect.md) · [点点消除](games/dots.md) · [魔方](games/cube.md) · [方块拼图](games/blocks.md) · [彩色水滴](games/pairs.md) · [孔明棋](games/pegs.md) · [翻牌配对](games/memory.md) · [跟着颜色](games/sequence.md) · [数织](games/nonogram.md) · [数和](games/kakuro.md) · [杀手数独](games/killer.md) · [找词游戏](games/wordsearch.md) · [词语重组](games/anagram.md) · [每日一词](games/dayword.md) · [猜词](games/guessword.md) · [密码谜题](games/cryptogram.md) · [迷宫](games/maze.md) · [关灯](games/lights.md) · [推箱子](games/boxes.md) · [数字合并](games/merge.md) · [七巧板](games/tangram.md) · [停车场](games/parking.md) · [彩色瓶子](games/bottles.md)
+- **技巧游戏（4）：** [贪吃蛇](games/snake.md) · [弹球](games/pinball.md) · [过马路](games/crossing.md) · [水中套圈](games/waterrings.md)
 - **休闲（5）：** [小宠物](games/pet.md) · [农场](games/farm.md) · [人生之路](games/trail.md) · [旅程](games/journey.md) · [水族箱](games/aquarium.md)
 
 ## 游戏规则
