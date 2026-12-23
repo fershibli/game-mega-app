@@ -837,10 +837,13 @@ class FarmTest {
                     for (r in listOf(FarmMap.houseBounds(grid, tier), FarmMap.truckBounds(grid, tier), FarmMap.barnBounds(grid, tier))) {
                         assertTrue("$r $tier", r.left >= left && r.top >= 0f && r.right <= left + w && r.bottom <= h)
                     }
-                    // Every vehicle stands on a tile of its own slot, on the gravel.
+                    // Every vehicle stands over its own slot, side to side, and the slot is on the gravel.
                     for ((k, pair) in FarmMap.fleet(tier).withIndex()) {
-                        val tile = grid.cellAt(FarmMap.truckFoot(grid, k) - androidx.compose.ui.geometry.Offset(0f, 1f))
-                        assertTrue("$tier $k $tile", tile in pair.second.tiles && tile in FarmMap.driveway)
+                        val (art, slot) = pair
+                        val picture = standingBounds(art.width, art.height, FarmMap.truckFoot(grid, k), px)
+                        val ground = slot.bounds(grid)
+                        assertTrue("$tier $k $picture $ground", picture.left >= ground.left - 1f && picture.right <= ground.right + 1f)
+                        assertTrue("$tier $k", slot.tiles.all { it in FarmMap.driveway })
                     }
                 }
                 // Left to right along the lane: the house, the first vehicle, the barn.

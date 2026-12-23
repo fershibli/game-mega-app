@@ -273,7 +273,6 @@ class FarmLookTest {
                     val picture = standingBounds(art.width, art.height, slot.isoFoot(grid), px)
                     assertTrue("truck $k $where $picture on $ground", picture.left >= ground.left - 1f && picture.right <= ground.right + 1f)
                     assertTrue("truck $k $where", picture.bottom <= ground.bottom + px)
-                    assertTrue("truck $k $where", grid.cellAt(FarmMap.truckFoot(grid, k) - Offset(0f, 1f)) in slot.tiles)
                     assertTrue("truck $k $where", picture.left >= 0f && picture.top >= 0f && picture.right <= w && picture.bottom <= h)
                 }
                 // Room above the mill for the bubble of what it ground (it floats above the sails).

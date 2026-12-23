@@ -88,7 +88,9 @@ class FarmAreaTest {
             assertFalse(where, other.isBehind(block) && block.isBehind(other))
         }
         // On the farm: every thing, bed and animal is drawn in that order with every other one it is behind or in front of.
-        val all = FarmMap.things.map { it.name to it.area } +
+        // The orders' yard is not drawn as one thing: its vehicles are, each on its slot.
+        val all = (FarmMap.things - FarmMap.TRUCK).map { it.name to it.area } +
+            FarmMap.truckSlots.map { "truck slot $it" to it } +
             FarmMap.plots.map { "bed $it" to FarmArea(it.first, it.second) } +
             FarmMap.pens.map { "animal $it" to FarmArea(it.first, it.second) }
         for ((a, aa) in all) for ((b, ba) in all) {
@@ -144,9 +146,11 @@ class FarmAreaTest {
         }
         // An isometric picture stands below the middle of its area by a quarter of the diamond's width: with squares a
         // 14th of a tile wide (as on this grid), its bottom is the diamond's front corner.
+        // (A block longer one way than the other has its front corner off the middle, side to side: the picture stays
+        // centered on the middle.)
         for (area in listOf(FarmMap.HOUSE, FarmMap.BARN, FarmMap.MILL, FarmMap.OVEN, FarmMap.MAILBOX).map { it.area } + FarmMap.truckSlots) {
             val front = grid.toScreen((area.col + area.cols).toFloat(), (area.row + area.rows).toFloat())
-            assertEquals("$area", front.x, area.isoFoot(grid).x, 0.001f)
+            assertEquals("$area", grid.toScreen(area.midCol, area.midRow).x, area.isoFoot(grid).x, 0.001f)
             assertEquals("$area", front.y, area.isoFoot(grid).y, 0.001f)
         }
         assertEquals(FarmMap.MAILBOX.isoFoot(grid), FarmMap.mailboxFoot(grid))
