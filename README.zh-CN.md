@@ -72,7 +72,7 @@
 
 ## 为老年人设计
 
-- **操作非常简单**：选游戏（只看图片，不用读字）→ 回答几个简短的问题，一屏一个（看玩法说明还是进入游戏、谁来玩、难度） → 开始玩。齿轮（⚙）永远在同一个角落。
+- **操作非常简单**：选游戏（只看图片，不用读字）→ 进入这个游戏的页面，所有问题都在同一页（谁来玩、难度……），上次的选择已经选好 → **开始玩**。齿轮（⚙）永远在同一个角落。
 - **按钮在拇指够得着的地方**：几乎所有操作按钮都在屏幕下半部分。**左手模式**会把它们左右对调。
 - **单手模式**：齿轮变成悬浮小球，会缩到屏幕边缘；缩放可以用**双击**或**按住旋转**。
 - **文字大小和棋子/按钮大小可调**（80% 到 160%）。
@@ -109,7 +109,7 @@
 
 | 选择难度 | 设置 | 继续吗？ | 中文填字游戏 |
 |---|---|---|---|
-| <img src="docs/screenshots/difficulty.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_crossword_zh.png" width="180"> |
+| <img src="docs/screenshots/start_mahjong.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_crossword_zh.png" width="180"> |
 
 所有截图都由真实代码自动生成（见[构建文档](docs/zh-CN/building.md#截图)）。
 

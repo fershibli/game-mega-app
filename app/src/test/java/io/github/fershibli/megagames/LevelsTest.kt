@@ -2,13 +2,16 @@ package io.github.fershibli.megagames
 
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import io.github.fershibli.megagames.core.AppLanguage
 import io.github.fershibli.megagames.core.Difficulty
 import io.github.fershibli.megagames.core.GameId
 import io.github.fershibli.megagames.core.Settings
-import io.github.fershibli.megagames.ui.screens.DifficultyScreen
+import io.github.fershibli.megagames.ui.screens.GameChoices
+import io.github.fershibli.megagames.ui.screens.StartScreen
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -38,14 +41,14 @@ class LevelsTest {
     }
 
     @Test
-    fun theBlockPuzzleLevelScreenOffersVeryHardAfterHard() {
+    fun theBlockPuzzleStartPageOffersVeryHardAfterHard() {
         var heard: Difficulty? = null
         rule.setContent {
-            MegaGamesTheme(english) { DifficultyScreen(GameId.BLOCKS, Difficulty.HARD, { heard = it }, {}, {}) }
+            MegaGamesTheme(english) { StartScreen(GameId.BLOCKS, GameChoices(difficulty = Difficulty.HARD), { heard = it.difficulty }, {}, {}, {}) }
         }
-        rule.onNodeWithText("Very hard").performClick()
+        rule.onNodeWithText("Very hard").performScrollTo().performClick()
         rule.waitForIdle()
-        rule.onNodeWithText("Confirm").performClick()
+        rule.onNodeWithTag("start-play").performClick()
         rule.waitForIdle()
         assertEquals(Difficulty.VERY_HARD, heard)
     }
@@ -54,11 +57,12 @@ class LevelsTest {
     fun otherGamesDoNotShowVeryHard() {
         var heard: Difficulty? = null
         rule.setContent {
-            MegaGamesTheme(english) { DifficultyScreen(GameId.SUDOKU, Difficulty.HARD, { heard = it }, {}, {}) }
+            // A level this game does not offer starts on the closest one below it.
+            MegaGamesTheme(english) { StartScreen(GameId.SUDOKU, GameChoices(difficulty = Difficulty.VERY_HARD), { heard = it.difficulty }, {}, {}, {}) }
         }
         rule.onNodeWithText("Hard").assertExists()
         assertTrue(rule.onAllNodesWithText("Very hard").fetchSemanticsNodes().isEmpty())
-        rule.onNodeWithText("Confirm").performClick()
+        rule.onNodeWithTag("start-play").performClick()
         rule.waitForIdle()
         assertEquals(Difficulty.HARD, heard)
     }

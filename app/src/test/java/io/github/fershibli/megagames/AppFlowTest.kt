@@ -5,7 +5,8 @@ import io.github.fershibli.megagames.ui.screens.HomeOrder
 import io.github.fershibli.megagames.core.GameCategory
 import io.github.fershibli.megagames.R
 import kotlinx.serialization.builtins.serializer
-import io.github.fershibli.megagames.ui.screens.VariantScreen
+import io.github.fershibli.megagames.ui.screens.GameChoices
+import io.github.fershibli.megagames.ui.screens.StartScreen
 import io.github.fershibli.megagames.core.WorldStore
 import io.github.fershibli.megagames.core.ChoiceStore
 import io.github.fershibli.megagames.core.GameVariant
@@ -25,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -295,14 +297,12 @@ class AppFlowTest {
         // With many card games the board games start below the screen.
         rule.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasContentDescription("Reversi"))
         rule.onAllNodesWithContentDescription("Reversi")[0].performClick()
-        // One question per screen: learn or play, then who plays (Reversi can be played taking turns), then the level.
+        // One page: learn to play, who plays (Reversi can be played taking turns) and the level, the usual answers chosen.
         rule.onNodeWithText("Learn to play").assertIsDisplayed()
-        rule.onNodeWithText("Go to the game").performClick()
         rule.onNodeWithText("How do you want to play?").assertIsDisplayed()
         rule.onNodeWithText("Play with the computer").assertIsDisplayed()
-        rule.onNodeWithText("Confirm").performClick()
         rule.onNodeWithText("Choose the difficulty").assertIsDisplayed()
-        rule.onNodeWithText("Confirm").performClick()
+        rule.onNodeWithTag("start-play").performClick()
         rule.waitUntil(10_000) { rule.onAllNodesWithText("Your turn", substring = true).fetchSemanticsNodes().isNotEmpty() }
         // Going to the menu keeps the game: no question asked, nothing lost.
         rule.onNodeWithContentDescription("Settings").performClick()
@@ -337,10 +337,10 @@ class AppFlowTest {
         assertEquals(Difficulty.HARD, saves.load(GameId.REVERSI)?.difficulty)
         rule.onNodeWithContentDescription("Settings").performClick()
         rule.onNodeWithText("Main menu").performClick()
-        // "New game" goes through the game's choices; the old game is only forgotten when the new one starts.
+        // "New game" goes to the game's start page; the old game is only forgotten when the new one starts.
         rule.onAllNodesWithContentDescription("Reversi, game in progress")[0].performClick()
         rule.onNodeWithText("New game").performClick()
-        rule.onNodeWithText("Go to the game").assertIsDisplayed()
+        rule.onNodeWithTag("start-play").assertIsDisplayed()
         assertTrue(saves.load(GameId.REVERSI) != null)
         saves.clear()
     }
@@ -368,17 +368,14 @@ class AppFlowTest {
         rule.setContent { MegaGamesApp(SettingsStore(app), saves, offerResume = true) }
         rule.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasContentDescription("Reversi"))
         rule.onAllNodesWithContentDescription("Reversi")[0].performClick()
-        rule.onNodeWithText("Go to the game").performClick()
-        rule.onNodeWithText("Confirm").performClick()
-        rule.onNodeWithText("Confirm").performClick()
+        rule.onNodeWithTag("start-play").performClick()
         rule.waitUntil(10_000) { rule.onAllNodesWithText("Your turn", substring = true).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithContentDescription("Settings").performClick()
         rule.onNodeWithText("New game, other options").performClick()
         // The game in progress is lost, so it asks first.
         rule.onAllNodesWithText("New game, other options").onLast().performClick()
-        // Straight to Reversi's own choices: not the main menu, nor the "learn to play" step again.
+        // Straight back to Reversi's start page, not the main menu.
         rule.onNodeWithText("How do you want to play?").assertIsDisplayed()
-        assertEquals(0, rule.onAllNodesWithText("Go to the game").fetchSemanticsNodes().size)
         assertEquals(0, rule.onAllNodesWithText("Choose your game").fetchSemanticsNodes().size)
         Thread.sleep(100)
         assertNull(saves.load())
@@ -475,22 +472,39 @@ class AppFlowTest {
 
 
     @Test
-    fun rulesScreenPreselectsTheLastChoiceAndConfirmsWithOneTap() {
-        val rules = listOf(
-            GameVariant("a", R.string.difficulty_easy, R.string.color_normal_desc),
-            GameVariant("b", R.string.difficulty_hard, R.string.color_high_contrast_desc),
-        )
-        var confirmed: GameVariant? = null
+    fun theStartPageChoosesTheLastRulesAndPlaysWithOneTap() {
+        val rules = GameId.CHECKERS.variants
+        var played: GameVariant? = null
         rule.setContent {
             MegaGamesTheme(Settings(language = AppLanguage.ENGLISH)) {
-                VariantScreen(GameId.SUDOKU, rules[1], { confirmed = it }, {}, {}, variants = rules)
+                StartScreen(GameId.CHECKERS, GameChoices(variant = rules[1]), { played = it.variant }, {}, {}, {})
             }
         }
-        rule.onNodeWithText("Confirm").performClick()
-        assertEquals(rules[1], confirmed)
-        rule.onNodeWithText("Easy").performClick()
-        rule.onNodeWithText("Confirm").performClick()
-        assertEquals(rules[0], confirmed)
+        rule.onNodeWithTag("start-rules-1").assertIsSelected()
+        rule.onNodeWithTag("start-play").performClick()
+        assertEquals(rules[1], played)
+        rule.onNodeWithTag("start-rules-0").performClick()
+        rule.onNodeWithTag("start-play").performClick()
+        assertEquals(rules[0], played)
+    }
+
+    @Test
+    fun theLevelIsRememberedPerGameAndChosenNextTime() {
+        val saves = SaveStore(app).also { it.clear() }
+        SettingsStore(app).save(Settings())
+        assertNull(ChoiceStore(app).lastDifficulty(GameId.REVERSI))
+        rule.setContent { MegaGamesApp(SettingsStore(app), saves, offerResume = false) }
+        rule.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasContentDescription("Reversi"))
+        rule.onAllNodesWithContentDescription("Reversi")[0].performClick()
+        // Never played: the default level of the settings (Easy) comes chosen.
+        rule.onNodeWithTag("start-level-0").assertIsSelected()
+        rule.onNodeWithTag("start-level-2").performScrollTo().performClick()
+        rule.onNodeWithTag("start-play").performClick()
+        rule.waitUntil(10_000) { rule.onAllNodesWithText("Your turn", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        assertEquals(Difficulty.HARD, ChoiceStore(app).lastDifficulty(GameId.REVERSI))
+        // Another game keeps its own level.
+        assertNull(ChoiceStore(app).lastDifficulty(GameId.SUDOKU))
+        saves.clear()
     }
 
     @Test

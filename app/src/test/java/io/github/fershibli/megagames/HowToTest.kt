@@ -74,7 +74,7 @@ class HowToTest {
         var learn by mutableStateOf(false)
         rule.setContent {
             MegaGamesTheme(Settings(language = AppLanguage.PORTUGUESE)) {
-                if (!learn) io.github.fershibli.megagames.ui.screens.IntroScreen(GameId.SOLITAIRE, onPlay = {}, onLearn = { learn = true }, onBack = {}, onSettings = {})
+                if (!learn) io.github.fershibli.megagames.ui.screens.StartScreen(GameId.SOLITAIRE, io.github.fershibli.megagames.ui.screens.GameChoices(), onPlay = {}, onLearn = { learn = true }, onBack = {}, onSettings = {})
                 else HowToScreen(GameId.SOLITAIRE, onBack = { learn = false }, onSettings = {})
             }
         }

@@ -9,7 +9,7 @@ O **Mili Games** é para pessoas idosas. Cada decisão passa por esta pergunta: 
 - **Mundos duradouros** (Pet, Fazenda, Jornada) **nunca se perdem** com "Novo jogo". Ficam no `WorldStore`.
 - **Jogos em movimento começam pausados** e pausam sozinhos quando a pessoa sai do app ou abre as configurações.
 - **O computador nunca olha informação escondida** (cartas na mão, frota, peças viradas). A IA só usa o que um jogador veria.
-- **Uma pergunta por tela** antes de jogar (apresentação, regras, quem joga, nível, mesa), e só as perguntas que o jogo tem.
+- **Uma página antes de jogar:** a página do jogo mostra a figura, Aprenda a jogar e todas as perguntas que o jogo tem (regras, quem joga, nível, mesa, partida, tempo), cada uma numa fileira de botões grandes, com as respostas da última vez naquele jogo já marcadas. Um toque em Jogar começa. Só as perguntas que o jogo tem; uma pergunta que não vale para a escolha feita (o nível revezando o celular) some. Por quê: com uma pergunta por tela, um jogo levava até 6 toques para começar (item 15 de [`17-decisoes`](../backlog/items/17-decisoes.md)).
 - **Linguagem gentil e simples.** Na forca virou uma flor que perde pétalas; nunca imagem de enforcamento, de violência ou de morte. Na Jornada, os inimigos "fogem" ou "desmaiam".
 
 ## Nunca
