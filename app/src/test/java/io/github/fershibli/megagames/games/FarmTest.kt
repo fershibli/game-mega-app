@@ -835,7 +835,7 @@ class FarmTest {
                 for (tier in 0..4) {
                     val row = FarmMap.buildingRow(grid, tier, tier, tier)
                     val left = FarmMap.openingLeft(board, w, row)
-                    for (r in listOf(FarmMap.houseBounds(grid, tier), FarmMap.truckBounds(grid, tier), FarmMap.barnBounds(grid, tier))) {
+                    for (r in listOf(FarmMap.houseBounds(grid, tier), FarmMap.truckBounds(grid, tier), FarmMap.barnBounds(grid, tier), FarmMap.shopBounds(grid))) {
                         assertTrue("$r $tier", r.left >= left && r.top >= 0f && r.right <= left + w && r.bottom <= h)
                     }
                     // Every vehicle stands over its own slot, side to side, and the slot is on the gravel.

@@ -406,9 +406,12 @@ object FarmMap {
         return FarmBoard(IsoGrid(base.tileW, base.tileH, base.origin + Offset(left, 0f)), width + left, height + down, left)
     }
 
-    /** The house, the truck and the barn together, at their pictures' levels: the row that is always on screen when the scene opens. */
+    /**
+     * The house, the truck and the barn together, at their pictures' levels, and the farm supply store at the end of
+     * the lane: the row that is always on screen when the scene opens.
+     */
     fun buildingRow(grid: IsoGrid, house: Int = 0, truck: Int = 0, barn: Int = 0): Rect {
-        val all = listOf(houseBounds(grid, house), truckBounds(grid, truck), barnBounds(grid, barn))
+        val all = listOf(houseBounds(grid, house), truckBounds(grid, truck), barnBounds(grid, barn), shopBounds(grid))
         return Rect(all.minOf { it.left }, all.minOf { it.top }, all.maxOf { it.right }, all.maxOf { it.bottom })
     }
 
