@@ -8,7 +8,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -38,12 +40,17 @@ import io.github.fershibli.megagames.ui.theme.Palette
 /**
  * Text-free picture of each game for the home screen. Each one shows the game as you would
  * recognise it on a table: a sudoku grid, a cascade of cards, a backgammon board...
+ *
+ * The picture is drawn into its own offscreen layer, so while the home screen scrolls the phone
+ * moves a finished image instead of replaying every shape again on each frame. The pixel-art
+ * scenes (farm, pet, journey, pinball) are thousands of small rectangles, and replaying them
+ * frame after frame made the list stutter where they come on screen.
  */
 @Composable
 fun GameThumbnail(game: GameId, modifier: Modifier = Modifier) {
     val p = LocalPalette.current
     val m = rememberTextMeasurer()
-    Canvas(modifier) {
+    Canvas(modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
         when (game) {
             GameId.SUDOKU -> sudoku(p, m)
             GameId.SOLITAIRE -> solitaire(p, m)

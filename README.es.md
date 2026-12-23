@@ -4,7 +4,7 @@
 
 **57 juegos clásicos en una aplicación Android pequeña y privada, pensada para personas mayores.**
 
-Cartas (11) · Juegos de mesa (14) · Rompecabezas (26) · Acción tranquila (2) · Pasatiempos (4)
+Cartas (11) · Juegos de mesa (14) · Rompecabezas (26) · Juegos de destreza (2) · Pasatiempos (4)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · **Español** · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -50,7 +50,7 @@ Cartas (11) · Juegos de mesa (14) · Rompecabezas (26) · Acción tranquila (2)
 - **Cartas:** Solitario · Buraco · Cacheta · Truco · Solitario Spider · Celdas libres · Pirámide · Sueca · Bisca · Corazones · Escoba
 - **Juegos de mesa:** Backgammon · Reversi · Damas · Ajedrez · Ajedrez chino · Ajedrez coreano · Shogi · Go · Cinco en raya · Cuatro en línea · Parchís · Juego del molino · Mancala · Batalla naval
 - **Rompecabezas:** Sudoku · Mahjong · Crucigrama · Tuberías · Une los colores · Puntos · Cubo mágico · Puzle de bloques · Gotas de color · Senku · Parejas · Sigue los colores · Nonograma · Kakuro · Sudoku de sumas · Sopa de letras · Anagramas · Palabra del día · Adivina la palabra · Criptograma · Laberinto · Apaga las luces · Empuja cajas · Une números · Tangram · Aparcamiento · Botellas de colores
-- **Acción tranquila:** Serpiente · Pinball
+- **Juegos de destreza:** Serpiente · Pinball
 - **Pasatiempos:** Mascotita · Granja · Camino de la vida · Travesía
 
 Los diez primeros juegos, con más detalle:
