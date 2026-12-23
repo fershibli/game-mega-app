@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_crossing">过马路</string>
-    <string name="howto_crossing">帮你的小动物从下面的草地走到上面的花园。每按一次箭头（或滑动手指，或点一下路面），它就跳一格。在马路上，等车与车之间出现空隙；在河里，跳到木头上，木头会带着你漂。被车或水吓一跳时，它会失去一颗心，回到最后一条草地，绝不会回到起点。每到一次花园算过了一次，并找回一颗心；心用完时游戏结束。简单很慢，有 5 颗心；中等 4 颗，困难 3 颗，车更多。离开应用时游戏会自动暂停。</string>
+    <string name="howto_crossing">帮小动物从草地走到花园，每点一次跳一格。等车流出现空隙，在河里跳上木头。</string>
     <string name="crossing_score">过河次数：%1$d · 最佳：%2$d</string>
     <string name="crossing_hearts">心：%1$d / %2$d</string>
     <string name="crossing_bump">哎呀，吓一跳！回到草地。</string>

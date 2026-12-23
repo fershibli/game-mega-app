@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_trail">人生之路</string>
-    <string name="howto_trail">掷骰子，从童年走到安宁的晚年。路上的故事和爱心都会给你爱心；在岔路口，可以停下来拿爱心，也可以往前走早点到达。最后爱心最多的人获胜。</string>
+    <string name="howto_trail">掷骰子，从童年走到安宁的晚年。路上收集爱心最多的人获胜。</string>
     <string name="trail_stage_childhood">童年</string>
     <string name="trail_stage_youth">青春</string>
     <string name="trail_stage_work">工作</string>

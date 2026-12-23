@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_cryptogram">密码谜题</string>
-    <string name="howto_cryptogram">一句有名的谚语藏在这里：每个字母都换成了别的符号（简单级别换成数字）。先点一个方格，再点你认为它代表的字母。同一个符号总是代表同一个字母。</string>
+    <string name="howto_cryptogram">找出藏起来的谚语：每个字母都换成了符号。点一个方格，选出它代表的字母。</string>
     <string name="cryptogram_pick">先点一个方格，再点一个字母。</string>
     <string name="cryptogram_which">%1$s 是哪个字母？</string>
     <string name="cryptogram_not_yet">还有一些字母不对。提示可以帮忙。</string>

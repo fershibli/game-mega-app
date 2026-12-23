@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_morris">九子棋</string>
-    <string name="howto_morris">双方轮流把棋子放到点上，然后沿着线移动。三子连成一线（成“磨”）就可以拿走电脑的一枚棋子。让电脑只剩两枚棋子或无路可走，你就赢了。</string>
+    <string name="howto_morris">放下棋子并沿着线移动。三子连成一线就能拿走对方一枚棋子。</string>
     <string name="morris_variant_nine">九子棋（9 子）</string>
     <string name="morris_variant_nine_desc">每方 9 枚棋子，三个方框。只剩 3 枚时，你的棋子可以跳到任意点。</string>
     <string name="morris_variant_six">六子棋盘（6 子）</string>

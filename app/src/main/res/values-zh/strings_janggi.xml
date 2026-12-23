@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_janggi">韩国象棋</string>
-    <string name="howto_janggi">韩国象棋（将棋）。先点你的一枚蓝棋子，再点一个绿点。在九宫里，棋子也可以沿着斜线走。你也可以不走棋，选择停一步。把红方的将困住就赢了。</string>
+    <string name="howto_janggi">韩国象棋。在九宫里棋子也能斜着走。把红方的将困住就赢了。</string>
     <string name="janggi_pick_piece">轮到你了：点一枚你的蓝棋子</string>
     <string name="janggi_pick_target">点一个绿点，棋子就走到那里</string>
     <string name="janggi_check">将军！你的将被攻击了，快保护它</string>
