@@ -8,11 +8,11 @@
     <string name="waterrings_points">Points: %1$d/%2$d</string>
     <string name="waterrings_best">Best: %1$d</string>
     <string name="waterrings_best_game">Best so far: points %1$d, presses %2$d</string>
-    <string name="waterrings_final">Points: %1$d of %2$d · Presses: %3$d</string>
+    <string name="waterrings_final">Points: %1$d/%2$d · Presses: %3$d</string>
     <string name="waterrings_new_best">Best score so far!</string>
     <string name="waterrings_left">Left pump</string>
     <string name="waterrings_right">Right pump</string>
-    <string name="waterrings_tank">Tank of water with rings and pegs. From left to right the pegs are worth %1$s points. Rings on the pegs: %2$d/%3$d, points: %4$d.</string>
+    <string name="waterrings_tank">Tank of water with rings and pegs. Points of the pegs from left to right: %1$s. Rings on the pegs: %2$d/%3$d, points: %4$d.</string>
     <string name="waterrings_ready">Press a pump to push the water. Bring the rings down onto the pegs: the more dots on a peg’s plaque, the more points.</string>
     <string name="waterrings_paused">Paused</string>
     <string name="waterrings_start">Start</string>
