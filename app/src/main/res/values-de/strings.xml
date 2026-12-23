@@ -130,6 +130,10 @@
     <string name="solitaire_passes">Verbleibende Durchgänge: %1$d</string>
     <string name="solitaire_finish">Zu Ende spielen</string>
     <string name="solitaire_no_hint">Kein klarer Zug. Versuch es mit dem Stapel.</string>
+    <string name="solitaire_variant_draw1">1 Karte aufdecken</string>
+    <string name="solitaire_variant_draw1_desc">Eine Karte nach der anderen vom Stapel. Jede Karte im Stapel ist leicht zu erreichen.</string>
+    <string name="solitaire_variant_draw3">3 Karten aufdecken</string>
+    <string name="solitaire_variant_draw3_desc">Drei Karten auf einmal, und nur die oberste darf gespielt werden. Die klassische Art, etwas schwerer.</string>
 
     <!-- Reversi -->
     <string name="reversi_tie">Unentschieden!</string>

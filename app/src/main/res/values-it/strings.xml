@@ -130,6 +130,10 @@
     <string name="solitaire_passes">Giri del mazzo rimasti: %1$d</string>
     <string name="solitaire_finish">Completa</string>
     <string name="solitaire_no_hint">Nessuna mossa utile. Pesca dal mazzo.</string>
+    <string name="solitaire_variant_draw1">Girare 1 carta</string>
+    <string name="solitaire_variant_draw1_desc">Una carta alla volta dal mazzo. Ogni carta del mazzo è facile da raggiungere.</string>
+    <string name="solitaire_variant_draw3">Girare 3 carte</string>
+    <string name="solitaire_variant_draw3_desc">Tre carte alla volta, e si gioca solo quella in cima. Il modo classico, un po\' più difficile.</string>
 
     <!-- Reversi -->
     <string name="reversi_tie">Pareggio!</string>

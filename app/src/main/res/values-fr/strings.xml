@@ -124,6 +124,10 @@
     <string name="solitaire_passes">Tours de talon restants : %1$d</string>
     <string name="solitaire_finish">Terminer</string>
     <string name="solitaire_no_hint">Pas de coup évident. Essayez le talon.</string>
+    <string name="solitaire_variant_draw1">Retourner 1 carte</string>
+    <string name="solitaire_variant_draw1_desc">Une carte à la fois du talon. Chaque carte du talon est facile à atteindre.</string>
+    <string name="solitaire_variant_draw3">Retourner 3 cartes</string>
+    <string name="solitaire_variant_draw3_desc">Trois cartes à la fois, et seule celle du dessus se joue. La façon classique, un peu plus difficile.</string>
 
     <string name="reversi_tie">Égalité !</string>
     <string name="reversi_ai_passed">L’ordinateur n’avait aucun coup. À vous de nouveau.</string>

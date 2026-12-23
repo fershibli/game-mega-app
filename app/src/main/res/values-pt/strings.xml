@@ -124,6 +124,10 @@
     <string name="solitaire_passes">Voltas no monte restantes: %1$d</string>
     <string name="solitaire_finish">Terminar</string>
     <string name="solitaire_no_hint">Nenhuma jogada óbvia. Tente o monte.</string>
+    <string name="solitaire_variant_draw1">Virar 1 carta</string>
+    <string name="solitaire_variant_draw1_desc">Uma carta de cada vez do monte. Toda carta do monte fica fácil de alcançar.</string>
+    <string name="solitaire_variant_draw3">Virar 3 cartas</string>
+    <string name="solitaire_variant_draw3_desc">Três cartas de cada vez, e só a de cima pode ser jogada. O jeito clássico, um pouco mais difícil.</string>
 
     <string name="reversi_tie">Empate!</string>
     <string name="reversi_ai_passed">O computador não tinha jogada. Sua vez de novo.</string>

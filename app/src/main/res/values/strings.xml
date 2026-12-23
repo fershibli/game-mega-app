@@ -132,6 +132,10 @@
     <string name="solitaire_passes">Deck turns left: %1$d</string>
     <string name="solitaire_finish">Finish</string>
     <string name="solitaire_no_hint">No obvious move. Try the deck.</string>
+    <string name="solitaire_variant_draw1">Turn 1 card</string>
+    <string name="solitaire_variant_draw1_desc">One card at a time from the deck. Every card in the deck is easy to reach.</string>
+    <string name="solitaire_variant_draw3">Turn 3 cards</string>
+    <string name="solitaire_variant_draw3_desc">Three cards at a time, and only the top one can be played. The classic way, a little harder.</string>
 
     <!-- Reversi -->
     <string name="reversi_tie">It\'s a tie!</string>

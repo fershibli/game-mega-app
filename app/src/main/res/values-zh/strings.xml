@@ -124,6 +124,10 @@
     <string name="solitaire_passes">剩余翻牌次数：%1$d</string>
     <string name="solitaire_finish">自动完成</string>
     <string name="solitaire_no_hint">没有明显的走法，试试翻牌堆。</string>
+    <string name="solitaire_variant_draw1">每次翻1张</string>
+    <string name="solitaire_variant_draw1_desc">每次从牌堆翻1张牌。牌堆里的每张牌都容易拿到。</string>
+    <string name="solitaire_variant_draw3">每次翻3张</string>
+    <string name="solitaire_variant_draw3_desc">每次翻3张牌，只能使用最上面的一张。经典玩法，稍难一些。</string>
 
     <string name="reversi_tie">平局！</string>
     <string name="reversi_ai_passed">电脑无处可下，还是你下。</string>
