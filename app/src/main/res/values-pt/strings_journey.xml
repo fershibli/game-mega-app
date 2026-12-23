@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_journey">Jornada</string>
-    <string name="howto_journey">Uma aventura tranquila, em turnos. Escolha um herói e um nome, viaje pelo mapa, abra baús e encontre amigos. Nas batalhas ninguém tem pressa: Atacar, Magia, Defender ou usar um Item. Cada inimigo tem um ponto fraco, e Melhor ação sugere uma boa jogada. Se o grupo desmaiar, acorda descansado na estalagem sem perder nada.</string>
+    <string name="howto_journey">Uma aventura tranquila em turnos: viaje pelo mapa, abra baús e lute sem pressa. Se o grupo desmaiar, nada se perde.</string>
     <string name="journey_create_title">Quem parte nesta jornada?</string>
     <string name="journey_name">Nome</string>
     <string name="journey_start">Partir</string>

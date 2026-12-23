@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_spider">Paciência Spider</string>
-    <string name="howto_spider">Monte sequências do Rei ao Ás do mesmo naipe: uma sequência completa sai da mesa. Toque numa carta para movê-la junto com as cartas de cima, e toque de novo para tentar outro lugar. Toque no monte para distribuir uma nova fileira.</string>
+    <string name="howto_spider">Monte sequências do Rei ao Ás do mesmo naipe para tirá-las da mesa. Toque no monte para distribuir mais cartas.</string>
     <string name="spider_variant_one">Um naipe</string>
     <string name="spider_variant_one_desc">Só espadas. O jeito mais fácil, bom para aprender.</string>
     <string name="spider_variant_two">Dois naipes</string>

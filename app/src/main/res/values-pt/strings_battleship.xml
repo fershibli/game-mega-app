@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_battleship">Batalha naval</string>
-    <string name="howto_battleship">Cada lado esconde uma frota no seu mar. Na sua vez, atire num quadradinho do outro mar: o respingo branco é água, o X vermelho é acerto. Afunde a frota inteira primeiro para ganhar. Seus navios já vêm arrumados: arraste um navio para mudá-lo de lugar, toque nele para girá-lo ou toque em Arrumar de novo.</string>
+    <string name="howto_battleship">Cada lado esconde uma frota no seu mar. Atire no mar do outro e afunde a frota inteira primeiro para ganhar.</string>
     <string name="battleship_sea_afloat">%1$s · navios boiando: %2$d</string>
     <string name="battleship_you">Você</string>
     <string name="battleship_computer">O computador</string>

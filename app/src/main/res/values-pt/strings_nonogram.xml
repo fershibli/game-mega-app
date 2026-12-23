@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_nonogram">Nonograma</string>
-    <string name="howto_nonogram">Pinte pelos números: os números ao lado de cada linha e acima de cada coluna dizem quantos quadrados seguidos são pintados, em ordem, com um espaço entre os grupos. Pinte os quadrados certos e descubra a figura.</string>
+    <string name="howto_nonogram">Os números de cada linha e coluna dizem quantos quadrados seguidos pintar. Pinte os certos e descubra a figura.</string>
     <string name="nonogram_tap_cell">Toque num quadrado para pintar. Segure para marcar ✕. Arraste para pintar uma linha.</string>
     <string name="nonogram_cross_on">Modo marcar: toque nos quadrados que ficam vazios (✕).</string>
     <string name="nonogram_cross">Marcar</string>

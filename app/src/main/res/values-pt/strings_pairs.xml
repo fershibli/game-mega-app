@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_pairs">Gotas de cor</string>
-    <string name="howto_pairs">Um par de gotas cai devagar. Mova-o com as setas (ou deslizando o dedo), gire-o ou deixe-o cair. Quando 3 ou mais gotas da mesma cor se tocam, elas estouram e as de cima caem: estouros seguidos formam uma corrente que vale mais. O jogo termina quando o alto da coluna do meio fica cheio.</string>
+    <string name="howto_pairs">Gire e solte pares de gotas. Junte 3 ou mais da mesma cor para estourá-las antes que a coluna do meio encha.</string>
     <string name="pairs_score">Pontos: %1$d · Recorde: %2$d</string>
     <string name="pairs_chain">Corrente ×%1$d!</string>
     <string name="pairs_next">Próximo</string>

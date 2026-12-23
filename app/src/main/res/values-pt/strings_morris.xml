@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_morris">Trilha</string>
-    <string name="howto_morris">Coloquem as peças nos pontos, um de cada vez, e depois movam-nas pelas linhas. Três em linha (uma trilha) deixa você tirar uma peça do computador. Deixe-o com duas peças ou sem jogadas para ganhar.</string>
+    <string name="howto_morris">Coloque e mova as peças pelas linhas. Três em linha tiram uma peça do outro lado.</string>
     <string name="morris_variant_nine">Trilha de 9</string>
     <string name="morris_variant_nine_desc">9 peças cada, em três quadrados. Com só 3 peças, as suas podem pular para qualquer ponto.</string>
     <string name="morris_variant_six">Trilha de 6</string>
