@@ -793,6 +793,29 @@ class FarmUiTest {
     }
 
     @Test
+    fun theAwardsListTheBiggerRecipesThatComeWithTheMillsUpgrades() {
+        // Issue #111: one award per step of the mill, after the ones the stars open.
+        seed(FarmWorld(coins = 0, stars = Building.MILL.stars, mill = Mill(), upgrades = FarmUpgrades(mill = 2)))
+        show()
+        rule.onNodeWithTag("farm-house").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("From the mill's upgrades").performScrollTo().assertExists()
+        rule.onNodeWithContentDescription("Recipes with 2 ingredients · Comes with mill upgrade 1 of 4 · Unlocked").performScrollTo().assertExists()
+        rule.onNodeWithContentDescription("Recipes with 3 ingredients · Comes with mill upgrade 2 of 4 · Unlocked").performScrollTo().assertExists()
+        rule.onNodeWithContentDescription("Recipes with 4 ingredients · Comes with mill upgrade 3 of 4").performScrollTo().assertExists()
+        rule.onNodeWithContentDescription("Recipes with 5 ingredients · Comes with mill upgrade 4 of 4").performScrollTo().assertExists()
+    }
+
+    @Test
+    fun withoutTheMillItsAwardsSayToBuildItFirst() {
+        seed(FarmWorld(coins = 0, stars = 0))
+        show()
+        rule.onNodeWithTag("farm-house").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithContentDescription("Recipes with 2 ingredients · Comes with mill upgrade 1 of 4 · Build the mill first").performScrollTo().assertExists()
+    }
+
+    @Test
     fun withTheStarsButNoLakeTheNetSaysToBuildTheLakeFirst() {
         val net = Building.NET.stars
         val mill = Building.MILL.stars

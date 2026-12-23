@@ -107,6 +107,14 @@
     <string name="farm_special_delivered">Особый заказ выполнен! Животные ушли к покупателю. Монет: +%1$d и звезда.</string>
     <string name="farm_special_sell">Продать</string>
     <string name="farm_achievement_already">Уже есть на ферме</string>
+    <string name="farm_award_mill_heading">За улучшения мельницы</string>
+    <plurals name="farm_award_recipes">
+        <item quantity="one">Рецепты из %1$d продукта</item>
+        <item quantity="few">Рецепты из %1$d продуктов</item>
+        <item quantity="many">Рецепты из %1$d продуктов</item>
+        <item quantity="other">Рецепты из %1$d продукта</item>
+    </plurals>
+    <string name="farm_award_mill_step">Откроется с улучшением мельницы %1$d из %2$d</string>
     <string name="farm_collect_all_shown">Забрать всё (%1$s)</string>
     <string name="farm_collect_all_cost">Забрать всё (монет: %1$d)</string>
     <string name="farm_water_all_shown">Полить всё (%1$s)</string>

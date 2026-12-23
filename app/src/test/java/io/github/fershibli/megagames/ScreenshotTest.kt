@@ -551,6 +551,18 @@ class ScreenshotTest {
         gameShot("game_farm_achievements_big_text_pt", GameId.FARM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX), tab = "achievements")
     }
 
+    /** The awards of the mill's upgrades (issue #111), at the end of the list: a mill with two steps has recipes of up to 3 ingredients. */
+    private fun millAwardsShot(name: String, settings: Settings) {
+        seedFarm(stars = 130, mill = io.github.fershibli.megagames.games.farm.Mill(), millLevel = 2)
+        gameShot(name, GameId.FARM, settings = settings, tab = "achievements")
+        rule.onNodeWithTag("farm-achievement-mill-recipes-5").performScrollTo()
+        rule.waitForIdle()
+        save(name)
+    }
+    @Test fun farmMillAwardsPt() = millAwardsShot("game_farm_mill_awards_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun farmMillAwardsDarkPt() = millAwardsShot("game_farm_mill_awards_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    @Test fun farmMillAwardsBigTextPt() = millAwardsShot("game_farm_mill_awards_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+
     /** A grown farm: a pin over each building, with a number where something waits (a deliverable order, sacks, fish). */
     private fun pinsShot(name: String, settings: Settings) {
         seedUpgradedFarm(coins = 1_250, upgrades = someUpgrades)

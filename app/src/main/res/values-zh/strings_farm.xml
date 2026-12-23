@@ -107,6 +107,11 @@
     <string name="farm_special_delivered">特别订单完成！动物已卖给买家。+%1$d 金币和一颗星。</string>
     <string name="farm_special_sell">出售</string>
     <string name="farm_achievement_already">已在你的农场</string>
+    <string name="farm_award_mill_heading">来自磨坊升级</string>
+    <plurals name="farm_award_recipes">
+        <item quantity="other">%1$d种原料的配方</item>
+    </plurals>
+    <string name="farm_award_mill_step">磨坊升级 %1$d/%2$d 时解锁</string>
     <string name="farm_collect_all_shown">全部收集（%1$s）</string>
     <string name="farm_collect_all_cost">全部收集（%1$d 金币）</string>
     <string name="farm_water_all_shown">全部浇水（%1$s）</string>

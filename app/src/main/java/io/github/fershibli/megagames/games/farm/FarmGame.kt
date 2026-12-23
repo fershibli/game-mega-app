@@ -65,6 +65,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -1903,6 +1904,50 @@ private fun AchievementsTab(w: FarmWorld, p: Palette) {
     val list = remember { FarmRules.achievements() }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).testTag("farm-achievements").padding(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         list.forEach { a -> AchievementRow(a, w, p) }
+        // The awards of the mill's upgrades (issue #111): one bigger recipe with each step of the mill.
+        Text(
+            stringResource(R.string.farm_award_mill_heading),
+            Modifier.padding(top = 6.dp).semantics { heading() },
+            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = p.text,
+        )
+        FarmRules.millAwards().forEach { a -> MillAwardRow(a, w, p) }
+    }
+}
+
+@Composable
+private fun MillAwardRow(a: MillAward, w: FarmWorld, p: Palette) {
+    val open = FarmRules.isUnlocked(w, a)
+    val name = pluralStringResource(R.plurals.farm_award_recipes, a.ingredients, a.ingredients)
+    val step = stringResource(R.string.farm_award_mill_step, a.step, FarmRules.millSteps)
+    // Never only a colour: the state is also said in words.
+    val status = when {
+        open -> stringResource(R.string.farm_achievement_unlocked)
+        w.mill == null -> stringResource(R.string.farm_achievement_needs_mill)
+        else -> null
+    }
+    val shape = RoundedCornerShape(16.dp)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .testTag("farm-achievement-${a.key}")
+            .clip(shape).background(p.surfaceAlt)
+            .border(BorderStroke(if (p.strongOutlines) 2.dp else 1.dp, p.outline), shape)
+            .clearAndSetSemantics { contentDescription = listOfNotNull(name, step, status).joinToString(" · ") }
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        // Locked is faded, like the other awards; the mill is drawn at the look of that step.
+        val fade = if (open) 1f else 0.45f
+        val look = FarmLook.clamp(a.step * FarmUpgradeValues.TIERS / FarmRules.millSteps)
+        Canvas(Modifier.size(72.dp).alpha(fade)) { drawFitted(FarmBuildingArt.mills[look][0].adaptedTo(p)) }
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(name, style = MaterialTheme.typography.titleLarge, color = p.text, maxLines = 2)
+            Text(step, style = MaterialTheme.typography.bodyLarge, color = p.text)
+            if (status != null) {
+                Text(status, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = if (open) FontWeight.Bold else FontWeight.Normal), color = if (open) p.success else p.text)
+            }
+        }
     }
 }
 
