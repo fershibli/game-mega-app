@@ -40,11 +40,12 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.core.SaveStore
-import io.github.fershibli.megagames.ui.screens.DifficultyScreen
+import io.github.fershibli.megagames.ui.screens.GameChoices
 import io.github.fershibli.megagames.ui.screens.GameScreen
 import io.github.fershibli.megagames.ui.screens.HomeScreen
 import io.github.fershibli.megagames.ui.screens.InGameActions
 import io.github.fershibli.megagames.ui.screens.SettingsScreen
+import io.github.fershibli.megagames.ui.screens.StartScreen
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
 import org.junit.Assume
@@ -76,6 +77,23 @@ class ScreenshotTest {
             }
         }
         rule.waitForIdle()
+        save(name)
+    }
+
+    private val trucoChoices = GameChoices(variant = GameId.TRUCO.variants.first(), table = GameId.TRUCO.tables[1])
+
+    /** A game's start page with [choices] chosen, scrolled to the question tagged [scrollTo] if given. */
+    private fun startShot(name: String, game: GameId, choices: GameChoices, settings: Settings = Settings(), scrollTo: String? = null) {
+        rule.setContent {
+            MegaGamesTheme(settings) {
+                Box(Modifier.fillMaxSize().background(LocalPalette.current.background)) { StartScreen(game, choices, {}, {}, {}, {}) }
+            }
+        }
+        rule.waitForIdle()
+        if (scrollTo != null) {
+            rule.onNodeWithTag(scrollTo).performScrollTo()
+            rule.waitForIdle()
+        }
         save(name)
     }
 
@@ -143,17 +161,11 @@ class ScreenshotTest {
     @Test fun buracoPt() = gameShot("game_buraco_pt", GameId.BURACO, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun sudokuFrLeftHanded() = gameShot("game_sudoku_fr_left", GameId.SUDOKU, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.FRENCH, leftHanded = true))
     @Test fun solitaireBigText() = gameShot("game_solitaire_big_text", GameId.SOLITAIRE, settings = Settings(fontScale = 1.4f, pieceScale = 1.4f))
-    @Test fun difficulty() = shot("difficulty") { DifficultyScreen(GameId.MAHJONG, Difficulty.MEDIUM, {}, {}, {}) }
-    @Test fun takeTurnsPt() = shot("take_turns_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
-        io.github.fershibli.megagames.ui.screens.ModeScreen(GameId.REVERSI, initialTogether = true, onConfirm = {}, onBack = {}, onSettings = {})
-    }
+    @Test fun startMahjong() = startShot("start_mahjong", GameId.MAHJONG, GameChoices(difficulty = Difficulty.MEDIUM))
+    @Test fun startReversiTogetherPt() = startShot("start_reversi_together_pt", GameId.REVERSI, GameChoices(together = true), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun handoffPt() = shot("handoff_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
         val handoff = androidx.compose.runtime.remember { io.github.fershibli.megagames.ui.components.Handoff().apply { passTo(io.github.fershibli.megagames.ui.components.Seat("Jogador 2", androidx.compose.ui.graphics.Color(0xFFD9534F))) } }
         io.github.fershibli.megagames.ui.components.HandoffOverlay(handoff) {}
-    }
-    @Test fun tablePt() = shot("table_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
-        val tables = listOf(io.github.fershibli.megagames.core.TableSize(2), io.github.fershibli.megagames.core.TableSize(4, R.string.reversi_dark))
-        io.github.fershibli.megagames.ui.screens.TableScreen(GameId.BURACO, false, tables[1], {}, {}, {}, tables)
     }
     @Test fun tutorialSolitairePt() {
         rule.mainClock.autoAdvance = false
@@ -193,18 +205,17 @@ class ScreenshotTest {
     @Test fun homeInProgressPt() = shot("home_in_progress_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
         HomeScreen({}, {}, inProgress = setOf(GameId.SOLITAIRE, GameId.BURACO))
     }
-    @Test fun introPt() = shot("intro_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
-        io.github.fershibli.megagames.ui.screens.IntroScreen(GameId.BURACO, onPlay = {}, onLearn = {}, onBack = {}, onSettings = {})
-    }
-    @Test fun introBigTextPt() = shot("intro_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = 1.4f)) {
-        io.github.fershibli.megagames.ui.screens.IntroScreen(GameId.BURACO, onPlay = {}, onLearn = {}, onBack = {}, onSettings = {})
-    }
-    @Test fun levelMatchPt() = shot("level_match_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
-        io.github.fershibli.megagames.ui.screens.DifficultyScreen(GameId.BACKGAMMON, Difficulty.MEDIUM, {}, {}, {}, initialBestOf = 3)
-    }
-    @Test fun levelClockPt() = shot("level_clock_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
-        io.github.fershibli.megagames.ui.screens.DifficultyScreen(GameId.SUDOKU, Difficulty.EASY, {}, {}, {}, initialMinutes = 10)
-    }
+    // The start page of a game: a simple one (Sudoku), the fullest one (Truco) and one with no questions (Pet).
+    @Test fun startSudokuPt() = startShot("start_sudoku_pt", GameId.SUDOKU, GameChoices(minutes = 10), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun startSudokuDarkPt() = startShot("start_sudoku_dark_pt", GameId.SUDOKU, GameChoices(minutes = 10), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    @Test fun startTrucoPt() = startShot("start_truco_pt", GameId.TRUCO, trucoChoices, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun startTrucoDarkPt() = startShot("start_truco_dark_pt", GameId.TRUCO, trucoChoices, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    @Test fun startTrucoHighContrastPt() = startShot("start_truco_high_contrast_pt", GameId.TRUCO, trucoChoices, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST))
+    @Test fun startTrucoBigTextPt() = startShot("start_truco_big_text_pt", GameId.TRUCO, trucoChoices, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = 1.4f))
+    /** The same page with big text, scrolled to its last question. */
+    @Test fun startTrucoBigTextEndPt() = startShot("start_truco_big_text_end_pt", GameId.TRUCO, trucoChoices, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = 1.4f), scrollTo = "start-match")
+    @Test fun startBuracoPt() = startShot("start_buraco_pt", GameId.BURACO, GameChoices(table = GameId.BURACO.tables[2]), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), scrollTo = "start-table")
+    @Test fun startPetPt() = startShot("start_pet_pt", GameId.PET, GameChoices(), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun howToSolitairePt() = shot("howto_solitaire_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
         io.github.fershibli.megagames.ui.screens.HowToScreen(GameId.SOLITAIRE, onBack = {}, onSettings = {})
     }
@@ -1134,9 +1145,6 @@ class ScreenshotTest {
     @Test fun cacheta() = CachetaUiTest.screenshotHost().let { host -> shot("game_cacheta") { GameContent(GameId.CACHETA, host) } }
     @Test fun trucoPt() = TrucoUiTest.screenshotHost().let { host -> shot("game_truco_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) { GameContent(GameId.TRUCO, host) } }
     @Test fun buracoTriosPt() = BuracoUiTest.trioHost().let { host -> shot("game_buraco_trios_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) { GameContent(GameId.BURACO, host) } }
-    @Test fun tableBuracoPt() = shot("table_buraco_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
-        io.github.fershibli.megagames.ui.screens.TableScreen(GameId.BURACO, false, GameId.BURACO.tables.last(), {}, {}, {})
-    }
     @Test fun buracoFour() = BuracoUiTest.fourHost().let { host -> shot("game_buraco_four") { GameContent(GameId.BURACO, host) } }
     @Test fun takeTurnsBuracoHandoff() = BuracoUiTest.handoffHost().let { host -> shot("take_turns_buraco_handoff", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) { GameContent(GameId.BURACO, host) } }
     @Test fun blocks() = gameShot("game_blocks", GameId.BLOCKS)
@@ -1148,11 +1156,8 @@ class ScreenshotTest {
         Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true),
     )
 
-    /** The block puzzle's level wheel, the only one with a fourth level, on Very hard. */
-    @Test fun blocksLevels() = shot("difficulty_blocks_very_hard") { DifficultyScreen(GameId.BLOCKS, Difficulty.VERY_HARD, {}, {}, {}) }
-    @Test fun blocksLevelsPt() = shot("difficulty_blocks_very_hard_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) {
-        DifficultyScreen(GameId.BLOCKS, Difficulty.VERY_HARD, {}, {}, {})
-    }
+    /** The block puzzle's start page, the only one with a fourth level, on Very hard. */
+    @Test fun blocksLevels() = startShot("start_blocks_very_hard", GameId.BLOCKS, GameChoices(difficulty = Difficulty.VERY_HARD))
 
     private fun blocksShot(name: String, difficulty: Difficulty, shapes: List<Int>, settings: Settings = Settings()) {
         val rows = listOf(
@@ -1239,9 +1244,7 @@ class ScreenshotTest {
             Box(Modifier.weight(1f)) { GameContent(GameId.CHESS, GameHost(GameId.CHESS, Difficulty.EASY, restored, null, GameId.CHESS.variant("standard"), io.github.fershibli.megagames.core.PlaySetup(together = true)) {}) }
         }
     }
-    @Test fun tableLudo() = shot("table_ludo") {
-        io.github.fershibli.megagames.ui.screens.TableScreen(GameId.LUDO, true, GameId.LUDO.tables[1], {}, {}, {})
-    }
+    @Test fun startLudoTogether() = startShot("start_ludo_together", GameId.LUDO, GameChoices(variant = GameId.LUDO.variants.first(), together = true, table = GameId.LUDO.tables[1]), scrollTo = "start-table")
     @Test fun guessWord() = gameShot("game_guessword", GameId.GUESSWORD)
     @Test fun cryptogram() = gameShot("game_cryptogram", GameId.CRYPTOGRAM, Difficulty.MEDIUM)
     @Test fun cryptogramArabic() = gameShot("game_cryptogram_ar", GameId.CRYPTOGRAM, settings = Settings(language = io.github.fershibli.megagames.core.AppLanguage.ARABIC))
@@ -1638,14 +1641,13 @@ class ScreenshotTest {
         save(name)
     }
 
-    /** Solitaire: the style of play (turn 1 or 3 cards) is chosen before the level, which now says how winnable the deal is. */
-    private fun solitaireStyleShot(name: String, settings: Settings) = shot(name, settings) {
-        io.github.fershibli.megagames.ui.screens.VariantScreen(GameId.SOLITAIRE, GameId.SOLITAIRE.variants.first(), {}, {}, {})
-    }
-    @Test fun solitaireStylePt() = solitaireStyleShot("solitaire_style_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
-    @Test fun solitaireStyleDarkPt() = solitaireStyleShot("solitaire_style_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
-    @Test fun solitaireStyleBigTextPt() = solitaireStyleShot("solitaire_style_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
-    @Test fun solitaireStyleEnglish() = solitaireStyleShot("solitaire_style", Settings())
+    /** Solitaire: the style of play (turn 1 or 3 cards) sits with the level, which now says how winnable the deal is. */
+    private fun solitaireStartShot(name: String, settings: Settings) =
+        startShot(name, GameId.SOLITAIRE, GameChoices(variant = GameId.SOLITAIRE.variants.first()), settings)
+    @Test fun startSolitairePt() = solitaireStartShot("start_solitaire_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun startSolitaireDarkPt() = solitaireStartShot("start_solitaire_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    @Test fun startSolitaireBigTextPt() = solitaireStartShot("start_solitaire_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+    @Test fun startSolitaireEnglish() = solitaireStartShot("start_solitaire", Settings())
     /** An Easy deal turning three cards. */
     @Test fun solitaireDraw3EasyPt() = gameShot("game_solitaire_draw3_easy_pt", GameId.SOLITAIRE, Difficulty.EASY, Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), variant = "draw3")
 }

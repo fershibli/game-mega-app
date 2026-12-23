@@ -1,8 +1,11 @@
 package io.github.fershibli.megagames
 
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import io.github.fershibli.megagames.core.AppJson
 import io.github.fershibli.megagames.core.AppLanguage
@@ -16,8 +19,9 @@ import io.github.fershibli.megagames.core.offersMatches
 import io.github.fershibli.megagames.core.offersTimeLimit
 import io.github.fershibli.megagames.games.sudoku.SudokuState
 import io.github.fershibli.megagames.games.sudoku.newSudoku
-import io.github.fershibli.megagames.ui.screens.DifficultyScreen
+import io.github.fershibli.megagames.ui.screens.GameChoices
 import io.github.fershibli.megagames.ui.screens.GameScreen
+import io.github.fershibli.megagames.ui.screens.StartScreen
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -56,30 +60,34 @@ class MatchAndClockTest {
     }
 
     @Test
-    fun theLevelScreenOffersTheMatchLengthAndHearsIt() {
+    fun theStartPageOffersTheMatchLengthAndHearsIt() {
         var heard = 0 to 0
         rule.setContent {
             MegaGamesTheme(english) {
-                DifficultyScreen(GameId.BACKGAMMON, Difficulty.EASY, {}, {}, {}, initialBestOf = 1, onOptions = { b, m -> heard = b to m })
+                StartScreen(GameId.BACKGAMMON, GameChoices(), { heard = it.bestOf to it.minutes }, {}, {}, {})
             }
         }
         rule.onNodeWithText("Single game").assertExists()
-        rule.onNodeWithText("Best of 3").performClick()
-        rule.onNodeWithText("Confirm").performClick()
+        // A game against someone has no time limit.
+        assertTrue(rule.onAllNodesWithText("No limit").fetchSemanticsNodes().isEmpty())
+        rule.onNodeWithText("Best of 3").performScrollTo().performClick()
+        rule.onNodeWithTag("start-play").performClick()
         assertEquals(3 to 0, heard)
     }
 
     @Test
-    fun theLevelScreenOffersATimeLimitForGamesPlayedAlone() {
+    fun theStartPageOffersATimeLimitForGamesPlayedAlone() {
         var heard = 0 to 0
         rule.setContent {
             MegaGamesTheme(english) {
-                DifficultyScreen(GameId.SUDOKU, Difficulty.EASY, {}, {}, {}, initialMinutes = 0, onOptions = { b, m -> heard = b to m })
+                StartScreen(GameId.SUDOKU, GameChoices(), { heard = it.bestOf to it.minutes }, {}, {}, {})
             }
         }
         rule.onNodeWithText("No limit").assertExists()
-        rule.onNodeWithText("10 min").performClick()
-        rule.onNodeWithText("Confirm").performClick()
+        // A game played alone is no match.
+        assertTrue(rule.onAllNodesWithText("Single game").fetchSemanticsNodes().isEmpty())
+        rule.onNodeWithText("10 min").performScrollTo().performClick()
+        rule.onNodeWithTag("start-play").performClick()
         assertEquals(1 to 10, heard)
     }
 
