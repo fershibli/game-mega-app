@@ -315,7 +315,8 @@ class AquariumScene {
     var cleanBefore = 100
 }
 
-private fun unitOf(h: Float): Float = max(2f, floor(h / 64f))
+/** Size of one picture square: fits the height and the width, so a tall tank keeps calm, small fish. */
+private fun unitOf(w: Float, h: Float): Float = max(2f, floor(min(h / 72f, w / 80f)))
 private fun sandTopOf(h: Float): Float = floor(h * 0.84f)
 
 /** Share (0 to 1) of the feeding moment: the fish rise to the flakes, then go back to swimming. */
@@ -338,7 +339,7 @@ private fun swimLeft(i: Int, kind: FishKind, time: Float, w: Float, u: Float, ar
 /** Where fish number [i] is drawn (its top-left corner), the same for drawing and for touching. */
 internal fun fishLeft(s: AquariumScene, i: Int, w: Float, h: Float, art: PixelArt): Float {
     val kind = s.fish[i]
-    val u = unitOf(h)
+    val u = unitOf(w, h)
     val artW = art.width * u
     val base = swimLeft(i, kind, s.time, w, u, artW)
     val target = w * (0.28f + (i % 5) * 0.1f) - artW / 2
@@ -347,7 +348,7 @@ internal fun fishLeft(s: AquariumScene, i: Int, w: Float, h: Float, art: PixelAr
 
 internal fun fishTop(s: AquariumScene, i: Int, w: Float, h: Float, art: PixelArt): Float {
     val kind = s.fish[i]
-    val u = unitOf(h)
+    val u = unitOf(w, h)
     val waterTop = 3 * u
     val sandTop = sandTopOf(h)
     val artH = art.height * u
@@ -365,7 +366,7 @@ private fun facesRight(s: AquariumScene, i: Int): Boolean = cos(phase(i, s.fish[
 
 /** The fish under a touch at ([x], [y]), or -1. The fish drawn last (in front) wins. */
 internal fun fishAt(s: AquariumScene, look: AquariumLook, x: Float, y: Float, w: Float, h: Float): Int {
-    val u = unitOf(h)
+    val u = unitOf(w, h)
     for (i in s.fish.indices.reversed()) {
         val art = look.fish[s.fish[i].ordinal]
         val left = fishLeft(s, i, w, h, art)
@@ -389,7 +390,7 @@ private fun algaeCount(clean: Int): Int = ((AquariumRules.FULL - clean) / 8).coe
 fun DrawScope.drawAquarium(s: AquariumScene, look: AquariumLook) {
     val w = size.width
     val h = size.height
-    val u = unitOf(h)
+    val u = unitOf(w, h)
     val waterTop = 3 * u
     val sandTop = sandTopOf(h)
 

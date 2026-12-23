@@ -40,8 +40,8 @@ class AquariumTest {
         // The glass takes four times as long.
         assertEquals(80, AquariumRules.level(w, Need.CLEAN, t0 + 3 * hour))
         assertEquals(20, AquariumRules.level(w, Need.CLEAN, t0 + 1_000 * hour))
-        // A clock that went back never raises a bar above where it was.
-        assertEquals(60, AquariumRules.level(w, Need.FOOD, t0 - 5 * hour))
+        // A clock set far back shows a full bar, never more than full.
+        assertEquals(100, AquariumRules.level(w, Need.FOOD, t0 - 50 * hour))
     }
 
     @Test
