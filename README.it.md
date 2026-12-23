@@ -4,7 +4,7 @@
 
 **57 giochi classici in una piccola app Android che rispetta la tua privacy, pensata per le persone anziane.**
 
-Carte (11) · Giochi da tavolo (14) · Rompicapo (26) · Giochi di abilità (2) · Passatempi (4)
+Carte (11) · Giochi da tavolo (14) · Rompicapo (26) · Giochi di abilità (3) · Passatempi (4)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · **Italiano** · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -50,7 +50,7 @@ Carte (11) · Giochi da tavolo (14) · Rompicapo (26) · Giochi di abilità (2) 
 - **Carte:** Solitario · Buraco (canasta) · Cacheta (ramino) · Truco brasiliano · Spider · Celle libere · Piramide · Sueca (briscola a coppie) · Briscola · Cuori · Scopa a 15
 - **Giochi da tavolo:** Backgammon · Reversi · Dama · Scacchi · Scacchi cinesi · Scacchi coreani · Shogi · Go · Gomoku · Quattro in fila · Ludo · Mulino · Mancala · Battaglia navale
 - **Rompicapo:** Sudoku · Mahjong · Cruciverba · Tubi · Unisci i colori · Puntini · Cubo magico · Puzzle di blocchi · Gocce di colore · Solitario della Bastiglia · Trova le coppie · Segui i colori · Nonogramma · Kakuro · Sudoku delle somme · Cerca parole · Anagrammi · Parola del giorno · Indovina la parola · Crittogramma · Labirinto · Spegni le luci · Spingi casse · Unisci numeri · Tangram · Parcheggio · Bottiglie colorate
-- **Giochi di abilità:** Serpente · Flipper
+- **Giochi di abilità:** Serpente · Flipper · Attraversare le vie
 - **Passatempi:** Cucciolo · Fattoria · Sentiero della vita · Viaggio
 
 I primi dieci giochi, più nel dettaglio:

@@ -84,4 +84,15 @@
     <string name="tutorial_bottles_hint_to">点線のびんの、もう一つの赤の上に注ぎましょう。</string>
     <string name="tutorial_bottles_undo">間違えたら「一手戻す」で注ぎ戻せます。一色で満ちたびんには栓がつきます。</string>
     <string name="tutorial_bottles_end">これで終わりです！一回ずつ注いで、すべての色を分けましょう。楽しんでください！</string>
+    <string name="tutorial_crossing_goal">下の野原から上の庭まで、動物をわたらせてあげましょう。</string>
+    <string name="tutorial_crossing_animal">これがあなたの動物です。毎回ゲームの前に選べます。</string>
+    <string name="tutorial_crossing_hop">矢印を1回押すと1マス跳びます。上の矢印で前へ進みます。</string>
+    <string name="tutorial_crossing_road">道路には車が走っています。前があいたら跳びましょう。かんたんでは車はゆっくりです。</string>
+    <string name="tutorial_crossing_your_hop">あなたの番です。草地へ跳びましょう。</string>
+    <string name="tutorial_crossing_grass">草地は安全です。びっくりしたあとは、最後の草地に戻ります。スタートには戻りません。</string>
+    <string name="tutorial_crossing_river">川では丸太の上にいましょう。丸太が運んでくれます。水に落ちるとポチャン。</string>
+    <string name="tutorial_crossing_log">丸太に跳び乗りましょう。</string>
+    <string name="tutorial_crossing_hearts">びっくりするたびにハートが1つ減ります。庭に着くと1つ戻り、新しい道が始まります。</string>
+    <string name="tutorial_crossing_pause">「一時停止」ですべて止まります。アプリを離れると自動で一時停止します。ごゆっくりどうぞ。</string>
+    <string name="tutorial_crossing_end">よい道わたりを！</string>
 </resources>

@@ -4,7 +4,7 @@
 
 **57 jogos clássicos num app Android pequeno e privado — pensado para pessoas idosas.**
 
-Cartas (11) · Tabuleiro (14) · Quebra-cabeças (26) · Jogos de destreza (2) · Passatempos (4)
+Cartas (11) · Tabuleiro (14) · Quebra-cabeças (26) · Jogos de destreza (3) · Passatempos (4)
 
 🌐 [English](README.md) · **Português** · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -50,7 +50,7 @@ Cartas (11) · Tabuleiro (14) · Quebra-cabeças (26) · Jogos de destreza (2) �
 - **Cartas:** Paciência · Buraco · Cacheta · Truco · Paciência Spider · Células livres · Pirâmide · Sueca · Bisca · Copas · Escova
 - **Tabuleiro:** Gamão · Reversi · Damas · Xadrez · Xadrez chinês · Xadrez coreano · Shogi · Go · Cinco em linha · Quatro em linha · Ludo · Trilha · Mancala · Batalha naval
 - **Quebra-cabeças:** Sudoku · Mahjong · Palavras cruzadas · Encanamento · Ligue as cores · Pontinhos · Cubo mágico · Quebra-cabeça de blocos · Gotas de cor · Resta um · Jogo da memória · Siga as cores · Nonograma · Kakuro · Sudoku de somas · Caça-palavras · Anagramas · Palavra do dia · Adivinhe a palavra · Criptograma · Labirinto · Apague as luzes · Empurra-caixas · Junta números · Tangram · Estacionamento · Garrafas coloridas
-- **Jogos de destreza:** Cobrinha · Pinball
+- **Jogos de destreza:** Cobrinha · Pinball · Atravessar vias
 - **Passatempos:** Bichinho · Fazenda · Trilha da vida · Jornada
 
 Os dez primeiros jogos, em mais detalhes:

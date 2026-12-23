@@ -84,4 +84,15 @@
     <string name="tutorial_bottles_hint_to">Agora despeje na garrafa tracejada, sobre o outro vermelho.</string>
     <string name="tutorial_bottles_undo">Despejou sem querer? Desfazer devolve. Uma garrafa cheia de uma cor ganha uma rolha.</string>
     <string name="tutorial_bottles_end">É isso! Separe todas as cores, um despejo de cada vez. Bom jogo!</string>
+    <string name="tutorial_crossing_goal">Ajude o seu bichinho a atravessar, do campo lá embaixo até o jardim lá em cima.</string>
+    <string name="tutorial_crossing_animal">Este é o seu bichinho. Você escolhe qual antes de cada jogo.</string>
+    <string name="tutorial_crossing_hop">Cada toque numa seta faz ele pular uma casa. A seta para cima vai para a frente.</string>
+    <string name="tutorial_crossing_road">Os carros passam pelas ruas. Pule quando o caminho estiver livre: no Fácil eles são lentos.</string>
+    <string name="tutorial_crossing_your_hop">Sua vez: pule para a faixa de grama.</string>
+    <string name="tutorial_crossing_grass">A grama é segura. Depois de um susto, o bichinho volta para a última faixa de grama, nunca para o começo.</string>
+    <string name="tutorial_crossing_river">No rio, fique em cima dos troncos: eles levam você junto. A água dá um tchibum.</string>
+    <string name="tutorial_crossing_log">Pule no tronco.</string>
+    <string name="tutorial_crossing_hearts">Cada susto custa um coração. Cada jardim alcançado devolve um e traz uma travessia nova.</string>
+    <string name="tutorial_crossing_pause">Pausar para tudo, e o jogo pausa sozinho quando você sai. Sem pressa.</string>
+    <string name="tutorial_crossing_end">Boa travessia!</string>
 </resources>

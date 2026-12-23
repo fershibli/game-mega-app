@@ -84,4 +84,15 @@
     <string name="tutorial_bottles_hint_to">الآن صبها في الزجاجة ذات الخط المتقطع، فوق الأحمر الآخر.</string>
     <string name="tutorial_bottles_undo">صببت خطأً؟ «تراجع» يعيد الصب. الزجاجة الممتلئة بلون واحد تحصل على سدادة.</string>
     <string name="tutorial_bottles_end">هذا كل شيء! افصل كل الألوان، صبة بعد صبة. لعبًا ممتعًا!</string>
+    <string name="tutorial_crossing_goal">ساعد حيوانك على العبور، من المرج في الأسفل إلى الحديقة في الأعلى.</string>
+    <string name="tutorial_crossing_animal">هذا حيوانك. تختاره قبل كل لعبة.</string>
+    <string name="tutorial_crossing_hop">كل لمسة على سهم تجعله يقفز مربعًا واحدًا. السهم إلى الأعلى يتقدم إلى الأمام.</string>
+    <string name="tutorial_crossing_road">تمر السيارات في الطرق. اقفز عندما يكون الطريق خاليًا: في المستوى السهل تكون بطيئة.</string>
+    <string name="tutorial_crossing_your_hop">دورك: اقفز إلى شريط العشب.</string>
+    <string name="tutorial_crossing_grass">العشب آمن. بعد الخوف، يعود حيوانك إلى آخر شريط من العشب، ولا يعود أبدًا إلى البداية.</string>
+    <string name="tutorial_crossing_river">في النهر، قف على الجذوع: إنها تحملك معها. الماء يسبب طرطشة.</string>
+    <string name="tutorial_crossing_log">اقفز على الجذع.</string>
+    <string name="tutorial_crossing_hearts">كل خوف يكلّف قلبًا. كل حديقة تصل إليها تعيد قلبًا وتأتي بعبور جديد.</string>
+    <string name="tutorial_crossing_pause">«إيقاف مؤقت» يوقف كل شيء، وتتوقف اللعبة مؤقتًا من تلقاء نفسها عندما تغادر. خذ وقتك.</string>
+    <string name="tutorial_crossing_end">عبورًا موفقًا!</string>
 </resources>
