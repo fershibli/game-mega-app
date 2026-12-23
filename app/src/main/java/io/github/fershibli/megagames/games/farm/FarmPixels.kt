@@ -116,10 +116,13 @@ object FarmMap {
      */
     val FEEDER_CELL: Pair<Int, Int> = PADDOCK_RIGHT - 1 to PADDOCK_TOP
 
-    /** Where the feeder stands on the screen: the bottom middle of its picture. */
+    /**
+     * Where the feeder stands on the screen: the bottom middle of its picture, on the middle of its
+     * cell, so both legs stand inside the fence of that narrow corner.
+     */
     fun feederFoot(grid: IsoGrid): Offset {
         val (c, r) = FEEDER_CELL
-        return grid.center(c, r) + Offset(0f, farmPixel(grid) * 2)
+        return grid.center(c, r)
     }
 
     /** The feeder's picture on the screen (full or empty, both the same size): where its pin stands. */

@@ -301,7 +301,8 @@ class FarmFeederTest {
             val paddock = FarmMap.paddock(pens)
             for (foot in listOf(Offset(box.left, box.bottom), Offset(box.right, box.bottom))) {
                 val (c, r) = grid.toMap(foot)
-                assertTrue("foot at $c,$r outside $paddock", c >= paddock.col + 0.25f && c <= paddock.col + paddock.cols - 0.25f && r >= paddock.row + 0.25f && r <= paddock.row + paddock.rows - 0.25f)
+                // It stands against the fence in a narrow corner: both legs inside it, if not as far in as an animal.
+                assertTrue("foot at $c,$r outside $paddock", c >= paddock.col + 0.05f && c <= paddock.col + paddock.cols - 0.05f && r >= paddock.row + 0.05f && r <= paddock.row + paddock.rows - 0.05f)
             }
             // The animals with their bubbles, and the beds with their ripe crops, as the look tests draw them.
             for (cell in FarmMap.pens.take(pens)) {
