@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_platforms">跳跳平台</string>
-    <string name="howto_platforms">带小猫走到每一关尽头的小屋。按住箭头行走，按“跳”越过小池塘和蜗牛。</string>
+    <string name="game_platforms">小猫跳跳</string>
+    <string name="howto_platforms">带小猫走到每一关尽头的小屋，一路经过春天、夏天、秋天、雪地、岩石和山洞。按住箭头行走，按“跳”越过小池塘、石柱和蜗牛。</string>
     <string name="platforms_score">关卡：%1$d · 最佳：%2$d</string>
     <string name="platforms_hearts">心：%1$d / %2$d</string>
     <string name="platforms_bump">哎呀，蜗牛！回到旗子那里。</string>

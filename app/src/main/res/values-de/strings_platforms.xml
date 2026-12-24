@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_platforms">Plattformen</string>
-    <string name="howto_platforms">Führe dein Kätzchen zum Häuschen am Ende jeder Etappe. Halte einen Pfeil, um zu laufen, und drücke Springen über Teiche und Schnecken.</string>
+    <string name="game_platforms">Hüpf, Kätzchen</string>
+    <string name="howto_platforms">Führe dein Kätzchen zum Häuschen am Ende jeder Etappe, durch Frühling, Sommer, Herbst, Schnee, Felsen und eine Höhle. Halte einen Pfeil, um zu laufen, und drücke Springen über Teiche, Pfeiler und Schnecken.</string>
     <string name="platforms_score">Etappen: %1$d · Rekord: %2$d</string>
     <string name="platforms_hearts">Herzen: %1$d von %2$d</string>
     <string name="platforms_bump">Huch, eine Schnecke! Zurück zur Fahne.</string>

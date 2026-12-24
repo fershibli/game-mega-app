@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_platforms">Plateformes</string>
-    <string name="howto_platforms">Menez votre petit chat jusqu’à la maisonnette de chaque niveau. Maintenez une flèche pour marcher et Sauter pour passer mares et escargots.</string>
+    <string name="game_platforms">Saute Minou</string>
+    <string name="howto_platforms">Menez votre petit chat jusqu’à la maisonnette de chaque niveau, au printemps, en été, en automne, dans la neige, les rochers et une grotte. Maintenez une flèche pour marcher et Sauter pour passer mares, piliers et escargots.</string>
     <string name="platforms_score">Niveaux : %1$d · Record : %2$d</string>
     <string name="platforms_hearts">Cœurs : %1$d sur %2$d</string>
     <string name="platforms_bump">Oh, un escargot ! Retour au drapeau.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_platforms">Plataformas</string>
-    <string name="howto_platforms">Leve o gatinho até a casinha no fim de cada fase. Segure uma seta para andar e aperte Pular nos laguinhos e caracóis.</string>
+    <string name="game_platforms">Pula Gatinho</string>
+    <string name="howto_platforms">Leve o gatinho até a casinha no fim de cada fase, pela primavera, verão, outono, neve, rochas e caverna. Segure uma seta para andar e aperte Pular nos laguinhos, pilares e caracóis.</string>
     <string name="platforms_score">Fases: %1$d · Recorde: %2$d</string>
     <string name="platforms_hearts">Corações: %1$d de %2$d</string>
     <string name="platforms_bump">Ops, um caracol! De volta à bandeira.</string>
