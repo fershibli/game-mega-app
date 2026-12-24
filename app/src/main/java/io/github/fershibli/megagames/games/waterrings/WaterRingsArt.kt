@@ -6,9 +6,9 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.toArgb
 import io.github.fershibli.megagames.core.ColorMode
 import io.github.fershibli.megagames.core.Difficulty
 import io.github.fershibli.megagames.ui.art.PixelColors
@@ -202,24 +202,6 @@ object WaterRingsPics {
         "oglllggo",
         "oooooooo",
     )
-
-    val bubble = art(
-        "b=A8D8F5 w=FFFFFF l=DFF4FF",
-        ".bb.",
-        "bwlb",
-        "bllb",
-        ".bb.",
-    )
-
-    val bigBubble = art(
-        "b=A8D8F5 w=FFFFFF l=DFF4FF",
-        "..bb..",
-        ".bwlbb",
-        "bwlllb",
-        "bllllb",
-        ".bllb.",
-        "..bb..",
-    )
 }
 
 /** The order the rings take their colors from the palette: blue last, so they stand out from the water. */
@@ -243,8 +225,6 @@ class WaterRingsLook(p: Palette) {
     val coralFan = WaterRingsPics.coralFan.adaptedTo(p)
     val rock = WaterRingsPics.rock.adaptedTo(p)
     val nozzle = WaterRingsPics.nozzle.adaptedTo(p)
-    val bubble = WaterRingsPics.bubble.adaptedTo(p)
-    val bigBubble = WaterRingsPics.bigBubble.adaptedTo(p)
     val jellyTail: Color = PixelColors.adapt(Color(0xFFE6B4F5), p)
     val air: Color = c.sky
     val lid: Color = PixelColors.adapt(Color(0xFF2E6FB8), p)
@@ -271,6 +251,21 @@ class WaterRingsLook(p: Palette) {
     val ring: Array<Color> = Array(RING_COLORS.size) { p.pieces[RING_COLORS[it] % p.pieces.size] }
     val ringBack: Array<Color> = Array(ring.size) { lerp(ring[it], Color.Black, 0.35f) }
     val ringShine: Array<Color> = Array(ring.size) { lerp(ring[it], Color.White, 0.55f) }
+
+    /**
+     * The water's colors as plain numbers for the picture of the water (see [WaterPixels]): the air,
+     * the surface line and its sparkles, the light just under it, then each depth band plain, lit by
+     * a ray of light and twinkling.
+     */
+    val airArgb: Int = air.toArgb()
+    val surfaceArgb: Int = surface.toArgb()
+    val sparkleArgb: Int = lerp(surface, Color.White, 0.75f).toArgb()
+    val undersideArgb: Int = lerp(waterBands[0], Color.White, 0.22f).toArgb()
+    val bandArgb: IntArray = IntArray(waterBands.size) { waterBands[it].toArgb() }
+    val bandLitArgb: IntArray = IntArray(waterBands.size) { lerp(waterBands[it], Color.White, 0.13f).toArgb() }
+    val bandTwinkleArgb: IntArray = IntArray(waterBands.size) { lerp(waterBands[it], Color.White, 0.32f).toArgb() }
+    val bubbleRim: Color = PixelColors.adapt(Color(0xFFCDEEFF), p)
+    val bubbleFill: Color = PixelColors.adapt(Color(0xFFE8F8FF), p)
 }
 
 /**
@@ -281,6 +276,10 @@ class WaterRingsScene {
     var decor = 0f
     var celebrate = 0f
     var seed = 0L
+    /** The picture of the water, made again only when the tank's size changes. */
+    internal var water: WaterPixels? = null
+    /** The wave along the surface for this frame, springs and gentle swell together (see [RingsTank.waveAt]). */
+    internal val swell = FloatArray(RingsTank.WAVES)
 }
 
 /** Size of one picture square for a tank [w] pixels wide. */
@@ -307,38 +306,9 @@ private fun DrawScope.drawTank(tank: RingsTank, scene: WaterRingsScene, look: Wa
     val h = w * WaterRings.HEIGHT
     val s = w // tank units to pixels
     val u = ringsUnit(w)
-    val surfaceY = WaterRings.SURFACE * s
 
     val t = scene.decor
-    val upright = abs(tank.surfaceAngle) < 0.002f
-    if (upright) {
-        // Air under the lid, then the water, lighter near the surface.
-        drawRect(look.air, Offset.Zero, Size(w, surfaceY))
-        val bandH = (h - surfaceY) / look.waterBands.size
-        for (b in look.waterBands.indices) drawRect(look.waterBands[b], Offset(0f, surfaceY + b * bandH), Size(w, bandH + 1f))
-        // Slanted rays of light that drift slowly.
-        for (k in 0 until 3) {
-            val x0 = w * (0.15f + 0.32f * k) + sin(t * 0.13f + k * 2.1f) * w * 0.05f
-            rotate(-14f, Offset(x0, surfaceY)) {
-                drawRect(look.ray, Offset(x0, surfaceY), Size(w * (0.06f + 0.02f * k), h * 0.75f), alpha = 0.07f)
-            }
-        }
-    } else {
-        // The phone is turned: the water settles across the pull, with the air wherever up is now.
-        // Drawn in a frame turned with the pull, where down is down again.
-        withPull(tank, w, h) { line, reach, depth ->
-            drawRect(look.air, Offset(-reach, -reach), Size(2 * reach, line + reach))
-            val bandH = depth / look.waterBands.size
-            for (b in look.waterBands.indices) drawRect(look.waterBands[b], Offset(-reach, line + b * bandH), Size(2 * reach, bandH + 1f))
-            drawRect(look.waterBands.last(), Offset(-reach, line + depth), Size(2 * reach, reach))
-            for (k in 0 until 3) {
-                val x0 = w * (-0.35f + 0.32f * k) + sin(t * 0.13f + k * 2.1f) * w * 0.05f
-                rotate(-14f, Offset(x0, line)) {
-                    drawRect(look.ray, Offset(x0, line), Size(w * (0.06f + 0.02f * k), depth * 0.75f), alpha = 0.07f)
-                }
-            }
-        }
-    }
+    drawWater(tank, scene, look, u, w, h, t)
 
     drawSeaLife(tank, scene, look, u, w, h)
 
@@ -358,33 +328,7 @@ private fun DrawScope.drawTank(tank: RingsTank, scene: WaterRingsScene, look: Wa
         val nx = WaterRings.NOZZLE_X[side] * s
         look.nozzle.draw(this, snap(nx - look.nozzle.width * u / 2, u), h - look.nozzle.height * u, u)
     }
-    for (b in 0 until RingsTank.BUBBLES) {
-        if (!tank.bubbleAlive[b]) continue
-        val big = tank.bubbleSize[b] > 0.012f
-        val pic = if (big) look.bigBubble else look.bubble
-        val px = max(u * 0.5f, floor(tank.bubbleSize[b] * 2f * s / pic.width))
-        pic.draw(this, snap(tank.bubbleX[b] * s, u) - pic.width * px / 2, snap(tank.bubbleY[b] * s, u) - pic.height * px / 2, px, alpha = 0.9f)
-    }
-
-    // The surface ripples, more while the pumps are working, along the surface wherever it lies.
-    val stir = min(1f, tank.pressure[0] + tank.pressure[1]) * 2.5f + 0.6f + min(3f, abs(tank.sloshSpeed) * 2f)
-    if (upright) {
-        var x = 0f
-        while (x < w) {
-            val wave = sin(x / w * 14f + tank.time * 3f + t * 0.4f) * stir
-            drawRect(look.surface, Offset(x, snap(surfaceY + wave * u * 0.5f, u)), Size(2 * u, u))
-            x += 2 * u
-        }
-    } else {
-        withPull(tank, w, h) { line, reach, _ ->
-            var x = -reach
-            while (x < reach) {
-                val wave = sin(x / w * 14f + tank.time * 3f + t * 0.4f) * stir
-                drawRect(look.surface, Offset(x, line + wave * u * 0.5f), Size(2 * u, u))
-                x += 2 * u
-            }
-        }
-    }
+    drawBubbles(tank, look, u, s)
 
     // The plastic frame and the lid: a toy tank.
     drawRect(look.lid, Offset.Zero, Size(w, 2 * u))
@@ -392,27 +336,182 @@ private fun DrawScope.drawTank(tank: RingsTank, scene: WaterRingsScene, look: Wa
     drawRect(look.frame, Offset.Zero, Size(u, h))
     drawRect(look.frame, Offset(w - u, 0f), Size(u, h))
     drawRect(look.frameDark, Offset(0f, h - u), Size(w, u))
-    // A shine on the glass.
-    drawRect(Color.White, Offset(3 * u, surfaceY + 6 * u), Size(u, h * 0.3f), alpha = 0.18f)
-    drawRect(Color.White, Offset(5 * u, surfaceY + 10 * u), Size(u, h * 0.12f), alpha = 0.12f)
+    // A shine on the glass itself, which stays put whichever way the water lies.
+    drawRect(Color.White, Offset(3 * u, 8 * u), Size(u, h * 0.3f), alpha = 0.16f)
+    drawRect(Color.White, Offset(5 * u, 14 * u), Size(u, h * 0.12f), alpha = 0.1f)
     if (look.dim) drawRect(Color.Black, Offset.Zero, Size(w, h), alpha = 0.1f)
 }
 
 /**
- * Draws [block] in a frame turned with the tank's pull, centred on the tank: there down is the way
- * the rings fall, `line` is the water's surface (y), `reach` is far enough to cover the whole tank
- * and `depth` is how deep the water goes below the surface.
+ * The water as true pixel art, square by square, whichever way the tank is turned: the air
+ * wherever up is, a surface line that rolls with its waves (asymmetric, with steeper crests) and
+ * sparkles on the crests, then bands of deeper blue that follow the waves near the top, drift and
+ * sway lower down and meet in a dithered edge instead of a straight line. Rays of light come down
+ * the way the pull goes and sway slowly, with dithered edges, and tiny glints twinkle near the top.
  */
-private inline fun DrawScope.withPull(tank: RingsTank, w: Float, h: Float, block: DrawScope.(line: Float, reach: Float, depth: Float) -> Unit) {
-    val cx = w / 2
-    val cy = h / 2
-    // Height along "up" of the tank's middle, in tank units, then where the surface is from it.
-    val mid = -(0.5f * tank.ax + WaterRings.HEIGHT / 2 * tank.ay)
-    val line = -(tank.surfaceLevel - mid) * w
-    val half = (abs(tank.ax) * 0.5f + abs(tank.ay) * WaterRings.HEIGHT / 2) * w
-    val reach = h * 1.2f
-    translate(cx, cy) {
-        rotate(-tank.surfaceAngle * 180f / Math.PI.toFloat(), Offset.Zero) { block(line, reach, max(1f, half - line)) }
+private fun DrawScope.drawWater(tank: RingsTank, scene: WaterRingsScene, look: WaterRingsLook, u: Float, w: Float, h: Float, t: Float) {
+    val cols = kotlin.math.ceil(w / u).toInt()
+    val rows = kotlin.math.ceil(h / u).toInt()
+    var picture = scene.water
+    if (picture == null || picture.cols != cols || picture.rows != rows) {
+        picture = WaterPixels(cols, rows)
+        scene.water = picture
+    }
+    val px = picture.pixels
+    val ax = tank.ax
+    val ay = tank.ay
+    val level = tank.surfaceLevel
+    val cell = u / w
+    // The wave along the surface: the springs plus a gentle swell that never stops, its crests steeper than its dips.
+    val stir = min(1f, tank.pressure[0] + tank.pressure[1]) + min(1f, abs(tank.sloshSpeed))
+    val swell = scene.swell
+    for (i in 0 until RingsTank.WAVES) {
+        val along = -RingsTank.WAVE_REACH + 2 * RingsTank.WAVE_REACH * i / (RingsTank.WAVES - 1)
+        val a = along * 23f + t * 1.7f
+        val b = along * 41f - t * 2.3f
+        swell[i] = tank.waveHeight[i] + (1f + stir) * (0.008f * (sin(a) - 0.3f * cos(2 * a)) + 0.0035f * sin(b))
+    }
+    // How deep the water goes, along up, at its deepest corner.
+    var deepest = 0f
+    for (c in 0..3) {
+        val cx = if (c % 2 == 0) 0f else 1f
+        val cy = if (c < 2) 0f else WaterRings.HEIGHT
+        deepest = max(deepest, level + cx * ax + cy * ay)
+    }
+    val bands = look.bandArgb.size
+    val perBand = max(0.05f, deepest) / bands
+    // Light comes down the way the pull goes, a little slanted.
+    val lx = sin(tank.tilt + 0.24f)
+    val ly = cos(tank.tilt + 0.24f)
+    val ray0 = -0.32f + sin(t * 0.13f) * 0.05f
+    val ray1 = 0.02f + sin(t * 0.11f + 2.1f) * 0.05f
+    val ray2 = 0.34f + sin(t * 0.09f + 4.2f) * 0.05f
+    val breathe0 = 0.75f + 0.25f * sin(t * 0.5f)
+    val breathe1 = 0.75f + 0.25f * sin(t * 0.43f + 1.7f)
+    val breathe2 = 0.75f + 0.25f * sin(t * 0.37f + 3.1f)
+    val scale = (RingsTank.WAVES - 1) / (2 * RingsTank.WAVE_REACH)
+    for (j in 0 until rows) {
+        val py = (j + 0.5f) * cell
+        val dy = py - WaterRings.HEIGHT / 2
+        val row = j * cols
+        for (i in 0 until cols) {
+            val pxT = (i + 0.5f) * cell
+            val depth = level + pxT * ax + py * ay
+            val along = (pxT - 0.5f) * ay - dy * ax
+            val f = ((along + RingsTank.WAVE_REACH) * scale).coerceIn(0f, RingsTank.WAVES - 1.001f)
+            val fi = f.toInt()
+            val fk = f - fi
+            val wave = swell[fi] * (1 - fk) + swell[fi + 1] * fk
+            val d = depth + wave
+            val dither = BAYER[(j and 3) * 4 + (i and 3)]
+            px[row + i] = when {
+                d < 0f -> look.airArgb
+                d < cell -> {
+                    // The surface line, with a sparkle where a crest stands up and catches the light.
+                    val glint = sin(along * 97f + t * 3.1f) + sin(along * 53f - t * 2.2f)
+                    if (wave > 0.004f && glint > 1.2f) look.sparkleArgb else look.surfaceArgb
+                }
+                d < 2 * cell && wave > -0.002f -> look.undersideArgb
+                else -> {
+                    // Deeper bands follow the waves near the top, then drift and sway on their own.
+                    val sway = 0.022f * sin(along * 11f + depth * 6f - t * 0.55f) + 0.009f * sin(along * 27f - depth * 10f + t * 0.8f)
+                    val follow = if (depth < 0.4f) wave * kotlin.math.exp(-depth * 9f) else 0f
+                    val bandAt = (depth + follow + sway) / perBand
+                    var k = bandAt.toInt().coerceIn(0, bands - 1)
+                    val edge = bandAt - k
+                    if (edge > 0.74f && k < bands - 1 && (edge - 0.74f) / 0.26f > dither) k++
+                    // Rays of light, brighter near the top, with dithered edges.
+                    val across = (pxT - 0.5f) * ly - dy * lx + depth * 0.05f
+                    val beams = beam(across, ray0, 0.05f) * breathe0 + beam(across, ray1, 0.065f) * breathe1 + beam(across, ray2, 0.045f) * breathe2
+                    val light = if (beams > 0f) beams * kotlin.math.exp(-depth * 1.6f) else 0f
+                    // Little glints that twinkle near the top.
+                    val twinkle = depth < 0.14f && sin(along * 61f + t * 2.0f) + sin(along * 37f - t * 1.3f + depth * 47f) + sin(depth * 83f + t * 1.7f) > 2.45f
+                    when {
+                        twinkle -> look.bandTwinkleArgb[k]
+                        light * 0.6f > dither -> look.bandLitArgb[k]
+                        else -> look.bandArgb[k]
+                    }
+                }
+            }
+        }
+    }
+    picture.draw(this, u)
+}
+
+/** How much of a ray of light, [half] wide either side of [middle], reaches [across]: full inside, fading to the edges. */
+private fun beam(across: Float, middle: Float, half: Float): Float {
+    val off = abs(across - middle) / half
+    return if (off >= 1f) 0f else 1f - off * off
+}
+
+/** An ordered dither, 4 by 4: where two colors meet, the squares take one or the other in a fine even pattern. */
+private val BAYER = floatArrayOf(
+    0f / 16, 8f / 16, 2f / 16, 10f / 16,
+    12f / 16, 4f / 16, 14f / 16, 6f / 16,
+    3f / 16, 11f / 16, 1f / 16, 9f / 16,
+    15f / 16, 7f / 16, 13f / 16, 5f / 16,
+).map { it + 1f / 32 }.toFloatArray()
+
+/**
+ * The bubbles, drawn square by square: tiny ones a single dot, bigger ones a pale rim with a
+ * glassy inside and a bright spot on the side towards the air, squashing and stretching as they
+ * wobble up. Where one bursts, a little ring of spray opens and fades.
+ */
+private fun DrawScope.drawBubbles(tank: RingsTank, look: WaterRingsLook, u: Float, s: Float) {
+    val ux = -tank.ax
+    val uy = -tank.ay
+    // The bright spot sits up and to the left of up.
+    val hx = ux * 0.7f + uy * 0.7f
+    val hy = uy * 0.7f - ux * 0.7f
+    for (b in 0 until RingsTank.BUBBLES) {
+        if (!tank.bubbleAlive[b]) continue
+        val cx = tank.bubbleX[b] * s / u
+        val cy = tank.bubbleY[b] * s / u
+        val r = tank.bubbleSize[b] * s / u
+        if (r < 1.1f) {
+            drawRect(look.bubbleFill, Offset(floor(cx) * u, floor(cy) * u), Size(u, u), alpha = 0.85f)
+            continue
+        }
+        // Wobble: a little longer along up, then a little wider, as it rises.
+        val squash = 0.12f * sin(tank.bubblePhase[b])
+        val ra = r * (1f + squash)
+        val rb = r * (1f - squash)
+        val n = kotlin.math.ceil(r * 1.2f).toInt()
+        val ci = floor(cx).toInt()
+        val cj = floor(cy).toInt()
+        for (dj in -n..n) for (di in -n..n) {
+            val ox = ci + di + 0.5f - cx
+            val oy = cj + dj + 0.5f - cy
+            val along = ox * ux + oy * uy
+            val side = ox * uy - oy * ux
+            val e = kotlin.math.sqrt((along / ra) * (along / ra) + (side / rb) * (side / rb))
+            if (e > 1f) continue
+            val at = Offset((ci + di) * u, (cj + dj) * u)
+            val spot = (ox - hx * r * 0.45f) * (ox - hx * r * 0.45f) + (oy - hy * r * 0.45f) * (oy - hy * r * 0.45f) < 0.45f
+            when {
+                spot -> drawRect(Color.White, at, Size(u, u), alpha = 0.95f)
+                e > 1f - 1f / r -> drawRect(look.bubbleRim, at, Size(u, u), alpha = 0.9f)
+                else -> drawRect(look.bubbleFill, at, Size(u, u), alpha = 0.22f)
+            }
+        }
+    }
+    // Bursts at the surface: a ring of spray that opens and fades.
+    for (k in 0 until RingsTank.POPS) {
+        val age = tank.popAge[k]
+        if (age < 0f) continue
+        val life = age / RingsTank.POP_TIME
+        val cx = tank.popX[k] * s / u
+        val cy = tank.popY[k] * s / u
+        val r = 1f + life * (1.5f + tank.popSize[k] * s / u)
+        val dots = 6
+        for (m in 0 until dots) {
+            val a = m * (2 * kotlin.math.PI.toFloat() / dots) + k
+            val ox = cos(a) * r
+            val oy = sin(a) * r * 0.6f
+            // The spray goes up and out, never down into the water.
+            if (ox * tank.ax + oy * tank.ay > 0.3f) continue
+            drawRect(look.bubbleFill, Offset(floor(cx + ox) * u, floor(cy + oy) * u), Size(u, u), alpha = 0.8f * (1f - life))
+        }
     }
 }
 

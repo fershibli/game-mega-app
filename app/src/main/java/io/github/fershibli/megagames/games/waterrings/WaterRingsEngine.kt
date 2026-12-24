@@ -310,7 +310,25 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
     val bubbleAlive = BooleanArray(BUBBLES)
     private val bubbleVx = FloatArray(BUBBLES)
     private val bubbleVy = FloatArray(BUBBLES)
-    private val bubblePhase = FloatArray(BUBBLES)
+    /** How far each bubble is through its wobble (it squashes and stretches as it rises). */
+    val bubblePhase = FloatArray(BUBBLES)
+
+    /**
+     * Little waves running along the surface, only for the picture: a row of [WAVES] springs across
+     * the surface (see [alongSurface]), each pulled back level and tugged by its neighbours, so a
+     * splash spreads out both ways and dies away. Bubbles bursting at the surface and the phone
+     * turning set them going. [waveHeight] is how far the water stands above level there.
+     */
+    val waveHeight = FloatArray(WAVES)
+    private val waveSpeed = FloatArray(WAVES)
+    private val waveNext = FloatArray(WAVES)
+
+    /** Bubbles that just burst at the surface: where, how big, and for how long (seconds; below 0, none). */
+    val popX = FloatArray(POPS)
+    val popY = FloatArray(POPS)
+    val popSize = FloatArray(POPS)
+    val popAge = FloatArray(POPS) { -1f }
+    private var nextPop = 0
     private val spawnDebt = FloatArray(2)
     val speckX = FloatArray(SPECKS)
     val speckY = FloatArray(SPECKS)
@@ -384,6 +402,67 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
         placeSurface()
     }
 
+    /** Where a point lies along the surface, from the middle of the tank: the place of its wave. */
+    fun alongSurface(px: Float, py: Float): Float = (px - 0.5f) * ay - (py - WaterRings.HEIGHT / 2) * ax
+
+    /** How far the water stands above level at [along] (see [alongSurface]), from the springs. */
+    fun waveAt(along: Float): Float {
+        val f = ((along + WAVE_REACH) / (2 * WAVE_REACH) * (WAVES - 1)).coerceIn(0f, WAVES - 1.001f)
+        val i = f.toInt()
+        val k = f - i
+        return waveHeight[i] * (1 - k) + waveHeight[i + 1] * k
+    }
+
+    /** Sets the surface moving at [along]: a push up (or down, below 0) spread over a few springs. */
+    private fun splash(along: Float, push: Float) {
+        val f = (along + WAVE_REACH) / (2 * WAVE_REACH) * (WAVES - 1)
+        val i = f.toInt()
+        if (i < 1 || i >= WAVES - 2) return
+        waveSpeed[i - 1] += push * 0.5f
+        waveSpeed[i] += push
+        waveSpeed[i + 1] += push * 0.5f
+    }
+
+    /** The surface's springs: each pulled back level, tugged by its neighbours, slowly calming down. */
+    private fun ripple(dt: Float) {
+        // Turning the phone shakes the surface a little, here and there along it.
+        val turn = abs(wrap(tilt - waveTilt))
+        waveTilt = tilt
+        if (turn > 1e-3f) splash((random.nextFloat() - 0.5f) * 1.4f, (random.nextFloat() - 0.5f) * min(0.6f, turn * 6f))
+        val steps = 4
+        val h = dt / steps
+        repeat(steps) {
+            for (i in 0 until WAVES) {
+                val left = waveHeight[if (i == 0) 1 else i - 1]
+                val right = waveHeight[if (i == WAVES - 1) WAVES - 2 else i + 1]
+                val pull = -WAVE_SPRING * waveHeight[i] + WAVE_TUG * (left + right - 2 * waveHeight[i]) - WAVE_CALM * waveSpeed[i]
+                waveSpeed[i] += pull * h
+                waveNext[i] = waveHeight[i] + waveSpeed[i] * h
+            }
+            for (i in 0 until WAVES) waveHeight[i] = waveNext[i].coerceIn(-MAX_WAVE, MAX_WAVE)
+        }
+        for (k in 0 until POPS) if (popAge[k] >= 0f) {
+            popAge[k] += dt
+            if (popAge[k] > POP_TIME) popAge[k] = -1f
+        }
+    }
+    private var waveTilt = 0f
+
+    /** True while the surface still has waves worth drawing smoothly. */
+    private val rippling: Boolean
+        get() {
+            for (i in 0 until WAVES) if (abs(waveHeight[i]) > 0.0015f || abs(waveSpeed[i]) > 0.02f) return true
+            for (k in 0 until POPS) if (popAge[k] >= 0f) return true
+            return false
+        }
+
+    private fun wrap(a: Float): Float {
+        var r = a
+        while (r > PI_F) r -= 2 * PI_F
+        while (r < -PI_F) r += 2 * PI_F
+        return r
+    }
+
     /** True above the water, in the little air left in the tank (it gathers wherever up is). */
     fun isAir(px: Float, py: Float): Boolean = -(px * ax + py * ay) > surfaceLevel
 
@@ -419,6 +498,7 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
         get() {
             if (pressure[0] > 0.01f || pressure[1] > 0.01f || swirl[0] > 0.01f || swirl[1] > 0.01f || pressed[0] || pressed[1]) return true
             if (slosh != 0f || sloshSpeed != 0f || tilt != lastTilt) return true
+            if (visuals && rippling) return true
             for (i in 0 until count) {
                 if (sliding[i]) return true
                 if (peg[i] < 0 && (abs(vx[i]) > 0.004f || abs(vy[i]) > 0.004f || abs(spin[i]) > 0.02f)) return true
@@ -468,6 +548,7 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
         if (visuals) {
             bubbles(dt)
             specks(dt)
+            ripple(dt)
         }
     }
 
@@ -807,7 +888,17 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
             bubbleY[b] += (bubbleVy[b] - wobble * gx) * dt
             bubbleX[b] = bubbleX[b].coerceIn(0.01f, 0.99f)
             bubbleY[b] = bubbleY[b].coerceIn(0.01f, WaterRings.HEIGHT - 0.01f)
-            if (-(bubbleX[b] * ax + bubbleY[b] * ay) >= surfaceLevel - bubbleSize[b]) bubbleAlive[b] = false
+            if (-(bubbleX[b] * ax + bubbleY[b] * ay) >= surfaceLevel - bubbleSize[b]) {
+                // It bursts at the surface: a little ring of spray, and the surface dips and rocks.
+                bubbleAlive[b] = false
+                val k = nextPop
+                nextPop = (nextPop + 1) % POPS
+                popX[k] = bubbleX[b]
+                popY[k] = bubbleY[b]
+                popSize[k] = bubbleSize[b]
+                popAge[k] = 0f
+                splash(alongSurface(bubbleX[b], bubbleY[b]), -WAVE_POP * bubbleSize[b] / 0.012f)
+            }
         }
     }
 
@@ -829,6 +920,18 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
 
     companion object {
         const val BUBBLES = 80
+        /** The springs along the surface (see [waveHeight]), how far either side of the middle they reach. */
+        const val WAVES = 96
+        const val WAVE_REACH = 1.05f
+        private const val WAVE_SPRING = 18f
+        private const val WAVE_TUG = 700f
+        private const val WAVE_CALM = 1.4f
+        private const val MAX_WAVE = 0.03f
+        /** How hard a bursting bubble pushes the surface down, for a bubble of middle size. */
+        private const val WAVE_POP = 0.22f
+        /** How many bursts are kept for the picture, and how long one shows (seconds). */
+        const val POPS = 16
+        const val POP_TIME = 0.3f
         /** The swing of the surface: at most this far from level, how hard it is pulled back, how fast it calms. */
         private const val MAX_SLOSH = 0.7f
         private const val SLOSH_SPRING = 40f
