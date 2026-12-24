@@ -1870,11 +1870,19 @@ class ScreenshotTest {
     private fun platformsShot(
         name: String, settings: Settings, difficulty: Difficulty = Difficulty.MEDIUM, lesson: Boolean = false, stage: Int = 4,
         flag: Int = 0, walk: Long = 1_200, jumpAt: Long = -1, after: Long = 0,
+        // The flag to stand at, chosen from the stage (its column), instead of [flag]; and the cats already found.
+        pickFlag: ((io.github.fershibli.megagames.games.platforms.Stage) -> Int)? = null,
+        cats: io.github.fershibli.megagames.games.platforms.PlatformsCats? = null,
     ) {
         val pf = io.github.fershibli.megagames.games.platforms.Platforms
+        if (cats != null) WorldStore(RuntimeEnvironment.getApplication()).run {
+            save("platforms_cats", io.github.fershibli.megagames.games.platforms.PlatformsCats.serializer(), cats)
+            flush()
+        }
         val fresh = pf.newGame(difficulty, 5L).copy(lesson = lesson, stage = if (lesson) 0 else stage, cleared = if (lesson) 2 else stage, recordToBeat = 6, hearts = pf.heartsFor(difficulty) - 1)
         // [flag] is which flag of the stage the cat stands at (-1: the start); in the lesson, any flag is its only one.
         val checkpoint = when {
+            pickFlag != null -> pickFlag(pf.stageOf(fresh))
             flag < 0 -> 0
             lesson -> pf.LESSON_FLAG
             else -> pf.stageOf(fresh).flags.getOrElse(flag) { 0 }
@@ -1938,6 +1946,27 @@ class ScreenshotTest {
     @Test fun platformsSnowPt() = platformsShot("game_platforms_snow_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), stage = 3, walk = 0)
     @Test fun platformsRocksPt() = platformsShot("game_platforms_rocks_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), stage = 4, walk = 0)
     @Test fun platformsCavePt() = platformsShot("game_platforms_cave_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), stage = 5, walk = 0)
+    // The second batch: a power-up and its stretch, the toy wand, a mountain, a lost cat and the choice of cat.
+    private fun flagBefore(x: Float): (io.github.fershibli.megagames.games.platforms.Stage) -> Int = { st -> st.flags.filter { it < x }.maxOrNull() ?: 0 }
+    private val pt = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)
+    @Test fun platformsClimbPt() = platformsShot("game_platforms_climb_pt", pt, stage = 1, walk = 2_600,
+        pickFlag = { st -> flagBefore(st.pickups.first { it.kind == 0 }.x)(st) })
+    @Test fun platformsDoublePt() = platformsShot("game_platforms_double_pt", pt, stage = 2, walk = 1_400,
+        pickFlag = { st -> flagBefore(st.pickups.first { it.kind == 1 }.x)(st) })
+    @Test fun platformsStompPt() = platformsShot("game_platforms_stomp_pt", pt, stage = 3, walk = 1_400,
+        pickFlag = { st -> flagBefore(st.pickups.first { it.kind == 2 }.x)(st) })
+    // Walks to the bank, then waits there while the feathers swing over to it.
+    @Test fun platformsWandPt() = platformsShot("game_platforms_wand_pt", pt, stage = 2, walk = 900, after = 2_300,
+        pickFlag = { st -> flagBefore(st.swings.first().pivotX)(st) })
+    @Test fun platformsMountainPt() = platformsShot("game_platforms_mountain_pt", pt, stage = 10, flag = 1, walk = 0)
+    @Test fun platformsLostCatPt() {
+        val pf = io.github.fershibli.megagames.games.platforms.Platforms
+        val n = (1..30).first { pf.layout(Difficulty.MEDIUM, 5L, it).lostBreed >= 0 }
+        platformsShot("game_platforms_lost_cat_pt", pt, stage = n, walk = 300,
+            pickFlag = { st -> flagBefore(st.pickups.first { it.kind == 3 }.x)(st) })
+    }
+    @Test fun platformsCatsPt() = platformsShot("game_platforms_cats_pt", pt, stage = 0, flag = -1, walk = 0,
+        cats = io.github.fershibli.megagames.games.platforms.PlatformsCats(listOf(0, 1, 2, 3, 4, 5, 6, 7), 5))
     @Test fun platformsStartPt() = startShot("start_platforms_pt", GameId.PLATFORMS, GameChoices(), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun tutorialPlatformsPt() = lessonShot("tutorial_platforms_pt", GameId.PLATFORMS, io.github.fershibli.megagames.games.platforms.platformsTutorial, tryStep = 4)
 }

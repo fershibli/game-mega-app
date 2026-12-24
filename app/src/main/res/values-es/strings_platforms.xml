@@ -32,4 +32,22 @@
     <string name="tutorial_platforms_hearts">Cada susto cuesta un corazón. Cada casita devuelve uno y abre una fase nueva. Las fases nunca se acaban.</string>
     <string name="tutorial_platforms_pause">Pausa lo detiene todo, y el juego se pausa solo cuando sales. Sin prisa.</string>
     <string name="tutorial_platforms_end">¡Buen paseo!</string>
+    <string name="platforms_breed_orange">Naranja</string>
+    <string name="platforms_breed_tuxedo">Blanco y negro</string>
+    <string name="platforms_breed_black">Todo negro</string>
+    <string name="platforms_breed_tabby">Atigrado</string>
+    <string name="platforms_breed_striped">Blanco con rayas grises</string>
+    <string name="platforms_breed_calico">Tricolor</string>
+    <string name="platforms_breed_chubby">Gordito</string>
+    <string name="platforms_breed_skinny">Flaquito</string>
+    <string name="platforms_cat_choice">Tu gatito: %1$s</string>
+    <string name="platforms_power_climb">Patas para trepar</string>
+    <string name="platforms_power_double">Salto doble</string>
+    <string name="platforms_power_stomp">Patas para pisar</string>
+    <string name="platforms_got_climb">¡Patas para trepar! Mantén una flecha contra una pared alta para subirla.</string>
+    <string name="platforms_got_double">¡Salto doble! Pulsa Saltar otra vez en el aire.</string>
+    <string name="platforms_got_stomp">¡Patas para pisar! Por un rato, los caracoles quedan aplastados en vez de asustar al gatito.</string>
+    <string name="platforms_rescued">Encontraste un gatito perdido: %1$s. Puedes elegirlo antes de jugar.</string>
+    <string name="platforms_chimney">¡Por la chimenea! Vuelven todos tus corazones.</string>
+    <string name="platforms_grab">¡Agarrado al juguete! Pulsa Saltar para soltarlo.</string>
 </resources>

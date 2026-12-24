@@ -32,4 +32,22 @@
     <string name="tutorial_platforms_hearts">每吓一跳失去一颗心。每到一间小屋找回一颗，并开始新的一关。关卡永远不会结束。</string>
     <string name="tutorial_platforms_pause">「暂停」会停下一切，离开应用时游戏也会自动暂停。慢慢来。</string>
     <string name="tutorial_platforms_end">散步愉快！</string>
+    <string name="platforms_breed_orange">橘猫</string>
+    <string name="platforms_breed_tuxedo">黑白猫</string>
+    <string name="platforms_breed_black">全黑</string>
+    <string name="platforms_breed_tabby">狸花猫</string>
+    <string name="platforms_breed_striped">白底灰纹</string>
+    <string name="platforms_breed_calico">三花猫</string>
+    <string name="platforms_breed_chubby">胖胖</string>
+    <string name="platforms_breed_skinny">瘦瘦</string>
+    <string name="platforms_cat_choice">你的小猫：%1$s</string>
+    <string name="platforms_power_climb">攀爬爪</string>
+    <string name="platforms_power_double">二段跳</string>
+    <string name="platforms_power_stomp">踩踏爪</string>
+    <string name="platforms_got_climb">攀爬爪！对着高墙按住箭头就能爬上去。</string>
+    <string name="platforms_got_double">二段跳！在空中再按一次“跳”。</string>
+    <string name="platforms_got_stomp">踩踏爪！一段时间内，碰到蜗牛会把它踩扁，不会吓到小猫。</string>
+    <string name="platforms_rescued">你找到了一只走失的小猫：%1$s。开始游戏前可以选它。</string>
+    <string name="platforms_chimney">从烟囱进去啦！所有爱心都回来了。</string>
+    <string name="platforms_grab">抓住玩具了！按“跳”松开。</string>
 </resources>
