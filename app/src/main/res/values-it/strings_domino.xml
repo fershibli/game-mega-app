@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_domino">Domino</string>
+    <string name="howto_domino">Metti una tessera su un\'estremità con lo stesso numero. Chi finisce per primo le sue tessere segna i punti di quelle degli altri.</string>
+    <string name="domino_table_pairs">Due contro due, compagni di fronte</string>
+    <string name="domino_prompt_tile">Tocca a te: tocca una tessera che va bene</string>
+    <string name="domino_prompt_end">Va bene su tutte e due le estremità: tocca dove va</string>
+    <string name="domino_prompt_again">Tocca di nuovo la tessera (o Gioca) per giocarla</string>
+    <string name="domino_prompt_first">Inizia la mano con la tessera %1$s</string>
+    <string name="domino_must_draw">Nessuna tessera va bene: tocca Pesca per prenderne una</string>
+    <string name="domino_must_pass">Nessuna tessera va bene e il mucchio è finito: tocca Passa</string>
+    <string name="domino_play">Gioca</string>
+    <string name="domino_on_end">Sul %1$d</string>
+    <string name="domino_draw">Pesca</string>
+    <string name="domino_pass">Passa</string>
+    <string name="domino_goal">Meta: %1$d</string>
+    <string name="domino_stock">Mucchio: %1$d</string>
+    <string name="domino_played">%1$s ha giocato %2$s</string>
+    <string name="domino_passed">%1$s passa</string>
+    <string name="domino_drew">%1$s ha pescato tessere: %2$d</string>
+    <string name="domino_hand_over">Fine della mano: guarda i punti</string>
+    <string name="domino_hand_points">In questa mano — %1$s: +%2$d, %3$s: +%4$d</string>
+    <string name="domino_line_how">Com\'è finita</string>
+    <string name="domino_out">Ultima tessera: %1$s</string>
+    <string name="domino_blocked">Gioco chiuso</string>
+    <string name="domino_line_pips">Punti rimasti in mano</string>
+    <string name="domino_line_winner">Mano vinta da</string>
+    <string name="domino_tie">Nessuno (pareggio)</string>
+    <string name="domino_final">Punti — %1$s: %2$d, %3$s: %4$d</string>
+    <string name="domino_empty_line">Il tavolo è vuoto</string>
+    <string name="domino_line_ends">Fila di tessere, estremità: %1$d e %2$d</string>
+    <string name="tutorial_domino_goal">Domino: le tessere si attaccano dove i numeri sono uguali. Gioca per primo tutte le tue tessere per vincere la mano.</string>
+    <string name="tutorial_domino_ends">Contano solo le due estremità della fila. Qui sono un 2 e un 4.</string>
+    <string name="tutorial_domino_choose">Tocca una delle tue tessere: il 4–6 si alza e il suo posto si illumina.</string>
+    <string name="tutorial_domino_place">Tocca il posto illuminato: il 4 va contro il 4.</string>
+    <string name="tutorial_domino_answer">Il computer ha risposto con il 6–3. Ora le estremità sono 2 e 3.</string>
+    <string name="tutorial_domino_your_tile">Tocca a te: tocca il 3–5.</string>
+    <string name="tutorial_domino_your_end">Ora tocca il suo posto, accanto al 3.</string>
+    <string name="tutorial_domino_no_fit">Il computer ha giocato l\'1–2. Le estremità sono 1 e 5, e nessuna tua tessera ha un 1 o un 5.</string>
+    <string name="tutorial_domino_buy">Quando niente va bene, pesca una tessera dal mucchio: tocca Pesca.</string>
+    <string name="tutorial_domino_bought">Hai pescato il 5–6, e va bene sul 5! Toccalo.</string>
+    <string name="tutorial_domino_bought_end">E tocca il suo posto, accanto al 5.</string>
+    <string name="tutorial_domino_points">Chi gioca l\'ultima tessera vince la mano e segna i punti delle tessere rimaste agli altri. Se nessuno può giocare, vince la parte con meno punti in mano.</string>
+    <string name="tutorial_domino_end">In quattro, i compagni stanno di fronte e non c\'è mucchio: chi non può giocare passa. Vince chi arriva per primo a 50 punti. Buona partita!</string>
+</resources>

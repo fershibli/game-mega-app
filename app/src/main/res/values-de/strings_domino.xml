@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_domino">Domino</string>
+    <string name="howto_domino">Lege einen Stein an ein Ende mit derselben Zahl. Wer zuerst alle Steine los ist, bekommt die Punkte der Steine der anderen.</string>
+    <string name="domino_table_pairs">Zwei gegen zwei, Partner sitzen sich gegenüber</string>
+    <string name="domino_prompt_tile">Du bist dran: tippe einen Stein, der passt</string>
+    <string name="domino_prompt_end">Er passt an beide Enden: tippe das, wo er hin soll</string>
+    <string name="domino_prompt_again">Tippe den Stein noch einmal (oder Legen), um ihn zu legen</string>
+    <string name="domino_prompt_first">Beginne das Spiel mit dem Stein %1$s</string>
+    <string name="domino_must_draw">Kein Stein passt: tippe Kaufen, um einen vom Stapel zu nehmen</string>
+    <string name="domino_must_pass">Kein Stein passt und der Stapel ist leer: tippe Passen</string>
+    <string name="domino_play">Legen</string>
+    <string name="domino_on_end">An die %1$d</string>
+    <string name="domino_draw">Kaufen</string>
+    <string name="domino_pass">Passen</string>
+    <string name="domino_goal">Ziel: %1$d</string>
+    <string name="domino_stock">Stapel: %1$d</string>
+    <string name="domino_played">%1$s legte %2$s</string>
+    <string name="domino_passed">%1$s passt</string>
+    <string name="domino_drew">%1$s kaufte Steine: %2$d</string>
+    <string name="domino_hand_over">Ende des Spiels: sieh dir die Punkte an</string>
+    <string name="domino_hand_points">Dieses Spiel — %1$s: +%2$d, %3$s: +%4$d</string>
+    <string name="domino_line_how">Wie es endete</string>
+    <string name="domino_out">Letzter Stein: %1$s</string>
+    <string name="domino_blocked">Reihe gesperrt</string>
+    <string name="domino_line_pips">Augen in der Hand</string>
+    <string name="domino_line_winner">Spiel gewonnen von</string>
+    <string name="domino_tie">Niemand (gleich viele Augen)</string>
+    <string name="domino_final">Punkte — %1$s: %2$d, %3$s: %4$d</string>
+    <string name="domino_empty_line">Der Tisch ist leer</string>
+    <string name="domino_line_ends">Reihe von Steinen, offene Enden: %1$d und %2$d</string>
+    <string name="tutorial_domino_goal">Domino: Steine werden dort angelegt, wo die Zahlen gleich sind. Lege als Erster alle Steine, um das Spiel zu gewinnen.</string>
+    <string name="tutorial_domino_ends">Nur die zwei Enden der Reihe zählen. Hier sind es eine 2 und eine 4.</string>
+    <string name="tutorial_domino_choose">Tippe einen deiner Steine: die 4–6 hebt sich, und ihr Platz leuchtet auf.</string>
+    <string name="tutorial_domino_place">Tippe den leuchtenden Platz: die 4 kommt an die 4.</string>
+    <string name="tutorial_domino_answer">Der Computer antwortete mit der 6–3. Jetzt sind die Enden 2 und 3.</string>
+    <string name="tutorial_domino_your_tile">Du bist dran: tippe die 3–5.</string>
+    <string name="tutorial_domino_your_end">Tippe jetzt ihren Platz, neben der 3.</string>
+    <string name="tutorial_domino_no_fit">Der Computer legte die 1–2. Die Enden sind 1 und 5, und keiner deiner Steine hat eine 1 oder eine 5.</string>
+    <string name="tutorial_domino_buy">Wenn nichts passt, kaufe einen Stein vom Stapel: tippe Kaufen.</string>
+    <string name="tutorial_domino_bought">Du hast die 5–6 gekauft, und sie passt an die 5! Tippe sie.</string>
+    <string name="tutorial_domino_bought_end">Und tippe ihren Platz, neben der 5.</string>
+    <string name="tutorial_domino_points">Wer den letzten Stein legt, gewinnt das Spiel und bekommt die Augen der Steine, die den anderen bleiben. Kann niemand mehr legen, gewinnt die Seite mit weniger Augen.</string>
+    <string name="tutorial_domino_end">Zu viert sitzen die Partner sich gegenüber und es gibt keinen Stapel: wer nicht legen kann, passt. Wer zuerst 50 Punkte hat, gewinnt. Viel Spaß!</string>
+</resources>

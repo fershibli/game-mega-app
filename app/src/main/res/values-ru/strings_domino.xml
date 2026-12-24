@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_domino">Домино</string>
+    <string name="howto_domino">Приставьте костяшку к концу ряда с тем же числом. Кто первым выложит все свои, получает очки за костяшки других.</string>
+    <string name="domino_table_pairs">Двое на двое, партнёры сидят напротив</string>
+    <string name="domino_prompt_tile">Ваш ход: коснитесь подходящей костяшки</string>
+    <string name="domino_prompt_end">Подходит к обоим концам: коснитесь нужного</string>
+    <string name="domino_prompt_again">Коснитесь костяшки ещё раз (или «Сходить»)</string>
+    <string name="domino_prompt_first">Начните кон с костяшки %1$s</string>
+    <string name="domino_must_draw">Ничего не подходит: нажмите «Взять» из базара</string>
+    <string name="domino_must_pass">Ничего не подходит, базар пуст: нажмите «Пас»</string>
+    <string name="domino_play">Сходить</string>
+    <string name="domino_on_end">К %1$d</string>
+    <string name="domino_draw">Взять</string>
+    <string name="domino_pass">Пас</string>
+    <string name="domino_goal">Цель: %1$d</string>
+    <string name="domino_stock">Базар: %1$d</string>
+    <string name="domino_played">%1$s: ход %2$s</string>
+    <string name="domino_passed">%1$s: пас</string>
+    <string name="domino_drew">%1$s: взято из базара: %2$d</string>
+    <string name="domino_hand_over">Конец кона: посмотрите очки</string>
+    <string name="domino_hand_points">Этот кон — %1$s: +%2$d, %3$s: +%4$d</string>
+    <string name="domino_line_how">Чем закончилось</string>
+    <string name="domino_out">Последняя костяшка: %1$s</string>
+    <string name="domino_blocked">Рыба (ряд закрыт)</string>
+    <string name="domino_line_pips">Очки на руках</string>
+    <string name="domino_line_winner">Кон выиграли</string>
+    <string name="domino_tie">Никто (поровну)</string>
+    <string name="domino_final">Очки — %1$s: %2$d, %3$s: %4$d</string>
+    <string name="domino_empty_line">Стол пуст</string>
+    <string name="domino_line_ends">Ряд костяшек, открытые концы: %1$d и %2$d</string>
+    <string name="tutorial_domino_goal">Домино: костяшки приставляют там, где числа совпадают. Первым выложите все свои, чтобы выиграть кон.</string>
+    <string name="tutorial_domino_ends">Считаются только два конца ряда. Здесь это 2 и 4.</string>
+    <string name="tutorial_domino_choose">Коснитесь своей костяшки: 4–6 поднимается, и её место загорается.</string>
+    <string name="tutorial_domino_place">Коснитесь светящегося места: 4 встаёт к 4.</string>
+    <string name="tutorial_domino_answer">Компьютер ответил костяшкой 6–3. Теперь концы — 2 и 3.</string>
+    <string name="tutorial_domino_your_tile">Ваш ход: коснитесь 3–5.</string>
+    <string name="tutorial_domino_your_end">Теперь коснитесь её места, рядом с 3.</string>
+    <string name="tutorial_domino_no_fit">Компьютер сходил 1–2. Концы — 1 и 5, и ни у одной вашей костяшки нет 1 или 5.</string>
+    <string name="tutorial_domino_buy">Когда ничего не подходит, возьмите костяшку из базара: нажмите «Взять».</string>
+    <string name="tutorial_domino_bought">Вы взяли 5–6, и она подходит к 5! Коснитесь её.</string>
+    <string name="tutorial_domino_bought_end">И коснитесь её места, рядом с 5.</string>
+    <string name="tutorial_domino_points">Кто выложит последнюю костяшку, выигрывает кон и получает очки костяшек, оставшихся у других. Если никто не может ходить, выигрывает сторона, у которой меньше очков на руках.</string>
+    <string name="tutorial_domino_end">Вчетвером партнёры сидят напротив, а базара нет: кто не может ходить, пасует. Побеждает тот, кто первым наберёт 50 очков. Хорошей игры!</string>
+</resources>

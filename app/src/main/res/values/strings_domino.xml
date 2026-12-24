@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_domino">Dominoes</string>
+    <string name="howto_domino">Play a tile on an end with the same number. Use up all your tiles first to score the pips left in the other hands.</string>
+    <string name="domino_table_pairs">Two against two, partners sit across</string>
+    <string name="domino_prompt_tile">Your turn: tap a tile that fits</string>
+    <string name="domino_prompt_end">It fits both ends: tap the one where it goes</string>
+    <string name="domino_prompt_again">Tap the tile again (or Play) to play it</string>
+    <string name="domino_prompt_first">Start the hand with the %1$s</string>
+    <string name="domino_must_draw">No tile fits: tap Buy to take one from the stock</string>
+    <string name="domino_must_pass">No tile fits and the stock is empty: tap Pass</string>
+    <string name="domino_play">Play</string>
+    <string name="domino_on_end">On the %1$d</string>
+    <string name="domino_draw">Buy</string>
+    <string name="domino_pass">Pass</string>
+    <string name="domino_goal">Goal: %1$d</string>
+    <string name="domino_stock">Stock: %1$d</string>
+    <string name="domino_played">%1$s played %2$s</string>
+    <string name="domino_passed">%1$s passed</string>
+    <string name="domino_drew">%1$s bought tiles: %2$d</string>
+    <string name="domino_hand_over">End of the hand: see the points</string>
+    <string name="domino_hand_points">This hand — %1$s: +%2$d, %3$s: +%4$d</string>
+    <string name="domino_line_how">How it ended</string>
+    <string name="domino_out">Last tile: %1$s</string>
+    <string name="domino_blocked">Line closed</string>
+    <string name="domino_line_pips">Pips left in hand</string>
+    <string name="domino_line_winner">Hand won by</string>
+    <string name="domino_tie">Nobody (same pips)</string>
+    <string name="domino_final">Points — %1$s: %2$d, %3$s: %4$d</string>
+    <string name="domino_empty_line">The table is empty</string>
+    <string name="domino_line_ends">Line of tiles. Open ends: %1$d, %2$d</string>
+    <string name="tutorial_domino_goal">Dominoes: tiles join where the numbers match. Play all your tiles first to win the hand.</string>
+    <string name="tutorial_domino_ends">Only the two ends of the line count. Here they are a 2 and a 4.</string>
+    <string name="tutorial_domino_choose">Tap one of your tiles: the 4–6 rises, and the place where it goes lights up.</string>
+    <string name="tutorial_domino_place">Tap the glowing place: the 4 goes against the 4.</string>
+    <string name="tutorial_domino_answer">The computer answered with the 6–3. Now the ends are a 2 and a 3.</string>
+    <string name="tutorial_domino_your_tile">Your turn: tap the 3–5.</string>
+    <string name="tutorial_domino_your_end">Now tap its place, next to the 3.</string>
+    <string name="tutorial_domino_no_fit">The computer played the 1–2. The ends are a 1 and a 5, and none of your tiles has a 1 or a 5.</string>
+    <string name="tutorial_domino_buy">When nothing fits, buy a tile from the stock: tap Buy.</string>
+    <string name="tutorial_domino_bought">You bought the 5–6, and it fits the 5! Tap it.</string>
+    <string name="tutorial_domino_bought_end">And tap its place, next to the 5.</string>
+    <string name="tutorial_domino_points">Whoever plays the last tile wins the hand and scores the pips left in the other hands. If nobody can play, the side with fewer pips wins.</string>
+    <string name="tutorial_domino_end">In a game of four, partners sit across and there is no stock: whoever can\'t play passes. First to 50 points wins. Good game!</string>
+</resources>

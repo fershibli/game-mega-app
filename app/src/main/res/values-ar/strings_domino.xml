@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_domino">الدومينو</string>
+    <string name="howto_domino">ضع قطعة على طرف فيه الرقم نفسه. من يُنهي قطعه أولًا يربح نقاط القطع الباقية مع الآخرين.</string>
+    <string name="domino_table_pairs">اثنان ضد اثنين، والشريكان متقابلان</string>
+    <string name="domino_prompt_tile">دورك: المس قطعة تناسب</string>
+    <string name="domino_prompt_end">تناسب الطرفين: المس الطرف الذي تذهب إليه</string>
+    <string name="domino_prompt_again">المس القطعة مرة أخرى (أو «العب») لتلعبها</string>
+    <string name="domino_prompt_first">ابدأ الجولة بالقطعة %1$s</string>
+    <string name="domino_must_draw">لا توجد قطعة تناسب: المس «اسحب» لتأخذ واحدة من الكومة</string>
+    <string name="domino_must_pass">لا توجد قطعة تناسب والكومة فارغة: المس «مرّر»</string>
+    <string name="domino_play">العب</string>
+    <string name="domino_on_end">على %1$d</string>
+    <string name="domino_draw">اسحب</string>
+    <string name="domino_pass">مرّر</string>
+    <string name="domino_goal">الهدف: %1$d</string>
+    <string name="domino_stock">الكومة: %1$d</string>
+    <string name="domino_played">%1$s لعب %2$s</string>
+    <string name="domino_passed">%1$s مرّر</string>
+    <string name="domino_drew">%1$s سحب قطعًا: %2$d</string>
+    <string name="domino_hand_over">انتهت الجولة: انظر إلى النقاط</string>
+    <string name="domino_hand_points">هذه الجولة — %1$s: +%2$d، %3$s: +%4$d</string>
+    <string name="domino_line_how">كيف انتهت</string>
+    <string name="domino_out">آخر قطعة: %1$s</string>
+    <string name="domino_blocked">الصف مقفل</string>
+    <string name="domino_line_pips">النقاط الباقية في اليد</string>
+    <string name="domino_line_winner">فاز بالجولة</string>
+    <string name="domino_tie">لا أحد (تعادل)</string>
+    <string name="domino_final">النقاط — %1$s: %2$d، %3$s: %4$d</string>
+    <string name="domino_empty_line">الطاولة فارغة</string>
+    <string name="domino_line_ends">صف القطع، الطرفان: %1$d و%2$d</string>
+    <string name="tutorial_domino_goal">الدومينو: تتصل القطع حيث تتشابه الأرقام. ضع كل قطعك أولًا لتربح الجولة.</string>
+    <string name="tutorial_domino_ends">لا يُحسب إلا طرفا الصف. هنا 2 و4.</string>
+    <string name="tutorial_domino_choose">المس إحدى قطعك: ترتفع القطعة 4–6 ويضيء مكانها.</string>
+    <string name="tutorial_domino_place">المس المكان المضيء: يلتصق الـ4 بالـ4.</string>
+    <string name="tutorial_domino_answer">ردّ الكمبيوتر بالقطعة 6–3. الطرفان الآن 2 و3.</string>
+    <string name="tutorial_domino_your_tile">دورك: المس 3–5.</string>
+    <string name="tutorial_domino_your_end">والآن المس مكانها، بجانب الـ3.</string>
+    <string name="tutorial_domino_no_fit">لعب الكمبيوتر 1–2. الطرفان 1 و5، ولا توجد بين قطعك قطعة فيها 1 أو 5.</string>
+    <string name="tutorial_domino_buy">عندما لا يناسب شيء، اسحب قطعة من الكومة: المس «اسحب».</string>
+    <string name="tutorial_domino_bought">سحبت 5–6، وهي تناسب الـ5! المسها.</string>
+    <string name="tutorial_domino_bought_end">ثم المس مكانها، بجانب الـ5.</string>
+    <string name="tutorial_domino_points">من يضع آخر قطعة يربح الجولة ويحصل على نقاط القطع الباقية مع الآخرين. وإذا لم يستطع أحد اللعب، يفوز الفريق الذي في يده نقاط أقل.</string>
+    <string name="tutorial_domino_end">في لعبة الأربعة يجلس الشريكان متقابلين ولا توجد كومة: من لا يستطيع اللعب يمرّر. يفوز أول من يصل إلى 50 نقطة. لعبًا ممتعًا!</string>
+</resources>

@@ -81,6 +81,9 @@ class TutorialTest {
     @Test
     fun thePlatformsLessonIsFollowedToTheEndByJumpingAndWalking() = followToTheEnd(GameId.PLATFORMS)
 
+    @Test
+    fun theDominoLessonIsFollowedToTheEndWithTheComputerAnswering() = followToTheEnd(GameId.DOMINO)
+
     private fun followToTheEnd(game: GameId) {
         rule.mainClock.autoAdvance = false
         val guide = TutorialGuide()
@@ -157,6 +160,7 @@ class TutorialTest {
         assertNotNull(tutorialOf(GameId.CROSSING))
         assertNotNull(tutorialOf(GameId.WATER_RINGS))
         assertNotNull(tutorialOf(GameId.PLATFORMS))
+        assertNotNull(tutorialOf(GameId.DOMINO))
         assertEquals(null, tutorialOf(GameId.CHESS))
     }
 }
