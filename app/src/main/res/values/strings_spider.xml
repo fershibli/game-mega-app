@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_spider">Spider</string>
-    <string name="howto_spider">Build runs from King down to Ace in one suit: a complete run leaves the table. Tap a card to move it with the cards on top of it, and tap it again to try another place. Tap the deck to deal a new row.</string>
+    <string name="howto_spider">Build runs from King down to Ace in one suit to clear them. Tap the deck to deal more cards.</string>
     <string name="spider_variant_one">One suit</string>
     <string name="spider_variant_one_desc">Spades only. The easiest way to play, good for learning.</string>
     <string name="spider_variant_two">Two suits</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_journey">الرحلة</string>
-    <string name="howto_journey">مغامرة هادئة بالأدوار. اختر بطلًا واسمًا، وسافر على الخريطة، وافتح الصناديق وتعرّف على أصدقاء. في المعارك لا أحد يستعجل: هجوم، سحر، دفاع أو استخدام غرض. لكل عدو نقطة ضعف، و«أفضل حركة» تقترح لعبة جيدة. إذا أُغمي على المجموعة، تستيقظ مرتاحة في النُّزُل دون أن تخسر شيئًا.</string>
+    <string name="howto_journey">مغامرة هادئة بالأدوار: سافر على الخريطة وافتح الصناديق وقاتل دون عجلة. إذا أُغمي على الفريق فلن تخسر شيئًا.</string>
     <string name="journey_create_title">من ينطلق في الرحلة؟</string>
     <string name="journey_name">الاسم</string>
     <string name="journey_start">انطلق</string>

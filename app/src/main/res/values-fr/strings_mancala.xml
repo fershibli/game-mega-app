@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_mancala">Mancala</string>
-    <string name="howto_mancala">Choisissez un de vos trous : ses graines sont semées une à une dans les trous suivants, dans le sens inverse des aiguilles d’une montre. Prenez des graines comme le permettent les règles. Celui qui finit avec le plus de graines gagne.</string>
+    <string name="howto_mancala">Choisissez un trou et semez ses graines dans les suivants. Celui qui finit avec le plus de graines gagne.</string>
     <string name="mancala_variant_kalah">Kalah</string>
     <string name="mancala_variant_kalah_desc">6 trous de 4 graines et un grenier. La dernière graine dans votre grenier fait rejouer ; dans un de vos trous vide, elle prend les graines d’en face.</string>
     <string name="mancala_variant_oware">Awalé</string>

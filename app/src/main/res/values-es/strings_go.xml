@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_go">Go</string>
-    <string name="howto_go">Por turnos, se colocan piedras en los cruces. Rodea puntos vacíos y captura piedras quitándoles todas sus libertades. Cuando los dos pasan, se cuentan las piedras y los puntos rodeados: gana quien tenga más.</string>
+    <string name="howto_go">Por turnos, se colocan piedras en los cruces. Rodea espacio y captura piedras: gana quien rodee más.</string>
     <string name="go_variant_9">Tablero 9×9</string>
     <string name="go_variant_9_desc">Pequeño y rápido. Lo mejor para empezar.</string>
     <string name="go_variant_13">Tablero 13×13</string>

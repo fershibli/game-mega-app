@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_dayword">Palavra do dia</string>
-    <string name="howto_dayword">Adivinhe a palavra escondida. Escreva uma palavra na linha e toque em Conferir: cada letra ganha um sinal. ● lugar certo, ○ está na palavra em outro lugar, — não está na palavra.</string>
+    <string name="howto_dayword">Adivinhe a palavra escondida. Cada tentativa mostra as letras no lugar certo, em outro lugar ou fora da palavra.</string>
     <string name="dayword_today">Palavra do dia · linha %1$d de %2$d</string>
     <string name="dayword_practice">Palavra de treino · linha %1$d de %2$d</string>
     <string name="dayword_today_done">Você já jogou a palavra de hoje. Aqui vai uma palavra de treino; amanhã tem palavra do dia nova.</string>

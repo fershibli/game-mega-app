@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_trail">Chemin de vie</string>
-    <string name="howto_trail">Lancez le dé et parcourez une vie, de l’enfance aux années paisibles. Les histoires et les cœurs du chemin donnent des cœurs ; à un carrefour, restez pour les cœurs ou avancez pour arriver avant. Le plus de cœurs à la fin gagne.</string>
+    <string name="howto_trail">Lancez le dé et parcourez une vie, de l’enfance aux années paisibles. Celui qui récolte le plus de cœurs en chemin gagne.</string>
     <string name="trail_stage_childhood">Enfance</string>
     <string name="trail_stage_youth">Jeunesse</string>
     <string name="trail_stage_work">Travail</string>

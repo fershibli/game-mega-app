@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_pairs">Gouttes de couleur</string>
-    <string name="howto_pairs">Une paire de gouttes tombe lentement. Déplacez-la avec les flèches (ou en glissant le doigt), tournez-la ou laissez-la tomber. Quand 3 gouttes de la même couleur ou plus se touchent, elles éclatent et celles du dessus tombent : plusieurs éclats à la suite forment une chaîne qui rapporte plus. La partie finit quand le haut de la colonne du milieu est plein.</string>
+    <string name="howto_pairs">Tournez et lâchez des paires de gouttes. Réunissez-en 3 ou plus d’une couleur pour les faire éclater avant que la colonne du milieu soit pleine.</string>
     <string name="pairs_score">Score : %1$d · Record : %2$d</string>
     <string name="pairs_chain">Chaîne ×%1$d !</string>
     <string name="pairs_next">Suivant</string>

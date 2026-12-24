@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**57 classic games in one tiny, private Android app — designed for older adults.**
+**61 classic games in one tiny, private Android app — designed for older adults.**
 
-Cards (11) · Board games (14) · Puzzles (26) · Dexterity games (3) · Pastimes (4)
+Cards (11) · Board games (14) · Puzzles (27) · Dexterity games (4) · Pastimes (5)
 
 🌐 **English** · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -37,7 +37,7 @@ Cards (11) · Board games (14) · Puzzles (26) · Dexterity games (3) · Pastime
 
 ## Highlights
 
-- **57 games** in five categories, most of them with **Easy / Medium / Hard**.
+- **61 games** in five categories, most of them with **Easy / Medium / Hard**.
 - **Puzzles are generated on the fly** (Sudoku, Mahjong, Pipes, Connect, Crossword…), so they never repeat — and every generated puzzle is **guaranteed to be solvable**.
 - **Computer opponents** in every card and board game played against someone, or **take turns** with other people on the same phone.
 - **Pinch to zoom on every game**, plus one-finger zoom for one-hand mode.
@@ -50,8 +50,8 @@ Cards (11) · Board games (14) · Puzzles (26) · Dexterity games (3) · Pastime
 - **Cards:** Solitaire · Buraco (canasta) · Cacheta (rummy) · Truco (bluff) · Spider · Free Cells · Pyramid · Sueca (trumps) · Bisca (briscola) · Hearts · Escova (scopa)
 - **Board games:** Backgammon · Reversi · Checkers · Chess · Chinese chess · Korean chess · Shogi · Go · Gomoku · Four in a row · Ludo · Nine Men’s Morris · Mancala · Battleship
 - **Puzzles:** Sudoku · Mahjong · Crossword · Pipes · Connect · Dots · Magic cube · Block puzzle · Color drops · Peg solitaire · Find the pairs · Follow the colors · Nonogram · Kakuro · Killer sudoku · Word search · Anagrams · Word of the day · Guess the word · Cryptogram · Maze · Switch off the lights · Box pusher · Number merge · Tangram · Parking lot · Color bottles
-- **Dexterity games:** Snake · Pinball · Crossing roads
-- **Pastimes:** Pet friend · Farm · Life trail · Journey
+- **Dexterity games:** Snake · Pinball · Crossing roads · Water rings
+- **Pastimes:** Pet friend · Farm · Life trail · Journey · Aquarium
 
 The first ten games, in more detail:
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_guessword">Indovina la parola</string>
-    <string name="howto_guessword">Indovina la parola nascosta una lettera alla volta. Ogni lettera che non è nella parola fa cadere un petalo dal fiore. Trova la parola prima che cada l’ultimo petalo. Cinque parole per ogni partita.</string>
+    <string name="howto_guessword">Indovina la parola una lettera alla volta, prima che cada l’ultimo petalo del fiore.</string>
     <string name="guessword_progress">Parola %1$d di %2$d · Petali: %3$d</string>
     <string name="guessword_clue">Indizio: %1$s</string>
     <string name="guessword_clue_hidden">Nessun indizio a questo livello. Tocca Suggerimento per vederlo.</string>

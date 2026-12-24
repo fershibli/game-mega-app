@@ -130,7 +130,6 @@ fun StartScreen(
     val askLevel = game.hasDifficulty && !together
     val askTable = game.tables.size > 1
     val askMatch = game.offersMatches && !together
-    val anyQuestion = game.variants.isNotEmpty() || mode || askLevel || askTable || askMatch || game.offersTimeLimit
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             TopBar(stringResource(game.title), onSettings)
@@ -145,21 +144,7 @@ fun StartScreen(
                     verticalArrangement = Arrangement.spacedBy(18.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    if (anyQuestion) {
-                        // A small picture beside the sentence, so the questions fit under it.
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                            Picture(game, 96.dp)
-                            ProvideGameLanguage(language) {
-                                Text(stringResource(game.howTo), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = p.text)
-                            }
-                        }
-                    } else {
-                        Picture(game, 200.dp)
-                        ProvideGameLanguage(language) {
-                            Text(stringResource(game.howTo), style = MaterialTheme.typography.bodyLarge, color = p.text, textAlign = TextAlign.Center)
-                        }
-                    }
-                    BigButton(stringResource(R.string.learn_to_play), onLearn, Modifier.fillMaxWidth(), icon = AppIcon.INFO, style = ButtonStyle.SECONDARY)
+                    Intro(game, language, onLearn)
     
                     if (game.variants.isNotEmpty() && variant != null) {
                         OptionGroup(
@@ -250,6 +235,30 @@ fun StartScreen(
             }
         }
         FloatingGear(onSettings)
+    }
+}
+
+/**
+ * The top of the start page, the same in every game: a card with the game's picture in the middle,
+ * what it is about under it and "Learn to play". The picture is small and the sentence short, so
+ * the first question shows under the card and the player sees at once that there is more to pick.
+ */
+@Composable
+private fun Intro(game: GameId, language: AppLanguage?, onLearn: () -> Unit) {
+    val p = LocalPalette.current
+    Surface(
+        Modifier.fillMaxWidth().testTag("start-intro"),
+        shape = RoundedCornerShape(20.dp),
+        color = p.surface,
+        border = BorderStroke(if (p.strongOutlines) 2.dp else 1.dp, p.outline.copy(alpha = if (p.strongOutlines) 1f else 0.5f)),
+    ) {
+        Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Picture(game, 88.dp)
+            ProvideGameLanguage(language) {
+                Text(stringResource(game.howTo), style = MaterialTheme.typography.bodyLarge, color = p.text, textAlign = TextAlign.Center)
+            }
+            BigButton(stringResource(R.string.learn_to_play), onLearn, Modifier.fillMaxWidth(), icon = AppIcon.INFO, style = ButtonStyle.SECONDARY, compact = true)
+        }
     }
 }
 

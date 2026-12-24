@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_farm">Farm</string>
-    <string name="howto_farm">Sow, water and harvest; collect eggs, milk and wool; sell in the barn and fill the neighbours\' orders. Crops grow in real time and never wilt.</string>
+    <string name="howto_farm">Sow, harvest and care for the animals. Sell in the barn and fill the neighbours\' orders, at your own pace.</string>
     <string name="farm_coins">Coins: %1$d</string>
     <string name="farm_stars">Stars: %1$d</string>
     <string name="farm_tab_orders">Orders</string>
@@ -204,7 +204,8 @@
     <string name="farm_mix_found_oven">Discovery! A new recipe: %1$s. It needs the wood-fired oven to bake: nothing was used.</string>
     <string name="farm_mix_needs_oven">%1$s needs the wood-fired oven. Nothing was used.</string>
     <string name="farm_mix_baking">In the oven: %1$s</string>
-    <string name="farm_shop">Buy</string>
+    <string name="farm_shop_pin">Shop</string>
+    <string name="farm_shop_button">Farm supply store, tap to buy beds, animals and buildings</string>
     <string name="farm_shop_title">Buy and build</string>
     <string name="farm_back_to_farm">Back to the farm</string>
     <string name="farm_orders_ready">Ready to deliver: %1$d</string>
@@ -212,4 +213,23 @@
     <string name="farm_order_done_stamp">Delivered</string>
     <string name="farm_order_sold_stamp">Sold</string>
     <string name="farm_new_order">A new order arrived.</string>
+    <string name="farm_up_track_feeder">Automatic feeder</string>
+    <string name="farm_up_feeder">Animals eat by themselves</string>
+    <string name="farm_up_feeder_value">Room in the feeder: %1$d</string>
+    <string name="farm_feeder">Feeder</string>
+    <string name="farm_feeder_title">Automatic feeder</string>
+    <string name="farm_feeder_help">Hungry animals eat from here by themselves: their feed first, which lasts longer, then their own food. An animal with all its products waiting eats once they are collected.</string>
+    <string name="farm_feeder_room">In the feeder: %1$d of %2$d</string>
+    <string name="farm_feeder_row">In the feeder: %1$d · In the barn: %2$d</string>
+    <string name="farm_feeder_for">For: %1$s</string>
+    <string name="farm_feeder_take">Take 1</string>
+    <string name="farm_feeder_put">Put 1</string>
+    <string name="farm_feeder_put_all">Put all</string>
+    <string name="farm_feeder_take_spoken">Take one %1$s out of the feeder</string>
+    <string name="farm_feeder_put_spoken">Put one %1$s in the feeder</string>
+    <string name="farm_feeder_put_all_spoken">Put all the %1$s that fits in the feeder</string>
+    <string name="farm_feeder_no_animals">No animals in the paddock yet. Their food shows up here once you buy one.</string>
+    <string name="farm_feeder_full">The feeder is full.</string>
+    <string name="farm_feeder_tap">tap to fill</string>
+    <string name="farm_fed_feeder">ate from the feeder: %1$s · next meal in: %2$s</string>
 </resources>

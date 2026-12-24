@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_trail">Life trail</string>
-    <string name="howto_trail">Roll the die and walk a life from childhood to the quiet years. Stories and hearts on the way give hearts; at a crossroads, stay for hearts or move on to arrive first. Most hearts at the end wins.</string>
+    <string name="howto_trail">Roll the die and walk a life from childhood to the quiet years. Whoever gathers the most hearts on the way wins.</string>
     <string name="trail_stage_childhood">Childhood</string>
     <string name="trail_stage_youth">Youth</string>
     <string name="trail_stage_work">Work</string>

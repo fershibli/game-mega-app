@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_spider">سوليتير العنكبوت</string>
-    <string name="howto_spider">رتّب سلاسل من الملك إلى الآس من النوع نفسه: السلسلة الكاملة تغادر الطاولة. المس ورقة لنقلها مع الأوراق التي فوقها، والمسها مرة أخرى لتجربة مكان آخر. المس الرزمة لتوزيع صف جديد.</string>
+    <string name="howto_spider">رتّب سلاسل من الملك إلى الآس من النوع نفسه لإزالتها. المس الرزمة لتوزيع أوراق جديدة.</string>
     <string name="spider_variant_one">نوع واحد</string>
     <string name="spider_variant_one_desc">البستوني فقط. أسهل طريقة، مناسبة للتعلّم.</string>
     <string name="spider_variant_two">نوعان</string>

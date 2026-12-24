@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_boxes">Empuja cajas</string>
-    <string name="howto_boxes">Lleva al amiguito redondo por la sala y empuja cada caja hasta un punto redondo. Las cajas solo se empujan, de una en una. Desliza el dedo, usa las flechas o toca adonde quieres ir. Deshaz todas las veces que quieras.</string>
+    <string name="howto_boxes">Empuja cada caja hasta un punto redondo. Las cajas solo se empujan, de una en una.</string>
     <string name="boxes_counts">Pasos: %1$d · Empujones: %2$d</string>
     <string name="boxes_goal">Empuja cada caja hasta un punto redondo.</string>
     <string name="boxes_left">Cajas que faltan: %1$d</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_crossing">Atravessar vias</string>
-    <string name="howto_crossing">Ajude o seu bichinho a atravessar, do campo lá embaixo até o jardim lá em cima. Cada toque numa seta (ou um deslizar do dedo, ou um toque na travessia) faz ele pular uma casa. Nas ruas, espere um espaço entre os carros; nos rios, pule nos troncos, que levam você junto. Um carro ou a água dão um susto no bichinho: ele perde um coração e volta para a última faixa de grama, nunca para o começo. Cada jardim alcançado conta uma travessia e devolve um coração; o jogo acaba quando os corações acabam. O Fácil é lento e tem 5 corações; o Médio tem 4 e o Difícil 3, com ruas mais movimentadas. O jogo pausa sozinho quando você sai.</string>
+    <string name="howto_crossing">Leve o bichinho do campo até o jardim, uma casa por toque. Espere os carros passarem e pule nos troncos dos rios.</string>
     <string name="crossing_score">Travessias: %1$d · Recorde: %2$d</string>
     <string name="crossing_hearts">Corações: %1$d de %2$d</string>
     <string name="crossing_bump">Opa, que susto! De volta à grama.</string>

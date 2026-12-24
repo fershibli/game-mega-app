@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_crossing">Cruzar caminos</string>
-    <string name="howto_crossing">Ayuda a tu animalito a cruzar, desde el prado de abajo hasta el jardín de arriba. Cada toque en una flecha (o deslizar el dedo, o tocar el camino) lo hace saltar una casilla. En las calles, espera un hueco entre los coches; en los ríos, salta sobre los troncos, que te llevan con ellos. Un coche o el agua le dan un susto a tu animalito: pierde un corazón y vuelve a la última franja de hierba, nunca al principio. Cada jardín alcanzado cuenta un cruce y devuelve un corazón; el juego termina cuando se acaban los corazones. Fácil es lento y tiene 5 corazones; Medio tiene 4 y Difícil 3, con calles más transitadas. El juego se pausa solo cuando sales.</string>
+    <string name="howto_crossing">Lleva a tu animalito del prado al jardín, una casilla por toque. Espera un hueco entre los coches y salta a los troncos de los ríos.</string>
     <string name="crossing_score">Cruces: %1$d · Récord: %2$d</string>
     <string name="crossing_hearts">Corazones: %1$d de %2$d</string>
     <string name="crossing_bump">¡Uy, qué susto! De vuelta a la hierba.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_mancala">播棋</string>
-    <string name="howto_mancala">选一个你的坑：坑里的种子会按逆时针方向一颗一颗播到后面的坑里。按规则吃掉种子。最后种子多的一方获胜。</string>
+    <string name="howto_mancala">选一个坑，把里面的种子播到后面的坑里。最后种子多的一方获胜。</string>
     <string name="mancala_variant_kalah">卡拉哈</string>
     <string name="mancala_variant_kalah_desc">6 个坑，每坑 4 颗种子，另有一个仓。最后一颗落入自己的仓可以再走一次；落入自己的空坑，可以吃掉对面的种子。</string>
     <string name="mancala_variant_oware">欧瓦雷</string>

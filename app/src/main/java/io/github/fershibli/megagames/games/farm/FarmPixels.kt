@@ -110,6 +110,24 @@ object FarmMap {
     /** The picture of [art] for the animal at [index] on the screen, as the scene draws it. */
     fun penBounds(grid: IsoGrid, index: Int, art: PixelArt): Rect = pictureBounds(art, penFoot(grid, index), farmPixel(grid))
 
+    /**
+     * The cell of the automatic feeder: inside the paddock, in its back corner on the field's side,
+     * beside the third animal and never under one, whatever the size of the paddock.
+     */
+    val FEEDER_CELL: Pair<Int, Int> = PADDOCK_RIGHT - 1 to PADDOCK_TOP
+
+    /**
+     * Where the feeder stands on the screen: the bottom middle of its picture, on the middle of its
+     * cell, so both legs stand inside the fence of that narrow corner.
+     */
+    fun feederFoot(grid: IsoGrid): Offset {
+        val (c, r) = FEEDER_CELL
+        return grid.center(c, r)
+    }
+
+    /** The feeder's picture on the screen (full or empty, both the same size): where its pin stands. */
+    fun feederBounds(grid: IsoGrid): Rect = pictureBounds(FarmSprites.troughFull, feederFoot(grid), farmPixel(grid))
+
     /** Rows of the map for [plots] beds and [pens] animals: at least [BASE_ROWS], and more as the field or the paddock grows. */
     fun rows(plots: Int, pens: Int): Int {
         val lastBed = this.plots.take(plots).maxOfOrNull { it.second } ?: 0
@@ -117,13 +135,13 @@ object FarmMap {
     }
 
     /**
-     * Where the lake lies: behind the house and the mill, on the diagonal between the two, in the
-     * meadow at the back (above the roof of the biggest house and to the right of the mill). Like
-     * the mill, it is off the map, so the farm does not grow. This is the middle of the first lake
-     * (the oval); its area ([LAKE]) is the 4 × 3 block of meadow under the biggest lake.
+     * Where the lake lies: in the meadow behind the barn, to the right of the biggest house, low
+     * enough to stay off the far fields of the horizon and clear of every building at every level.
+     * Like the mill, it is off the map, so the farm does not grow. This is the middle of the first
+     * lake (the oval); its area ([LAKE]) is the 4 × 3 block of meadow under the biggest lake.
      */
-    const val LAKE_COL = -6.3f
-    const val LAKE_ROW = -7.4f
+    const val LAKE_COL = 2f
+    const val LAKE_ROW = -8f
 
     /**
      * Where the orders' vehicles park (issue #111), one per tile, each on a 1 × 2 block pointing at
@@ -189,8 +207,8 @@ object FarmMap {
      */
     val MILL = FarmThing("mill", FarmArea(-7, -2, 3, 3))
 
-    /** The lake: 4 × 3 tiles of meadow behind the house and the mill; its spot is the middle of the first oval. */
-    val LAKE = FarmThing("lake", FarmArea(-8, -9, 4, 3), LAKE_COL, LAKE_ROW)
+    /** The lake: 4 × 3 tiles of meadow behind the barn; its spot is the middle of the first oval. */
+    val LAKE = FarmThing("lake", FarmArea(0, -10, 4, 3), LAKE_COL, LAKE_ROW)
 
     /**
      * The wood-fired oven (backlog item 32): one tile of meadow next to the mill, on its right,
@@ -199,8 +217,15 @@ object FarmMap {
      */
     val OVEN = FarmThing("oven", FarmArea(-3, 0))
 
+    /**
+     * The farm supply store, where beds, animals and buildings are bought: 3 × 2 tiles of meadow at
+     * the back right, behind the house and next to the lake, away from the field and clear of every
+     * building at every level.
+     */
+    val SHOP = FarmThing("shop", FarmArea(-3, -10, 3, 2))
+
     /** Every thing standing on the farm, whether built yet or not. */
-    val things: List<FarmThing> = listOf(HOUSE, TRUCK, BARN, MILL, LAKE, OVEN, MAILBOX)
+    val things: List<FarmThing> = listOf(HOUSE, TRUCK, BARN, MILL, LAKE, OVEN, MAILBOX, SHOP)
 
     /** The gravel under the vehicles: the whole orders' yard. */
     val driveway: List<Pair<Int, Int>> get() = TRUCK.area.tiles
@@ -269,6 +294,38 @@ object FarmMap {
 
     /** The mailbox's picture: a tap on it opens the orders too. */
     fun mailboxBounds(grid: IsoGrid): Rect = pictureBounds(FarmBuildingArt.mailbox, mailboxFoot(grid), farmPixel(grid))
+
+    /** Foot of the store on the screen. */
+    fun shopFoot(grid: IsoGrid): Offset = SHOP.isoFoot(grid)
+
+    /**
+     * The store's picture, cut to its drawn squares: a tap on it opens the shopping list, and a tap on
+     * the empty corners of its picture is not the store's.
+     */
+    fun shopBounds(grid: IsoGrid): Rect {
+        val px = farmPixel(grid)
+        val picture = pictureBounds(FarmBuildingArt.shop, shopFoot(grid), px)
+        val ink = shopInk
+        return Rect(picture.left + ink.left * px, picture.top + ink.top * px, picture.left + ink.right * px, picture.top + ink.bottom * px)
+    }
+
+    /** The squares of the store's picture that are drawn, found once. */
+    private val shopInk: Rect by lazy { inkSquares(FarmBuildingArt.shop) }
+
+    /** The rectangle, in squares, around the squares of [art] that are drawn. */
+    fun inkSquares(art: PixelArt): Rect {
+        var left = art.width
+        var top = art.height
+        var right = 0
+        var bottom = 0
+        art.forEachRun { x, y, length, _ ->
+            left = minOf(left, x)
+            right = maxOf(right, x + length)
+            top = minOf(top, y)
+            bottom = maxOf(bottom, y + 1)
+        }
+        return if (left >= right) Rect(0f, 0f, art.width.toFloat(), art.height.toFloat()) else Rect(left.toFloat(), top.toFloat(), right.toFloat(), bottom.toFloat())
+    }
 
     /**
      * Whether the tile ([c], [r]) is kept free of things: a cell of a bed or an animal (of the
@@ -366,9 +423,12 @@ object FarmMap {
         return FarmBoard(IsoGrid(base.tileW, base.tileH, base.origin + Offset(left, 0f)), width + left, height + down, left)
     }
 
-    /** The house, the truck and the barn together, at their pictures' levels: the row that is always on screen when the scene opens. */
+    /**
+     * The house, the truck and the barn together, at their pictures' levels, and the farm supply store at the end of
+     * the lane: the row that is always on screen when the scene opens.
+     */
     fun buildingRow(grid: IsoGrid, house: Int = 0, truck: Int = 0, barn: Int = 0): Rect {
-        val all = listOf(houseBounds(grid, house), truckBounds(grid, truck), barnBounds(grid, barn))
+        val all = listOf(houseBounds(grid, house), truckBounds(grid, truck), barnBounds(grid, barn), shopBounds(grid))
         return Rect(all.minOf { it.left }, all.minOf { it.top }, all.maxOf { it.right }, all.maxOf { it.bottom })
     }
 
@@ -1045,6 +1105,36 @@ object FarmSprites {
         "owooGgglGggglgoowo",
         "....oooooooooo....",
     )
+
+    /**
+     * The automatic feeder in the paddock: a small wooden trough on two legs, empty, and with food
+     * heaped in it (greens and grain, whatever was put in). Narrow enough to stand next to an animal.
+     * Both are the same size, so the feeder's place on the screen never moves.
+     */
+    val trough = pixelArt(
+        "$OUTLINE w=C8955A W=8B5E34 l=E0B27A e=5D4030",
+        "..........",
+        "..........",
+        "oooooooooo",
+        "olllllllwo",
+        "oeeeeeeeeo",
+        "owwwwwwwwo",
+        ".oWWWWWWo.",
+        ".oWo..oWo.",
+        ".oo....oo.",
+    )
+    val troughFull = pixelArt(
+        "$OUTLINE w=C8955A W=8B5E34 g=6BBF4A y=FBC02D G=4E9A3E",
+        "...oggo...",
+        ".oogyGyoo.",
+        "oyGgygGgyo",
+        "oGygGyGygo",
+        "oyGgyGgyGo",
+        "owwwwwwwwo",
+        ".oWWWWWWo.",
+        ".oWo..oWo.",
+        ".oo....oo.",
+    )
 }
 
 /**
@@ -1383,6 +1473,8 @@ fun DrawScope.drawFarmScene(
     // The orders' vehicles, each on its own slot, and the mailbox by the lane.
     for ((art, slot) in FarmMap.fleet(truckTier)) things += Thing(slot.depth) { stand(art.sharp(p), slot.isoFoot(grid), px) }
     things += Thing(FarmMap.MAILBOX.depth) { stand(FarmBuildingArt.mailbox.sharp(p), FarmMap.mailboxFoot(grid), px) }
+    // The farm supply store at the back right, behind the house: where beds, animals and buildings are bought.
+    things += Thing(FarmMap.SHOP.depth) { stand(FarmBuildingArt.shop.sharp(p), FarmMap.shopFoot(grid), px) }
     for ((tc, tr) in FarmMap.trees) things += Thing(tc + tr + 0.1f) { stand(FarmSprites.tree.forPalette(p), foot(tc, tr), px) }
     for ((bc, br) in FarmMap.bushes) things += Thing(bc + br + 0.1f) { stand(FarmSprites.bush.forPalette(p), foot(bc, br), px) }
 
@@ -1393,6 +1485,15 @@ fun DrawScope.drawFarmScene(
         val baking = FarmRules.ovenBaking(w, scene.now)
         val art = if (!baking) FarmBuildingArt.oven else FarmBuildingArt.ovenBaking[if (scene.swim) scene.tick.mod(FarmBuildingArt.ovenBaking.size) else 0]
         stand(art.sharp(p), FarmMap.ovenFoot(grid), px)
+    }
+
+    // The automatic feeder in the paddock's back corner, heaped with food while it has some; the
+    // animal beside it stands in front of it.
+    if (FarmRules.hasFeeder(w)) {
+        val (fc, fr) = FarmMap.FEEDER_CELL
+        things += Thing(fc + fr + 0.4f) {
+            stand((if (FarmRules.feederTotal(w) > 0) FarmSprites.troughFull else FarmSprites.trough).forPalette(p), FarmMap.feederFoot(grid), px)
+        }
     }
 
     w.plots.forEachIndexed { i, plot ->

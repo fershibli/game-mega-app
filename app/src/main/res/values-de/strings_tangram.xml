@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_tangram">Tangram</string>
-    <string name="howto_tangram">Fülle die Form mit allen sieben Teilen, ohne dass sie sich überlappen. Ziehe ein Teil, um es zu bewegen, tippe es an, um es zu drehen, und wende das Parallelogramm mit Wenden. Teile rasten ein, wenn sie nah genug sind. Der Tipp legt ein Teil an seinen Platz.</string>
+    <string name="howto_tangram">Fülle die Form mit allen sieben Teilen, ohne Überlappung. Ziehen zum Bewegen, Tippen zum Drehen.</string>
     <string name="tangram_shape">Form: %1$s</string>
     <string name="tangram_how">Ziehe die Teile in die Form. Tippe ein Teil an, um es zu drehen.</string>
     <string name="tangram_done">Gut gemacht! Fertig: %1$s.</string>

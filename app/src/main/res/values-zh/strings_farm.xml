@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_farm">农场</string>
-    <string name="howto_farm">播种、浇水、收获；收集鸡蛋、牛奶和羊毛；在谷仓出售，完成邻居的订单。作物按真实时间生长，永远不会枯萎。</string>
+    <string name="howto_farm">播种、收获、照顾动物。在谷仓出售，完成邻居的订单，不用着急。</string>
     <string name="farm_coins">金币：%1$d</string>
     <string name="farm_stars">星星：%1$d</string>
     <string name="farm_tab_orders">订单</string>
@@ -203,7 +203,8 @@
     <string name="farm_mix_found_oven">新发现！新配方：%1$s。它要用柴火烤炉来烤：什么都没用掉。</string>
     <string name="farm_mix_needs_oven">%1$s 需要柴火烤炉。什么都没用掉。</string>
     <string name="farm_mix_baking">放进烤炉：%1$s</string>
-    <string name="farm_shop">购买</string>
+    <string name="farm_shop_pin">商店</string>
+    <string name="farm_shop_button">农资商店，点按购买菜畦、动物和建筑</string>
     <string name="farm_shop_title">购买与建造</string>
     <string name="farm_back_to_farm">返回农场</string>
     <string name="farm_orders_ready">可交付：%1$d</string>
@@ -211,4 +212,23 @@
     <string name="farm_order_done_stamp">已交付</string>
     <string name="farm_order_sold_stamp">已售出</string>
     <string name="farm_new_order">来了一个新订单。</string>
+    <string name="farm_up_track_feeder">自动喂食槽</string>
+    <string name="farm_up_feeder">动物自己吃</string>
+    <string name="farm_up_feeder_value">喂食槽空位：%1$d</string>
+    <string name="farm_feeder">喂食槽</string>
+    <string name="farm_feeder_title">自动喂食槽</string>
+    <string name="farm_feeder_help">饿了的动物会自己从这里吃：先吃更耐饱的饲料，再吃自己的食物。产品全都等着收的动物，收完后马上会吃。</string>
+    <string name="farm_feeder_room">喂食槽里：%1$d / %2$d</string>
+    <string name="farm_feeder_row">喂食槽：%1$d · 谷仓：%2$d</string>
+    <string name="farm_feeder_for">给：%1$s</string>
+    <string name="farm_feeder_take">取出 1 个</string>
+    <string name="farm_feeder_put">放入 1 个</string>
+    <string name="farm_feeder_put_all">全部放入</string>
+    <string name="farm_feeder_take_spoken">从喂食槽取出 1 份%1$s</string>
+    <string name="farm_feeder_put_spoken">往喂食槽放入 1 份%1$s</string>
+    <string name="farm_feeder_put_all_spoken">把能放下的%1$s都放进喂食槽</string>
+    <string name="farm_feeder_no_animals">围栏里还没有动物。买了动物后，它们的食物会出现在这里。</string>
+    <string name="farm_feeder_full">喂食槽满了。</string>
+    <string name="farm_feeder_tap">点一下放食物</string>
+    <string name="farm_fed_feeder">从喂食槽吃了：%1$s · 下一顿：%2$s后</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_crossing">Crossing roads</string>
-    <string name="howto_crossing">Help your little animal across, from the meadow at the bottom to the garden at the top. Each touch of an arrow (or a swipe, or a touch on the crossing) makes it hop one square. On roads, wait for a gap between the cars; in rivers, hop onto the logs, which carry you along. A car or the water gives your animal a fright: it loses a heart and goes back to the last strip of grass, never to the start. Each garden you reach counts one crossing and gives back a heart; the game ends when the hearts run out. Easy is slow and has 5 hearts; Medium has 4 and Hard 3, with busier roads. The game pauses by itself when you leave.</string>
+    <string name="howto_crossing">Bring your little animal from the meadow to the garden, one square per tap. Wait for gaps in the traffic and hop onto the logs in rivers.</string>
     <string name="crossing_score">Crossings: %1$d · Best: %2$d</string>
     <string name="crossing_hearts">Hearts: %1$d of %2$d</string>
     <string name="crossing_bump">Oops, a fright! Back to the grass.</string>

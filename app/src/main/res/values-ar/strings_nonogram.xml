@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_nonogram">الرسم بالأرقام</string>
-    <string name="howto_nonogram">التلوين بالأرقام: تدل الأرقام بجانب كل صف وفوق كل عمود على عدد المربعات الملوّنة المتتالية بالترتيب، مع فراغ بين كل مجموعة وأخرى. لوّن المربعات الصحيحة لتظهر صورة.</string>
+    <string name="howto_nonogram">تدل الأرقام بجانب كل صف وفوق كل عمود على عدد المربعات المتتالية التي تُلوَّن. لوّن الصحيحة لتظهر الصورة.</string>
     <string name="nonogram_tap_cell">المس مربعًا لتلوينه. اضغط مطولًا لوضع ✕. اسحب لتلوين صف كامل.</string>
     <string name="nonogram_cross_on">وضع العلامات: المس المربعات التي تبقى فارغة (✕).</string>
     <string name="nonogram_cross">علامة</string>

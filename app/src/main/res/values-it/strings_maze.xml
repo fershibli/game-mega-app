@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_maze">Labirinto</string>
-    <string name="howto_maze">Disegna un percorso dall’amichetto rotondo alla casetta. Fai scorrere il dito lungo i corridoi, oppure tocca una casella più avanti nel corridoio. Torna indietro scorrendo per togliere dei passi.</string>
+    <string name="howto_maze">Disegna un percorso dall’amichetto rotondo alla casetta, facendo scorrere il dito lungo i corridoi.</string>
     <string name="maze_start">Disegna un percorso dall’amichetto rotondo alla casetta.</string>
     <string name="maze_going">Continua! Torna indietro scorrendo per togliere un passo.</string>
     <string name="maze_hint_back">Torna all’anello grande, poi segui gli anelli.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_checkers">Damas</string>
-    <string name="howto_checkers">Mueve tus fichas en diagonal por las casillas oscuras y salta sobre las fichas del ordenador para capturarlas. Llega al otro lado para coronar una dama. Gana quien capture todas las fichas o deje al otro sin jugadas.</string>
+    <string name="howto_checkers">Mueve en diagonal y salta sobre las fichas del otro para capturarlas. Llega al otro lado para coronar una dama.</string>
     <string name="checkers_variant_brazilian">Damas brasileñas</string>
     <string name="checkers_variant_brazilian_desc">8×8. Los peones también capturan hacia atrás, la dama vuela y hay que capturar el mayor número de fichas.</string>
     <string name="checkers_variant_international">Damas internacionales</string>

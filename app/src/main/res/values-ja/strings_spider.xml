@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_spider">スパイダー</string>
-    <string name="howto_spider">同じマークでキングからエースまで並べましょう。そろった列は場から消えます。カードをタップすると上のカードといっしょに動きます。もう一度タップすると別の場所を試します。山札をタップすると新しい列を配ります。</string>
+    <string name="howto_spider">同じマークでキングからエースまで並べると場から消えます。山札をタップするとカードが配られます。</string>
     <string name="spider_variant_one">1種類のマーク</string>
     <string name="spider_variant_one_desc">スペードだけ。いちばんやさしく、覚えるのにぴったりです。</string>
     <string name="spider_variant_two">2種類のマーク</string>

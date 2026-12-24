@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_ludo">لودو</string>
-    <string name="howto_ludo">ارمِ النرد وحرّك قطعك الأربع حول اللوحة حتى المركز. تحتاج إلى 6 لإخراج قطعة. إذا وقفت على قطعة منافس أعدتها إلى بيتها. يفوز من يوصل قطعه الأربع إلى المركز أولًا.</string>
+    <string name="howto_ludo">ارمِ النرد وأوصل قطعك الأربع إلى المركز. تحتاج إلى 6 للخروج، وأعِد قطع المنافس إلى بيتها.</string>
     <string name="ludo_variant_classic">الكلاسيكية</string>
     <string name="ludo_variant_classic_desc">المربعات ذات النجمة آمنة، والرقم 6 يمنح رمية أخرى، وثلاث 6 متتالية تُضيّع الدور.</string>
     <string name="ludo_variant_simple">البسيطة</string>

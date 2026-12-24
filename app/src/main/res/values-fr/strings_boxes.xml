@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_boxes">Pousse-caisses</string>
-    <string name="howto_boxes">Promène le petit ami rond dans la pièce et pousse chaque caisse sur un rond. Les caisses se poussent seulement, une à la fois. Glisse le doigt, utilise les flèches ou touche où aller. Annule autant que tu veux.</string>
+    <string name="howto_boxes">Pousse chaque caisse sur un rond. Les caisses se poussent seulement, une à la fois.</string>
     <string name="boxes_counts">Pas : %1$d · Poussées : %2$d</string>
     <string name="boxes_goal">Pousse chaque caisse sur un rond.</string>
     <string name="boxes_left">Caisses à placer : %1$d</string>

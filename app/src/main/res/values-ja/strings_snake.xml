@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_snake">ヘビ</string>
-    <string name="howto_snake">4つの矢印（またはスワイプ）でゆっくり進むヘビを動かし、果物を食べさせましょう。食べるたびに1つ長くなります。かんたんでは端を通り抜け、自分に触れてもしっぽが短くなるだけです。ふつうでは自分に触れると終わり、むずかしいでは端も壁になります。</string>
+    <string name="howto_snake">矢印かスワイプでヘビを動かし、果物を食べさせましょう。食べるたびに長くなります。自分にぶつからないように。</string>
     <string name="snake_length">長さ: %1$d · 最高: %2$d</string>
     <string name="snake_bump">ゴツン！ヘビはここで止まりました</string>
     <string name="snake_final">長さ: %1$d\n最高の長さ: %2$d</string>

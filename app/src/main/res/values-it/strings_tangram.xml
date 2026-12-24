@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_tangram">Tangram</string>
-    <string name="howto_tangram">Riempi la figura con tutti e sette i pezzi, senza sovrapporli. Trascina un pezzo per spostarlo, toccalo per girarlo e usa Capovolgi per il parallelogramma. I pezzi si incastrano quando sono vicini. Il suggerimento mette a posto un pezzo.</string>
+    <string name="howto_tangram">Riempi la figura con tutti e sette i pezzi, senza sovrapporli. Trascina per spostare e tocca per girare.</string>
     <string name="tangram_shape">Figura: %1$s</string>
     <string name="tangram_how">Trascina i pezzi dentro la figura. Tocca un pezzo per girarlo.</string>
     <string name="tangram_done">Bravo! Hai composto: %1$s.</string>

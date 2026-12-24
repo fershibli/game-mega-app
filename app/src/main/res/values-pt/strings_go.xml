@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_go">Go</string>
-    <string name="howto_go">Coloquem pedras alternadamente nos cruzamentos. Cerque pontos vazios e capture pedras tirando todas as suas liberdades. Quando os dois passam, contam-se as pedras e os pontos cercados: vence quem tiver mais.</string>
+    <string name="howto_go">Coloquem pedras alternadamente nos cruzamentos. Cerquem espaços e capturem pedras: vence quem cercar mais.</string>
     <string name="go_variant_9">Tabuleiro 9×9</string>
     <string name="go_variant_9_desc">Pequeno e rápido. O melhor para começar.</string>
     <string name="go_variant_13">Tabuleiro 13×13</string>

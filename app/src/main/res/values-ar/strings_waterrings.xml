@@ -2,7 +2,7 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">حلقات في الماء</string>
-    <string name="howto_waterrings">اضغط على المضختين لدفع الماء وإنزال كل حلقة على عمود. تُظهر القاعدة تحت كل عمود قيمة الحلقة عليه: نقطة أو نقطتان أو ثلاث. تغوص الحلقات ببطء، ولا يضيع شيء ولا داعي للعجلة. قبل اللعب، اختر ما إذا كان تدوير الهاتف يحرّك الماء.</string>
+    <string name="howto_waterrings">اضغط على المضختين لدفع الماء وإنزال كل حلقة على عمود. لا عجلة، ولا شيء يضيع.</string>
     <string name="waterrings_status">الحلقات: %1$d/%2$d</string>
     <string name="waterrings_presses">الضغطات: %1$d</string>
     <string name="waterrings_points">النقاط: %1$d/%2$d</string>

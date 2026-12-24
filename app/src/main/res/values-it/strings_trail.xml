@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_trail">Sentiero della vita</string>
-    <string name="howto_trail">Tira il dado e percorri una vita, dall’infanzia agli anni tranquilli. Le storie e i cuori lungo la strada danno cuori; a un bivio, resta per i cuori o vai avanti per arrivare prima. Vince chi ha più cuori alla fine.</string>
+    <string name="howto_trail">Tira il dado e percorri una vita, dall’infanzia agli anni tranquilli. Vince chi raccoglie più cuori lungo la strada.</string>
     <string name="trail_stage_childhood">Infanzia</string>
     <string name="trail_stage_youth">Giovinezza</string>
     <string name="trail_stage_work">Lavoro</string>

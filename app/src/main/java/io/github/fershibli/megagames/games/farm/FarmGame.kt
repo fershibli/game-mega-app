@@ -185,7 +185,9 @@ fun FarmGame(host: GameHost) {
         val loaded = store.load(FARM_WORLD_KEY, FarmWorld.serializer())
         val saved = loaded?.let { FarmRules.migrate(it, clock.now()) }
         if (saved != null && saved != loaded) store.save(FARM_WORLD_KEY, FarmWorld.serializer(), saved)
-        mutableStateOf(FarmRules.adoptUnknown(FarmRules.rescue(FarmRules.fillOrders(saved ?: FarmRules.newFarm(), clock.now()), clock.now()), clock.now()))
+        // The animals had their meals from the feeder while the farm was closed.
+        val opened = FarmRules.adoptUnknown(FarmRules.rescue(FarmRules.fillOrders(saved ?: FarmRules.newFarm(), clock.now()), clock.now()), clock.now())
+        mutableStateOf(FarmRules.autoFeed(opened, clock.now()))
     }
     // Every change applies to the latest farm, so quick taps in a row all count.
     val change: ((FarmWorld) -> FarmWorld) -> Unit = { f ->
@@ -201,6 +203,8 @@ fun FarmGame(host: GameHost) {
             // Waits for a real frame first, so it rests while the app is in the background.
             withInfiniteAnimationFrameMillis { }
             now = clock.now()
+            // A meal that ran out is followed at once by one from the feeder, if it has something.
+            change { FarmRules.autoFeed(it, now) }
             delay(TICK_MS)
         }
     }
@@ -277,9 +281,10 @@ private fun FarmPanelSheet(panel: Panel, p: Palette, modifier: Modifier = Modifi
 /** A building of the scene that is a button: its tag, where it is touched, what it says and the window it opens. */
 private data class Spot(val tag: String, val bounds: Rect, val label: String, val panel: Panel)
 
-/** The pins of the mill and the lake (the others use their window's key). */
+/** The pins of the mill, the lake and the store (the others use their window's key). */
 private const val PIN_MILL = "mill"
 private const val PIN_LAKE = "lake"
+private const val PIN_SHOP = "shop"
 
 /** The gap between a pin and its building, or between two pins that had to stack. */
 private val PIN_GAP = 6.dp
@@ -479,6 +484,7 @@ private fun SceneTab(
     var fishing by remember { mutableStateOf(false) }
     var lakeMenu by remember { mutableStateOf(false) }
     var lakeUpgrades by remember { mutableStateOf(false) }
+    var feeding by remember { mutableStateOf(false) }
     // The sails turn only while the mill works, and stand still when movement is switched off.
     var sail by remember { mutableIntStateOf(0) }
     val motion = currentMotion
@@ -550,11 +556,17 @@ private fun SceneTab(
     val houseLabel = stringResource(R.string.farm_house_button)
     val barnLabel = stringResource(R.string.farm_barn_button)
     val truckLabel = stringResource(R.string.farm_truck_button)
+    val shopLabel = stringResource(R.string.farm_shop_button)
+    val shopName = stringResource(R.string.farm_shop_pin)
     val hungryText = stringResource(R.string.farm_hungry)
     val ateText = stringResource(R.string.farm_fed)
     val noFood = stringResource(R.string.farm_no_food)
     val fedCount = stringResource(R.string.farm_fed_count)
     val hoursText = stringResource(R.string.farm_hours)
+    val ateFromFeeder = stringResource(R.string.farm_fed_feeder)
+    val feederName = stringResource(R.string.farm_feeder)
+    val feederTap = stringResource(R.string.farm_feeder_tap)
+    val feederRoom = stringResource(R.string.farm_feeder_room)
     fun left(ms: Long): String {
         val minutes = (ms + 59_999L) / 60_000L
         return if (minutes <= 1) lessMinute else minutesLeft.format(minutes.toInt())
@@ -668,14 +680,19 @@ private fun SceneTab(
     fun tapPen(i: Int) {
         val t = time()
         val pen = w.pens.getOrNull(i) ?: return
-        if (FarmRules.waiting(pen, t) > 0) change { FarmRules.collect(it, i, t) }
-        val meal = if (FarmRules.isHungry(pen, t)) FarmRules.mealFor(w, pen) else null
+        // Collected, an animal that was waiting with all its products eats from the feeder first, if it has something.
+        val collected = FarmRules.autoFeed(FarmRules.collect(w, i, t), t)
+        if (collected != w) change { FarmRules.autoFeed(FarmRules.collect(it, i, t), t) }
+        val fromFeeder = if (FarmRules.isHungry(pen, t) && !FarmRules.isHungry(collected.pens[i], t)) Item.entries.firstOrNull { collected.inFeeder(it) < w.inFeeder(it) } else null
+        val meal = if (FarmRules.isHungry(collected.pens[i], t)) FarmRules.mealFor(collected, pen) else null
         if (meal != null) change { FarmRules.feed(it, i, t) }
         // The pat counts once in a while; the hearts show every time, as many as the animal's affection.
         change { FarmRules.pat(it, i, t) }
         val hearts = FarmRules.affection(w, FarmRules.pat(w, i, t).pens[i], t)
         touched = Touched(false, i, hearts)
         val said = when {
+            fromFeeder != null -> "${animalNames.getValue(pen.kind)}, " +
+                ateFromFeeder.format(itemNames.getValue(fromFeeder), hoursText.format(FarmRules.mealMinutes(pen.kind, fromFeeder) / 60))
             meal != null -> "${animalNames.getValue(pen.kind)}, " +
                 ateText.format(itemNames.getValue(meal), hoursText.format(FarmRules.mealMinutes(pen.kind, meal) / 60))
             FarmRules.isHungry(pen, t) -> "${penText(i, t, hearts, withHearts = false)}. $noFood"
@@ -697,6 +714,8 @@ private fun SceneTab(
     val onPen by rememberUpdatedState<(Int) -> Unit> { tapPen(it) }
     val onMill by rememberUpdatedState<() -> Unit> { tapMill() }
     val onLake by rememberUpdatedState<() -> Unit> { tapLake() }
+    val onShop by rememberUpdatedState<() -> Unit> { shopping = true }
+    val onFeeder by rememberUpdatedState<() -> Unit> { time(); feeding = true }
     val onOpen by rememberUpdatedState(open)
     // Orders that can go now, sacks waiting at the mill and fish in the net: the pins show them as a number.
     val deliverable = w.orders.count { FarmRules.canDeliver(w, it, now) } + w.specials.count { FarmRules.canDeliver(w, it, now) }
@@ -712,6 +731,7 @@ private fun SceneTab(
             Panel.ACHIEVEMENTS.key to { open(Panel.ACHIEVEMENTS) },
             PIN_MILL to { tapMill() },
             PIN_LAKE to { tapLake() },
+            PIN_SHOP to { shopping = true },
         ),
     )
     // Back first brings a scrolled or zoomed scene home, and only then opens the settings (below this game).
@@ -748,19 +768,27 @@ private fun SceneTab(
                     // The wood-fired oven next to the mill (backlog item 32) opens the mill's card, where it bakes.
                     val hasOven = FarmRules.hasOven(w)
                     val oven = FarmTarget.of(grid, FarmMap.OVEN, FarmMap.ovenBounds(grid), minTargetPx)
+                    // The farm supply store at the back right opens the shopping list (beds, animals, buildings).
+                    val shop = FarmTarget.of(grid, FarmMap.SHOP, FarmMap.shopBounds(grid), minTargetPx)
+                    // The automatic feeder in the paddock opens its window. It stands next to an animal: a tap
+                    // near both goes to whichever middle is nearer.
+                    val hasFeeder = FarmRules.hasFeeder(w)
+                    val feeder = FarmMap.feederBounds(grid)
+                    val feederTarget = FarmMap.touchTarget(feeder, minTargetPx)
                     val description = stringResource(R.string.farm_scene, w.plots.size, w.pens.size)
                     Canvas(
                         Modifier
                             .fillMaxSize()
                             .testTag("farm-scene")
                             .semantics { contentDescription = description }
-                            .pointerInput(w.plots.size, w.pens.size, w.mill != null, w.lake != null, hasOven, grid.origin, grid.tileW, house, barn, truck, mill, lake, oven, mailbox) {
+                            .pointerInput(w.plots.size, w.pens.size, w.mill != null, w.lake != null, hasOven, hasFeeder, grid.origin, grid.tileW, house, barn, truck, mill, lake, oven, mailbox, shop) {
                                 detectTapGestures { pos ->
                                     // The pins stand above everything else, with a big enough target each.
                                     pinBoxes.entries.firstOrNull { pos in FarmMap.touchTarget(it.value, minTargetPx) }
                                         ?.let { pin -> pinTaps[pin.key]?.let { return@detectTapGestures it() } }
                                     if (w.mill != null && pos in mill) return@detectTapGestures onMill()
                                     if (w.lake != null && pos in lake) return@detectTapGestures onLake()
+                                    if (pos in shop) return@detectTapGestures onShop()
                                     // The buildings stand close together, so their grown targets can touch: the one
                                     // whose middle is nearest to the tap wins. The oven opens the mill's card.
                                     listOfNotNull<Pair<FarmTarget, () -> Unit>>(
@@ -773,6 +801,13 @@ private fun SceneTab(
                                         .filter { pos in it.first }
                                         .minByOrNull { (it.first.center - pos).getDistanceSquared() }
                                         ?.let { return@detectTapGestures it.second() }
+                                    if (hasFeeder && pos in feederTarget) {
+                                        val toFeeder = (feeder.center - pos).getDistanceSquared()
+                                        val toAnimal = w.pens.indices.filter { it < FarmMap.pens.size }
+                                            .minOfOrNull { i -> (FarmMap.penBounds(grid, i, FarmSprites.animals.getValue(w.pens[i].kind)[0]).center - pos).getDistanceSquared() }
+                                            ?: Float.MAX_VALUE
+                                        if (toFeeder <= toAnimal) return@detectTapGestures onFeeder()
+                                    }
                                     val hit = FarmMap.hit(grid, pos, w.plots.size, w.pens.size) ?: return@detectTapGestures
                                     if (hit.first) onPlot(hit.second) else onPen(hit.second)
                                 }
@@ -835,6 +870,20 @@ private fun SceneTab(
                                 },
                         )
                     }
+                    run {
+                        val bounds = shop.box
+                        Box(
+                            Modifier
+                                .offset { IntOffset(bounds.left.roundToInt(), bounds.top.roundToInt()) }
+                                .size(with(density) { bounds.width.toDp() }, with(density) { bounds.height.toDp() })
+                                .testTag("farm-shop")
+                                .semantics {
+                                    contentDescription = shopLabel
+                                    role = Role.Button
+                                    onClick { shopping = true; true }
+                                },
+                        )
+                    }
                     if (hasOven) {
                         val bounds = oven.box
                         val label = ovenText(now)
@@ -847,6 +896,20 @@ private fun SceneTab(
                                     contentDescription = label
                                     role = Role.Button
                                     onClick { tapMill(); true }
+                                },
+                        )
+                    }
+                    if (hasFeeder) {
+                        val label = "$feederName, ${feederRoom.format(FarmRules.feederTotal(w), FarmRules.feederPortions(w))}, $feederTap"
+                        Box(
+                            Modifier
+                                .offset { IntOffset(feeder.left.roundToInt(), feeder.top.roundToInt()) }
+                                .size(with(density) { feeder.width.toDp() }, with(density) { feeder.height.toDp() })
+                                .testTag("farm-feeder")
+                                .semantics {
+                                    contentDescription = label
+                                    role = Role.Button
+                                    onClick { feeding = true; true }
                                 },
                         )
                     }
@@ -890,10 +953,11 @@ private fun SceneTab(
                             FarmPin(Panel.BARN.key, stringResource(Panel.BARN.label), barn.box, 0),
                             if (w.mill != null) FarmPin(PIN_MILL, millName, mill.box, sacksReady) else null,
                             if (w.lake != null) FarmPin(PIN_LAKE, lakeName, lake.box, fishReady) else null,
+                            FarmPin(PIN_SHOP, shopName, shop.box, 0),
                         ),
                         // The oven and the mailbox have no pin (they open the mill's card and the orders), but no
-                        // label may cover them either.
-                        listOfNotNull(if (hasOven) oven.box else null, mailbox.box),
+                        // label may cover them either, nor the feeder in the paddock.
+                        listOfNotNull(if (hasOven) oven.box else null, mailbox.box, if (hasFeeder) feeder else null),
                         p, minTargetPx, pinBoxes,
                     )
                 }
@@ -926,9 +990,8 @@ private fun SceneTab(
                 ) { st, fg ->
                     PricedText(stringResource(R.string.farm_water_all_shown, price(waterCost)), stringResource(R.string.farm_water_all_cost, waterCost), st, fg, maxLines = 2, shrink = true, textAlign = TextAlign.Center)
                 }
-                // Buying a bed or an animal and building are occasional: they wait behind one button, so the
-                // whole bar is a single row (two rows and four tabs above took much of the screen).
-                BigButton(stringResource(R.string.farm_shop), { shopping = true }, Modifier.testTag("farm-shop"), style = ButtonStyle.SECONDARY, compact = true)
+                // Buying a bed or an animal and building are occasional: they wait in the farm supply store
+                // at the back right of the scene (its node above is the button for screen readers and tests).
             }
         }
     }
@@ -955,6 +1018,13 @@ private fun SceneTab(
                 if (FarmRules.toBuild(w).isNotEmpty() || openUpgrades(w).isNotEmpty()) {
                     val label = if (FarmRules.toBuild(w).isNotEmpty()) R.string.farm_build else R.string.farm_upgrades
                     BigButton(stringResource(label), { shopping = false; building = true }, Modifier.fillMaxWidth().testTag("farm-build"), style = ButtonStyle.SECONDARY)
+                }
+                // The automatic feeder, once built: the same window as a tap on its trough.
+                if (FarmRules.hasFeeder(w)) {
+                    MenuButton(
+                        feederName, feederRoom.format(FarmRules.feederTotal(w), FarmRules.feederPortions(w)),
+                        { shopping = false; feeding = true }, Modifier.testTag("farm-shop-feeder"),
+                    )
                 }
                 BigButton(stringResource(R.string.close), { shopping = false }, Modifier.fillMaxWidth().testTag("farm-shop-close"), style = ButtonStyle.SECONDARY)
             }
@@ -1025,6 +1095,9 @@ private fun SceneTab(
             onNet = { collectNet(); lakeMenu = false },
             onUpgrades = { lakeMenu = false; lakeUpgrades = true },
         ) { lakeMenu = false }
+    }
+    if (feeding && FarmRules.hasFeeder(w)) {
+        FeederDialog(w, p, onPut = { item, n -> change { FarmRules.putInFeeder(it, item, n, time()) } }, onTake = { item -> change { FarmRules.takeFromFeeder(it, item, 1, time()) } }) { feeding = false }
     }
     if (lakeUpgrades && w.lake != null) {
         LakeUpgradesDialog(w, p, onUpgrade = { buyUpgrade(it) }) { lakeUpgrades = false }
@@ -1222,6 +1295,7 @@ private fun DrawScope.drawUpgrade(track: UpgradeTrack, p: Palette) {
         UpgradeTrack.PENS -> drawFitted(FarmSprites.animals.getValue(Animal.SHEEP)[0].adaptedTo(p))
         UpgradeTrack.MILL -> drawFitted(FarmSprites.mill[0])
         UpgradeTrack.OVEN -> drawFitted(FarmBuildingArt.oven)
+        UpgradeTrack.FEEDER -> drawFitted(FarmSprites.troughFull.adaptedTo(p))
         UpgradeTrack.LAKE -> drawFitted(FarmSprites.rod.adaptedTo(p))
         UpgradeTrack.NET -> drawLakeWithNet()
     }
@@ -1538,6 +1612,73 @@ private fun MenuButton(title: String, detail: String?, onClick: () -> Unit, modi
             if (detail != null) Text(detail, style = MaterialTheme.typography.bodyLarge, color = fg, textAlign = TextAlign.Center)
         }
     }
+}
+
+/**
+ * The automatic feeder: how full it is, then one card for each food of the animals the farm has
+ * (their crop and their feed), with how much is in the feeder and in the barn and big buttons to
+ * take one out, put one in, or put in all that fits. The hungry animals eat from it by themselves.
+ */
+@Composable
+private fun FeederDialog(w: FarmWorld, p: Palette, onPut: (Item, Int) -> Unit, onTake: (Item) -> Unit, onClose: () -> Unit) {
+    val foods = FarmRules.feederFoods(w)
+    val animalNames = Animal.entries.associateWith { stringResource(it.label) }
+    AppAlertDialog(
+        onDismissRequest = onClose,
+        containerColor = p.surface,
+        title = { DialogTitle(stringResource(R.string.farm_feeder_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()).testTag("farm-feeder-list"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(stringResource(R.string.farm_feeder_help), style = MaterialTheme.typography.bodyLarge, color = p.text)
+                Text(
+                    stringResource(R.string.farm_feeder_room, FarmRules.feederTotal(w), FarmRules.feederPortions(w)),
+                    Modifier.testTag("farm-feeder-room"), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = p.text,
+                )
+                if (FarmRules.feederRoom(w) == 0) Text(stringResource(R.string.farm_feeder_full), style = MaterialTheme.typography.bodyLarge, color = p.text)
+                if (foods.isEmpty()) Text(stringResource(R.string.farm_feeder_no_animals), style = MaterialTheme.typography.titleMedium, color = p.text)
+                foods.forEach { item ->
+                    val name = stringResource(item.label)
+                    val eaters = Animal.entries.filter { (it.food == item || it.feed == item) && w.pens.any { pen -> pen.kind == it } }
+                    Card(Modifier.testTag("farm-feeder-${item.key}")) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            ItemIcon(item, p)
+                            Spacer(Modifier.width(10.dp))
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(name, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = p.text)
+                                if (eaters.isNotEmpty()) Text(stringResource(R.string.farm_feeder_for, eaters.joinToString(", ") { animalNames.getValue(it) }), style = MaterialTheme.typography.bodyLarge, color = p.text)
+                                Text(
+                                    stringResource(R.string.farm_feeder_row, w.inFeeder(item), w.count(item)),
+                                    Modifier.testTag("farm-feeder-count-${item.key}"), style = MaterialTheme.typography.bodyLarge, color = p.text,
+                                )
+                            }
+                        }
+                        val takeSpoken = stringResource(R.string.farm_feeder_take_spoken, name)
+                        val putSpoken = stringResource(R.string.farm_feeder_put_spoken, name)
+                        val allSpoken = stringResource(R.string.farm_feeder_put_all_spoken, name)
+                        val canPut = FarmRules.canPutInFeeder(w, item)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            BigButton(
+                                stringResource(R.string.farm_feeder_take), { onTake(item) },
+                                Modifier.weight(1f).testTag("farm-feeder-take-${item.key}").semantics { contentDescription = takeSpoken },
+                                style = ButtonStyle.SECONDARY, enabled = w.inFeeder(item) > 0, compact = true,
+                            )
+                            BigButton(
+                                stringResource(R.string.farm_feeder_put), { onPut(item, 1) },
+                                Modifier.weight(1f).testTag("farm-feeder-put-${item.key}").semantics { contentDescription = putSpoken },
+                                style = ButtonStyle.SECONDARY, enabled = canPut, compact = true,
+                            )
+                            BigButton(
+                                stringResource(R.string.farm_feeder_put_all), { onPut(item, Int.MAX_VALUE) },
+                                Modifier.weight(1f).testTag("farm-feeder-all-${item.key}").semantics { contentDescription = allSpoken },
+                                style = ButtonStyle.SECONDARY, enabled = canPut, compact = true,
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { BigButton(stringResource(R.string.close), onClose, Modifier.fillMaxWidth().testTag("farm-feeder-close"), style = ButtonStyle.SECONDARY) },
+    )
 }
 
 /** The lake's and the net's upgrades, from the lake's menu (they are also in the Build list). */

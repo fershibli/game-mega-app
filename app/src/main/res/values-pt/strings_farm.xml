@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_farm">Fazenda</string>
-    <string name="howto_farm">Plante, regue e colha; recolha ovos, leite e lã; venda no celeiro e atenda os pedidos dos vizinhos. As plantas crescem no tempo de verdade e nunca murcham.</string>
+    <string name="howto_farm">Plante, colha e cuide dos animais. Venda no celeiro e atenda os pedidos dos vizinhos, sem pressa.</string>
     <string name="farm_coins">Moedas: %1$d</string>
     <string name="farm_stars">Estrelas: %1$d</string>
     <string name="farm_tab_orders">Pedidos</string>
@@ -205,7 +205,8 @@
     <string name="farm_mix_found_oven">Descoberta! Receita nova: %1$s. Ela precisa do forno a lenha para assar: nada foi gasto.</string>
     <string name="farm_mix_needs_oven">%1$s precisa do forno a lenha. Nada foi gasto.</string>
     <string name="farm_mix_baking">No forno: %1$s</string>
-    <string name="farm_shop">Comprar</string>
+    <string name="farm_shop_pin">Loja</string>
+    <string name="farm_shop_button">Loja de agropecuária, toque para comprar canteiros, animais e construções</string>
     <string name="farm_shop_title">Comprar e construir</string>
     <string name="farm_back_to_farm">Voltar à fazenda</string>
     <string name="farm_orders_ready">Prontos para entregar: %1$d</string>
@@ -213,4 +214,23 @@
     <string name="farm_order_done_stamp">Entregue</string>
     <string name="farm_order_sold_stamp">Vendido</string>
     <string name="farm_new_order">Chegou um pedido novo.</string>
+    <string name="farm_up_track_feeder">Comedouro automático</string>
+    <string name="farm_up_feeder">Os animais comem sozinhos</string>
+    <string name="farm_up_feeder_value">Lugar no comedouro: %1$d</string>
+    <string name="farm_feeder">Comedouro</string>
+    <string name="farm_feeder_title">Comedouro automático</string>
+    <string name="farm_feeder_help">Os animais com fome comem sozinhos daqui: primeiro a ração, que dura mais, depois a comida deles. Um animal com todos os produtos esperando come assim que eles forem recolhidos.</string>
+    <string name="farm_feeder_room">No comedouro: %1$d de %2$d</string>
+    <string name="farm_feeder_row">No comedouro: %1$d · No celeiro: %2$d</string>
+    <string name="farm_feeder_for">Para: %1$s</string>
+    <string name="farm_feeder_take">Tirar 1</string>
+    <string name="farm_feeder_put">Pôr 1</string>
+    <string name="farm_feeder_put_all">Pôr tudo</string>
+    <string name="farm_feeder_take_spoken">Tirar uma porção de %1$s do comedouro</string>
+    <string name="farm_feeder_put_spoken">Pôr uma porção de %1$s no comedouro</string>
+    <string name="farm_feeder_put_all_spoken">Pôr no comedouro tudo o que couber de %1$s</string>
+    <string name="farm_feeder_no_animals">Ainda não há animais no cercado. A comida deles aparece aqui quando você comprar um.</string>
+    <string name="farm_feeder_full">O comedouro está cheio.</string>
+    <string name="farm_feeder_tap">toque para encher</string>
+    <string name="farm_fed_feeder">comeu do comedouro: %1$s · próxima refeição em: %2$s</string>
 </resources>

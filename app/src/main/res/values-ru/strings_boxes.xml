@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_boxes">Толкай ящики</string>
-    <string name="howto_boxes">Водите круглого друга по комнате и толкайте каждый ящик на круглое место. Ящики можно только толкать, по одному. Проведите пальцем, нажмите стрелки или место, куда идти. Отменять можно сколько угодно.</string>
+    <string name="howto_boxes">Толкайте каждый ящик на круглое место. Ящики можно только толкать, по одному.</string>
     <string name="boxes_counts">Шаги: %1$d · Толчки: %2$d</string>
     <string name="boxes_goal">Поставьте каждый ящик на круглое место.</string>
     <string name="boxes_left">Осталось ящиков: %1$d</string>

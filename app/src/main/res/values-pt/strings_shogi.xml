@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_shogi">Shogi</string>
-    <string name="howto_shogi">Xadrez japonês. Toque numa das suas peças (elas apontam para cima) e depois num ponto verde. As peças que você captura passam para o seu lado: toque numa delas abaixo do tabuleiro para colocá-la numa casa vazia. Dê xeque-mate no rei do computador para vencer.</string>
+    <string name="howto_shogi">Xadrez japonês. As peças que você captura passam para o seu lado e podem voltar ao tabuleiro. Dê xeque-mate no rei.</string>
     <string name="shogi_variant_standard">Shogi (9 × 9)</string>
     <string name="shogi_variant_standard_desc">O jogo completo, no tabuleiro de 9 por 9.</string>
     <string name="shogi_variant_mini">Minishogi (5 × 5)</string>

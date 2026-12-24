@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_crossing">道わたり</string>
-    <string name="howto_crossing">小さな動物を、下の野原から上の庭までわたらせてあげましょう。矢印を1回押す（または指でなぞる、道をタッチする）と1マス跳びます。道路では車のすき間を待ち、川では丸太に跳び乗りましょう。丸太はあなたを運んでくれます。車や水にびっくりすると、ハートが1つ減り、最後の草地に戻ります。スタートに戻ることはありません。庭に着くたびに1回わたったことになり、ハートが1つ戻ります。ハートがなくなるとゲーム終了です。かんたんはゆっくりでハート5つ、ふつうは4つ、むずかしいは3つで車が多めです。アプリを離れると自動で一時停止します。</string>
+    <string name="howto_crossing">小さな動物を野原から庭まで、1回のタップで1マスずつ運びましょう。車のすき間を待ち、川では丸太に跳び乗ります。</string>
     <string name="crossing_score">わたった回数: %1$d · 最高: %2$d</string>
     <string name="crossing_hearts">ハート: %1$d / %2$d</string>
     <string name="crossing_bump">わっ、びっくり！草地に戻ります。</string>

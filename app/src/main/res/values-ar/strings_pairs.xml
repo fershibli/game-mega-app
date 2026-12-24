@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_pairs">قطرات ملونة</string>
-    <string name="howto_pairs">يسقط زوج من القطرات ببطء. حرّكه بالأسهم (أو بالسحب)، أو أدِره، أو أسقطه مباشرة. عندما تتلامس 3 قطرات أو أكثر من اللون نفسه تنفجر وتسقط القطرات التي فوقها: الانفجارات المتتالية سلسلة تمنح نقاطًا أكثر. تنتهي اللعبة عندما يمتلئ أعلى العمود الأوسط.</string>
+    <string name="howto_pairs">أدِر أزواج القطرات وأسقطها. اجمع 3 قطرات أو أكثر من اللون نفسه لتنفجر قبل أن يمتلئ العمود الأوسط.</string>
     <string name="pairs_score">النقاط: %1$d · الأفضل: %2$d</string>
     <string name="pairs_chain">سلسلة ×%1$d!</string>
     <string name="pairs_next">التالي</string>

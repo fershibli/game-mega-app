@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_platforms">Plataformas</string>
+    <string name="howto_platforms">Leve o gatinho até a casinha no fim de cada fase. Segure uma seta para andar e aperte Pular nos laguinhos e caracóis.</string>
+    <string name="platforms_score">Fases: %1$d · Recorde: %2$d</string>
+    <string name="platforms_hearts">Corações: %1$d de %2$d</string>
+    <string name="platforms_bump">Ops, um caracol! De volta à bandeira.</string>
+    <string name="platforms_splash">Tchibum! De volta à bandeira.</string>
+    <string name="platforms_flag">Uma bandeira! Seu lugar fica guardado aqui.</string>
+    <string name="platforms_home">A casinha! Vamos para a próxima fase.</string>
+    <string name="platforms_over">Acabaram os corações. Muito bem!</string>
+    <string name="platforms_final">Fases: %1$d\nRecorde: %2$d</string>
+    <string name="platforms_new_best">Seu recorde de fases!</string>
+    <string name="platforms_board">Fase vista de lado, com chão, laguinhos e tábuas. Fase número: %1$d</string>
+    <string name="platforms_left">Andar para a esquerda</string>
+    <string name="platforms_right">Andar para a direita</string>
+    <string name="platforms_up">Pular</string>
+    <string name="platforms_jump">Pular</string>
+    <string name="platforms_pause">Pausar</string>
+    <string name="platforms_continue">Continuar</string>
+    <string name="platforms_start">Começar</string>
+    <string name="platforms_paused">Pausado. Sem pressa.</string>
+    <string name="platforms_ready">Comece quando quiser</string>
+    <string name="tutorial_platforms_goal">Leve o gatinho da esquerda para a direita, até a casinha no fim da fase.</string>
+    <string name="tutorial_platforms_cat">Este é o seu gatinho. Ele anda enquanto você segura uma seta e para quando você solta.</string>
+    <string name="tutorial_platforms_walk">Segurar a seta da direita faz ele andar para a frente. Aqui ele anda sozinho até o laguinho.</string>
+    <string name="tutorial_platforms_pond">Laguinhos se atravessam com um pulo. A água só dá um tchibum e um susto.</string>
+    <string name="tutorial_platforms_jump">Sua vez: aperte Pular para pular o laguinho.</string>
+    <string name="tutorial_platforms_flag">As bandeiras guardam seu lugar: depois de um susto, o gatinho volta para a última bandeira, nunca para o começo.</string>
+    <string name="tutorial_platforms_your_walk">Agora ande até a bandeira com a seta da direita.</string>
+    <string name="tutorial_platforms_snail">Os caracóis andam devagar. Pule por cima deles: encostar num caracol dá um susto.</string>
+    <string name="tutorial_platforms_hearts">Cada susto custa um coração. Cada casinha devolve um e abre uma fase nova. As fases nunca acabam.</string>
+    <string name="tutorial_platforms_pause">Pausar para tudo, e o jogo pausa sozinho quando você sai. Sem pressa.</string>
+    <string name="tutorial_platforms_end">Bom passeio!</string>
+</resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_pyramid">Пирамида</string>
-    <string name="howto_pyramid">Убирайте две открытые карты, которые вместе дают 13: даму и туза, валета и двойку, десятку и тройку… Король уходит один. Нажмите на колоду, чтобы открыть новую карту. Разберите всю пирамиду, чтобы выиграть.</string>
+    <string name="howto_pyramid">Убирайте пары карт, которые вместе дают 13; король уходит один. Разберите всю пирамиду, чтобы победить.</string>
     <string name="pyramid_values">A = 1 · J = 11 · Q = 12 · K = 13</string>
     <string name="pyramid_left">Карт в пирамиде: %1$d</string>
     <string name="pyramid_passes">Осталось проходов колоды: %1$d</string>

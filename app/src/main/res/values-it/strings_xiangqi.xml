@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_xiangqi">Scacchi cinesi</string>
-    <string name="howto_xiangqi">Scacchi cinesi (xiangqi). Tocca uno dei tuoi pezzi rossi, poi un punto verde per muoverlo. I segni su ogni pezzo mostrano come si muove. Chiudi il generale nero in modo che non possa più scappare.</string>
+    <string name="howto_xiangqi">Scacchi cinesi. I segni su ogni pezzo mostrano come si muove. Chiudi il generale nero per vincere.</string>
     <string name="xiangqi_pick_piece">Tocca a te: tocca uno dei tuoi pezzi rossi</string>
     <string name="xiangqi_pick_target">Tocca un punto verde per andare lì</string>
     <string name="xiangqi_check">Scacco! Il tuo generale è attaccato: proteggilo</string>

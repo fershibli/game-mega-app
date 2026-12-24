@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_checkers">西洋跳棋</string>
-    <string name="howto_checkers">在深色格子上斜向移动棋子，跳过电脑的棋子即可吃掉它。走到对面底线就升为王棋。吃光对方的棋子或让对方无路可走就赢了。</string>
+    <string name="howto_checkers">斜着走，跳过对方的棋子就能吃掉它。走到对面底线就升为王棋。</string>
     <string name="checkers_variant_brazilian">巴西跳棋</string>
     <string name="checkers_variant_brazilian_desc">8×8。普通棋子也能向后吃，王棋可走多格，必须吃最多的子。</string>
     <string name="checkers_variant_international">国际跳棋</string>

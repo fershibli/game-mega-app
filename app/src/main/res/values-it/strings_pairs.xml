@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_pairs">Gocce di colore</string>
-    <string name="howto_pairs">Una coppia di gocce scende lentamente. Spostala con le frecce (o scorrendo), girala o lasciala cadere. Quando 3 o più gocce dello stesso colore si toccano, scoppiano e quelle sopra cadono: scoppi uno dopo l’altro formano una catena che vale di più. La partita finisce quando la cima della colonna centrale è piena.</string>
+    <string name="howto_pairs">Gira e lascia cadere coppie di gocce. Unisci 3 o più dello stesso colore per farle scoppiare prima che la colonna centrale si riempia.</string>
     <string name="pairs_score">Punti: %1$d · Record: %2$d</string>
     <string name="pairs_chain">Catena ×%1$d!</string>
     <string name="pairs_next">Prossimo</string>

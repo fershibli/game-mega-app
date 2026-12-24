@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_ludo">Лудо</string>
-    <string name="howto_ludo">Бросайте кубик и проведите четыре фишки по кругу доски до центра. Чтобы вывести фишку, нужна шестёрка. Встаньте на фишку соперника, чтобы отправить её домой. Побеждает тот, кто первым приведёт все четыре фишки в центр.</string>
+    <string name="howto_ludo">Бросайте кубик и доведите четыре фишки до центра. Выбросьте шестёрку, чтобы выйти, и отправляйте фишки соперника домой.</string>
     <string name="ludo_variant_classic">Классика</string>
     <string name="ludo_variant_classic_desc">Клетки со звездой безопасны, шестёрка даёт ещё бросок, три шестёрки подряд — ход пропадает.</string>
     <string name="ludo_variant_simple">Простые</string>

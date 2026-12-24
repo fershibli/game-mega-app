@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_battleship">Battleship</string>
-    <string name="howto_battleship">Each side hides a fleet on its sea. Take turns firing at a square of the other sea: a splash is water, a red cross is a hit. Sink the whole fleet first to win. Your ships are arranged for you: drag a ship to move it, tap it to turn it, or tap Arrange again.</string>
+    <string name="howto_battleship">Each side hides a fleet on its sea. Fire at the other sea and sink the whole fleet first to win.</string>
     <string name="battleship_sea_afloat">%1$s · ships afloat: %2$d</string>
     <string name="battleship_you">You</string>
     <string name="battleship_computer">The computer</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_battleship">Battaglia navale</string>
-    <string name="howto_battleship">Ogni parte nasconde una flotta nel suo mare. Al tuo turno spara su una casella dell’altro mare: lo spruzzo bianco è acqua, la croce rossa è colpito. Affonda per primo tutta la flotta per vincere. Le tue navi sono già sistemate: trascina una nave per spostarla, toccala per girarla oppure tocca Risistema.</string>
+    <string name="howto_battleship">Ogni parte nasconde una flotta nel suo mare. Spara nel mare dell’altro e affonda per primo tutta la flotta per vincere.</string>
     <string name="battleship_sea_afloat">%1$s · navi a galla: %2$d</string>
     <string name="battleship_you">Tu</string>
     <string name="battleship_computer">Il computer</string>

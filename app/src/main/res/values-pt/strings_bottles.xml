@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_bottles">Garrafas coloridas</string>
-    <string name="howto_bottles">Separe as cores para que cada garrafa fique com uma só. Toque em uma garrafa para pegá-la e depois onde despejar: o líquido de cima vai sobre a mesma cor ou para uma garrafa vazia, o quanto couber. Desfazer devolve; Dica mostra um bom despejo. Escolha garrafas pequenas, médias ou tubos altos, em que uma esponja leva o líquido. No Fácil quase todo despejo óbvio dá certo; no Difícil, planeje antes de despejar. O Desfazer não tem limite no Fácil; no Médio são 3 e no Difícil, 2. O mínimo no topo estima os menos movimentos; faça em menos para bater um recorde.</string>
+    <string name="howto_bottles">Separe as cores até cada garrafa ter uma só. Toque numa garrafa e depois onde despejar: sobre a mesma cor ou numa vazia.</string>
     <string name="bottles_moves">Movimentos: %1$d</string>
     <string name="bottles_par">Mínimo: %1$d</string>
     <string name="bottles_record">Recorde: %1$d</string>

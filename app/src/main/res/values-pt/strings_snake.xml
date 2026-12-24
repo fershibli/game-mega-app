@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_snake">Cobrinha</string>
-    <string name="howto_snake">Guie a cobrinha lenta com as quatro setas (ou deslizando o dedo) para comer as frutas; cada fruta a deixa um pouco maior. No Fácil ela atravessa as bordas e só perde o rabo se tocar em si mesma; no Médio, tocar em si mesma encerra o jogo; no Difícil as bordas também são paredes.</string>
+    <string name="howto_snake">Guie a cobrinha com as setas ou o dedo para comer as frutas. Cada fruta a deixa maior: não esbarre em si mesma.</string>
     <string name="snake_length">Tamanho: %1$d · Recorde: %2$d</string>
     <string name="snake_bump">Opa! A cobrinha parou aqui</string>
     <string name="snake_final">Tamanho: %1$d\nRecorde: %2$d</string>

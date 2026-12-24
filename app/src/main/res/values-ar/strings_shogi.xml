@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_shogi">الشوغي</string>
-    <string name="howto_shogi">الشطرنج الياباني. المس إحدى قطعك (تشير إلى الأعلى) ثم نقطة خضراء. القطع التي تأسرها تنضم إليك: المس إحداها تحت الرقعة لتضعها في مربع فارغ. اجعل ملك الكمبيوتر في وضع كش مات لتفوز.</string>
+    <string name="howto_shogi">الشطرنج الياباني. القطع التي تأسرها تنضم إليك ويمكن أن تعود إلى الرقعة. اجعل الملك في وضع كش مات لتفوز.</string>
     <string name="shogi_variant_standard">الشوغي (9 × 9)</string>
     <string name="shogi_variant_standard_desc">اللعبة الكاملة على رقعة 9 في 9.</string>
     <string name="shogi_variant_mini">الشوغي المصغّر (5 × 5)</string>

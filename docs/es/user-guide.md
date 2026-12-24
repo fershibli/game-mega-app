@@ -125,12 +125,12 @@ Pensada para personas mayores:
 
 ## Todos los juegos
 
-Son 57 juegos, en los mismos grupos que en la pantalla de inicio. Cada nombre abre la página Aprende a jugar del juego, la misma que muestra la aplicación.
+Son 61 juegos, en los mismos grupos que en la pantalla de inicio. Cada nombre abre la página Aprende a jugar del juego, la misma que muestra la aplicación.
 
 - **Cartas (11):** [Solitario](games/solitaire.md) · [Buraco (canasta)](games/buraco.md) · [Cacheta (rummy)](games/cacheta.md) · [Truco brasileño](games/truco.md) · [Solitario Spider](games/spider.md) · [Carta blanca](games/freecell.md) · [Pirámide](games/pyramid.md) · [Sueca (triunfo)](games/sueca.md) · [Brisca](games/bisca.md) · [Corazones](games/hearts.md) · [Escoba](games/escova.md)
 - **Juegos de mesa (14):** [Backgammon](games/backgammon.md) · [Reversi](games/reversi.md) · [Damas](games/checkers.md) · [Ajedrez](games/chess.md) · [Ajedrez chino](games/xiangqi.md) · [Ajedrez coreano](games/janggi.md) · [Shogi](games/shogi.md) · [Go](games/go.md) · [Cinco en raya](games/gomoku.md) · [Cuatro en línea](games/fourinrow.md) · [Parchís](games/ludo.md) · [Juego del molino](games/morris.md) · [Mancala](games/mancala.md) · [Batalla naval](games/battleship.md)
 - **Rompecabezas (27):** [Sudoku](games/sudoku.md) · [Mahjong](games/mahjong.md) · [Crucigrama](games/crossword.md) · [Tuberías](games/pipes.md) · [Une los colores](games/connect.md) · [Puntos](games/dots.md) · [Cubo mágico](games/cube.md) · [Puzle de bloques](games/blocks.md) · [Gotas de color](games/pairs.md) · [Senku](games/pegs.md) · [Parejas](games/memory.md) · [Sigue los colores](games/sequence.md) · [Nonograma](games/nonogram.md) · [Kakuro](games/kakuro.md) · [Sudoku de sumas](games/killer.md) · [Sopa de letras](games/wordsearch.md) · [Anagramas](games/anagram.md) · [Palabra del día](games/dayword.md) · [Adivina la palabra](games/guessword.md) · [Criptograma](games/cryptogram.md) · [Laberinto](games/maze.md) · [Apaga las luces](games/lights.md) · [Empuja cajas](games/boxes.md) · [Une números](games/merge.md) · [Tangram](games/tangram.md) · [Aparcamiento](games/parking.md) · [Botellas de colores](games/bottles.md)
-- **Juegos de destreza (4):** [Serpiente](games/snake.md) · [Pinball](games/pinball.md) · [Cruzar caminos](games/crossing.md) · [Aros en el agua](games/waterrings.md)
+- **Juegos de destreza (5):** [Serpiente](games/snake.md) · [Pinball](games/pinball.md) · [Cruzar caminos](games/crossing.md) · [Aros en el agua](games/waterrings.md) · [Plataformas](games/platforms.md)
 - **Pasatiempos (5):** [Mascotita](games/pet.md) · [Granja](games/farm.md) · [Camino de la vida](games/trail.md) · [Travesía](games/journey.md) · [Acuario](games/aquarium.md)
 
 ## Los juegos

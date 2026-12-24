@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_farm">農場</string>
-    <string name="howto_farm">種をまき、水をやり、収穫しましょう。たまご・牛乳・羊毛を集め、納屋で売ったり、近所の人の注文に応えたりします。作物は本当の時間で育ち、枯れることはありません。</string>
+    <string name="howto_farm">種をまいて収穫し、動物の世話をしましょう。納屋で売ったり、近所の人の注文に応えたりします。急がなくて大丈夫。</string>
     <string name="farm_coins">コイン：%1$d</string>
     <string name="farm_stars">星：%1$d</string>
     <string name="farm_tab_orders">注文</string>
@@ -203,7 +203,8 @@
     <string name="farm_mix_found_oven">発見！新しいレシピ：%1$s。焼くにはまき窯が必要です。何も使っていません。</string>
     <string name="farm_mix_needs_oven">%1$sにはまき窯が必要です。何も使っていません。</string>
     <string name="farm_mix_baking">窯に入れました：%1$s</string>
-    <string name="farm_shop">購入</string>
+    <string name="farm_shop_pin">お店</string>
+    <string name="farm_shop_button">農業用品店、タップして畝・動物・建物を買う</string>
     <string name="farm_shop_title">購入と建設</string>
     <string name="farm_back_to_farm">農場に戻る</string>
     <string name="farm_orders_ready">届けられる注文：%1$d</string>
@@ -211,4 +212,23 @@
     <string name="farm_order_done_stamp">納品済み</string>
     <string name="farm_order_sold_stamp">売却済み</string>
     <string name="farm_new_order">新しい注文が届きました。</string>
+    <string name="farm_up_track_feeder">自動えさ箱</string>
+    <string name="farm_up_feeder">動物が自分で食べる</string>
+    <string name="farm_up_feeder_value">えさ箱の空き：%1$d</string>
+    <string name="farm_feeder">えさ箱</string>
+    <string name="farm_feeder_title">自動えさ箱</string>
+    <string name="farm_feeder_help">おなかがすいた動物は、ここから自分で食べます。長持ちする飼料が先で、そのあと自分の食べ物です。できたものが全部たまっている動物は、それを集めるとすぐに食べます。</string>
+    <string name="farm_feeder_room">えさ箱の中：%1$d / %2$d</string>
+    <string name="farm_feeder_row">えさ箱：%1$d・納屋：%2$d</string>
+    <string name="farm_feeder_for">食べる動物：%1$s</string>
+    <string name="farm_feeder_take">1つ出す</string>
+    <string name="farm_feeder_put">1つ入れる</string>
+    <string name="farm_feeder_put_all">全部入れる</string>
+    <string name="farm_feeder_take_spoken">%1$sをえさ箱から1つ出す</string>
+    <string name="farm_feeder_put_spoken">%1$sをえさ箱に1つ入れる</string>
+    <string name="farm_feeder_put_all_spoken">%1$sを入るだけえさ箱に入れる</string>
+    <string name="farm_feeder_no_animals">囲いにはまだ動物がいません。動物を買うと、その食べ物がここに出ます。</string>
+    <string name="farm_feeder_full">えさ箱はいっぱいです。</string>
+    <string name="farm_feeder_tap">タップして入れる</string>
+    <string name="farm_fed_feeder">えさ箱から食べました：%1$s・次の食事まで：%2$s</string>
 </resources>

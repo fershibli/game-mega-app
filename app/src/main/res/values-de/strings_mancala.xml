@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_mancala">Mancala</string>
-    <string name="howto_mancala">Wähle eine deiner Mulden: Ihre Samen werden einzeln in die nächsten Mulden gesät, gegen den Uhrzeigersinn. Fange Samen, wie es die Regeln erlauben. Wer am Ende mehr Samen hat, gewinnt.</string>
+    <string name="howto_mancala">Wähle eine Mulde und säe ihre Samen in die nächsten. Wer am Ende mehr Samen hat, gewinnt.</string>
     <string name="mancala_variant_kalah">Kalah</string>
     <string name="mancala_variant_kalah_desc">6 Mulden mit je 4 Samen und ein Speicher. Landet der letzte Samen in deinem Speicher, bist du noch einmal dran; in einer leeren eigenen Mulde fängt er die Samen gegenüber.</string>
     <string name="mancala_variant_oware">Oware</string>

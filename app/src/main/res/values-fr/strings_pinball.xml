@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_pinball">Flipper</string>
-    <string name="howto_pinball">Touchez Placer la bille, puis Lancer (en Moyen et Difficile, maintenez plus longtemps pour un tir plus fort). Maintenez les boutons Gauche et Droite (ou un côté de la table) pour lever les batteurs et garder la bille en jeu. Les bumpers rapportent des points ; allumez les quatre étoiles ou les trois couloirs du haut (points ×2), faites tomber les trois cibles et montez la rampe de gauche pour en gagner plus. La bille roule lentement, et en Facile une bille perdue tout de suite revient. Le bouton Secouer, entre les deux, secoue la table si la bille se coince ; touchez-le jusqu\'à trois fois de suite pour secouer plus fort.</string>
+    <string name="howto_pinball">Lancez la bille et maintenez Gauche et Droite pour lever les batteurs. Touchez bumpers, étoiles et cibles pour marquer des points.</string>
     <string name="pinball_points">Points : %1$s</string>
     <string name="pinball_trophy">Nouveau record</string>
     <string name="pinball_balls">Billes : %1$d</string>

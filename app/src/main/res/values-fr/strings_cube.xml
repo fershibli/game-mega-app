@@ -2,7 +2,7 @@
 <resources>
     <!-- Magic cube (color cube puzzle) -->
     <string name="game_cube">Cube magique</string>
-    <string name="howto_cube">Tournez les couches jusqu’à ce que chaque face soit d’une seule couleur. Glissez le doigt sur une case pour tourner sa rangée, faites glisser dans l’espace vide pour voir le cube sous un autre angle, ou choisissez une face en bas et touchez les flèches rondes.</string>
+    <string name="howto_cube">Tournez les couches jusqu’à ce que chaque face soit d’une seule couleur. Glissez sur une rangée pour la tourner ou sur le fond pour tourner le cube.</string>
     <string name="cube_variant_2">2×2×2</string>
     <string name="cube_variant_2_desc">Petit cube de 8 pièces : le début le plus doux.</string>
     <string name="cube_variant_3">3×3×3</string>

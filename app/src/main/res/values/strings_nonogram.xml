@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_nonogram">Nonogram</string>
-    <string name="howto_nonogram">Paint by numbers: the numbers beside each row and above each column tell how many squares in a row are painted, in order, with a gap between groups. Paint the right squares to reveal a picture.</string>
+    <string name="howto_nonogram">The numbers on each row and column tell how many squares in a row to paint. Paint the right ones to reveal a picture.</string>
     <string name="nonogram_tap_cell">Tap a square to paint it. Hold it to mark ✕. Drag to paint a line.</string>
     <string name="nonogram_cross_on">Marking mode: tap the squares that stay empty (✕).</string>
     <string name="nonogram_cross">Mark</string>

@@ -141,12 +141,12 @@ Pensado para pessoas idosas:
 
 ## Todos os jogos
 
-São 57 jogos, nos mesmos grupos da tela inicial. Cada nome abre a página Aprenda a jogar do jogo, a mesma que aparece no app.
+São 61 jogos, nos mesmos grupos da tela inicial. Cada nome abre a página Aprenda a jogar do jogo, a mesma que aparece no app.
 
 - **Cartas (11):** [Paciência](games/solitaire.md) · [Buraco](games/buraco.md) · [Cacheta](games/cacheta.md) · [Truco](games/truco.md) · [Paciência Spider](games/spider.md) · [Células livres](games/freecell.md) · [Pirâmide](games/pyramid.md) · [Sueca](games/sueca.md) · [Bisca](games/bisca.md) · [Copas](games/hearts.md) · [Escova](games/escova.md)
 - **Tabuleiro (14):** [Gamão](games/backgammon.md) · [Reversi](games/reversi.md) · [Damas](games/checkers.md) · [Xadrez](games/chess.md) · [Xadrez chinês](games/xiangqi.md) · [Xadrez coreano](games/janggi.md) · [Shogi](games/shogi.md) · [Go](games/go.md) · [Cinco em linha](games/gomoku.md) · [Quatro em linha](games/fourinrow.md) · [Ludo](games/ludo.md) · [Trilha](games/morris.md) · [Mancala](games/mancala.md) · [Batalha naval](games/battleship.md)
 - **Quebra-cabeças (27):** [Sudoku](games/sudoku.md) · [Mahjong](games/mahjong.md) · [Palavras cruzadas](games/crossword.md) · [Encanamento](games/pipes.md) · [Ligue as cores](games/connect.md) · [Pontinhos](games/dots.md) · [Cubo mágico](games/cube.md) · [Quebra-cabeça de blocos](games/blocks.md) · [Gotas de cor](games/pairs.md) · [Resta um](games/pegs.md) · [Jogo da memória](games/memory.md) · [Siga as cores](games/sequence.md) · [Nonograma](games/nonogram.md) · [Kakuro](games/kakuro.md) · [Sudoku de somas](games/killer.md) · [Caça-palavras](games/wordsearch.md) · [Anagramas](games/anagram.md) · [Palavra do dia](games/dayword.md) · [Adivinhe a palavra](games/guessword.md) · [Criptograma](games/cryptogram.md) · [Labirinto](games/maze.md) · [Apague as luzes](games/lights.md) · [Empurra-caixas](games/boxes.md) · [Junta números](games/merge.md) · [Tangram](games/tangram.md) · [Estacionamento](games/parking.md) · [Garrafas coloridas](games/bottles.md)
-- **Jogos de destreza (4):** [Cobrinha](games/snake.md) · [Pinball](games/pinball.md) · [Atravessar vias](games/crossing.md) · [Argolas na água](games/waterrings.md)
+- **Jogos de destreza (5):** [Cobrinha](games/snake.md) · [Pinball](games/pinball.md) · [Atravessar vias](games/crossing.md) · [Argolas na água](games/waterrings.md) · [Plataformas](games/platforms.md)
 - **Passatempos (5):** [Bichinho](games/pet.md) · [Fazenda](games/farm.md) · [Trilha da vida](games/trail.md) · [Jornada](games/journey.md) · [Aquário](games/aquarium.md)
 
 ## Os jogos

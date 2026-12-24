@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_dayword">Wort des Tages</string>
-    <string name="howto_dayword">Errate das versteckte Wort. Schreibe ein Wort auf die Zeile und tippe auf Prüfen: Jeder Buchstabe bekommt ein Zeichen. ● richtige Stelle, ○ im Wort, aber woanders, — nicht im Wort.</string>
+    <string name="howto_dayword">Errate das versteckte Wort. Jeder Versuch zeigt, welche Buchstaben richtig stehen, woanders stehen oder fehlen.</string>
     <string name="dayword_today">Wort des Tages · Zeile %1$d von %2$d</string>
     <string name="dayword_practice">Übungswort · Zeile %1$d von %2$d</string>
     <string name="dayword_today_done">Das heutige Wort hast du schon gespielt. Hier ist ein Übungswort; morgen gibt es ein neues Wort des Tages.</string>

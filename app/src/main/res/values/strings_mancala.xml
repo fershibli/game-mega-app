@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_mancala">Mancala</string>
-    <string name="howto_mancala">Pick one of your pits: its seeds are sown one by one into the next pits, going counterclockwise. Capture seeds as the rules allow. Whoever ends with more seeds wins.</string>
+    <string name="howto_mancala">Pick a pit and sow its seeds into the next ones. Whoever ends with more seeds wins.</string>
     <string name="mancala_variant_kalah">Kalah</string>
     <string name="mancala_variant_kalah_desc">6 pits with 4 seeds each and a store. A last seed in your store gives another turn; in an empty pit of yours, it takes the seeds opposite.</string>
     <string name="mancala_variant_oware">Oware</string>

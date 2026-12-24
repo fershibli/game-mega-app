@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_freecell">Celle libere</string>
-    <string name="howto_freecell">Tutte le carte sono scoperte. Forma quattro pile dall’Asso al Re, una per seme. Sulle colonne, metti ogni carta su una di valore più alto di uno e di colore diverso. Le quattro celle libere tengono una carta ciascuna. Tocca una carta per spostarla, e toccala di nuovo per provare un altro posto.</string>
+    <string name="howto_freecell">Tutte le carte scoperte. Forma quattro pile dall’Asso al Re, usando le quattro celle libere per tenere le carte.</string>
     <string name="freecell_status">Mosse: %1$d · Celle libere: %2$d</string>
     <string name="freecell_too_many">Non c’è spazio per spostare %1$d carte insieme: ora puoi spostarne %2$d. Prima svuota una cella o una colonna.</string>
     <string name="freecell_not_in_order">Solo carte in ordine, alternando rosso e nero, possono spostarsi insieme.</string>

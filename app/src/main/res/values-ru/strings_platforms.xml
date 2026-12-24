@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_platforms">Платформы</string>
+    <string name="howto_platforms">Доведите котёнка до домика в конце каждого этапа. Удерживайте стрелку, чтобы идти, и нажимайте «Прыжок» над прудиками и улитками.</string>
+    <string name="platforms_score">Этапы: %1$d · Рекорд: %2$d</string>
+    <string name="platforms_hearts">Сердечки: %1$d из %2$d</string>
+    <string name="platforms_bump">Ой, улитка! Назад к флажку.</string>
+    <string name="platforms_splash">Плюх! Назад к флажку.</string>
+    <string name="platforms_flag">Флажок! Ваше место сохранено здесь.</string>
+    <string name="platforms_home">Домик! Вперёд, к следующему этапу.</string>
+    <string name="platforms_over">Сердечки кончились. Молодец!</string>
+    <string name="platforms_final">Этапы: %1$d\nРекорд: %2$d</string>
+    <string name="platforms_new_best">Ваш рекорд этапов!</string>
+    <string name="platforms_board">Этап сбоку: земля, пруды и доски. Номер этапа: %1$d</string>
+    <string name="platforms_left">Идти влево</string>
+    <string name="platforms_right">Идти вправо</string>
+    <string name="platforms_up">Прыжок</string>
+    <string name="platforms_jump">Прыжок</string>
+    <string name="platforms_pause">Пауза</string>
+    <string name="platforms_continue">Продолжить</string>
+    <string name="platforms_start">Начать</string>
+    <string name="platforms_paused">Пауза. Не торопитесь.</string>
+    <string name="platforms_ready">Начните, когда будете готовы</string>
+    <string name="tutorial_platforms_goal">Проведите котёнка слева направо, до домика в конце этапа.</string>
+    <string name="tutorial_platforms_cat">Это ваш котёнок. Он идёт, пока вы держите стрелку, и останавливается, когда отпускаете.</string>
+    <string name="tutorial_platforms_walk">Если держать стрелку вправо, он идёт вперёд. Здесь он сам дойдёт до пруда.</string>
+    <string name="tutorial_platforms_pond">Пруды перепрыгивают. Вода лишь делает «плюх» и пугает.</string>
+    <string name="tutorial_platforms_jump">Ваша очередь: нажмите «Прыжок», чтобы перепрыгнуть пруд.</string>
+    <string name="tutorial_platforms_flag">Флажки запоминают ваше место: после испуга котёнок возвращается к последнему флажку, а не к началу.</string>
+    <string name="tutorial_platforms_your_walk">Теперь дойдите до флажка, держа стрелку вправо.</string>
+    <string name="tutorial_platforms_snail">Улитки ползут медленно. Перепрыгивайте их: если коснуться улитки, котёнок испугается.</string>
+    <string name="tutorial_platforms_hearts">Каждый испуг стоит сердечка. Каждый домик возвращает одно и открывает новый этап. Этапы никогда не кончаются.</string>
+    <string name="tutorial_platforms_pause">«Пауза» останавливает всё, а игра сама ставится на паузу, когда вы выходите. Не торопитесь.</string>
+    <string name="tutorial_platforms_end">Приятной прогулки!</string>
+</resources>

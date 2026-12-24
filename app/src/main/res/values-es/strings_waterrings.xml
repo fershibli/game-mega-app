@@ -2,7 +2,7 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">Aros en el agua</string>
-    <string name="howto_waterrings">Pulsa las dos bombas para empujar el agua y llevar cada aro hasta un palito. La base de cada palito muestra cuánto vale un aro allí: uno, dos o tres puntitos. Los aros se hunden despacio, nada se pierde y no hay prisa. Antes de la partida, elige si girar el teléfono mueve el agua.</string>
+    <string name="howto_waterrings">Pulsa las dos bombas para empujar el agua y llevar cada aro hasta un palito. Sin prisa: nada se pierde.</string>
     <string name="waterrings_status">Aros: %1$d/%2$d</string>
     <string name="waterrings_presses">Pulsaciones: %1$d</string>
     <string name="waterrings_points">Puntos: %1$d/%2$d</string>

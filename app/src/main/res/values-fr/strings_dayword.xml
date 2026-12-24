@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_dayword">Mot du jour</string>
-    <string name="howto_dayword">Devinez le mot caché. Écrivez un mot sur la ligne et touchez Vérifier : chaque lettre reçoit un signe. ● bonne place, ○ dans le mot mais ailleurs, — pas dans le mot.</string>
+    <string name="howto_dayword">Devinez le mot caché. Chaque essai montre les lettres bien placées, mal placées ou absentes du mot.</string>
     <string name="dayword_today">Mot du jour · ligne %1$d sur %2$d</string>
     <string name="dayword_practice">Mot d’entraînement · ligne %1$d sur %2$d</string>
     <string name="dayword_today_done">Vous avez déjà joué le mot du jour. Voici un mot d’entraînement ; un nouveau mot du jour arrive demain.</string>

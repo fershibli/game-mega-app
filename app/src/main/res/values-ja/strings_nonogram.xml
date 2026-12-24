@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_nonogram">ノノグラム</string>
-    <string name="howto_nonogram">数字のとおりにぬるパズルです。各行の左と各列の上の数字は、続けてぬるマスの数を順番に表し、かたまりの間には1マス以上の空きがあります。正しくぬると絵があらわれます。</string>
+    <string name="howto_nonogram">各行と各列の数字は、続けてぬるマスの数です。正しくぬると絵があらわれます。</string>
     <string name="nonogram_tap_cell">マスをタッチしてぬります。長押しで✕。なぞると一列ぬれます。</string>
     <string name="nonogram_cross_on">✕モード：空いたままのマスをタッチします。</string>
     <string name="nonogram_cross">しるし</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_checkers">الداما</string>
-    <string name="howto_checkers">حرّك قطعك قطريًا على المربعات الداكنة واقفز فوق قطع الحاسوب لتأسرها. إذا وصلت إلى الطرف الآخر تصبح القطعة ملكًا. تفوز إذا أسرت كل قطعه أو تركته بلا حركة.</string>
+    <string name="howto_checkers">تحرّك قطريًا واقفز فوق قطع الطرف الآخر لتأسرها. إذا وصلت إلى الطرف الآخر تصبح قطعتك ملكًا.</string>
     <string name="checkers_variant_brazilian">الداما البرازيلية</string>
     <string name="checkers_variant_brazilian_desc">8×8. القطع العادية تأسر للخلف أيضًا، والملك يتحرك بعيدًا، ويجب أسر أكبر عدد من القطع.</string>
     <string name="checkers_variant_international">الداما الدولية</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_trail">Дорога жизни</string>
-    <string name="howto_trail">Бросайте кубик и пройдите жизнь от детства до спокойных лет. Истории и сердечки на пути дают сердечки; на перекрёстке можно остаться ради сердечек или идти дальше, чтобы прийти раньше. Побеждает тот, у кого в конце больше сердечек.</string>
+    <string name="howto_trail">Бросайте кубик и пройдите жизнь от детства до спокойных лет. Побеждает тот, кто соберёт больше сердечек по пути.</string>
     <string name="trail_stage_childhood">Детство</string>
     <string name="trail_stage_youth">Юность</string>
     <string name="trail_stage_work">Работа</string>

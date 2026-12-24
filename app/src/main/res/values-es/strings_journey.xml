@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_journey">Travesía</string>
-    <string name="howto_journey">Una aventura tranquila, por turnos. Elige un héroe y un nombre, recorre el mapa, abre cofres y conoce amigos. En las batallas nadie tiene prisa: Atacar, Magia, Defender o usar un Objeto. Cada enemigo tiene un punto débil, y Mejor jugada sugiere una buena acción. Si el grupo se desmaya, despierta descansado en la posada sin perder nada.</string>
+    <string name="howto_journey">Una aventura tranquila por turnos: recorre el mapa, abre cofres y lucha sin prisa. Si el grupo se desmaya, no pierdes nada.</string>
     <string name="journey_create_title">¿Quién sale de viaje?</string>
     <string name="journey_name">Nombre</string>
     <string name="journey_start">Salir</string>

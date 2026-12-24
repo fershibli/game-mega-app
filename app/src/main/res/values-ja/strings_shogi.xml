@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_shogi">将棋</string>
-    <string name="howto_shogi">日本の将棋です。自分の駒（上向き）をタップし、緑の点をタップします。取った駒は持ち駒になります。盤の下の持ち駒をタップすると、空いているマスに打てます。コンピューターの玉を詰ませれば勝ちです。</string>
+    <string name="howto_shogi">日本の将棋です。取った駒は持ち駒になり、盤に打てます。玉を詰ませれば勝ちです。</string>
     <string name="shogi_variant_standard">本将棋（9×9）</string>
     <string name="shogi_variant_standard_desc">9×9の盤で指す、ふつうの将棋です。</string>
     <string name="shogi_variant_mini">五五将棋（5×5）</string>

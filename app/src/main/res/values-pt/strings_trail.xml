@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_trail">Trilha da vida</string>
-    <string name="howto_trail">Jogue o dado e percorra uma vida, da infância aos anos de sossego. Histórias e corações pelo caminho dão corações; numa encruzilhada, fique pelos corações ou siga em frente para chegar antes. Quem tiver mais corações no fim ganha.</string>
+    <string name="howto_trail">Jogue o dado e percorra uma vida, da infância aos anos de sossego. Quem juntar mais corações no caminho ganha.</string>
     <string name="trail_stage_childhood">Infância</string>
     <string name="trail_stage_youth">Juventude</string>
     <string name="trail_stage_work">Trabalho</string>

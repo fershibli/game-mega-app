@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_crossing">Attraversare le vie</string>
-    <string name="howto_crossing">Aiuta il tuo animaletto ad attraversare, dal prato in basso fino al giardino in alto. Ogni tocco su una freccia (o uno scorrimento del dito, o un tocco sull’attraversamento) lo fa saltare di una casella. Sulle strade aspetta uno spazio tra le auto; nei fiumi salta sui tronchi, che ti portano con sé. Un’auto o l’acqua spaventano il tuo animaletto: perde un cuore e torna all’ultima striscia d’erba, mai all’inizio. Ogni giardino raggiunto conta un attraversamento e restituisce un cuore; la partita finisce quando i cuori finiscono. Facile è lento e ha 5 cuori; Medio ne ha 4 e Difficile 3, con strade più trafficate. Il gioco si mette in pausa da solo quando esci.</string>
+    <string name="howto_crossing">Porta il tuo animaletto dal prato al giardino, una casella per tocco. Aspetta un varco tra le auto e salta sui tronchi dei fiumi.</string>
     <string name="crossing_score">Attraversamenti: %1$d · Record: %2$d</string>
     <string name="crossing_hearts">Cuori: %1$d su %2$d</string>
     <string name="crossing_bump">Ops, che spavento! Di nuovo sull’erba.</string>

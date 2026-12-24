@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_xiangqi">中国象棋</string>
-    <string name="howto_xiangqi">中国象棋。先点你的一枚红棋子，再点一个绿点就能走过去。每枚棋子上的记号表示它怎么走。把黑方的将困住、让它无路可逃就赢了。</string>
+    <string name="howto_xiangqi">中国象棋。每枚棋子上的记号表示它怎么走。把黑方的将困住就赢了。</string>
     <string name="xiangqi_pick_piece">轮到你了：点一枚你的红棋子</string>
     <string name="xiangqi_pick_target">点一个绿点，棋子就走到那里</string>
     <string name="xiangqi_check">将军！你的帅被攻击了，快保护它</string>

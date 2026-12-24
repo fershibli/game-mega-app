@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_janggi">Ajedrez coreano</string>
-    <string name="howto_janggi">Ajedrez coreano (janggi). Toca una de tus piezas azules y luego un punto verde. Dentro de los palacios las piezas también pueden seguir las líneas diagonales. Puedes pasar en lugar de mover. Encierra al general rojo para ganar.</string>
+    <string name="howto_janggi">Ajedrez coreano. Dentro de los palacios las piezas también se mueven en diagonal. Encierra al general rojo para ganar.</string>
     <string name="janggi_pick_piece">Tu turno: toca una de tus piezas azules</string>
     <string name="janggi_pick_target">Toca un punto verde para ir allí</string>
     <string name="janggi_check">¡Jaque! Atacan a tu general: protégelo</string>

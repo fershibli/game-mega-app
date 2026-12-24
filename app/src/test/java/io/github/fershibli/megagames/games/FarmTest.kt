@@ -768,7 +768,7 @@ class FarmTest {
     }
 
     @Test
-    fun theLakeLiesBehindTheHouseAndTheMillBetweenTheTwoAndTheFarmDoesNotGrow() {
+    fun theLakeLiesBehindTheBarnOffTheHorizonAndTheFarmDoesNotGrow() {
         val top = FarmUpgradeValues.TIERS
         for ((w, h) in listOf(800f to 1200f, 400f to 700f)) {
             for ((plots, pens) in listOf(FarmRules.START_PLOTS to 0, FarmRules.START_PLOTS to 3, FarmRules.MAX_PLOTS to FarmRules.MAX_PENS, FarmMap.plots.size to FarmMap.pens.size)) {
@@ -778,11 +778,14 @@ class FarmTest {
                 for (t in 0..top) {
                     val lake = FarmMap.lakeBounds(grid, t)
                     assertTrue("$lake $where", lake.left >= 0f && lake.right <= board.width && lake.top >= 0f && lake.bottom <= board.height)
-                    // Behind both: above the feet of the house and the mill, and on the diagonal between them.
+                    // Behind the barn, to the right of the house, and below the far fields of the horizon (the meadow
+                    // starts a few tile heights under the horizon, which lies BACK_TILES behind the map's back corner).
                     val house = FarmMap.houseFoot(grid)
-                    val mill = FarmMap.millFoot(grid)
-                    assertTrue("$lake $where", lake.bottom < house.y && lake.bottom < mill.y)
-                    assertTrue("$lake $where", lake.center.x > mill.x && lake.center.x < house.x)
+                    val barn = FarmMap.barnFoot(grid, top)
+                    assertTrue("$lake $where", lake.bottom < barn.y && lake.bottom < house.y)
+                    assertTrue("$lake $where", lake.center.x > house.x)
+                    val horizon = grid.origin.y - grid.tileH * FarmMap.BACK_TILES
+                    assertTrue("$lake $where", lake.top >= horizon + grid.tileH * 2)
                     // Off the map: every corner is behind one of its back edges.
                     for (corner in listOf(lake.topLeft, lake.topRight, lake.bottomLeft, lake.bottomRight)) {
                         val (c, r) = grid.toMap(corner)
@@ -835,7 +838,7 @@ class FarmTest {
                 for (tier in 0..4) {
                     val row = FarmMap.buildingRow(grid, tier, tier, tier)
                     val left = FarmMap.openingLeft(board, w, row)
-                    for (r in listOf(FarmMap.houseBounds(grid, tier), FarmMap.truckBounds(grid, tier), FarmMap.barnBounds(grid, tier))) {
+                    for (r in listOf(FarmMap.houseBounds(grid, tier), FarmMap.truckBounds(grid, tier), FarmMap.barnBounds(grid, tier), FarmMap.shopBounds(grid))) {
                         assertTrue("$r $tier", r.left >= left && r.top >= 0f && r.right <= left + w && r.bottom <= h)
                     }
                     // Every vehicle stands over its own slot, side to side, and the slot is on the gravel.

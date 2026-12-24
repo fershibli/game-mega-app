@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**57 juegos clásicos en una aplicación Android pequeña y privada, pensada para personas mayores.**
+**61 juegos clásicos en una aplicación Android pequeña y privada, pensada para personas mayores.**
 
-Cartas (11) · Juegos de mesa (14) · Rompecabezas (26) · Juegos de destreza (3) · Pasatiempos (4)
+Cartas (11) · Juegos de mesa (14) · Rompecabezas (27) · Juegos de destreza (4) · Pasatiempos (5)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · **Español** · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -37,7 +37,7 @@ Cartas (11) · Juegos de mesa (14) · Rompecabezas (26) · Juegos de destreza (3
 
 ## Lo más destacado
 
-- **57 juegos** en cinco categorías, la mayoría con **Fácil / Medio / Difícil**.
+- **61 juegos** en cinco categorías, la mayoría con **Fácil / Medio / Difícil**.
 - **Los retos se generan al momento** (Sudoku, Mahjong, Tuberías, Une los colores, Crucigrama…), así que nunca se repiten, y todos **tienen solución garantizada**.
 - **Rivales en el ordenador** en todos los juegos de cartas y de tablero con rival, o **pasa el teléfono** para jugar con otras personas.
 - **Zoom con dos dedos en todos los juegos**, y zoom con un dedo en el modo una mano.
@@ -50,8 +50,8 @@ Cartas (11) · Juegos de mesa (14) · Rompecabezas (26) · Juegos de destreza (3
 - **Cartas:** Solitario · Buraco (canasta) · Cacheta (rummy) · Truco brasileño · Solitario Spider · Carta blanca · Pirámide · Sueca (triunfo) · Brisca · Corazones · Escoba
 - **Juegos de mesa:** Backgammon · Reversi · Damas · Ajedrez · Ajedrez chino · Ajedrez coreano · Shogi · Go · Cinco en raya · Cuatro en línea · Parchís · Juego del molino · Mancala · Batalla naval
 - **Rompecabezas:** Sudoku · Mahjong · Crucigrama · Tuberías · Une los colores · Puntos · Cubo mágico · Puzle de bloques · Gotas de color · Senku · Parejas · Sigue los colores · Nonograma · Kakuro · Sudoku de sumas · Sopa de letras · Anagramas · Palabra del día · Adivina la palabra · Criptograma · Laberinto · Apaga las luces · Empuja cajas · Une números · Tangram · Aparcamiento · Botellas de colores
-- **Juegos de destreza:** Serpiente · Pinball · Cruzar caminos
-- **Pasatiempos:** Mascotita · Granja · Camino de la vida · Travesía
+- **Juegos de destreza:** Serpiente · Pinball · Cruzar caminos · Aros en el agua
+- **Pasatiempos:** Mascotita · Granja · Camino de la vida · Travesía · Acuario
 
 Los diez primeros juegos, con más detalle:
 

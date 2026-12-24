@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_xiangqi">Échecs chinois</string>
-    <string name="howto_xiangqi">Échecs chinois (xiangqi). Touchez une de vos pièces rouges, puis un point vert pour la déplacer. Les marques sur chaque pièce montrent comment elle se déplace. Enfermez le général noir pour qu’il ne puisse plus s’échapper.</string>
+    <string name="howto_xiangqi">Échecs chinois. Les marques sur chaque pièce montrent comment elle se déplace. Enfermez le général noir pour gagner.</string>
     <string name="xiangqi_pick_piece">À vous : touchez une de vos pièces rouges</string>
     <string name="xiangqi_pick_target">Touchez un point vert pour y aller</string>
     <string name="xiangqi_check">Échec ! Votre général est attaqué : protégez-le</string>

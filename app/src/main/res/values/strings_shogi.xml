@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_shogi">Shogi</string>
-    <string name="howto_shogi">Japanese chess. Tap one of your pieces (they point up), then a green dot. Pieces you capture join your side: tap one below the board to place it on an empty square. Checkmate the computer’s king to win.</string>
+    <string name="howto_shogi">Japanese chess. Pieces you capture join your side and can come back onto the board. Checkmate the king to win.</string>
     <string name="shogi_variant_standard">Shogi (9 × 9)</string>
     <string name="shogi_variant_standard_desc">The full game on the 9 by 9 board.</string>
     <string name="shogi_variant_mini">Mini shogi (5 × 5)</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_checkers">Шашки</string>
-    <string name="howto_checkers">Ходите шашками по диагонали по тёмным клеткам и перепрыгивайте через шашки компьютера, чтобы их бить. Дойдите до последнего ряда, чтобы получить дамку. Побеждает тот, кто забрал все шашки соперника или лишил его ходов.</string>
+    <string name="howto_checkers">Ходите по диагонали и перепрыгивайте через шашки соперника, чтобы их бить. Дойдите до последнего ряда, чтобы получить дамку.</string>
     <string name="checkers_variant_brazilian">Бразильские шашки</string>
     <string name="checkers_variant_brazilian_desc">8×8. Простые бьют и назад, дамка ходит далеко, бить нужно наибольшее число шашек.</string>
     <string name="checkers_variant_international">Международные шашки</string>

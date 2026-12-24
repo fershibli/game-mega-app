@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_freecell">Freie Zellen</string>
-    <string name="howto_freecell">Alle Karten liegen offen. Baue vier Stapel vom Ass bis zum König, einen pro Farbe. In den Spalten kommt jede Karte auf eine um eins höhere der anderen Farbe (rot auf schwarz). Die vier freien Zellen nehmen je eine Karte auf. Tippe auf eine Karte, um sie zu bewegen, und tippe noch einmal, um einen anderen Platz zu versuchen.</string>
+    <string name="howto_freecell">Alle Karten liegen offen. Baue vier Stapel vom Ass bis zum König und nutze die vier freien Zellen als Ablage.</string>
     <string name="freecell_status">Züge: %1$d · Freie Zellen: %2$d</string>
     <string name="freecell_too_many">Nicht genug Platz, um %1$d Karten auf einmal zu bewegen: Jetzt gehen %2$d. Leere zuerst eine Zelle oder eine Spalte.</string>
     <string name="freecell_not_in_order">Nur geordnete Karten, abwechselnd rot und schwarz, können zusammen bewegt werden.</string>

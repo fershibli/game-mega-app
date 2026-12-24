@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_go">Go</string>
-    <string name="howto_go">Chacun pose à son tour une pierre sur une intersection. Entourez des points vides et capturez des pierres en leur retirant toutes leurs libertés. Quand les deux joueurs passent, on compte les pierres et les points entourés : le plus haut score gagne.</string>
+    <string name="howto_go">Chacun pose à son tour une pierre sur une intersection. Entourez du territoire et capturez des pierres : celui qui entoure le plus gagne.</string>
     <string name="go_variant_9">Plateau 9×9</string>
     <string name="go_variant_9_desc">Petit et rapide. Idéal pour commencer.</string>
     <string name="go_variant_13">Plateau 13×13</string>

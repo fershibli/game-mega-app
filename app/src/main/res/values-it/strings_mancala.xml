@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_mancala">Mancala</string>
-    <string name="howto_mancala">Scegli una delle tue buche: i suoi semi vengono seminati uno alla volta nelle buche seguenti, in senso antiorario. Cattura i semi come dicono le regole. Vince chi finisce con più semi.</string>
+    <string name="howto_mancala">Scegli una buca e semina i suoi semi in quelle seguenti. Vince chi finisce con più semi.</string>
     <string name="mancala_variant_kalah">Kalah</string>
     <string name="mancala_variant_kalah_desc">6 buche con 4 semi e un granaio. L’ultimo seme nel tuo granaio fa rigiocare; in una tua buca vuota, prende i semi di fronte.</string>
     <string name="mancala_variant_oware">Oware</string>

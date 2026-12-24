@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_cryptogram">Crittogramma</string>
-    <string name="howto_cryptogram">Un proverbio famoso è nascosto: ogni lettera è stata scambiata con un altro simbolo (un numero nel livello Facile). Tocca una casella e poi la lettera che secondo te nasconde. Lo stesso simbolo nasconde sempre la stessa lettera.</string>
+    <string name="howto_cryptogram">Scopri il proverbio nascosto: ogni lettera è diventata un simbolo. Tocca una casella e scegli la lettera che nasconde.</string>
     <string name="cryptogram_pick">Tocca una casella e poi una lettera.</string>
     <string name="cryptogram_which">Quale lettera è %1$s?</string>
     <string name="cryptogram_not_yet">Alcune lettere non sono ancora giuste. Il suggerimento può aiutare.</string>

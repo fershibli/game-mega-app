@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_morris">Nine Men’s Morris</string>
-    <string name="howto_morris">Take turns placing your pieces on the points, then move them along the lines. Three in a row (a mill) lets you remove one of the computer’s pieces. Leave it with two pieces or with no move to win.</string>
+    <string name="howto_morris">Place and move your pieces along the lines. Three in a row removes a piece from the other side.</string>
     <string name="morris_variant_nine">Nine men’s morris</string>
     <string name="morris_variant_nine_desc">9 pieces each on three squares. With only 3 pieces left, yours can jump to any point.</string>
     <string name="morris_variant_six">Six men’s morris</string>

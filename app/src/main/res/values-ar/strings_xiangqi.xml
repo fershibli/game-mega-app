@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_xiangqi">الشطرنج الصيني</string>
-    <string name="howto_xiangqi">الشطرنج الصيني (شيانغ تشي). المس إحدى قطعك الحمراء ثم نقطة خضراء لتحريكها. العلامات على كل قطعة تبيّن طريقة حركتها. حاصر الجنرال الأسود حتى لا يستطيع الهرب.</string>
+    <string name="howto_xiangqi">الشطرنج الصيني. العلامات على كل قطعة تبيّن طريقة حركتها. حاصر الجنرال الأسود لتفوز.</string>
     <string name="xiangqi_pick_piece">دورك: المس إحدى قطعك الحمراء</string>
     <string name="xiangqi_pick_target">المس نقطة خضراء للانتقال إليها</string>
     <string name="xiangqi_check">كش! جنرالك مهدَّد: احمِه</string>

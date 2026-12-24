@@ -228,6 +228,8 @@ class FarmLookTest {
         out += Piece("lake", FarmMap.LAKE.depth, water)
         // The wood-fired oven (backlog item 32) has one look, cold or with its fire.
         out += Piece("oven", FarmMap.OVEN.depth, (FarmBuildingArt.ovenBaking + FarmBuildingArt.oven).flatMap { squares(it, FarmMap.ovenFoot(grid), px) })
+        // The farm supply store has one look.
+        out += Piece("shop", FarmMap.SHOP.depth, squares(FarmBuildingArt.shop, FarmMap.shopFoot(grid), px))
         return out
     }
 

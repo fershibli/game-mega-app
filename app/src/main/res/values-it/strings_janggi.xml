@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_janggi">Scacchi coreani</string>
-    <string name="howto_janggi">Scacchi coreani (janggi). Tocca uno dei tuoi pezzi blu, poi un punto verde. Dentro i palazzi i pezzi possono anche seguire le linee diagonali. Puoi passare invece di muovere. Chiudi il generale rosso per vincere.</string>
+    <string name="howto_janggi">Scacchi coreani. Dentro i palazzi i pezzi si muovono anche in diagonale. Chiudi il generale rosso per vincere.</string>
     <string name="janggi_pick_piece">Tocca a te: tocca uno dei tuoi pezzi blu</string>
     <string name="janggi_pick_target">Tocca un punto verde per andare lì</string>
     <string name="janggi_check">Scacco! Il tuo generale è attaccato: proteggilo</string>

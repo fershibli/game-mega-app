@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_ludo">Ludo</string>
-    <string name="howto_ludo">Lancez le dé et faites le tour du plateau avec vos quatre pions jusqu’au centre. Il faut un 6 pour sortir un pion. Arrêtez-vous sur un pion adverse pour le renvoyer chez lui. Le premier à amener ses quatre pions au centre gagne.</string>
+    <string name="howto_ludo">Lancez le dé et amenez vos quatre pions au centre. Faites un 6 pour sortir, et renvoyez les pions adverses chez eux.</string>
     <string name="ludo_variant_classic">Classique</string>
     <string name="ludo_variant_classic_desc">Les cases étoile sont protégées, un 6 fait rejouer et trois 6 de suite font perdre le tour.</string>
     <string name="ludo_variant_simple">Simple</string>

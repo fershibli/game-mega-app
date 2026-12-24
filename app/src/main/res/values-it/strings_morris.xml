@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_morris">Mulino</string>
-    <string name="howto_morris">A turno mettete le pedine sui punti, poi spostatele lungo le linee. Tre in fila (un mulino) ti permettono di togliere una pedina al computer. Lascialo con due pedine o senza mosse per vincere.</string>
+    <string name="howto_morris">Metti e sposta le pedine lungo le linee. Tre in fila tolgono una pedina all’altra parte.</string>
     <string name="morris_variant_nine">Mulino a 9</string>
     <string name="morris_variant_nine_desc">9 pedine a testa su tre quadrati. Con sole 3 pedine, le tue possono saltare su qualsiasi punto.</string>
     <string name="morris_variant_six">Mulino a 6</string>

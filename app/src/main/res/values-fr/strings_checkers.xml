@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_checkers">Dames</string>
-    <string name="howto_checkers">Déplacez vos pions en diagonale sur les cases foncées et sautez par-dessus les pions de l’ordinateur pour les prendre. Atteignez l’autre bord pour obtenir une dame. Prenez toutes ses pièces ou bloquez-le pour gagner.</string>
+    <string name="howto_checkers">Avancez en diagonale et sautez par-dessus les pions de l’autre pour les prendre. Atteignez l’autre bord pour obtenir une dame.</string>
     <string name="checkers_variant_brazilian">Dames brésiliennes</string>
     <string name="checkers_variant_brazilian_desc">8×8. Les pions prennent aussi en arrière, les dames vont loin et il faut prendre le plus de pièces.</string>
     <string name="checkers_variant_international">Dames internationales</string>

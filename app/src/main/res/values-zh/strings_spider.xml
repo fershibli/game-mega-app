@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_spider">蜘蛛纸牌</string>
-    <string name="howto_spider">用同一花色从K排到A：排满一整列就会离开牌桌。点一张牌，它会带着上面的牌一起移动；再点一次可以换个地方。点牌堆发一排新牌。</string>
+    <string name="howto_spider">用同一花色从K排到A，排好的一列会离开牌桌。点牌堆发更多牌。</string>
     <string name="spider_variant_one">单一花色</string>
     <string name="spider_variant_one_desc">只有黑桃。最简单，适合入门。</string>
     <string name="spider_variant_two">两种花色</string>

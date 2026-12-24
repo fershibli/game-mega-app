@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_shogi">Shogi</string>
-    <string name="howto_shogi">Scacchi giapponesi. Tocca uno dei tuoi pezzi (puntano in alto), poi un punto verde. I pezzi che catturi passano dalla tua parte: toccane uno sotto la scacchiera per metterlo su una casella vuota. Dai scacco matto al re del computer per vincere.</string>
+    <string name="howto_shogi">Scacchi giapponesi. I pezzi che catturi passano dalla tua parte e possono tornare sulla scacchiera. Dai scacco matto al re per vincere.</string>
     <string name="shogi_variant_standard">Shogi (9 × 9)</string>
     <string name="shogi_variant_standard_desc">Il gioco completo, sulla scacchiera 9 per 9.</string>
     <string name="shogi_variant_mini">Minishogi (5 × 5)</string>

@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**57 giochi classici in una piccola app Android che rispetta la tua privacy, pensata per le persone anziane.**
+**61 giochi classici in una piccola app Android che rispetta la tua privacy, pensata per le persone anziane.**
 
-Carte (11) · Giochi da tavolo (14) · Rompicapo (26) · Giochi di abilità (3) · Passatempi (4)
+Carte (11) · Giochi da tavolo (14) · Rompicapo (27) · Giochi di abilità (4) · Passatempi (5)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · **Italiano** · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -37,7 +37,7 @@ Carte (11) · Giochi da tavolo (14) · Rompicapo (26) · Giochi di abilità (3) 
 
 ## In evidenza
 
-- **57 giochi** in cinque categorie, quasi tutti con i livelli **Facile / Medio / Difficile**.
+- **61 giochi** in cinque categorie, quasi tutti con i livelli **Facile / Medio / Difficile**.
 - **I rompicapi vengono creati sul momento** (Sudoku, Mahjong, Tubi, Unisci i colori, Cruciverba…), quindi non si ripetono mai, e ognuno di essi **si può sempre risolvere**.
 - **Avversari al computer** in tutti i giochi di carte e da tavolo con avversari, oppure **passatevi il telefono** per giocare con altre persone.
 - **Zoom con due dita in ogni gioco**, più lo zoom con un dito solo nella modalità una mano.
@@ -50,8 +50,8 @@ Carte (11) · Giochi da tavolo (14) · Rompicapo (26) · Giochi di abilità (3) 
 - **Carte:** Solitario · Buraco (canasta) · Cacheta (ramino) · Truco brasiliano · Spider · Celle libere · Piramide · Sueca (briscola a coppie) · Briscola · Cuori · Scopa a 15
 - **Giochi da tavolo:** Backgammon · Reversi · Dama · Scacchi · Scacchi cinesi · Scacchi coreani · Shogi · Go · Gomoku · Quattro in fila · Ludo · Mulino · Mancala · Battaglia navale
 - **Rompicapo:** Sudoku · Mahjong · Cruciverba · Tubi · Unisci i colori · Puntini · Cubo magico · Puzzle di blocchi · Gocce di colore · Solitario della Bastiglia · Trova le coppie · Segui i colori · Nonogramma · Kakuro · Sudoku delle somme · Cerca parole · Anagrammi · Parola del giorno · Indovina la parola · Crittogramma · Labirinto · Spegni le luci · Spingi casse · Unisci numeri · Tangram · Parcheggio · Bottiglie colorate
-- **Giochi di abilità:** Serpente · Flipper · Attraversare le vie
-- **Passatempi:** Cucciolo · Fattoria · Sentiero della vita · Viaggio
+- **Giochi di abilità:** Serpente · Flipper · Attraversare le vie · Anelli nell’acqua
+- **Passatempi:** Cucciolo · Fattoria · Sentiero della vita · Viaggio · Acquario
 
 I primi dieci giochi, più nel dettaglio:
 

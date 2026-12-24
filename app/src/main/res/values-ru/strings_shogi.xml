@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_shogi">Сёги</string>
-    <string name="howto_shogi">Японские шахматы. Нажмите на одну из своих фигур (они смотрят вверх), затем на зелёную точку. Взятые фигуры переходят на вашу сторону: нажмите на одну из них под доской, чтобы поставить её на свободную клетку. Поставьте мат королю компьютера, чтобы победить.</string>
+    <string name="howto_shogi">Японские шахматы. Взятые фигуры переходят на вашу сторону и могут вернуться на доску. Поставьте мат королю.</string>
     <string name="shogi_variant_standard">Сёги (9 × 9)</string>
     <string name="shogi_variant_standard_desc">Полная игра на доске 9 на 9.</string>
     <string name="shogi_variant_mini">Мини-сёги (5 × 5)</string>

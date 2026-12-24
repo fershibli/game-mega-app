@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_farm">Ферма</string>
-    <string name="howto_farm">Сажайте, поливайте и собирайте урожай; собирайте яйца, молоко и шерсть; продавайте в амбаре и выполняйте заказы соседей. Растения растут в реальном времени и никогда не вянут.</string>
+    <string name="howto_farm">Сажайте, собирайте урожай и заботьтесь о животных. Продавайте в амбаре и выполняйте заказы соседей без спешки.</string>
     <string name="farm_coins">Монеты: %1$d</string>
     <string name="farm_stars">Звёзды: %1$d</string>
     <string name="farm_tab_orders">Заказы</string>
@@ -206,7 +206,8 @@
     <string name="farm_mix_found_oven">Открытие! Новый рецепт: %1$s. Для него нужна дровяная печь: ничего не потрачено.</string>
     <string name="farm_mix_needs_oven">Для рецепта «%1$s» нужна дровяная печь. Ничего не потрачено.</string>
     <string name="farm_mix_baking">В печи: %1$s</string>
-    <string name="farm_shop">Купить</string>
+    <string name="farm_shop_pin">Магазин</string>
+    <string name="farm_shop_button">Сельский магазин, нажмите, чтобы купить грядки, животных и постройки</string>
     <string name="farm_shop_title">Купить и построить</string>
     <string name="farm_back_to_farm">Вернуться на ферму</string>
     <string name="farm_orders_ready">Готово к отправке: %1$d</string>
@@ -214,4 +215,23 @@
     <string name="farm_order_done_stamp">Доставлено</string>
     <string name="farm_order_sold_stamp">Продано</string>
     <string name="farm_new_order">Пришёл новый заказ.</string>
+    <string name="farm_up_track_feeder">Автокормушка</string>
+    <string name="farm_up_feeder">Животные едят сами</string>
+    <string name="farm_up_feeder_value">Места в кормушке: %1$d</string>
+    <string name="farm_feeder">Кормушка</string>
+    <string name="farm_feeder_title">Автокормушка</string>
+    <string name="farm_feeder_help">Голодные животные едят отсюда сами: сначала свой корм, которого хватает дольше, потом свою еду. Животное, у которого ждут все продукты, поест, как только их соберут.</string>
+    <string name="farm_feeder_room">В кормушке: %1$d из %2$d</string>
+    <string name="farm_feeder_row">В кормушке: %1$d · В амбаре: %2$d</string>
+    <string name="farm_feeder_for">Для: %1$s</string>
+    <string name="farm_feeder_take">Убрать 1</string>
+    <string name="farm_feeder_put">Положить 1</string>
+    <string name="farm_feeder_put_all">Положить всё</string>
+    <string name="farm_feeder_take_spoken">Убрать одну порцию: %1$s из кормушки</string>
+    <string name="farm_feeder_put_spoken">Положить одну порцию: %1$s в кормушку</string>
+    <string name="farm_feeder_put_all_spoken">Положить в кормушку всё, что поместится: %1$s</string>
+    <string name="farm_feeder_no_animals">В загоне пока нет животных. Их еда появится здесь, когда вы купите первое.</string>
+    <string name="farm_feeder_full">Кормушка полна.</string>
+    <string name="farm_feeder_tap">нажмите, чтобы наполнить</string>
+    <string name="farm_fed_feeder">поело из кормушки: %1$s · следующая еда через: %2$s</string>
 </resources>

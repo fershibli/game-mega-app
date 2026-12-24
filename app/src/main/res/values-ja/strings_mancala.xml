@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_mancala">マンカラ</string>
-    <string name="howto_mancala">自分の穴を1つ選ぶと、その中の種が反時計回りに次の穴へ1つずつまかれます。ルールに従って種を取りましょう。最後に種が多い人の勝ちです。</string>
+    <string name="howto_mancala">穴を1つ選び、その種を次の穴へまいていきます。最後に種が多い人の勝ちです。</string>
     <string name="mancala_variant_kalah">カラハ</string>
     <string name="mancala_variant_kalah_desc">6つの穴に4つずつの種と、ストアがあります。最後の種が自分のストアに入るともう一度、空の自分の穴に入ると向かいの種を取れます。</string>
     <string name="mancala_variant_oware">オワレ</string>

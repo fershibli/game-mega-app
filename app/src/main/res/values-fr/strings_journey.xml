@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_journey">Périple</string>
-    <string name="howto_journey">Une aventure paisible, au tour par tour. Choisissez un héros et un nom, parcourez la carte, ouvrez des coffres et rencontrez des amis. En combat, personne n\'est pressé : Attaquer, Magie, Se défendre ou utiliser un Objet. Chaque ennemi a un point faible, et Meilleur coup propose une bonne action. Si le groupe s\'évanouit, il se réveille reposé à l\'auberge sans rien perdre.</string>
+    <string name="howto_journey">Une aventure paisible au tour par tour : parcourez la carte, ouvrez des coffres et combattez sans hâte. Si le groupe s’évanouit, rien n’est perdu.</string>
     <string name="journey_create_title">Qui part à l\'aventure ?</string>
     <string name="journey_name">Nom</string>
     <string name="journey_start">Partir</string>
