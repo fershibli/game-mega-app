@@ -28,5 +28,6 @@ fun tutorialOf(game: GameId): Tutorial? = when (game) {
     GameId.WATER_RINGS -> waterRingsTutorial
     GameId.PLATFORMS -> io.github.fershibli.megagames.games.platforms.platformsTutorial
     GameId.DOMINO -> io.github.fershibli.megagames.games.domino.dominoTutorial
+    GameId.TRANCA -> io.github.fershibli.megagames.games.tranca.trancaTutorial
     else -> null
 }

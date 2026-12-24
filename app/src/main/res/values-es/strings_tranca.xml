@@ -15,4 +15,16 @@
     <string name="tranca_their_games">Sus juegos</string>
     <string name="tranca_red_threes">3 rojos: %1$s</string>
     <string name="tranca_locked">cerrado</string>
+    <string name="tutorial_tranca_goal">El objetivo: bajar juegos y quedarte sin cartas. Un juego es una escalera del mismo palo, como 4♥ 5♥ 6♥, o un trío de cartas del mismo valor.</string>
+    <string name="tutorial_tranca_pile">El pozo solo se puede tomar cuando su carta de arriba entra en un juego en el acto. Arriba está el 8♠.</string>
+    <string name="tutorial_tranca_choose_set">Tienes el 8♣ y el 8♦: con el 8♠ forman un trío.</string>
+    <string name="tutorial_tranca_take">Toca el pozo. Los tres 8 pasan a la mesa y el resto del pozo va a tu mano.</string>
+    <string name="tutorial_tranca_choose_run">El 4♥ vino con el pozo. Elige 4♥ 5♥ 6♥.</string>
+    <string name="tutorial_tranca_meld">Toca Bajar juego. La escalera pasa a la mesa.</string>
+    <string name="tutorial_tranca_wild">Cada 2 es un comodín: ocupa el lugar de cualquier carta, uno por juego.</string>
+    <string name="tutorial_tranca_canasta">7 o más cartas forman una canasta. Sin 2 comodín es limpia y vale 200; con uno, 100.</string>
+    <string name="tutorial_tranca_red">Los 3 rojos se bajan solos y recibes otra carta. Cada uno vale 100 si tu lado hace una canasta, y resta 100 si no.</string>
+    <string name="tutorial_tranca_black">Los 3 negros nunca entran en un juego. Elige el 3♠.</string>
+    <string name="tutorial_tranca_discard">Toca Descartar. Un 3 negro arriba cierra el pozo: el ordenador no puede tomarlo.</string>
+    <string name="tutorial_tranca_end">Cuando se acabe tu mano, tomas el muerto. Para cerrar necesitas una canasta limpia. ¡Buen juego!</string>
 </resources>

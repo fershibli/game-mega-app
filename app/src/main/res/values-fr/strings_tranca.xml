@@ -15,4 +15,16 @@
     <string name="tranca_their_games">Leurs combinaisons</string>
     <string name="tranca_red_threes">3 rouges : %1$s</string>
     <string name="tranca_locked">bloquée</string>
+    <string name="tutorial_tranca_goal">Le but : poser des combinaisons et vous débarrasser de vos cartes. Une combinaison est une suite de la même couleur, comme 4♥ 5♥ 6♥, ou trois cartes de même valeur.</string>
+    <string name="tutorial_tranca_pile">La défausse ne se prend que si sa carte du dessus entre aussitôt dans une combinaison. Dessus, il y a le 8♠.</string>
+    <string name="tutorial_tranca_choose_set">Vous avez le 8♣ et le 8♦ : avec le 8♠, ils font un brelan.</string>
+    <string name="tutorial_tranca_take">Touchez la défausse. Les trois 8 vont sur la table et le reste de la défausse arrive dans votre main.</string>
+    <string name="tutorial_tranca_choose_run">Le 4♥ est venu avec la défausse. Choisissez 4♥ 5♥ 6♥.</string>
+    <string name="tutorial_tranca_meld">Touchez Poser. La suite va sur la table.</string>
+    <string name="tutorial_tranca_wild">Chaque 2 est un joker : il remplace n’importe quelle carte, un par combinaison.</string>
+    <string name="tutorial_tranca_canasta">7 cartes ou plus font une canasta. Sans 2 joker elle est propre et vaut 200 ; avec un, 100.</string>
+    <string name="tutorial_tranca_red">Les 3 rouges se posent tout seuls et vous recevez une autre carte. Chacun vaut 100 si votre camp fait une canasta, et retire 100 sinon.</string>
+    <string name="tutorial_tranca_black">Les 3 noirs n’entrent jamais dans une combinaison. Choisissez le 3♠.</string>
+    <string name="tutorial_tranca_discard">Touchez Défausser. Un 3 noir sur le dessus bloque la défausse : l’ordinateur ne peut pas la prendre.</string>
+    <string name="tutorial_tranca_end">Quand votre main est vide, vous prenez le mort. Pour finir, il faut une canasta propre. Bon jeu !</string>
 </resources>

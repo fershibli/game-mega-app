@@ -15,4 +15,16 @@
     <string name="tranca_their_games">I loro giochi</string>
     <string name="tranca_red_threes">3 rossi: %1$s</string>
     <string name="tranca_locked">bloccati</string>
+    <string name="tutorial_tranca_goal">Lo scopo: calare giochi e restare senza carte. Un gioco è una scala dello stesso seme, come 4♥ 5♥ 6♥, o un tris di carte dello stesso valore.</string>
+    <string name="tutorial_tranca_pile">Gli scarti si possono prendere solo se la carta in cima entra subito in un gioco. In cima c’è l’8♠.</string>
+    <string name="tutorial_tranca_choose_set">Hai l’8♣ e l’8♦: con l’8♠ fanno un tris.</string>
+    <string name="tutorial_tranca_take">Tocca gli scarti. I tre 8 vanno sul tavolo e il resto degli scarti arriva nella tua mano.</string>
+    <string name="tutorial_tranca_choose_run">Il 4♥ è arrivato con gli scarti. Scegli 4♥ 5♥ 6♥.</string>
+    <string name="tutorial_tranca_meld">Tocca Cala. La scala va sul tavolo.</string>
+    <string name="tutorial_tranca_wild">Ogni 2 è un jolly: prende il posto di qualsiasi carta, uno per gioco.</string>
+    <string name="tutorial_tranca_canasta">7 o più carte fanno una canasta. Senza 2 jolly è pulita e vale 200; con uno, 100.</string>
+    <string name="tutorial_tranca_red">I 3 rossi si calano da soli e ricevi un’altra carta. Ognuno vale 100 se la tua squadra fa una canasta, e toglie 100 se no.</string>
+    <string name="tutorial_tranca_black">I 3 neri non entrano mai in un gioco. Scegli il 3♠.</string>
+    <string name="tutorial_tranca_discard">Tocca Scarta. Un 3 nero in cima blocca gli scarti: il computer non può prenderli.</string>
+    <string name="tutorial_tranca_end">Quando finisci le carte, prendi il pozzetto. Per chiudere serve una canasta pulita. Buon gioco!</string>
 </resources>

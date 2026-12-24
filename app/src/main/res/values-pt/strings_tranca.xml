@@ -15,4 +15,16 @@
     <string name="tranca_their_games">Jogos deles</string>
     <string name="tranca_red_threes">3 vermelhos: %1$s</string>
     <string name="tranca_locked">trancado</string>
+    <string name="tutorial_tranca_goal">O objetivo: baixar jogos e ficar sem cartas. Um jogo é uma sequência do mesmo naipe, como 4♥ 5♥ 6♥, ou uma trinca de cartas do mesmo valor.</string>
+    <string name="tutorial_tranca_pile">O lixo só pode ser pego quando a carta de cima entra num jogo na hora. Em cima está o 8♠.</string>
+    <string name="tutorial_tranca_choose_set">Você tem o 8♣ e o 8♦: com o 8♠ eles formam uma trinca.</string>
+    <string name="tutorial_tranca_take">Toque no lixo. Os três 8 vão para a mesa e o resto do lixo vem para a sua mão.</string>
+    <string name="tutorial_tranca_choose_run">O 4♥ veio com o lixo. Escolha 4♥ 5♥ 6♥.</string>
+    <string name="tutorial_tranca_meld">Toque em Baixar jogo. A sequência vai para a mesa.</string>
+    <string name="tutorial_tranca_wild">Todo 2 é curinga: ele ocupa o lugar de qualquer carta, um por jogo.</string>
+    <string name="tutorial_tranca_canasta">7 ou mais cartas formam uma canastra. Sem 2 curinga ela é limpa e vale 200; com um, 100.</string>
+    <string name="tutorial_tranca_red">O 3 vermelho baixa sozinho e você ganha outra carta. Cada um vale 100 se a sua dupla fizer canastra, e tira 100 se não fizer.</string>
+    <string name="tutorial_tranca_black">O 3 preto nunca entra num jogo. Escolha o 3♠.</string>
+    <string name="tutorial_tranca_discard">Toque em Descartar. Um 3 preto em cima tranca o lixo: o computador não pode pegá-lo.</string>
+    <string name="tutorial_tranca_end">Quando a sua mão acabar, você pega o morto. Para bater, precisa de uma canastra limpa. Bom jogo!</string>
 </resources>

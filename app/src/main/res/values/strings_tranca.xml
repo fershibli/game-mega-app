@@ -15,4 +15,16 @@
     <string name="tranca_their_games">Their melds</string>
     <string name="tranca_red_threes">Red 3s: %1$s</string>
     <string name="tranca_locked">locked</string>
+    <string name="tutorial_tranca_goal">The goal: lay down melds and get rid of your cards. A meld is a run of one suit, like 4♥ 5♥ 6♥, or three cards of the same rank.</string>
+    <string name="tutorial_tranca_pile">The pile can only be taken when its top card goes into a meld at once. On top is the 8♠.</string>
+    <string name="tutorial_tranca_choose_set">You have the 8♣ and the 8♦: with the 8♠ they make three of a kind.</string>
+    <string name="tutorial_tranca_take">Touch the pile. The three 8s go to the table and the rest of the pile comes to your hand.</string>
+    <string name="tutorial_tranca_choose_run">The 4♥ came with the pile. Choose 4♥ 5♥ 6♥.</string>
+    <string name="tutorial_tranca_meld">Touch Lay down. The run goes to the table.</string>
+    <string name="tutorial_tranca_wild">Every 2 is a wild card: it takes the place of any card, one per meld.</string>
+    <string name="tutorial_tranca_canasta">7 or more cards make a canasta. Without a wild 2 it is clean and worth 200; with one, 100.</string>
+    <string name="tutorial_tranca_red">Red 3s go down by themselves and you get another card. Each one is worth 100 if your side makes a canasta, and takes off 100 if not.</string>
+    <string name="tutorial_tranca_black">Black 3s never go into a meld. Choose the 3♠.</string>
+    <string name="tutorial_tranca_discard">Touch Discard. A black 3 on top locks the pile: the computer can\'t take it.</string>
+    <string name="tutorial_tranca_end">When your hand runs out, you pick up the morto. To go out you need a clean canasta. Have a good game!</string>
 </resources>

@@ -15,4 +15,16 @@
     <string name="tranca_their_games">Их комбинации</string>
     <string name="tranca_red_threes">Красные тройки: %1$s</string>
     <string name="tranca_locked">заперт</string>
+    <string name="tutorial_tranca_goal">Цель: выкладывать комбинации и избавиться от карт. Комбинация — это последовательность одной масти, например 4♥ 5♥ 6♥, или три карты одного достоинства.</string>
+    <string name="tutorial_tranca_pile">Сброс можно забрать, только если его верхняя карта сразу входит в комбинацию. Сверху лежит 8♠.</string>
+    <string name="tutorial_tranca_choose_set">У вас есть 8♣ и 8♦: вместе с 8♠ это три карты одного достоинства.</string>
+    <string name="tutorial_tranca_take">Нажмите на сброс. Три восьмёрки лягут на стол, а остальной сброс придёт к вам в руку.</string>
+    <string name="tutorial_tranca_choose_run">4♥ пришла вместе со сбросом. Выберите 4♥ 5♥ 6♥.</string>
+    <string name="tutorial_tranca_meld">Нажмите «Выложить». Последовательность ляжет на стол.</string>
+    <string name="tutorial_tranca_wild">Каждая двойка — джокер: она заменяет любую карту, одна на комбинацию.</string>
+    <string name="tutorial_tranca_canasta">7 карт или больше — это канаста. Без двойки-джокера она чистая и стоит 200, с ней — 100.</string>
+    <string name="tutorial_tranca_red">Красные тройки выкладываются сами, и вы получаете другую карту. Каждая стоит 100, если ваша сторона сделает канасту, и отнимает 100, если нет.</string>
+    <string name="tutorial_tranca_black">Чёрные тройки никогда не входят в комбинацию. Выберите 3♠.</string>
+    <string name="tutorial_tranca_discard">Нажмите «Сбросить». Чёрная тройка сверху запирает сброс: компьютер не может его забрать.</string>
+    <string name="tutorial_tranca_end">Когда карты в руке закончатся, вы берёте прикуп. Чтобы закончить, нужна чистая канаста. Удачной игры!</string>
 </resources>

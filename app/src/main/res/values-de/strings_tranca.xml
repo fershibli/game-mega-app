@@ -15,4 +15,16 @@
     <string name="tranca_their_games">Ihre Kombinationen</string>
     <string name="tranca_red_threes">Rote Dreien: %1$s</string>
     <string name="tranca_locked">gesperrt</string>
+    <string name="tutorial_tranca_goal">Das Ziel: Kombinationen auslegen und die Karten loswerden. Eine Kombination ist eine Folge derselben Farbe, wie 4♥ 5♥ 6♥, oder drei gleiche Karten.</string>
+    <string name="tutorial_tranca_pile">Die Ablage darf man nur nehmen, wenn ihre oberste Karte sofort in eine Kombination kommt. Oben liegt die 8♠.</string>
+    <string name="tutorial_tranca_choose_set">Du hast die 8♣ und die 8♦: Mit der 8♠ sind es drei gleiche Karten.</string>
+    <string name="tutorial_tranca_take">Tippe auf die Ablage. Die drei Achten kommen auf den Tisch, der Rest der Ablage auf deine Hand.</string>
+    <string name="tutorial_tranca_choose_run">Die 4♥ kam mit der Ablage. Wähle 4♥ 5♥ 6♥.</string>
+    <string name="tutorial_tranca_meld">Tippe auf Auslegen. Die Folge kommt auf den Tisch.</string>
+    <string name="tutorial_tranca_wild">Jede Zwei ist ein Joker: Sie ersetzt jede Karte, eine pro Kombination.</string>
+    <string name="tutorial_tranca_canasta">7 oder mehr Karten sind eine Canasta. Ohne Joker-Zwei ist sie rein und zählt 200, mit einer 100.</string>
+    <string name="tutorial_tranca_red">Rote Dreien legen sich von selbst aus, und du bekommst eine neue Karte. Jede zählt 100, wenn deine Seite eine Canasta macht, sonst kostet sie 100.</string>
+    <string name="tutorial_tranca_black">Schwarze Dreien kommen nie in eine Kombination. Wähle die 3♠.</string>
+    <string name="tutorial_tranca_discard">Tippe auf Ablegen. Eine schwarze Drei oben sperrt die Ablage: Der Computer kann sie nicht nehmen.</string>
+    <string name="tutorial_tranca_end">Wenn deine Hand leer ist, nimmst du den Reservestapel. Zum Ausmachen brauchst du eine reine Canasta. Viel Spaß!</string>
 </resources>

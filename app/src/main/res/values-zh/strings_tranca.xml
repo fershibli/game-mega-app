@@ -15,4 +15,16 @@
     <string name="tranca_their_games">对方的牌组</string>
     <string name="tranca_red_threes">红3：%1$s</string>
     <string name="tranca_locked">已锁</string>
+    <string name="tutorial_tranca_goal">目标：放出牌组，把手里的牌出完。牌组是同花色的顺子，比如 4♥ 5♥ 6♥，或者3张同点数的牌。</string>
+    <string name="tutorial_tranca_pile">只有当最上面的牌能马上放进牌组时，才能拿走弃牌堆。最上面是8♠。</string>
+    <string name="tutorial_tranca_choose_set">你有8♣和8♦：加上8♠就是3张同点数的牌。</string>
+    <string name="tutorial_tranca_take">点弃牌堆。三张8放到桌上，弃牌堆里其余的牌进到你手里。</string>
+    <string name="tutorial_tranca_choose_run">4♥是跟着弃牌堆来的。选 4♥ 5♥ 6♥。</string>
+    <string name="tutorial_tranca_meld">点“放到桌上”。顺子放到桌上。</string>
+    <string name="tutorial_tranca_wild">所有的2都是百搭牌：可以代替任何一张牌，每个牌组只能有一张。</string>
+    <string name="tutorial_tranca_canasta">7张或更多的牌组成卡纳斯塔。没有百搭2就是干净的，值200分；有一张就是100分。</string>
+    <string name="tutorial_tranca_red">红3会自己放到桌上，你再补一张牌。如果你这边组成了卡纳斯塔，每张红3加100分，否则扣100分。</string>
+    <string name="tutorial_tranca_black">黑3永远不能放进牌组。选3♠。</string>
+    <string name="tutorial_tranca_discard">点“弃牌”。黑3在最上面会锁住弃牌堆：电脑不能拿走。</string>
+    <string name="tutorial_tranca_end">手里的牌出完后，你会拿到备用牌。要出完牌结束，需要一个干净的卡纳斯塔。祝你玩得开心！</string>
 </resources>
