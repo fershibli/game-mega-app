@@ -342,8 +342,8 @@ private fun TrancaScreen(state: MutableState<TrancaState>, host: GameHost) {
                         RummyMelds(s.melds[other], meldCard, french, onClick = null, look = ::trancaLook)
                     }
 
-                    // Deck, pile and mortos
-                    Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    // Deck, pile and mortos; with big letters the mortos go to the next line instead of squeezing.
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                         RummyPile(stringResource(R.string.buraco_deck) + " (${s.stock.size})", (60 * scale).dp, enabled = myTurn && !s.drawn && guide.lets("draw"), place = "draw", onClick = {
                             draw()
                             guide?.completed()
