@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_tranca">Tranca (canasta)</string>
+    <string name="howto_tranca">Posez des suites de la même couleur ou des brelans. Les 2 sont des jokers, les 3 rouges rapportent et les 3 noirs bloquent la défausse.</string>
+    <string name="tranca_meld">Poser</string>
+    <string name="tranca_prompt_draw">À vous : piochez une carte, ou prenez la défausse si sa carte du dessus entre dans une combinaison</string>
+    <string name="tranca_prompt_locked">Un 3 noir bloque la défausse : piochez une carte</string>
+    <string name="tranca_prompt_play">Choisissez 3 cartes ou plus à poser, ou une carte à défausser</string>
+    <string name="tranca_prompt_add">Touchez une de vos combinaisons pour y ajouter les cartes choisies</string>
+    <string name="tranca_err_invalid">Ces cartes ne forment pas une combinaison : une suite de la même couleur du 4 à l’as, ou trois cartes de même valeur, avec un seul 2 joker et sans 3.</string>
+    <string name="tranca_err_pile">La carte du dessus de la défausse doit entrer dans une combinaison : choisissez deux cartes qui vont avec, ou touchez une de vos combinaisons.</string>
+    <string name="tranca_err_locked">Un 3 noir bloque la défausse : personne ne la prend avant qu’une autre carte le couvre.</string>
+    <string name="tranca_your_games">Vos combinaisons</string>
+    <string name="tranca_our_games">Nos combinaisons</string>
+    <string name="tranca_their_games">Leurs combinaisons</string>
+    <string name="tranca_red_threes">3 rouges : %1$s</string>
+    <string name="tranca_locked">bloquée</string>
+</resources>

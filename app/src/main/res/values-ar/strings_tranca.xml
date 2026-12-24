@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_tranca">ترانكا (كاناستا)</string>
+    <string name="howto_tranca">ضع متتاليات من الشكل نفسه أو مجموعات من القيمة نفسها. كل 2 جوكر، و3 الحمراء تمنح نقاطًا، و3 السوداء تقفل الكومة.</string>
+    <string name="tranca_meld">ضع على الطاولة</string>
+    <string name="tranca_prompt_draw">دورك: اسحب ورقة، أو خذ الكومة إذا دخلت ورقتها العليا في مجموعة</string>
+    <string name="tranca_prompt_locked">ورقة 3 سوداء تقفل الكومة: اسحب ورقة</string>
+    <string name="tranca_prompt_play">اختر 3 أوراق أو أكثر لتضعها على الطاولة، أو ورقة واحدة لترميها</string>
+    <string name="tranca_prompt_add">المس إحدى مجموعاتك لتضيف إليها الأوراق المختارة</string>
+    <string name="tranca_err_invalid">هذه الأوراق لا تكوّن مجموعة: متتالية من الشكل نفسه من 4 إلى الآس، أو ثلاث أوراق من القيمة نفسها، مع ورقة 2 جوكر واحدة على الأكثر ومن دون 3.</string>
+    <string name="tranca_err_pile">يجب أن تدخل الورقة العليا من الكومة في مجموعة: اختر ورقتين تناسبانها، أو المس إحدى مجموعاتك.</string>
+    <string name="tranca_err_locked">ورقة 3 سوداء تقفل الكومة: لا يأخذها أحد حتى تغطيها ورقة أخرى.</string>
+    <string name="tranca_your_games">مجموعاتك</string>
+    <string name="tranca_our_games">مجموعاتنا</string>
+    <string name="tranca_their_games">مجموعاتهم</string>
+    <string name="tranca_red_threes">أوراق 3 الحمراء: %1$s</string>
+    <string name="tranca_locked">مقفلة</string>
+</resources>

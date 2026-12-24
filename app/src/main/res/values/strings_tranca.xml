@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_tranca">Tranca (canasta)</string>
+    <string name="howto_tranca">Lay down runs of one suit or sets of a kind. Twos are wild, red 3s score and black 3s lock the pile.</string>
+    <string name="tranca_meld">Lay down</string>
+    <string name="tranca_prompt_draw">Your turn: draw a card, or take the pile if its top card goes into a meld</string>
+    <string name="tranca_prompt_locked">A black 3 locks the pile: draw a card</string>
+    <string name="tranca_prompt_play">Select 3 or more cards to lay down, or one card to discard</string>
+    <string name="tranca_prompt_add">Tap one of your melds to add the selected cards</string>
+    <string name="tranca_err_invalid">These cards do not make a meld: a run of one suit from 4 to ace, or three of the same rank, with at most one wild 2 and no 3s.</string>
+    <string name="tranca_err_pile">The top card of the pile must go into a meld: select two cards that go with it, or tap one of your melds.</string>
+    <string name="tranca_err_locked">A black 3 locks the pile: nobody can take it until another card covers it.</string>
+    <string name="tranca_your_games">Your melds</string>
+    <string name="tranca_our_games">Our melds</string>
+    <string name="tranca_their_games">Their melds</string>
+    <string name="tranca_red_threes">Red 3s: %1$s</string>
+    <string name="tranca_locked">locked</string>
+</resources>

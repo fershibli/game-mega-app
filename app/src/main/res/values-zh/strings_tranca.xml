@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_tranca">特兰卡（卡纳斯塔）</string>
+    <string name="howto_tranca">放出同花色的顺子或同点数的牌组。2是百搭牌，红3加分，黑3会锁住弃牌堆。</string>
+    <string name="tranca_meld">放到桌上</string>
+    <string name="tranca_prompt_draw">轮到你：摸一张牌；如果弃牌堆最上面的牌能放进牌组，也可以拿走弃牌堆</string>
+    <string name="tranca_prompt_locked">黑3锁住了弃牌堆：请摸一张牌</string>
+    <string name="tranca_prompt_play">选3张或更多牌放到桌上，或选1张牌弃掉</string>
+    <string name="tranca_prompt_add">点你的一个牌组，把选中的牌加进去</string>
+    <string name="tranca_err_invalid">这些牌组不成牌组：要么是从4到A的同花色顺子，要么是3张同点数的牌；最多一张百搭2，不能有3。</string>
+    <string name="tranca_err_pile">弃牌堆最上面的牌必须放进牌组：选两张和它相配的牌，或点你的一个牌组。</string>
+    <string name="tranca_err_locked">黑3锁住了弃牌堆：在别的牌盖住它之前，谁都不能拿。</string>
+    <string name="tranca_your_games">你的牌组</string>
+    <string name="tranca_our_games">我们的牌组</string>
+    <string name="tranca_their_games">对方的牌组</string>
+    <string name="tranca_red_threes">红3：%1$s</string>
+    <string name="tranca_locked">已锁</string>
+</resources>

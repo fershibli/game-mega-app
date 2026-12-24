@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_tranca">Транка (канаста)</string>
+    <string name="howto_tranca">Выкладывайте последовательности одной масти или карты одного достоинства. Двойки — джокеры, красные тройки дают очки, а чёрные запирают сброс.</string>
+    <string name="tranca_meld">Выложить</string>
+    <string name="tranca_prompt_draw">Ваш ход: возьмите карту или заберите сброс, если его верхняя карта входит в комбинацию</string>
+    <string name="tranca_prompt_locked">Чёрная тройка запирает сброс: возьмите карту</string>
+    <string name="tranca_prompt_play">Выберите 3 карты или больше, чтобы выложить, или одну карту, чтобы сбросить</string>
+    <string name="tranca_prompt_add">Нажмите на свою комбинацию, чтобы добавить выбранные карты</string>
+    <string name="tranca_err_invalid">Эти карты не образуют комбинацию: последовательность одной масти от 4 до туза или три карты одного достоинства, не больше одной двойки-джокера и без троек.</string>
+    <string name="tranca_err_pile">Верхняя карта сброса должна войти в комбинацию: выберите две подходящие к ней карты или нажмите на свою комбинацию.</string>
+    <string name="tranca_err_locked">Чёрная тройка запирает сброс: его никто не берёт, пока её не накроет другая карта.</string>
+    <string name="tranca_your_games">Ваши комбинации</string>
+    <string name="tranca_our_games">Наши комбинации</string>
+    <string name="tranca_their_games">Их комбинации</string>
+    <string name="tranca_red_threes">Красные тройки: %1$s</string>
+    <string name="tranca_locked">заперт</string>
+</resources>

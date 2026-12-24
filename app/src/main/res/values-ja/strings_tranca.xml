@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_tranca">トランカ（カナスタ）</string>
+    <string name="howto_tranca">同じマークの続き札か、同じ数字の組を場に出します。2はジョーカー、赤い3は得点、黒い3は捨て札をロックします。</string>
+    <string name="tranca_meld">場に出す</string>
+    <string name="tranca_prompt_draw">あなたの番：カードを引くか、いちばん上の札が組に入るなら捨て札を取ります</string>
+    <string name="tranca_prompt_locked">黒い3が捨て札をロックしています：カードを引いてください</string>
+    <string name="tranca_prompt_play">場に出すカードを3枚以上、または捨てるカードを1枚選んでください</string>
+    <string name="tranca_prompt_add">自分の組をタップすると、選んだカードを加えます</string>
+    <string name="tranca_err_invalid">この組み合わせは組になりません：4からエースまでの同じマークの続き札か、同じ数字3枚で、ジョーカーの2は1枚まで、3は使えません。</string>
+    <string name="tranca_err_pile">捨て札のいちばん上の札を組に入れる必要があります：合う札を2枚選ぶか、自分の組をタップしてください。</string>
+    <string name="tranca_err_locked">黒い3が捨て札をロックしています：ほかの札で隠れるまで誰も取れません。</string>
+    <string name="tranca_your_games">あなたの組</string>
+    <string name="tranca_our_games">私たちの組</string>
+    <string name="tranca_their_games">相手の組</string>
+    <string name="tranca_red_threes">赤い3：%1$s</string>
+    <string name="tranca_locked">ロック中</string>
+</resources>

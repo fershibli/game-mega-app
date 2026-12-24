@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_tranca">Tranca</string>
+    <string name="howto_tranca">Baixe sequências do mesmo naipe ou trincas. O 2 é curinga, o 3 vermelho vale pontos e o 3 preto tranca o lixo.</string>
+    <string name="tranca_meld">Baixar jogo</string>
+    <string name="tranca_prompt_draw">Sua vez: compre uma carta, ou pegue o lixo se a carta de cima entrar num jogo</string>
+    <string name="tranca_prompt_locked">Um 3 preto tranca o lixo: compre uma carta</string>
+    <string name="tranca_prompt_play">Escolha 3 ou mais cartas para baixar, ou uma carta para descartar</string>
+    <string name="tranca_prompt_add">Toque num dos seus jogos para juntar as cartas escolhidas</string>
+    <string name="tranca_err_invalid">Essas cartas não formam um jogo: sequência do mesmo naipe do 4 ao Ás, ou trinca do mesmo valor, com no máximo um 2 curinga e sem 3.</string>
+    <string name="tranca_err_pile">A carta de cima do lixo precisa entrar num jogo: escolha duas cartas que combinem com ela, ou toque num dos seus jogos.</string>
+    <string name="tranca_err_locked">Um 3 preto tranca o lixo: ninguém pega até outra carta cobrir o 3.</string>
+    <string name="tranca_your_games">Seus jogos</string>
+    <string name="tranca_our_games">Nossos jogos</string>
+    <string name="tranca_their_games">Jogos deles</string>
+    <string name="tranca_red_threes">3 vermelhos: %1$s</string>
+    <string name="tranca_locked">trancado</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_tranca">Tranca (Canasta)</string>
+    <string name="howto_tranca">Lege Folgen derselben Farbe oder Sätze gleicher Karten aus. Zweien sind Joker, rote Dreien zählen und schwarze Dreien sperren die Ablage.</string>
+    <string name="tranca_meld">Auslegen</string>
+    <string name="tranca_prompt_draw">Du bist dran: Ziehe eine Karte, oder nimm die Ablage, wenn ihre oberste Karte in eine Kombination passt</string>
+    <string name="tranca_prompt_locked">Eine schwarze Drei sperrt die Ablage: Ziehe eine Karte</string>
+    <string name="tranca_prompt_play">Wähle 3 oder mehr Karten zum Auslegen, oder eine Karte zum Ablegen</string>
+    <string name="tranca_prompt_add">Tippe auf eine deiner Kombinationen, um die gewählten Karten anzulegen</string>
+    <string name="tranca_err_invalid">Diese Karten ergeben keine Kombination: eine Folge derselben Farbe von 4 bis Ass oder drei gleiche Karten, mit höchstens einer Zwei als Joker und ohne Dreien.</string>
+    <string name="tranca_err_pile">Die oberste Karte der Ablage muss in eine Kombination: Wähle zwei Karten, die dazu passen, oder tippe auf eine deiner Kombinationen.</string>
+    <string name="tranca_err_locked">Eine schwarze Drei sperrt die Ablage: Niemand nimmt sie, bis eine andere Karte sie bedeckt.</string>
+    <string name="tranca_your_games">Deine Kombinationen</string>
+    <string name="tranca_our_games">Unsere Kombinationen</string>
+    <string name="tranca_their_games">Ihre Kombinationen</string>
+    <string name="tranca_red_threes">Rote Dreien: %1$s</string>
+    <string name="tranca_locked">gesperrt</string>
+</resources>

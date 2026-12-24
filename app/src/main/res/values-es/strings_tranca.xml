@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_tranca">Tranca (canasta)</string>
+    <string name="howto_tranca">Baja escaleras del mismo palo o tríos del mismo valor. Los 2 son comodines, los 3 rojos suman y los 3 negros cierran el pozo.</string>
+    <string name="tranca_meld">Bajar juego</string>
+    <string name="tranca_prompt_draw">Tu turno: roba una carta, o toma el pozo si su carta de arriba entra en un juego</string>
+    <string name="tranca_prompt_locked">Un 3 negro cierra el pozo: roba una carta</string>
+    <string name="tranca_prompt_play">Elige 3 o más cartas para bajar, o una carta para descartar</string>
+    <string name="tranca_prompt_add">Toca uno de tus juegos para añadir las cartas elegidas</string>
+    <string name="tranca_err_invalid">Estas cartas no forman un juego: una escalera del mismo palo del 4 al as, o tres del mismo valor, con un solo 2 comodín y sin 3.</string>
+    <string name="tranca_err_pile">La carta de arriba del pozo tiene que entrar en un juego: elige dos cartas que vayan con ella, o toca uno de tus juegos.</string>
+    <string name="tranca_err_locked">Un 3 negro cierra el pozo: nadie lo toma hasta que otra carta lo cubra.</string>
+    <string name="tranca_your_games">Tus juegos</string>
+    <string name="tranca_our_games">Nuestros juegos</string>
+    <string name="tranca_their_games">Sus juegos</string>
+    <string name="tranca_red_threes">3 rojos: %1$s</string>
+    <string name="tranca_locked">cerrado</string>
+</resources>
