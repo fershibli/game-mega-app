@@ -59,7 +59,7 @@ Mili Games はアプリストアにはなく、GitHub のページからイン�
 
 いくつかのゲームは、そばにいる人どうしで1台のスマホを交代しながら遊べます。ゲームのページの「**どうやって遊びますか？**」で「**交代で遊ぶ（このスマホで）**」を選んでください。コンピューターとは対戦しないので、むずかしさは聞かれません。番が変わるたびに、次は誰の番かが画面に出ます。盤は回転しません。「**一手戻す**」は1手だけ戻します。対応するゲーム：リバーシ、チェッカー、チェス、バックギャモン、シャンチー（中国象棋）、チャンギ（朝鮮将棋）、将棋、囲碁、五目並べ、四目並べ、ナイン・メンズ・モリス、マンカラ、ルドー。バックギャモンではそれぞれが自分でサイコロを振ります。ルドーは2〜4人で、ゲームのページで「**何人で遊びますか？**」も聞かれます。前回の答えがはじめから選ばれています。
 
-カードゲームもこの方法で遊べます：ブラコ（カナスタ）、カシェタ（ラミー）、トルーコ（ブラフ）、スエカ（切り札）、ビスカ（ブリスコラ）、ハーツ、エスコバ（スコパ）。ほかに「人生の道」と「海戦ゲーム」も遊べます。これらのゲームでは、次の人がボタンを押すまで、番の合間の画面が各プレイヤーの手札や船を隠します。
+カードゲームもこの方法で遊べます：ブラコ（カナスタ）、カシェタ（ラミー）、トルーコ（ブラフ）、スエカ（切り札）、ビスカ（ブリスコラ）、ハーツ、エスコバ（スコパ）、ドミノ。ほかに「人生の道」と「海戦ゲーム」も遊べます。これらのゲームでは、次の人がボタンを押すまで、番の合間の画面が各プレイヤーの手札や船を隠します。
 
 ## 自動保存と続きから遊ぶ
 
@@ -127,7 +127,7 @@ Mili Games はアプリストアにはなく、GitHub のページからイン�
 
 ゲームは全部で61種類あり、ホーム画面と同じグループに分かれています。名前のリンクから、そのゲームの「遊び方」のページが開けます。アプリに出るページと同じものです。
 
-- **トランプ（11）：** [ソリティア](games/solitaire.md) · [ブラコ（カナスタ）](games/buraco.md) · [カシェタ（ラミー）](games/cacheta.md) · [トルーコ（ブラフ）](games/truco.md) · [スパイダー](games/spider.md) · [フリーセル](games/freecell.md) · [ピラミッド](games/pyramid.md) · [スエカ（切り札）](games/sueca.md) · [ビスカ（ブリスコラ）](games/bisca.md) · [ハーツ](games/hearts.md) · [エスコバ（スコパ）](games/escova.md)
+- **トランプ（12）：** [ソリティア](games/solitaire.md) · [ブラコ（カナスタ）](games/buraco.md) · [カシェタ（ラミー）](games/cacheta.md) · [トルーコ（ブラフ）](games/truco.md) · [スパイダー](games/spider.md) · [フリーセル](games/freecell.md) · [ピラミッド](games/pyramid.md) · [スエカ（切り札）](games/sueca.md) · [ビスカ（ブリスコラ）](games/bisca.md) · [ハーツ](games/hearts.md) · [エスコバ（スコパ）](games/escova.md) · [ドミノ](games/domino.md)
 - **ボードゲーム（14）：** [バックギャモン](games/backgammon.md) · [リバーシ](games/reversi.md) · [チェッカー](games/checkers.md) · [チェス](games/chess.md) · [シャンチー（中国象棋）](games/xiangqi.md) · [チャンギ（朝鮮将棋）](games/janggi.md) · [将棋](games/shogi.md) · [囲碁](games/go.md) · [五目並べ](games/gomoku.md) · [四目並べ](games/fourinrow.md) · [ルドー](games/ludo.md) · [ナイン・メンズ・モリス](games/morris.md) · [マンカラ](games/mancala.md) · [海戦ゲーム](games/battleship.md)
 - **パズル（27）：** [ナンプレ](games/sudoku.md) · [麻雀ソリティア](games/mahjong.md) · [クロスワード](games/crossword.md) · [パイプつなぎ](games/pipes.md) · [色つなぎ](games/connect.md) · [ドットつなぎ](games/dots.md) · [キューブパズル](games/cube.md) · [ブロックパズル](games/blocks.md) · [カラードロップ](games/pairs.md) · [ペグ・ソリテール](games/pegs.md) · [神経衰弱](games/memory.md) · [色をまねして](games/sequence.md) · [ノノグラム](games/nonogram.md) · [たし算クロス](games/kakuro.md) · [キラーナンプレ](games/killer.md) · [ワードサーチ](games/wordsearch.md) · [アナグラム](games/anagram.md) · [今日のことば](games/dayword.md) · [言葉あて](games/guessword.md) · [暗号パズル](games/cryptogram.md) · [迷路](games/maze.md) · [ライトを消そう](games/lights.md) · [箱押し](games/boxes.md) · [数字あわせ](games/merge.md) · [タングラム](games/tangram.md) · [駐車場](games/parking.md) · [色のびん](games/bottles.md)
 - **腕だめしゲーム（5）：** [ヘビ](games/snake.md) · [ピンボール](games/pinball.md) · [道わたり](games/crossing.md) · [水中わなげ](games/waterrings.md) · [ぴょんぴょん子ねこ](games/platforms.md)

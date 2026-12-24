@@ -1969,6 +1969,62 @@ class ScreenshotTest {
         cats = io.github.fershibli.megagames.games.platforms.PlatformsCats(listOf(0, 1, 2, 3, 4, 5, 6, 7), 5))
     @Test fun platformsStartPt() = startShot("start_platforms_pt", GameId.PLATFORMS, GameChoices(), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun tutorialPlatformsPt() = lessonShot("tutorial_platforms_pt", GameId.PLATFORMS, io.github.fershibli.megagames.games.platforms.platformsTutorial, tryStep = 4)
+
+    /**
+     * Dominoes: a hand played by the computers from a seeded deal until the line has [lineAtLeast]
+     * tiles and it is your turn (with a tile that fits both ends, chosen, when [both]); or played to
+     * its end when [handOver].
+     */
+    private fun dominoState(seats: Int, lineAtLeast: Int, both: Boolean, handOver: Boolean = false): io.github.fershibli.megagames.games.domino.DominoState {
+        val d = io.github.fershibli.megagames.games.domino.Domino
+        val ai = io.github.fershibli.megagames.games.domino.DominoAi
+        for (seed in 0 until 500) {
+            val random = kotlin.random.Random(seed)
+            var st = d.newGame(seats, random).copy(scores = listOf(18, 12))
+            while (!st.handOver) {
+                if (handOver) {
+                    st = ai.step(st, Difficulty.MEDIUM, random)
+                    continue
+                }
+                val ready = st.turn == 0 && st.line.size >= lineAtLeast && st.hands.drop(1).all { it.size >= 3 } &&
+                    (!both || st.hands[0].any { d.endsFor(st, it).size == 2 })
+                if (ready) return st
+                st = ai.step(st, Difficulty.MEDIUM, random)
+            }
+            if (handOver && st.result?.outSeat == 0) return st
+        }
+        error("no sample")
+    }
+
+    private fun dominoShot(name: String, settings: Settings, state: io.github.fershibli.megagames.games.domino.DominoState, choose: Boolean = false) {
+        val json = io.github.fershibli.megagames.core.AppJson.encodeToJsonElement(io.github.fershibli.megagames.games.domino.DominoState.serializer(), state)
+        val host = GameHost(GameId.DOMINO, Difficulty.MEDIUM, json, null, null, io.github.fershibli.megagames.core.PlaySetup(seats = state.seats)) {}
+        rule.setContent {
+            MegaGamesTheme(settings) {
+                Column(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
+                    TopBar(stringResource(GameId.DOMINO.title), {})
+                    Box(Modifier.weight(1f)) { GameContent(GameId.DOMINO, host) }
+                }
+            }
+        }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("domino-line").fetchSemanticsNodes().isNotEmpty() }
+        if (choose) {
+            val tile = state.hands[0].first { io.github.fershibli.megagames.games.domino.Domino.endsFor(state, it).size == 2 }
+            rule.onNodeWithTag("domino-tile-$tile").performClick()
+        }
+        rule.waitForIdle()
+        save(name)
+    }
+    @Test fun domino() = dominoShot("game_domino", Settings(), dominoState(2, 9, both = true), choose = true)
+    @Test fun dominoPt() = dominoShot("game_domino_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), dominoState(2, 9, both = true), choose = true)
+    @Test fun dominoPairsPt() = dominoShot("game_domino_pairs_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), dominoState(4, 15, both = false))
+    @Test fun dominoPairsDark() = dominoShot("game_domino_pairs_dark", Settings(darkMode = true), dominoState(4, 15, both = false))
+    @Test fun dominoHighContrast() = dominoShot("game_domino_high_contrast", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST), dominoState(2, 12, both = false))
+    @Test fun dominoBigTextPt() = dominoShot("game_domino_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX), dominoState(2, 6, both = false))
+    @Test fun dominoHandOverPt() = dominoShot("game_domino_hand_over_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), dominoState(4, 0, both = false, handOver = true))
+    @Test fun dominoHandOverTwoDarkPt() = dominoShot("game_domino_hand_over_two_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), dominoState(2, 0, both = false, handOver = true))
+    @Test fun dominoStartPt() = startShot("start_domino_pt", GameId.DOMINO, GameChoices(table = GameId.DOMINO.tables[1]), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), scrollTo = "start-table")
+    @Test fun tutorialDominoPt() = lessonShot("tutorial_domino_pt", GameId.DOMINO, io.github.fershibli.megagames.games.domino.dominoTutorial, tryStep = 5)
 }
 
 /** When the pictures of a delivered order are taken: the stamp has landed, and half way out. */

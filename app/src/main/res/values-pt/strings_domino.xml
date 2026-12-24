@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_domino">Dominó</string>
+    <string name="howto_domino">Encaixe uma peça numa ponta com o mesmo número. Quem jogar todas as peças primeiro marca os pontos das peças dos outros.</string>
+    <string name="domino_table_pairs">Dois contra dois, parceiros frente a frente</string>
+    <string name="domino_prompt_tile">Sua vez: toque numa peça que encaixa</string>
+    <string name="domino_prompt_end">Ela encaixa nas duas pontas: toque onde ela vai</string>
+    <string name="domino_prompt_again">Toque de novo na peça (ou em Jogar) para jogar</string>
+    <string name="domino_prompt_first">Comece a mão com a peça %1$s</string>
+    <string name="domino_must_draw">Nenhuma peça encaixa: toque em Comprar para pegar uma do monte</string>
+    <string name="domino_must_pass">Nenhuma peça encaixa e o monte acabou: toque em Passar</string>
+    <string name="domino_play">Jogar</string>
+    <string name="domino_on_end">Na ponta %1$d</string>
+    <string name="domino_draw">Comprar</string>
+    <string name="domino_pass">Passar</string>
+    <string name="domino_goal">Meta: %1$d</string>
+    <string name="domino_stock">Monte: %1$d</string>
+    <string name="domino_played">%1$s jogou %2$s</string>
+    <string name="domino_passed">%1$s passou</string>
+    <string name="domino_drew">%1$s comprou peças: %2$d</string>
+    <string name="domino_hand_over">Fim da mão: veja os pontos</string>
+    <string name="domino_out">Bateu: %1$s</string>
+    <string name="domino_blocked">Jogo fechado</string>
+    <string name="domino_blocked_note">Ninguém pode jogar: ganha o lado com menos pontos na mão</string>
+    <string name="domino_in_hand">Sobrou na mão: %1$d</string>
+    <string name="domino_points_go">Os pontos que sobraram com %2$s vão para %3$s: %1$d</string>
+    <string name="domino_tie_note">Os dois lados ficaram com os mesmos pontos na mão: ninguém marca nesta mão</string>
+    <string name="domino_final">Pontos — %1$s: %2$d, %3$s: %4$d</string>
+    <string name="domino_empty_line">A mesa está vazia</string>
+    <string name="domino_line_ends">Fila de peças, pontas: %1$d e %2$d</string>
+    <string name="tutorial_domino_goal">Dominó: as peças se encaixam onde os números são iguais. Jogue todas as suas peças primeiro para ganhar a mão.</string>
+    <string name="tutorial_domino_ends">Só as duas pontas da fila valem. Aqui, um 2 e um 4.</string>
+    <string name="tutorial_domino_choose">Toque numa peça sua: a 4–6 sobe e o lugar onde ela vai se acende.</string>
+    <string name="tutorial_domino_place">Toque no lugar aceso: o 4 encosta no 4.</string>
+    <string name="tutorial_domino_answer">O computador respondeu com a 6–3. Agora as pontas são 2 e 3.</string>
+    <string name="tutorial_domino_your_tile">Sua vez: toque na 3–5.</string>
+    <string name="tutorial_domino_your_end">Agora toque no lugar dela, ao lado do 3.</string>
+    <string name="tutorial_domino_no_fit">O computador jogou a 1–2. As pontas são 1 e 5, e nenhuma peça sua tem 1 ou 5.</string>
+    <string name="tutorial_domino_buy">Quando nada encaixa, compre uma peça do monte: toque em Comprar.</string>
+    <string name="tutorial_domino_bought">Você comprou a 5–6, que encaixa no 5! Toque nela.</string>
+    <string name="tutorial_domino_bought_end">E toque no lugar dela, ao lado do 5.</string>
+    <string name="tutorial_domino_points">Quem jogar a última peça ganha a mão e marca os pontos das peças que sobraram com os outros. Se ninguém puder jogar, ganha o lado com menos pontos na mão.</string>
+    <string name="tutorial_domino_end">Em quatro, os parceiros ficam frente a frente e não há monte: quem não pode jogar passa. Ganha quem chegar a 50 pontos. Bom jogo!</string>
+</resources>

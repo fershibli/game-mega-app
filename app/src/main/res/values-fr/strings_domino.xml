@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_domino">Dominos</string>
+    <string name="howto_domino">Posez un domino à un bout de la ligne avec le même nombre. Posez tous les vôtres en premier pour marquer les points des autres.</string>
+    <string name="domino_table_pairs">Deux contre deux, partenaires face à face</string>
+    <string name="domino_prompt_tile">À vous : touchez un domino qui va</string>
+    <string name="domino_prompt_end">Il va aux deux bouts : touchez celui où il va</string>
+    <string name="domino_prompt_again">Touchez encore le domino (ou Poser) pour le jouer</string>
+    <string name="domino_prompt_first">Commencez la donne avec le %1$s</string>
+    <string name="domino_must_draw">Aucun domino ne va : touchez Piocher pour en prendre un</string>
+    <string name="domino_must_pass">Aucun domino ne va et la pioche est vide : touchez Passer</string>
+    <string name="domino_play">Poser</string>
+    <string name="domino_on_end">Sur le %1$d</string>
+    <string name="domino_draw">Piocher</string>
+    <string name="domino_pass">Passer</string>
+    <string name="domino_goal">But : %1$d</string>
+    <string name="domino_stock">Pioche : %1$d</string>
+    <string name="domino_played">%1$s a posé %2$s</string>
+    <string name="domino_passed">%1$s passe</string>
+    <string name="domino_drew">%1$s a pioché : %2$d</string>
+    <string name="domino_hand_over">Fin de la donne : voyez les points</string>
+    <string name="domino_out">Dernier domino : %1$s</string>
+    <string name="domino_blocked">Ligne fermée</string>
+    <string name="domino_blocked_note">Personne ne peut jouer : le camp avec le moins de points en main gagne</string>
+    <string name="domino_in_hand">Reste en main : %1$d</string>
+    <string name="domino_points_go">Les points restés à %2$s vont à %3$s : %1$d</string>
+    <string name="domino_tie_note">Les deux camps ont les mêmes points en main : personne ne marque</string>
+    <string name="domino_final">Points — %1$s : %2$d, %3$s : %4$d</string>
+    <string name="domino_empty_line">La table est vide</string>
+    <string name="domino_line_ends">Ligne de dominos, bouts : %1$d et %2$d</string>
+    <string name="tutorial_domino_goal">Dominos : les dominos se touchent là où les nombres sont pareils. Posez tous vos dominos en premier pour gagner la donne.</string>
+    <string name="tutorial_domino_ends">Seuls les deux bouts de la ligne comptent. Ici, un 2 et un 4.</string>
+    <string name="tutorial_domino_choose">Touchez un de vos dominos : le 4–6 se lève et sa place s\'allume.</string>
+    <string name="tutorial_domino_place">Touchez la place allumée : le 4 vient contre le 4.</string>
+    <string name="tutorial_domino_answer">L\'ordinateur a répondu avec le 6–3. Les bouts sont maintenant 2 et 3.</string>
+    <string name="tutorial_domino_your_tile">À vous : touchez le 3–5.</string>
+    <string name="tutorial_domino_your_end">Touchez maintenant sa place, à côté du 3.</string>
+    <string name="tutorial_domino_no_fit">L\'ordinateur a posé le 1–2. Les bouts sont 1 et 5, et aucun de vos dominos n\'a de 1 ni de 5.</string>
+    <string name="tutorial_domino_buy">Quand rien ne va, piochez un domino : touchez Piocher.</string>
+    <string name="tutorial_domino_bought">Vous avez pioché le 5–6, et il va sur le 5 ! Touchez-le.</string>
+    <string name="tutorial_domino_bought_end">Et touchez sa place, à côté du 5.</string>
+    <string name="tutorial_domino_points">Qui pose son dernier domino gagne la donne et marque les points restés dans les mains des autres. Si personne ne peut jouer, le camp qui a le moins de points en main gagne.</string>
+    <string name="tutorial_domino_end">À quatre, les partenaires sont face à face et il n\'y a pas de pioche : qui ne peut pas jouer passe. Le premier à 50 points gagne. Bonne partie !</string>
+</resources>

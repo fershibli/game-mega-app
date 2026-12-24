@@ -16,7 +16,7 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 06 | [Batalha naval: navios e papel cartográfico](items/06-batalha-naval-carta.md) | visual | — | feito |
 | 07 | [RPG "Jornada"](items/07-rpg-jornada.md) | jogo novo (grande) | 01 | feito |
 | 08 | [Lições do tutorial interativo para outros jogos](items/08-tutoriais.md) | tutorial | — | em andamento: 1º lote (Buraco, Sudoku, Mahjong) e 2º lote (Damas, Palavras cruzadas, PR #161) feitos; próximos lotes livres |
-| 09 | [Jogos novos de cartas](items/09-jogos-cartas.md) | jogos novos | — | livre |
+| 09 | [Jogos novos de cartas](items/09-jogos-cartas.md) | jogos novos | — | em andamento: Dominó (branch `clean-authorship/project-thread-np92uz`); os outros livres |
 | 10 | [Jogos novos de tabuleiro](items/10-jogos-tabuleiro.md) | jogos novos | — | livre |
 | 11 | [Quebra-cabeças novos](items/11-quebra-cabecas.md) | jogos novos | — | livre |
 | 12 | [Ação calma: jogos novos](items/12-acao-calma.md) | jogos novos | 01 (visual) | em andamento: Atravessar vias (PR #179), Argolas na água (PR #185) e Pula Gatinho (PRs #190, #196 e #198) feitos; os outros livres |
