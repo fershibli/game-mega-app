@@ -310,7 +310,7 @@ private fun DrawScope.drawTank(tank: RingsTank, scene: WaterRingsScene, look: Wa
     val surfaceY = WaterRings.SURFACE * s
 
     val t = scene.decor
-    val upright = abs(tank.tilt) < 0.002f
+    val upright = abs(tank.surfaceAngle) < 0.002f
     if (upright) {
         // Air under the lid, then the water, lighter near the surface.
         drawRect(look.air, Offset.Zero, Size(w, surfaceY))
@@ -367,7 +367,7 @@ private fun DrawScope.drawTank(tank: RingsTank, scene: WaterRingsScene, look: Wa
     }
 
     // The surface ripples, more while the pumps are working, along the surface wherever it lies.
-    val stir = min(1f, tank.pressure[0] + tank.pressure[1]) * 2.5f + 0.6f
+    val stir = min(1f, tank.pressure[0] + tank.pressure[1]) * 2.5f + 0.6f + min(3f, abs(tank.sloshSpeed) * 2f)
     if (upright) {
         var x = 0f
         while (x < w) {
@@ -407,12 +407,12 @@ private inline fun DrawScope.withPull(tank: RingsTank, w: Float, h: Float, block
     val cx = w / 2
     val cy = h / 2
     // Height along "up" of the tank's middle, in tank units, then where the surface is from it.
-    val mid = -(0.5f * tank.gx + WaterRings.HEIGHT / 2 * tank.gy)
+    val mid = -(0.5f * tank.ax + WaterRings.HEIGHT / 2 * tank.ay)
     val line = -(tank.surfaceLevel - mid) * w
-    val half = (abs(tank.gx) * 0.5f + abs(tank.gy) * WaterRings.HEIGHT / 2) * w
+    val half = (abs(tank.ax) * 0.5f + abs(tank.ay) * WaterRings.HEIGHT / 2) * w
     val reach = h * 1.2f
     translate(cx, cy) {
-        rotate(-tank.tilt * 180f / Math.PI.toFloat(), Offset.Zero) { block(line, reach, max(1f, half - line)) }
+        rotate(-tank.surfaceAngle * 180f / Math.PI.toFloat(), Offset.Zero) { block(line, reach, max(1f, half - line)) }
     }
 }
 

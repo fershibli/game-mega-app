@@ -170,9 +170,9 @@ class WaterRingsTest {
         assertFalse(tank.isAir(0.5f, 0.5f))
         // On its right side: the loose rings slide to the right wall, the air gathers by the left one.
         tank.tilt(Math.PI.toFloat() / 2)
+        repeat(30 * 30) { tank.step(1 / 30f) }
         assertTrue(tank.isAir(0.02f, 0.75f))
         assertFalse(tank.isAir(0.98f, 0.75f))
-        repeat(30 * 30) { tank.step(1 / 30f) }
         for (i in 1 until tank.count) assertTrue("ring $i by the right wall", tank.x[i] > 0.7f)
         // Bubbles from the right pump rise towards the air, now by the left wall.
         tank.press(WaterRings.RIGHT, true)
@@ -185,8 +185,8 @@ class WaterRingsTest {
         assertEquals("the ring on its peg stays where it is", 0, tank.peg[0])
         // Upside down: loose rings fall to the lid, the ring on the peg slides to the tip and stays on.
         tank.tilt(Math.PI.toFloat())
-        assertTrue("the air is now at the bottom", tank.isAir(0.5f, WaterRings.HEIGHT - 0.03f))
         repeat(30 * 40) { tank.step(1 / 30f) }
+        assertTrue("the air is now at the bottom", tank.isAir(0.5f, WaterRings.HEIGHT - 0.03f))
         for (i in 1 until tank.count) {
             assertTrue("ring $i under the lid", tank.y[i] < 0.3f)
             assertFalse("ring $i out of the air", tank.isAir(tank.x[i], tank.y[i]))
@@ -198,6 +198,36 @@ class WaterRingsTest {
         repeat(30 * 25) { tank.step(1 / 30f) }
         assertTrue(tank.y[0] > s.pegs[0].base - 0.08f)
         assertFalse(tank.busy)
+    }
+
+    @Test
+    fun afterATurnTheSurfaceLagsThenSwingsBackLevelAndTheWaterSwingsWithIt() {
+        val tank = RingsTank(WaterRings.newGame(Difficulty.EASY, 3L))
+        val turn = 0.6f
+        tank.tilt(turn)
+        tank.step(1 / 30f)
+        assertTrue("at first the surface keeps its place: ${tank.surfaceAngle}", tank.surfaceAngle < turn * 0.3f)
+        assertTrue(tank.busy)
+        // The water moves while it swings.
+        var flowed = false
+        val before = tank.speckX.copyOf()
+        repeat(9) { tank.step(1 / 30f) }
+        for (k in 0 until RingsTank.SPECKS) if (kotlin.math.abs(tank.speckX[k] - before[k]) > 0.004f) flowed = true
+        assertTrue("specks rock with the water", flowed)
+        // It goes past level at least once, then settles there.
+        var past = false
+        repeat(30 * 6) {
+            tank.step(1 / 30f)
+            if (tank.surfaceAngle > turn + 0.02f) past = true
+        }
+        assertTrue("the surface swings past level", past)
+        assertEquals(turn, tank.surfaceAngle, 1e-3f)
+        assertEquals(0f, tank.sloshSpeed, 1e-3f)
+        // Upright and still, nothing swings.
+        val still = RingsTank(WaterRings.newGame(Difficulty.EASY, 3L))
+        repeat(30) { still.step(1 / 30f) }
+        assertEquals(0f, still.slosh, 0f)
+        assertEquals(0f, still.surfaceAngle, 0f)
     }
 
     @Test
