@@ -204,7 +204,8 @@
     <string name="farm_mix_found_oven">Discovery! A new recipe: %1$s. It needs the wood-fired oven to bake: nothing was used.</string>
     <string name="farm_mix_needs_oven">%1$s needs the wood-fired oven. Nothing was used.</string>
     <string name="farm_mix_baking">In the oven: %1$s</string>
-    <string name="farm_shop">Buy</string>
+    <string name="farm_shop_pin">Shop</string>
+    <string name="farm_shop_button">Farm supply store, tap to buy beds, animals and buildings</string>
     <string name="farm_shop_title">Buy and build</string>
     <string name="farm_back_to_farm">Back to the farm</string>
     <string name="farm_orders_ready">Ready to deliver: %1$d</string>
