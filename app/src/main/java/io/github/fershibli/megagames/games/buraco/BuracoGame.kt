@@ -2,12 +2,7 @@ package io.github.fershibli.megagames.games.buraco
 
 import io.github.fershibli.megagames.ui.theme.wait
 import io.github.fershibli.megagames.ui.theme.currentPace
-import io.github.fershibli.megagames.ui.theme.currentMotion
-import io.github.fershibli.megagames.ui.theme.spec
-import androidx.compose.animation.core.animateIntAsState
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,10 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.CompositionLocalProvider
@@ -37,25 +29,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.fershibli.megagames.R
@@ -63,6 +46,14 @@ import io.github.fershibli.megagames.core.AppLanguage
 import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.GameOutcome
 import io.github.fershibli.megagames.games.cards.Card
+import io.github.fershibli.megagames.games.cards.MeldLook
+import io.github.fershibli.megagames.games.cards.RummyCard
+import io.github.fershibli.megagames.games.cards.RummyCardBack
+import io.github.fershibli.megagames.games.cards.RummyLabel
+import io.github.fershibli.megagames.games.cards.RummyMelds
+import io.github.fershibli.megagames.games.cards.RummyPile
+import io.github.fershibli.megagames.games.cards.RummySideScores
+import io.github.fershibli.megagames.games.cards.rummySeatNames
 import io.github.fershibli.megagames.games.cards.SeatChip
 import io.github.fershibli.megagames.games.cards.SeatMark
 import io.github.fershibli.megagames.games.cards.tableSeat
@@ -122,7 +113,7 @@ private fun BuracoScreen(state: MutableState<BuracoState>, host: GameHost) {
     // The seat whose hand is shown. Taking turns, nobody's until the first person says "ready".
     var viewer by remember { mutableIntStateOf(if (together) -1 else YOU) }
     fun human(seat: Int) = together || seat == YOU
-    val names = seatNames(s.players, s.partners, together)
+    val names = rummySeatNames(s.players, s.partners, together)
     val mySide = if (viewer >= 0) s.side(viewer) else 0
     fun sideName(side: Int): String {
         val seats = s.seatsOf(side).map { "${it + 1}" }
@@ -283,7 +274,10 @@ private fun BuracoScreen(state: MutableState<BuracoState>, host: GameHost) {
                 // The running score of every side, fixed above the table so it stays in view while the
                 // table scrolls. A lesson leaves it out: its card takes that room, and the hand must stay
                 // on screen to be touched.
-                if (guide == null) SideScores(s, mySide, ::sideName, Modifier.padding(start = 10.dp, top = 10.dp, end = 10.dp))
+                if (guide == null) RummySideScores(
+                    s.sides, mySide, s::seatsOf, { Buraco.currentPoints(s, it) }, { s.tookMorto[it] }, Buraco.MORTO_PENALTY, ::sideName, "buraco",
+                    Modifier.padding(start = 10.dp, top = 10.dp, end = 10.dp),
+                )
                 Column(
                     Modifier
                         .fillMaxWidth()
@@ -317,33 +311,33 @@ private fun BuracoScreen(state: MutableState<BuracoState>, host: GameHost) {
                             s.sides == 2 -> stringResource(R.string.buraco_their_sequences)
                             else -> sideName(side)
                         }
-                        SectionLabel(label + if (s.tookMorto[side]) morto else "")
-                        MeldArea(s.melds[side], meldCard, french, onClick = null)
+                        RummyLabel(label + if (s.tookMorto[side]) morto else "")
+                        RummyMelds(s.melds[side], meldCard, french, onClick = null, look = ::buracoLook)
                     }
 
                     // Deck, discard pile and mortos
                     Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                        PileView(stringResource(R.string.buraco_deck) + " (${s.stock.size})", (60 * scale).dp, enabled = myTurn && !s.drawn && guide.lets("draw"), place = "draw", onClick = {
+                        RummyPile(stringResource(R.string.buraco_deck) + " (${s.stock.size})", (60 * scale).dp, enabled = myTurn && !s.drawn && guide.lets("draw"), place = "draw", onClick = {
                             draw()
                             guide?.completed()
                         }) { size, _ ->
                             if (s.stock.isNotEmpty()) drawCardBack(Offset.Zero, size, p) else drawCardSlot(Offset.Zero, size, p.cardFace)
                         }
-                        PileView(stringResource(R.string.buraco_pile) + " (${s.discard.size})", (60 * scale).dp, enabled = myTurn && !s.drawn && s.discard.isNotEmpty() && guide.lets("pile"), place = "pile", onClick = {
+                        RummyPile(stringResource(R.string.buraco_pile) + " (${s.discard.size})", (60 * scale).dp, enabled = myTurn && !s.drawn && s.discard.isNotEmpty() && guide.lets("pile"), place = "pile", onClick = {
                             takePile()
                             guide?.completed()
                         }) { size, measurer ->
                             if (s.discard.isNotEmpty()) drawCard(s.discard.last(), Offset.Zero, size, p, measurer, french = french) else drawCardSlot(Offset.Zero, size, p.cardFace)
                         }
-                        PileView(stringResource(R.string.buraco_morto) + " ×${s.mortos.size}", (40 * scale).dp, enabled = false, place = "morto", onClick = {}) { size, _ ->
+                        RummyPile(stringResource(R.string.buraco_morto) + " ×${s.mortos.size}", (40 * scale).dp, enabled = false, place = "morto", onClick = {}) { size, _ ->
                             repeat(s.mortos.size) { k -> drawCardBack(Offset(k * size.width * 0.18f, 0f), Size(size.width * 0.82f, size.height * 0.82f), p) }
                         }
                     }
 
                     // My side's sequences (shared with the partner)
-                    SectionLabel(stringResource(if (s.partners) R.string.buraco_our_sequences else R.string.buraco_your_sequences) + if (s.tookMorto[mySide]) morto else "")
-                    MeldArea(
-                        s.melds[mySide], meldCard, french, place = "sequence",
+                    RummyLabel(stringResource(if (s.partners) R.string.buraco_our_sequences else R.string.buraco_your_sequences) + if (s.tookMorto[mySide]) morto else "")
+                    RummyMelds(
+                        s.melds[mySide], meldCard, french, look = ::buracoLook, place = "sequence",
                         onClick = if (myTurn && s.drawn && selected.isNotEmpty()) { i -> if (guide == null || guide.allows("sequence:$i")) { addTo(i); guide?.completed() } } else null,
                     )
 
@@ -353,15 +347,15 @@ private fun BuracoScreen(state: MutableState<BuracoState>, host: GameHost) {
                         if (many || together) SeatMark(me, size = 18.dp)
                         // While the hand is shown, what its cards would take off at the end.
                         val handPoints = if (showHand) " · " + stringResource(R.string.buraco_meld_points, -Buraco.handPoints(s, me)) else ""
-                        SectionLabel(stringResource(R.string.buraco_your_hand) + " (${hand.size})" + handPoints)
+                        RummyLabel(stringResource(R.string.buraco_your_hand) + " (${hand.size})" + handPoints)
                     }
                     FlowRow(Modifier.testTag("buraco-hand").tutorialSpot("hand"), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (!showHand) {
-                            repeat(hand.size) { CardBackView(handCard, Modifier.padding(top = 8.dp)) }
+                            repeat(hand.size) { RummyCardBack(handCard, Modifier.padding(top = 8.dp)) }
                         } else {
                             for (card in sortHand(hand)) {
                                 val isSel = card in selected
-                                CardView(card, handCard, isSel, french, Modifier
+                                RummyCard(card, handCard, isSel, french, Modifier
                                     .padding(top = if (isSel) 0.dp else 8.dp, bottom = if (isSel) 8.dp else 0.dp)
                                     .tutorialSpot("hand:$card")
                                     .clickable(enabled = myTurn && s.drawn, role = Role.Checkbox) {
@@ -385,159 +379,8 @@ private fun BuracoScreen(state: MutableState<BuracoState>, host: GameHost) {
     }
 }
 
-/** Names of the seats: you and the computers (by where they sit), or "Player 1"... taking turns. */
-@Composable
-private fun seatNames(players: Int, partners: Boolean, together: Boolean): List<String> = when {
-    together -> List(players) { stringResource(R.string.player_number, it + 1) }
-    players == 2 -> listOf(stringResource(R.string.buraco_seat_you), stringResource(R.string.buraco_computer))
-    // Three, six, or four each alone (no partner across): you and the others by number, counterclockwise.
-    players != 4 || !partners -> listOf(stringResource(R.string.buraco_seat_you)) + (2..players).map { stringResource(R.string.player_number, it) }
-    else -> listOf(
-        stringResource(R.string.buraco_seat_you), stringResource(R.string.buraco_seat_right),
-        stringResource(R.string.buraco_seat_partner), stringResource(R.string.buraco_seat_left),
-    )
-}
-
-/**
- * The running score of each side, and whether it picked up its morto (or still loses 100 for it).
- * Each score counts up or down to its new value as points are added. With more than two sides (up
- * to four, or three pairs at a full table of six) every side gets an equal column, its symbols above
- * its name, so the whole table fits across the screen.
- */
-@Composable
-private fun SideScores(s: BuracoState, mySide: Int, sideName: (Int) -> String, modifier: Modifier = Modifier) {
-    val p = LocalPalette.current
-    val motion = currentMotion
-    val shape = RoundedCornerShape(14.dp)
-    val compact = s.sides > 2
-    Row(
-        modifier.fillMaxWidth().clip(shape).background(p.surface).padding(horizontal = if (compact) 6.dp else 12.dp, vertical = 6.dp).testTag("buraco-scores"),
-        horizontalArrangement = if (compact) Arrangement.spacedBy(4.dp) else Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.Top,
-    ) {
-        for (side in List(s.sides) { (mySide + it) % s.sides }) {
-            val points by animateIntAsState(Buraco.currentPoints(s, side), motion.spec(700), label = "buraco-score")
-            Column(if (compact) Modifier.weight(1f) else Modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-                if (compact) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) { for (seat in s.seatsOf(side)) SeatMark(seat, size = 14.dp) }
-                    Text(
-                        sideName(side), color = p.text, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center,
-                        maxLines = 2, overflow = TextOverflow.Ellipsis,
-                    )
-                } else {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        // The symbols of the seats on this side.
-                        for (seat in s.seatsOf(side)) SeatMark(seat, size = 16.dp)
-                        Text(sideName(side), color = p.text, style = MaterialTheme.typography.titleSmall)
-                    }
-                }
-                Text(
-                    "$points", Modifier.testTag("buraco-score-$side"), color = if (side == mySide) p.primary else p.danger,
-                    style = if (compact) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    if (s.tookMorto[side]) stringResource(R.string.buraco_morto_taken) else stringResource(R.string.buraco_no_morto, -Buraco.MORTO_PENALTY),
-                    color = p.textMuted, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center,
-                    maxLines = if (compact) 2 else 1, overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun CardBackView(width: Dp, modifier: Modifier = Modifier) {
-    val p = LocalPalette.current
-    Canvas(modifier.size(width, width * 1.42f)) { drawCardBack(Offset.Zero, size, p) }
-}
-
-@Composable
-private fun SectionLabel(text: String) {
-    Text(text, color = Color.White, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-}
-
-@Composable
-private fun CardView(card: Card, width: Dp, selected: Boolean, french: Boolean, modifier: Modifier = Modifier) {
-    val p = LocalPalette.current
-    val measurer = rememberTextMeasurer()
-    Canvas(modifier.size(width, width * 1.42f)) {
-        drawCard(card, Offset.Zero, size, p, measurer, selected = selected, french = french, wildMark = card.rank == 2)
-    }
-}
-
-@Composable
-private fun PileView(
-    label: String,
-    width: Dp,
-    enabled: Boolean,
-    onClick: () -> Unit,
-    place: String? = null,
-    draw: androidx.compose.ui.graphics.drawscope.DrawScope.(Size, androidx.compose.ui.text.TextMeasurer) -> Unit,
-) {
-    val p = LocalPalette.current
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(
-            Modifier
-                .then(if (place != null) Modifier.tutorialSpot(place) else Modifier)
-                .size(width, width * 1.42f)
-                .clip(RoundedCornerShape(8.dp))
-                .then(if (enabled) Modifier.border(3.dp, p.highlight, RoundedCornerShape(8.dp)) else Modifier)
-                .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-                .semantics { contentDescription = label },
-        ) {
-            val measurer = rememberTextMeasurer()
-            Canvas(Modifier.fillMaxSize()) { draw(size, measurer) }
-        }
-        Text(label, color = Color.White, style = MaterialTheme.typography.bodySmall)
-    }
-}
-
-/** Sequences on the table, each drawn as a fan of overlapping cards. */
-@Composable
-private fun MeldArea(melds: List<List<Card>>, cardWidth: Dp, french: Boolean, onClick: ((Int) -> Unit)?, place: String? = null) {
-    val p = LocalPalette.current
-    if (melds.isEmpty()) {
-        Box(Modifier.fillMaxWidth().height(cardWidth * 1.42f).border(2.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(10.dp)))
-        return
-    }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        melds.forEachIndexed { i, meld ->
-            val arranged = BuracoRules.arrange(meld)
-            val canasta = BuracoRules.isCanasta(meld)
-            val clean = arranged?.wild == null
-            val step = cardWidth * 0.42f
-            val width = cardWidth + step * (meld.size - 1)
-            val measurer = rememberTextMeasurer()
-            val border = when {
-                canasta && clean -> Color(0xFFE8B923)
-                canasta -> Color(0xFFC0C0C0)
-                onClick != null -> p.highlight
-                else -> Color.Transparent
-            }
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(
-                    Modifier
-                        .then(if (place != null) Modifier.tutorialSpot("$place:$i") else Modifier)
-                        .clip(RoundedCornerShape(8.dp))
-                        .border(if (canasta || onClick != null) 3.dp else 0.dp, border, RoundedCornerShape(8.dp))
-                        .then(if (onClick != null) Modifier.clickable(role = Role.Button) { onClick(i) } else Modifier)
-                        .padding(3.dp),
-                ) {
-                    Canvas(Modifier.size(width, cardWidth * 1.42f)) {
-                        val stepPx = step.toPx()
-                        val cw = cardWidth.toPx()
-                        meld.forEachIndexed { k, c ->
-                            drawCard(c, Offset(k * stepPx, 0f), Size(cw, cw * 1.42f), p, measurer, french = french, shadow = k == 0, wildMark = c == arranged?.wild)
-                        }
-                    }
-                }
-                // What the sequence is worth: "Clean canasta • 245 pt", or just "15 pt".
-                val points = stringResource(R.string.buraco_meld_points, Buraco.meldPoints(meld))
-                Text(
-                    if (canasta) stringResource(if (clean) R.string.buraco_clean else R.string.buraco_dirty) + " • " + points else points,
-                    color = if (canasta) border else Color.White, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold,
-                )
-            }
-        }
-    }
+/** How a sequence of Buraco looks on the table. */
+private fun buracoLook(meld: List<Card>): MeldLook {
+    val wild = BuracoRules.arrange(meld)?.wild
+    return MeldLook(wild, BuracoRules.isCanasta(meld), wild == null, Buraco.meldPoints(meld))
 }
