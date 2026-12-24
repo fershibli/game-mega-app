@@ -1954,7 +1954,8 @@ class ScreenshotTest {
         pickFlag = { st -> flagBefore(st.pickups.first { it.kind == 1 }.x)(st) })
     @Test fun platformsStompPt() = platformsShot("game_platforms_stomp_pt", pt, stage = 3, walk = 1_400,
         pickFlag = { st -> flagBefore(st.pickups.first { it.kind == 2 }.x)(st) })
-    @Test fun platformsWandPt() = platformsShot("game_platforms_wand_pt", pt, stage = 2, walk = 300,
+    // Walks to the bank, then waits there while the feathers swing over to it.
+    @Test fun platformsWandPt() = platformsShot("game_platforms_wand_pt", pt, stage = 2, walk = 900, after = 2_300,
         pickFlag = { st -> flagBefore(st.swings.first().pivotX)(st) })
     @Test fun platformsMountainPt() = platformsShot("game_platforms_mountain_pt", pt, stage = 10, flag = 1, walk = 0)
     @Test fun platformsLostCatPt() {

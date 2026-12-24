@@ -442,7 +442,7 @@ fun DrawScope.drawPlatforms(v: PlatformsView, stage: Stage, tick: Float, checkpo
         drawCottage(v, stage, c, p)
         for (l in stage.ledges) {
             val lx = l.leftSmooth(tick)
-            if (lx + l.length >= first && lx <= last + 1) drawLedge(v, l, lx, sc, p)
+            if (lx + l.length >= first && lx <= last + 1) drawLedge(v, l, lx, stage.tall, sc, p)
         }
         // The start has a raised flag of its own: after a fright before the first flag, the cat comes back there.
         if (Platforms.START_COL in first..last) drawFlag(v, Platforms.START_COL, stage.groundAt(Platforms.START_COL), true, c, p)
@@ -631,7 +631,7 @@ private fun DrawScope.drawColumn(v: PlatformsView, stage: Stage, col: Int, tick:
 }
 
 /** A plank whose left end is at [lx]: still ones hang from ropes, gliding ones have little wheels on a rail. */
-private fun DrawScope.drawLedge(v: PlatformsView, l: Ledge, lx: Float, sc: Scenery, p: Palette) {
+private fun DrawScope.drawLedge(v: PlatformsView, l: Ledge, lx: Float, tall: Boolean, sc: Scenery, p: Palette) {
     val d = v.dot
     val left = snap(v.x(lx), d)
     val top = v.y(l.top.toFloat())
@@ -639,9 +639,13 @@ private fun DrawScope.drawLedge(v: PlatformsView, l: Ledge, lx: Float, sc: Scene
     if (l.moving) {
         // The rail it glides along, from one bank to the other.
         drawRect(sc.plankDark, Offset(v.x(l.col.toFloat()), top + 6 * d), Size((l.length + l.travel) * v.tile, d))
-    } else {
+    } else if (!tall) {
         drawRect(sc.waterLight, Offset(left + 2 * d, v.top), Size(d, top - v.top))
         drawRect(sc.waterLight, Offset(left + w - 3 * d, v.top), Size(d, top - v.top))
+    } else {
+        // On a mountain the planks rest on pegs driven into the rock.
+        drawRect(sc.plankDark, Offset(left + 3 * d, top + 5 * d), Size(2 * d, 3 * d))
+        drawRect(sc.plankDark, Offset(left + w - 5 * d, top + 5 * d), Size(2 * d, 3 * d))
     }
     drawRect(sc.plankDark, Offset(left, top), Size(w, 5 * d))
     drawRect(sc.plank, Offset(left + d, top + d), Size(w - 2 * d, 3 * d))
