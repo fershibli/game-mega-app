@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_dayword">今日のことば</string>
-    <string name="howto_dayword">かくれたことばを当てましょう。行にことばを書いて「たしかめる」をタップすると、文字ごとに印がつきます。● 正しい場所、○ ことばの別の場所にある、— ことばにない。</string>
+    <string name="howto_dayword">かくれたことばを当てましょう。答えるたびに、正しい場所、別の場所、ない文字がわかります。</string>
     <string name="dayword_today">今日のことば・%2$d行中%1$d行目</string>
     <string name="dayword_practice">練習のことば・%2$d行中%1$d行目</string>
     <string name="dayword_today_done">今日のことばはもう遊びました。練習のことばをどうぞ。明日は新しい今日のことばが出ます。</string>

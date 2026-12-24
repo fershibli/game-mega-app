@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_janggi">Korean chess</string>
-    <string name="howto_janggi">Korean chess (janggi). Tap one of your blue pieces, then a green dot. Inside the palaces pieces may also follow the diagonal lines. You may pass instead of moving. Trap the red general to win.</string>
+    <string name="howto_janggi">Korean chess. Inside the palaces pieces also move along the diagonals. Trap the red general to win.</string>
     <string name="janggi_pick_piece">Your turn: tap one of your blue pieces</string>
     <string name="janggi_pick_target">Tap a green dot to move there</string>
     <string name="janggi_check">Check! Your general is attacked: protect it</string>

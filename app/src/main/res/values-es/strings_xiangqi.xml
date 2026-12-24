@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_xiangqi">Ajedrez chino</string>
-    <string name="howto_xiangqi">Ajedrez chino (xiangqi). Toca una de tus piezas rojas y luego un punto verde para moverla. Las marcas de cada pieza muestran cómo se mueve. Encierra al general negro para que no pueda escapar.</string>
+    <string name="howto_xiangqi">Ajedrez chino. Las marcas de cada pieza muestran cómo se mueve. Encierra al general negro para ganar.</string>
     <string name="xiangqi_pick_piece">Tu turno: toca una de tus piezas rojas</string>
     <string name="xiangqi_pick_target">Toca un punto verde para ir allí</string>
     <string name="xiangqi_check">¡Jaque! Atacan a tu general: protégelo</string>

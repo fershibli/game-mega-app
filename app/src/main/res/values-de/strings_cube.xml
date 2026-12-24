@@ -2,7 +2,7 @@
 <resources>
     <!-- Magic cube (color cube puzzle) -->
     <string name="game_cube">Zauberwürfel</string>
-    <string name="howto_cube">Drehen Sie die Schichten, bis jede Seite nur eine Farbe hat. Wischen Sie über ein Feld, um seine Reihe zu drehen, ziehen Sie im leeren Bereich, um den Würfel von einer anderen Seite zu sehen, oder wählen Sie unten eine Seite und tippen Sie auf die runden Pfeile.</string>
+    <string name="howto_cube">Drehen Sie die Schichten, bis jede Seite einfarbig ist. Wischen Sie über eine Reihe, um sie zu drehen, oder über den Hintergrund für den Würfel.</string>
     <string name="cube_variant_2">2×2×2</string>
     <string name="cube_variant_2_desc">Kleiner Würfel aus 8 Teilen: der sanfteste Einstieg.</string>
     <string name="cube_variant_3">3×3×3</string>

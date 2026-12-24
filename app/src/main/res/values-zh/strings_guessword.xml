@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_guessword">猜词</string>
-    <string name="howto_guessword">一次猜一个字母，猜出隐藏的词。每选一个不在词里的字母，花就会掉一片花瓣。在最后一片花瓣掉落之前找出这个词。每轮五个词。</string>
+    <string name="howto_guessword">一次猜一个字母，在最后一片花瓣掉落前猜出这个词。</string>
     <string name="guessword_progress">第%1$d个词，共%2$d个 · 花瓣：%3$d</string>
     <string name="guessword_clue">提示：%1$s</string>
     <string name="guessword_clue_hidden">这个级别不显示提示。点“提示”就能看到。</string>

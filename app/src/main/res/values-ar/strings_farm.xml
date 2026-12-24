@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_farm">المزرعة</string>
-    <string name="howto_farm">ازرع واسقِ واحصد؛ واجمع البيض والحليب والصوف؛ وبِع في الحظيرة ولبِّ طلبات الجيران. تنمو المزروعات في الوقت الحقيقي ولا تذبل أبدًا.</string>
+    <string name="howto_farm">ازرع واحصد واعتنِ بالحيوانات. بِع في الحظيرة ولبِّ طلبات الجيران دون عجلة.</string>
     <string name="farm_coins">العملات: %1$d</string>
     <string name="farm_stars">النجوم: %1$d</string>
     <string name="farm_tab_orders">الطلبات</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_pyramid">Pyramide</string>
-    <string name="howto_pyramid">Retirez deux cartes découvertes dont la somme fait 13 : Dame et As, Valet et 2, 10 et 3… Le Roi part seul. Touchez le talon pour retourner une nouvelle carte. Videz toute la pyramide pour gagner.</string>
+    <string name="howto_pyramid">Retirez des paires de cartes dont la somme fait 13 ; le Roi part seul. Videz toute la pyramide pour gagner.</string>
     <string name="pyramid_values">A = 1 · V = 11 · D = 12 · R = 13</string>
     <string name="pyramid_left">Cartes dans la pyramide : %1$d</string>
     <string name="pyramid_passes">Tours de talon restants : %1$d</string>

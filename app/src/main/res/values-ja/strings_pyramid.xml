@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_pyramid">ピラミッド</string>
-    <string name="howto_pyramid">表に出ている2枚のカードで、合計が13になる組を取りましょう。クイーンとエース、ジャックと2、10と3…。キングは1枚で取れます。山札をタップすると新しいカードをめくります。ピラミッドをすべて片づけたら勝ちです。</string>
+    <string name="howto_pyramid">合計が13になる2枚を取りましょう。キングは1枚で取れます。ピラミッドを全部片づけたら勝ちです。</string>
     <string name="pyramid_values">A = 1 · J = 11 · Q = 12 · K = 13</string>
     <string name="pyramid_left">ピラミッドのカード：%1$d枚</string>
     <string name="pyramid_passes">山札をめくれる残り回数：%1$d</string>

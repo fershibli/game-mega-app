@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_spider">Spider</string>
-    <string name="howto_spider">Forma scale dal Re all’Asso dello stesso seme: una scala completa lascia il tavolo. Tocca una carta per spostarla con le carte sopra, e toccala di nuovo per provare un altro posto. Tocca il mazzo per distribuire una nuova fila.</string>
+    <string name="howto_spider">Forma scale dal Re all’Asso dello stesso seme per toglierle dal tavolo. Tocca il mazzo per distribuire altre carte.</string>
     <string name="spider_variant_one">Un seme</string>
     <string name="spider_variant_one_desc">Solo picche. Il modo più facile, ideale per imparare.</string>
     <string name="spider_variant_two">Due semi</string>

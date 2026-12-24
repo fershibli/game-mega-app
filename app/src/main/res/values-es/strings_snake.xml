@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_snake">Serpiente</string>
-    <string name="howto_snake">Guía a la serpiente lenta con las cuatro flechas (o deslizando) para comer la fruta; cada fruta la alarga un poco. En Fácil atraviesa los bordes y solo pierde la cola si se toca a sí misma; en Medio, tocarse termina la partida; en Difícil los bordes también son paredes.</string>
+    <string name="howto_snake">Guía a la serpiente con las flechas o deslizando para comer la fruta. Cada fruta la alarga: que no se toque a sí misma.</string>
     <string name="snake_length">Largo: %1$d · Récord: %2$d</string>
     <string name="snake_bump">¡Uy! La serpiente se detiene aquí</string>
     <string name="snake_final">Largo: %1$d\nRécord: %2$d</string>

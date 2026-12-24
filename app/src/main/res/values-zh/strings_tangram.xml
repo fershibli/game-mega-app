@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_tangram">七巧板</string>
-    <string name="howto_tangram">用全部七块板拼满图形，不能重叠。拖动一块板来移动它，点一下就转动它，平行四边形用“翻面”翻过来。靠近时板会自动对齐。提示会放好一块板。</string>
+    <string name="howto_tangram">用全部七块板拼满图形，不能重叠。拖动来移动，点一下来转动。</string>
     <string name="tangram_shape">图形：%1$s</string>
     <string name="tangram_how">把板拖进图形里。点一下板就能转动。</string>
     <string name="tangram_done">真棒！你拼出了：%1$s。</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_ludo">Ludo</string>
-    <string name="howto_ludo">Jogue o dado e leve suas quatro peças pela volta do tabuleiro até o centro. Você precisa de um 6 para tirar uma peça da casa. Pare em cima de uma peça adversária para mandá-la de volta. Quem levar as quatro peças ao centro primeiro ganha.</string>
+    <string name="howto_ludo">Jogue o dado e leve suas quatro peças até o centro. Tire 6 para sair de casa e mande as peças do outro de volta.</string>
     <string name="ludo_variant_classic">Clássico</string>
     <string name="ludo_variant_classic_desc">As casas com estrela são seguras, o 6 dá outra jogada e três 6 seguidos perdem a vez.</string>
     <string name="ludo_variant_simple">Simples</string>

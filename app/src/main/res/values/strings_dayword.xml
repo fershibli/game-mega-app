@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_dayword">Word of the day</string>
-    <string name="howto_dayword">Guess the hidden word. Write a word on the line and tap Check: each letter gets a mark. ● right place, ○ in the word but elsewhere, — not in the word.</string>
+    <string name="howto_dayword">Guess the hidden word. Each try shows which letters are in the right place, elsewhere or not in the word.</string>
     <string name="dayword_today">Word of the day · line %1$d of %2$d</string>
     <string name="dayword_practice">Practice word · line %1$d of %2$d</string>
     <string name="dayword_today_done">You have played today’s word. Here is a practice word; a new word of the day comes tomorrow.</string>

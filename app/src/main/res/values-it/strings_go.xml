@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_go">Go</string>
-    <string name="howto_go">A turno si posano le pietre sulle intersezioni. Circonda i punti vuoti e cattura le pietre togliendo loro tutte le libertà. Quando entrambi passano si contano pietre e punti circondati: vince chi ne ha di più.</string>
+    <string name="howto_go">A turno si posano le pietre sulle intersezioni. Circonda spazio e cattura pietre: vince chi circonda di più.</string>
     <string name="go_variant_9">Tavoliere 9×9</string>
     <string name="go_variant_9_desc">Piccolo e veloce. Il modo migliore per iniziare.</string>
     <string name="go_variant_13">Tavoliere 13×13</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_maze">متاهة</string>
-    <string name="howto_maze">ارسم طريقًا من الصديق المستدير إلى البيت الصغير. مرّر إصبعك في الممرات، أو المس مربعًا أبعد في الممر. ارجع بإصبعك لتتراجع خطوات.</string>
+    <string name="howto_maze">ارسم طريقًا من الصديق المستدير إلى البيت الصغير بتمرير إصبعك في الممرات.</string>
     <string name="maze_start">ارسم طريقًا من الصديق المستدير إلى البيت.</string>
     <string name="maze_going">تابع! ارجع بإصبعك لتتراجع خطوة.</string>
     <string name="maze_hint_back">ارجع إلى الحلقة الكبيرة ثم اتبع الحلقات.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_cryptogram">Criptograma</string>
-    <string name="howto_cryptogram">Um ditado conhecido está escondido: cada letra foi trocada por outro símbolo (um número no nível Fácil). Toque em um quadrado e depois na letra que você acha que ele esconde. O mesmo símbolo esconde sempre a mesma letra.</string>
+    <string name="howto_cryptogram">Descubra o ditado escondido: cada letra virou um símbolo. Toque num quadrado e escolha a letra que ele esconde.</string>
     <string name="cryptogram_pick">Toque em um quadrado e depois em uma letra.</string>
     <string name="cryptogram_which">Que letra é %1$s?</string>
     <string name="cryptogram_not_yet">Algumas letras ainda não estão certas. A Dica pode ajudar.</string>

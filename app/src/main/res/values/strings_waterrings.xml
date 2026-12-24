@@ -2,7 +2,7 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">Water rings</string>
-    <string name="howto_waterrings">Press the two pumps to push the water and bring every ring down onto a peg. The plaque under each peg shows what a ring there is worth: one, two or three dots. The rings sink slowly, nothing is lost and there is no hurry. Before the game, choose whether turning the phone moves the water.</string>
+    <string name="howto_waterrings">Press the two pumps to push the water and bring every ring onto a peg. No hurry: nothing is lost.</string>
     <string name="waterrings_status">Rings: %1$d/%2$d</string>
     <string name="waterrings_presses">Presses: %1$d</string>
     <string name="waterrings_points">Points: %1$d/%2$d</string>

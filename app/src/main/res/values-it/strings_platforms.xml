@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_platforms">Piattaforme</string>
-    <string name="howto_platforms">Accompagna il tuo gattino da sinistra a destra attraverso livelli brevi, fino alla casetta alla fine di ognuno. Tieni premuta una freccia della croce per camminare e premi Salta (o la freccia in alto, o tocca la scena) per saltare gli stagni, salire i gradini e passare sopra le lumache lente. Uno stagno o una lumaca fanno spaventare il gattino: perde un cuore e torna all’ultima bandiera raggiunta, mai all’inizio. Ogni casetta conta un livello, restituisce un cuore e apre un nuovo livello, un po’ più lungo; i livelli non finiscono mai. Facile è lento e ha 5 cuori; Medio ne ha 4 e Difficile 3, con stagni più larghi e più lumache. Il gioco si mette in pausa da solo quando esci.</string>
+    <string name="howto_platforms">Accompagna il tuo gattino fino alla casetta alla fine di ogni livello. Tieni premuta una freccia per camminare e premi Salta sopra stagni e lumache.</string>
     <string name="platforms_score">Livelli: %1$d · Record: %2$d</string>
     <string name="platforms_hearts">Cuori: %1$d su %2$d</string>
     <string name="platforms_bump">Ops, una lumaca! Di nuovo alla bandiera.</string>

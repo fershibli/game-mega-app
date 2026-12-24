@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_shogi">Shōgi</string>
-    <string name="howto_shogi">Échecs japonais. Touchez une de vos pièces (elles pointent vers le haut), puis un point vert. Les pièces que vous prenez passent dans votre camp : touchez-en une sous le plateau pour la poser sur une case vide. Matez le roi de l’ordinateur pour gagner.</string>
+    <string name="howto_shogi">Échecs japonais. Les pièces que vous prenez passent dans votre camp et peuvent revenir sur le plateau. Matez le roi pour gagner.</string>
     <string name="shogi_variant_standard">Shōgi (9 × 9)</string>
     <string name="shogi_variant_standard_desc">Le jeu complet, sur le plateau de 9 sur 9.</string>
     <string name="shogi_variant_mini">Mini-shōgi (5 × 5)</string>

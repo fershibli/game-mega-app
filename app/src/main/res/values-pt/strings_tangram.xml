@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_tangram">Tangram</string>
-    <string name="howto_tangram">Preencha a figura com as sete peças, sem sobrepor. Arraste uma peça para movê-la, toque nela para girar e use Virar no paralelogramo. As peças se encaixam quando chegam perto. A dica coloca uma peça.</string>
+    <string name="howto_tangram">Preencha a figura com as sete peças, sem sobrepor. Arraste para mover e toque para girar.</string>
     <string name="tangram_shape">Figura: %1$s</string>
     <string name="tangram_how">Arraste as peças para dentro da figura. Toque numa peça para girar.</string>
     <string name="tangram_done">Muito bem! Você montou: %1$s.</string>

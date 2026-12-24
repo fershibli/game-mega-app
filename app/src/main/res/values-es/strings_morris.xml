@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_morris">Juego del molino</string>
-    <string name="howto_morris">Por turnos, colocad las fichas en los puntos y después movedlas por las líneas. Tres en línea (un molino) te deja quitar una ficha del ordenador. Déjalo con dos fichas o sin movimientos para ganar.</string>
+    <string name="howto_morris">Coloca y mueve las fichas por las líneas. Tres en línea quitan una ficha del otro lado.</string>
     <string name="morris_variant_nine">Molino de 9</string>
     <string name="morris_variant_nine_desc">9 fichas cada uno en tres cuadrados. Con solo 3 fichas, las tuyas pueden saltar a cualquier punto.</string>
     <string name="morris_variant_six">Molino de 6</string>

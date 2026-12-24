@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_spider">Паук</string>
-    <string name="howto_spider">Собирайте ряды от короля до туза одной масти: полный ряд уходит со стола. Нажмите на карту, чтобы переложить её вместе с картами сверху, и нажмите ещё раз, чтобы попробовать другое место. Нажмите на колоду, чтобы раздать новый ряд.</string>
+    <string name="howto_spider">Собирайте ряды от короля до туза одной масти, чтобы убрать их со стола. Нажмите на колоду, чтобы раздать ещё карты.</string>
     <string name="spider_variant_one">Одна масть</string>
     <string name="spider_variant_one_desc">Только пики. Самый простой вариант, хорош для начала.</string>
     <string name="spider_variant_two">Две масти</string>

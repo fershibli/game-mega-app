@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_guessword">Adivina la palabra</string>
-    <string name="howto_guessword">Adivina la palabra escondida letra a letra. Cada letra que no está en la palabra hace caer un pétalo de la flor. Encuentra la palabra antes de que caiga el último pétalo. Cinco palabras en cada ronda.</string>
+    <string name="howto_guessword">Adivina la palabra letra a letra, antes de que caiga el último pétalo de la flor.</string>
     <string name="guessword_progress">Palabra %1$d de %2$d · Pétalos: %3$d</string>
     <string name="guessword_clue">Pista: %1$s</string>
     <string name="guessword_clue_hidden">Sin pista en este nivel. Toca Pista para verla.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_boxes">箱押し</string>
-    <string name="howto_boxes">まるい友だちを部屋の中で動かして、箱をぜんぶ丸い印の上に押しましょう。箱は押すことしかできず、一度に一つだけです。スワイプ、矢印、または行きたい場所をタップ。何度でも戻せます。</string>
+    <string name="howto_boxes">箱をぜんぶ丸い印の上に押しましょう。箱は押すことしかできず、一度に一つだけです。</string>
     <string name="boxes_counts">歩数：%1$d・押した回数：%2$d</string>
     <string name="boxes_goal">箱をぜんぶ丸い印の上に押しましょう。</string>
     <string name="boxes_left">残りの箱：%1$d</string>

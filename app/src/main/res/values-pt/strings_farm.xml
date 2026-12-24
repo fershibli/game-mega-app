@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_farm">Fazenda</string>
-    <string name="howto_farm">Plante, regue e colha; recolha ovos, leite e lã; venda no celeiro e atenda os pedidos dos vizinhos. As plantas crescem no tempo de verdade e nunca murcham.</string>
+    <string name="howto_farm">Plante, colha e cuide dos animais. Venda no celeiro e atenda os pedidos dos vizinhos, sem pressa.</string>
     <string name="farm_coins">Moedas: %1$d</string>
     <string name="farm_stars">Estrelas: %1$d</string>
     <string name="farm_tab_orders">Pedidos</string>

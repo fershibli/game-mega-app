@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_shogi">日本将棋</string>
-    <string name="howto_shogi">日本将棋。先点你的一枚棋子（尖头朝上），再点一个绿点。吃掉的棋子归你所有：点棋盘下方的一枚，就能把它打到一个空格里。将死电脑的王就赢了。</string>
+    <string name="howto_shogi">日本将棋。吃掉的棋子归你所有，还能打回棋盘。将死对方的王就赢了。</string>
     <string name="shogi_variant_standard">将棋（9×9）</string>
     <string name="shogi_variant_standard_desc">完整的游戏，9乘9的棋盘。</string>
     <string name="shogi_variant_mini">五五将棋（5×5）</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_pyramid">金字塔纸牌</string>
-    <string name="howto_pyramid">拿走两张没被压住、加起来等于13的牌：Q和A、J和2、10和3……K可以单独拿走。点牌堆翻开一张新牌。把整座金字塔清空就赢了。</string>
+    <string name="howto_pyramid">拿走两张加起来等于13的牌；K可以单独拿走。清空整座金字塔就赢了。</string>
     <string name="pyramid_values">A = 1 · J = 11 · Q = 12 · K = 13</string>
     <string name="pyramid_left">金字塔里的牌：%1$d张</string>
     <string name="pyramid_passes">剩余翻牌次数：%1$d</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_shogi">Shogi</string>
-    <string name="howto_shogi">Japanisches Schach. Tippe auf eine deiner Figuren (sie zeigen nach oben) und dann auf einen grünen Punkt. Geschlagene Figuren wechseln auf deine Seite: tippe unter dem Brett auf eine, um sie auf ein freies Feld zu setzen. Setze den König des Computers matt, um zu gewinnen.</string>
+    <string name="howto_shogi">Japanisches Schach. Geschlagene Figuren wechseln auf deine Seite und können zurück aufs Brett. Setze den König matt.</string>
     <string name="shogi_variant_standard">Shogi (9 × 9)</string>
     <string name="shogi_variant_standard_desc">Das vollständige Spiel auf dem Brett mit 9 mal 9 Feldern.</string>
     <string name="shogi_variant_mini">Mini-Shogi (5 × 5)</string>

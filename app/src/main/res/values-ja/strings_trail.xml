@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_trail">人生の道</string>
-    <string name="howto_trail">さいころをふって、子どものころからおだやかな老後まで、人生の道を進みます。道の物語やハートでハートがもらえます。分かれ道では、ハートのために立ち止まるか、早く着くために先へ進むかを選びます。最後にハートがいちばん多い人の勝ちです。</string>
+    <string name="howto_trail">さいころをふって、子どものころからおだやかな老後まで進みます。道でハートをいちばん多く集めた人の勝ちです。</string>
     <string name="trail_stage_childhood">子どものころ</string>
     <string name="trail_stage_youth">青春</string>
     <string name="trail_stage_work">仕事</string>

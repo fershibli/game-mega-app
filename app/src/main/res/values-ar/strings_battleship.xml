@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_battleship">المعركة البحرية</string>
-    <string name="howto_battleship">يخبّئ كل طرف أسطولًا في بحره. في دورك، أطلق على خانة من البحر الآخر: الرذاذ الأبيض يعني ماء، والعلامة الحمراء إصابة. يفوز من يُغرق الأسطول كله أولًا. سفنك مرتّبة لك: اسحب سفينة لتنقلها، واضغط عليها لتديرها، أو اضغط أعد الترتيب.</string>
+    <string name="howto_battleship">يخبّئ كل طرف أسطولًا في بحره. أطلق على بحر الطرف الآخر وأغرق أسطوله كله أولًا لتفوز.</string>
     <string name="battleship_sea_afloat">%1$s · سفن طافية: %2$d</string>
     <string name="battleship_you">أنت</string>
     <string name="battleship_computer">الكمبيوتر</string>

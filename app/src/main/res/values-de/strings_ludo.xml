@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_ludo">Ludo</string>
-    <string name="howto_ludo">Würfle und bringe deine vier Figuren einmal um das Brett bis in die Mitte. Mit einer 6 kommt eine Figur heraus. Ziehst du auf eine gegnerische Figur, muss sie zurück nach Hause. Wer zuerst alle vier Figuren in der Mitte hat, gewinnt.</string>
+    <string name="howto_ludo">Würfle und bring deine vier Figuren in die Mitte. Mit einer 6 kommst du heraus, und gegnerische Figuren schickst du zurück.</string>
     <string name="ludo_variant_classic">Klassisch</string>
     <string name="ludo_variant_classic_desc">Sternfelder sind sicher, eine 6 bringt einen weiteren Wurf, drei 6 hintereinander kosten den Zug.</string>
     <string name="ludo_variant_simple">Einfach</string>

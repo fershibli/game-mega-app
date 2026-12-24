@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_janggi">Xadrez coreano</string>
-    <string name="howto_janggi">Xadrez coreano (janggi). Toque numa das suas peças azuis e depois num ponto verde. Dentro dos palácios as peças também podem seguir as linhas diagonais. Você pode passar a vez em vez de jogar. Encurrale o general vermelho para vencer.</string>
+    <string name="howto_janggi">Xadrez coreano. Dentro dos palácios as peças também andam nas diagonais. Encurrale o general vermelho para vencer.</string>
     <string name="janggi_pick_piece">Sua vez: toque numa das suas peças azuis</string>
     <string name="janggi_pick_target">Toque num ponto verde para ir até lá</string>
     <string name="janggi_check">Xeque! Seu general está sendo atacado: proteja-o</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_farm">Ferme</string>
-    <string name="howto_farm">Semez, arrosez et récoltez ; ramassez les œufs, le lait et la laine ; vendez à la grange et honorez les commandes des voisins. Les cultures poussent en temps réel et ne fanent jamais.</string>
+    <string name="howto_farm">Semez, récoltez et prenez soin des animaux. Vendez à la grange et honorez les commandes des voisins, sans vous presser.</string>
     <string name="farm_coins">Pièces : %1$d</string>
     <string name="farm_stars">Étoiles : %1$d</string>
     <string name="farm_tab_orders">Commandes</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_tangram">タングラム</string>
-    <string name="howto_tangram">7つのピースを重ねずに使って、形をうめましょう。ピースはドラッグで動かし、タップで回し、平行四辺形は「裏返す」で裏返せます。近づけるとぴたりとはまります。ヒントはピースを一つ置きます。</string>
+    <string name="howto_tangram">7つのピースを重ねずに使って形をうめましょう。ドラッグで動かし、タップで回します。</string>
     <string name="tangram_shape">形：%1$s</string>
     <string name="tangram_how">ピースを形の中へドラッグしましょう。タップで回せます。</string>
     <string name="tangram_done">よくできました！%1$sができました。</string>

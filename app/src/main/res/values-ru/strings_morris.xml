@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_morris">Мельница</string>
-    <string name="howto_morris">По очереди ставьте фишки на точки, а потом двигайте их по линиям. Три в ряд (мельница) позволяют снять фишку компьютера. Оставьте ему две фишки или ни одного хода — и вы победили.</string>
+    <string name="howto_morris">Ставьте и двигайте фишки по линиям. Три в ряд снимают фишку соперника.</string>
     <string name="morris_variant_nine">Мельница (9 фишек)</string>
     <string name="morris_variant_nine_desc">По 9 фишек на трёх квадратах. Когда остаётся 3 фишки, они могут прыгать на любую точку.</string>
     <string name="morris_variant_six">Мельница (6 фишек)</string>

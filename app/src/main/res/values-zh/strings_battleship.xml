@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_battleship">海战棋</string>
-    <string name="howto_battleship">双方各自把舰队藏在自己的海里。轮到你时，向对方海里的一个格子开炮：白色水花是没打中，红色叉是打中了。先击沉对方整支舰队的人获胜。你的船已经摆好：拖动一条船可以移动它，点一下可以转向，也可以点“重新摆放”。</string>
+    <string name="howto_battleship">双方各自把舰队藏在自己的海里。向对方的海开炮，先击沉整支舰队的人获胜。</string>
     <string name="battleship_sea_afloat">%1$s · 未沉的船：%2$d</string>
     <string name="battleship_you">你</string>
     <string name="battleship_computer">电脑</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_battleship">海戦ゲーム</string>
-    <string name="howto_battleship">おたがいに自分の海に艦隊をかくします。自分の番に、相手の海のマスを1つねらって撃ちます。白いしぶきははずれ、赤い×は命中です。先に相手の艦隊を全部しずめた方の勝ちです。自分の船は自動で並びます。船をドラッグすると動かせて、タップすると向きが変わります。「並べなおす」でもう一度並べることもできます。</string>
+    <string name="howto_battleship">おたがいに自分の海に艦隊をかくします。相手の海を撃って、先に艦隊を全部しずめた方の勝ちです。</string>
     <string name="battleship_sea_afloat">%1$s・浮いている船：%2$d</string>
     <string name="battleship_you">あなた</string>
     <string name="battleship_computer">コンピューター</string>

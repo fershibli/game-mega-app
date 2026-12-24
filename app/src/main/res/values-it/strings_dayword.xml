@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_dayword">Parola del giorno</string>
-    <string name="howto_dayword">Indovina la parola nascosta. Scrivi una parola sulla riga e tocca Verifica: ogni lettera riceve un segno. ● al posto giusto, ○ nella parola ma altrove, — non c’è.</string>
+    <string name="howto_dayword">Indovina la parola nascosta. Ogni tentativo mostra le lettere al posto giusto, altrove o assenti.</string>
     <string name="dayword_today">Parola del giorno · riga %1$d di %2$d</string>
     <string name="dayword_practice">Parola di allenamento · riga %1$d di %2$d</string>
     <string name="dayword_today_done">Hai già giocato la parola di oggi. Ecco una parola di allenamento; domani arriva una nuova parola del giorno.</string>

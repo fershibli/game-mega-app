@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_xiangqi">Xadrez chinês</string>
-    <string name="howto_xiangqi">Xadrez chinês (xiangqi). Toque numa das suas peças vermelhas e depois num ponto verde para movê-la. As marcas em cada peça mostram como ela anda. Encurrale o general preto para que ele não possa escapar.</string>
+    <string name="howto_xiangqi">Xadrez chinês. As marcas em cada peça mostram como ela anda. Encurrale o general preto para vencer.</string>
     <string name="xiangqi_pick_piece">Sua vez: toque numa das suas peças vermelhas</string>
     <string name="xiangqi_pick_target">Toque num ponto verde para ir até lá</string>
     <string name="xiangqi_check">Xeque! Seu general está sendo atacado: proteja-o</string>

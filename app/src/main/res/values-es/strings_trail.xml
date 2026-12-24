@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_trail">Camino de la vida</string>
-    <string name="howto_trail">Tira el dado y recorre una vida, de la infancia a los años tranquilos. Las historias y los corazones del camino dan corazones; en un cruce, quédate por los corazones o sigue para llegar antes. Gana quien tenga más corazones al final.</string>
+    <string name="howto_trail">Tira el dado y recorre una vida, de la infancia a los años tranquilos. Gana quien reúna más corazones en el camino.</string>
     <string name="trail_stage_childhood">Infancia</string>
     <string name="trail_stage_youth">Juventud</string>
     <string name="trail_stage_work">Trabajo</string>

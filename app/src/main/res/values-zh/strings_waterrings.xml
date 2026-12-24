@@ -2,7 +2,7 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">水中套圈</string>
-    <string name="howto_waterrings">按两个水泵推动水流，把每个圈都套到小棒上。每根小棒底座上的圆点数就是套在那里的一个圈的分数：一、二或三分。圈会慢慢下沉，不会丢失任何东西，也不用着急。开局前，可以选择转动手机是否会带动水流。</string>
+    <string name="howto_waterrings">按两个水泵推动水流，把每个圈都套到小棒上。不用着急，什么也不会丢。</string>
     <string name="waterrings_status">圈：%1$d/%2$d</string>
     <string name="waterrings_presses">按压次数：%1$d</string>
     <string name="waterrings_points">得分：%1$d/%2$d</string>

@@ -2,7 +2,7 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">Wasserringe</string>
-    <string name="howto_waterrings">Drücke die beiden Pumpen, um das Wasser zu bewegen, und bring jeden Ring auf einen Stab. Der Sockel unter jedem Stab zeigt, wie viel ein Ring dort wert ist: ein, zwei oder drei Punkte. Die Ringe sinken langsam, nichts geht verloren und es gibt keine Eile. Wähle vor dem Spiel, ob das Drehen des Handys das Wasser bewegt.</string>
+    <string name="howto_waterrings">Drücke die beiden Pumpen, um das Wasser zu bewegen, und bring jeden Ring auf einen Stab. Keine Eile: Nichts geht verloren.</string>
     <string name="waterrings_status">Ringe: %1$d/%2$d</string>
     <string name="waterrings_presses">Pumpstöße: %1$d</string>
     <string name="waterrings_points">Punkte: %1$d/%2$d</string>

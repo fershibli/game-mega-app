@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_boxes">ادفع الصناديق</string>
-    <string name="howto_boxes">حرّك الصديق المستدير في الغرفة وادفع كل صندوق إلى دائرة. الصناديق تُدفع فقط، واحدًا في كل مرة. اسحب بإصبعك أو استخدم الأسهم أو المس المكان الذي تريد الذهاب إليه. يمكنك التراجع كما تشاء.</string>
+    <string name="howto_boxes">ادفع كل صندوق إلى دائرة. الصناديق تُدفع فقط، واحدًا في كل مرة.</string>
     <string name="boxes_counts">الخطوات: %1$d · الدفعات: %2$d</string>
     <string name="boxes_goal">ادفع كل صندوق إلى دائرة.</string>
     <string name="boxes_left">الصناديق الباقية: %1$d</string>

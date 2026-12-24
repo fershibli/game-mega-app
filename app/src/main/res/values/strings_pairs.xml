@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_pairs">Color drops</string>
-    <string name="howto_pairs">A pair of drops falls slowly. Move it with the arrows (or swipe), turn it, or let it drop. When 3 or more drops of the same color touch, they pop and the drops above fall: one pop after another is a chain worth more. The game ends when the top of the middle column fills up.</string>
+    <string name="howto_pairs">Turn and drop pairs of drops. Match 3 or more of one color to pop them before the middle column fills up.</string>
     <string name="pairs_score">Score: %1$d · Best: %2$d</string>
     <string name="pairs_chain">Chain ×%1$d!</string>
     <string name="pairs_next">Next</string>

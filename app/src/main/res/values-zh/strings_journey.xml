@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_journey">旅程</string>
-    <string name="howto_journey">一场轻松的回合制冒险。选择主角和名字，在地图上旅行，打开宝箱，结识朋友。战斗中不用着急：攻击、魔法、防御或使用道具。每个敌人都有弱点，“最佳行动”会提示好的一步。如果全队晕倒，会在旅店醒来，休息好了，什么也不会失去。</string>
+    <string name="howto_journey">一场轻松的回合制冒险：在地图上旅行、打开宝箱、不慌不忙地战斗。全队晕倒也不会失去任何东西。</string>
     <string name="journey_create_title">谁去旅行？</string>
     <string name="journey_name">名字</string>
     <string name="journey_start">出发</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_trail">درب الحياة</string>
-    <string name="howto_trail">ارمِ النرد وامشِ في درب حياة كاملة، من الطفولة إلى سنوات الهدوء. القصص والقلوب على الطريق تعطيك قلوبًا؛ وعند مفترق الطرق، ابقَ لتكسب قلوبًا أو تقدّم لتصل أولًا. يفوز صاحب أكثر القلوب في النهاية.</string>
+    <string name="howto_trail">ارمِ النرد وامشِ في درب حياة كاملة، من الطفولة إلى سنوات الهدوء. يفوز من يجمع أكثر القلوب في الطريق.</string>
     <string name="trail_stage_childhood">الطفولة</string>
     <string name="trail_stage_youth">الشباب</string>
     <string name="trail_stage_work">العمل</string>

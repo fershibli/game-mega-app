@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_platforms">Platforms</string>
-    <string name="howto_platforms">Walk your little cat from left to right through short stages, to the cottage at the end of each one. Hold an arrow of the cross to walk, and press Jump (or the up arrow, or touch the scene) to jump over ponds, up steps and over slow snails. A pond or a snail gives the cat a fright: it loses a heart and comes back to the last flag it reached, never to the start. Each cottage counts one stage, gives back a heart and opens a new stage, a little longer; the stages never run out. Easy is slow and has 5 hearts; Medium has 4 and Hard 3, with wider ponds and more snails. The game pauses by itself when you leave.</string>
+    <string name="howto_platforms">Walk your little cat to the cottage at the end of each stage. Hold an arrow to walk and press Jump over ponds and snails.</string>
     <string name="platforms_score">Stages: %1$d · Best: %2$d</string>
     <string name="platforms_hearts">Hearts: %1$d of %2$d</string>
     <string name="platforms_bump">Oops, a snail! Back to the flag.</string>

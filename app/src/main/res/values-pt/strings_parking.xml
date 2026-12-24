@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_parking">Estacionamento</string>
-    <string name="howto_parking">Tire o carro vermelho pela saída da direita. Arraste um carro ou caminhão na sua própria direção para abrir espaço; ele não vira nem passa por cima dos outros. Dica mostra um bom movimento.</string>
+    <string name="howto_parking">Tire o carro vermelho pela saída da direita, arrastando os outros veículos para abrir caminho.</string>
     <string name="parking_moves">Movimentos: %1$d · Mínimo possível: %2$d</string>
     <string name="parking_goal">Arraste os carros para abrir caminho para o vermelho.</string>
     <string name="parking_hint_move">Leve o veículo marcado até o lugar tracejado.</string>

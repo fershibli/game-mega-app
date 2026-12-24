@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_crossing">Traverser les voies</string>
-    <string name="howto_crossing">Aidez votre petit animal à traverser, du pré en bas jusqu’au jardin en haut. Chaque touche sur une flèche (ou un glissement du doigt, ou une touche sur la traversée) le fait sauter d’une case. Sur les routes, attendez un espace entre les voitures ; dans les rivières, sautez sur les troncs, qui vous emportent. Une voiture ou l’eau font peur à votre animal : il perd un cœur et revient à la dernière bande d’herbe, jamais au départ. Chaque jardin atteint compte une traversée et rend un cœur ; la partie se termine quand il n’y a plus de cœurs. Facile est lent et a 5 cœurs ; Moyen en a 4 et Difficile 3, avec des routes plus animées. Le jeu se met en pause tout seul quand vous partez.</string>
+    <string name="howto_crossing">Menez votre petit animal du pré jusqu’au jardin, une case par touche. Attendez un espace entre les voitures et sautez sur les rondins des rivières.</string>
     <string name="crossing_score">Traversées : %1$d · Record : %2$d</string>
     <string name="crossing_hearts">Cœurs : %1$d sur %2$d</string>
     <string name="crossing_bump">Oh, quelle peur ! Retour à l’herbe.</string>

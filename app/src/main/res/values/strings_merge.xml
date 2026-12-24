@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_merge">Number merge</string>
-    <string name="howto_merge">Swipe or use the arrows to slide every tile. Two equal numbers that meet join into their sum. After each move a new 2 (or 4) appears. Reach the goal number; you can keep playing after it. No clock.</string>
+    <string name="howto_merge">Swipe to slide every tile. Equal numbers that meet join into their sum. Reach the goal number.</string>
     <string name="merge_score">Score: %1$d · Best: %2$d</string>
     <string name="merge_goal">Join equal numbers to make %1$d.</string>
     <string name="merge_keep_going">Keep going for a bigger number!</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_mancala">Манкала</string>
-    <string name="howto_mancala">Выберите свою лунку: её семена раскладываются по одному в следующие лунки против часовой стрелки. Забирайте семена по правилам. Побеждает тот, у кого в конце больше семян.</string>
+    <string name="howto_mancala">Выберите лунку и посейте её семена в следующие. Побеждает тот, у кого в конце больше семян.</string>
     <string name="mancala_variant_kalah">Калах</string>
     <string name="mancala_variant_kalah_desc">6 лунок по 4 семени и амбар. Последнее семя в вашем амбаре даёт ещё ход; в пустой вашей лунке оно забирает семена напротив.</string>
     <string name="mancala_variant_oware">Оваре</string>

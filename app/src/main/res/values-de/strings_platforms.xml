@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_platforms">Plattformen</string>
-    <string name="howto_platforms">Führe dein Kätzchen von links nach rechts durch kurze Etappen, bis zum Häuschen am Ende jeder Etappe. Halte einen Pfeil des Kreuzes gedrückt, um zu laufen, und drücke Springen (oder den Pfeil nach oben, oder tippe auf die Szene), um über Teiche, Stufen hinauf und über langsame Schnecken zu springen. Ein Teich oder eine Schnecke erschreckt das Kätzchen: Es verliert ein Herz und kehrt zur letzten erreichten Fahne zurück, nie zum Anfang. Jedes Häuschen zählt eine Etappe, gibt ein Herz zurück und öffnet eine neue, etwas längere Etappe; die Etappen gehen nie aus. Leicht ist langsam und hat 5 Herzen; Mittel hat 4 und Schwer 3, mit breiteren Teichen und mehr Schnecken. Das Spiel pausiert von selbst, wenn du es verlässt.</string>
+    <string name="howto_platforms">Führe dein Kätzchen zum Häuschen am Ende jeder Etappe. Halte einen Pfeil, um zu laufen, und drücke Springen über Teiche und Schnecken.</string>
     <string name="platforms_score">Etappen: %1$d · Rekord: %2$d</string>
     <string name="platforms_hearts">Herzen: %1$d von %2$d</string>
     <string name="platforms_bump">Huch, eine Schnecke! Zurück zur Fahne.</string>

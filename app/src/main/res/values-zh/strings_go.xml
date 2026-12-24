@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_go">围棋</string>
-    <string name="howto_go">双方轮流在交叉点上落子。围住空点，把对方棋子的气全部堵住就能提子。双方都停一手后，计算棋子和围住的点，多者获胜。</string>
+    <string name="howto_go">双方轮流在交叉点上落子。围地并提子，围得多的一方获胜。</string>
     <string name="go_variant_9">9路棋盘</string>
     <string name="go_variant_9_desc">小而快，最适合入门。</string>
     <string name="go_variant_13">13路棋盘</string>

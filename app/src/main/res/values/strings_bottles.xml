@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_bottles">Color bottles</string>
-    <string name="howto_bottles">Sort the colors so that each bottle holds just one. Tap a bottle to pick it up, then tap where to pour: the liquid on top goes onto the same color or into an empty bottle, as much as fits. Undo pours back; Hint shows a good pour. Choose small bottles, medium bottles or tall tubes, where a sponge carries the liquid. On Easy most obvious pours work; on Hard, plan before you pour. Undo has no limit on Easy; on Medium you get 3 and on Hard 2. The minimum at the top is about the fewest moves; beat it to set a record.</string>
+    <string name="howto_bottles">Sort the colors until each bottle holds just one. Tap a bottle, then where to pour: onto the same color or into an empty one.</string>
     <string name="bottles_moves">Moves: %1$d</string>
     <string name="bottles_par">Minimum: %1$d</string>
     <string name="bottles_record">Record: %1$d</string>

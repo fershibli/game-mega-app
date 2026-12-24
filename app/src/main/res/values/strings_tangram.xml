@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_tangram">Tangram</string>
-    <string name="howto_tangram">Fill the shape with all seven pieces, without overlapping. Drag a piece to move it, tap it to turn it, and use Flip for the parallelogram. Pieces snap into place when they are close. Hint places one piece.</string>
+    <string name="howto_tangram">Fill the shape with all seven pieces, without overlapping. Drag to move and tap to turn.</string>
     <string name="tangram_shape">Shape: %1$s</string>
     <string name="tangram_how">Drag the pieces into the shape. Tap a piece to turn it.</string>
     <string name="tangram_done">Well done! You made: %1$s.</string>

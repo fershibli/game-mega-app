@@ -2,7 +2,7 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">Кольца в воде</string>
-    <string name="howto_waterrings">Нажимайте на два насоса, чтобы толкать воду и опустить каждое кольцо на штырёк. Подставка под штырьком показывает, сколько стоит кольцо на нём: одна, две или три точки. Кольца тонут медленно, ничего не теряется и спешить некуда. Перед игрой выберите, двигает ли поворот телефона воду.</string>
+    <string name="howto_waterrings">Нажимайте на два насоса, чтобы толкать воду и опустить каждое кольцо на штырёк. Спешить некуда: ничего не теряется.</string>
     <string name="waterrings_status">Кольца: %1$d/%2$d</string>
     <string name="waterrings_presses">Нажатий: %1$d</string>
     <string name="waterrings_points">Очки: %1$d/%2$d</string>

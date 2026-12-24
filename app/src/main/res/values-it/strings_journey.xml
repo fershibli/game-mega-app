@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_journey">Viaggio</string>
-    <string name="howto_journey">Un\'avventura tranquilla, a turni. Scegli un eroe e un nome, viaggia sulla mappa, apri forzieri e incontra amici. In battaglia nessuno ha fretta: Attacca, Magia, Difenditi o usa un Oggetto. Ogni nemico ha un punto debole, e Mossa migliore suggerisce una buona giocata. Se il gruppo sviene, si risveglia riposato alla locanda senza perdere nulla.</string>
+    <string name="howto_journey">Un\'avventura tranquilla a turni: viaggia sulla mappa, apri forzieri e combatti senza fretta. Se il gruppo sviene, non perdi nulla.</string>
     <string name="journey_create_title">Chi parte per il viaggio?</string>
     <string name="journey_name">Nome</string>
     <string name="journey_start">Parti</string>

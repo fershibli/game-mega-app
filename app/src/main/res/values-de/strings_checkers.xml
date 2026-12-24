@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_checkers">Dame</string>
-    <string name="howto_checkers">Ziehe deine Steine diagonal über die dunklen Felder und springe über die Steine des Computers, um sie zu schlagen. Erreichst du die andere Seite, wird dein Stein zur Dame. Du gewinnst, wenn der Computer keine Steine oder Züge mehr hat.</string>
+    <string name="howto_checkers">Ziehe diagonal und springe über die Steine der anderen Seite, um sie zu schlagen. Auf der anderen Seite wird dein Stein zur Dame.</string>
     <string name="checkers_variant_brazilian">Brasilianische Dame</string>
     <string name="checkers_variant_brazilian_desc">8×8. Steine schlagen auch rückwärts, Damen ziehen weit, und man muss die meisten Steine schlagen.</string>
     <string name="checkers_variant_international">Internationale Dame</string>

@@ -2,7 +2,7 @@
 <resources>
     <!-- Water rings -->
     <string name="game_waterrings">Anneaux dans l’eau</string>
-    <string name="howto_waterrings">Appuyez sur les deux pompes pour pousser l’eau et faire descendre chaque anneau sur une tige. Le socle de chaque tige montre ce que vaut un anneau posé dessus : un, deux ou trois points. Les anneaux coulent lentement, rien ne se perd et rien ne presse. Avant la partie, choisissez si tourner le téléphone fait bouger l’eau.</string>
+    <string name="howto_waterrings">Appuyez sur les deux pompes pour pousser l’eau et poser chaque anneau sur une tige. Rien ne presse : rien ne se perd.</string>
     <string name="waterrings_status">Anneaux : %1$d/%2$d</string>
     <string name="waterrings_presses">Pressions : %1$d</string>
     <string name="waterrings_points">Points : %1$d/%2$d</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_freecell">Free Cells</string>
-    <string name="howto_freecell">All the cards are face up. Build four piles from Ace to King, one per suit. On the columns, put each card on one a rank higher of the other color. The four free cells hold one card each. Tap a card to move it, and tap it again to try another place.</string>
+    <string name="howto_freecell">All cards face up. Build four piles from Ace to King, using the four free cells to hold cards.</string>
     <string name="freecell_status">Moves: %1$d · Free cells: %2$d</string>
     <string name="freecell_too_many">Not enough room to move that many cards at once (%1$d): right now the most is %2$d. Empty a free cell or a column first.</string>
     <string name="freecell_not_in_order">Only cards in order, alternating red and black, can move together.</string>

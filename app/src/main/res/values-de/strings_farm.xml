@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_farm">Bauernhof</string>
-    <string name="howto_farm">Säen, gießen und ernten; Eier, Milch und Wolle einsammeln; in der Scheune verkaufen und die Bestellungen der Nachbarn erfüllen. Die Pflanzen wachsen in echter Zeit und welken nie.</string>
+    <string name="howto_farm">Säen, ernten und die Tiere versorgen. In der Scheune verkaufen und die Bestellungen der Nachbarn erfüllen, ganz ohne Eile.</string>
     <string name="farm_coins">Münzen: %1$d</string>
     <string name="farm_stars">Sterne: %1$d</string>
     <string name="farm_tab_orders">Bestellungen</string>

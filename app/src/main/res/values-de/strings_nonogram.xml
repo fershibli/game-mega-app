@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_nonogram">Nonogramm</string>
-    <string name="howto_nonogram">Malen nach Zahlen: Die Zahlen neben jeder Zeile und über jeder Spalte sagen, wie viele Felder hintereinander bemalt sind, der Reihe nach, mit einer Lücke zwischen den Gruppen. Male die richtigen Felder und entdecke das Bild.</string>
+    <string name="howto_nonogram">Die Zahlen an jeder Zeile und Spalte sagen, wie viele Felder hintereinander bemalt werden. Bemale die richtigen und entdecke das Bild.</string>
     <string name="nonogram_tap_cell">Tippe auf ein Feld, um es zu malen. Halte es gedrückt für ✕. Ziehe, um eine Reihe zu malen.</string>
     <string name="nonogram_cross_on">Markieren: Tippe auf die Felder, die leer bleiben (✕).</string>
     <string name="nonogram_cross">Markieren</string>

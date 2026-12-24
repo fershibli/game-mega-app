@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_freecell">フリーセル</string>
-    <string name="howto_freecell">カードはすべて表向きです。マークごとにエースからキングまで4つの山を作りましょう。列では、ひとつ大きい数で色のちがうカードの上に重ねます。4つのフリーセルにはカードを1枚ずつ置けます。カードをタップすると動き、もう一度タップすると別の場所を試します。</string>
+    <string name="howto_freecell">カードはすべて表向きです。4つのフリーセルを使いながら、エースからキングまで4つの山を作りましょう。</string>
     <string name="freecell_status">手数：%1$d · 空きセル：%2$d</string>
     <string name="freecell_too_many">%1$d枚を一度に動かす場所がありません。今は%2$d枚まで動かせます。先にセルか列をひとつ空けてください。</string>
     <string name="freecell_not_in_order">赤と黒が交互に順番どおり並んだカードだけ、いっしょに動かせます。</string>

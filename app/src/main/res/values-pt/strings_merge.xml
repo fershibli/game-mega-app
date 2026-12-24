@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_merge">Junta números</string>
-    <string name="howto_merge">Deslize o dedo ou use as setas para mover todas as peças. Dois números iguais que se encontram viram a soma deles. Depois de cada jogada aparece um novo 2 (ou 4). Chegue ao número da meta; dá para continuar depois. Sem relógio.</string>
+    <string name="howto_merge">Deslize para mover todas as peças. Números iguais que se encontram somam. Chegue ao número da meta.</string>
     <string name="merge_score">Pontos: %1$d · Recorde: %2$d</string>
     <string name="merge_goal">Junte números iguais até fazer %1$d.</string>
     <string name="merge_keep_going">Continue para um número ainda maior!</string>

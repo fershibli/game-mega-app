@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_pyramid">Pyramide</string>
-    <string name="howto_pyramid">Nimm zwei freie Karten weg, die zusammen 13 ergeben: Dame und Ass, Bube und 2, 10 und 3… Der König geht allein. Tippe auf den Stapel, um eine neue Karte aufzudecken. Räume die ganze Pyramide ab, um zu gewinnen.</string>
+    <string name="howto_pyramid">Nimm Kartenpaare weg, die zusammen 13 ergeben; der König geht allein. Räume die ganze Pyramide ab, um zu gewinnen.</string>
     <string name="pyramid_values">A = 1 · J = 11 · Q = 12 · K = 13</string>
     <string name="pyramid_left">Karten in der Pyramide: %1$d</string>
     <string name="pyramid_passes">Verbleibende Durchgänge: %1$d</string>

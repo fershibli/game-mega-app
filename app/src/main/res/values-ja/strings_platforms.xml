@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_platforms">足場ジャンプ</string>
-    <string name="howto_platforms">子ねこを左から右へ歩かせて、短いステージの終わりにある小さな家まで連れて行きましょう。十字キーの矢印を押しているあいだ歩き、「ジャンプ」（または上の矢印、または画面）を押すと、池や段差、ゆっくり進むカタツムリを飛びこえます。池やカタツムリにさわると子ねこはびっくりしてハートが1つ減り、最後にたどり着いた旗に戻ります。最初には戻りません。家に着くとステージが1つ数えられ、ハートが1つ戻り、少し長い新しいステージが始まります。ステージは終わりません。「かんたん」はゆっくりでハートが5つ、「ふつう」は4つ、「むずかしい」は3つで、池が広くカタツムリも多くなります。アプリを離れると自動で一時停止します。</string>
+    <string name="howto_platforms">子ねこを各ステージの終わりにある小さな家まで連れて行きましょう。矢印で歩き、「ジャンプ」で池やカタツムリを飛びこえます。</string>
     <string name="platforms_score">ステージ: %1$d · 最高: %2$d</string>
     <string name="platforms_hearts">ハート: %1$d / %2$d</string>
     <string name="platforms_bump">おっと、カタツムリ！旗に戻ります。</string>

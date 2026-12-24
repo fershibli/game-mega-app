@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_cryptogram">Криптограмма</string>
-    <string name="howto_cryptogram">Спрятана известная пословица: каждая буква заменена другим знаком (на лёгком уровне — числом). Нажмите на клетку, а затем на букву, которую она, по-вашему, скрывает. Один и тот же знак всегда скрывает одну и ту же букву.</string>
+    <string name="howto_cryptogram">Разгадайте спрятанную пословицу: каждая буква стала знаком. Нажмите на клетку и выберите букву, которую она скрывает.</string>
     <string name="cryptogram_pick">Нажмите на клетку, а затем на букву.</string>
     <string name="cryptogram_which">Какая буква скрыта за %1$s?</string>
     <string name="cryptogram_not_yet">Некоторые буквы пока неверны. Подсказка может помочь.</string>

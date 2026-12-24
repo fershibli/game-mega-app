@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_merge">Unisci numeri</string>
-    <string name="howto_merge">Scorri il dito o usa le frecce per far scivolare tutte le tessere. Due numeri uguali che si incontrano diventano la loro somma. Dopo ogni mossa appare un 2 (o un 4). Arriva al numero obiettivo; puoi continuare anche dopo. Senza orologio.</string>
+    <string name="howto_merge">Scorri per spostare tutte le tessere. I numeri uguali che si incontrano si sommano. Arriva al numero obiettivo.</string>
     <string name="merge_score">Punti: %1$d · Record: %2$d</string>
     <string name="merge_goal">Unisci numeri uguali fino a fare %1$d.</string>
     <string name="merge_keep_going">Continua verso un numero ancora più grande!</string>
