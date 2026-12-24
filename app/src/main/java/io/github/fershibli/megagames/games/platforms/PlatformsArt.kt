@@ -358,7 +358,7 @@ private fun DrawScope.drawBackdrop(v: PlatformsView, sc: Scenery, tick: Float) {
     }
     // The far layer, at a third of the speed of the ground.
     val far = v.cameraX * 0.33f * TILE_DOTS
-    val base = v.top + v.height - 2.2f * v.tile
+    val base = v.y(2.6f)
     var x = 0
     val columns = (v.width / d).toInt() + 2
     while (x < columns) {
@@ -404,7 +404,7 @@ private fun DrawScope.drawBackdrop(v: PlatformsView, sc: Scenery, tick: Float) {
     for (k in firstTree..firstTree + (v.span / gap).toInt() + 3) {
         if (Math.floorMod(k * 37, 5) == 0) continue
         val tx = snap(v.x(k * gap + Math.floorMod(k * 13, 7) * 0.2f - mid + v.cameraX), d)
-        tree.draw(this, tx, v.y(1.4f) - tree.height * d, d)
+        tree.draw(this, tx, v.y(2.6f) - tree.height * d, d)
     }
 }
 
@@ -423,7 +423,8 @@ private fun DrawScope.drawFalling(v: PlatformsView, sc: Scenery, tick: Float) {
             Fall.PETALS, Fall.LEAVES -> sin((tick + k * 40) / 22f) * 5 + fall * 0.4f
             else -> 0f
         }
-        val x = Math.floorMod((k * 97 + sway.toInt() - (v.cameraX * TILE_DOTS).toInt()), wDots)
+        // Spread across the width by the golden ratio, so no width lines them up in one column.
+        val x = Math.floorMod(((k * 0.618034f) % 1f * wDots).toInt() + sway.toInt() - (v.cameraX * TILE_DOTS).toInt(), wDots)
         val y = fall.toInt() - 5
         val size = when (sc.fall) {
             Fall.LEAVES -> Size(2 * d, d)
@@ -611,8 +612,10 @@ private fun DrawScope.drawCat(v: PlatformsView, stage: Stage, tick: Float, pose:
                 // The shadow stays on whatever is below, smaller the higher the cat is.
                 // Over a pond it falls on the water.
                 val below = Platforms.surfaceUnder(stage, pose.x, pose.y, tick.toInt()).let { if (it < 0f) 0.45f else it }
-                val dots = (8 - (pose.y - below) * 2.5f).roundToInt().coerceIn(2, 8)
-                drawRect(Color.Black.copy(alpha = 0.18f), Offset(snap(cx - dots * d / 2, d), snap(v.y(below), d) - d), Size(dots * d, d))
+                val dots = (11 - (pose.y - below) * 1.5f).roundToInt().coerceIn(5, 11)
+                val sy = snap(v.y(below), d) - d
+                drawRect(Color.Black.copy(alpha = 0.3f), Offset(snap(cx - dots * d / 2, d), sy), Size(dots * d, d))
+                drawRect(Color.Black.copy(alpha = 0.3f), Offset(snap(cx - (dots - 2) * d / 2, d), sy - d), Size((dots - 2) * d, d))
             }
             art.draw(this, left, top, d, flipX = pose.facing < 0)
             if (pose.cheering) {
