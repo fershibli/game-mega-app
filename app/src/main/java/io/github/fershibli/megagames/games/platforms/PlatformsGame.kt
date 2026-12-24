@@ -1,6 +1,13 @@
 package io.github.fershibli.megagames.games.platforms
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -41,7 +48,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.fershibli.megagames.R
@@ -239,23 +245,36 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
             }
             val hearts = stringResource(R.string.platforms_hearts, s.hearts.coerceAtLeast(0), s.maxHearts)
             val bright = s.over || note == Note.HOME
-            StatusPill(Modifier.tutorialSpot("status").testTag("platforms-status"), emphasized = bright) {
-                Column(Modifier.padding(horizontal = 20.dp, vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    val fg = if (bright) p.onPrimary else p.text
-                    Text(
-                        stringResource(R.string.platforms_score, s.cleared, best), color = fg,
-                        style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    )
-                    Row(Modifier.semantics(mergeDescendants = true) { contentDescription = hearts }.testTag("platforms-hearts"), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            StatusPill(Modifier.fillMaxWidth().tutorialSpot("status").testTag("platforms-status"), emphasized = bright) {
+                // Every row has a fixed height and its words shrink instead of wrapping, so the scene
+                // below never changes size while playing (the same answer as the pinball panel).
+                val fg = if (bright) p.onPrimary else p.text
+                val scoreStyle = MaterialTheme.typography.titleMedium.copy(color = fg, textAlign = TextAlign.Center)
+                val newsStyle = MaterialTheme.typography.bodyLarge.copy(color = fg, textAlign = TextAlign.Center)
+                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(Modifier.fillMaxWidth().height(lineHeight(scoreStyle)), contentAlignment = Alignment.Center) {
+                        BasicText(
+                            stringResource(R.string.platforms_score, s.cleared, best), style = scoreStyle, maxLines = 1,
+                            autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = scoreStyle.fontSize, stepSize = 1.sp),
+                        )
+                    }
+                    Row(
+                        Modifier.height(26.dp).semantics(mergeDescendants = true) { contentDescription = hearts }.testTag("platforms-hearts"),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         repeat(s.maxHearts) { i ->
                             Canvas(Modifier.size(22.dp).clearAndSetSemantics {}) { drawPlatformsHeart(i < s.hearts, p) }
                         }
                     }
-                    // Always room for one line of news, so the scene never jumps.
-                    Text(
-                        line ?: " ", color = fg, style = MaterialTheme.typography.bodyLarge,
-                        textAlign = TextAlign.Center, maxLines = 2, minLines = 1, overflow = TextOverflow.Ellipsis,
-                    )
+                    // Room for two lines of news is always kept, empty or not.
+                    Box(Modifier.fillMaxWidth().height(lineHeight(newsStyle) * 2), contentAlignment = Alignment.Center) {
+                        if (line != null) {
+                            BasicText(
+                                line, style = newsStyle, maxLines = 2,
+                                autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = newsStyle.fontSize, stepSize = 1.sp),
+                            )
+                        }
+                    }
                 }
             }
         },
@@ -329,6 +348,7 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
                     pose.y = run.y
                     pose.facing = run.facing
                     pose.airborne = !run.onGround && run.mishap == PlatformsEvent.NONE
+                    pose.rising = run.vy > 0f
                     pose.moving = (run.left || run.right || !run.walkTo.isNaN()) && !run.busy
                     pose.walked = run.walked
                     pose.mishap = run.mishap
@@ -360,3 +380,7 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
         }
     }
 }
+
+/** The height of one line in [style]: it depends on the text size setting only, never on the words. */
+@Composable
+private fun lineHeight(style: TextStyle): Dp = with(LocalDensity.current) { style.lineHeight.toDp() }

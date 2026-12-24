@@ -20,13 +20,15 @@ import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /*
- * The stages in pixel art, seen from the side: a sky with slow clouds and far hills, grassy ground
- * over brown earth, ponds with ripples, wooden planks, flags, snails and, at the end of each stage,
- * a little cottage. A tile is [TILE_DOTS] dots; the view always shows the whole height of the
- * scene and follows the cat sideways.
+ * The stages in pixel art, seen from the side, each in its scenery ([Scenery]): a sky (or a cave
+ * ceiling), something far away (hills, mountains, rocks), trees or rocks nearer, the ground with
+ * its own top (grass, fallen leaves, snow, sand, moss), ponds, planks, flags, snails and, at the
+ * end of each stage, a little cottage. A tile is [TILE_DOTS] dots; the view always shows the
+ * whole height of the scene and follows the cat sideways. Everything is drawn on the dot grid.
  */
 
 private const val TILE_DOTS = 12
@@ -55,7 +57,9 @@ class PlatformsView(val left: Float, val top: Float, val dot: Float, val width: 
     /** Keeps the cat a little left of the middle, never showing past either end of the stage. */
     fun follow(catX: Float, columns: Int) {
         val most = max(0f, columns - span)
-        cameraX = (catX + Platforms.WIDTH / 2 - span * 0.42f).coerceIn(0f, most)
+        // Whole dots only, so the pixel art never shimmers between screen pixels.
+        val target = (catX + Platforms.WIDTH / 2 - span * 0.42f).coerceIn(0f, most)
+        cameraX = floor(target * TILE_DOTS) / TILE_DOTS
     }
 
     companion object {
@@ -70,80 +74,208 @@ class PlatformsView(val left: Float, val top: Float, val dot: Float, val width: 
 }
 
 // ---------------------------------------------------------------------------------------------
-// The cat (12 x 11 dots, facing right) and the snail (12 x 8 dots, facing right).
+// The cat (13 dots wide, facing right, seen from the side) and the snail (12 x 8 dots).
 // ---------------------------------------------------------------------------------------------
 
-private const val CAT_COLORS = "o=4A2E1F f=F2A04B d=C9772E l=FFE2B8 k=2B2622 p=F48FB1 g=4CAF50 G=2E7D32"
+private const val CAT_COLORS = "o=3A2418 f=F09A3E d=C46E24 l=FFE0B0 k=1E1A17 p=F48FB1 g=43A047 G=2E7D32 w=FFFFFF"
 
-private val catTop = listOf(
-    "......o...o.",
-    ".....ofo.ofo",
-    ".....offfffo",
-    ".....ofkfkfo",
-    ".o...offlplo",
-    "ofo..oGGGGGo",
-    ".ofooffffgGo",
-    "..ofdffdffo.",
-    "...offlllfo.",
-    "...offlllfo.",
+private val catBody = listOf(
+    ".......o...o.",
+    "......ofo.ofo",
+    "......offoffo",
+    ".....offffffo",
+    ".....offfwkfo",
+    "oo...offfkkfo",
+    "ofo..offffllp",
+    ".of...offlllo",
+    ".ofooooGGGGo.",
+    "..offffffgGo.",
+    "..offddffdfo.",
+    "..offffffffo.",
+    "..oflllllllo.",
 )
 
-private val catIdle = pixelArt(CAT_COLORS, *(catTop + "....oo..oo..").toTypedArray())
-private val catStepA = pixelArt(CAT_COLORS, *(catTop + "...oo....oo.").toTypedArray())
-private val catStepB = pixelArt(CAT_COLORS, *(catTop + ".....oooo...").toTypedArray())
+private val catIdle = pixelArt(CAT_COLORS, *(catBody + listOf("..ofo...ofo..", "..oo....oo...")).toTypedArray())
+private val catStepA = pixelArt(CAT_COLORS, *(catBody + listOf("..ofo....ofo.", "..oo.....oo..")).toTypedArray())
+private val catStepB = pixelArt(CAT_COLORS, *(catBody + listOf("...ofo.ofo...", "...oo..oo....")).toTypedArray())
 private val catJump = pixelArt(
     CAT_COLORS,
-    "......o...o.",
-    ".....ofo.ofo",
-    ".....offfffo",
-    ".....ofkfkfo",
-    "o....offlplo",
-    "of...oGGGGGo",
-    ".ofooffffgGo",
-    "..ofdffdffo.",
-    "..oofflllfoo",
-    ".oo.offlllo.",
-    "....oo.oo...",
+    ".......o...o.",
+    "......ofo.ofo",
+    "o.....offoffo",
+    "of...offffffo",
+    ".of..offfwkfo",
+    ".of..offfkkfo",
+    "..of.offffllp",
+    "..of..offlllo",
+    "...oooGGGGGo.",
+    "..offffffgGo.",
+    ".offddffdffoo",
+    "of.offffffo.o",
+    "o..offllllo..",
+    "...ofo...o...",
+    "....o........",
 )
+private val catFall = pixelArt(
+    CAT_COLORS,
+    ".......o...o.",
+    "......ofo.ofo",
+    "......offoffo",
+    ".....offffffo",
+    ".....offfwkfo",
+    ".....offfkkfo",
+    "oo...offffllp",
+    "ofo...offlllo",
+    ".ofooooGGGGo.",
+    "..offffffgGo.",
+    "o.offddffdfoo",
+    "ofoffffffffoo",
+    ".ooflllllllo.",
+    "...o.o..o.o..",
+    ".............",
+)
+
+private const val SNAIL_COLORS = "o=4A3524 s=E8A85E S=9C5A2E b=D9C49A k=2B2622"
 
 private val snailArt = listOf(
-    pixelArt(
-        "o=4A3524 s=E8A85E S=9C5A2E b=D9C49A k=2B2622",
-        "...oooo...o.",
-        "..osssSo.o..",
-        ".osSSosSoo..",
-        ".osoSSosobbo",
-        ".osSoosSobko",
-        "..osssSobbbo",
-        ".obbbbbbbbbo",
-        "..ooooooooo.",
+    pixelArt(SNAIL_COLORS, "...oooo...o.", "..osssSo.o..", ".osSSosSoo..", ".osoSSosobbo", ".osSoosSobko", "..osssSobbbo", ".obbbbbbbbbo", "..ooooooooo."),
+    pixelArt(SNAIL_COLORS, "...oooo....o", "..osssSo..o.", ".osSSosSo.o.", ".osoSSosoobo", ".osSoosSobko", "..osssSobbbo", "obbbbbbbbbbo", ".oooooooooo."),
+)
+
+/** The splash of a cat falling into a pond, in four moments, its bottom row on the water. */
+private val splashArt = listOf(
+    pixelArt("W=FFFFFF w=A8D8F5", "................", "................", "................", "................", "................", ".......WW.......", "...W..wwww..W...", "....wwwWWwww....", "..wwwWWWWWWwww..", ".wwWWWWWWWWWWww."),
+    pixelArt("W=FFFFFF w=A8D8F5", "................", ".W............W.", "...W..W..W..W...", "................", "....W......W....", "..W..w....w..W..", "....ww....ww....", "..www......www..", "wwww........wwww", "................"),
+    pixelArt("W=FFFFFF w=A8D8F5", "................", "................", "................", "W..............W", "..W..........W..", "................", "...W........W...", "................", "www..wwwwww..www", "................"),
+    pixelArt("w=A8D8F5", "................", "................", "................", "................", "................", "................", "................", "................", "..wwww....wwww..", "ww............ww"),
+)
+
+/** The cat's picture for a pose: rising, falling, or one of its steps while walking. */
+private fun catArt(pose: CatPose, p: Palette): PixelArt = when {
+    pose.airborne && pose.rising -> catJump
+    pose.airborne -> catFall
+    !pose.moving -> catIdle
+    (pose.walked / 4) % 4 == 1 -> catStepA
+    (pose.walked / 4) % 4 == 3 -> catStepB
+    else -> catIdle
+}.adaptedTo(p)
+
+// ---------------------------------------------------------------------------------------------
+// The sceneries.
+// ---------------------------------------------------------------------------------------------
+
+private enum class Far { HILLS, MOUNTAINS, MESAS, CAVE }
+private enum class Fall { NONE, PETALS, LEAVES, SNOW, DRIPS }
+
+/**
+ * Everything that changes from one scenery to the next. Colors are given for the day and adapted
+ * to the color mode by [sceneryFor].
+ */
+private class Scenery(
+    val skyTop: Color, val skyBottom: Color,
+    val far: Far, val farColor: Color, val farLight: Color,
+    val trees: PixelArt?,
+    val top: Color, val topDark: Color, val soil: Color, val soilDark: Color,
+    val water: Color, val waterLight: Color,
+    val plank: Color, val plankDark: Color,
+    val flowers: List<Color>,
+    val fall: Fall, val fallColor: Color,
+    val sun: Boolean,
+) {
+    fun adapted(p: Palette): Scenery {
+        fun a(c: Color) = PixelColors.adapt(c, p)
+        return Scenery(
+            a(skyTop), a(skyBottom), far, a(farColor), a(farLight), trees?.adaptedTo(p), a(top), a(topDark), a(soil), a(soilDark),
+            a(water), a(waterLight), a(plank), a(plankDark), flowers.map { a(it) }, fall, a(fallColor), sun,
+        )
+    }
+}
+
+private val TREE_CHERRY = pixelArt(
+    "o=5D3A2A t=7A4E36 p=F6B6CF P=E68AAE w=FFE4EF",
+    "....pppppp....", "..ppwppppPpp..", ".pppppPpppwpp.", "ppPpppppPppppp", "pppwppPppppPpp", ".pppppppwpppp.", "..ppPpp.pppp..",
+    "....ppottpp...", "......tt......", "......tt......", ".....ott......", "......tt......", ".....tttt.....",
+)
+private val TREE_ROUND = pixelArt(
+    "t=6E4A2E g=5DA03A G=3F7F28 l=8CCB5E",
+    "....gggggg....", "..gglggggGgg..", ".gglgggggggGg.", "gglggggGggggGg", "gggggGgggggggg", ".ggGggggggGgg.", "..ggggGgggg...",
+    "....gg.tgg....", "......tt......", "......tt......", "......tt......", ".....tttt.....",
+)
+private val TREE_AUTUMN = pixelArt(
+    "t=6E4A2E a=E8892E A=C2571F y=F2C14E",
+    "....aaaaaa....", "..aayaaaaAaa..", ".aayaaaAaaaAa.", "aayaaaaAaayaAa", "aaaaAaaaaaaaaa", ".aaAaaayaaAaa.", "..aaaaAaaaa...",
+    "....aa.taa....", "......tt......", "......tt......", "......tt......", ".....tttt.....",
+)
+private val TREE_PINE = pixelArt(
+    "t=6E4A2E g=2F6B4F G=1F4F3A w=FFFFFF",
+    "......ww......", ".....wgGw.....", "....wggGGw....", ".....gggG.....", "...wwggGGww...", "..wgggggGGGw..", "....ggggGG....",
+    "..wwgggggGww..", ".wgggggggGGGw.", "wggggggggGGGGw", "......tt......", ".....tttt.....",
+)
+private val TREE_CACTUS = pixelArt(
+    "g=4E9A4A G=377336 l=7CC26E",
+    ".....gg.......", "....glgG......", "....glgG..gg..", ".gg.glgG.glgG.", "glgGglgG.glgG.", "glgGglgGgglgG.", "glggglgggggG..",
+    ".gggglgGgGG...", "....glgG......", "....glgG......", "....glgG......", "....glgG......",
+)
+private val TREE_STALAGMITE = pixelArt(
+    "s=5B5566 S=433E4D l=7D7690 c=7FE3E0",
+    "......s.......", "......sl......", ".....Ssl......", ".....Ssl......", "....SSsll.....", "....Sssll..c..", "...SSsslll.cc.",
+    "...SSssslll...", "..SSSssslll...", "..SSsssssll...", ".SSSsssssslll.", "SSSssssssssll.",
+)
+
+private fun rgb(hex: Long) = Color(hex or 0xFF000000)
+
+private val SCENERIES = listOf(
+    // Spring: pale sky, green hills, cherry trees in blossom, flowers, petals in the air.
+    Scenery(
+        rgb(0x9FD8F5), rgb(0xD7F0FA), Far.HILLS, rgb(0x9FD39A), rgb(0xB9E0B0), TREE_CHERRY,
+        rgb(0x8BC34A), rgb(0x5E9B3A), rgb(0x9C6B45), rgb(0x6E4A30), rgb(0x4FA3E0), rgb(0xA8D8F5), rgb(0xB9824F), rgb(0x7A5230),
+        listOf(rgb(0xFFF3D6), rgb(0xF48FB1), rgb(0xB39DDB), rgb(0xFFD54F)), Fall.PETALS, rgb(0xF8BBD0), true,
     ),
-    pixelArt(
-        "o=4A3524 s=E8A85E S=9C5A2E b=D9C49A k=2B2622",
-        "...oooo....o",
-        "..osssSo..o.",
-        ".osSSosSo.o.",
-        ".osoSSosoobo",
-        ".osSoosSobko",
-        "..osssSobbbo",
-        "obbbbbbbbbbo",
-        ".oooooooooo.",
+    // Summer: deep blue sky, bright hills, round green trees, sunflowers.
+    Scenery(
+        rgb(0x5BB8F0), rgb(0xA9DDF7), Far.HILLS, rgb(0x7CC46A), rgb(0x9AD687), TREE_ROUND,
+        rgb(0x6DBB3C), rgb(0x4A8F2A), rgb(0xA87447), rgb(0x77502F), rgb(0x2F9BE0), rgb(0x9AD7F7), rgb(0xC08A52), rgb(0x80562F),
+        listOf(rgb(0xFFD54F), rgb(0xFFB300), rgb(0xFFFFFF)), Fall.NONE, rgb(0xFFFFFF), true,
+    ),
+    // Autumn: warm sky, ochre hills, orange trees, fallen leaves drifting down.
+    Scenery(
+        rgb(0xF5C99A), rgb(0xFBE7CF), Far.HILLS, rgb(0xD9A35E), rgb(0xE8BC7E), TREE_AUTUMN,
+        rgb(0xC8A24A), rgb(0x9A7A30), rgb(0x8E5E3B), rgb(0x5F3E27), rgb(0x4F93C7), rgb(0xA4CDE8), rgb(0xA8703F), rgb(0x6B4425),
+        listOf(rgb(0xE8892E), rgb(0xC2571F), rgb(0xF2C14E)), Fall.LEAVES, rgb(0xE07A26), true,
+    ),
+    // Snow: grey-blue sky, white mountains, snowy pines, snow on the ground and in the air.
+    Scenery(
+        rgb(0xB7C9DA), rgb(0xE3ECF3), Far.MOUNTAINS, rgb(0x9DB0C4), rgb(0xF4F8FB), TREE_PINE,
+        rgb(0xF4F8FB), rgb(0xC9D8E6), rgb(0x7F8C99), rgb(0x5C6773), rgb(0x7FB8DE), rgb(0xD6ECF8), rgb(0xCFE8F5), rgb(0x8FB5CC),
+        listOf(rgb(0xD6ECF8), rgb(0xFFFFFF)), Fall.SNOW, rgb(0xFFFFFF), true,
+    ),
+    // Rocks: hazy desert sky, red rock tables far away, cactuses, sand on top of the rock.
+    Scenery(
+        rgb(0xF2D2A2), rgb(0xFAEBD2), Far.MESAS, rgb(0xC97B56), rgb(0xDE9B74), TREE_CACTUS,
+        rgb(0xE2C27E), rgb(0xC09A58), rgb(0xB0603E), rgb(0x7E4029), rgb(0x4C9FC2), rgb(0xA9D6E6), rgb(0x9C8A78), rgb(0x6E5E50),
+        listOf(rgb(0xE57373), rgb(0xFFD54F)), Fall.NONE, rgb(0xFFFFFF), true,
+    ),
+    // Cave: a dark ceiling with stalactites instead of a sky, stalagmites, moss, glowing crystals, drips.
+    Scenery(
+        rgb(0x2A2633), rgb(0x3D3747), Far.CAVE, rgb(0x4A4357), rgb(0x5E566D), TREE_STALAGMITE,
+        rgb(0x6F9E5A), rgb(0x4E7840), rgb(0x5B5566), rgb(0x3E3948), rgb(0x2E6F8E), rgb(0x6FC3D9), rgb(0x7D7690), rgb(0x4A4357),
+        listOf(rgb(0x7FE3E0), rgb(0xB39DDB), rgb(0xA5F2B0)), Fall.DRIPS, rgb(0x8FD8F0), false,
     ),
 )
 
-/** The cat's picture for a pose: in the air, or one of its steps while walking. */
-private fun catArt(airborne: Boolean, walked: Int, moving: Boolean, p: Palette): PixelArt = when {
-    airborne -> catJump
-    !moving -> catIdle
-    (walked / 5) % 2 == 0 -> catStepA
-    else -> catStepB
-}.adaptedTo(p)
+private val adaptedSceneries = HashMap<Triple<Int, Boolean, ColorMode>, Scenery>()
+
+/** The scenery [theme] in the colors of [p], worked out once per color mode. */
+private fun sceneryFor(theme: Int, p: Palette): Scenery {
+    val base = SCENERIES[Math.floorMod(theme, SCENERIES.size)]
+    if (!p.isDark && p.mode != ColorMode.HIGH_CONTRAST) return base
+    return synchronized(adaptedSceneries) { adaptedSceneries.getOrPut(Triple(theme, p.isDark, p.mode)) { base.adapted(p) } }
+}
 
 // ---------------------------------------------------------------------------------------------
 // The scene.
 // ---------------------------------------------------------------------------------------------
 
-private val FLOWERS = listOf(Color(0xFFFFF3D6), Color(0xFFFFD54F), Color(0xFFF48FB1), Color(0xFFB39DDB))
 private val FLAG_WAITING = Color(0xFFFFF3D6)
 private val FLAG_REACHED = Color(0xFFE53935)
 private val HEART = Color(0xFFE57373)
@@ -154,6 +286,8 @@ class CatPose(
     var y: Float = 0f,
     var facing: Int = 1,
     var airborne: Boolean = false,
+    /** Going up (the jump picture) rather than down (the falling one). */
+    var rising: Boolean = false,
     var moving: Boolean = false,
     var walked: Int = 0,
     var mishap: PlatformsEvent = PlatformsEvent.NONE,
@@ -162,17 +296,21 @@ class CatPose(
     var cheering: Boolean = false,
 )
 
-/** Draws the whole scene at [tick] (snails and ripples move with it), the flags up to [checkpoint] raised, with the cat as [pose] says. */
+/** Draws the whole scene at [tick] (snails, planks and ripples move with it), the flags up to [checkpoint] raised, with the cat as [pose] says. */
 fun DrawScope.drawPlatforms(v: PlatformsView, stage: Stage, tick: Float, checkpoint: Int, pose: CatPose, p: Palette) {
     val c = PixelColors.of(p)
+    val sc = sceneryFor(stage.theme, p)
     val d = v.dot
     clipRect(v.left, v.top, v.left + v.width, v.top + v.height) {
-        drawSky(v, tick, c, p)
+        drawBackdrop(v, sc, tick)
         val first = max(0, floor(v.cameraX).toInt() - 1)
         val last = min(stage.columns - 1, ceil(v.cameraX + v.span).toInt() + 1)
-        for (col in first..last) drawColumn(v, stage, col, tick, c, p)
+        for (col in first..last) drawColumn(v, stage, col, tick, sc, p)
         drawCottage(v, stage, c, p)
-        for (l in stage.ledges) if (l.col + l.length >= first && l.col <= last) drawLedge(v, l, c)
+        for (l in stage.ledges) {
+            val lx = l.leftSmooth(tick)
+            if (lx + l.length >= first && lx <= last + 1) drawLedge(v, l, lx, sc, p)
+        }
         // The start has a raised flag of its own: after a fright before the first flag, the cat comes back there.
         if (Platforms.START_COL in first..last) drawFlag(v, Platforms.START_COL, stage.groundAt(Platforms.START_COL), true, c, p)
         for (f in stage.flags) if (f in first..last) drawFlag(v, f, stage.groundAt(f), f <= checkpoint, c, p)
@@ -180,47 +318,123 @@ fun DrawScope.drawPlatforms(v: PlatformsView, stage: Stage, tick: Float, checkpo
             val sx = s.xSmooth(tick)
             if (sx + 1 < v.cameraX || sx > v.cameraX + v.span + 1) continue
             val art = snailArt[((tick / 18f).toInt()) % 2].adaptedTo(p)
-            art.draw(this, v.x(sx + Platforms.SNAIL_LENGTH / 2) - art.width * d / 2, v.y(s.top.toFloat()) - art.height * d, d, flipX = !s.goingRight(tick))
+            art.draw(this, snap(v.x(sx + Platforms.SNAIL_LENGTH / 2) - art.width * d / 2, d), v.y(s.top.toFloat()) - art.height * d, d, flipX = !s.goingRight(tick))
         }
-        drawCat(v, pose, c, p)
+        drawCat(v, stage, tick, pose, p)
+        drawFalling(v, sc, tick)
     }
     if (p.strongOutlines) drawRect(c.outline, Offset(v.left, v.top), Size(v.width, v.height), style = Stroke(d))
 }
 
-private fun DrawScope.drawSky(v: PlatformsView, tick: Float, c: PixelColors, p: Palette) {
+/** [x] moved onto the dot grid of the scene. */
+private fun snap(x: Float, d: Float) = floor(x / d) * d
+
+/** The sky (or the cave), the far layer and the trees, each moving more slowly than the ground. */
+private fun DrawScope.drawBackdrop(v: PlatformsView, sc: Scenery, tick: Float) {
     val d = v.dot
-    drawRect(c.sky, Offset(v.left, v.top), Size(v.width, v.height))
-    // The sun (or the moon at night), still.
-    val sun = if (p.isDark) c.cream else c.sun
-    drawRect(sun, Offset(v.left + v.width - 22 * d, v.top + 6 * d), Size(10 * d, 10 * d))
-    drawRect(sun, Offset(v.left + v.width - 24 * d, v.top + 8 * d), Size(14 * d, 6 * d))
-    // Clouds drifting very slowly, far away.
-    val cloud = PixelColors.adapt(Color(0xFFFFFFFF), p).copy(alpha = if (p.isDark) 0.35f else 0.85f)
-    val spread = 46f
-    val drift = v.cameraX * 0.2f + tick * 0.004f
-    val firstCloud = floor(drift / spread * TILE_DOTS).toInt() - 1
-    for (k in firstCloud..firstCloud + (v.span / spread * TILE_DOTS).toInt() + 2) {
-        val cx = v.left + (k * spread - drift * TILE_DOTS) * d
-        val cy = v.top + (8 + Math.floorMod(k * 7, 13)) * d
-        drawRect(cloud, Offset(cx, cy), Size(20 * d, 4 * d))
-        drawRect(cloud, Offset(cx + 4 * d, cy - 3 * d), Size(10 * d, 3 * d))
-        drawRect(cloud, Offset(cx + 2 * d, cy + 4 * d), Size(16 * d, 2 * d))
+    // The sky in four bands, lighter towards the horizon.
+    val band = v.height / 4
+    for (k in 0 until 4) {
+        drawRect(lerp(sc.skyTop, sc.skyBottom, k / 3f), Offset(v.left, v.top + k * band), Size(v.width, band + 1))
     }
-    // Far hills, moving at a third of the speed of the ground.
-    val hill = lerp(c.grass, c.sky, 0.55f)
+    if (sc.sun) {
+        val sx = v.left + v.width - 24 * d
+        val sy = v.top + 6 * d
+        val sun = lerp(sc.skyBottom, Color(0xFFFFE082), 0.9f)
+        drawRect(sun, Offset(sx + 2 * d, sy), Size(10 * d, 14 * d))
+        drawRect(sun, Offset(sx, sy + 2 * d), Size(14 * d, 10 * d))
+        // Clouds drifting very slowly, far away.
+        val cloud = lerp(sc.skyBottom, Color.White, 0.75f)
+        val spread = 46f
+        val drift = v.cameraX * 0.2f + tick * 0.004f
+        val firstCloud = floor(drift / spread * TILE_DOTS).toInt() - 1
+        for (k in firstCloud..firstCloud + (v.span / spread * TILE_DOTS).toInt() + 2) {
+            val cx = snap(v.left + (k * spread - drift * TILE_DOTS) * d, d)
+            val cy = v.top + (8 + Math.floorMod(k * 7, 13)) * d
+            drawRect(cloud, Offset(cx, cy), Size(20 * d, 4 * d))
+            drawRect(cloud, Offset(cx + 4 * d, cy - 3 * d), Size(10 * d, 3 * d))
+            drawRect(cloud, Offset(cx + 2 * d, cy + 4 * d), Size(16 * d, 2 * d))
+        }
+    }
+    // The far layer, at a third of the speed of the ground.
     val far = v.cameraX * 0.33f * TILE_DOTS
-    var x = 0f
-    val step = 2f
-    while (x < v.width / d) {
-        val wx = x + far
-        val h = 14f + 7f * sin(wx / 23f) + 4f * sin(wx / 9f + 1.3f)
-        val top = v.top + v.height - (h + 2.2f * TILE_DOTS) * d
-        drawRect(hill, Offset(v.left + x * d, floor(top / d) * d), Size(step * d, v.top + v.height - floor(top / d) * d))
-        x += step
+    val base = v.top + v.height - 2.2f * v.tile
+    var x = 0
+    val columns = (v.width / d).toInt() + 2
+    while (x < columns) {
+        val wx = x + far.toInt()
+        when (sc.far) {
+            Far.HILLS -> {
+                val h = (14f + 7f * sin(wx / 23f) + 4f * sin(wx / 9f + 1.3f)).roundToInt()
+                drawRect(sc.farColor, Offset(v.left + x * d, base - h * d), Size(2 * d, v.top + v.height - base + h * d))
+                drawRect(sc.farLight, Offset(v.left + x * d, base - h * d), Size(2 * d, d))
+            }
+            Far.MOUNTAINS -> {
+                val m = Math.floorMod(wx, 60)
+                val peak = 26 + Math.floorMod(wx / 60 * 13, 12)
+                val h = (peak - kotlin.math.abs(m - 30) * peak / 30f).roundToInt().coerceAtLeast(4)
+                drawRect(sc.farColor, Offset(v.left + x * d, base - h * d), Size(2 * d, v.top + v.height - base + h * d))
+                // Snow on the peaks.
+                if (h > peak - 8) drawRect(sc.farLight, Offset(v.left + x * d, base - h * d), Size(2 * d, (h - peak + 9) * d))
+            }
+            Far.MESAS -> {
+                val seg = Math.floorMod(wx / 34 * 7919, 5)
+                val h = when (seg) { 0 -> 8; 1 -> 22; 2 -> 14; 3 -> 26; else -> 10 }
+                drawRect(sc.farColor, Offset(v.left + x * d, base - h * d), Size(2 * d, v.top + v.height - base + h * d))
+                drawRect(sc.farLight, Offset(v.left + x * d, base - h * d), Size(2 * d, 2 * d))
+                if (Math.floorMod(wx, 34) < 2) drawRect(sc.farLight, Offset(v.left + x * d, base - h * d), Size(2 * d, h * d))
+            }
+            Far.CAVE -> {
+                // Stalactites hanging from the ceiling and a rough back wall.
+                val m = Math.floorMod(wx, 22)
+                val len = if (m < 9) (9 - kotlin.math.abs(m - 4) * 2) * (1 + Math.floorMod(wx / 22, 3)) else 0
+                drawRect(sc.farColor, Offset(v.left + x * d, v.top), Size(2 * d, (5 + len) * d))
+                val wall = (10 + 4 * sin(wx / 7f) + 3 * sin(wx / 3f)).roundToInt()
+                drawRect(sc.farColor, Offset(v.left + x * d, base - wall * d), Size(2 * d, v.top + v.height - base + wall * d))
+                if (Math.floorMod(wx * 31, 97) == 0) drawRect(sc.flowers[0], Offset(v.left + x * d, base - (wall + 6) * d), Size(d, d))
+            }
+        }
+        x += 2
+    }
+    // Trees (or cactuses, or stalagmites) between the far layer and the ground, at half its speed.
+    val tree = sc.trees ?: return
+    val gap = 3.4f
+    val mid = v.cameraX * 0.55f
+    val firstTree = floor(mid / gap).toInt() - 1
+    for (k in firstTree..firstTree + (v.span / gap).toInt() + 3) {
+        if (Math.floorMod(k * 37, 5) == 0) continue
+        val tx = snap(v.x(k * gap + Math.floorMod(k * 13, 7) * 0.2f - mid + v.cameraX), d)
+        tree.draw(this, tx, v.y(1.4f) - tree.height * d, d)
     }
 }
 
-private fun DrawScope.drawColumn(v: PlatformsView, stage: Stage, col: Int, tick: Float, c: PixelColors, p: Palette) {
+/** Petals, leaves, snowflakes or drips falling slowly over the whole scene. */
+private fun DrawScope.drawFalling(v: PlatformsView, sc: Scenery, tick: Float) {
+    if (sc.fall == Fall.NONE) return
+    val d = v.dot
+    val wDots = max(1, (v.width / d).toInt())
+    val hDots = (v.height / d).toInt()
+    val count = if (sc.fall == Fall.DRIPS) 8 else 22
+    for (k in 0 until count) {
+        val speed = 0.12f + (k % 5) * 0.03f
+        val fall = (tick * speed + k * 53) % (hDots + 10)
+        val sway = when (sc.fall) {
+            Fall.SNOW -> sin((tick + k * 40) / 30f) * 3
+            Fall.PETALS, Fall.LEAVES -> sin((tick + k * 40) / 22f) * 5 + fall * 0.4f
+            else -> 0f
+        }
+        val x = Math.floorMod((k * 97 + sway.toInt() - (v.cameraX * TILE_DOTS).toInt()), wDots)
+        val y = fall.toInt() - 5
+        val size = when (sc.fall) {
+            Fall.LEAVES -> Size(2 * d, d)
+            Fall.DRIPS -> Size(d, 2 * d)
+            else -> Size(d, d)
+        }
+        drawRect(sc.fallColor, Offset(v.left + x * d, v.top + y * d), size)
+    }
+}
+
+private fun DrawScope.drawColumn(v: PlatformsView, stage: Stage, col: Int, tick: Float, sc: Scenery, p: Palette) {
     val d = v.dot
     val h = stage.ground[col]
     val left = v.x(col.toFloat())
@@ -228,62 +442,78 @@ private fun DrawScope.drawColumn(v: PlatformsView, stage: Stage, col: Int, tick:
     if (h == 0) {
         // A pond: water up to a little below the ground, ripples drifting.
         val surface = v.y(0.45f)
-        drawRect(c.water, Offset(left, surface), Size(v.tile, bottom - surface))
+        drawRect(sc.water, Offset(left, surface), Size(v.tile, bottom - surface))
         val shift = ((tick / 12f).toInt() + col * 5) % TILE_DOTS
-        drawRect(c.waterLight, Offset(left + shift * d, surface + 2 * d), Size(3 * d, d))
-        drawRect(c.waterLight, Offset(left + ((shift + 6) % TILE_DOTS) * d, surface + 5 * d), Size(2 * d, d))
-        drawRect(c.waterLight, Offset(left, surface), Size(v.tile, d))
+        drawRect(sc.waterLight, Offset(left + shift * d, surface + 2 * d), Size(3 * d, d))
+        drawRect(sc.waterLight, Offset(left + ((shift + 6) % TILE_DOTS) * d, surface + 5 * d), Size(2 * d, d))
+        drawRect(sc.waterLight, Offset(left, surface), Size(v.tile, d))
         return
     }
     val top = v.y(h.toFloat())
-    // Earth with little stones, then grass on top.
-    drawRect(c.soil, Offset(left, top), Size(v.tile, bottom - top))
+    // The body of the ground with little stones, then its top.
+    drawRect(sc.soil, Offset(left, top), Size(v.tile, bottom - top))
     for (row in 0 until h) {
         val hash = (col * 31 + row * 17) % 13
         val y = v.y(row + 1f)
-        drawRect(c.soilDark, Offset(left + (hash % 9 + 1) * d, y + (hash % 5 + 4) * d), Size(2 * d, d))
-        drawRect(c.soilDark, Offset(left + ((hash + 5) % 10) * d, y + ((hash + 3) % 6 + 2) * d), Size(d, d))
+        drawRect(sc.soilDark, Offset(left + (hash % 9 + 1) * d, y + (hash % 5 + 4) * d), Size(2 * d, d))
+        drawRect(sc.soilDark, Offset(left + ((hash + 5) % 10) * d, y + ((hash + 3) % 6 + 2) * d), Size(d, d))
     }
-    drawRect(c.grass, Offset(left, top), Size(v.tile, 4 * d))
-    drawRect(c.grassDark, Offset(left, top + 4 * d), Size(v.tile, d))
+    drawRect(sc.top, Offset(left, top), Size(v.tile, 4 * d))
+    drawRect(sc.topDark, Offset(left, top + 4 * d), Size(v.tile, d))
     val hash = (col * 29) % 11
-    drawRect(c.grassDark, Offset(left + (hash % 8 + 2) * d, top - d), Size(d, 2 * d))
-    drawRect(c.grassDark, Offset(left + ((hash + 5) % 9 + 1) * d, top - d), Size(d, d))
-    if (hash % 4 == 0) {
-        val f = PixelColors.adapt(FLOWERS[col % FLOWERS.size], p)
+    drawRect(sc.topDark, Offset(left + (hash % 8 + 2) * d, top - d), Size(d, 2 * d))
+    drawRect(sc.topDark, Offset(left + ((hash + 5) % 9 + 1) * d, top - d), Size(d, d))
+    if (hash % 3 == 0) {
+        // A flower (or a leaf, a crystal, a pebble) on top, in the scenery's colors.
+        val f = sc.flowers[col % sc.flowers.size]
         val fx = left + (hash % 7 + 3) * d
-        drawRect(c.grassDark, Offset(fx, top - 2 * d), Size(d, 2 * d))
+        drawRect(sc.topDark, Offset(fx, top - 2 * d), Size(d, 2 * d))
         drawRect(f, Offset(fx - d, top - 4 * d), Size(3 * d, d))
         drawRect(f, Offset(fx, top - 5 * d), Size(d, 3 * d))
-        drawRect(c.sun, Offset(fx, top - 4 * d), Size(d, d))
     }
     // A darker edge where the ground drops beside it.
-    val leftLower = col > 0 && stage.ground[col - 1] < h
-    val rightLower = col < stage.columns - 1 && stage.ground[col + 1] < h
-    val from = if (col > 0) v.y(min(h, stage.ground[col - 1]).toFloat()) else top
-    if (leftLower) drawRect(c.soilDark, Offset(left, top), Size(d, from - top))
-    val toRight = if (col < stage.columns - 1) v.y(min(h, stage.ground[col + 1]).toFloat()) else top
-    if (rightLower) drawRect(c.soilDark, Offset(left + v.tile - d, top), Size(d, toRight - top))
-    if (p.mode == ColorMode.HIGH_CONTRAST) drawRect(c.outline, Offset(left, top), Size(v.tile, d))
+    if (col > 0 && stage.ground[col - 1] < h) {
+        val from = v.y(min(h, stage.ground[col - 1]).toFloat())
+        drawRect(sc.soilDark, Offset(left, top), Size(d, from - top))
+    }
+    if (col < stage.columns - 1 && stage.ground[col + 1] < h) {
+        val to = v.y(min(h, stage.ground[col + 1]).toFloat())
+        drawRect(sc.soilDark, Offset(left + v.tile - d, top), Size(d, to - top))
+    }
+    if (p.mode == ColorMode.HIGH_CONTRAST) drawRect(PixelColors.of(p).outline, Offset(left, top), Size(v.tile, d))
 }
 
-private fun DrawScope.drawLedge(v: PlatformsView, l: Ledge, c: PixelColors) {
+/** A plank whose left end is at [lx]: still ones hang from ropes, gliding ones have little wheels on a rail. */
+private fun DrawScope.drawLedge(v: PlatformsView, l: Ledge, lx: Float, sc: Scenery, p: Palette) {
     val d = v.dot
-    val left = v.x(l.col.toFloat())
+    val left = snap(v.x(lx), d)
     val top = v.y(l.top.toFloat())
     val w = l.length * v.tile
-    drawRect(c.woodDark, Offset(left, top), Size(w, 5 * d))
-    drawRect(c.wood, Offset(left + d, top + d), Size(w - 2 * d, 3 * d))
-    // The planks' joins and their nails.
+    if (l.moving) {
+        // The rail it glides along, from one bank to the other.
+        drawRect(sc.plankDark, Offset(v.x(l.col.toFloat()), top + 6 * d), Size((l.length + l.travel) * v.tile, d))
+    } else {
+        drawRect(sc.waterLight, Offset(left + 2 * d, v.top), Size(d, top - v.top))
+        drawRect(sc.waterLight, Offset(left + w - 3 * d, v.top), Size(d, top - v.top))
+    }
+    drawRect(sc.plankDark, Offset(left, top), Size(w, 5 * d))
+    drawRect(sc.plank, Offset(left + d, top + d), Size(w - 2 * d, 3 * d))
     for (k in 0 until l.length) {
         val x = left + k * v.tile
-        if (k > 0) drawRect(c.woodDark, Offset(x, top), Size(d, 5 * d))
-        drawRect(c.stoneDark, Offset(x + 2 * d, top + 2 * d), Size(d, d))
-        drawRect(c.stoneDark, Offset(x + v.tile - 3 * d, top + 2 * d), Size(d, d))
+        if (k > 0) drawRect(sc.plankDark, Offset(x, top), Size(d, 5 * d))
+        drawRect(sc.plankDark, Offset(x + 2 * d, top + 2 * d), Size(d, d))
+        drawRect(sc.plankDark, Offset(x + v.tile - 3 * d, top + 2 * d), Size(d, d))
     }
-    // Ropes up to the sky hold it, so it doesn't look like it floats.
-    drawRect(c.cream, Offset(left + 2 * d, v.top), Size(d, top - v.top))
-    drawRect(c.cream, Offset(left + w - 3 * d, v.top), Size(d, top - v.top))
+    if (l.moving) {
+        // Two little wheels under it, and arrows both ways so it reads as moving without color.
+        drawRect(sc.plankDark, Offset(left + 2 * d, top + 5 * d), Size(3 * d, 2 * d))
+        drawRect(sc.plankDark, Offset(left + w - 5 * d, top + 5 * d), Size(3 * d, 2 * d))
+        val mid = left + w / 2
+        drawRect(sc.plankDark, Offset(mid - 4 * d, top + 2 * d), Size(8 * d, d))
+        drawRect(sc.plankDark, Offset(mid - 3 * d, top + d), Size(d, 3 * d))
+        drawRect(sc.plankDark, Offset(mid + 2 * d, top + d), Size(d, 3 * d))
+    }
+    if (p.mode == ColorMode.HIGH_CONTRAST) drawRect(PixelColors.of(p).outline, Offset(left, top), Size(w, 5 * d), style = Stroke(d))
 }
 
 /** A flag on its pole; raised and red with a star once the cat reached it, cream and folded before. */
@@ -294,7 +524,7 @@ private fun DrawScope.drawFlag(v: PlatformsView, col: Int, ground: Int, reached:
     val top = foot - 22 * d
     drawRect(c.stoneDark, Offset(x - d, foot - 2 * d), Size(4 * d, 2 * d))
     drawRect(c.cream, Offset(x, top), Size(2 * d, 22 * d))
-    drawRect(c.sun, Offset(x - d / 2, top - 2 * d), Size(3 * d, 2 * d))
+    drawRect(c.sun, Offset(x - d, top - 2 * d), Size(4 * d, 2 * d))
     if (reached) {
         val cloth = PixelColors.adapt(FLAG_REACHED, p)
         for (k in 0 until 7) drawRect(cloth, Offset(x + 2 * d, top + k * d), Size((10 - k) * d, d))
@@ -311,7 +541,7 @@ private fun DrawScope.drawFlag(v: PlatformsView, col: Int, ground: Int, reached:
     if (p.mode == ColorMode.HIGH_CONTRAST) drawRect(c.outline, Offset(x - d, top), Size(d, 22 * d))
 }
 
-/** The cottage at the end of the stage, its door at the goal column. */
+/** The cottage at the end of the stage, its door at the goal column; with snow on its roof in the snow scenery. */
 private fun DrawScope.drawCottage(v: PlatformsView, stage: Stage, c: PixelColors, p: Palette) {
     val d = v.dot
     val ground = stage.groundAt(stage.goal)
@@ -327,60 +557,68 @@ private fun DrawScope.drawCottage(v: PlatformsView, stage: Stage, c: PixelColors
     drawRect(c.woodDark, Offset(doorX + d, foot - 14 * d), Size(10 * d, 14 * d))
     drawRect(c.wood, Offset(doorX + 2 * d, foot - 13 * d), Size(8 * d, 13 * d))
     drawRect(c.sun, Offset(doorX + 8 * d, foot - 7 * d), Size(d, d))
-    for (wx in listOf(left + 3 * d, left + w - 10 * d)) {
+    for (k in 0 until 2) {
+        val wx = if (k == 0) left + 3 * d else left + w - 10 * d
         drawRect(c.woodDark, Offset(wx, wallTop + 5 * d), Size(7 * d, 7 * d))
         drawRect(PixelColors.adapt(Color(0xFFFFE082), p), Offset(wx + d, wallTop + 6 * d), Size(5 * d, 5 * d))
         drawRect(c.woodDark, Offset(wx + 3 * d, wallTop + 6 * d), Size(d, 5 * d))
     }
     // A roof in steps, with a chimney.
-    for (k in 0 until 9) drawRect(c.roof, Offset(left - 3 * d + k * 2 * d, wallTop - (k + 1) * d * 1.4f), Size(w + 6 * d - k * 4 * d, 1.4f * d))
-    drawRect(c.stoneDark, Offset(left + w - 9 * d, wallTop - 14 * d), Size(4 * d, 8 * d))
+    val snowy = stage.theme == Platforms.SNOW
+    for (k in 0 until 9) {
+        val y = wallTop - (k + 1) * 2 * d
+        drawRect(c.roof, Offset(left - 3 * d + k * 2 * d, y), Size(w + 6 * d - k * 4 * d, 2 * d))
+        if (snowy) drawRect(c.cream, Offset(left - 3 * d + k * 2 * d, y), Size(2 * d, d))
+    }
+    if (snowy) drawRect(c.cream, Offset(left + 13 * d, wallTop - 20 * d), Size(10 * d, 2 * d))
+    drawRect(c.stoneDark, Offset(left + w - 9 * d, wallTop - 16 * d), Size(4 * d, 10 * d))
     if (p.mode == ColorMode.HIGH_CONTRAST) drawRect(c.outline, Offset(left, wallTop), Size(w, 22 * d), style = Stroke(d))
 }
 
-private fun DrawScope.drawCat(v: PlatformsView, pose: CatPose, c: PixelColors, p: Palette) {
+private fun DrawScope.drawCat(v: PlatformsView, stage: Stage, tick: Float, pose: CatPose, p: Palette) {
     val d = v.dot
-    val art = catArt(pose.airborne, pose.walked, pose.moving, p)
-    // The picture is a little wider than the cat's box (its tail): center the body on the box.
+    val art = catArt(pose, p)
+    // The body is centered on the cat's box; the tail sticks out behind.
     val w = art.width * d
     val cx = v.x(pose.x + Platforms.WIDTH / 2)
-    val left = if (pose.facing >= 0) cx - w * 0.6f else cx - w * 0.4f
-    val feet = v.y(pose.y)
+    val left = snap(if (pose.facing >= 0) cx - w * 0.6f else cx - w * 0.4f, d)
+    val feet = snap(v.y(pose.y), d)
     val top = feet - art.height * d
     when (pose.mishap) {
         PlatformsEvent.SPLASH -> {
-            // Half in the water, with rings around it.
+            // The cat sinks into the water dot by dot, behind a pixel splash that rises and settles.
             val surface = v.y(0.45f)
-            val sink = (0.3f + 0.3f * pose.progress) * art.height * d
-            clipRect(left - v.tile, v.top, left + w + v.tile, surface + d) {
-                art.draw(this, left, surface - art.height * d + sink, d, flipX = pose.facing < 0)
+            val sinkDots = (pose.progress * art.height * 0.9f).roundToInt()
+            clipRect(left - v.tile, v.top, left + w + v.tile, surface) {
+                art.draw(this, left, surface - art.height * d + sinkDots * d, d, flipX = pose.facing < 0)
             }
-            val grow = pose.progress
-            drawOval(c.waterLight, Offset(left - grow * 4 * d, surface - d), Size(w + grow * 8 * d, 3 * d), style = Stroke(d))
-            for (k in 0 until 4) {
-                val angle = PI * (0.15 + 0.7 * k / 3.0)
-                val up = sin(angle).toFloat() * (1f - (pose.progress - 0.5f) * (pose.progress - 0.5f) * 4f).coerceAtLeast(0f)
-                drawRect(c.waterLight, Offset(cx + cos(angle).toFloat() * v.tile * 0.6f, surface - up * v.tile * 0.6f), Size(2 * d, 2 * d))
-            }
+            val splash = splashArt[min(splashArt.lastIndex, (pose.progress * splashArt.size).toInt())].adaptedTo(p)
+            splash.draw(this, snap(cx - splash.width * d / 2, d), surface - (splash.height - 1) * d, d)
         }
         PlatformsEvent.BUMP -> {
-            // A little shake and stars going round its head.
-            val shake = sin(pose.progress * 6 * PI).toFloat() * d
+            // A little shake, a dot at a time, and stars going round its head.
+            val shake = (sin(pose.progress * 6 * PI)).roundToInt() * d
             art.draw(this, left + shake, top, d, flipX = pose.facing < 0)
             for (k in 0 until 3) {
                 val a = 2 * PI * (k / 3.0 + pose.progress)
-                val sx = cx + cos(a).toFloat() * v.tile * 0.45f
-                val sy = top - d + sin(a).toFloat() * v.tile * 0.12f
-                drawStar(Offset(sx, sy), d, c.sun)
+                val sx = snap(cx + cos(a).toFloat() * v.tile * 0.45f, d)
+                val sy = snap(top - d + sin(a).toFloat() * v.tile * 0.12f, d)
+                drawStar(Offset(sx, sy), d, PixelColors.of(p).sun)
             }
         }
         else -> {
-            if (pose.airborne) drawRect(Color.Black.copy(alpha = 0.12f), Offset(cx - 3 * d, feet + d), Size(6 * d, d))
+            if (pose.airborne) {
+                // The shadow stays on whatever is below, smaller the higher the cat is.
+                // Over a pond it falls on the water.
+                val below = Platforms.surfaceUnder(stage, pose.x, pose.y, tick.toInt()).let { if (it < 0f) 0.45f else it }
+                val dots = (8 - (pose.y - below) * 2.5f).roundToInt().coerceIn(2, 8)
+                drawRect(Color.Black.copy(alpha = 0.18f), Offset(snap(cx - dots * d / 2, d), snap(v.y(below), d) - d), Size(dots * d, d))
+            }
             art.draw(this, left, top, d, flipX = pose.facing < 0)
             if (pose.cheering) {
                 for (k in 0 until 3) {
                     val t = ((pose.progress + k / 3f) % 1f)
-                    drawHeart(Offset(cx - v.tile * 0.5f + v.tile * 0.4f * k, top - t * v.tile * 0.9f), d, PixelColors.adapt(HEART, p).copy(alpha = 1f - t))
+                    drawHeart(Offset(snap(cx - v.tile * 0.5f + v.tile * 0.4f * k, d), snap(top - t * v.tile * 0.9f, d)), d, PixelColors.adapt(HEART, p).copy(alpha = 1f - t))
                 }
             }
         }
@@ -411,14 +649,14 @@ fun DrawScope.drawPlatformsHeart(full: Boolean, p: Palette) {
 /** Home screen picture: the cat jumping over a pond between two bits of ground, a flag behind it. */
 fun platformsThumbnail(scope: DrawScope, p: Palette) {
     val ground = intArrayOf(2, 2, 2, 0, 0, 3, 3, 3)
-    val stage = Stage(ground, emptyList(), listOf(Snail(6.1f, 6.1f, 3, 0)), intArrayOf(1), 30)
+    val stage = Stage(ground, emptyList(), listOf(Snail(6.1f, 6.1f, 3, 0)), intArrayOf(1), 30, Platforms.SPRING)
     with(scope) {
         // Six tiles of the scene, cut to the height that matters, centered in any proportion.
         val side = min(size.width, size.height)
         val dot = side / (6 * TILE_DOTS)
         val v = PlatformsView((size.width - side) / 2, (size.height - side) / 2 - 3 * TILE_DOTS * dot, dot, side, cameraX = 0.6f)
         clipRect((size.width - side) / 2, (size.height - side) / 2, (size.width + side) / 2, (size.height + side) / 2) {
-            drawPlatforms(v, stage, 0f, 1, CatPose(x = 3.2f, y = 3.4f, airborne = true), p)
+            drawPlatforms(v, stage, 0f, 1, CatPose(x = 3.2f, y = 3.4f, airborne = true, rising = true), p)
         }
     }
 }
