@@ -211,6 +211,10 @@
     <string name="farm_shop_title">Купить и построить</string>
     <string name="farm_back_to_farm">Вернуться на ферму</string>
     <string name="farm_orders_ready">Готово к отправке: %1$d</string>
+    <!-- When an order is delivered: the stamp on its card (word only, no number) and the line about the order that takes its place. -->
+    <string name="farm_order_done_stamp">Доставлено</string>
+    <string name="farm_order_sold_stamp">Продано</string>
+    <string name="farm_new_order">Пришёл новый заказ.</string>
     <string name="farm_up_track_feeder">Автокормушка</string>
     <string name="farm_up_feeder">Животные едят сами</string>
     <string name="farm_up_feeder_value">Места в кормушке: %1$d</string>

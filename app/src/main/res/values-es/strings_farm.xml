@@ -210,6 +210,10 @@
     <string name="farm_shop_title">Comprar y construir</string>
     <string name="farm_back_to_farm">Volver a la granja</string>
     <string name="farm_orders_ready">Listos para entregar: %1$d</string>
+    <!-- When an order is delivered: the stamp on its card (word only, no number) and the line about the order that takes its place. -->
+    <string name="farm_order_done_stamp">Entregado</string>
+    <string name="farm_order_sold_stamp">Vendido</string>
+    <string name="farm_new_order">Llegó un pedido nuevo.</string>
     <string name="farm_up_track_feeder">Comedero automático</string>
     <string name="farm_up_feeder">Los animales comen solos</string>
     <string name="farm_up_feeder_value">Espacio en el comedero: %1$d</string>

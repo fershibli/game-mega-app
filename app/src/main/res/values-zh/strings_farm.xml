@@ -208,6 +208,10 @@
     <string name="farm_shop_title">购买与建造</string>
     <string name="farm_back_to_farm">返回农场</string>
     <string name="farm_orders_ready">可交付：%1$d</string>
+    <!-- When an order is delivered: the stamp on its card (word only, no number) and the line about the order that takes its place. -->
+    <string name="farm_order_done_stamp">已交付</string>
+    <string name="farm_order_sold_stamp">已售出</string>
+    <string name="farm_new_order">来了一个新订单。</string>
     <string name="farm_up_track_feeder">自动喂食槽</string>
     <string name="farm_up_feeder">动物自己吃</string>
     <string name="farm_up_feeder_value">喂食槽空位：%1$d</string>

@@ -208,6 +208,10 @@
     <string name="farm_shop_title">購入と建設</string>
     <string name="farm_back_to_farm">農場に戻る</string>
     <string name="farm_orders_ready">届けられる注文：%1$d</string>
+    <!-- When an order is delivered: the stamp on its card (word only, no number) and the line about the order that takes its place. -->
+    <string name="farm_order_done_stamp">納品済み</string>
+    <string name="farm_order_sold_stamp">売却済み</string>
+    <string name="farm_new_order">新しい注文が届きました。</string>
     <string name="farm_up_track_feeder">自動えさ箱</string>
     <string name="farm_up_feeder">動物が自分で食べる</string>
     <string name="farm_up_feeder_value">えさ箱の空き：%1$d</string>

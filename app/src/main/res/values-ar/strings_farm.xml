@@ -213,6 +213,10 @@
     <string name="farm_shop_title">الشراء والبناء</string>
     <string name="farm_back_to_farm">العودة إلى المزرعة</string>
     <string name="farm_orders_ready">جاهزة للتسليم: %1$d</string>
+    <!-- When an order is delivered: the stamp on its card (word only, no number) and the line about the order that takes its place. -->
+    <string name="farm_order_done_stamp">تم التسليم</string>
+    <string name="farm_order_sold_stamp">تم البيع</string>
+    <string name="farm_new_order">وصل طلب جديد.</string>
     <string name="farm_up_track_feeder">المعلف الآلي</string>
     <string name="farm_up_feeder">الحيوانات تأكل وحدها</string>
     <string name="farm_up_feeder_value">المكان في المعلف: %1$d</string>
