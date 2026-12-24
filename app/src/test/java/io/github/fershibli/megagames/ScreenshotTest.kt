@@ -1985,6 +1985,7 @@ class ScreenshotTest {
     @Test fun dominoHighContrast() = dominoShot("game_domino_high_contrast", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST), dominoState(2, 12, both = false))
     @Test fun dominoBigTextPt() = dominoShot("game_domino_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX), dominoState(2, 6, both = false))
     @Test fun dominoHandOverPt() = dominoShot("game_domino_hand_over_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), dominoState(4, 0, both = false, handOver = true))
+    @Test fun dominoHandOverTwoDarkPt() = dominoShot("game_domino_hand_over_two_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), dominoState(2, 0, both = false, handOver = true))
     @Test fun dominoStartPt() = startShot("start_domino_pt", GameId.DOMINO, GameChoices(table = GameId.DOMINO.tables[1]), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), scrollTo = "start-table")
     @Test fun tutorialDominoPt() = lessonShot("tutorial_domino_pt", GameId.DOMINO, io.github.fershibli.megagames.games.domino.dominoTutorial, tryStep = 5)
 }

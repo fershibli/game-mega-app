@@ -19,13 +19,12 @@
     <string name="domino_passed">%1$s 过</string>
     <string name="domino_drew">%1$s 摸牌数：%2$d</string>
     <string name="domino_hand_over">这一局结束：看看得分</string>
-    <string name="domino_hand_points">这一局 — %1$s：+%2$d，%3$s：+%4$d</string>
-    <string name="domino_line_how">怎么结束的</string>
     <string name="domino_out">最后一张：%1$s</string>
     <string name="domino_blocked">牌路堵死</string>
-    <string name="domino_line_pips">手中剩余点数</string>
-    <string name="domino_line_winner">这一局赢家</string>
-    <string name="domino_tie">无人（点数相同）</string>
+    <string name="domino_blocked_note">谁都出不了牌：手中点数少的一方获胜</string>
+    <string name="domino_in_hand">手中剩余：%1$d</string>
+    <string name="domino_points_go">%2$s 剩下的点数归 %3$s：%1$d</string>
+    <string name="domino_tie_note">双方手中点数相同：这一局谁都不得分</string>
     <string name="domino_final">得分 — %1$s：%2$d，%3$s：%4$d</string>
     <string name="domino_empty_line">桌上是空的</string>
     <string name="domino_line_ends">骨牌长龙，两端：%1$d 和 %2$d</string>

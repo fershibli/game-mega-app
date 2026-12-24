@@ -2,6 +2,7 @@ package io.github.fershibli.megagames.games.domino
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,6 +14,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -54,7 +57,6 @@ import androidx.compose.ui.unit.dp
 import io.github.fershibli.megagames.R
 import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.GameOutcome
-import io.github.fershibli.megagames.games.tricks.ResultPanel
 import io.github.fershibli.megagames.games.tricks.ScoreBar
 import io.github.fershibli.megagames.games.tricks.ScoreCell
 import io.github.fershibli.megagames.games.tricks.SeatLabel
@@ -246,16 +248,7 @@ private fun DominoScreen(state: MutableState<DominoState>, host: GameHost) {
                     ScoreCell(teams[1], "${s.scores[1]}", p.danger)
                 }
                 val result = s.result
-                if (result != null) {
-                    val how = if (result.outSeat >= 0) stringResource(R.string.domino_out, names[result.outSeat]) else stringResource(R.string.domino_blocked)
-                    val lines = listOf(
-                        stringResource(R.string.domino_line_how) to how,
-                        stringResource(R.string.domino_line_pips) to "${result.pips[0]} – ${result.pips[1]}",
-                        stringResource(R.string.domino_line_winner) to (if (result.winner >= 0) teams[result.winner] else stringResource(R.string.domino_tie)),
-                    )
-                    ResultPanel(stringResource(R.string.domino_hand_points, teams[0], result.points[0], teams[1], result.points[1]), lines)
-                }
-                OtherSeats(s, view.viewer, names, colors, actor)
+                if (result != null) HandResult(s, result, names, teams) else OtherSeats(s, view.viewer, names, colors, actor)
                 LineBoard(
                     s, chosenEnds = ends, hintEnd = if (tile != null) hintEnd else null, active = mine,
                     onEnd = { end -> if (guide == null || guide.allows(endPlace(end))) place(end) },
@@ -273,6 +266,70 @@ private fun DominoScreen(state: MutableState<DominoState>, host: GameHost) {
             }
         }
         TableCover(view)
+    }
+}
+
+/**
+ * End of a hand: who went out (or that the line closed) on top, then the two sides side by side,
+ * each with its name, the tiles left in its hands (face up now), their pips and the points it
+ * scores, all in its own color, so every number sits next to the side it belongs to.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun HandResult(s: DominoState, result: DominoResult, names: List<String>, teams: List<String>) {
+    val p = LocalPalette.current
+    val shape = RoundedCornerShape(18.dp)
+    val sideColors = listOf(p.primary, p.danger)
+    Column(
+        Modifier.fillMaxWidth().clip(shape).background(p.surface).padding(14.dp).testTag("hand-result"),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        val headline = if (result.outSeat >= 0) stringResource(R.string.domino_out, names[result.outSeat]) else stringResource(R.string.domino_blocked)
+        Text(headline, color = p.text, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        if (result.outSeat < 0) {
+            Text(stringResource(R.string.domino_blocked_note), color = p.textMuted, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+        }
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            for (team in 0..1) {
+                val won = result.winner == team
+                val color = sideColors[team]
+                val box = RoundedCornerShape(14.dp)
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .clip(box)
+                        .background(if (won) color.copy(alpha = 0.12f) else p.surfaceAlt)
+                        .border(if (won) 3.dp else 1.dp, if (won) color else p.outline.copy(alpha = 0.5f), box)
+                        .padding(horizontal = 8.dp, vertical = 10.dp)
+                        .testTag("hand-result-side-$team"),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Box(Modifier.size(12.dp).background(color, CircleShape))
+                        Text(teams[team], color = p.text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 1)
+                    }
+                    Text(
+                        "+${result.points[team]}", color = if (won) color else p.textMuted,
+                        style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.ExtraBold,
+                    )
+                    val left = s.hands.indices.filter { Domino.team(it) == team }.flatMap { s.hands[it] }
+                    if (left.isNotEmpty()) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            for (t in left) {
+                                Canvas(Modifier.size(46.dp, 23.dp).semantics { contentDescription = t.label }) { drawTile(t.a, t.b, Offset.Zero, size, p) }
+                            }
+                        }
+                    }
+                    Text(stringResource(R.string.domino_in_hand, result.pips[team]), color = p.text, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+                }
+            }
+        }
+        val note = if (result.winner < 0) stringResource(R.string.domino_tie_note)
+        else stringResource(R.string.domino_points_go, result.points[result.winner], teams[1 - result.winner], teams[result.winner])
+        Text(note, color = p.text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
     }
 }
 

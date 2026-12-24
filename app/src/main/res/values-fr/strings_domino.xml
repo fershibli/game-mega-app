@@ -19,13 +19,12 @@
     <string name="domino_passed">%1$s passe</string>
     <string name="domino_drew">%1$s a pioché : %2$d</string>
     <string name="domino_hand_over">Fin de la donne : voyez les points</string>
-    <string name="domino_hand_points">Cette donne — %1$s : +%2$d, %3$s : +%4$d</string>
-    <string name="domino_line_how">Comment elle s\'est finie</string>
     <string name="domino_out">Dernier domino : %1$s</string>
     <string name="domino_blocked">Ligne fermée</string>
-    <string name="domino_line_pips">Points restés en main</string>
-    <string name="domino_line_winner">Donne gagnée par</string>
-    <string name="domino_tie">Personne (égalité)</string>
+    <string name="domino_blocked_note">Personne ne peut jouer : le camp avec le moins de points en main gagne</string>
+    <string name="domino_in_hand">Reste en main : %1$d</string>
+    <string name="domino_points_go">Les points restés à %2$s vont à %3$s : %1$d</string>
+    <string name="domino_tie_note">Les deux camps ont les mêmes points en main : personne ne marque</string>
     <string name="domino_final">Points — %1$s : %2$d, %3$s : %4$d</string>
     <string name="domino_empty_line">La table est vide</string>
     <string name="domino_line_ends">Ligne de dominos, bouts : %1$d et %2$d</string>

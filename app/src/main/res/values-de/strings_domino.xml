@@ -19,13 +19,12 @@
     <string name="domino_passed">%1$s passt</string>
     <string name="domino_drew">%1$s kaufte Steine: %2$d</string>
     <string name="domino_hand_over">Ende des Spiels: sieh dir die Punkte an</string>
-    <string name="domino_hand_points">Dieses Spiel — %1$s: +%2$d, %3$s: +%4$d</string>
-    <string name="domino_line_how">Wie es endete</string>
     <string name="domino_out">Letzter Stein: %1$s</string>
     <string name="domino_blocked">Reihe gesperrt</string>
-    <string name="domino_line_pips">Augen in der Hand</string>
-    <string name="domino_line_winner">Spiel gewonnen von</string>
-    <string name="domino_tie">Niemand (gleich viele Augen)</string>
+    <string name="domino_blocked_note">Niemand kann legen: die Seite mit weniger Augen gewinnt</string>
+    <string name="domino_in_hand">Augen in der Hand: %1$d</string>
+    <string name="domino_points_go">Die Augen von %2$s gehen an %3$s: %1$d</string>
+    <string name="domino_tie_note">Beide Seiten haben gleich viele Augen: niemand bekommt Punkte</string>
     <string name="domino_final">Punkte — %1$s: %2$d, %3$s: %4$d</string>
     <string name="domino_empty_line">Der Tisch ist leer</string>
     <string name="domino_line_ends">Reihe von Steinen, offene Enden: %1$d und %2$d</string>

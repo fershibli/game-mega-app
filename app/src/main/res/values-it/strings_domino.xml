@@ -19,13 +19,12 @@
     <string name="domino_passed">%1$s passa</string>
     <string name="domino_drew">%1$s ha pescato tessere: %2$d</string>
     <string name="domino_hand_over">Fine della mano: guarda i punti</string>
-    <string name="domino_hand_points">In questa mano — %1$s: +%2$d, %3$s: +%4$d</string>
-    <string name="domino_line_how">Com\'è finita</string>
     <string name="domino_out">Ultima tessera: %1$s</string>
     <string name="domino_blocked">Gioco chiuso</string>
-    <string name="domino_line_pips">Punti rimasti in mano</string>
-    <string name="domino_line_winner">Mano vinta da</string>
-    <string name="domino_tie">Nessuno (pareggio)</string>
+    <string name="domino_blocked_note">Nessuno può giocare: vince la parte con meno punti in mano</string>
+    <string name="domino_in_hand">Rimasto in mano: %1$d</string>
+    <string name="domino_points_go">I punti rimasti a %2$s vanno a %3$s: %1$d</string>
+    <string name="domino_tie_note">Le due parti hanno gli stessi punti in mano: nessuno segna in questa mano</string>
     <string name="domino_final">Punti — %1$s: %2$d, %3$s: %4$d</string>
     <string name="domino_empty_line">Il tavolo è vuoto</string>
     <string name="domino_line_ends">Fila di tessere, estremità: %1$d e %2$d</string>

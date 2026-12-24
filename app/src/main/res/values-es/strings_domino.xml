@@ -19,13 +19,12 @@
     <string name="domino_passed">%1$s pasó</string>
     <string name="domino_drew">%1$s robó fichas: %2$d</string>
     <string name="domino_hand_over">Fin de la mano: mira los puntos</string>
-    <string name="domino_hand_points">En esta mano — %1$s: +%2$d, %3$s: +%4$d</string>
-    <string name="domino_line_how">Cómo terminó</string>
     <string name="domino_out">Última ficha: %1$s</string>
     <string name="domino_blocked">Juego cerrado</string>
-    <string name="domino_line_pips">Puntos que quedan en la mano</string>
-    <string name="domino_line_winner">Mano ganada por</string>
-    <string name="domino_tie">Nadie (empate)</string>
+    <string name="domino_blocked_note">Nadie puede jugar: gana el lado con menos puntos en la mano</string>
+    <string name="domino_in_hand">Quedó en la mano: %1$d</string>
+    <string name="domino_points_go">Los puntos que le quedaron a %2$s van para %3$s: %1$d</string>
+    <string name="domino_tie_note">Los dos lados tienen los mismos puntos en la mano: nadie se anota esta mano</string>
     <string name="domino_final">Puntos — %1$s: %2$d, %3$s: %4$d</string>
     <string name="domino_empty_line">La mesa está vacía</string>
     <string name="domino_line_ends">Fila de fichas, extremos: %1$d y %2$d</string>

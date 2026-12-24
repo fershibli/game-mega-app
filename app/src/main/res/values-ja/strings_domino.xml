@@ -19,13 +19,12 @@
     <string name="domino_passed">%1$s はパス</string>
     <string name="domino_drew">%1$s が山から取った数：%2$d</string>
     <string name="domino_hand_over">この回は終わり：点数を見てください</string>
-    <string name="domino_hand_points">この回 — %1$s：+%2$d、%3$s：+%4$d</string>
-    <string name="domino_line_how">終わり方</string>
     <string name="domino_out">最後の牌：%1$s</string>
     <string name="domino_blocked">列が止まりました</string>
-    <string name="domino_line_pips">手に残った目</string>
-    <string name="domino_line_winner">この回の勝ち</string>
-    <string name="domino_tie">なし（同点）</string>
+    <string name="domino_blocked_note">だれも出せません：手の目が少ない側の勝ちです</string>
+    <string name="domino_in_hand">手に残った目：%1$d</string>
+    <string name="domino_points_go">%2$s の残りの目は %3$s の点に：%1$d</string>
+    <string name="domino_tie_note">両側の目が同じなので、この回はだれも点が入りません</string>
     <string name="domino_final">点数 — %1$s：%2$d、%3$s：%4$d</string>
     <string name="domino_empty_line">テーブルは空です</string>
     <string name="domino_line_ends">牌の列、両端：%1$d と %2$d</string>

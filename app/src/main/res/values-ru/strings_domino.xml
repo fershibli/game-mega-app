@@ -19,13 +19,12 @@
     <string name="domino_passed">%1$s: пас</string>
     <string name="domino_drew">%1$s: взято из базара: %2$d</string>
     <string name="domino_hand_over">Конец кона: посмотрите очки</string>
-    <string name="domino_hand_points">Этот кон — %1$s: +%2$d, %3$s: +%4$d</string>
-    <string name="domino_line_how">Чем закончилось</string>
     <string name="domino_out">Последняя костяшка: %1$s</string>
     <string name="domino_blocked">Рыба (ряд закрыт)</string>
-    <string name="domino_line_pips">Очки на руках</string>
-    <string name="domino_line_winner">Кон выиграли</string>
-    <string name="domino_tie">Никто (поровну)</string>
+    <string name="domino_blocked_note">Ходить некому: выигрывает сторона, у которой меньше очков на руках</string>
+    <string name="domino_in_hand">Осталось на руках: %1$d</string>
+    <string name="domino_points_go">Очки, оставшиеся у «%2$s», получают «%3$s»: %1$d</string>
+    <string name="domino_tie_note">У обеих сторон поровну очков на руках: в этом коне никто не получает очков</string>
     <string name="domino_final">Очки — %1$s: %2$d, %3$s: %4$d</string>
     <string name="domino_empty_line">Стол пуст</string>
     <string name="domino_line_ends">Ряд костяшек, открытые концы: %1$d и %2$d</string>

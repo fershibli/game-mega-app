@@ -19,13 +19,12 @@
     <string name="domino_passed">%1$s مرّر</string>
     <string name="domino_drew">%1$s سحب قطعًا: %2$d</string>
     <string name="domino_hand_over">انتهت الجولة: انظر إلى النقاط</string>
-    <string name="domino_hand_points">هذه الجولة — %1$s: +%2$d، %3$s: +%4$d</string>
-    <string name="domino_line_how">كيف انتهت</string>
     <string name="domino_out">آخر قطعة: %1$s</string>
     <string name="domino_blocked">الصف مقفل</string>
-    <string name="domino_line_pips">النقاط الباقية في اليد</string>
-    <string name="domino_line_winner">فاز بالجولة</string>
-    <string name="domino_tie">لا أحد (تعادل)</string>
+    <string name="domino_blocked_note">لا أحد يستطيع اللعب: يفوز الفريق الذي في يده نقاط أقل</string>
+    <string name="domino_in_hand">الباقي في اليد: %1$d</string>
+    <string name="domino_points_go">النقاط الباقية مع %2$s تذهب إلى %3$s: %1$d</string>
+    <string name="domino_tie_note">للفريقين النقاط نفسها في اليد: لا أحد يسجل في هذه الجولة</string>
     <string name="domino_final">النقاط — %1$s: %2$d، %3$s: %4$d</string>
     <string name="domino_empty_line">الطاولة فارغة</string>
     <string name="domino_line_ends">صف القطع، الطرفان: %1$d و%2$d</string>
