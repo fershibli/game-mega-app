@@ -1861,6 +1861,7 @@ class ScreenshotTest {
     @Test fun waterRingsHardPt() = waterRingsShot("game_waterrings_hard_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), Difficulty.HARD, placed = 5, side = "right")
     @Test fun waterRingsReadyPt() = waterRingsShot("game_waterrings_ready_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), Difficulty.EASY, placed = 0, hold = 0)
     @Test fun waterRingsTiltTotalPt() = waterRingsShot("game_waterrings_tilt_total_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), placed = 3, side = "right", variant = "tilt_total", tilt = 2.5f, settle = 9_000)
+    @Test fun waterRingsTiltSwingPt() = waterRingsShot("game_waterrings_tilt_swing_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), placed = 2, variant = "tilt_limited", tilt = 0.7f, settle = 150, hold = 0)
     @Test fun waterRingsTiltLimited() = waterRingsShot("game_waterrings_tilt_limited", Settings(), placed = 2, variant = "tilt_limited", tilt = 0.9f, settle = 9_000)
     @Test fun waterRingsStartPt() = startShot("start_waterrings_pt", GameId.WATER_RINGS, GameChoices(variant = GameId.WATER_RINGS.variant("tilt_partial")), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun tutorialWaterRingsPt() = lessonShot("tutorial_waterrings_pt", GameId.WATER_RINGS, io.github.fershibli.megagames.games.waterrings.waterRingsTutorial, tryStep = 2)

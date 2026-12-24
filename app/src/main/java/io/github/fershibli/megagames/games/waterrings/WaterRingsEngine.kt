@@ -334,18 +334,58 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
         private set
     private val corners = FloatArray(16)
 
-    /** Turns the pull to [angle] (see [tilt]): the rings start moving again, and the surface moves with the water. */
+    /**
+     * The water's surface does not turn at once with the tank: it keeps its place for a moment, then
+     * swings back level, past it and back again, smaller each time, as water does. [slosh] is how far
+     * the surface still is from level (radians) and [sloshSpeed] how fast it swings; the surface lies
+     * across ([ax], [ay]), at the angle [surfaceAngle], where [surfaceLevel] says.
+     */
+    var slosh = 0f
+        private set
+    var sloshSpeed = 0f
+        private set
+    var ax = 0f
+        private set
+    var ay = 1f
+        private set
+    val surfaceAngle: Float get() = tilt + slosh
+    private var lastTilt = 0f
+
+    /** Turns the pull to [angle] (see [tilt]): the rings start moving again, and the water follows with a swing. */
     fun tilt(angle: Float) {
         if (abs(angle - tilt) < 1e-4f) return
         tilt = angle
         gx = sin(angle)
         gy = cos(angle)
-        surfaceLevel = WaterRings.surfaceLevel(gx, gy, corners)
-        if (abs(gx) < 1e-6f && gy > 0f) surfaceLevel = -WaterRings.SURFACE
+    }
+
+    /** Places the surface across ([ax], [ay]) at [surfaceAngle], keeping the same room of air. */
+    private fun placeSurface() {
+        val a = surfaceAngle
+        ax = sin(a)
+        ay = cos(a)
+        surfaceLevel = if (abs(ax) < 1e-6f && ay > 0f) -WaterRings.SURFACE else WaterRings.surfaceLevel(ax, ay, corners)
+    }
+
+    /** The swing of the water after the tank turned: the surface first stays where it was, then rocks back level. */
+    private fun sway(dt: Float) {
+        var turn = tilt - lastTilt
+        if (turn > PI_F) turn -= 2 * PI_F
+        if (turn < -PI_F) turn += 2 * PI_F
+        lastTilt = tilt
+        if (turn == 0f && slosh == 0f && sloshSpeed == 0f) return
+        slosh = (slosh - turn).coerceIn(-MAX_SLOSH, MAX_SLOSH)
+        sloshSpeed += (-SLOSH_SPRING * slosh - SLOSH_DAMP * sloshSpeed) * dt
+        slosh = (slosh + sloshSpeed * dt).coerceIn(-MAX_SLOSH, MAX_SLOSH)
+        if (abs(slosh) < 2e-4f && abs(sloshSpeed) < 2e-3f) {
+            slosh = 0f
+            sloshSpeed = 0f
+        }
+        placeSurface()
     }
 
     /** True above the water, in the little air left in the tank (it gathers wherever up is). */
-    fun isAir(px: Float, py: Float): Boolean = -(px * gx + py * gy) > surfaceLevel
+    fun isAir(px: Float, py: Float): Boolean = -(px * ax + py * ay) > surfaceLevel
 
     init {
         // Rings already on a peg are stacked on it; the others rest side by side on the bottom.
@@ -378,6 +418,7 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
     val busy: Boolean
         get() {
             if (pressure[0] > 0.01f || pressure[1] > 0.01f || swirl[0] > 0.01f || swirl[1] > 0.01f || pressed[0] || pressed[1]) return true
+            if (slosh != 0f || sloshSpeed != 0f || tilt != lastTilt) return true
             for (i in 0 until count) {
                 if (sliding[i]) return true
                 if (peg[i] < 0 && (abs(vx[i]) > 0.004f || abs(vy[i]) > 0.004f || abs(spin[i]) > 0.02f)) return true
@@ -413,6 +454,7 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
 
     private fun advance(dt: Float) {
         time += dt
+        sway(dt)
         for (s in 0..1) {
             pressure[s] = if (pressed[s]) pressure[s] + (1f - pressure[s]) * min(1f, dt / BUILD) else pressure[s] * max(0f, 1f - dt / FADE)
             if (pressure[s] < 0.003f) pressure[s] = 0f
@@ -550,14 +592,14 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
             vy[i] *= 0.9f
         }
         // Never into the air: the water's surface lies across the pull.
-        val out = -(x[i] * gx + y[i] * gy) - (surfaceLevel - hh)
+        val out = -(x[i] * ax + y[i] * ay) - (surfaceLevel - hh)
         if (out > 0f) {
-            x[i] += gx * out
-            y[i] += gy * out
-            val up = -(vx[i] * gx + vy[i] * gy)
+            x[i] += ax * out
+            y[i] += ay * out
+            val up = -(vx[i] * ax + vy[i] * ay)
             if (up > 0f) {
-                vx[i] += gx * up
-                vy[i] += gy * up
+                vx[i] += ax * up
+                vy[i] += ay * up
             }
         }
     }
@@ -712,6 +754,15 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
             val depth = py - WaterRings.SURFACE
             u += sw * SPREAD * sx / (abs(sx) + 0.05f) * exp(-depth / 0.12f) * exp(-sx * sx / 0.09f)
         }
+        // While the surface swings, the water swings with it: a turn around the middle of the tank
+        // that fades towards the walls, so rings, bubbles and specks rock with the water.
+        if (sloshSpeed != 0f) {
+            val dx = px - 0.5f
+            val dy = py - WaterRings.HEIGHT / 2
+            val fade = exp(-(dx * dx + dy * dy) / (SLOSH_SIZE * SLOSH_SIZE))
+            u += SLOSH_FLOW * sloshSpeed * dy * fade
+            v -= SLOSH_FLOW * sloshSpeed * dx * fade
+        }
         // A slow stir, stronger while the pumps are working (from a stream function, so it never piles water up).
         val amp = STIR * (0.25f + min(1.5f, total))
         val t = time
@@ -756,7 +807,7 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
             bubbleY[b] += (bubbleVy[b] - wobble * gx) * dt
             bubbleX[b] = bubbleX[b].coerceIn(0.01f, 0.99f)
             bubbleY[b] = bubbleY[b].coerceIn(0.01f, WaterRings.HEIGHT - 0.01f)
-            if (-(bubbleX[b] * gx + bubbleY[b] * gy) >= surfaceLevel - bubbleSize[b]) bubbleAlive[b] = false
+            if (-(bubbleX[b] * ax + bubbleY[b] * ay) >= surfaceLevel - bubbleSize[b]) bubbleAlive[b] = false
         }
     }
 
@@ -766,7 +817,7 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
             // Specks sink very slowly, the way the pull goes.
             speckX[s] += (fu * 0.9f + 0.006f * gx) * dt
             speckY[s] += (fv * 0.9f + 0.006f * gy) * dt
-            if (speckX[s] < 0.02f || speckX[s] > 0.98f || speckY[s] < 0.02f || speckY[s] > WaterRings.HEIGHT - 0.02f || -(speckX[s] * gx + speckY[s] * gy) > surfaceLevel - 0.02f) {
+            if (speckX[s] < 0.02f || speckX[s] > 0.98f || speckY[s] < 0.02f || speckY[s] > WaterRings.HEIGHT - 0.02f || -(speckX[s] * ax + speckY[s] * ay) > surfaceLevel - 0.02f) {
                 var tries = 0
                 do {
                     speckX[s] = 0.04f + 0.92f * random.nextFloat()
@@ -778,6 +829,13 @@ class RingsTank(state: WaterRingsState, private val visuals: Boolean = true) {
 
     companion object {
         const val BUBBLES = 80
+        /** The swing of the surface: at most this far from level, how hard it is pulled back, how fast it calms. */
+        private const val MAX_SLOSH = 0.7f
+        private const val SLOSH_SPRING = 40f
+        private const val SLOSH_DAMP = 3.2f
+        /** How much of the swing the water below the surface follows, and how far from the middle. */
+        private const val SLOSH_FLOW = 0.55f
+        private const val SLOSH_SIZE = 0.75f
         const val SPECKS = 28
         private const val PI_F = PI.toFloat()
         /** Longest step of the physics, in seconds. */
