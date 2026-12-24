@@ -14,6 +14,14 @@ Menez un petit chat de gauche à droite à travers des niveaux vus de côté, ju
 - **Pause** arrête tout. Le jeu se met aussi en pause tout seul quand vous ouvrez les réglages ou quittez l’application ; appuyez sur **Reprendre** pour continuer.
 - Vos niveaux et votre record pour ce niveau de difficulté sont affichés. Le record est gardé même quand vous jouez à d’autres jeux.
 
+## Bonus, baguettes à plumes et chats perdus
+- À partir du deuxième niveau, chaque niveau a un **bonus** qui flotte dans une bulle, juste après un drapeau, avant un passage qui en a besoin. Il dure un petit moment, et une barre en haut montre le temps qui reste.
+- Les **Pattes grimpeuses** font monter le chat sur un mur trop haut pour sauter : maintenez la flèche contre le mur. Le **Double saut** permet d’appuyer encore une fois sur Sauter en l’air, pour une mare trop large pour un seul saut. Les **Pattes écrasantes** aplatissent les escargots au lieu de faire peur, pour des piliers avec un escargot endormi sur chacun.
+- Au-dessus de certaines longues mares pend une **baguette à plumes pour chat** qui se balance d’un côté à l’autre. Sautez pour attraper les plumes, traversez en vous balançant et appuyez sur Sauter pour lâcher au-dessus de l’autre rive.
+- De temps en temps, un **chat perdu** attend un peu à l’écart du chemin, souvent sur une planche. Rejoignez-le pour le ramener à la maison. Ensuite, vous pouvez le choisir dans le cadre avant de commencer ou de continuer : noir et blanc, tout noir, tigré, blanc rayé de gris, tricolore, dodu ou mince. Les chats trouvés sont gardés d’une partie à l’autre.
+- Un niveau sur deux parmi les rochers est une **montagne** : grimpez de planche en planche jusqu’à la maisonnette au sommet. Il n’y a pas d’eau, et une chute ne fait descendre le chat qu’un peu plus bas.
+- Un petit secret : on peut marcher sur le toit de la maisonnette, et sa cheminée mène à l’intérieur. Y entrer rend tous les cœurs.
+
 ## Niveaux de difficulté
 | Niveau | Cœurs | Niveaux du jeu |
 |---|---|---|
@@ -23,8 +31,11 @@ Menez un petit chat de gauche à droite à travers des niveaux vus de côté, ju
 
 Dans chaque niveau de difficulté, les niveaux montent et descendent par vagues de six : un niveau plus dur, un plus calme, un encore plus dur, un très calme, et ainsi de suite, pour que ce ne soit jamais toujours pareil. Toute la vague grandit un peu au fil du jeu, sans jamais dépasser ce que permet le niveau de difficulté.
 
+En Facile, un bonus dure 15 secondes, en Moyen 12 et en Difficile 10. Aux niveaux plus difficiles, les montagnes sont plus hautes et leurs planches plus courtes, et les mares sous une baguette sont plus larges.
+
 ## Astuces
 - Marchez jusqu’au bord de la mare, puis sautez : il y a de la marge.
 - Si vous appuyez sur Sauter juste avant de toucher le sol, le chat ressaute dès qu’il atterrit.
 - Les escargots vont et viennent : attendez qu’un escargot vienne vers vous, puis sautez par-dessus.
 - Attendez que la planche qui glisse s’arrête de votre côté avant de monter dessus.
+- Après une frayeur, le bonus que vous aviez disparaît, mais il est de nouveau à sa place après le drapeau.

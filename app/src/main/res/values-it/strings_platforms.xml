@@ -32,4 +32,22 @@
     <string name="tutorial_platforms_hearts">Ogni spavento costa un cuore. Ogni casetta ne restituisce uno e apre un nuovo livello. I livelli non finiscono mai.</string>
     <string name="tutorial_platforms_pause">Pausa ferma tutto, e il gioco si mette in pausa da solo quando esci. Con calma.</string>
     <string name="tutorial_platforms_end">Buona passeggiata!</string>
+    <string name="platforms_breed_orange">Rosso</string>
+    <string name="platforms_breed_tuxedo">Bianco e nero</string>
+    <string name="platforms_breed_black">Tutto nero</string>
+    <string name="platforms_breed_tabby">Tigrato</string>
+    <string name="platforms_breed_striped">Bianco a righe grigie</string>
+    <string name="platforms_breed_calico">Tricolore</string>
+    <string name="platforms_breed_chubby">Cicciottello</string>
+    <string name="platforms_breed_skinny">Magrolino</string>
+    <string name="platforms_cat_choice">Il tuo gattino: %1$s</string>
+    <string name="platforms_power_climb">Zampe da arrampicata</string>
+    <string name="platforms_power_double">Doppio salto</string>
+    <string name="platforms_power_stomp">Zampe schiaccianti</string>
+    <string name="platforms_got_climb">Zampe da arrampicata! Tieni una freccia contro un muro alto per salirci.</string>
+    <string name="platforms_got_double">Doppio salto! Premi Salta di nuovo in aria.</string>
+    <string name="platforms_got_stomp">Zampe schiaccianti! Per un po’ le lumache vengono schiacciate invece di spaventare il gattino.</string>
+    <string name="platforms_rescued">Hai trovato un gattino smarrito: %1$s. Puoi sceglierlo prima di giocare.</string>
+    <string name="platforms_chimney">Giù per il camino! Tutti i cuori sono tornati.</string>
+    <string name="platforms_grab">Aggrappato al giocattolo! Premi Salta per lasciarlo.</string>
 </resources>

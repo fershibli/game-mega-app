@@ -12,6 +12,7 @@ import io.github.fershibli.megagames.core.ColorMode
 import io.github.fershibli.megagames.ui.art.PixelArt
 import io.github.fershibli.megagames.ui.art.PixelColors
 import io.github.fershibli.megagames.ui.art.adaptedTo
+import io.github.fershibli.megagames.ui.art.drawFitted
 import io.github.fershibli.megagames.ui.art.pixelArt
 import io.github.fershibli.megagames.ui.theme.Palette
 import kotlin.math.PI
@@ -34,7 +35,7 @@ import kotlin.math.sin
 private const val TILE_DOTS = 12
 
 /** Where the scene is on the screen and which part of the stage it shows, for drawing and for touches alike. */
-class PlatformsView(val left: Float, val top: Float, val dot: Float, val width: Float, var cameraX: Float = 0f) {
+class PlatformsView(val left: Float, val top: Float, val dot: Float, val width: Float, var cameraX: Float = 0f, var cameraY: Float = 0f) {
     val tile get() = dot * TILE_DOTS
     val height get() = tile * Platforms.ROWS
     /** Tiles across the view. */
@@ -44,7 +45,7 @@ class PlatformsView(val left: Float, val top: Float, val dot: Float, val width: 
     fun x(tiles: Float) = left + (tiles - cameraX) * tile
 
     /** Screen y of a height (in tiles, from the bottom). */
-    fun y(tiles: Float) = top + (Platforms.ROWS - tiles) * tile
+    fun y(tiles: Float) = top + (Platforms.ROWS - (tiles - cameraY)) * tile
 
     fun all() = Rect(left, top, left + width, top + height)
 
@@ -54,12 +55,17 @@ class PlatformsView(val left: Float, val top: Float, val dot: Float, val width: 
     /** The columns [from, to) on screen, from their top down to the bottom. */
     fun columnsRect(from: Int, to: Int, top: Float) = Rect(x(from.toFloat()), y(top), x(to.toFloat()), y(0f))
 
-    /** Keeps the cat a little left of the middle, never showing past either end of the stage. */
-    fun follow(catX: Float, columns: Int) {
-        val most = max(0f, columns - span)
+    /**
+     * Keeps the cat a little left of the middle, never showing past either end of the stage; on a
+     * mountain the view also follows it upwards, a little below the middle.
+     */
+    fun follow(catX: Float, catY: Float, stage: Stage) {
+        val most = max(0f, stage.columns - span)
         // Whole dots only, so the pixel art never shimmers between screen pixels.
         val target = (catX + Platforms.WIDTH / 2 - span * 0.42f).coerceIn(0f, most)
         cameraX = floor(target * TILE_DOTS) / TILE_DOTS
+        val up = (catY - Platforms.ROWS * 0.4f).coerceIn(0f, (stage.rows - Platforms.ROWS).toFloat())
+        cameraY = floor(up * TILE_DOTS) / TILE_DOTS
     }
 
     companion object {
@@ -77,8 +83,6 @@ class PlatformsView(val left: Float, val top: Float, val dot: Float, val width: 
 // The cat (13 dots wide, facing right, seen from the side) and the snail (12 x 8 dots).
 // ---------------------------------------------------------------------------------------------
 
-private const val CAT_COLORS = "o=3A2418 f=F09A3E d=C46E24 l=FFE0B0 k=1E1A17 p=F48FB1 g=43A047 G=2E7D32 w=FFFFFF"
-
 private val catBody = listOf(
     ".......o...o.",
     "......ofo.ofo",
@@ -95,11 +99,7 @@ private val catBody = listOf(
     "..oflllllllo.",
 )
 
-private val catIdle = pixelArt(CAT_COLORS, *(catBody + listOf("..ofo...ofo..", "..oo....oo...")).toTypedArray())
-private val catStepA = pixelArt(CAT_COLORS, *(catBody + listOf("..ofo....ofo.", "..oo.....oo..")).toTypedArray())
-private val catStepB = pixelArt(CAT_COLORS, *(catBody + listOf("...ofo.ofo...", "...oo..oo....")).toTypedArray())
-private val catJump = pixelArt(
-    CAT_COLORS,
+private val catJumpRows = listOf(
     ".......o...o.",
     "......ofo.ofo",
     "o.....offoffo",
@@ -116,8 +116,8 @@ private val catJump = pixelArt(
     "...ofo...o...",
     "....o........",
 )
-private val catFall = pixelArt(
-    CAT_COLORS,
+
+private val catFallRows = listOf(
     ".......o...o.",
     "......ofo.ofo",
     "......offoffo",
@@ -135,6 +135,71 @@ private val catFall = pixelArt(
     ".............",
 )
 
+/** The pictures of a cat in one coat: standing, its two steps, rising and falling. */
+private class CatFrames(val idle: PixelArt, val stepA: PixelArt, val stepB: PixelArt, val jump: PixelArt, val fall: PixelArt)
+
+/**
+ * The coats, in the order of [Platforms.BREEDS]: orange (the cat every game starts with), black and
+ * white, all black, tabby, white with grey stripes, three colors, a chubby one and a skinny one.
+ * Each is the cat's palette over the same picture; the chubby cat is a dot wider and the skinny one
+ * a dot narrower, and the three-colored one has orange patches.
+ */
+private val BREED_COLORS = listOf(
+    "o=3A2418 f=F09A3E d=C46E24 l=FFE0B0 k=1E1A17 p=F48FB1 g=43A047 G=2E7D32 w=FFFFFF A=F09A3E",
+    "o=111114 f=2B2B30 d=1E1E22 l=FFFFFF k=1E1A17 p=F48FB1 g=E53935 G=B71C1C w=FFFFFF A=2B2B30",
+    "o=0C0C0E f=26262B d=34343A l=3A3A42 k=F2C14E p=8E6E78 g=FFB300 G=E08E00 w=FFFFFF A=26262B",
+    "o=2E2418 f=A3825C d=5E4630 l=E8D8BC k=1E1A17 p=E58A9E g=1E88E5 G=1565C0 w=FFFFFF A=A3825C",
+    "o=4A4A52 f=F4F4F6 d=9AA0A8 l=FFFFFF k=2F6B8F p=F48FB1 g=8E24AA G=6A1B9A w=FFFFFF A=F4F4F6",
+    "o=3A2418 f=F7F2EA d=2B2B30 l=FFFFFF k=1E1A17 p=F48FB1 g=00897B G=00695C w=FFFFFF A=E8892E",
+    "o=3E3F45 f=A7A9AE d=7C7F86 l=E6E7EA k=1E1A17 p=F48FB1 g=F4511E G=BF360C w=FFFFFF A=A7A9AE",
+    "o=4A3520 f=E9C892 d=C9A060 l=FFF0D4 k=1E1A17 p=F48FB1 g=43A047 G=2E7D32 w=FFFFFF A=E9C892",
+)
+
+private const val CHUBBY = 6
+private const val SKINNY = 7
+
+/** [rows] made a dot wider (the chubby cat) or narrower (the skinny one) through the middle of the body. */
+private fun reshape(rows: List<String>, breed: Int): List<String> = rows.mapIndexed { i, row ->
+    val body = i in 8..12
+    when (breed) {
+        CHUBBY -> if (body) row.substring(0, 5) + row.substring(4) else row.substring(0, 4) + "." + row.substring(4)
+        SKINNY -> {
+            val at = if (body || row[4] == '.') 4 else (4 until row.length).firstOrNull { row[it] == '.' } ?: 4
+            row.removeRange(at, at + 1)
+        }
+        else -> row
+    }
+}
+
+/** The three-colored cat's orange patches: a few spots of its fur turned orange. */
+private val PATCHES = listOf(3 to 7, 3 to 8, 4 to 7, 9 to 4, 9 to 5, 10 to 3, 11 to 8, 11 to 9, 12 to 9)
+
+private fun patched(rows: List<String>, breed: Int): List<String> {
+    if (breed != 5) return rows
+    val out = rows.map { StringBuilder(it) }
+    for ((r, c) in PATCHES) if (r < out.size && c < out[r].length && out[r][c] == 'f') out[r][c] = 'A'
+    return out.map { it.toString() }
+}
+
+private val catFrames = HashMap<Int, CatFrames>()
+
+private fun framesOf(breed: Int): CatFrames = synchronized(catFrames) {
+    catFrames.getOrPut(breed) {
+        val b = Math.floorMod(breed, BREED_COLORS.size)
+        fun art(rows: List<String>) = pixelArt(BREED_COLORS[b], *patched(reshape(rows, b), b).toTypedArray())
+        CatFrames(
+            art(catBody + listOf("..ofo...ofo..", "..oo....oo...")),
+            art(catBody + listOf("..ofo....ofo.", "..oo.....oo..")),
+            art(catBody + listOf("...ofo.ofo...", "...oo..oo....")),
+            art(catJumpRows),
+            art(catFallRows),
+        )
+    }
+}
+
+/** The standing picture of a cat in coat [breed], for the choice of cat. */
+fun DrawScope.drawPlatformsBreed(breed: Int, p: Palette) = drawFitted(framesOf(breed).idle.adaptedTo(p))
+
 private const val SNAIL_COLORS = "o=4A3524 s=E8A85E S=9C5A2E b=D9C49A k=2B2622"
 
 private val snailArt = listOf(
@@ -150,15 +215,72 @@ private val splashArt = listOf(
     pixelArt("w=A8D8F5", "................", "................", "................", "................", "................", "................", "................", "................", "..wwww....wwww..", "ww............ww"),
 )
 
+/** The feathers at the end of a toy wand. */
+private val featherArt = pixelArt(
+    "p=F06292 P=C2185B v=B39DDB V=7E57C2 y=FFD54F",
+    "...yy...",
+    "..pyyv..",
+    ".ppPvVv.",
+    "pPpPvVvV",
+    "pPp..vVv",
+    ".pP..Vv.",
+    ".p....v.",
+    "..p..v..",
+)
+
+/** The three power-ups: climbing paws (claws out), the double jump (little wings), the stomp (a soft toy hammer). */
+private val powerArt = listOf(
+    pixelArt(
+        "k=5D3A2A A=F48FB1 f=F09A3E w=FFFFFF",
+        ".w..w..w..",
+        ".k..k..k..",
+        "kAk.kAk.kA",
+        "kAk.kAk.kA",
+        ".k..k..k..",
+        "...kkkk...",
+        "..kAAAAk..",
+        ".kAAAAAAk.",
+        ".kAAAAAAk.",
+        "..kkkkkk..",
+    ),
+    pixelArt(
+        "k=5B6B8C W=FFFFFF w=CFE3F5",
+        "kk......kk",
+        "kWk....kWk",
+        "kWWk..kWWk",
+        "kwWWkkWWwk",
+        ".kwWWWWwk.",
+        "..kwWWwk..",
+        "...kwwk...",
+        "....kk....",
+    ),
+    pixelArt(
+        "k=4A2E1F R=E53935 r=FF8A80 w=C08A52",
+        ".kkkkkkkk.",
+        "kRrRRRRRRk",
+        "kRRRRRRRRk",
+        ".kkkkkkkk.",
+        "....kk....",
+        "....ww....",
+        "....ww....",
+        "....ww....",
+        "...kwwk...",
+    ),
+)
+
 /** The cat's picture for a pose: rising, falling, or one of its steps while walking. */
-private fun catArt(pose: CatPose, p: Palette): PixelArt = when {
-    pose.airborne && pose.rising -> catJump
-    pose.airborne -> catFall
-    !pose.moving -> catIdle
-    (pose.walked / 4) % 4 == 1 -> catStepA
-    (pose.walked / 4) % 4 == 3 -> catStepB
-    else -> catIdle
-}.adaptedTo(p)
+private fun catArt(pose: CatPose, p: Palette): PixelArt {
+    val f = framesOf(pose.breed)
+    return when {
+        pose.climbing || pose.holding -> f.jump
+        pose.airborne && pose.rising -> f.jump
+        pose.airborne -> f.fall
+        !pose.moving -> f.idle
+        (pose.walked / 4) % 4 == 1 -> f.stepA
+        (pose.walked / 4) % 4 == 3 -> f.stepB
+        else -> f.idle
+    }.adaptedTo(p)
+}
 
 // ---------------------------------------------------------------------------------------------
 // The sceneries.
@@ -294,6 +416,17 @@ class CatPose(
     /** 0 to 1 through the fright or the cheer. */
     var progress: Float = 0f,
     var cheering: Boolean = false,
+    /** The coat of the cat ([Platforms.BREEDS]). */
+    var breed: Int = 0,
+    var climbing: Boolean = false,
+    /** Holding on to a toy wand. */
+    var holding: Boolean = false,
+    /** Came in through the chimney: it waves from the window while cheering. */
+    var secret: Boolean = false,
+    /** Pickups taken and snails squashed since the last flag, and whether this stage's lost cat is found. */
+    var taken: Set<Int> = emptySet(),
+    var stomped: Set<Int> = emptySet(),
+    var foundCat: Boolean = false,
 )
 
 /** Draws the whole scene at [tick] (snails, planks and ripples move with it), the flags up to [checkpoint] raised, with the cat as [pose] says. */
@@ -309,18 +442,31 @@ fun DrawScope.drawPlatforms(v: PlatformsView, stage: Stage, tick: Float, checkpo
         drawCottage(v, stage, c, p)
         for (l in stage.ledges) {
             val lx = l.leftSmooth(tick)
-            if (lx + l.length >= first && lx <= last + 1) drawLedge(v, l, lx, sc, p)
+            if (lx + l.length >= first && lx <= last + 1) drawLedge(v, l, lx, stage.tall, sc, p)
         }
         // The start has a raised flag of its own: after a fright before the first flag, the cat comes back there.
         if (Platforms.START_COL in first..last) drawFlag(v, Platforms.START_COL, stage.groundAt(Platforms.START_COL), true, c, p)
-        for (f in stage.flags) if (f in first..last) drawFlag(v, f, stage.groundAt(f), f <= checkpoint, c, p)
-        for (s in stage.snails) {
+        val reached = stage.flagIndex(checkpoint)
+        for (i in stage.flags.indices) {
+            val f = stage.flags[i]
+            if (f in first..last) drawFlag(v, f, stage.flagTops[i], i <= reached, c, p)
+        }
+        for (w in stage.swings) if (w.pivotX + 6 >= first && w.pivotX - 6 <= last) drawSwing(v, w, tick, sc, p)
+        for (i in stage.pickups.indices) {
+            val pk = stage.pickups[i]
+            if (i in pose.taken || (pk.kind == Platforms.LOST_CAT && pose.foundCat)) continue
+            if (pk.x + 1 < first || pk.x > last + 1) continue
+            drawPickup(v, pk, stage.lostBreed, tick, p)
+        }
+        for (k in stage.snails.indices) {
+            if (k in pose.stomped) continue
+            val s = stage.snails[k]
             val sx = s.xSmooth(tick)
             if (sx + 1 < v.cameraX || sx > v.cameraX + v.span + 1) continue
             val art = snailArt[((tick / 18f).toInt()) % 2].adaptedTo(p)
             art.draw(this, snap(v.x(sx + Platforms.SNAIL_LENGTH / 2) - art.width * d / 2, d), v.y(s.top.toFloat()) - art.height * d, d, flipX = !s.goingRight(tick))
         }
-        drawCat(v, stage, tick, pose, p)
+        if (pose.secret && pose.cheering) drawWindowCat(v, stage, pose, tick, p) else drawCat(v, stage, tick, pose, p)
         drawFalling(v, sc, tick)
     }
     if (p.strongOutlines) drawRect(c.outline, Offset(v.left, v.top), Size(v.width, v.height), style = Stroke(d))
@@ -485,7 +631,7 @@ private fun DrawScope.drawColumn(v: PlatformsView, stage: Stage, col: Int, tick:
 }
 
 /** A plank whose left end is at [lx]: still ones hang from ropes, gliding ones have little wheels on a rail. */
-private fun DrawScope.drawLedge(v: PlatformsView, l: Ledge, lx: Float, sc: Scenery, p: Palette) {
+private fun DrawScope.drawLedge(v: PlatformsView, l: Ledge, lx: Float, tall: Boolean, sc: Scenery, p: Palette) {
     val d = v.dot
     val left = snap(v.x(lx), d)
     val top = v.y(l.top.toFloat())
@@ -493,9 +639,13 @@ private fun DrawScope.drawLedge(v: PlatformsView, l: Ledge, lx: Float, sc: Scene
     if (l.moving) {
         // The rail it glides along, from one bank to the other.
         drawRect(sc.plankDark, Offset(v.x(l.col.toFloat()), top + 6 * d), Size((l.length + l.travel) * v.tile, d))
-    } else {
+    } else if (!tall) {
         drawRect(sc.waterLight, Offset(left + 2 * d, v.top), Size(d, top - v.top))
         drawRect(sc.waterLight, Offset(left + w - 3 * d, v.top), Size(d, top - v.top))
+    } else {
+        // On a mountain the planks rest on pegs driven into the rock.
+        drawRect(sc.plankDark, Offset(left + 3 * d, top + 5 * d), Size(2 * d, 3 * d))
+        drawRect(sc.plankDark, Offset(left + w - 5 * d, top + 5 * d), Size(2 * d, 3 * d))
     }
     drawRect(sc.plankDark, Offset(left, top), Size(w, 5 * d))
     drawRect(sc.plank, Offset(left + d, top + d), Size(w - 2 * d, 3 * d))
@@ -545,7 +695,7 @@ private fun DrawScope.drawFlag(v: PlatformsView, col: Int, ground: Int, reached:
 /** The cottage at the end of the stage, its door at the goal column; with snow on its roof in the snow scenery. */
 private fun DrawScope.drawCottage(v: PlatformsView, stage: Stage, c: PixelColors, p: Palette) {
     val d = v.dot
-    val ground = stage.groundAt(stage.goal)
+    val ground = stage.goalTop
     val doorX = v.x(stage.goal.toFloat())
     if (doorX > v.left + v.width + 3 * v.tile || doorX < v.left - 4 * v.tile) return
     val foot = v.y(ground.toFloat())
@@ -572,7 +722,9 @@ private fun DrawScope.drawCottage(v: PlatformsView, stage: Stage, c: PixelColors
         if (snowy) drawRect(c.cream, Offset(left - 3 * d + k * 2 * d, y), Size(2 * d, d))
     }
     if (snowy) drawRect(c.cream, Offset(left + 13 * d, wallTop - 20 * d), Size(10 * d, 2 * d))
-    drawRect(c.stoneDark, Offset(left + w - 9 * d, wallTop - 16 * d), Size(4 * d, 10 * d))
+    // The chimney, wide enough for a cat to drop into.
+    drawRect(c.stoneDark, Offset(left + 26 * d, wallTop - 16 * d), Size(5 * d, 10 * d))
+    drawRect(c.outline.copy(alpha = 0.6f), Offset(left + 27 * d, wallTop - 16 * d), Size(3 * d, d))
     if (p.mode == ColorMode.HIGH_CONTRAST) drawRect(c.outline, Offset(left, wallTop), Size(w, 22 * d), style = Stroke(d))
 }
 
@@ -625,6 +777,68 @@ private fun DrawScope.drawCat(v: PlatformsView, stage: Stage, tick: Float, pose:
                 }
             }
         }
+    }
+}
+
+/** A toy wand: a branch with leaves, a string hanging from it and a tuft of feathers at its end. */
+private fun DrawScope.drawSwing(v: PlatformsView, w: Swing, tick: Float, sc: Scenery, p: Palette) {
+    val d = v.dot
+    val px = v.x(w.pivotX)
+    val py = v.y(w.pivotY)
+    // The branch it hangs from, reaching in from above.
+    drawRect(sc.plankDark, Offset(snap(px - 2.2f * v.tile, d), snap(py - 2 * d, d)), Size(4.4f * v.tile, 3 * d))
+    drawRect(sc.plank, Offset(snap(px - 2.2f * v.tile, d), snap(py - 2 * d, d)), Size(4.4f * v.tile, d))
+    for (k in -2..2) drawRect(sc.flowers[Math.floorMod(k, sc.flowers.size)], Offset(snap(px + k * v.tile * 0.9f, d), snap(py - 4 * d, d)), Size(3 * d, 2 * d))
+    // The string, dot by dot.
+    val tx = v.x(w.tipX(tick))
+    val ty = v.y(w.tipY(tick))
+    val steps = (kotlin.math.hypot(tx - px, ty - py) / d).toInt().coerceAtLeast(1)
+    val string = PixelColors.adapt(Color(0xFFFFF3D6), p)
+    for (k in 0..steps) {
+        val f = k / steps.toFloat()
+        drawRect(string, Offset(snap(px + (tx - px) * f, d), snap(py + (ty - py) * f, d)), Size(d, d))
+    }
+    val art = featherArt.adaptedTo(p)
+    art.draw(this, snap(tx - art.width * d / 2, d), snap(ty, d), d)
+}
+
+/** A power-up floating over the ground in a soft bubble, or a lost cat sitting and waiting with a heart over its head. */
+private fun DrawScope.drawPickup(v: PlatformsView, pk: Pickup, breed: Int, tick: Float, p: Palette) {
+    val d = v.dot
+    val bob = if (((tick / 20f).toInt()) % 2 == 0) 0f else d
+    val cx = v.x(pk.x + Platforms.PICKUP_SIZE / 2)
+    val foot = v.y(pk.top.toFloat())
+    if (pk.kind == Platforms.LOST_CAT) {
+        val art = framesOf(breed.coerceAtLeast(1)).idle.adaptedTo(p)
+        art.draw(this, snap(cx - art.width * d / 2, d), foot - art.height * d, d, flipX = true)
+        drawHeart(Offset(snap(cx - 3 * d, d), snap(foot - art.height * d - 8 * d - bob, d)), d, PixelColors.adapt(HEART, p))
+        return
+    }
+    val art = powerArt[pk.kind].adaptedTo(p)
+    val top = snap(foot - (art.height + 4) * d - bob, d)
+    val ring = PixelColors.adapt(Color(0xFFFFF3D6), p).copy(alpha = 0.55f)
+    drawRect(ring, Offset(snap(cx - (art.width / 2 + 1) * d, d), top - d), Size((art.width + 2) * d, (art.height + 2) * d))
+    art.draw(this, snap(cx - art.width * d / 2, d), top, d)
+}
+
+/** A power-up's picture on its own, filling the drawing area, for the panel at the top. */
+fun DrawScope.drawPlatformsPower(kind: Int, p: Palette) = drawFitted(powerArt[kind].adaptedTo(p))
+
+/** After the chimney: the cottage window lights up and the cat looks out of it, then hearts rise. */
+private fun DrawScope.drawWindowCat(v: PlatformsView, stage: Stage, pose: CatPose, tick: Float, p: Palette) {
+    val d = v.dot
+    val doorX = v.x(stage.goal.toFloat())
+    val left = doorX - 12 * d
+    val wallTop = v.y(stage.goalTop.toFloat()) - 22 * d
+    val wx = left + 3 * d
+    val face = framesOf(pose.breed).idle.adaptedTo(p)
+    // Only the head, from the ears down to the chin, inside the window.
+    clipRect(wx + d, wallTop + 6 * d, wx + 6 * d, wallTop + 11 * d) {
+        face.draw(this, wx - 6 * d, wallTop + 5 * d, d)
+    }
+    for (k in 0 until 3) {
+        val t = (pose.progress + k / 3f) % 1f
+        drawHeart(Offset(snap(wx + k * 4 * d, d), snap(wallTop - t * v.tile * 1.2f, d)), d, PixelColors.adapt(HEART, p).copy(alpha = 1f - t))
     }
 }
 
