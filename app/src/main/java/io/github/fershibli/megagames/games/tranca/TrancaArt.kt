@@ -26,6 +26,10 @@ fun DrawScope.drawPadlock(center: Offset, w: Float, p: Palette) {
     val shackleR = w * 0.3f
     val gold = Color(0xFFD4A21F)
     val outline = if (p.strongOutlines) Color.Black else gold.darker(0.45f)
+    // A round badge of the card's face behind the lock, so the symbol under it doesn't show around it.
+    val badge = Offset(center.x, center.y - w * 0.05f)
+    drawCircle(p.cardFace, w * 0.72f, badge)
+    drawCircle(outline, w * 0.72f, badge, style = Stroke(w * if (p.strongOutlines) 0.07f else 0.04f))
     // Shackle: an arch over the body.
     drawArc(
         outline, 180f, 180f, false, Offset(center.x - shackleR, bodyTop.y - shackleR * 1.1f), Size(shackleR * 2, shackleR * 2.2f),
@@ -50,19 +54,20 @@ fun DrawScope.drawPadlock(center: Offset, w: Float, p: Palette) {
  */
 fun trancaThumbnail(scope: DrawScope, p: Palette, m: TextMeasurer) = with(scope) {
     drawRect(Brush.radialGradient(listOf(p.felt.lighter(0.14f), p.feltDark.darker(0.25f)), center, size.maxDimension * 0.8f))
-    val cw = minOf(size.width * 0.27f, size.height * 0.5f / 1.42f)
+    val cw = minOf(size.width * 0.25f, size.height * 0.6f / 1.42f)
     val ch = cw * 1.42f
-    val top = (size.height - ch * 1.08f) / 2
-    // The set, fanned from the left.
+    val top = (size.height - ch) / 2
+    // Both groups take about 3.6 card widths, the turn of the first card included: centre them across.
+    val left = (size.width - cw * 3.6f) / 2 + cw * 0.25f
+    // The set, fanned a little, each card turning on its own bottom corner.
     val set = listOf(Card(Suit.HEARTS, 8), Card(Suit.CLUBS, 8), Card(Suit.DIAMONDS, 8))
-    val left = size.width / 2 - cw * 1.62f
-    val pivot = Offset(left + cw * 0.7f, top + ch * 1.6f)
     set.forEachIndexed { i, c ->
-        rotate(-14f + i * 14f, pivot) { drawCard(c, Offset(left + i * cw * 0.32f, top), Size(cw, ch), p, m) }
+        val x = left + cw * 0.1f + i * cw * 0.42f
+        rotate(-10f + i * 10f, Offset(x + cw / 2, top + ch)) { drawCard(c, Offset(x, top), Size(cw, ch), p, m) }
     }
     // The pile, a black 3 on top, locked.
-    val pileLeft = size.width / 2 + cw * 0.35f
-    drawCard(Card(Suit.DIAMONDS, 12), Offset(pileLeft + cw * 0.1f, top + ch * 0.04f), Size(cw, ch), p, m)
-    drawCard(Card(Suit.SPADES, 3), Offset(pileLeft, top + ch * 0.08f), Size(cw, ch), p, m)
-    drawPadlock(Offset(pileLeft + cw / 2, top + ch * 0.75f), cw * 0.5f, p)
+    val pileLeft = left + cw * 2.15f
+    drawCard(Card(Suit.DIAMONDS, 12), Offset(pileLeft + cw * 0.1f, top - ch * 0.04f), Size(cw, ch), p, m)
+    drawCard(Card(Suit.SPADES, 3), Offset(pileLeft, top), Size(cw, ch), p, m)
+    drawPadlock(Offset(pileLeft + cw / 2, top + ch * 0.64f), cw * 0.46f, p)
 }

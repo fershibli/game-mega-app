@@ -329,16 +329,18 @@ private fun TrancaScreen(state: MutableState<TrancaState>, host: GameHost) {
                             }
                         }
                     }
-                    // The other side's games and red 3s.
-                    val other = (mySide + 1) % s.sides
-                    val label = if (!many) {
-                        names[other] + " · " + pluralStringResource(R.plurals.buraco_cards, s.hands[other].size, s.hands[other].size)
-                    } else {
-                        stringResource(R.string.tranca_their_games)
+                    // The other side's games and red 3s. A lesson leaves them out, so that the hand stays
+                    // on screen under its card.
+                    if (guide == null) {
+                        val other = (mySide + 1) % s.sides
+                        val label = if (!many) {
+                            names[other] + " · " + pluralStringResource(R.plurals.buraco_cards, s.hands[other].size, s.hands[other].size)
+                        } else {
+                            stringResource(R.string.tranca_their_games)
+                        }
+                        SideLabel(label + if (s.tookMorto[other]) morto else "") { RedThrees(s, other, meldCard, french) }
+                        RummyMelds(s.melds[other], meldCard, french, onClick = null, look = ::trancaLook)
                     }
-                    RummyLabel(label + if (s.tookMorto[other]) morto else "")
-                    RedThrees(s, other, meldCard, french)
-                    RummyMelds(s.melds[other], meldCard, french, onClick = null, look = ::trancaLook)
 
                     // Deck, pile and mortos
                     Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -355,7 +357,7 @@ private fun TrancaScreen(state: MutableState<TrancaState>, host: GameHost) {
                         }) { size, measurer ->
                             if (s.discard.isNotEmpty()) {
                                 drawCard(s.discard.last(), Offset.Zero, size, p, measurer, french = french)
-                                if (s.locked) drawPadlock(Offset(size.width * 0.5f, size.height * 0.62f), size.width * 0.42f, p)
+                                if (s.locked) drawPadlock(Offset(size.width * 0.5f, size.height * 0.64f), size.width * 0.46f, p)
                             } else {
                                 drawCardSlot(Offset.Zero, size, p.cardFace)
                             }
@@ -367,8 +369,9 @@ private fun TrancaScreen(state: MutableState<TrancaState>, host: GameHost) {
 
                     // My side's games (shared with the partner). Before drawing, a game the pile's top
                     // card goes on takes the pile when tapped.
-                    RummyLabel(stringResource(if (s.partners) R.string.tranca_our_games else R.string.tranca_your_games) + if (s.tookMorto[mySide]) morto else "")
-                    RedThrees(s, mySide, meldCard, french, Modifier.tutorialSpot("red"))
+                    SideLabel(stringResource(if (s.partners) R.string.tranca_our_games else R.string.tranca_your_games) + if (s.tookMorto[mySide]) morto else "") {
+                        RedThrees(s, mySide, meldCard, french, Modifier.tutorialSpot("red"))
+                    }
                     val top = s.discard.lastOrNull()
                     RummyMelds(
                         s.melds[mySide], meldCard, french, look = ::trancaLook, place = "game",
@@ -417,6 +420,15 @@ private fun TrancaScreen(state: MutableState<TrancaState>, host: GameHost) {
             selected = emptySet()
             afterDraw = null
         }
+    }
+}
+
+/** A side's title with its red 3s beside it (under it when the line is full). */
+@Composable
+private fun SideLabel(text: String, redThrees: @Composable () -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+        RummyLabel(text)
+        redThrees()
     }
 }
 
