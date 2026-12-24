@@ -14,6 +14,14 @@ Leve um gatinho da esquerda para a direita por fases vistas de lado, até a casi
 - **Pausar** para tudo. O jogo também pausa sozinho quando você abre as configurações ou sai do app; aperte **Continuar** para seguir.
 - Aparecem suas fases e seu recorde naquele nível. O recorde fica guardado mesmo quando você joga outros jogos.
 
+## Melhorias, varinhas de brinquedo e gatos perdidos
+- A partir da segunda fase, cada fase tem uma **melhoria** flutuando numa bolha, logo depois de uma bandeira, antes de um trecho que precisa dela. Ela dura um tempinho, e uma barra no topo mostra quanto falta.
+- As **Patas de escalar** levam o gatinho para cima de uma parede alta demais para pular: segure a seta contra a parede. O **Pulo duplo** deixa apertar Pular mais uma vez no ar, para um laguinho largo demais para um pulo só. As **Patas de pisar** amassam os caracóis em vez de dar susto, para pilares com um caracol dormindo em cada um.
+- Sobre alguns laguinhos longos fica uma **varinha de brinquedo de gato** com penas, balançando de um lado para o outro. Pule para pegar as penas, atravesse balançando e aperte Pular para soltar sobre a outra margem.
+- De vez em quando um **gatinho perdido** espera um pouco fora do caminho, muitas vezes em cima de uma tábua. Chegue até ele para levá-lo para casa. A partir daí dá para escolhê-lo no quadro antes de começar ou continuar: frajola, pretinho, tigrado, branco listrado, tricolor, gordinho ou magrinho. Os gatinhos encontrados ficam guardados de um jogo para o outro.
+- Uma em cada duas fases nas rochas é uma **montanha**: suba de tábua em tábua até a casinha lá no alto. Lá não tem água, e uma queda só leva o gatinho um pouco mais para baixo.
+- Um pequeno segredo: dá para andar no telhado da casinha, e a chaminé leva para dentro. Entrar por ela devolve todos os corações.
+
 ## Níveis
 | Nível | Corações | Fases |
 |---|---|---|
@@ -23,8 +31,11 @@ Leve um gatinho da esquerda para a direita por fases vistas de lado, até a casi
 
 Dentro de cada nível as fases sobem e descem em ondas de seis: uma fase mais difícil, uma mais calma, outra ainda mais difícil, uma bem calma, e assim por diante, para nunca ficar sempre igual. A onda inteira cresce um pouco conforme você avança, sem passar do que o nível permite.
 
+No fácil uma melhoria dura 15 segundos, no médio 12 e no difícil 10. Nos níveis mais difíceis as montanhas são mais altas e as tábuas mais curtas, e os laguinhos com varinha são mais largos.
+
 ## Dicas
 - Ande até a beira do laguinho e então pule: sobra espaço.
 - Se você apertar Pular um pouco antes de cair no chão, o gatinho pula de novo assim que pousa.
 - Os caracóis vão e voltam: espere um vir na sua direção e então pule por cima dele.
 - Espere a tábua que desliza parar na sua margem antes de subir nela.
+- Depois de um susto, a melhoria que você tinha some, mas ela volta para o lugar dela depois da bandeira.

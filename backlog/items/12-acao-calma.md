@@ -25,9 +25,9 @@ Pedido de quem decide o produto (23/12/2026): "aquele jogo plataforma infinito c
 
 Segunda rodada (24/12/2026), pedidos depois de jogar: o nome passou a ser **Pula Gatinho** ("A Isa optou por Pula Gatinho", então o herói é sempre um gato); queda na água e gatinho em pixel art; fácil, médio e difícil diferentes de verdade ("A única diferença que eu notei foi o número de vidas"); fases mais longas; um cenário por fase (primavera, verão, outono, neve, rochas, caverna); sombra que fica no chão durante o pulo; barra do topo com altura fixa, como no Pinball; progressão dentro de cada nível "seguindo aquela regra da onda sonora": crista, vale, crista maior, vale maior, crista média, vale médio. Os números de cada nível ficam em `feel()` e `plan()` de `PlatformsEngine.kt` e a onda em `WAVE`, para Fernando e Isa ajustarem.
 
-### Segundo lote (PR seguinte, depois desta entrar)
+### Segundo lote (PR #198)
 
-Ideias de quem decide o produto (24/12/2026), para a próxima PR, todas com arte original:
+Ideias de quem decide o produto (24/12/2026), todas com arte original. **Feito** na PR #198: as três melhorias com tempo marcado (cada uma com um trecho que só passa com ela), a varinha sobre lagos longos, os gatos perdidos com oito pelagens guardadas entre jogos (`platforms_cats`), o segredo da chaminé (devolve todos os corações) e a montanha, uma em cada duas fases de rochas a partir da 11ª. Também volta o teste que joga cada fase até o fim (a PR #196 tinha ficado sem ele).
 
 - **Melhorias temporárias** com tempo marcado: um desafio no meio da fase, como uma parede alta que só se escala com a melhoria de escalar; pulo duplo; pisar nos caracóis. Cada uma com um trecho que só passa com ela.
 - **Fase de montanha** só vertical.
