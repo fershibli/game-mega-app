@@ -232,16 +232,20 @@ class TrancaUiTest {
             tookMorto = listOf(false, false),
         )
 
-        /** Four at the table, a few rounds in, your turn: melds and red 3s on both sides. */
-        fun fourState(players: Int = 4): TrancaState {
-            val r = Random(21)
+        /**
+         * [players] at the table a few rounds in, your turn before drawing: melds on both sides and
+         * still a good hand to choose from.
+         */
+        fun fourState(players: Int = 4): TrancaState = generateSequence(21) { it + 1 }.firstNotNullOf { seed ->
+            val r = Random(seed)
             var s = Tranca.deal(r, players)
             var turns = 0
-            while (!s.finished && (turns < 24 || s.turn != 0)) {
+            while (!s.finished && turns < 60) {
+                if (turns >= 12 && s.turn == 0 && s.hands[0].size >= 7 && s.melds.all { it.size >= 2 } && s.redThrees.any { it.isNotEmpty() }) return@firstNotNullOf s
                 s = TrancaAi.playTurn(s, Difficulty.MEDIUM, r).last()
                 turns++
             }
-            return s
+            null
         }
 
         fun twoHost() = GameHost(
