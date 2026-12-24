@@ -170,7 +170,7 @@ fun RummyPile(
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             Modifier
-                .then(if (place != null) Modifier.tutorialSpot(place) else Modifier)
+                .then(if (place != null) Modifier.tutorialSpot(place).testTag("pile-$place") else Modifier)
                 .size(width, width * 1.42f)
                 .clip(RoundedCornerShape(8.dp))
                 .then(if (enabled) Modifier.border(3.dp, p.highlight, RoundedCornerShape(8.dp)) else Modifier)

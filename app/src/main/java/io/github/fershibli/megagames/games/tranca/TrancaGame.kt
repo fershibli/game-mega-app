@@ -103,6 +103,14 @@ private fun sortHand(hand: List<Card>) = hand.sortedWith(
     compareBy({ if (TrancaRules.isWild(it)) 2 else if (it.rank == 3) 1 else 0 }, { SUIT_ORDER.indexOf(it.suit) }, { TrancaRules.seqRank(it) }),
 )
 
+/** A card as it is read aloud: its rank and suit symbol, such as "9♥". */
+private fun cardName(c: Card, french: Boolean) = Card.rankLabel(c.rank, french) + when (c.suit) {
+    Suit.SPADES -> "♠"
+    Suit.HEARTS -> "♥"
+    Suit.DIAMONDS -> "♦"
+    Suit.CLUBS -> "♣"
+}
+
 /** How a game of Tranca looks on the table. */
 private fun trancaLook(meld: List<Card>) =
     MeldLook(meld.firstOrNull { TrancaRules.isWild(it) }, TrancaRules.isCanasta(meld), TrancaRules.isClean(meld), Tranca.meldPoints(meld))
@@ -389,6 +397,8 @@ private fun TrancaScreen(state: MutableState<TrancaState>, host: GameHost) {
                                 RummyCard(card, handCard, isSel, french, Modifier
                                     .padding(top = if (isSel) 0.dp else 8.dp, bottom = if (isSel) 8.dp else 0.dp)
                                     .tutorialSpot("hand:$card")
+                                    .testTag("tranca-card-$card")
+                                    .semantics { contentDescription = cardName(card, french) }
                                     .clickable(enabled = myTurn && (s.drawn || canTake), role = Role.Checkbox) {
                                         if (guide == null || guide.allows("hand:$card")) {
                                             toggle(card)
