@@ -19,7 +19,7 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 09 | [Jogos novos de cartas](items/09-jogos-cartas.md) | jogos novos | — | em andamento: Dominó (branch `clean-authorship/project-thread-np92uz`); os outros livres |
 | 10 | [Jogos novos de tabuleiro](items/10-jogos-tabuleiro.md) | jogos novos | — | livre |
 | 11 | [Quebra-cabeças novos](items/11-quebra-cabecas.md) | jogos novos | — | livre |
-| 12 | [Ação calma: jogos novos](items/12-acao-calma.md) | jogos novos | 01 (visual) | em andamento: Atravessar vias (PR #179) e Argolas na água (PR #185) feitos; os outros livres |
+| 12 | [Ação calma: jogos novos](items/12-acao-calma.md) | jogos novos | 01 (visual) | em andamento: Atravessar vias (PR #179), Argolas na água (PR #185) e Pula Gatinho (PRs #190, #196 e #198) feitos; os outros livres |
 | 13 | [Passatempos novos](items/13-passatempos.md) | jogos novos | 01 | em andamento: Aquário feito (PR #178); Colorir livre |
 | 14 | [Documentação técnica nos outros idiomas](items/14-docs-tecnicas.md) | docs | — | feito |
 | 15 | [Revisão dos dicionários](items/15-dicionarios.md) | conteúdo | — | aguardando decisão |
@@ -41,6 +41,7 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 31 | [Fazenda: objetos que ocupam mais de um tile](items/31-fazenda-objetos-de-varios-tiles.md) | motor da cena | — | feito |
 | 32 | [Fazenda: forno a lenha ao lado do moinho](items/32-fazenda-forno-a-lenha.md) | jogo + visual | 31 | feito |
 | 33 | [Fazenda: comedouro automático no cercado](items/33-fazenda-comedouro-automatico.md) | jogo | 24, 26 | feito |
+| 34 | [Jogo de ritmo: notas que descem até as teclas](items/34-jogo-de-ritmo.md) | jogo novo + som | 01 | aguardando decisão (17.16 e 17.17) |
 
 ### Fazenda (issue #111): ordem sugerida
 

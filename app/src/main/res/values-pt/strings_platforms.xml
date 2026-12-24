@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_platforms">Plataformas</string>
-    <string name="howto_platforms">Leve o gatinho até a casinha no fim de cada fase. Segure uma seta para andar e aperte Pular nos laguinhos e caracóis.</string>
+    <string name="game_platforms">Pula Gatinho</string>
+    <string name="howto_platforms">Leve o gatinho até a casinha no fim de cada fase, pela primavera, verão, outono, neve, rochas e caverna. Segure uma seta para andar e aperte Pular nos laguinhos, pilares e caracóis.</string>
     <string name="platforms_score">Fases: %1$d · Recorde: %2$d</string>
     <string name="platforms_hearts">Corações: %1$d de %2$d</string>
     <string name="platforms_bump">Ops, um caracol! De volta à bandeira.</string>
@@ -32,4 +32,22 @@
     <string name="tutorial_platforms_hearts">Cada susto custa um coração. Cada casinha devolve um e abre uma fase nova. As fases nunca acabam.</string>
     <string name="tutorial_platforms_pause">Pausar para tudo, e o jogo pausa sozinho quando você sai. Sem pressa.</string>
     <string name="tutorial_platforms_end">Bom passeio!</string>
+    <string name="platforms_breed_orange">Laranja</string>
+    <string name="platforms_breed_tuxedo">Frajola</string>
+    <string name="platforms_breed_black">Pretinho</string>
+    <string name="platforms_breed_tabby">Tigrado</string>
+    <string name="platforms_breed_striped">Branco listrado</string>
+    <string name="platforms_breed_calico">Tricolor</string>
+    <string name="platforms_breed_chubby">Gordinho</string>
+    <string name="platforms_breed_skinny">Magrinho</string>
+    <string name="platforms_cat_choice">Seu gatinho: %1$s</string>
+    <string name="platforms_power_climb">Patas de escalar</string>
+    <string name="platforms_power_double">Pulo duplo</string>
+    <string name="platforms_power_stomp">Patas de pisar</string>
+    <string name="platforms_got_climb">Patas de escalar! Segure uma seta contra uma parede alta para subir.</string>
+    <string name="platforms_got_double">Pulo duplo! Aperte Pular de novo no ar.</string>
+    <string name="platforms_got_stomp">Patas de pisar! Por um tempo, os caracóis ficam amassados em vez de assustar o gatinho.</string>
+    <string name="platforms_rescued">Você achou um gatinho perdido: %1$s. Dá para escolher ele antes de jogar.</string>
+    <string name="platforms_chimney">Pela chaminé! Todos os corações voltaram.</string>
+    <string name="platforms_grab">Segurando o brinquedo! Aperte Pular para soltar.</string>
 </resources>

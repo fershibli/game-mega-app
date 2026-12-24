@@ -1,6 +1,16 @@
 package io.github.fershibli.megagames.games.platforms
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.border
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -41,7 +51,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.fershibli.megagames.R
@@ -72,6 +81,16 @@ import io.github.fershibli.megagames.ui.theme.LocalSettings
 import io.github.fershibli.megagames.ui.theme.currentPace
 import io.github.fershibli.megagames.ui.theme.wait
 import kotlin.random.Random
+import kotlinx.serialization.Serializable
+
+/**
+ * The cats found so far, kept across games (like the aquarium's fish): their coats ([rescued], the
+ * orange cat always among them) and the one chosen to play with.
+ */
+@Serializable
+data class PlatformsCats(val rescued: List<Int> = listOf(0), val chosen: Int = 0)
+
+private const val CATS_KEY = "platforms_cats"
 
 @Composable
 fun PlatformsGame(host: GameHost) {
@@ -82,7 +101,7 @@ fun PlatformsGame(host: GameHost) {
 }
 
 /** What the status line says after the last thing that happened. */
-private enum class Note { NONE, BUMP, SPLASH, FLAG, HOME }
+private enum class Note { NONE, BUMP, SPLASH, FLAG, HOME, CLIMB, DOUBLE, STOMP, RESCUE, CHIMNEY, GRAB }
 
 @Composable
 private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost, store: WorldStore) {
@@ -100,6 +119,11 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
     // The world only moves on ticks: [frame] makes the scene redraw after each one.
     var frame by remember { mutableIntStateOf(0) }
     var note by remember { mutableStateOf(Note.NONE) }
+    var cats by remember { mutableStateOf(store.load(CATS_KEY, PlatformsCats.serializer()) ?: PlatformsCats()) }
+    // The power-up shown at the top, kept in step with the run so the panel says what it has.
+    var powerNow by remember { mutableIntStateOf(-1) }
+    // Shown once per game: how to let go of a toy wand.
+    var grabbed by remember { mutableStateOf(false) }
     // Whether the cat walks by itself (in the lesson), so the right arm shows pressed.
     var walking by remember { mutableStateOf(false) }
     // The pauses after a fright or at the cottage follow the player's pace.
@@ -120,7 +144,25 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
             PlatformsEvent.SPLASH -> note = Note.SPLASH
             PlatformsEvent.FLAG -> note = Note.FLAG
             PlatformsEvent.HOME -> note = Note.HOME
-            PlatformsEvent.JUMP -> if (note == Note.HOME || note == Note.FLAG) note = Note.NONE
+            PlatformsEvent.CHIMNEY -> note = Note.CHIMNEY
+            PlatformsEvent.POWER -> note = when (run.power) {
+                Platforms.CLIMB -> Note.CLIMB
+                Platforms.DOUBLE -> Note.DOUBLE
+                else -> Note.STOMP
+            }
+            PlatformsEvent.RESCUE -> {
+                note = Note.RESCUE
+                val breed = stageNow.lostBreed
+                if (breed >= 0 && breed !in cats.rescued) {
+                    cats = cats.copy(rescued = (cats.rescued + breed).sorted())
+                    store.save(CATS_KEY, PlatformsCats.serializer(), cats)
+                }
+            }
+            PlatformsEvent.GRAB -> if (!grabbed) {
+                grabbed = true
+                note = Note.GRAB
+            }
+            PlatformsEvent.JUMP -> if (note == Note.HOME || note == Note.FLAG || note == Note.GRAB) note = Note.NONE
             else -> Unit
         }
     }
@@ -139,6 +181,7 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
         val next = Platforms.step(before, stageNow, run, pauseTicks, cheerTicks)
         if (next != before) state.value = next
         react(run.event)
+        if (run.power != powerNow) powerNow = run.power
         val nowWalking = !run.walkTo.isNaN()
         if (walking != nowWalking) walking = nowWalking
         frame++
@@ -235,27 +278,48 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
                 note == Note.SPLASH -> stringResource(R.string.platforms_splash)
                 note == Note.FLAG -> stringResource(R.string.platforms_flag)
                 note == Note.HOME -> stringResource(R.string.platforms_home)
+                note == Note.CLIMB -> stringResource(R.string.platforms_got_climb)
+                note == Note.DOUBLE -> stringResource(R.string.platforms_got_double)
+                note == Note.STOMP -> stringResource(R.string.platforms_got_stomp)
+                note == Note.RESCUE -> stringResource(R.string.platforms_rescued, breedName(stage.lostBreed.coerceAtLeast(0)))
+                note == Note.CHIMNEY -> stringResource(R.string.platforms_chimney)
+                note == Note.GRAB -> stringResource(R.string.platforms_grab)
                 else -> null
             }
             val hearts = stringResource(R.string.platforms_hearts, s.hearts.coerceAtLeast(0), s.maxHearts)
-            val bright = s.over || note == Note.HOME
-            StatusPill(Modifier.tutorialSpot("status").testTag("platforms-status"), emphasized = bright) {
-                Column(Modifier.padding(horizontal = 20.dp, vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    val fg = if (bright) p.onPrimary else p.text
-                    Text(
-                        stringResource(R.string.platforms_score, s.cleared, best), color = fg,
-                        style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    )
-                    Row(Modifier.semantics(mergeDescendants = true) { contentDescription = hearts }.testTag("platforms-hearts"), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            val bright = s.over || note == Note.HOME || note == Note.CHIMNEY || note == Note.RESCUE
+            StatusPill(Modifier.fillMaxWidth().tutorialSpot("status").testTag("platforms-status"), emphasized = bright) {
+                // Every row has a fixed height and its words shrink instead of wrapping, so the scene
+                // below never changes size while playing (the same answer as the pinball panel).
+                val fg = if (bright) p.onPrimary else p.text
+                val scoreStyle = MaterialTheme.typography.titleMedium.copy(color = fg, textAlign = TextAlign.Center)
+                val newsStyle = MaterialTheme.typography.bodyLarge.copy(color = fg, textAlign = TextAlign.Center)
+                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(Modifier.fillMaxWidth().height(lineHeight(scoreStyle)), contentAlignment = Alignment.Center) {
+                        BasicText(
+                            stringResource(R.string.platforms_score, s.cleared, best), style = scoreStyle, maxLines = 1,
+                            autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = scoreStyle.fontSize, stepSize = 1.sp),
+                        )
+                    }
+                    Row(
+                        Modifier.height(26.dp).semantics(mergeDescendants = true) { contentDescription = hearts }.testTag("platforms-hearts"),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         repeat(s.maxHearts) { i ->
                             Canvas(Modifier.size(22.dp).clearAndSetSemantics {}) { drawPlatformsHeart(i < s.hearts, p) }
                         }
+                        // The power-up and how long it lasts, in a place always kept for it, so nothing moves when it comes.
+                        PowerSlot(powerNow, run, s.difficulty) { frame }
                     }
-                    // Always room for one line of news, so the scene never jumps.
-                    Text(
-                        line ?: " ", color = fg, style = MaterialTheme.typography.bodyLarge,
-                        textAlign = TextAlign.Center, maxLines = 2, minLines = 1, overflow = TextOverflow.Ellipsis,
-                    )
+                    // Room for two lines of news is always kept, empty or not.
+                    Box(Modifier.fillMaxWidth().height(lineHeight(newsStyle) * 2), contentAlignment = Alignment.Center) {
+                        if (line != null) {
+                            BasicText(
+                                line, style = newsStyle, maxLines = 2,
+                                autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = newsStyle.fontSize, stepSize = 1.sp),
+                            )
+                        }
+                    }
                 }
             }
         },
@@ -329,6 +393,7 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
                     pose.y = run.y
                     pose.facing = run.facing
                     pose.airborne = !run.onGround && run.mishap == PlatformsEvent.NONE
+                    pose.rising = run.vy > 0f
                     pose.moving = (run.left || run.right || !run.walkTo.isNaN()) && !run.busy
                     pose.walked = run.walked
                     pose.mishap = run.mishap
@@ -338,7 +403,14 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
                         run.cheering > 0 -> 1f - run.cheering / cheerTicks.coerceAtLeast(1).toFloat()
                         else -> 0f
                     }
-                    v.follow(run.x, stage.columns)
+                    pose.breed = cats.chosen
+                    pose.climbing = run.climbing
+                    pose.holding = run.holding >= 0
+                    pose.secret = run.secret
+                    pose.taken = run.taken
+                    pose.stomped = run.stomped
+                    pose.foundCat = state.value.foundCat
+                    v.follow(run.x, run.y, stage)
                     drawn[0] = v
                     drawPlatforms(v, stage, run.tick.toFloat(), state.value.checkpoint, pose, p)
                 }
@@ -353,7 +425,84 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
                             stringResource(if (first) R.string.platforms_ready else R.string.platforms_paused),
                             style = MaterialTheme.typography.titleLarge, color = p.text, textAlign = TextAlign.Center,
                         )
+                        if (cats.rescued.size > 1) {
+                            CatChoice(cats) {
+                                cats = cats.copy(chosen = it)
+                                store.save(CATS_KEY, PlatformsCats.serializer(), cats)
+                            }
+                        }
                         BigButton(stringResource(if (first) R.string.platforms_start else R.string.platforms_continue), { running = true }, Modifier.testTag("platforms-go"))
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** The height of one line in [style]: it depends on the text size setting only, never on the words. */
+@Composable
+private fun lineHeight(style: TextStyle): Dp = with(LocalDensity.current) { style.lineHeight.toDp() }
+
+/** The name of the coat [breed]. */
+@Composable
+private fun breedName(breed: Int): String = stringResource(BREED_NAMES[breed.coerceIn(0, BREED_NAMES.lastIndex)])
+
+private val BREED_NAMES = intArrayOf(
+    R.string.platforms_breed_orange, R.string.platforms_breed_tuxedo, R.string.platforms_breed_black, R.string.platforms_breed_tabby,
+    R.string.platforms_breed_striped, R.string.platforms_breed_calico, R.string.platforms_breed_chubby, R.string.platforms_breed_skinny,
+)
+
+private val POWER_NAMES = intArrayOf(R.string.platforms_power_climb, R.string.platforms_power_double, R.string.platforms_power_stomp)
+
+/**
+ * The power-up the cat has, with a bar for the time it has left. The room is always there, empty
+ * without a power-up. [frame] is read while drawing, so the bar shrinks on every tick.
+ */
+@Composable
+private fun PowerSlot(power: Int, run: PlatformsRun, difficulty: io.github.fershibli.megagames.core.Difficulty, frame: () -> Int) {
+    val p = LocalPalette.current
+    val name = if (power in POWER_NAMES.indices) stringResource(POWER_NAMES[power]) else null
+    Row(
+        Modifier.padding(start = 10.dp).semantics { if (name != null) contentDescription = name }.testTag("platforms-power"),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Canvas(Modifier.size(22.dp)) {
+            if (frame() < 0) return@Canvas
+            if (run.power in POWER_NAMES.indices) drawPlatformsPower(run.power, p)
+        }
+        Canvas(Modifier.size(width = 44.dp, height = 10.dp)) {
+            if (frame() < 0 || run.power !in POWER_NAMES.indices) return@Canvas
+            val left = run.powerTicks / Platforms.powerTicks(difficulty).toFloat()
+            drawRect(p.text.copy(alpha = 0.2f))
+            drawRect(p.primary, size = size.copy(width = size.width * left.coerceIn(0f, 1f)))
+        }
+    }
+}
+
+/** The cats found so far, to pick the one to play with: tiles of four, the chosen one marked. */
+@Composable
+private fun CatChoice(cats: PlatformsCats, choose: (Int) -> Unit) {
+    val p = LocalPalette.current
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            stringResource(R.string.platforms_cat_choice, breedName(cats.chosen)),
+            style = MaterialTheme.typography.titleMedium, color = p.text, textAlign = TextAlign.Center,
+        )
+        for (row in cats.rescued.chunked(4)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (breed in row) {
+                    val chosen = breed == cats.chosen
+                    val name = breedName(breed)
+                    Box(
+                        Modifier.size(56.dp)
+                            .background(if (chosen) p.primary.copy(alpha = 0.25f) else p.surfaceAlt, RoundedCornerShape(12.dp))
+                            .border(if (chosen) 3.dp else 1.dp, if (chosen) p.primary else p.outline, RoundedCornerShape(12.dp))
+                            .selectable(selected = chosen, role = Role.RadioButton) { choose(breed) }
+                            .semantics { contentDescription = name }
+                            .testTag("platforms-cat-$breed")
+                            .padding(6.dp),
+                    ) {
+                        Canvas(Modifier.fillMaxSize()) { drawPlatformsBreed(breed, p) }
                     }
                 }
             }
