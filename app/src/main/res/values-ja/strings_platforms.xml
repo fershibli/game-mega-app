@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_platforms">足場ジャンプ</string>
-    <string name="howto_platforms">子ねこを各ステージの終わりにある小さな家まで連れて行きましょう。矢印で歩き、「ジャンプ」で池やカタツムリを飛びこえます。</string>
+    <string name="game_platforms">ぴょんぴょん子ねこ</string>
+    <string name="howto_platforms">子ねこを各ステージの終わりにある小さな家まで連れて行きましょう。春、夏、秋、雪、岩場、洞くつと景色が変わります。矢印で歩き、「ジャンプ」で池や柱、カタツムリを飛びこえます。</string>
     <string name="platforms_score">ステージ: %1$d · 最高: %2$d</string>
     <string name="platforms_hearts">ハート: %1$d / %2$d</string>
     <string name="platforms_bump">おっと、カタツムリ！旗に戻ります。</string>

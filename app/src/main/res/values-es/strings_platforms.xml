@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_platforms">Plataformas</string>
-    <string name="howto_platforms">Lleva a tu gatito hasta la casita al final de cada fase. Mantén pulsada una flecha para caminar y pulsa Saltar sobre charcos y caracoles.</string>
+    <string name="game_platforms">Salta Gatito</string>
+    <string name="howto_platforms">Lleva a tu gatito hasta la casita al final de cada fase, por primavera, verano, otoño, nieve, rocas y una cueva. Mantén pulsada una flecha para caminar y pulsa Saltar sobre charcos, pilares y caracoles.</string>
     <string name="platforms_score">Fases: %1$d · Récord: %2$d</string>
     <string name="platforms_hearts">Corazones: %1$d de %2$d</string>
     <string name="platforms_bump">¡Uy, un caracol! De vuelta a la bandera.</string>

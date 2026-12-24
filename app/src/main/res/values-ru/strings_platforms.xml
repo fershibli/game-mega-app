@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_platforms">Платформы</string>
-    <string name="howto_platforms">Доведите котёнка до домика в конце каждого этапа. Удерживайте стрелку, чтобы идти, и нажимайте «Прыжок» над прудиками и улитками.</string>
+    <string name="game_platforms">Прыг-котёнок</string>
+    <string name="howto_platforms">Доведите котёнка до домика в конце каждого этапа: весна, лето, осень, снег, скалы и пещера. Удерживайте стрелку, чтобы идти, и нажимайте «Прыжок» над прудиками, столбиками и улитками.</string>
     <string name="platforms_score">Этапы: %1$d · Рекорд: %2$d</string>
     <string name="platforms_hearts">Сердечки: %1$d из %2$d</string>
     <string name="platforms_bump">Ой, улитка! Назад к флажку.</string>

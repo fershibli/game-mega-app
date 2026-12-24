@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_platforms">Piattaforme</string>
-    <string name="howto_platforms">Accompagna il tuo gattino fino alla casetta alla fine di ogni livello. Tieni premuta una freccia per camminare e premi Salta sopra stagni e lumache.</string>
+    <string name="game_platforms">Salta Gattino</string>
+    <string name="howto_platforms">Accompagna il tuo gattino fino alla casetta alla fine di ogni livello, tra primavera, estate, autunno, neve, rocce e una grotta. Tieni premuta una freccia per camminare e premi Salta sopra stagni, pilastri e lumache.</string>
     <string name="platforms_score">Livelli: %1$d · Record: %2$d</string>
     <string name="platforms_hearts">Cuori: %1$d su %2$d</string>
     <string name="platforms_bump">Ops, una lumaca! Di nuovo alla bandiera.</string>

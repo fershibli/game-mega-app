@@ -1930,6 +1930,13 @@ class ScreenshotTest {
     @Test fun platformsSplashPt() = platformsShot("game_platforms_splash_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), Difficulty.EASY, lesson = true, flag = -1, walk = 3_300, after = 300)
     @Test fun platformsSnailPt() = platformsShot("game_platforms_snail_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), Difficulty.EASY, lesson = true, flag = 1, walk = 2_400, after = 400)
     @Test fun platformsReadyPt() = platformsShot("game_platforms_ready_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), Difficulty.EASY, stage = 0, flag = -1, walk = 0)
+    // One stage of each scenery, the cat standing at its first flag: spring, summer, autumn, snow, rocks, cave.
+    @Test fun platformsSpringPt() = platformsShot("game_platforms_spring_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), stage = 0, walk = 0)
+    @Test fun platformsSummerPt() = platformsShot("game_platforms_summer_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), stage = 1, walk = 0)
+    @Test fun platformsAutumnPt() = platformsShot("game_platforms_autumn_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), stage = 2, walk = 0)
+    @Test fun platformsSnowPt() = platformsShot("game_platforms_snow_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), stage = 3, walk = 0)
+    @Test fun platformsRocksPt() = platformsShot("game_platforms_rocks_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), stage = 4, walk = 0)
+    @Test fun platformsCavePt() = platformsShot("game_platforms_cave_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), stage = 5, walk = 0)
     @Test fun platformsStartPt() = startShot("start_platforms_pt", GameId.PLATFORMS, GameChoices(), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun tutorialPlatformsPt() = lessonShot("tutorial_platforms_pt", GameId.PLATFORMS, io.github.fershibli.megagames.games.platforms.platformsTutorial, tryStep = 4)
 }

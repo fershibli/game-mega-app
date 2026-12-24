@@ -19,7 +19,7 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 09 | [Jogos novos de cartas](items/09-jogos-cartas.md) | jogos novos | — | livre |
 | 10 | [Jogos novos de tabuleiro](items/10-jogos-tabuleiro.md) | jogos novos | — | livre |
 | 11 | [Quebra-cabeças novos](items/11-quebra-cabecas.md) | jogos novos | — | livre |
-| 12 | [Ação calma: jogos novos](items/12-acao-calma.md) | jogos novos | 01 (visual) | em andamento: Atravessar vias (PR #179) e Argolas na água (PR #185) feitos; os outros livres |
+| 12 | [Ação calma: jogos novos](items/12-acao-calma.md) | jogos novos | 01 (visual) | em andamento: Atravessar vias (PR #179), Argolas na água (PR #185) e Pula Gatinho (PR #190) feitos, segundo lote do Pula Gatinho anotado; os outros livres |
 | 13 | [Passatempos novos](items/13-passatempos.md) | jogos novos | 01 | em andamento: Aquário feito (PR #178); Colorir livre |
 | 14 | [Documentação técnica nos outros idiomas](items/14-docs-tecnicas.md) | docs | — | feito |
 | 15 | [Revisão dos dicionários](items/15-dicionarios.md) | conteúdo | — | aguardando decisão |
