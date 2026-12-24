@@ -32,4 +32,22 @@
     <string name="tutorial_platforms_hearts">Каждый испуг стоит сердечка. Каждый домик возвращает одно и открывает новый этап. Этапы никогда не кончаются.</string>
     <string name="tutorial_platforms_pause">«Пауза» останавливает всё, а игра сама ставится на паузу, когда вы выходите. Не торопитесь.</string>
     <string name="tutorial_platforms_end">Приятной прогулки!</string>
+    <string name="platforms_breed_orange">Рыжий</string>
+    <string name="platforms_breed_tuxedo">Чёрно-белый</string>
+    <string name="platforms_breed_black">Весь чёрный</string>
+    <string name="platforms_breed_tabby">Полосатый</string>
+    <string name="platforms_breed_striped">Белый в серую полоску</string>
+    <string name="platforms_breed_calico">Трёхцветный</string>
+    <string name="platforms_breed_chubby">Пухлый</string>
+    <string name="platforms_breed_skinny">Худенький</string>
+    <string name="platforms_cat_choice">Ваш котёнок: %1$s</string>
+    <string name="platforms_power_climb">Лапы-скалолазы</string>
+    <string name="platforms_power_double">Двойной прыжок</string>
+    <string name="platforms_power_stomp">Тяжёлые лапы</string>
+    <string name="platforms_got_climb">Лапы-скалолазы! Удерживайте стрелку у высокой стены, чтобы залезть.</string>
+    <string name="platforms_got_double">Двойной прыжок! Нажмите «Прыжок» ещё раз в воздухе.</string>
+    <string name="platforms_got_stomp">Тяжёлые лапы! Какое-то время улитки сплющиваются, а не пугают котёнка.</string>
+    <string name="platforms_rescued">Вы нашли потерявшегося котёнка: %1$s. Его можно выбрать перед игрой.</string>
+    <string name="platforms_chimney">Через трубу! Все сердца вернулись.</string>
+    <string name="platforms_grab">Держится за игрушку! Нажмите «Прыжок», чтобы отпустить.</string>
 </resources>

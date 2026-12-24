@@ -32,4 +32,22 @@
     <string name="tutorial_platforms_hearts">كل خوف يكلّف قلبًا. كل بيت صغير يعيد قلبًا ويفتح مرحلة جديدة. المراحل لا تنتهي أبدًا.</string>
     <string name="tutorial_platforms_pause">«إيقاف مؤقت» يوقف كل شيء، وتتوقف اللعبة مؤقتًا من تلقاء نفسها عندما تغادر. خذ وقتك.</string>
     <string name="tutorial_platforms_end">نزهة سعيدة!</string>
+    <string name="platforms_breed_orange">برتقالي</string>
+    <string name="platforms_breed_tuxedo">أبيض وأسود</string>
+    <string name="platforms_breed_black">أسود كله</string>
+    <string name="platforms_breed_tabby">مخطط</string>
+    <string name="platforms_breed_striped">أبيض بخطوط رمادية</string>
+    <string name="platforms_breed_calico">ثلاثي الألوان</string>
+    <string name="platforms_breed_chubby">ممتلئ</string>
+    <string name="platforms_breed_skinny">نحيف</string>
+    <string name="platforms_cat_choice">قطّتك: %1$s</string>
+    <string name="platforms_power_climb">مخالب التسلق</string>
+    <string name="platforms_power_double">قفزة مزدوجة</string>
+    <string name="platforms_power_stomp">مخالب الدهس</string>
+    <string name="platforms_got_climb">مخالب التسلق! اضغط مطولًا على سهم أمام جدار عالٍ لتتسلقه.</string>
+    <string name="platforms_got_double">قفزة مزدوجة! اضغط قفز مرة أخرى في الهواء.</string>
+    <string name="platforms_got_stomp">مخالب الدهس! لفترة، تُسحق الحلزونات بدل أن تُخيف القطّة.</string>
+    <string name="platforms_rescued">وجدت قطّة تائهة: %1$s. يمكنك اختيارها قبل اللعب.</string>
+    <string name="platforms_chimney">عبر المدخنة! عادت كل القلوب.</string>
+    <string name="platforms_grab">ممسكة باللعبة! اضغط قفز لتتركها.</string>
 </resources>

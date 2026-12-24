@@ -32,4 +32,22 @@
     <string name="tutorial_platforms_hearts">Jeder Schreck kostet ein Herz. Jedes Häuschen gibt eins zurück und öffnet eine neue Etappe. Die Etappen gehen nie aus.</string>
     <string name="tutorial_platforms_pause">Pause hält alles an, und das Spiel pausiert von selbst, wenn du es verlässt. Lass dir Zeit.</string>
     <string name="tutorial_platforms_end">Viel Spaß beim Spaziergang!</string>
+    <string name="platforms_breed_orange">Rot</string>
+    <string name="platforms_breed_tuxedo">Schwarz-weiß</string>
+    <string name="platforms_breed_black">Ganz schwarz</string>
+    <string name="platforms_breed_tabby">Getigert</string>
+    <string name="platforms_breed_striped">Weiß mit grauen Streifen</string>
+    <string name="platforms_breed_calico">Dreifarbig</string>
+    <string name="platforms_breed_chubby">Pummelig</string>
+    <string name="platforms_breed_skinny">Schlank</string>
+    <string name="platforms_cat_choice">Deine Katze: %1$s</string>
+    <string name="platforms_power_climb">Kletterpfoten</string>
+    <string name="platforms_power_double">Doppelsprung</string>
+    <string name="platforms_power_stomp">Stampfpfoten</string>
+    <string name="platforms_got_climb">Kletterpfoten! Halte einen Pfeil gegen eine hohe Wand, um hinaufzuklettern.</string>
+    <string name="platforms_got_double">Doppelsprung! Drücke in der Luft noch einmal Springen.</string>
+    <string name="platforms_got_stomp">Stampfpfoten! Eine Weile werden Schnecken plattgedrückt, statt das Kätzchen zu erschrecken.</string>
+    <string name="platforms_rescued">Du hast ein verirrtes Kätzchen gefunden: %1$s. Du kannst es vor dem Spielen auswählen.</string>
+    <string name="platforms_chimney">Durch den Schornstein! Alle Herzen sind zurück.</string>
+    <string name="platforms_grab">Am Spielzeug festgehalten! Drücke Springen zum Loslassen.</string>
 </resources>

@@ -32,4 +32,22 @@
     <string name="tutorial_platforms_hearts">Cada susto custa um coração. Cada casinha devolve um e abre uma fase nova. As fases nunca acabam.</string>
     <string name="tutorial_platforms_pause">Pausar para tudo, e o jogo pausa sozinho quando você sai. Sem pressa.</string>
     <string name="tutorial_platforms_end">Bom passeio!</string>
+    <string name="platforms_breed_orange">Laranja</string>
+    <string name="platforms_breed_tuxedo">Frajola</string>
+    <string name="platforms_breed_black">Pretinho</string>
+    <string name="platforms_breed_tabby">Tigrado</string>
+    <string name="platforms_breed_striped">Branco listrado</string>
+    <string name="platforms_breed_calico">Tricolor</string>
+    <string name="platforms_breed_chubby">Gordinho</string>
+    <string name="platforms_breed_skinny">Magrinho</string>
+    <string name="platforms_cat_choice">Seu gatinho: %1$s</string>
+    <string name="platforms_power_climb">Patas de escalar</string>
+    <string name="platforms_power_double">Pulo duplo</string>
+    <string name="platforms_power_stomp">Patas de pisar</string>
+    <string name="platforms_got_climb">Patas de escalar! Segure uma seta contra uma parede alta para subir.</string>
+    <string name="platforms_got_double">Pulo duplo! Aperte Pular de novo no ar.</string>
+    <string name="platforms_got_stomp">Patas de pisar! Por um tempo, os caracóis ficam amassados em vez de assustar o gatinho.</string>
+    <string name="platforms_rescued">Você achou um gatinho perdido: %1$s. Dá para escolher ele antes de jogar.</string>
+    <string name="platforms_chimney">Pela chaminé! Todos os corações voltaram.</string>
+    <string name="platforms_grab">Segurando o brinquedo! Aperte Pular para soltar.</string>
 </resources>
