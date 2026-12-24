@@ -113,3 +113,59 @@ jobs:
           path: |
             app/build/reports/tests/
             app/build/reports/lint-results-debug.html
+
+  # Temporary (Kitty Hop): shows compile errors as annotations and renders the Kitty Hop
+  # screenshots into this pull request's branch. Removed in a later commit before the review.
+  platforms-screenshots:
+    if: github.head_ref == 'clean-authorship/project-thread-jv4yt3' || github.ref == 'refs/heads/clean-authorship/project-thread-jv4yt3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true
+
+      - name: Robolectric version
+        id: robolectric
+        run: echo "version=$(sed -n 's/^robolectric = "\(.*\)"$/\1/p' gradle/libs.versions.toml)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore Robolectric's Android jars
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-jars-${{ steps.robolectric.outputs.version }}
+
+      - name: Compile (errors as annotations)
+        run: |
+          set +e
+          ./gradlew --no-daemon :app:compileDebugUnitTestKotlin > compile.log 2>&1
+          status=$?
+          grep -E '^e: ' compile.log | head -60 | sed -E 's#file://[^ ]*/app/src/#app/src/#' | while IFS= read -r line; do echo "::error::$line"; done
+          tail -30 compile.log
+          exit $status
+
+      - name: Render the Kitty Hop screenshots
+        run: ./gradlew --no-daemon :app:testDebugUnitTest -Pscreenshots=true --tests "*ScreenshotTest.platforms*" --tests "*ScreenshotTest.tutorialPlatforms*" || echo "::warning::some Kitty Hop screenshot tests failed"
+
+      - name: Optimize and commit them
+        run: |
+          pip install --quiet pillow
+          python3 scripts/optimize_screenshots.py
+          git config user.name FerShibli
+          git config user.email fernandoluiz.1991@gmail.com
+          git add docs/screenshots/game_platforms*.png docs/screenshots/tutorial_platforms*.png docs/screenshots/start_platforms*.png
+          if ! git diff --cached --quiet; then
+            git commit -m "docs(platforms): screenshots of the second batch"
+            git push origin HEAD:${{ github.head_ref || github.ref_name }}
+          fi
