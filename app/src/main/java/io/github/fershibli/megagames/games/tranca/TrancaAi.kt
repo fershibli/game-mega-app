@@ -67,6 +67,9 @@ object TrancaAi {
         val pile = s.discard
         val hand = s.hands[s.turn]
         val melds = s.melds[s.side(s.turn)]
+        // Close to going out (morto picked up and a clean canasta down), a big pile only delays it.
+        val readyToGoOut = s.tookMorto[s.side(s.turn)] && TrancaRules.hasCleanCanasta(melds) && hand.size <= 5
+        if (difficulty != Difficulty.EASY && readyToGoOut && pile.size > 2) return false
         return when (difficulty) {
             Difficulty.EASY -> random.nextFloat() < 0.4f
             Difficulty.MEDIUM -> true
@@ -157,10 +160,14 @@ object TrancaAi {
             // 3) The wild card.
             val wild = s.hands[me].firstOrNull { TrancaRules.isWild(it) } ?: continue
             val melds = s.melds[side]
+            // With the morto picked up and a clean canasta down, the wild only helps to go out, as long
+            // as the last clean canasta stays clean.
+            val nearOut = s.tookMorto[side] && TrancaRules.hasCleanCanasta(melds)
+            val cleanCanastas = melds.count { TrancaRules.isCanasta(it) && TrancaRules.isClean(it) }
             val target = melds.indices.firstOrNull { i ->
                 val m = melds[i]
                 val clean = TrancaRules.isClean(m)
-                val allowed = when (difficulty) {
+                val allowed = if (nearOut && difficulty != Difficulty.EASY) !(TrancaRules.isCanasta(m) && cleanCanastas == 1) else when (difficulty) {
                     Difficulty.EASY -> true
                     Difficulty.MEDIUM -> m.size >= 5 && !(TrancaRules.isCanasta(m) && clean)
                     Difficulty.HARD, Difficulty.VERY_HARD ->
@@ -170,7 +177,7 @@ object TrancaAi {
             }
             if (target != null) {
                 applyOk(Tranca.addToMeld(s, target, listOf(wild)))?.let { s = it; steps += s; progress = true }
-            } else if (difficulty == Difficulty.EASY || s.hands[me].size > (if (difficulty == Difficulty.MEDIUM) 9 else 7)) {
+            } else if (difficulty == Difficulty.EASY || nearOut || s.hands[me].size > (if (difficulty == Difficulty.MEDIUM) 9 else 7)) {
                 for (game in wildGames(s.hands[me])) {
                     applyOk(Tranca.meldNew(s, game))?.let { s = it; steps += s; progress = true }
                     if (progress) break
