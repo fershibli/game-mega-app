@@ -89,5 +89,6 @@ fun GameContent(game: GameId, host: GameHost) {
         GameId.WATER_RINGS -> io.github.fershibli.megagames.games.waterrings.WaterRingsGame(host)
         GameId.PLATFORMS -> io.github.fershibli.megagames.games.platforms.PlatformsGame(host)
         GameId.DOMINO -> io.github.fershibli.megagames.games.domino.DominoGame(host)
+        GameId.TRANCA -> io.github.fershibli.megagames.games.tranca.TrancaGame(host)
     }
 }

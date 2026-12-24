@@ -59,7 +59,7 @@ Mili Games 没有上架应用商店，而是从 GitHub 页面安装。只要从�
 
 有些游戏可以几个人坐在一起，轮流用同一部手机玩：在游戏页面的“**你想怎么玩？**”下面选择**在这部手机上轮流玩**。没有人和电脑对战，所以不会问难度。每次换人时，屏幕会显示轮到谁；棋盘不会转动。**撤销**只退回一步。支持的游戏：黑白棋、西洋跳棋、国际象棋、双陆棋、中国象棋、韩国象棋、日本将棋、围棋、五子棋、四子棋、九子棋、播棋、鲁多。双陆棋里每人自己掷骰子；鲁多可以 2 到 4 人玩，游戏页面上也会问**几个人一起玩？**，上次的选择已经选好。
 
-纸牌游戏也可以这样玩：巴西拉米（Buraco）、卡舍塔（拉米）、特鲁科（诈唬）、苏埃卡（将牌）、比斯卡（吃墩）、红心大战、埃斯科瓦（凑十五）、多米诺骨牌，另外还有人生之路和海战棋。在这些游戏里，换人时的遮挡画面会盖住每位玩家的手牌或战舰，直到下一个人点按钮。
+纸牌游戏也可以这样玩：巴西拉米（Buraco）、卡舍塔（拉米）、特鲁科（诈唬）、苏埃卡（将牌）、比斯卡（吃墩）、红心大战、埃斯科瓦（凑十五）、多米诺骨牌、特兰卡（卡纳斯塔），另外还有人生之路和海战棋。在这些游戏里，换人时的遮挡画面会盖住每位玩家的手牌或战舰，直到下一个人点按钮。
 
 ## 自动保存与“继续吗？”
 
@@ -125,9 +125,9 @@ Mili Games 没有上架应用商店，而是从 GitHub 页面安装。只要从�
 
 ## 全部游戏
 
-共有 61 款游戏，分组和主屏幕上一样。点击名称可以打开该游戏的“玩法说明”页面，与应用里显示的页面相同。
+共有 64 款游戏，分组和主屏幕上一样。点击名称可以打开该游戏的“玩法说明”页面，与应用里显示的页面相同。
 
-- **纸牌（12）：** [纸牌接龙](games/solitaire.md) · [巴西拉米（Buraco）](games/buraco.md) · [卡舍塔（拉米）](games/cacheta.md) · [特鲁科（诈唬）](games/truco.md) · [蜘蛛纸牌](games/spider.md) · [空当接龙](games/freecell.md) · [金字塔纸牌](games/pyramid.md) · [苏埃卡（将牌）](games/sueca.md) · [比斯卡（吃墩）](games/bisca.md) · [红心大战](games/hearts.md) · [埃斯科瓦（凑十五）](games/escova.md) · [多米诺骨牌](games/domino.md)
+- **纸牌（13）：** [纸牌接龙](games/solitaire.md) · [巴西拉米（Buraco）](games/buraco.md) · [卡舍塔（拉米）](games/cacheta.md) · [特鲁科（诈唬）](games/truco.md) · [蜘蛛纸牌](games/spider.md) · [空当接龙](games/freecell.md) · [金字塔纸牌](games/pyramid.md) · [苏埃卡（将牌）](games/sueca.md) · [比斯卡（吃墩）](games/bisca.md) · [红心大战](games/hearts.md) · [埃斯科瓦（凑十五）](games/escova.md) · [多米诺骨牌](games/domino.md) · [特兰卡（卡纳斯塔）](games/tranca.md)
 - **棋类（14）：** [双陆棋](games/backgammon.md) · [黑白棋](games/reversi.md) · [西洋跳棋](games/checkers.md) · [国际象棋](games/chess.md) · [中国象棋](games/xiangqi.md) · [韩国象棋](games/janggi.md) · [日本将棋](games/shogi.md) · [围棋](games/go.md) · [五子棋](games/gomoku.md) · [四子棋](games/fourinrow.md) · [鲁多](games/ludo.md) · [九子棋](games/morris.md) · [播棋](games/mancala.md) · [海战棋](games/battleship.md)
 - **益智（27）：** [数独](games/sudoku.md) · [麻将连连看](games/mahjong.md) · [填字游戏](games/crossword.md) · [接水管](games/pipes.md) · [颜色连线](games/connect.md) · [点点消除](games/dots.md) · [魔方](games/cube.md) · [方块拼图](games/blocks.md) · [彩色水滴](games/pairs.md) · [孔明棋](games/pegs.md) · [翻牌配对](games/memory.md) · [跟着颜色](games/sequence.md) · [数织](games/nonogram.md) · [数和](games/kakuro.md) · [杀手数独](games/killer.md) · [找词游戏](games/wordsearch.md) · [词语重组](games/anagram.md) · [每日一词](games/dayword.md) · [猜词](games/guessword.md) · [密码谜题](games/cryptogram.md) · [迷宫](games/maze.md) · [关灯](games/lights.md) · [推箱子](games/boxes.md) · [数字合并](games/merge.md) · [七巧板](games/tangram.md) · [停车场](games/parking.md) · [彩色瓶子](games/bottles.md)
 - **技巧游戏（5）：** [贪吃蛇](games/snake.md) · [弹球](games/pinball.md) · [过马路](games/crossing.md) · [水中套圈](games/waterrings.md) · [小猫跳跳](games/platforms.md)

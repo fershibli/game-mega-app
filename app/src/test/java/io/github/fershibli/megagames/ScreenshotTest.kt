@@ -7,6 +7,7 @@ import android.graphics.Bitmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.res.stringResource
 import io.github.fershibli.megagames.core.Difficulty
 import io.github.fershibli.megagames.core.GameHost
@@ -2025,6 +2026,15 @@ class ScreenshotTest {
     @Test fun dominoHandOverTwoDarkPt() = dominoShot("game_domino_hand_over_two_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), dominoState(2, 0, both = false, handOver = true))
     @Test fun dominoStartPt() = startShot("start_domino_pt", GameId.DOMINO, GameChoices(table = GameId.DOMINO.tables[1]), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), scrollTo = "start-table")
     @Test fun tutorialDominoPt() = lessonShot("tutorial_domino_pt", GameId.DOMINO, io.github.fershibli.megagames.games.domino.dominoTutorial, tryStep = 5)
+
+    @Test fun tranca() = TrancaUiTest.twoHost().let { host -> shot("game_tranca") { GameContent(GameId.TRANCA, host) } }
+    @Test fun trancaPt() = TrancaUiTest.twoHost().let { host -> shot("game_tranca_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) { GameContent(GameId.TRANCA, host) } }
+    @Test fun trancaPairsDarkPt() = TrancaUiTest.fourHost().let { host -> shot("game_tranca_pairs_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true)) { GameContent(GameId.TRANCA, host) } }
+    @Test fun trancaPairsColorblind() = TrancaUiTest.fourHost().let { host -> shot("game_tranca_pairs_colorblind", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.COLORBLIND)) { GameContent(GameId.TRANCA, host) } }
+    @Test fun trancaLockedHighContrastPt() = TrancaUiTest.lockedHost().let { host -> shot("game_tranca_locked_high_contrast_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST)) { GameContent(GameId.TRANCA, host) } }
+    @Test fun trancaBigTextPt() = TrancaUiTest.twoHost().let { host -> shot("game_tranca_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX)) { GameContent(GameId.TRANCA, host) } }
+    @Test fun trancaStartPt() = startShot("start_tranca_pt", GameId.TRANCA, GameChoices(table = GameId.TRANCA.tables[1]), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), scrollTo = "start-table")
+    @Test fun tutorialTrancaPt() = lessonShot("tutorial_tranca_pt", GameId.TRANCA, io.github.fershibli.megagames.games.tranca.trancaTutorial, tryStep = 3)
 }
 
 /** When the pictures of a delivered order are taken: the stamp has landed, and half way out. */

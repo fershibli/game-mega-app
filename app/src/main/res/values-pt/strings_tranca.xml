@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_tranca">Tranca</string>
+    <string name="howto_tranca">Baixe sequências do mesmo naipe ou trincas. O 2 é curinga, o 3 vermelho vale pontos e o 3 preto tranca o lixo.</string>
+    <string name="tranca_meld">Baixar jogo</string>
+    <string name="tranca_prompt_draw">Sua vez: compre uma carta, ou pegue o lixo se a carta de cima entrar num jogo</string>
+    <string name="tranca_prompt_locked">Um 3 preto tranca o lixo: compre uma carta</string>
+    <string name="tranca_prompt_play">Escolha 3 ou mais cartas para baixar, ou uma carta para descartar</string>
+    <string name="tranca_prompt_add">Toque num dos seus jogos para juntar as cartas escolhidas</string>
+    <string name="tranca_err_invalid">Essas cartas não formam um jogo: sequência do mesmo naipe do 4 ao Ás, ou trinca do mesmo valor, com no máximo um 2 curinga e sem 3.</string>
+    <string name="tranca_err_pile">A carta de cima do lixo precisa entrar num jogo: escolha duas cartas que combinem com ela, ou toque num dos seus jogos.</string>
+    <string name="tranca_err_locked">Um 3 preto tranca o lixo: ninguém pega até outra carta cobrir o 3.</string>
+    <string name="tranca_your_games">Seus jogos</string>
+    <string name="tranca_our_games">Nossos jogos</string>
+    <string name="tranca_their_games">Jogos deles</string>
+    <string name="tranca_red_threes">3 vermelhos: %1$s</string>
+    <string name="tranca_locked">trancado</string>
+    <string name="tutorial_tranca_goal">O objetivo: baixar jogos e ficar sem cartas. Um jogo é uma sequência do mesmo naipe, como 4♥ 5♥ 6♥, ou uma trinca de cartas do mesmo valor.</string>
+    <string name="tutorial_tranca_pile">O lixo só pode ser pego quando a carta de cima entra num jogo na hora. Em cima está o 8♠.</string>
+    <string name="tutorial_tranca_choose_set">Você tem o 8♣ e o 8♦: com o 8♠ eles formam uma trinca.</string>
+    <string name="tutorial_tranca_take">Toque no lixo. Os três 8 vão para a mesa e o resto do lixo vem para a sua mão.</string>
+    <string name="tutorial_tranca_choose_run">O 4♥ veio com o lixo. Escolha 4♥ 5♥ 6♥.</string>
+    <string name="tutorial_tranca_meld">Toque em Baixar jogo. A sequência vai para a mesa.</string>
+    <string name="tutorial_tranca_wild">Todo 2 é curinga: ele ocupa o lugar de qualquer carta, um por jogo.</string>
+    <string name="tutorial_tranca_canasta">7 ou mais cartas formam uma canastra. Sem 2 curinga ela é limpa e vale 200; com um, 100.</string>
+    <string name="tutorial_tranca_red">O 3 vermelho baixa sozinho e você ganha outra carta. Cada um vale 100 se a sua dupla fizer canastra, e tira 100 se não fizer.</string>
+    <string name="tutorial_tranca_black">O 3 preto nunca entra num jogo. Escolha o 3♠.</string>
+    <string name="tutorial_tranca_discard">Toque em Descartar. Um 3 preto em cima tranca o lixo: o computador não pode pegá-lo.</string>
+    <string name="tutorial_tranca_end">Quando a sua mão acabar, você pega o morto. Para bater, precisa de uma canastra limpa. Bom jogo!</string>
+</resources>
