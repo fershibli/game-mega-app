@@ -15,12 +15,12 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 05 | [Estacionamento em pixel art](items/05-estacionamento-pixel-art.md) | visual | 01 | feito |
 | 06 | [Batalha naval: navios e papel cartográfico](items/06-batalha-naval-carta.md) | visual | — | feito |
 | 07 | [RPG "Jornada"](items/07-rpg-jornada.md) | jogo novo (grande) | 01 | feito |
-| 08 | [Lições do tutorial interativo para outros jogos](items/08-tutoriais.md) | tutorial | — | em andamento: 1º lote (Buraco, Sudoku, Mahjong) feito; 2º lote (Damas, Palavras cruzadas) na branch `feat/guided-lessons-checkers-crossword`; próximos lotes livres |
+| 08 | [Lições do tutorial interativo para outros jogos](items/08-tutoriais.md) | tutorial | — | em andamento: 1º lote (Buraco, Sudoku, Mahjong) e 2º lote (Damas, Palavras cruzadas, PR #161) feitos; próximos lotes livres |
 | 09 | [Jogos novos de cartas](items/09-jogos-cartas.md) | jogos novos | — | livre |
 | 10 | [Jogos novos de tabuleiro](items/10-jogos-tabuleiro.md) | jogos novos | — | livre |
 | 11 | [Quebra-cabeças novos](items/11-quebra-cabecas.md) | jogos novos | — | livre |
-| 12 | [Ação calma: jogos novos](items/12-acao-calma.md) | jogos novos | 01 (visual) | em andamento: Argolas na água na branch `clean-authorship/project-thread-j3v2el`; Atravessar vias entrou (PR #179); os outros livres |
-| 13 | [Passatempos novos](items/13-passatempos.md) | jogos novos | 01 | Aquário em PR; Colorir livre |
+| 12 | [Ação calma: jogos novos](items/12-acao-calma.md) | jogos novos | 01 (visual) | em andamento: Atravessar vias (PR #179) e Argolas na água (PR #185) feitos; os outros livres |
+| 13 | [Passatempos novos](items/13-passatempos.md) | jogos novos | 01 | em andamento: Aquário feito (PR #178); Colorir livre |
 | 14 | [Documentação técnica nos outros idiomas](items/14-docs-tecnicas.md) | docs | — | feito |
 | 15 | [Revisão dos dicionários](items/15-dicionarios.md) | conteúdo | — | aguardando decisão |
 | 16 | [Dívida técnica e CI](items/16-divida-tecnica.md) | engenharia | — | livre (429, testes sem espera, v2 dos testes e avisos feitos; faltam as branches `wip/*`) |
@@ -45,6 +45,8 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 ### Fazenda (issue #111): ordem sugerida
 
 Os itens 21 a 29 vêm da issue [#111](https://github.com/fershibli/game-mega-app/issues/111), dividida a pedido do autor. Ordem: **21 e 22 primeiro** (os mais urgentes), depois **23 e 25** (independentes), **26**, então **24, 27, 28 e 29**.
+
+Todos feitos. Depois, a cara final que a issue pede entrou em cinco PRs (23/12/2026): prédios isométricos maiores (#181), caixa postal ao lado da camionete e um caminhão por tile (#184), casa e celeiro crescendo para os lados (#186), conquistas das melhorias do moinho (#187) e o lago que cresce até virar piscina (#188). A issue segue aberta até a dona do produto conferir.
 
 ## Recusados (não fazer)
 

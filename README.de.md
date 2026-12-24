@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**57 klassische Spiele in einer kleinen, privaten Android-App — gemacht für ältere Menschen.**
+**61 klassische Spiele in einer kleinen, privaten Android-App — gemacht für ältere Menschen.**
 
-Karten (11) · Brettspiele (14) · Rätsel (26) · Geschicklichkeitsspiele (3) · Zeitvertreib (4)
+Karten (11) · Brettspiele (14) · Rätsel (27) · Geschicklichkeitsspiele (4) · Zeitvertreib (5)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Deutsch** · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -37,7 +37,7 @@ Karten (11) · Brettspiele (14) · Rätsel (26) · Geschicklichkeitsspiele (3) �
 
 ## Das Wichtigste
 
-- **57 Spiele** in fünf Kategorien, die meisten in **Leicht / Mittel / Schwer**.
+- **61 Spiele** in fünf Kategorien, die meisten in **Leicht / Mittel / Schwer**.
 - **Rätsel werden jedes Mal neu erzeugt** (Sudoku, Mahjong, Rohre, Farben verbinden, Kreuzworträtsel…), sie wiederholen sich also nie — und jedes erzeugte Rätsel ist **garantiert lösbar**.
 - **Computergegner** in allen Karten- und Brettspielen mit Gegnern, oder ihr **gebt das Telefon weiter** und spielt mit anderen Menschen.
 - **Zoomen mit zwei Fingern in jedem Spiel**, dazu Zoom mit einem Finger im Einhand-Modus.
@@ -50,8 +50,8 @@ Karten (11) · Brettspiele (14) · Rätsel (26) · Geschicklichkeitsspiele (3) �
 - **Karten:** Solitär · Buraco (Canasta) · Cacheta (Rommé) · Truco (Bluff) · Spider · Freie Zellen · Pyramide · Sueca (Trumpf) · Bisca (Briscola) · Hearts · Escova (Scopa)
 - **Brettspiele:** Backgammon · Reversi · Dame · Schach · Chinesisches Schach · Koreanisches Schach · Shogi · Go · Gomoku · Vier in einer Reihe · Ludo · Mühle · Mancala · Schiffe versenken
 - **Rätsel:** Sudoku · Mahjong · Kreuzworträtsel · Rohre · Farben verbinden · Punkte · Zauberwürfel · Blockpuzzle · Farbtropfen · Brett-Solitär · Paare finden · Folge den Farben · Nonogramm · Kakuro · Summen-Sudoku · Wortsuche · Anagramme · Wort des Tages · Errate das Wort · Kryptogramm · Labyrinth · Lichter löschen · Kistenschieber · Zahlen vereinen · Tangram · Parkplatz · Farbflaschen
-- **Geschicklichkeitsspiele:** Schlange · Flipper · Wege überqueren
-- **Zeitvertreib:** Tierfreund · Bauernhof · Lebensweg · Reise
+- **Geschicklichkeitsspiele:** Schlange · Flipper · Wege überqueren · Wasserringe
+- **Zeitvertreib:** Tierfreund · Bauernhof · Lebensweg · Reise · Aquarium
 
 Die ersten zehn Spiele im Detail:
 

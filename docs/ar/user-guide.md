@@ -129,7 +129,7 @@
 
 ## كل الألعاب
 
-في التطبيق 57 لعبة، في المجموعات نفسها التي تظهر في الشاشة الرئيسية. كل اسم يفتح صفحة «تعلّم اللعب» الخاصة باللعبة، وهي الصفحة نفسها التي يعرضها التطبيق.
+في التطبيق 61 لعبة، في المجموعات نفسها التي تظهر في الشاشة الرئيسية. كل اسم يفتح صفحة «تعلّم اللعب» الخاصة باللعبة، وهي الصفحة نفسها التي يعرضها التطبيق.
 
 - **ألعاب الورق (11):** [سوليتير](games/solitaire.md) · [بوراكو (كاناستا)](games/buraco.md) · [كاشيتا (رامي)](games/cacheta.md) · [تروكو (خداع)](games/truco.md) · [سوليتير العنكبوت](games/spider.md) · [الخلايا الحرة](games/freecell.md) · [الهرم](games/pyramid.md) · [سويكا (الحكم)](games/sueca.md) · [بيسكا (بريسكولا)](games/bisca.md) · [القلوب](games/hearts.md) · [إسكوفا (سكوبا)](games/escova.md)
 - **ألعاب اللوحة (14):** [طاولة الزهر](games/backgammon.md) · [ريفيرسي](games/reversi.md) · [الداما](games/checkers.md) · [الشطرنج](games/chess.md) · [الشطرنج الصيني](games/xiangqi.md) · [الشطرنج الكوري](games/janggi.md) · [الشوغي](games/shogi.md) · [غو](games/go.md) · [غوموكو](games/gomoku.md) · [أربعة في صف](games/fourinrow.md) · [لودو](games/ludo.md) · [لعبة الطاحونة](games/morris.md) · [المنقلة](games/mancala.md) · [المعركة البحرية](games/battleship.md)

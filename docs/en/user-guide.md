@@ -141,7 +141,7 @@ Designed with older adults in mind:
 
 ## All the games
 
-There are 57 games, in the same groups as on the home screen. Each name opens the game’s Learn to play page, the same page the app shows.
+There are 61 games, in the same groups as on the home screen. Each name opens the game’s Learn to play page, the same page the app shows.
 
 - **Cards (11):** [Solitaire](games/solitaire.md) · [Buraco (canasta)](games/buraco.md) · [Cacheta (rummy)](games/cacheta.md) · [Truco (bluff)](games/truco.md) · [Spider](games/spider.md) · [Free Cells](games/freecell.md) · [Pyramid](games/pyramid.md) · [Sueca (trumps)](games/sueca.md) · [Bisca (briscola)](games/bisca.md) · [Hearts](games/hearts.md) · [Escova (scopa)](games/escova.md)
 - **Board games (14):** [Backgammon](games/backgammon.md) · [Reversi](games/reversi.md) · [Checkers](games/checkers.md) · [Chess](games/chess.md) · [Chinese chess](games/xiangqi.md) · [Korean chess](games/janggi.md) · [Shogi](games/shogi.md) · [Go](games/go.md) · [Gomoku](games/gomoku.md) · [Four in a row](games/fourinrow.md) · [Ludo](games/ludo.md) · [Nine Men’s Morris](games/morris.md) · [Mancala](games/mancala.md) · [Battleship](games/battleship.md)

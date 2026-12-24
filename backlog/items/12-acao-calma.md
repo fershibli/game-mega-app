@@ -1,6 +1,6 @@
 # 12 — Ação calma: jogos novos
 
-Aprovados; o primeiro (Atravessar vias) está em andamento, os outros ainda não começaram. Sempre **calmos**: velocidade baixa no Fácil, pausa automática (`rememberRunning`) e nada de reflexo exigente. Usam `games/arcade/` (`GameTicker`, `Records`, `KeepBest`, `PadButton`) e, depois do item 01, pixel art.
+Aprovados; Atravessar vias (PR #179) e Argolas na água (PR #185) já entraram, os outros ainda não começaram. Sempre **calmos**: velocidade baixa no Fácil, pausa automática (`rememberRunning`) e nada de reflexo exigente. Usam `games/arcade/` (`GameTicker`, `Records`, `KeepBest`, `PadButton`) e, depois do item 01, pixel art.
 
 | Jogo | Notas |
 |---|---|
@@ -14,8 +14,8 @@ Aprovados; o primeiro (Atravessar vias) está em andamento, os outros ainda não
 | Quebra-tijolos | Raquete grande e bola lenta; fases desenhadas |
 | Invasores | Naves que descem devagar; sem morte instantânea (escudos) |
 | Plataforma | Personagem que anda e pula com botões grandes; fases curtas, sem inimigos rápidos e com pontos de retorno frequentes |
-| Atravessar vias | Pedido de quem decide o produto (23/12/2026): "atravessar faixas, atravessar obstáculos... atravessar vias" e "deixar escolher o bichinho". Um bichinho escolhido (pintinho, coelhinho, tartaruga ou ouriço) pula do campo até o jardim, por ruas com carros lentos e rios com troncos; susto tira um coração e volta para a última faixa de grama, nunca para o começo. Em andamento na branch `feat/crossing` |
-| Argolas na água | Pedido de quem decide o produto (23/12/2026): o brinquedo de lembrancinha de festa "de pressão e água para mover argolas", "com toda a física e mecânica de fluidos (não necessariamente todo o cálculo, mas de tal forma que seja convincente, com sprites de bolhas)", pinos em lugares aleatórios e "fundo animado, tipo uns corais e tal, bichinhos bem devagar no fundo". Depois (23/12): "Cada pino poderia ter uma base diferente para indicar quantos pontos ele dá". Em andamento na branch `clean-authorship/project-thread-j3v2el` |
+| Atravessar vias | Pedido de quem decide o produto (23/12/2026): "atravessar faixas, atravessar obstáculos... atravessar vias" e "deixar escolher o bichinho". Um bichinho escolhido (pintinho, coelhinho, tartaruga ou ouriço) pula do campo até o jardim, por ruas com carros lentos e rios com troncos; susto tira um coração e volta para a última faixa de grama, nunca para o começo. **Feito** (PR #179) |
+| Argolas na água | Pedido de quem decide o produto (23/12/2026): o brinquedo de lembrancinha de festa "de pressão e água para mover argolas", "com toda a física e mecânica de fluidos (não necessariamente todo o cálculo, mas de tal forma que seja convincente, com sprites de bolhas)", pinos em lugares aleatórios e "fundo animado, tipo uns corais e tal, bichinhos bem devagar no fundo". Depois (23/12): "Cada pino poderia ter uma base diferente para indicar quantos pontos ele dá" e modos de física pelo giro do celular (total, parcial, limitada, nenhuma). **Feito** (PR #185): placas de 1, 2 e 3 pontos, quatro modos de giro, "Sem giro" como primeira opção |
 | ~~Pinball~~ | Feito no PR #64; a evolução visual está no item 04 |
 
 ## Plataformas (Plataforma da tabela)

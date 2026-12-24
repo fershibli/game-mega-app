@@ -125,7 +125,7 @@ Mit Blick auf ältere Menschen gestaltet:
 
 ## Alle Spiele
 
-Es gibt 57 Spiele, in denselben Gruppen wie auf dem Startbildschirm. Jeder Name öffnet die Seite „So wird gespielt“ des Spiels, dieselbe, die auch die App zeigt.
+Es gibt 61 Spiele, in denselben Gruppen wie auf dem Startbildschirm. Jeder Name öffnet die Seite „So wird gespielt“ des Spiels, dieselbe, die auch die App zeigt.
 
 - **Karten (11):** [Solitär](games/solitaire.md) · [Buraco (Canasta)](games/buraco.md) · [Cacheta (Rommé)](games/cacheta.md) · [Truco (Bluff)](games/truco.md) · [Spider](games/spider.md) · [Freie Zellen](games/freecell.md) · [Pyramide](games/pyramid.md) · [Sueca (Trumpf)](games/sueca.md) · [Bisca (Briscola)](games/bisca.md) · [Hearts](games/hearts.md) · [Escova (Scopa)](games/escova.md)
 - **Brettspiele (14):** [Backgammon](games/backgammon.md) · [Reversi](games/reversi.md) · [Dame](games/checkers.md) · [Schach](games/chess.md) · [Chinesisches Schach](games/xiangqi.md) · [Koreanisches Schach](games/janggi.md) · [Shogi](games/shogi.md) · [Go](games/go.md) · [Gomoku](games/gomoku.md) · [Vier in einer Reihe](games/fourinrow.md) · [Ludo](games/ludo.md) · [Mühle](games/morris.md) · [Mancala](games/mancala.md) · [Schiffe versenken](games/battleship.md)

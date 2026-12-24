@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**57 jogos clássicos num app Android pequeno e privado — pensado para pessoas idosas.**
+**61 jogos clássicos num app Android pequeno e privado — pensado para pessoas idosas.**
 
-Cartas (11) · Tabuleiro (14) · Quebra-cabeças (26) · Jogos de destreza (3) · Passatempos (4)
+Cartas (11) · Tabuleiro (14) · Quebra-cabeças (27) · Jogos de destreza (4) · Passatempos (5)
 
 🌐 [English](README.md) · **Português** · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -37,7 +37,7 @@ Cartas (11) · Tabuleiro (14) · Quebra-cabeças (26) · Jogos de destreza (3) �
 
 ## Destaques
 
-- **57 jogos** em cinco categorias, a maioria com **Fácil / Médio / Difícil**.
+- **61 jogos** em cinco categorias, a maioria com **Fácil / Médio / Difícil**.
 - **Os desafios são gerados na hora** (Sudoku, Mahjong, Encanamento, Ligue as cores, Palavras cruzadas…), então nunca se repetem — e todo desafio gerado **tem solução garantida**.
 - **Adversários no computador** em todos os jogos de cartas e de tabuleiro com adversário, ou **passe o celular** para jogar com outras pessoas.
 - **Zoom com pinça em todos os jogos**, e zoom com um dedo no modo uma mão.
@@ -50,8 +50,8 @@ Cartas (11) · Tabuleiro (14) · Quebra-cabeças (26) · Jogos de destreza (3) �
 - **Cartas:** Paciência · Buraco · Cacheta · Truco · Paciência Spider · Células livres · Pirâmide · Sueca · Bisca · Copas · Escova
 - **Tabuleiro:** Gamão · Reversi · Damas · Xadrez · Xadrez chinês · Xadrez coreano · Shogi · Go · Cinco em linha · Quatro em linha · Ludo · Trilha · Mancala · Batalha naval
 - **Quebra-cabeças:** Sudoku · Mahjong · Palavras cruzadas · Encanamento · Ligue as cores · Pontinhos · Cubo mágico · Quebra-cabeça de blocos · Gotas de cor · Resta um · Jogo da memória · Siga as cores · Nonograma · Kakuro · Sudoku de somas · Caça-palavras · Anagramas · Palavra do dia · Adivinhe a palavra · Criptograma · Labirinto · Apague as luzes · Empurra-caixas · Junta números · Tangram · Estacionamento · Garrafas coloridas
-- **Jogos de destreza:** Cobrinha · Pinball · Atravessar vias
-- **Passatempos:** Bichinho · Fazenda · Trilha da vida · Jornada
+- **Jogos de destreza:** Cobrinha · Pinball · Atravessar vias · Argolas na água
+- **Passatempos:** Bichinho · Fazenda · Trilha da vida · Jornada · Aquário
 
 Os dez primeiros jogos, em mais detalhes:
 
