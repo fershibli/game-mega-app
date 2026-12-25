@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**昔ながらのゲーム61種類を、小さくて安心なAndroidアプリ1つに。ご年配の方のために作りました。**
+**昔ながらのゲーム64種類を、小さくて安心なAndroidアプリ1つに。ご年配の方のために作りました。**
 
-トランプ（11） · ボードゲーム（14） · パズル（27） · 腕だめしゲーム（4） · おたのしみ（5）
+トランプ（13） · ボードゲーム（14） · パズル（27） · 腕だめしゲーム（5） · おたのしみ（5）
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · **日本語** · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -15,7 +15,7 @@
 ![APK 約4.5 MB](https://img.shields.io/badge/APK-~4.5%20MB-blue)
 ![権限なし](https://img.shields.io/badge/permissions-none-brightgreen)
 
-<img src="docs/screenshots/home.png" width="220" alt="ゲームの絵がならぶホーム画面"> <img src="docs/screenshots/game_mahjong_easy.png" width="220" alt="麻雀ソリティア"> <img src="docs/screenshots/game_backgammon.png" width="220" alt="バックギャモン">
+<img src="docs/screenshots/readme/banner.png" alt="ホーム画面、カテゴリーごとに 1 枚">
 
 </div>
 
@@ -29,15 +29,19 @@
 3. [ご年配の方のための工夫](#ご年配の方のための工夫)
 4. [インストール](#インストール)
 5. [安心して使える理由](#安心して使える理由)
-6. [画面の例](#画面の例)
-7. [説明書](#説明書)
-8. [ソースコードからの組み立て](#ソースコードからの組み立て)
-9. [AIの助けを借りて作りました](#aiの助けを借りて作りました)
-10. [ライセンス](#ライセンス)
+6. [説明書](#説明書)
+7. [ソースコードからの組み立て](#ソースコードからの組み立て)
+8. [AIの助けを借りて作りました](#aiの助けを借りて作りました)
+9. [ライセンス](#ライセンス)
 
 ## 主な特長
 
-- **61種類のゲーム**を5つのジャンルに分けています。ほとんどのゲームは **かんたん／ふつう／むずかしい** から選べます。
+<table>
+<tr>
+<td width="300" valign="top"><img src="docs/screenshots/readme/tour.webp" width="280" alt="カテゴリーを順に見て「ペットのおともだち」を開く短いツアー"></td>
+<td valign="top">
+
+- **64種類のゲーム**を5つのジャンルに分けています。ほとんどのゲームは **かんたん／ふつう／むずかしい** から選べます。
 - **問題はその場で新しく作られます**（ナンプレ、麻雀ソリティア、パイプつなぎ、色つなぎ、クロスワードなど）。同じ問題がくり返されることはなく、作られた問題は**必ず解ける**ようになっています。
 - 対戦するトランプやボードゲームは、**コンピューターと対戦**することも、**スマホを回して**ほかの人と遊ぶこともできます。
 - **すべてのゲームで2本指の拡大**ができます。片手モードでは1本指でも拡大できます。
@@ -45,28 +49,134 @@
 - **10の言語**：英語、ポルトガル語（ブラジル）、スペイン語、フランス語、イタリア語、ドイツ語、ロシア語、日本語、中国語（簡体字）、アラビア語。画面の表示だけでなく、クロスワードの辞書もそれぞれの言語で用意しています。
 - **小さくて軽い**：約 **4.5 MB**。Kotlin と Jetpack Compose で作ったネイティブアプリで、ゲームエンジンも画像ファイルも使っていません。絵はすべてプログラムでえがいています。
 
+</td>
+</tr>
+</table>
+
 ## ゲームの紹介
 
-- **トランプ：** ソリティア、ブラコ（カナスタ）、カシェタ（ラミー）、トルーコ（ブラフ）、スパイダー、フリーセル、ピラミッド、スエカ（切り札）、ビスカ（ブリスコラ）、ハーツ、エスコバ（スコパ）
-- **ボードゲーム：** バックギャモン、リバーシ、チェッカー、チェス、シャンチー（中国象棋）、チャンギ（朝鮮将棋）、将棋、囲碁、五目並べ、四目並べ、ルドー、ナイン・メンズ・モリス、マンカラ、海戦ゲーム
-- **パズル：** ナンプレ、麻雀ソリティア、クロスワード、パイプつなぎ、色つなぎ、ドットつなぎ、キューブパズル、ブロックパズル、カラードロップ、ペグ・ソリテール、神経衰弱、色をまねして、ノノグラム、たし算クロス、キラーナンプレ、ワードサーチ、アナグラム、今日のことば、言葉あて、暗号パズル、迷路、ライトを消そう、箱押し、数字あわせ、タングラム、駐車場、色のびん
-- **腕だめしゲーム：** ヘビ、ピンボール、道わたり、水中わなげ
-- **おたのしみ：** ペットのおともだち、農場、人生の道、たびの物語、水そう
+### 🃏 トランプ · 13
 
-最初の10種類のくわしい紹介：
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/solitaire.png" width="140" alt="ソリティア"><br><sub><b>ソリティア</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/buraco.png" width="140" alt="ブラコ（カナスタ）"><br><sub><b>ブラコ（カナスタ）</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/cacheta.png" width="140" alt="カシェタ（ラミー）"><br><sub><b>カシェタ（ラミー）</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/truco.png" width="140" alt="トルーコ（ブラフ）"><br><sub><b>トルーコ（ブラフ）</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/spider.png" width="140" alt="スパイダー"><br><sub><b>スパイダー</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/freecell.png" width="140" alt="フリーセル"><br><sub><b>フリーセル</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pyramid.png" width="140" alt="ピラミッド"><br><sub><b>ピラミッド</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/sueca.png" width="140" alt="スエカ（切り札）"><br><sub><b>スエカ（切り札）</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/bisca.png" width="140" alt="ビスカ（ブリスコラ）"><br><sub><b>ビスカ（ブリスコラ）</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/hearts.png" width="140" alt="ハーツ"><br><sub><b>ハーツ</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="エスコバ（スコパ）"><br><sub><b>エスコバ（スコパ）</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="ドミノ"><br><sub><b>ドミノ</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="トランカ（カナスタ）"><br><sub><b>トランカ（カナスタ）</b></sub></td>
+<td width="20%"></td>
+<td width="20%"></td>
+</tr>
+</table>
 
-| | ゲーム | どんなゲーム？ | むずかしさによるちがい |
-|---|---|---|---|
-| <img src="docs/screenshots/game_sudoku.png" width="70"> | **ナンプレ** | おなじみの9×9の数字パズル。メモ、ヒント、一手戻すが使えます | 最初の数字が 40 → 32 → 26 個。かんたん・ふつうではまちがいが赤で表示されます |
-| <img src="docs/screenshots/game_solitaire.png" width="70"> | **ソリティア** | クロンダイク。カードをタップすると、いちばんよい場所に動きます | 1枚めくり → 3枚めくり → 3枚めくりで山札は3回まで |
-| <img src="docs/screenshots/game_buraco.png" width="70"> | **ブラコ** | コンピューターと対戦するブラジルのラミー（トランプ2組、2はジョーカー、予備の手札、カナスタ） | コンピューターがかしこくなります：捨て札を上手に取り、ジョーカーを大切にし、あなたに役立つカードを捨てません |
-| <img src="docs/screenshots/game_backgammon.png" width="70"> | **バックギャモン** | 正式なルール（バー、ヒット、上がり、ギャモン） | コンピューターが「気軽」から、次のサイコロまで読む強さ（エクスペクティマックス）まで |
-| <img src="docs/screenshots/game_mahjong_easy.png" width="70"> | **麻雀ソリティア** | 立体的な牌を使う一人遊び。取れない牌はうす暗く表示されます | 牌の数 48 → 96 → 144（定番の「亀」の形） |
-| <img src="docs/screenshots/game_reversi.png" width="70"> | **リバーシ** | コンピューターと対戦するオセロ。置ける場所が表示されます | アルファベータ探索の深さ 1 → 3 → 6（終盤は完ぺき） |
-| <img src="docs/screenshots/game_crossword_easy.png" width="70"> | **クロスワード** | 毎回新しいクロスワードを、お使いの言語で | 文字ボタン → キーボード全体。むずかしいではまちがいの表示なし |
-| <img src="docs/screenshots/game_pipes.png" width="70"> | **パイプつなぎ** | パイプの部品を回して、すべてに水を通します | 5×5 → 7×7 → 9×9 |
-| <img src="docs/screenshots/game_connect.png" width="70"> | **色つなぎ** | 同じ色の点どうしを、線を交差させずにつなぎます | 5×5・4色 → 7×7・6色 → 9×9・8色。ふつうとむずかしいでは盤面をすべてうめます |
-| <img src="docs/screenshots/game_dots.png" width="70"> | **ドットつなぎ** | 同じ色の点をつなぎます。四角を作るとその色が全部消えます | 盤面が広く、色が多く、手数が少なくなります |
+### ♟️ ボードゲーム · 14
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/backgammon.png" width="140" alt="バックギャモン"><br><sub><b>バックギャモン</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/reversi.png" width="140" alt="リバーシ"><br><sub><b>リバーシ</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/checkers.png" width="140" alt="チェッカー"><br><sub><b>チェッカー</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/chess.png" width="140" alt="チェス"><br><sub><b>チェス</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/xiangqi.png" width="140" alt="シャンチー（中国象棋）"><br><sub><b>シャンチー（中国象棋）</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/janggi.png" width="140" alt="チャンギ（朝鮮将棋）"><br><sub><b>チャンギ（朝鮮将棋）</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/shogi.png" width="140" alt="将棋"><br><sub><b>将棋</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/go.png" width="140" alt="囲碁"><br><sub><b>囲碁</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/gomoku.png" width="140" alt="五目並べ"><br><sub><b>五目並べ</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/fourinrow.png" width="140" alt="四目並べ"><br><sub><b>四目並べ</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/ludo.png" width="140" alt="ルドー"><br><sub><b>ルドー</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/morris.png" width="140" alt="ナイン・メンズ・モリス"><br><sub><b>ナイン・メンズ・モリス</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/mancala.png" width="140" alt="マンカラ"><br><sub><b>マンカラ</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/battleship.png" width="140" alt="海戦ゲーム"><br><sub><b>海戦ゲーム</b></sub></td>
+<td width="20%"></td>
+</tr>
+</table>
+
+### 🧩 パズル · 27
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/sudoku.png" width="140" alt="ナンプレ"><br><sub><b>ナンプレ</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/mahjong.png" width="140" alt="麻雀ソリティア"><br><sub><b>麻雀ソリティア</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/crossword.png" width="140" alt="クロスワード"><br><sub><b>クロスワード</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pipes.png" width="140" alt="パイプつなぎ"><br><sub><b>パイプつなぎ</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/connect.png" width="140" alt="色つなぎ"><br><sub><b>色つなぎ</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/dots.png" width="140" alt="ドットつなぎ"><br><sub><b>ドットつなぎ</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/cube.png" width="140" alt="キューブパズル"><br><sub><b>キューブパズル</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/blocks.png" width="140" alt="ブロックパズル"><br><sub><b>ブロックパズル</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pairs.png" width="140" alt="カラードロップ"><br><sub><b>カラードロップ</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pegs.png" width="140" alt="ペグ・ソリテール"><br><sub><b>ペグ・ソリテール</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/memory.png" width="140" alt="神経衰弱"><br><sub><b>神経衰弱</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/sequence.png" width="140" alt="色をまねして"><br><sub><b>色をまねして</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/nonogram.png" width="140" alt="ノノグラム"><br><sub><b>ノノグラム</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/kakuro.png" width="140" alt="たし算クロス"><br><sub><b>たし算クロス</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/killer.png" width="140" alt="キラーナンプレ"><br><sub><b>キラーナンプレ</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/wordsearch.png" width="140" alt="ワードサーチ"><br><sub><b>ワードサーチ</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/anagram.png" width="140" alt="アナグラム"><br><sub><b>アナグラム</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/dayword.png" width="140" alt="今日のことば"><br><sub><b>今日のことば</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/guessword.png" width="140" alt="言葉あて"><br><sub><b>言葉あて</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/cryptogram.png" width="140" alt="暗号パズル"><br><sub><b>暗号パズル</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/maze.png" width="140" alt="迷路"><br><sub><b>迷路</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/lights.png" width="140" alt="ライトを消そう"><br><sub><b>ライトを消そう</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/boxes.png" width="140" alt="箱押し"><br><sub><b>箱押し</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/merge.png" width="140" alt="数字あわせ"><br><sub><b>数字あわせ</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/tangram.png" width="140" alt="タングラム"><br><sub><b>タングラム</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/parking.png" width="140" alt="駐車場"><br><sub><b>駐車場</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/bottles.png" width="140" alt="色のびん"><br><sub><b>色のびん</b></sub></td>
+<td width="20%"></td>
+<td width="20%"></td>
+<td width="20%"></td>
+</tr>
+</table>
+
+### 🎯 腕だめしゲーム · 5
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/snake.png" width="140" alt="ヘビ"><br><sub><b>ヘビ</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pinball.png" width="140" alt="ピンボール"><br><sub><b>ピンボール</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/crossing.png" width="140" alt="道わたり"><br><sub><b>道わたり</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/waterrings.png" width="140" alt="水中わなげ"><br><sub><b>水中わなげ</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/platforms.png" width="140" alt="ぴょんぴょん子ねこ"><br><sub><b>ぴょんぴょん子ねこ</b></sub></td>
+</tr>
+</table>
+
+### 🌻 おたのしみ · 5
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pet.png" width="140" alt="ペットのおともだち"><br><sub><b>ペットのおともだち</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/farm.png" width="140" alt="農場"><br><sub><b>農場</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/trail.png" width="140" alt="人生の道"><br><sub><b>人生の道</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/journey.png" width="140" alt="たびの物語"><br><sub><b>たびの物語</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/aquarium.png" width="140" alt="水そう"><br><sub><b>水そう</b></sub></td>
+</tr>
+</table>
 
 くわしいルールとコツ：**[使い方ガイド](docs/ja/user-guide.md)**
 
@@ -80,6 +190,16 @@
 - 大きなタッチ範囲（56 dp）、大きな文字、ヒント、何度でも使える「一手戻す」。時間制限はどこにもありません。
 
 くわしくは：**[使い方ガイドの「アクセシビリティ」](docs/ja/user-guide.md#アクセシビリティ)**
+
+| ホーム（ダーク） | ハイコントラスト | 色覚サポート＋ダーク | 片手モード |
+|---|---|---|---|
+| <img src="docs/screenshots/home_dark.png" width="180"> | <img src="docs/screenshots/home_high_contrast.png" width="180"> | <img src="docs/screenshots/home_colorblind_dark.png" width="180"> | <img src="docs/screenshots/home_one_hand.png" width="180"> |
+
+| むずかしさ | 設定 | 続きから遊ぶ？ | ブラコ（ポルトガル語） |
+|---|---|---|---|
+| <img src="docs/screenshots/start_mahjong.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_buraco_pt.png" width="180"> |
+
+画面の例はすべて、実際のプログラムから自動で作られています（[Building（英語）](docs/en/building.md#screenshots)をご覧ください）。
 
 ## インストール
 
@@ -96,22 +216,10 @@ Android 7.0 以降が必要です。絵つきの手順はこちら：[使い方�
 | インターネットを使わず、追跡もしない | マニフェストで**権限を1つも宣言していません**（[AndroidManifest.xml](app/src/main/AndroidManifest.xml)）。`INTERNET` の権限がないと、Android はすべての通信をさえぎります。 |
 | かくれたプログラムはない | 100 % オープンソースです。使っているのは AndroidX と Kotlin の公式ライブラリだけです（[libs.versions.toml](gradle/libs.versions.toml)）。広告や分析のための部品は入っていません。 |
 | CI が作ったものが、そのまま届く | 変更のたびに GitHub Actions で組み立て、テスト、チェックを行い、APK は SHA-256 のチェックサムといっしょに公開されます。Google の「依存関係情報」のデータは入れていないので、APK の中身はすべて確かめられます。 |
-| きちんと動く | 組み立てのたびに 1,100 以上の自動テストを行います：ルール、問題作り（どの問題も解けること）、コンピューターの相手、翻訳、自動保存、画面の操作（2本指の拡大、片手での拡大、画面の移動）。Lint の警告もエラーとしてあつかいます。 |
+| きちんと動く | 組み立てのたびに 1,600 以上の自動テストを行います：ルール、問題作り（どの問題も解けること）、コンピューターの相手、翻訳、自動保存、画面の操作（2本指の拡大、片手での拡大、画面の移動）。Lint の警告もエラーとしてあつかいます。 |
 | 組み立ての道具も安全 | Gradle wrapper のチェックサムを固定し、CI で確かめています。Dependabot が依存ライブラリを最新に保ちます。 |
 
 くわしくは：**[信頼・プライバシー・セキュリティ](docs/ja/trust.md)** · [SECURITY.md](SECURITY.md)
-
-## 画面の例
-
-| ホーム（ダーク） | ハイコントラスト | 色覚サポート＋ダーク | 片手モード |
-|---|---|---|---|
-| <img src="docs/screenshots/home_dark.png" width="180"> | <img src="docs/screenshots/home_high_contrast.png" width="180"> | <img src="docs/screenshots/home_colorblind_dark.png" width="180"> | <img src="docs/screenshots/home_one_hand.png" width="180"> |
-
-| むずかしさ | 設定 | 続きから遊ぶ？ | ブラコ（ポルトガル語） |
-|---|---|---|---|
-| <img src="docs/screenshots/start_mahjong.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_buraco_pt.png" width="180"> |
-
-画面の例はすべて、実際のプログラムから自動で作られています（[Building（英語）](docs/en/building.md#screenshots)をご覧ください）。
 
 ## 説明書
 
