@@ -170,7 +170,7 @@ enum class GameId(
     CROSSING("crossing", R.string.game_crossing, R.string.howto_crossing, GameCategory.CALM_ACTION, io.github.fershibli.megagames.games.crossing.Crossing.VARIANTS),
     WATER_RINGS("waterrings", R.string.game_waterrings, R.string.howto_waterrings, GameCategory.CALM_ACTION, io.github.fershibli.megagames.games.waterrings.TiltMode.VARIANTS),
     PLATFORMS("platforms", R.string.game_platforms, R.string.howto_platforms, GameCategory.CALM_ACTION),
-    DOMINO("domino", R.string.game_domino, R.string.howto_domino, GameCategory.CARDS, takeTurns = true, tables = listOf(TableSize(2), TableSize(4, R.string.domino_table_pairs))),
+    DOMINO("domino", R.string.game_domino, R.string.howto_domino, GameCategory.BOARD, takeTurns = true, tables = listOf(TableSize(2), TableSize(4, R.string.domino_table_pairs))),
     TRANCA("tranca", R.string.game_tranca, R.string.howto_tranca, GameCategory.CARDS, takeTurns = true, tables = listOf(TableSize(2), TableSize(4, R.string.buraco_table_pairs, 2))),
     ;
 
