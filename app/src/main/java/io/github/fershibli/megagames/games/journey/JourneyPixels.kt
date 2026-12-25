@@ -886,7 +886,7 @@ object JourneySprites {
         "...oooooooo...",
     )
     private const val CHARM_INK = "c=8D6E63 m=C9A227 n=1A237E s=E0E0E0 y=FFD54F"
-    val moonCharm = pixelArt(
+    private val moonCharm = pixelArt(
         CHARM_INK,
         "...c......c...",
         "....c....c....",
@@ -901,7 +901,7 @@ object JourneySprites {
         "....mnsssm....",
         ".....mmmm.....",
     )
-    val starCharm = pixelArt(
+    private val starCharm = pixelArt(
         CHARM_INK,
         "...c......c...",
         "....c....c....",

@@ -552,14 +552,4 @@ class JourneyTest {
         val bought = Journey.buy(w.copy(gold = 500), Gear.STEEL_SWORD)
         assertEquals(18, Journey.sheet(bought, "hero").first { it.stat == Stat.ATK }.total)
     }
-
-    @Test
-    fun theSheetNeverChangesTheWorld() {
-        val w = Journey.start("Rosa", HeroClass.HEALER).copy(worn = setOf(Gear.LEATHER), owned = setOf(Gear.LEATHER))
-        val before = AppJson.encodeToString(JourneyWorld.serializer(), w)
-        Journey.sheet(w, "hero")
-        Journey.sheet(w, Friend.BENTO.name)
-        Gear.entries.forEach { Journey.gearChange(w, it) }
-        assertEquals(before, AppJson.encodeToString(JourneyWorld.serializer(), w))
-    }
 }

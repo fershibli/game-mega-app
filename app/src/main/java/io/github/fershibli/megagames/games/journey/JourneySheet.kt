@@ -4,28 +4,22 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -34,9 +28,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogProperties
 import io.github.fershibli.megagames.R
-import io.github.fershibli.megagames.ui.components.AppDialog
+import io.github.fershibli.megagames.ui.components.CenteredCard
+import io.github.fershibli.megagames.ui.components.MoreBelow
 import io.github.fershibli.megagames.ui.components.BigButton
 import io.github.fershibli.megagames.ui.components.ButtonStyle
 import io.github.fershibli.megagames.ui.components.DialogTitle
@@ -47,9 +41,6 @@ import io.github.fershibli.megagames.ui.theme.LocalPalette
  * the big picture, the story, the gear, the five numbers with what each does, and the spells.
  * It only reads the world; nothing is saved.
  */
-
-/** The light tile behind a school's picture, in every colour mode (it carries no meaning, the picture does). */
-private val SCHOOL_TILE = Color(0xFFF3EEE4)
 
 /** The name of a number, as the sheet and the shop write it. */
 @Composable
@@ -115,22 +106,16 @@ internal fun CharacterSheet(w: JourneyWorld, id: String, onClose: () -> Unit) {
     val hero = id == "hero"
     val friend = if (hero) null else Friend.valueOf(id)
     val art = if (hero) JourneySprites.hero(h.heroClass) else JourneySprites.friend(friend!!)
-    AppDialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Box(
-            // Plain tap detection (not clickable), so the card's own buttons keep their meaning for screen readers.
-            Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { onClose() } },
-            contentAlignment = Alignment.Center,
-        ) {
-            Surface(
-                Modifier.padding(16.dp).widthIn(max = 480.dp).fillMaxWidth()
-                    // Taps on the card itself do not close it.
-                    .pointerInput(Unit) { detectTapGestures { } }
-                    .testTag("journey-sheet"),
-                shape = RoundedCornerShape(24.dp), color = p.surface, shadowElevation = 8.dp,
-                border = BorderStroke(if (p.strongOutlines) 3.dp else 2.dp, if (p.strongOutlines) p.outline else p.highlight),
-            ) {
-                // The margin outside the scroll keeps the text inside the border when it scrolls.
-                Column(Modifier.padding(8.dp).verticalScroll(rememberScrollState()).padding(10.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    val scroll = rememberScrollState()
+    CenteredCard(
+        onClose, Modifier.testTag("journey-sheet"), margin = 16.dp, maxWidth = 480.dp, corner = 24.dp,
+        border = BorderStroke(if (p.strongOutlines) 3.dp else 2.dp, if (p.strongOutlines) p.outline else p.highlight),
+    ) {
+        Column {
+            // The sheet scrolls; Close stays below it, always in sight. The margin outside the
+            // scroll keeps the text inside the border, and a soft fade shows there is more below.
+            Box(Modifier.weight(1f, fill = false)) {
+                Column(Modifier.padding(start = 8.dp, top = 8.dp, end = 8.dp).testTag("journey-sheet-scroll").verticalScroll(scroll).padding(10.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     // The picture, the name, the class (or the part in the group) and the level.
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                         Canvas(Modifier.size(112.dp).clip(RoundedCornerShape(16.dp)).background(p.surfaceAlt).padding(8.dp)) {
@@ -171,18 +156,21 @@ internal fun CharacterSheet(w: JourneyWorld, id: String, onClose: () -> Unit) {
                             Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.testTag("journey-sheet-spell-${s.name.lowercase()}"),
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            // The school's picture on a light tile, so the dark ones (the grey blow) read in dark mode too.
-                            Canvas(Modifier.size(40.dp).clip(RoundedCornerShape(10.dp)).background(SCHOOL_TILE).padding(5.dp)) {
+                            // The school's picture on a light tile (the card face colour, light in every mode), so the dark ones (the grey blow) read in dark mode too.
+                            Canvas(
+                                Modifier.size(40.dp).clip(RoundedCornerShape(10.dp)).background(p.cardFace)
+                                    .then(if (p.strongOutlines) Modifier.border(2.dp, p.outline, RoundedCornerShape(10.dp)) else Modifier).padding(5.dp),
+                            ) {
                                 drawSprite(JourneySprites.school(s.school), 0f, 0f, size.width, size.height, p)
                             }
                             val school = if (s.school != School.PHYSICAL) " · " + stringResource(s.school.label) else ""
                             Text(stringResource(R.string.journey_spell_line, stringResource(s.label), s.cost) + school, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = p.text)
                         }
                     }
-
-                    BigButton(stringResource(R.string.close), onClose, Modifier.fillMaxWidth().testTag("journey-sheet-close"), style = ButtonStyle.SECONDARY)
                 }
+                MoreBelow(scroll.canScrollForward, Modifier.align(Alignment.BottomCenter), color = p.surface, tag = "journey-sheet-more")
             }
+            BigButton(stringResource(R.string.close), onClose, Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 4.dp, bottom = 18.dp).testTag("journey-sheet-close"), style = ButtonStyle.SECONDARY)
         }
     }
 }

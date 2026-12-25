@@ -252,7 +252,7 @@
     <string name="journey_sheet_level">等级 %1$d</string>
     <string name="journey_sheet_gear">装备</string>
     <string name="journey_sheet_numbers">数值</string>
-    <string name="journey_sheet_spells">法术和招式</string>
+    <string name="journey_sheet_spells">魔法和招式</string>
     <string name="journey_sheet_stat">%1$s：%2$d</string>
     <string name="journey_sheet_stat_gear">%1$s：%2$d（装备：+%3$d）</string>
     <string name="journey_slot_weapon">武器</string>
@@ -262,11 +262,11 @@
     <string name="journey_stat_hp">生命</string>
     <string name="journey_stat_hp_desc">用完时，角色会晕倒。</string>
     <string name="journey_stat_mp">法力</string>
-    <string name="journey_stat_mp_desc">每个法术都要花一点法力。</string>
+    <string name="journey_stat_mp_desc">每个魔法都要花一点法力。</string>
     <string name="journey_stat_atk">攻击</string>
-    <string name="journey_stat_atk_desc">越高，招式和法术越强。</string>
+    <string name="journey_stat_atk_desc">越高，招式和魔法越强。</string>
     <string name="journey_stat_def">防御</string>
-    <string name="journey_stat_def_desc">越高，敌人的攻击越不疼。</string>
+    <string name="journey_stat_def_desc">越高，敌人的攻击伤害越小。</string>
     <string name="journey_stat_spd">速度</string>
     <string name="journey_stat_spd_desc">谁更快，谁先行动。</string>
     <string name="journey_change_up">%1$s：%2$d → %3$d ▲</string>
@@ -281,7 +281,7 @@
     <string name="journey_bio_lia">法师学徒，到森林里研究火焰，却在狼群中迷了路。她说话很快，容易兴奋，可就算下雨也能生起篝火。她的火焰能一次烧到所有敌人。</string>
     <string name="journey_bio_iara">河中歌者。渔夫们说，她的歌声能让水流平静。队伍从食人鱼那里救了她，她便报答大家：唱歌治疗，保护朋友，还把敌人淋湿。</string>
     <string name="journey_bio_zeca">丘陵上身手敏捷的盗贼，发誓只拿本来就丢了的东西。他想拿回一锅油，结果被困在地精那里。他总是第一个行动，每场战斗回来口袋里都会多点东西。</string>
-    <string name="journey_bio_tito">猫头鹰巫师，也是遗迹里那只智慧猫头鹰的侄子。他太用功了，学会了催眠法术，可上课时还是会打瞌睡。他曾被蜘蛛抓住，现在让敌人睡着来帮助队伍。</string>
+    <string name="journey_bio_tito">猫头鹰巫师，也是遗迹里那只智慧猫头鹰的侄子。他太用功了，学会了催眠魔法，可上课时还是会打瞌睡。他曾被蜘蛛抓住，现在让敌人睡着来帮助队伍。</string>
     <string name="journey_bio_dora">吟游诗人，曾从一座城堡走到另一座城堡，讲述王国的故事。影子国王把她关在庭院里，好让再也没有人唱歌。她的勇气之歌让大家的攻击都更强。</string>
     <string name="journey_bento_title">铁匠</string>
     <string name="journey_lia_title">火焰法师</string>

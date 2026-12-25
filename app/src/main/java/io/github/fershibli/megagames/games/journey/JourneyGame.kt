@@ -339,7 +339,7 @@ private fun ShopScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld)
                     Text(stringResource(g.label), style = MaterialTheme.typography.titleMedium, color = p.text)
                     Text(gearLine(g), style = MaterialTheme.typography.bodyMedium, color = p.textMuted)
                     // Against what the hero wears now: "Attack: 12 → 15 ▲".
-                    if (!worn) for (c in Journey.gearChange(w, g)) GearChangeLine(c, Modifier.testTag("journey-change-${g.name.lowercase()}"))
+                    if (!worn) for (c in Journey.gearChange(w, g)) GearChangeLine(c, Modifier.testTag("journey-change-${g.name.lowercase()}-${c.stat.name.lowercase()}"))
                 }
                 when {
                     worn -> Text(stringResource(R.string.journey_worn), style = MaterialTheme.typography.titleSmall, color = p.success)

@@ -8,7 +8,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertTextEquals
 import io.github.fershibli.megagames.core.Difficulty
 import io.github.fershibli.megagames.core.GameHost
@@ -210,13 +209,13 @@ class JourneyUiTest {
         rule.waitForIdle()
         assertTrue(sheetShown())
         rule.onNodeWithTag("journey-sheet-level", useUnmergedTree = true).assertTextEquals("Level 1")
-        rule.onNodeWithText("Trained at the castle", substring = true).assertExists()
+        rule.onNodeWithText("trained at the castle", substring = true).assertExists()
         rule.onNodeWithText("Iron sword").assertExists()
         rule.onNodeWithText("Attack: 15 (gear: +3)").assertExists()
         rule.onNodeWithText("Defense: 11 (gear: +2)").assertExists()
         rule.onNodeWithText("Whoever is faster plays first.").assertExists()
         rule.onNodeWithTag("journey-sheet-spell-power_strike").assertExists()
-        rule.onNodeWithTag("journey-sheet-close").performScrollTo().performClick()
+        rule.onNodeWithTag("journey-sheet-close").performClick()
         rule.waitForIdle()
         assertFalse(sheetShown())
         // A friend: the short title and Isabel's story, and no gear.
@@ -225,7 +224,7 @@ class JourneyUiTest {
         rule.onNodeWithText("Blacksmith").assertExists()
         rule.onNodeWithText("The village blacksmith", substring = true).assertExists()
         rule.onNodeWithTag("journey-sheet-slot-weapon").assertDoesNotExist()
-        rule.onNodeWithTag("journey-sheet-close").performScrollTo().performClick()
+        rule.onNodeWithTag("journey-sheet-close").performClick()
         rule.waitForIdle()
         assertFalse(sheetShown())
         // At the tavern, a friend who waits there has a sheet too.
@@ -234,11 +233,16 @@ class JourneyUiTest {
         rule.onNodeWithTag("journey-friend-tito").performClick()
         rule.waitForIdle()
         rule.onNodeWithText("An owl wizard", substring = true).assertExists()
-        rule.onNodeWithTag("journey-sheet-close").performScrollTo().performClick()
+        rule.onNodeWithTag("journey-sheet-close").performClick()
         rule.waitForIdle()
         assertFalse(sheetShown())
-        // The tavern buttons still work as before, and the sheet changed nothing in the save.
+        // Looking at the sheets changed nothing in the save.
         assertEquals(w, saved())
+        // The button beside the friend still takes or leaves: Lia stays at the tavern.
+        rule.onNodeWithTag("journey-leave-lia").performClick()
+        rule.waitForIdle()
+        assertFalse(sheetShown())
+        assertEquals(listOf(Friend.BENTO), saved().party)
     }
 
     @Test
@@ -253,8 +257,8 @@ class JourneyUiTest {
         rule.onNodeWithTag("journey-fighter-hero").performClick()
         rule.waitForIdle()
         assertTrue(sheetShown())
-        rule.onNodeWithText("Trained at the castle", substring = true).assertExists()
-        rule.onNodeWithTag("journey-sheet-close").performScrollTo().performClick()
+        rule.onNodeWithText("trained at the castle", substring = true).assertExists()
+        rule.onNodeWithTag("journey-sheet-close").performClick()
         rule.waitForIdle()
         assertFalse(sheetShown())
         assertEquals(b, saved().battle)
@@ -271,5 +275,65 @@ class JourneyUiTest {
         // The blow landed: the first slime has less life (the battle goes on by itself from here).
         val foe = { battle: io.github.fershibli.megagames.games.journey.Battle -> battle.fighters.first { it.id == "foe0" }.hp }
         assertTrue(foe(saved().battle!!) < foe(b))
+    }
+
+    /** A battle at the first spot, played on by itself until [stop] says so. */
+    private fun battleUntil(w0: JourneyWorld, stop: (io.github.fershibli.megagames.games.journey.Battle) -> Boolean): JourneyWorld {
+        val told = w0.copy(seen = io.github.fershibli.megagames.games.journey.Story.ALL.map { it.id }.toSet())
+        val w = Journey.visit(told, 0)
+        var b = w.battle!!
+        var turns = 0
+        while (!stop(b) && turns < 40) {
+            b = if (b.fighters[b.current].ally) Journey.act(b, io.github.fershibli.megagames.games.journey.Action(io.github.fershibli.megagames.games.journey.Action.Kind.DEFEND)) else Journey.enemyTurn(b)
+            turns++
+        }
+        assertTrue(stop(b))
+        return w.copy(battle = b)
+    }
+
+    @Test
+    fun enemyTurnsWaitWhileASheetIsOpen() {
+        val w = battleUntil(Journey.start("Rosa", HeroClass.KNIGHT)) { !it.fighters[it.current].ally && it.outcome == null }
+        seed(w)
+        rule.mainClock.autoAdvance = false
+        show()
+        // On an enemy's turn, the hero's picture opens the sheet; the enemy does not play meanwhile.
+        rule.onNodeWithTag("journey-fighter-hero").performClick()
+        rule.mainClock.advanceTimeByFrame()
+        rule.waitForIdle()
+        assertTrue(sheetShown())
+        rule.mainClock.advanceTimeBy(3_000)
+        rule.waitForIdle()
+        assertEquals(w.battle, saved().battle)
+        // Closed, the enemy plays after its pause.
+        rule.onNodeWithTag("journey-sheet-close").performClick()
+        rule.mainClock.advanceTimeByFrame()
+        rule.waitForIdle()
+        assertFalse(sheetShown())
+        rule.mainClock.advanceTimeBy(5_000)
+        rule.waitForIdle()
+        assertTrue(saved().battle != w.battle)
+    }
+
+    @Test
+    fun choosingAFriendAsTheTargetHealsAndOpensNoSheet() {
+        val tired = Journey.start("Rosa", HeroClass.HEALER).copy(hp = mapOf(Friend.BENTO.name to 20))
+        val w = battleUntil(tired) { it.fighters[it.current].id == "hero" && it.outcome == null }
+        val bento = { b: io.github.fershibli.megagames.games.journey.Battle -> b.fighters.first { it.id == Friend.BENTO.name }.hp }
+        seed(w)
+        rule.mainClock.autoAdvance = false
+        show()
+        rule.onNodeWithTag("journey-magic").performClick()
+        rule.mainClock.advanceTimeByFrame()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-spell-mend").performClick()
+        rule.mainClock.advanceTimeByFrame()
+        rule.waitForIdle()
+        // Mend goes to a friend: a tap on Bento's picture heals him and opens no sheet.
+        rule.onNodeWithTag("journey-fighter-${Friend.BENTO.name}").performClick()
+        rule.mainClock.advanceTimeByFrame()
+        rule.waitForIdle()
+        assertFalse(sheetShown())
+        assertTrue(bento(saved().battle!!) > bento(w.battle!!))
     }
 }

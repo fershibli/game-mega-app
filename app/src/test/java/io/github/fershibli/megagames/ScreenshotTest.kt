@@ -1131,22 +1131,24 @@ class ScreenshotTest {
     }
 
     /** The character sheet of [member] ("hero" or a friend), opened from the group under the map; scrolled to [scrollTo] if given. */
-    private fun journeySheetShot(name: String, member: String, settings: Settings, scrollTo: String? = null) {
+    /** The sheet of [member]; with [toTheEnd], scrolled down to its last line (Close stays in sight either way). */
+    private fun journeySheetShot(name: String, member: String, settings: Settings, toTheEnd: Boolean = false) {
         seedJourney(journeySheetWorld())
         gameShot(name, GameId.JOURNEY, settings = settings)
         rule.onNodeWithTag("journey-member-$member").performClick()
         rule.waitForIdle()
-        if (scrollTo != null) {
-            rule.onNodeWithTag(scrollTo).performScrollTo()
+        if (toTheEnd) {
+            repeat(6) { rule.onNodeWithTag("journey-sheet-scroll").performTouchInput { swipeUp() } }
             rule.waitForIdle()
         }
         save(name)
     }
     @Test fun journeySheetPt() = journeySheetShot("game_journey_sheet_pt", "hero", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
-    @Test fun journeySheetDarkPt() = journeySheetShot("game_journey_sheet_dark_pt", "hero", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), scrollTo = "journey-sheet-close")
+    @Test fun journeySheetDarkPt() = journeySheetShot("game_journey_sheet_dark_pt", "hero", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), toTheEnd = true)
     @Test fun journeySheetFriendPt() = journeySheetShot("game_journey_sheet_friend_pt", "iara", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
     @Test fun journeySheetAr() = journeySheetShot("game_journey_sheet_ar", "hero", Settings(language = io.github.fershibli.megagames.core.AppLanguage.ARABIC))
-    @Test fun journeySheetHighContrast() = journeySheetShot("game_journey_sheet_high_contrast", "hero", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST), scrollTo = "journey-sheet-close")
+    @Test fun journeySheetBigTextPt() = journeySheetShot("game_journey_sheet_big_text_pt", "hero", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+    @Test fun journeySheetHighContrast() = journeySheetShot("game_journey_sheet_high_contrast", "hero", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST), toTheEnd = true)
 
     /** The shop with the knight's gear on: each piece says how the numbers would change ("Ataque: 15 → 18 ▲"). */
     @Test fun journeyShopChangePt() = journeyShopChangeShot("game_journey_shop_change_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))

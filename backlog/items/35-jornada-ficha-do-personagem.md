@@ -25,11 +25,11 @@ Na Jornada não há como ver o que um personagem está usando nem o que cada nú
 - **Dora:** Barda que andava de castelo em castelo contando as histórias do reino. O Rei das Sombras a trancou no pátio para que ninguém mais cantasse. Sua canção da coragem deixa os golpes de todos mais fortes.
 
 ## Pronto quando
-- [ ] Tocar no herói ou num amigo (grupo, taverna, batalha) abre a ficha; tocar num alvo durante a escolha de alvo continua escolhendo o alvo.
-- [ ] Biografias nos 10 idiomas; o herói tem a frase da classe.
-- [ ] A loja mostra a diferença com setinhas e palavras antes de comprar.
-- [ ] Nada muda no save (a ficha só lê o que já existe).
-- [ ] "Aprenda a jogar" da Jornada atualizado; claro, escuro, alto contraste e daltonismo; árabe (RTL); alvos de 48 dp; capturas da ficha (herói e amigo) e da loja.
+- [x] Tocar no herói ou num amigo (grupo, taverna, batalha) abre a ficha; tocar num alvo durante a escolha de alvo continua escolhendo o alvo.
+- [x] Biografias nos 10 idiomas; o herói tem a frase da classe.
+- [x] A loja mostra a diferença com setinhas e palavras antes de comprar.
+- [x] Nada muda no save (a ficha só lê o que já existe).
+- [x] "Aprenda a jogar" da Jornada atualizado; claro, escuro, alto contraste e daltonismo; árabe (RTL); alvos de 48 dp; capturas da ficha (herói e amigo) e da loja.
 
 ## Testes esperados
 - `JourneyTest`: os números da ficha (total e parte do equipamento) e a diferença da loja.

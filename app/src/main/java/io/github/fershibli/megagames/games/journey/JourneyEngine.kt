@@ -169,8 +169,7 @@ object Journey {
     // -------------------------------------------------------------------------------------
 
     fun heroStats(h: Hero, worn: Set<Gear> = emptySet()): Stats =
-        h.heroClass.base + h.heroClass.growth.times(h.level - 1) +
-            Stats(h.bonus.hp, h.bonus.mp + worn.sumOf { it.mp }, h.bonus.atk + worn.sumOf { it.atk }, h.bonus.def + worn.sumOf { it.def }, h.bonus.spd)
+        h.heroClass.base + h.heroClass.growth.times(h.level - 1) + Stats(h.bonus.hp, h.bonus.mp, h.bonus.atk, h.bonus.def, h.bonus.spd) + gearStats(worn)
 
     fun companionStats(c: Friend, level: Int): Stats = c.base + c.growth.times(level - 1)
 
@@ -210,6 +209,9 @@ object Journey {
         else -> w
     }
 
+    /** What is worn with [g] put on in its slot, in place of the piece that was there. */
+    private fun swapIn(worn: Set<Gear>, g: Gear): Set<Gear> = worn.filter { it.slot != g.slot }.toSet() + g
+
     /** Buys and wears [g], when there is gold enough; the piece it replaces stays owned. */
     fun buy(w: JourneyWorld, g: Gear): JourneyWorld {
         if (g in w.owned || w.gold < g.price) return w
@@ -219,7 +221,7 @@ object Journey {
     /** Wears [g] (already owned) in its slot. */
     fun wear(w: JourneyWorld, g: Gear): JourneyWorld {
         if (g !in w.owned) return w
-        return w.copy(worn = w.worn.filter { it.slot != g.slot }.toSet() + g)
+        return w.copy(worn = swapIn(w.worn, g))
     }
 
     // -------------------------------------------------------------------------------------
@@ -258,7 +260,7 @@ object Journey {
     fun gearChange(w: JourneyWorld, g: Gear): List<StatChange> {
         val h = w.hero ?: return emptyList()
         val now = heroStats(h, w.worn)
-        val then = heroStats(h, w.worn.filter { it.slot != g.slot }.toSet() + g)
+        val then = heroStats(h, swapIn(w.worn, g))
         return listOf(
             StatChange(Stat.HP, now.hp, then.hp),
             StatChange(Stat.MP, now.mp, then.mp),
