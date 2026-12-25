@@ -1,8 +1,8 @@
 64 giochi classici in una piccola app, pensata perché le persone anziane possano giocare comodamente: pezzi grandi, contrasto chiaro, zoom su ogni tabellone e pulsanti a portata di pollice.
 
 GIOCHI
-• Carte: Solitario · Buraco (canasta) · Cacheta (ramino) · Truco brasiliano · Spider · Celle libere · Piramide · Sueca (briscola a coppie) · Briscola · Cuori · Scopa a 15 · Domino · Tranca (canasta)
-• Giochi da tavolo: Backgammon · Reversi · Dama · Scacchi · Scacchi cinesi · Scacchi coreani · Shogi · Go · Gomoku · Quattro in fila · Ludo · Mulino · Mancala · Battaglia navale
+• Carte: Solitario · Buraco (canasta) · Cacheta (ramino) · Truco brasiliano · Spider · Celle libere · Piramide · Sueca (briscola a coppie) · Briscola · Cuori · Scopa a 15 · Tranca (canasta)
+• Giochi da tavolo: Backgammon · Reversi · Dama · Scacchi · Scacchi cinesi · Scacchi coreani · Shogi · Go · Gomoku · Quattro in fila · Ludo · Mulino · Mancala · Battaglia navale · Domino
 • Rompicapo: Sudoku · Mahjong · Cruciverba · Tubi · Unisci i colori · Puntini · Cubo magico · Puzzle di blocchi · Gocce di colore · Solitario della Bastiglia · Trova le coppie · Segui i colori · Nonogramma · Kakuro · Sudoku delle somme · Cerca parole · Anagrammi · Parola del giorno · Indovina la parola · Crittogramma · Labirinto · Spegni le luci · Spingi casse · Unisci numeri · Tangram · Parcheggio · Bottiglie colorate
 • Giochi di abilità: Serpente · Flipper · Attraversare le vie · Anelli nell’acqua · Salta Gattino
 • Passatempi: Cucciolo · Fattoria · Sentiero della vita · Viaggio · Acquario
