@@ -231,6 +231,30 @@ class WaterRingsTest {
     }
 
     @Test
+    fun burstingBubblesRockTheSurfaceAndTheWavesSpreadThenCalmDown() {
+        val tank = RingsTank(WaterRings.newGame(Difficulty.EASY, 5L))
+        repeat(30) { tank.step(1 / 30f) }
+        assertTrue("still water is level", tank.waveHeight.all { kotlin.math.abs(it) < 1e-4f })
+        tank.press(0, true)
+        var burst = false
+        repeat(30 * 4) {
+            tank.step(1 / 30f)
+            if (tank.popAge.any { it >= 0f }) burst = true
+        }
+        tank.press(0, false)
+        assertTrue("bubbles burst at the surface", burst)
+        val rocked = tank.waveHeight.maxOf { kotlin.math.abs(it) }
+        assertTrue("the surface rocks: $rocked", rocked > 0.002f)
+        // The waves run along the surface, away from the pump's side, too.
+        val far = tank.waveAt(tank.alongSurface(0.8f, WaterRings.SURFACE))
+        val near = tank.waveAt(tank.alongSurface(0.1f, WaterRings.SURFACE))
+        assertTrue(far != 0f && near != 0f)
+        repeat(30 * 12) { tank.step(1 / 30f) }
+        assertTrue("then they calm down", tank.waveHeight.all { kotlin.math.abs(it) < 0.0015f })
+        assertFalse(tank.busy)
+    }
+
+    @Test
     fun theAirKeepsTheSameRoomWhicheverWayTheTankTurns() {
         val scratch = FloatArray(16)
         for (k in 0 until 24) {

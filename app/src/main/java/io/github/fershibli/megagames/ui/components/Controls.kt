@@ -1,6 +1,9 @@
 package io.github.fershibli.megagames.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -21,6 +24,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -69,15 +77,25 @@ fun BigButton(
     bigText: Boolean = false,
 ) {
     ButtonShell(onClick, modifier, style, enabled, compact) { fg, alpha ->
+        val style = if (bigText) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.labelLarge
+        val marquee = LocalLongText.current == LongText.MARQUEE
+        BoxWithConstraints(contentAlignment = Alignment.Center) {
+        // With big letters in a narrow button, the picture gives its room to the words when even the
+        // smallest letters would not fit beside it: the word is what tells the button apart.
+        val measurer = rememberTextMeasurer()
+        val iconRoom = with(LocalDensity.current) { 36.dp.toPx() }
+        val showIcon = icon != null && (text.isEmpty() || marquee || !constraints.hasBoundedWidth || remember(text, constraints.maxWidth, measurer) {
+            val longest = text.split(' ').filter { it.isNotEmpty() }.maxOfOrNull { measurer.measure(it, style.copy(fontSize = 11.sp)).size.width } ?: 0
+            longest <= constraints.maxWidth - iconRoom
+        })
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-            if (icon != null) {
+            if (icon != null && showIcon) {
                 IconView(icon, fg.copy(alpha = alpha), size = 26.dp)
                 if (text.isNotEmpty()) Spacer(Modifier.width(10.dp))
             }
             if (text.isNotEmpty()) {
-                val style = if (bigText) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.labelLarge
                 val lines = if (' ' in text.trim()) 2 else 1
-                if (LocalLongText.current == LongText.MARQUEE) {
+                if (marquee) {
                     // In dialogs the letters keep the chosen size and a label that does not fit scrolls.
                     MarqueeText(
                         text,
@@ -93,12 +111,42 @@ fun BigButton(
                         text,
                         style = style.copy(color = fg.copy(alpha = alpha), textAlign = TextAlign.Center),
                         maxLines = lines,
-                        autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
+                        autoSize = WholeWordsAutoSize(minFontSize = 11.sp, maxFontSize = style.fontSize),
                     )
                 }
             }
         }
+        }
     }
+}
+
+/**
+ * Shrinks a label step by step, like [TextAutoSize.StepBased], until it fits without cutting and
+ * also without breaking a word: a two-word label may wrap between the words, never inside one.
+ * Fitting alone let "Отменить ход" wrap as "Отмени / ть ход" in a narrow button.
+ */
+private class WholeWordsAutoSize(private val minFontSize: TextUnit, private val maxFontSize: TextUnit) : TextAutoSize {
+    override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit {
+        var size = maxFontSize.value
+        while (size > minFontSize.value) {
+            val layout = performLayout(constraints, text, size.sp)
+            if (!layout.hasVisualOverflow && keepsWords(layout, text.text)) return size.sp
+            size -= 1f
+        }
+        return minFontSize
+    }
+
+    private fun keepsWords(layout: TextLayoutResult, text: String): Boolean {
+        for (line in 0 until layout.lineCount - 1) {
+            val end = layout.getLineEnd(line)
+            if (end in 1 until text.length && !text[end - 1].isWhitespace() && !text[end].isWhitespace()) return false
+        }
+        return true
+    }
+
+    override fun equals(other: Any?) = other is WholeWordsAutoSize && other.minFontSize == minFontSize && other.maxFontSize == maxFontSize
+
+    override fun hashCode() = 31 * minFontSize.hashCode() + maxFontSize.hashCode()
 }
 
 /**
