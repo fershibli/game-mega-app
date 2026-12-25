@@ -526,6 +526,27 @@ class AppFlowTest {
     }
 
     @Test
+    fun dominoesPlayedWhenTheyWereACardGameShowAmongTheBoardGames() {
+        // Before Dominoes moved to the board games, playing it saved it at the front of the cards.
+        val app = RuntimeEnvironment.getApplication()
+        app.getSharedPreferences("choices", android.content.Context.MODE_PRIVATE).edit()
+            .putString("order.CARDS", "domino,buraco")
+            .putString("order.categories", "CARDS,PUZZLES")
+            .putString("order.all", "domino,buraco")
+            .commit()
+        val store = ChoiceStore(app)
+        assertEquals(GameCategory.BOARD, GameId.DOMINO.category)
+        assertEquals(listOf(GameId.BURACO, GameId.SOLITAIRE), store.gamesIn(GameCategory.CARDS).take(2))
+        assertTrue(GameId.DOMINO !in store.gamesIn(GameCategory.CARDS))
+        assertEquals(GameId.DOMINO, store.gamesIn(GameCategory.BOARD).last())
+        assertEquals(listOf(GameId.DOMINO, GameId.BURACO), store.allGames().take(2))
+        // Playing it again puts it at the front of the board games.
+        store.recordPlayed(GameId.DOMINO)
+        assertEquals(GameId.DOMINO, store.gamesIn(GameCategory.BOARD).first())
+        assertEquals(GameCategory.BOARD, store.categories().first())
+    }
+
+    @Test
     fun withoutCategoriesTheHomeIsOneListInTheSameRecentOrder() {
         val store = ChoiceStore(RuntimeEnvironment.getApplication())
         store.recordPlayed(GameId.REVERSI)

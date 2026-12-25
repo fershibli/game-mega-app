@@ -1,8 +1,8 @@
 65 klassische Spiele in einer kleinen App, so gestaltet, dass ältere Menschen bequem spielen können: große Spielsteine, klarer Kontrast, Zoom auf jedem Spielfeld und Tasten in Reichweite des Daumens.
 
 SPIELE
-• Karten: Solitär · Buraco (Canasta) · Cacheta (Rommé) · Truco (Bluff) · Spider · Freie Zellen · Pyramide · Sueca (Trumpf) · Bisca (Briscola) · Hearts · Escova (Scopa) · Domino · Tranca (Canasta) · Canasta
-• Brettspiele: Backgammon · Reversi · Dame · Schach · Chinesisches Schach · Koreanisches Schach · Shogi · Go · Gomoku · Vier in einer Reihe · Ludo · Mühle · Mancala · Schiffe versenken
+• Karten: Solitär · Buraco (Canasta) · Cacheta (Rommé) · Truco (Bluff) · Spider · Freie Zellen · Pyramide · Sueca (Trumpf) · Bisca (Briscola) · Hearts · Escova (Scopa) · Tranca (Canasta) · Canasta
+• Brettspiele: Backgammon · Reversi · Dame · Schach · Chinesisches Schach · Koreanisches Schach · Shogi · Go · Gomoku · Vier in einer Reihe · Ludo · Mühle · Mancala · Schiffe versenken · Domino
 • Rätsel: Sudoku · Mahjong · Kreuzworträtsel · Rohre · Farben verbinden · Punkte · Zauberwürfel · Blockpuzzle · Farbtropfen · Brett-Solitär · Paare finden · Folge den Farben · Nonogramm · Kakuro · Summen-Sudoku · Wortsuche · Anagramme · Wort des Tages · Errate das Wort · Kryptogramm · Labyrinth · Lichter löschen · Kistenschieber · Zahlen vereinen · Tangram · Parkplatz · Farbflaschen
 • Geschicklichkeitsspiele: Schlange · Flipper · Wege überqueren · Wasserringe · Hüpf, Kätzchen
 • Zeitvertreib: Tierfreund · Bauernhof · Lebensweg · Reise · Aquarium

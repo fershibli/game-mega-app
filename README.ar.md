@@ -6,7 +6,7 @@
 
 **65 لعبة كلاسيكية في تطبيق أندرويد صغير يحترم خصوصيتك، صُمم لكبار السن.**
 
-ألعاب الورق (13) · ألعاب اللوحة (14) · ألغاز (27) · ألعاب المهارة (5) · تسلية (5)
+ألعاب الورق (13) · ألعاب اللوحة (15) · ألغاز (27) · ألعاب المهارة (5) · تسلية (5)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · **العربية**
 
@@ -57,7 +57,7 @@
 
 ## الألعاب
 
-### 🃏 ألعاب الورق · 14
+### 🃏 ألعاب الورق · 13
 
 <table>
 <tr>
@@ -76,14 +76,14 @@
 </tr>
 <tr>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="إسكوفا (سكوبا)"><br><sub><b>إسكوفا (سكوبا)</b></sub></td>
-<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="الدومينو"><br><sub><b>الدومينو</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="ترانكا (كاناستا)"><br><sub><b>ترانكا (كاناستا)</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/canastra.png" width="140" alt="كاناستا"><br><sub><b>كاناستا</b></sub></td>
+<td width="20%"></td>
 <td width="20%"></td>
 </tr>
 </table>
 
-### ♟️ ألعاب اللوحة · 14
+### ♟️ ألعاب اللوحة · 15
 
 <table>
 <tr>
@@ -105,7 +105,7 @@
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/morris.png" width="140" alt="لعبة الطاحونة"><br><sub><b>لعبة الطاحونة</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/mancala.png" width="140" alt="المنقلة"><br><sub><b>المنقلة</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/battleship.png" width="140" alt="المعركة البحرية"><br><sub><b>المعركة البحرية</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="الدومينو"><br><sub><b>الدومينو</b></sub></td>
 </tr>
 </table>
 

@@ -4,7 +4,7 @@
 
 **65 jeux classiques dans une petite application Android respectueuse de la vie privée, pensée pour les personnes âgées.**
 
-Cartes (13) · Jeux de plateau (14) · Casse-tête (27) · Jeux d’adresse (5) · Passe-temps (5)
+Cartes (13) · Jeux de plateau (15) · Casse-tête (27) · Jeux d’adresse (5) · Passe-temps (5)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · **Français** · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -55,7 +55,7 @@ Cartes (13) · Jeux de plateau (14) · Casse-tête (27) · Jeux d’adresse (5) 
 
 ## Les jeux
 
-### 🃏 Cartes · 14
+### 🃏 Cartes · 13
 
 <table>
 <tr>
@@ -74,14 +74,14 @@ Cartes (13) · Jeux de plateau (14) · Casse-tête (27) · Jeux d’adresse (5) 
 </tr>
 <tr>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="Escova (scopa)"><br><sub><b>Escova (scopa)</b></sub></td>
-<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="Dominos"><br><sub><b>Dominos</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="Tranca (canasta)"><br><sub><b>Tranca (canasta)</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/canastra.png" width="140" alt="Canasta"><br><sub><b>Canasta</b></sub></td>
+<td width="20%"></td>
 <td width="20%"></td>
 </tr>
 </table>
 
-### ♟️ Jeux de plateau · 14
+### ♟️ Jeux de plateau · 15
 
 <table>
 <tr>
@@ -103,7 +103,7 @@ Cartes (13) · Jeux de plateau (14) · Casse-tête (27) · Jeux d’adresse (5) 
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/morris.png" width="140" alt="Jeu du moulin"><br><sub><b>Jeu du moulin</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/mancala.png" width="140" alt="Mancala"><br><sub><b>Mancala</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/battleship.png" width="140" alt="Bataille navale"><br><sub><b>Bataille navale</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="Dominos"><br><sub><b>Dominos</b></sub></td>
 </tr>
 </table>
 

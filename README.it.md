@@ -4,7 +4,7 @@
 
 **65 giochi classici in una piccola app Android che rispetta la tua privacy, pensata per le persone anziane.**
 
-Carte (13) · Giochi da tavolo (14) · Rompicapo (27) · Giochi di abilità (5) · Passatempi (5)
+Carte (13) · Giochi da tavolo (15) · Rompicapo (27) · Giochi di abilità (5) · Passatempi (5)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · **Italiano** · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -55,7 +55,7 @@ Carte (13) · Giochi da tavolo (14) · Rompicapo (27) · Giochi di abilità (5) 
 
 ## I giochi
 
-### 🃏 Carte · 14
+### 🃏 Carte · 13
 
 <table>
 <tr>
@@ -74,14 +74,14 @@ Carte (13) · Giochi da tavolo (14) · Rompicapo (27) · Giochi di abilità (5) 
 </tr>
 <tr>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="Scopa a 15"><br><sub><b>Scopa a 15</b></sub></td>
-<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="Domino"><br><sub><b>Domino</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="Tranca (canasta)"><br><sub><b>Tranca (canasta)</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/canastra.png" width="140" alt="Canasta"><br><sub><b>Canasta</b></sub></td>
+<td width="20%"></td>
 <td width="20%"></td>
 </tr>
 </table>
 
-### ♟️ Giochi da tavolo · 14
+### ♟️ Giochi da tavolo · 15
 
 <table>
 <tr>
@@ -103,7 +103,7 @@ Carte (13) · Giochi da tavolo (14) · Rompicapo (27) · Giochi di abilità (5) 
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/morris.png" width="140" alt="Mulino"><br><sub><b>Mulino</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/mancala.png" width="140" alt="Mancala"><br><sub><b>Mancala</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/battleship.png" width="140" alt="Battaglia navale"><br><sub><b>Battaglia navale</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="Domino"><br><sub><b>Domino</b></sub></td>
 </tr>
 </table>
 
