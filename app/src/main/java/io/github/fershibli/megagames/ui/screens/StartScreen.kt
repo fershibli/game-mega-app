@@ -1,6 +1,5 @@
 package io.github.fershibli.megagames.ui.screens
 
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -32,24 +31,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -71,13 +63,12 @@ import io.github.fershibli.megagames.ui.components.BigButton
 import io.github.fershibli.megagames.ui.components.ButtonStyle
 import io.github.fershibli.megagames.ui.components.FloatingGear
 import io.github.fershibli.megagames.ui.components.IconView
+import io.github.fershibli.megagames.ui.components.MoreBelow
 import io.github.fershibli.megagames.ui.components.TopBar
 import io.github.fershibli.megagames.ui.components.takeTurnsIcon
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.ProvideGameLanguage
 import io.github.fershibli.megagames.ui.theme.currentHaptics
-import io.github.fershibli.megagames.ui.theme.currentMotion
-import io.github.fershibli.megagames.ui.theme.spec
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -292,42 +283,6 @@ private fun OptionText(text: String, chosen: Boolean, style: androidx.compose.ui
  * a radio button for screen readers; [option] draws it (its [label] by default). The options and
  * the note are shown in [language], the one the game will be played in; the title in the app's.
  */
-/**
- * The sign that the page goes on below: the options fade into the background and a down arrow
- * sits over them. It is gone once the last option is in view, and it takes no taps, so the
- * option under it can still be chosen.
- */
-@Composable
-private fun MoreBelow(visible: Boolean, modifier: Modifier = Modifier) {
-    val p = LocalPalette.current
-    val shown by animateFloatAsState(if (visible) 1f else 0f, currentMotion.spec(250), label = "more-below")
-    if (shown == 0f) return
-    Box(
-        modifier
-            .fillMaxWidth()
-            .height(56.dp)
-            .alpha(shown)
-            .background(Brush.verticalGradient(listOf(p.background.copy(alpha = 0f), p.background.copy(alpha = 0.85f), p.background)))
-            // Nothing to read aloud: a screen reader already says that the page scrolls.
-            .clearAndSetSemantics { testTag = "start-more" },
-        contentAlignment = Alignment.BottomCenter,
-    ) {
-        Canvas(Modifier.padding(bottom = 6.dp).size(28.dp)) {
-            val w = size.width
-            val h = size.height
-            drawPath(
-                Path().apply {
-                    moveTo(w * 0.18f, h * 0.36f)
-                    lineTo(w * 0.5f, h * 0.66f)
-                    lineTo(w * 0.82f, h * 0.36f)
-                },
-                p.primary,
-                style = Stroke(width = w * 0.13f, cap = StrokeCap.Round, join = StrokeJoin.Round),
-            )
-        }
-    }
-}
-
 @Composable
 private fun OptionGroup(
     title: String,

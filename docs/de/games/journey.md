@@ -68,3 +68,12 @@ In jedem Gebiet gibt es außerdem eine freundliche Gestalt mit einem Tipp (der B
 - **Natur**: Dornen (Gift: jede Runde etwas Leben weniger), Ranken (alle Gegner, langsamer), Welle (macht sie nass).
 - **Arkan**: Arkanblitz, Schlaf (setzt aus, bis ein Treffer kommt; Bosse dösen nur kurz), Schutzwall (eine Weile halber Schaden), Lied des Mutes (stärkere Schläge).
 - **Kombos**: Ein **nasser** Gegner, den **Eis** trifft, friert ein (mehr Schaden, und er setzt einen Zug aus); einer voller **Öl**, den **Feuer** trifft, brennt doppelt.
+
+## Der Charakterbogen
+Tippe auf den Helden oder einen Freund, um seinen Bogen zu sehen: in der Gruppe unter der Karte und im Dorf, in der Taverne und im Kampf (außer während du ein Ziel wählst: dann wählt das Tippen nur das Ziel). Der Bogen zeigt:
+- das große Bild, den Namen, die Klasse (oder die Aufgabe des Freundes in der Gruppe), die Stufe und eine kurze Geschichte;
+- die Ausrüstung des Helden: **Waffe** (Angriff), **Rüstung** (Abwehr) und **Amulett** (Mana), mit dem, was jedes Stück dazugibt. Freunde tragen keine Ausrüstung;
+- die fünf Werte: **Leben** (wenn es aufgebraucht ist, fällt die Figur in Ohnmacht), **Mana** (jeder Zauber kostet ein wenig), **Angriff** (stärkere Schläge und Zauber), **Abwehr** (die Schläge der Gegner tun weniger weh) und **Tempo** (wer schneller ist, ist zuerst dran). In Klammern, wie viel von der Ausrüstung kommt;
+- die Zauber und Schläge, mit ihrem Mana und ihrer Schule.
+
+Tippe auf **Schließen** oder neben die Karte, um zurückzugehen. Im **Laden** zeigt jedes Stück, wie sich ein Wert gegenüber dem ändern würde, was der Held jetzt trägt, mit Worten, einem Pfeil und einer Farbe: „Angriff: 15 → 18 ▲“, wenn es besser wird, „Abwehr: 14 → 11 ▼“, wenn es schlechter wird.

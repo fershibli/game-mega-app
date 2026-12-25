@@ -849,6 +849,98 @@ object JourneySprites {
         School.ARCANE -> arcane
     }
 
+    // The gear of the shop, as the character sheet shows it: a sword, an armor and a charm, each
+    // piece in its own colours (iron, steel, gold; leather, chain, plate; moon, star).
+    private fun sword(blade: String, light: String, guard: String) = pixelArt(
+        "o=2B1D14 b=$blade w=$light g=$guard h=6D4C41 y=FFD54F",
+        "....oo....",
+        "...owbo...",
+        "...owbo...",
+        "...owbo...",
+        "...owbo...",
+        "...owbo...",
+        "...owbo...",
+        "...owbo...",
+        "oooowboooo",
+        "oggggggggo",
+        "oooohhoooo",
+        "...ohho...",
+        "...ohho...",
+        "...oyyo...",
+        "...oooo...",
+    )
+    private fun vest(main: String, light: String, band: String) = pixelArt(
+        "o=2B1D14 a=$main w=$light d=$band",
+        "..oo......oo..",
+        ".oaao....oaao.",
+        "oaaaaooooaaaao",
+        "oaaaaaaaaaaaao",
+        "oaawaaaaaaaaao",
+        ".oawaaadaaaao.",
+        ".oawaaadaaaao.",
+        ".oaaaaadaaaao.",
+        ".oaaaaaaaaaao.",
+        ".oddddddddddo.",
+        ".oaaaaaaaaaao.",
+        "..oaaaaaaaao..",
+        "...oooooooo...",
+    )
+    private const val CHARM_INK = "c=8D6E63 m=C9A227 n=1A237E s=E0E0E0 y=FFD54F"
+    private val moonCharm = pixelArt(
+        CHARM_INK,
+        "...c......c...",
+        "....c....c....",
+        ".....c..c.....",
+        "......cc......",
+        ".....mmmm.....",
+        "....mnsssm....",
+        "...mnssnnnm...",
+        "...mnsnnnnm...",
+        "...mnsnnnnm...",
+        "...mnssnnnm...",
+        "....mnsssm....",
+        ".....mmmm.....",
+    )
+    private val starCharm = pixelArt(
+        CHARM_INK,
+        "...c......c...",
+        "....c....c....",
+        ".....c..c.....",
+        "......cc......",
+        ".....mmmm.....",
+        "....mnyynm....",
+        "...mnnyynnm...",
+        "...myyyyyym...",
+        "...mnyyyynm...",
+        "...mnynnynm...",
+        "....mnnnnm....",
+        ".....mmmm.....",
+    )
+    private val ironSword = sword("9E9E9E", "E0E0E0", "795548")
+    private val steelSword = sword("90A4AE", "ECEFF1", "546E7A")
+    private val royalSword = sword("CFD8DC", "FFFFFF", "FFB300")
+    private val leather = vest("8D6E63", "BCAAA4", "5D4037")
+    private val chainMail = vest("90A4AE", "CFD8DC", "607D8B")
+    private val plate = vest("B0BEC5", "ECEFF1", "FFB300")
+
+    fun gear(g: Gear): PixelArt = when (g) {
+        Gear.IRON_SWORD -> ironSword
+        Gear.STEEL_SWORD -> steelSword
+        Gear.ROYAL_SWORD -> royalSword
+        Gear.LEATHER -> leather
+        Gear.CHAIN_MAIL -> chainMail
+        Gear.PLATE -> plate
+        Gear.MOON_CHARM -> moonCharm
+        Gear.STAR_CHARM -> starCharm
+    }
+
+    /** The picture of an empty [slot] (drawn faint on the sheet). */
+    fun slot(s: Slot): PixelArt = when (s) {
+        Slot.WEAPON -> ironSword
+        Slot.ARMOR -> leather
+        Slot.CHARM -> moonCharm
+    }
+
     val nature = pixelArt(
         "o=1B5E20 g=66BB6A l=C5E1A5",
         "....oo..",

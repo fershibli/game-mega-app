@@ -68,3 +68,12 @@ Chaque région a aussi une figure amie avec un conseil (le Boto, la Caipora, une
 - **Nature** : Épines (poison : un peu de vie perdue à chaque tour), Lianes (tous les ennemis, plus lents), Vague (les trempe).
 - **Arcane** : Trait arcanique, Sommeil (passe ses tours jusqu'à un coup ; les chefs ne font que somnoler), Barrière (moitié des dégâts un moment), Chant du courage (coups plus forts).
 - **Combos** : un ennemi **trempé** touché par la **Glace** gèle (plus de dégâts, et il perd un tour) ; un ennemi couvert d'**huile** touché par le **Feu** brûle deux fois plus.
+
+## La fiche du personnage
+Touchez le héros ou un ami pour voir sa fiche : dans le groupe sous la carte et au village, à la taverne et au combat (sauf pendant le choix d'une cible : alors le toucher choisit seulement la cible). La fiche montre :
+- le grand dessin, le nom, la classe (ou le rôle de l'ami dans le groupe), le niveau et une petite histoire ;
+- l'équipement du héros : **arme** (attaque), **armure** (défense) et **amulette** (mana), avec ce que chaque pièce ajoute. Les amis ne portent pas d'équipement ;
+- les cinq chiffres : **Vie** (quand elle est épuisée, le personnage s'évanouit), **Mana** (chaque sort en dépense un peu), **Attaque** (coups et sorts plus forts), **Défense** (les coups des ennemis font moins mal) et **Vitesse** (le plus rapide joue en premier). Entre parenthèses, la part qui vient de l'équipement ;
+- les sorts et les coups, avec leur mana et leur école.
+
+Touchez **Fermer**, ou en dehors de la carte, pour revenir. À la **boutique**, chaque pièce montre comment un chiffre changerait par rapport à ce que le héros porte maintenant, avec des mots, une flèche et une couleur : « Attaque : 15 → 18 ▲ » quand c'est mieux, « Défense : 14 → 11 ▼ » quand c'est moins bien.

@@ -42,7 +42,7 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 32 | [Fazenda: forno a lenha ao lado do moinho](items/32-fazenda-forno-a-lenha.md) | jogo + visual | 31 | feito |
 | 33 | [Fazenda: comedouro automático no cercado](items/33-fazenda-comedouro-automatico.md) | jogo | 24, 26 | feito |
 | 34 | [Jogo de ritmo: notas que descem até as teclas](items/34-jogo-de-ritmo.md) | jogo novo + som | 01 | aguardando decisão (17.16 e 17.17) |
-| 35 | [Jornada: ficha do personagem (modo simplificado)](items/35-jornada-ficha-do-personagem.md) | jogo + tela | 07 | livre |
+| 35 | [Jornada: ficha do personagem (modo simplificado)](items/35-jornada-ficha-do-personagem.md) | jogo + tela | 07 | feito |
 | 36 | [Jornada: modo clássico](items/36-jornada-modo-classico.md) | jogo | 35 | livre depois do 35 |
 | 37 | [Jornada: modo avançado (mapa andável)](items/37-jornada-modo-avancado-mapa.md) | jogo (grande) | 36 | livre depois do 36 |
 
