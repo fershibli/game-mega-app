@@ -58,6 +58,8 @@ Then shrink them before committing: `python3 scripts/optimize_screenshots.py` (n
 
 To add one, add a `@Test` to `app/src/test/.../ScreenshotTest.kt` using `shot(...)` or `gameShot(...)`.
 
+The pictures at the top of the README and its grid of games (`docs/screenshots/readme/`) are built from these renders: run the command above with `--tests '*ReadmeTourTest*'` too (the frames of the animated tour), then `python3 scripts/readme_images.py`. To add a game to the grid, add it to `GAMES` in that script.
+
 ## AI benchmarks
 
 ```bash

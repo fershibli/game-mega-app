@@ -58,6 +58,8 @@ README 中的所有图片都由真实代码渲染：
 
 要添加截图，在 `app/src/test/.../ScreenshotTest.kt` 中用 `shot(...)` 或 `gameShot(...)` 添加一个 `@Test`。
 
+README 顶部的图片和游戏网格（`docs/screenshots/readme/`）都由这些截图生成：上面的命令再加上 `--tests '*ReadmeTourTest*'` 运行一次（动画导览的画面），然后运行 `python3 scripts/readme_images.py`。要把新游戏加入网格，请把它加到该脚本的 `GAMES` 里。
+
 ## AI 基准测试
 
 ```bash

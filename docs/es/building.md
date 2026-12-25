@@ -58,6 +58,8 @@ Después, redúcelas antes del commit: `python3 scripts/optimize_screenshots.py`
 
 Para añadir una, añade un `@Test` en `app/src/test/.../ScreenshotTest.kt` usando `shot(...)` o `gameShot(...)`.
 
+Las imágenes del principio del README y su cuadrícula de juegos (`docs/screenshots/readme/`) se hacen a partir de estas capturas: ejecuta el comando de arriba también con `--tests '*ReadmeTourTest*'` (los fotogramas del recorrido animado) y después `python3 scripts/readme_images.py`. Para añadir un juego a la cuadrícula, inclúyelo en `GAMES` en ese script.
+
 ## Benchmarks de la IA
 
 ```bash
