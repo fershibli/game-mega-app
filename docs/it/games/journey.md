@@ -68,3 +68,12 @@ Ogni regione ha anche una figura amica con un consiglio (il Boto, la Caipora, un
 - **Natura**: Spine (veleno: un po' di vita persa a ogni turno), Liane (tutti i nemici, più lenti), Onda (li inzuppa).
 - **Arcano**: Dardo arcano, Sonno (salta i turni finché non viene colpito; i capi sonnecchiano appena), Barriera (metà del danno per un po'), Canto del coraggio (colpi più forti).
 - **Combo**: un nemico **inzuppato** colpito dal **Ghiaccio** si congela (più danno, e perde un turno); uno coperto d'**olio** colpito dal **Fuoco** brucia il doppio.
+
+## La scheda del personaggio
+Tocca l'eroe o un amico per vedere la sua scheda: nel gruppo sotto la mappa e nel villaggio, nella taverna e in battaglia (tranne quando scegli un bersaglio: allora il tocco sceglie solo il bersaglio). La scheda mostra:
+- il disegno grande, il nome, la classe (o il ruolo dell'amico nel gruppo), il livello e una breve storia;
+- l'equipaggiamento dell'eroe: **arma** (attacco), **armatura** (difesa) e **amuleto** (mana), con quello che aggiunge ogni pezzo. Gli amici non portano equipaggiamento;
+- i cinque numeri: **Vita** (quando finisce, il personaggio sviene), **Mana** (ogni magia ne consuma un po'), **Attacco** (colpi e magie più forti), **Difesa** (i colpi dei nemici fanno meno male) e **Velocità** (chi è più veloce gioca per primo). Tra parentesi, quanto viene dall'equipaggiamento;
+- le magie e i colpi, con il loro mana e la loro scuola.
+
+Tocca **Chiudi**, o fuori dalla scheda, per tornare. Nel **negozio**, ogni pezzo mostra come cambierebbe un numero rispetto a quello che l'eroe porta ora, con parole, una freccia e un colore: "Attacco: 15 → 18 ▲" quando migliora, "Difesa: 14 → 11 ▼" quando peggiora.

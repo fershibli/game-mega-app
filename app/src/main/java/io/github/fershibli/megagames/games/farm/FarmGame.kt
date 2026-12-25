@@ -96,13 +96,12 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import io.github.fershibli.megagames.R
-import androidx.compose.ui.window.DialogProperties
 import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.Motion
 import io.github.fershibli.megagames.core.rememberWorldStore
 import io.github.fershibli.megagames.ui.components.ActionBar
 import io.github.fershibli.megagames.ui.components.AppAlertDialog
-import io.github.fershibli.megagames.ui.components.AppDialog
+import io.github.fershibli.megagames.ui.components.CenteredCard
 import io.github.fershibli.megagames.ui.components.BigButton
 import io.github.fershibli.megagames.ui.components.BigDialog
 import io.github.fershibli.megagames.ui.components.DialogButton
@@ -997,7 +996,7 @@ private fun SceneTab(
     }
 
     if (shopping) {
-        CenteredCard(stringResource(R.string.farm_shop_title), p, onClose = { shopping = false }) {
+        FarmCard(stringResource(R.string.farm_shop_title), onClose = { shopping = false }) {
             Column(Modifier.testTag("farm-shop-menu"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (w.plots.size < FarmRules.maxPlots(w)) {
                     val cost = FarmRules.plotCost(w)
@@ -1557,7 +1556,7 @@ private fun LakeMenu(w: FarmWorld, now: Long, p: Palette, onFish: () -> Unit, on
     fun left(ms: Long): String = ((ms + 59_999L) / 60_000L).toInt().let { if (it <= 1) lessMinute else minutesLeft.format(it) }.replace(' ', ' ')
     val baits = stringResource(R.string.farm_fishing_baits, FarmRules.baits(w, now), FarmRules.baitMax(w))
     val upgrades = openUpgrades(w).filter { it == UpgradeTrack.LAKE || it == UpgradeTrack.NET }
-    CenteredCard(stringResource(R.string.farm_building_lake), p, onClose) {
+    FarmCard(stringResource(R.string.farm_building_lake), onClose) {
         Column(Modifier.testTag("farm-lake-menu"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             MenuButton(stringResource(R.string.farm_lake_fish), baits, onFish, Modifier.testTag("farm-lake-fish"), primary = true)
             if (w.lake?.net != null) {
@@ -1574,31 +1573,15 @@ private fun LakeMenu(w: FarmWorld, now: Long, p: Palette, onFish: () -> Unit, on
 }
 
 /**
- * A small card of buttons that floats in the middle of the screen, in front of the farm: the
- * dialog takes the whole window and places the card at its centre itself, so it is centred
- * whatever the window does (and in the screenshots too). A tap outside the card closes it, like
- * the back button. It scrolls if the text is so large that it does not fit.
+ * A small card of buttons that floats in the middle of the screen, in front of the farm (see
+ * [CenteredCard]), with a title. It scrolls if the text is so large that it does not fit.
  */
 @Composable
-private fun CenteredCard(title: String, p: Palette, onClose: () -> Unit, content: @Composable () -> Unit) {
-    AppDialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Box(
-            // Plain tap detection (not clickable), so the card's buttons keep their own meaning for screen readers.
-            Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { onClose() } },
-            contentAlignment = Alignment.Center,
-        ) {
-            Surface(
-                Modifier.padding(24.dp).widthIn(max = 420.dp).fillMaxWidth()
-                    // Taps on the card itself do not close it.
-                    .pointerInput(Unit) { detectTapGestures { } },
-                shape = RoundedCornerShape(28.dp), color = p.surface, shadowElevation = 8.dp,
-                border = if (p.strongOutlines) BorderStroke(3.dp, p.outline) else null,
-            ) {
-                Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    DialogTitle(title)
-                    content()
-                }
-            }
+private fun FarmCard(title: String, onClose: () -> Unit, content: @Composable () -> Unit) {
+    CenteredCard(onClose) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            DialogTitle(title)
+            content()
         }
     }
 }

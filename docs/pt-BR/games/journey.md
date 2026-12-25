@@ -68,3 +68,12 @@ Cada região também tem uma figura amiga com uma dica (o Boto, a Caipora, uma c
 - **Natureza**: Espinhos (veneno: perde um pouco de vida a cada vez), Cipós (todos os inimigos, mais lentos), Onda (deixa todos molhados).
 - **Arcana**: Raio arcano, Sono (perde as vezes até levar um golpe; chefes só cochilam), Barreira (metade do dano por um tempo), Canção da coragem (golpes mais fortes).
 - **Combos**: inimigo **molhado** que leva **Gelo** congela (mais dano, e perde uma vez); inimigo coberto de **óleo** que leva **Fogo** queima o dobro.
+
+## A ficha do personagem
+Toque no herói ou num amigo para ver a ficha dele: no grupo embaixo do mapa e na vila, na taverna e na batalha (menos na hora de escolher um alvo: aí o toque só escolhe o alvo). A ficha mostra:
+- o desenho grande, o nome, a classe (ou o papel do amigo no grupo), o nível e uma pequena história;
+- o equipamento do herói: **arma** (ataque), **armadura** (defesa) e **amuleto** (mana), com o que cada peça acrescenta. Os amigos não usam equipamento;
+- os cinco números: **Vida** (quando acaba, o personagem desmaia), **Mana** (cada magia gasta um pouco), **Ataque** (golpes e magias mais fortes), **Defesa** (os golpes dos inimigos machucam menos) e **Velocidade** (quem é mais rápido joga primeiro). Entre parênteses, quanto vem do equipamento;
+- as magias e golpes, com a mana e a escola de cada um.
+
+Toque em **Fechar**, ou fora do cartão, para voltar. Na **loja**, cada peça mostra como um número mudaria em relação ao que o herói usa agora, com palavras, setinha e cor: "Ataque: 15 → 18 ▲" quando melhora, "Defesa: 14 → 11 ▼" quando piora.

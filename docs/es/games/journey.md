@@ -68,3 +68,12 @@ Cada región tiene además una figura amiga con un consejo (el Boto, la Caipora,
 - **Naturaleza**: Espinas (veneno: pierde un poco de vida cada turno), Lianas (todos los enemigos, más lentos), Ola (los empapa).
 - **Arcana**: Rayo arcano, Sueño (pierde turnos hasta recibir un golpe; los jefes solo dormitan), Barrera (la mitad del daño un rato), Canción del valor (golpes más fuertes).
 - **Combos**: un enemigo **empapado** que recibe **Hielo** se congela (más daño y pierde un turno); uno cubierto de **aceite** que recibe **Fuego** se quema el doble.
+
+## La ficha del personaje
+Toca al héroe o a un amigo para ver su ficha: en el grupo debajo del mapa y en el pueblo, en la taberna y en la batalla (menos al elegir un objetivo: entonces el toque solo elige el objetivo). La ficha muestra:
+- el dibujo grande, el nombre, la clase (o el papel del amigo en el grupo), el nivel y una pequeña historia;
+- el equipo del héroe: **arma** (ataque), **armadura** (defensa) y **amuleto** (maná), con lo que añade cada pieza. Los amigos no llevan equipo;
+- los cinco números: **Vida** (cuando se acaba, el personaje se desmaya), **Maná** (cada magia gasta un poco), **Ataque** (golpes y magias más fuertes), **Defensa** (los golpes de los enemigos duelen menos) y **Velocidad** (quien es más rápido juega primero). Entre paréntesis, cuánto viene del equipo;
+- las magias y golpes, con su maná y su escuela.
+
+Toca **Cerrar**, o fuera de la tarjeta, para volver. En la **tienda**, cada pieza muestra cómo cambiaría un número frente a lo que el héroe lleva ahora, con palabras, una flecha y un color: "Ataque: 15 → 18 ▲" cuando mejora, "Defensa: 14 → 11 ▼" cuando empeora.
