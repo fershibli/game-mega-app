@@ -45,7 +45,7 @@ Jeder Gegner ist **schwach** gegen eine Magie (anderthalbfacher Schaden) und **w
 Wird die ganze Gruppe ohnmächtig, wacht sie ausgeruht im Gasthaus auf, mit allem, was sie hatte.
 
 ## Stufen
-Kämpfe bringen Erfahrung und Gold. Bei jeder neuen Stufe wählst du ein Extra: mehr Leben, Angriff, Abwehr, Mana oder Tempo, oder einen neuen Zauber.
+Kämpfe bringen Erfahrung und Gold. Bei jeder neuen Stufe wählst du ein Extra: mehr Leben, Angriff, Abwehr, Mana oder Tempo, oder einen neuen Zauber. In der Spielart **Klassisch** bringen die Stufen stattdessen Punkte und Talente: siehe unten.
 
 ## Fünf Gebiete
 Die Karte hat Pfeile, um zwischen den Gebieten zu wechseln. Jedes öffnet sich, sobald der Boss des vorigen geflohen ist.
@@ -77,3 +77,31 @@ Tippe auf den Helden oder einen Freund, um seinen Bogen zu sehen: in der Gruppe 
 - die Zauber und Schläge, mit ihrem Mana und ihrer Schule.
 
 Tippe auf **Schließen** oder neben die Karte, um zurückzugehen. Im **Laden** zeigt jedes Stück, wie sich ein Wert gegenüber dem ändern würde, was der Held jetzt trägt, mit Worten, einem Pfeil und einer Farbe: „Angriff: 15 → 18 ▲“, wenn es besser wird, „Abwehr: 14 → 11 ▼“, wenn es schlechter wird.
+
+## Spielart Klassisch
+Wähle **Einfach** oder **Klassisch**, wenn du den Helden erstellst; du kannst es jederzeit im **Dorf** in der Zeile **Spielart** ändern (nicht mitten im Kampf). Ein Abenteuer, das vor den Spielarten begonnen wurde, öffnet sich in Einfach. Beide Spielarten erzählen dieselbe Geschichte, mit denselben Regionen, Freunden und Endgegnern; Klassisch legt nur ein paar Schichten darüber.
+
+- **Punkte**: Jede neue Stufe bringt **2 Punkte**, die du auf die fünf Zahlen verteilst. Ein Punkt gibt Leben +4, Mana +3, Angriff +1, Abwehr +1 oder Tempo +1. Bei einer neuen Stufe erscheint von selbst eine Karte: Tippe auf **+** neben einer Zahl (**Rückgängig** fängt neu an), dann auf **Fertig**. Keine Eile: Was du liegen lässt, wartet auf dem Steckbrief unter **Punkte und Talente**.
+- **Talente**: Alle zwei Stufen (2, 4, 6 …) wählst du ein Talent. Jede Klasse hat drei Zweige mit je drei Stufen, die der Reihe nach gelernt werden:
+
+| Klasse | Zweige |
+|---|---|
+| Ritter | **Wächter** (mehr Leben, ein Schild zu Beginn jedes Kampfes, Widerstände), **Klinge** (Volltreffer), **Banner** (Mut zu Beginn, stärkere Tränke, ein größerer Rucksack) |
+| Bogenschützin | **Scharfes Auge** (Volltreffer), **Leichte Füße** (Tempo, ein größerer Rucksack), **Waldmagie** (stärkere Zauber, Widerstände) |
+| Magier | **Kraft** (stärkere Zauber, härtere Volltreffer), **Schutz** (Widerstände, Leben, ein Schild zu Beginn), **Manaquelle** (mehr Mana, mehr Mana zurück beim Verteidigen) |
+| Heilerin | **Heilung** (heilt mehr, stärkere Tränke), **Sonnenlicht** (stärkere Zauber, Volltreffer), **Zuflucht** (Widerstände, Leben, mehr Mana zurück beim Verteidigen) |
+
+- **Zauber**: Die Zauber der Klasse kommen von selbst, einer alle zwei Stufen.
+- **Im Kampf**, ein neuer Teil im Steckbrief des Helden: **Chance auf Volltreffer** (manche Schläge treffen besonders hart; sie beginnt bei 5 % und Tempo erhöht sie), **Volltreffer** (ein Volltreffer richtet 150 % des Schadens eines normalen Schlags an, oder mehr; Angriff erhöht es), **Zauberkraft** (Zauber aus Feuer, Eis, Licht, Natur und Arkan treffen damit; Angriff und Mana erhöhen sie) und **Widerstände**. Manche Gegner schlagen mit Feuer, Eis, Natur oder Arkan zu, und ein Widerstand lässt diese Schläge weniger wehtun (bis zu 60 %); das Kampfprotokoll sagt, wann er hilft. Rüstungen und Amulette geben sie:
+
+| Stück | Widerstand |
+|---|---|
+| Lederweste | Natur 10 % |
+| Kettenhemd | Eis 15 % |
+| Plattenrüstung | Feuer 15 %, Eis 15 % |
+| Mondamulett | Arkan 15 % |
+| Sternamulett | Arkan 25 %, Feuer 10 % |
+
+  Die Freunde spielen wie in Einfach.
+- **Rucksack**: **10 Plätze**. Jeder Trank und jeder Äther braucht einen; die Ausrüstung braucht keinen. Ist der Rucksack voll, verkauft der Laden keine Tränke und Äther mehr, und was eine Truhe oder ein Freund gibt und nicht mehr hineinpasst, wird zum halben Preis verkauft: Das Gold bekommst du.
+- **Spielart wechseln**: Nichts geht verloren. Die in Einfach gewählten Extras und die Punkte und Talente von Klassisch bleiben gespeichert; jede Spielart nutzt ihre eigenen. Stufen aus Klassisch bringen auch ihre Extras für Einfach mit, die warten, bis du zu Einfach zurückkehrst. Ein Rucksack mit mehr als 10 Dingen behält alle; er nimmt nur nichts mehr auf, bis wieder Platz ist.

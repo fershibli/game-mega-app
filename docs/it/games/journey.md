@@ -45,7 +45,7 @@ Ogni nemico è **debole** contro una magia (una volta e mezza il danno) e ne **r
 Se tutto il gruppo sviene, si risveglia riposato alla locanda, con tutto quello che aveva.
 
 ## Livelli
-Le battaglie danno esperienza e oro. A ogni nuovo livello scegli un extra: più vita, attacco, difesa, mana o velocità, oppure un nuovo incantesimo.
+Le battaglie danno esperienza e oro. A ogni nuovo livello scegli un extra: più vita, attacco, difesa, mana o velocità, oppure un nuovo incantesimo. Nella modalità **Classica**, invece, i livelli portano punti e talenti: vedi sotto.
 
 ## Cinque regioni
 La mappa ha delle frecce per passare da una regione all'altra. Ognuna si apre quando il capo della precedente è scappato.
@@ -77,3 +77,31 @@ Tocca l'eroe o un amico per vedere la sua scheda: nel gruppo sotto la mappa e ne
 - le magie e i colpi, con il loro mana e la loro scuola.
 
 Tocca **Chiudi**, o fuori dalla scheda, per tornare. Nel **negozio**, ogni pezzo mostra come cambierebbe un numero rispetto a quello che l'eroe porta ora, con parole, una freccia e un colore: "Attacco: 15 → 18 ▲" quando migliora, "Difesa: 14 → 11 ▼" quando peggiora.
+
+## Modalità classica
+Scegli **Semplice** o **Classica** quando crei l'eroe; puoi cambiarla quando vuoi nel **villaggio**, nella riga **Modalità** (non nel mezzo di una battaglia). Un'avventura iniziata prima delle modalità si apre in Semplice. Le due modalità raccontano la stessa storia, con le stesse regioni, gli stessi amici e boss; la Classica aggiunge solo qualche strato in più.
+
+- **Punti**: ogni nuovo livello porta **2 punti** da distribuire tra i cinque numeri. Un punto dà Vita +4, Mana +3, Attacco +1, Difesa +1 o Velocità +1. Al nuovo livello compare da sola una scheda: tocca il **+** accanto a un numero (**Annulla** ricomincia), poi **Fatto**. Nessuna fretta: quello che lasci ti aspetta nella scheda, in **Punti e talenti**.
+- **Talenti**: ogni due livelli (2, 4, 6…) scegli un talento. Ogni classe ha tre rami di tre passi, da imparare in ordine:
+
+| Classe | Rami |
+|---|---|
+| Cavaliere | **Guardiano** (più vita, uno scudo all'inizio di ogni battaglia, resistenze), **Lama** (colpi critici), **Stendardo** (coraggio all'inizio, pozioni più forti, uno zaino più grande) |
+| Arciera | **Occhio fino** (colpi critici), **Piedi leggeri** (velocità, uno zaino più grande), **Magia del bosco** (incantesimi più forti, resistenze) |
+| Mago | **Potere** (incantesimi più forti, critici più forti), **Protezione** (resistenze, vita, uno scudo all'inizio), **Fonte di mana** (più mana, più mana restituito difendendosi) |
+| Guaritrice | **Cure** (cura di più, pozioni più forti), **Luce del sole** (incantesimi più forti, colpi critici), **Rifugio** (resistenze, vita, più mana restituito difendendosi) |
+
+- **Incantesimi**: gli incantesimi della classe arrivano da soli, uno ogni due livelli.
+- **In battaglia**, una parte nuova della scheda dell'eroe: **Probabilità di critico** (alcuni colpi colpiscono più forte; parte dal 5% e la velocità la aumenta), **Colpo critico** (un colpo critico toglie il 150% di quanto toglie un colpo normale, o di più; l'attacco lo aumenta), **Potere magico** (gli incantesimi di Fuoco, Ghiaccio, Luce, Natura e Arcano colpiscono con questo; l'attacco e il mana lo aumentano) e **Resistenze**. Alcuni nemici colpiscono con Fuoco, Ghiaccio, Natura o Arcano, e una resistenza fa sì che quei colpi facciano meno male (fino al 60%); il diario della battaglia dice quando aiuta. Le armature e gli amuleti le danno:
+
+| Pezzo | Resistenza |
+|---|---|
+| Gilet di cuoio | Natura 10% |
+| Cotta di maglia | Ghiaccio 15% |
+| Armatura a piastre | Fuoco 15%, Ghiaccio 15% |
+| Amuleto lunare | Arcano 15% |
+| Amuleto stellare | Arcano 25%, Fuoco 10% |
+
+  Gli amici giocano come in Semplice.
+- **Zaino**: **10 posti**. Ogni pozione o etere ne occupa uno; l'equipaggiamento no. Con lo zaino pieno il negozio non vende più pozioni né eteri, e quello che un forziere o un amico dà e non entra viene venduto a metà prezzo: l'oro va a te.
+- **Cambiare modalità**: non si perde niente. Gli extra scelti in Semplice e i punti e talenti della Classica restano salvati; ogni modalità usa i suoi. I livelli guadagnati in Classica portano anche gli extra della Semplice, che aspettano il tuo ritorno alla Semplice. Uno zaino con più di 10 cose le tiene tutte; solo non accetta altro finché non c'è posto.

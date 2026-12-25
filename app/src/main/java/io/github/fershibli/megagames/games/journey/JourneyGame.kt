@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -39,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -102,6 +105,8 @@ fun JourneyGame(host: GameHost) {
     // The character sheet open, by member id ("hero" or a friend's name); it only reads the world.
     var sheet by remember { mutableStateOf<String?>(null) }
     val open: (String) -> Unit = { sheet = it }
+    // The classic mode's growth card, opened from the hero's sheet (it also shows by itself on a new level).
+    var growing by remember { mutableStateOf(false) }
     // Two things to say at once (a new friend and a light back) are read one after the other.
     val say: (String) -> Unit = { text -> shown = shown?.let { it + "\n\n" + text } ?: text }
     val w = world
@@ -109,7 +114,7 @@ fun JourneyGame(host: GameHost) {
 
     Box(Modifier.fillMaxSize()) {
         when {
-            w.hero == null -> CreateScreen { name, cls -> change { Journey.start(name, cls, seed = System.nanoTime() and 0xFFFFFF) } }
+            w.hero == null -> CreateScreen { name, cls, mode -> change { Journey.start(name, cls, seed = System.nanoTime() and 0xFFFFFF, mode = mode) } }
             w.battle != null -> BattleScreen(w, change, say, open, sheet != null)
             place == Place.VILLAGE -> VillageScreen(w, change, { place = it }, say, open)
             place == Place.SHOP -> ShopScreen(w, change, { place = Place.VILLAGE }, say)
@@ -120,10 +125,11 @@ fun JourneyGame(host: GameHost) {
         val scene = Story.next(w)
         when {
             text != null -> MessageCard(text, p) { shown = null }
-            w.hero != null && w.battle == null && w.levelUps > 0 -> LevelUpCard(w, change, p)
+            w.hero != null && w.battle == null && w.mode == JourneyMode.SIMPLE && w.levelUps > 0 -> LevelUpCard(w, change, p)
+            w.hero != null && w.battle == null && (growing || Journey.needsGrowing(w)) -> GrowCard(w, !growing, change) { growing = false }
             scene != null -> SceneCard(w, scene, p) { change { Story.told(it, scene) } }
         }
-        sheet?.let { id -> if (w.hero != null) CharacterSheet(w, id) { sheet = null } }
+        sheet?.let { id -> if (w.hero != null) CharacterSheet(w, id, { sheet = null; growing = true }) { sheet = null } }
     }
 }
 
@@ -132,9 +138,10 @@ fun JourneyGame(host: GameHost) {
 // -------------------------------------------------------------------------------------------
 
 @Composable
-private fun CreateScreen(onStart: (String, HeroClass) -> Unit) {
+private fun CreateScreen(onStart: (String, HeroClass, JourneyMode) -> Unit) {
     val p = LocalPalette.current
     var cls by remember { mutableStateOf(HeroClass.KNIGHT) }
+    var mode by remember { mutableStateOf(JourneyMode.SIMPLE) }
     val suggested = stringResource(R.string.journey_default_name)
     var name by remember { mutableStateOf(suggested) }
     Column(
@@ -162,7 +169,25 @@ private fun CreateScreen(onStart: (String, HeroClass) -> Unit) {
             }
         }
         OutlinedTextField(name, { name = it.take(14) }, Modifier.fillMaxWidth().testTag("journey-name"), label = { Text(stringResource(R.string.journey_name)) }, singleLine = true, textStyle = MaterialTheme.typography.titleLarge)
-        BigButton(stringResource(R.string.journey_start), { onStart(name, cls) }, Modifier.fillMaxWidth().testTag("journey-start"), enabled = name.isNotBlank())
+        // Simple or classic: the same story; it can change later at the inn.
+        Text(stringResource(R.string.journey_mode_question), style = MaterialTheme.typography.titleLarge, color = p.text, textAlign = TextAlign.Center)
+        Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            for (m in JourneyMode.entries) {
+                val chosen = m == mode
+                Column(
+                    Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(14.dp))
+                        .background(if (chosen) p.primary.copy(alpha = 0.18f) else p.surfaceAlt)
+                        .border(BorderStroke(if (chosen) 3.dp else 1.dp, if (chosen) p.primary else p.outline), RoundedCornerShape(14.dp))
+                        .clickable { mode = m }.semantics(mergeDescendants = true) { role = Role.RadioButton; selected = chosen }
+                        .padding(10.dp).testTag("journey-mode-${m.name.lowercase()}"),
+                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text((if (chosen) "✓ " else "") + stringResource(m.label), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = p.text, textAlign = TextAlign.Center)
+                    Text(stringResource(m.description), style = MaterialTheme.typography.bodyMedium, color = p.textMuted, textAlign = TextAlign.Center)
+                }
+            }
+        }
+        BigButton(stringResource(R.string.journey_start), { onStart(name, cls, mode) }, Modifier.fillMaxWidth().testTag("journey-start"), enabled = name.isNotBlank())
     }
 }
 
@@ -213,6 +238,7 @@ private fun MapScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) 
                                 !Journey.canVisit(w, id) -> say(res.getString(R.string.journey_done_spot))
                                 else -> {
                                     val knew = w.hero!!.spells
+                                    val sold = Journey.soldFor(w, s.potions, s.ethers)
                                     change { Journey.visit(it, id) }
                                     val lines = ArrayList<String>()
                                     when (s.kind) {
@@ -221,6 +247,7 @@ private fun MapScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) 
                                         else -> Unit
                                     }
                                     if (s.scroll != null && s.scroll !in knew) lines += res.getString(R.string.journey_scroll, w.hero.name, res.getString(s.scroll.label))
+                                    if (sold > 0 && s.kind != SpotKind.BATTLE) lines += res.getString(R.string.journey_bag_sold, sold)
                                     if (lines.isNotEmpty()) say(lines.joinToString("\n\n"))
                                 }
                             }
@@ -302,6 +329,22 @@ private fun VillageScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWor
                 )
             }
         }
+        // The mode, like the difficulty: it changes here and nothing is lost.
+        Text(stringResource(R.string.journey_mode), style = MaterialTheme.typography.titleMedium, color = p.text)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            for (m in JourneyMode.entries) {
+                BigButton(
+                    stringResource(m.label), {
+                        if (w.mode != m) {
+                            change { Journey.setMode(it, m) }
+                            val bag = Journey.bagSize(w.copy(mode = JourneyMode.CLASSIC))
+                            say(if (m == JourneyMode.CLASSIC) res.getString(R.string.journey_mode_now_classic, bag) else res.getString(R.string.journey_mode_now_simple))
+                        }
+                    }, Modifier.weight(1f).testTag("journey-inn-mode-${m.name.lowercase()}"),
+                    style = if (w.mode == m) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, compact = true,
+                )
+            }
+        }
         Text(stringResource(R.string.journey_group), style = MaterialTheme.typography.titleMedium, color = p.text)
         PartyRow(w, open)
         val h = w.hero!!
@@ -321,10 +364,17 @@ private fun ShopScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld)
     ) {
         StatusPill(statusLine(w), Modifier.testTag("journey-status"))
         Text(stringResource(R.string.journey_shop), style = MaterialTheme.typography.titleLarge, color = p.text)
+        val classic = w.mode == JourneyMode.CLASSIC
+        // Classic mode: potions and ethers take a space of the bag each.
+        if (classic) Text(stringResource(R.string.journey_shop_bag, Journey.bagUsed(w), Journey.bagSize(w)), Modifier.testTag("journey-shop-bag"), style = MaterialTheme.typography.titleMedium, color = p.text)
         for (item in Item.entries) {
             val label = stringResource(if (item == Item.POTION) R.string.journey_buy_potion else R.string.journey_buy_ether, item.price)
             BigButton(label, {
-                if (w.gold < item.price) say(res.getString(R.string.journey_no_gold)) else change { Journey.buy(it, item) }
+                when {
+                    w.gold < item.price -> say(res.getString(R.string.journey_no_gold))
+                    Journey.bagFull(w) -> say(res.getString(R.string.journey_bag_full, Journey.bagSize(w)))
+                    else -> change { Journey.buy(it, item) }
+                }
             }, Modifier.fillMaxWidth().testTag("journey-buy-${item.name.lowercase()}"), compact = true)
         }
         for (g in Gear.entries) {
@@ -337,7 +387,7 @@ private fun ShopScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld)
                 Canvas(Modifier.size(44.dp)) { drawSprite(JourneySprites.gear(g), 0f, 0f, size.width, size.height, p) }
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(g.label), style = MaterialTheme.typography.titleMedium, color = p.text)
-                    Text(gearLine(g), style = MaterialTheme.typography.bodyMedium, color = p.textMuted)
+                    Text(gearLine(g, classic), style = MaterialTheme.typography.bodyMedium, color = p.textMuted)
                     // Against what the hero wears now: "Attack: 12 → 15 ▲".
                     if (!worn) for (c in Journey.gearChange(w, g)) GearChangeLine(c, Modifier.testTag("journey-change-${g.name.lowercase()}-${c.stat.name.lowercase()}"))
                 }
@@ -619,7 +669,7 @@ private fun DamageNumbers(b: Battle, w: JourneyWorld) {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         for (e in shown.take(4)) {
             val (text, color) = when (e.kind) {
-                EventKind.DAMAGE -> "−${e.amount}" to (if (e.weak) Color(0xFFFFD54F) else Color.White)
+                EventKind.DAMAGE -> "−${e.amount}" + (if (e.crit) "!" else "") to (if (e.weak || e.crit) Color(0xFFFFD54F) else Color.White)
                 EventKind.HEAL -> "+${e.amount}" to Color(0xFF81C784)
                 else -> "+${e.amount}" to Color(0xFF64B5F6)
             }
@@ -640,7 +690,9 @@ private fun BattleLog(w: JourneyWorld, b: Battle, names: List<String>) {
         val target = names.getOrNull(e.target) ?: ""
         when (e.kind) {
             EventKind.DAMAGE -> stringResource(R.string.journey_log_damage, actor, target, e.amount) +
-                (if (e.weak) " " + stringResource(R.string.journey_log_weak) else "") + (if (e.resisted) " " + stringResource(R.string.journey_log_resist) else "")
+                (if (e.weak) " " + stringResource(R.string.journey_log_weak) else "") + (if (e.resisted) " " + stringResource(R.string.journey_log_resist) else "") +
+                (if (e.crit) " " + stringResource(R.string.journey_log_crit) else "") +
+                (e.softened?.let { " " + stringResource(R.string.journey_log_softened, stringResource(it.label)) } ?: "")
             EventKind.HEAL -> stringResource(R.string.journey_log_heal, actor, target, e.amount)
             EventKind.MANA -> stringResource(R.string.journey_log_mana, actor, target, e.amount)
             EventKind.DEFEND -> stringResource(R.string.journey_log_defend, actor)

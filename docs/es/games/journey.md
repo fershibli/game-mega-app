@@ -45,7 +45,7 @@ Cada enemigo es **débil** a un tipo de magia (vez y media el daño) y **resiste
 Si todo el grupo se desmaya, despierta descansado en la posada, con todo lo que tenía.
 
 ## Niveles
-Las batallas dan experiencia y oro. En cada nivel nuevo eliges un extra: más vida, ataque, defensa, maná o velocidad, o un hechizo nuevo.
+Las batallas dan experiencia y oro. En cada nivel nuevo eliges un extra: más vida, ataque, defensa, maná o velocidad, o un hechizo nuevo. En el modo **Clásico**, los niveles traen puntos y talentos: mira más abajo.
 
 ## Cinco regiones
 El mapa tiene flechas para pasar de una región a otra. Cada una se abre cuando huye el jefe de la anterior.
@@ -77,3 +77,31 @@ Toca al héroe o a un amigo para ver su ficha: en el grupo debajo del mapa y en 
 - las magias y golpes, con su maná y su escuela.
 
 Toca **Cerrar**, o fuera de la tarjeta, para volver. En la **tienda**, cada pieza muestra cómo cambiaría un número frente a lo que el héroe lleva ahora, con palabras, una flecha y un color: "Ataque: 15 → 18 ▲" cuando mejora, "Defensa: 14 → 11 ▼" cuando empeora.
+
+## Modo clásico
+Elige **Sencillo** o **Clásico** al crear al héroe; puedes cambiarlo cuando quieras en la **aldea**, en la fila **Modo** (no en medio de una batalla). Una aventura empezada antes de los modos se abre en Sencillo. Los dos modos cuentan la misma historia, con las mismas regiones, amigos y jefes; el Clásico solo añade algunas capas encima.
+
+- **Puntos**: cada nivel nuevo trae **2 puntos** para repartir entre los cinco números. Un punto da Vida +4, Maná +3, Ataque +1, Defensa +1 o Velocidad +1. En el nivel nuevo aparece una tarjeta sola: toca el **+** junto a un número (**Deshacer** empieza de nuevo) y luego **Listo**. Sin prisa: lo que dejes te espera en la ficha, en **Puntos y talentos**.
+- **Talentos**: cada dos niveles (2, 4, 6…) eliges un talento. Cada clase tiene tres ramas de tres pasos, que se aprenden en orden:
+
+| Clase | Ramas |
+|---|---|
+| Caballero | **Guardián** (más vida, un escudo al empezar cada batalla, resistencias), **Espada** (golpes críticos), **Estandarte** (valor al empezar, pociones más fuertes, una mochila más grande) |
+| Arquera | **Buen ojo** (golpes críticos), **Pies ligeros** (velocidad, una mochila más grande), **Magia del bosque** (hechizos más fuertes, resistencias) |
+| Mago | **Poder** (hechizos más fuertes, críticos más fuertes), **Protección** (resistencias, vida, un escudo al empezar), **Fuente de maná** (más maná, más maná de vuelta al defender) |
+| Curandera | **Curación** (cura más, pociones más fuertes), **Luz del sol** (hechizos más fuertes, golpes críticos), **Refugio** (resistencias, vida, más maná de vuelta al defender) |
+
+- **Hechizos**: los hechizos de la clase llegan solos, uno cada dos niveles.
+- **En la batalla**, una parte nueva de la ficha del héroe: **Probabilidad de crítico** (algunos golpes pegan con fuerza extra; empieza en 5% y la velocidad la sube), **Golpe crítico** (un golpe crítico quita el 150% de lo que quita un golpe normal, o más; el ataque lo sube), **Poder mágico** (los hechizos de Fuego, Hielo, Luz, Naturaleza y Arcana usan este número; el ataque y el maná lo suben) y **Resistencias**. Algunos enemigos golpean con Fuego, Hielo, Naturaleza o Arcana, y una resistencia hace que esos golpes duelan menos (hasta 60%); el registro de la batalla avisa cuando ayuda. Las armaduras y los amuletos las dan:
+
+| Pieza | Resistencia |
+|---|---|
+| Chaleco de cuero | Naturaleza 10% |
+| Cota de malla | Hielo 15% |
+| Armadura de placas | Fuego 15%, Hielo 15% |
+| Amuleto lunar | Arcana 15% |
+| Amuleto estelar | Arcana 25%, Fuego 10% |
+
+  Los amigos juegan como en Sencillo.
+- **Mochila**: **10 espacios**. Cada poción o éter ocupa uno; el equipo no ocupa. Con la mochila llena la tienda ya no vende pociones ni éteres, y lo que un cofre o un amigo dé y no quepa se vende por la mitad de su precio: el oro es para ti.
+- **Cambiar de modo**: no se pierde nada. Los extras elegidos en Sencillo y los puntos y talentos del Clásico siguen guardados; cada modo usa los suyos. Los niveles ganados en Clásico también traen los extras del Sencillo, que esperan a que vuelvas al Sencillo. Una mochila con más de 10 cosas las guarda todas; solo no acepta nada más hasta que haya sitio.

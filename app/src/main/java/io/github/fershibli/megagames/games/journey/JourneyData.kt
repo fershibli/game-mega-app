@@ -118,7 +118,8 @@ enum class Friend(
 
 /**
  * A kind of enemy. They do not die: beaten ones faint or run away. [weak] schools hurt them one
- * and a half times as much; [resists] half as much.
+ * and a half times as much; [resists] half as much. [blow] is the kind of their blows: it only
+ * matters in the classic mode, where the group's resistances soften blows of that kind.
  */
 enum class Foe(
     @StringRes val label: Int,
@@ -128,37 +129,38 @@ enum class Foe(
     val xp: Int,
     val gold: Int,
     val boss: Boolean = false,
+    val blow: School = School.PHYSICAL,
 ) {
     // The forest.
-    SLIME(R.string.journey_foe_slime, Stats(18, 0, 7, 2, 4), setOf(School.FIRE), setOf(School.ICE), 10, 4),
+    SLIME(R.string.journey_foe_slime, Stats(18, 0, 7, 2, 4), setOf(School.FIRE), setOf(School.ICE), 10, 4, blow = School.NATURE),
     BOAR(R.string.journey_foe_boar, Stats(26, 0, 9, 4, 6), setOf(School.ICE), setOf(School.FIRE), 9, 6),
-    MUSHROOM(R.string.journey_foe_mushroom, Stats(22, 0, 8, 3, 3), setOf(School.FIRE), setOf(School.LIGHT), 8, 5),
+    MUSHROOM(R.string.journey_foe_mushroom, Stats(22, 0, 8, 3, 3), setOf(School.FIRE), setOf(School.LIGHT), 8, 5, blow = School.NATURE),
     WOLF(R.string.journey_foe_wolf, Stats(24, 0, 10, 3, 9), setOf(School.LIGHT), setOf(School.ICE), 10, 6),
     GIANT_BOAR(R.string.journey_foe_giant_boar, Stats(130, 0, 13, 6, 5), setOf(School.ICE), setOf(School.FIRE), 70, 80, boss = true),
 
     // The river.
-    FROG(R.string.journey_foe_frog, Stats(30, 0, 12, 5, 8), setOf(School.ICE), setOf(School.NATURE), 13, 9),
+    FROG(R.string.journey_foe_frog, Stats(30, 0, 12, 5, 8), setOf(School.ICE), setOf(School.NATURE), 13, 9, blow = School.NATURE),
     CRAB(R.string.journey_foe_crab, Stats(38, 0, 13, 9, 4), setOf(School.NATURE), setOf(School.ICE), 15, 10),
     PIRANHA(R.string.journey_foe_piranha, Stats(28, 0, 15, 4, 11), setOf(School.LIGHT), setOf(School.FIRE), 14, 9),
-    GIANT_CRAB(R.string.journey_foe_giant_crab, Stats(210, 0, 18, 11, 5), setOf(School.NATURE), setOf(School.ICE), 120, 140, boss = true),
+    GIANT_CRAB(R.string.journey_foe_giant_crab, Stats(210, 0, 18, 11, 5), setOf(School.NATURE), setOf(School.ICE), 120, 140, boss = true, blow = School.ICE),
 
     // The hills.
     BAT(R.string.journey_foe_bat, Stats(34, 0, 16, 5, 12), setOf(School.LIGHT), setOf(School.NATURE), 19, 12),
-    GNOME(R.string.journey_foe_gnome, Stats(40, 0, 17, 7, 9), setOf(School.FIRE), setOf(School.ARCANE), 20, 14),
+    GNOME(R.string.journey_foe_gnome, Stats(40, 0, 17, 7, 9), setOf(School.FIRE), setOf(School.ARCANE), 20, 14, blow = School.FIRE),
     ROCKLING(R.string.journey_foe_rockling, Stats(52, 0, 18, 14, 3), setOf(School.NATURE), setOf(School.FIRE), 22, 14),
     TROLL(R.string.journey_foe_troll, Stats(300, 0, 24, 13, 5), setOf(School.ARCANE), setOf(School.FIRE), 190, 220, boss = true),
 
     // The ruins.
-    GHOST(R.string.journey_foe_ghost, Stats(46, 0, 21, 6, 10), setOf(School.LIGHT), setOf(School.PHYSICAL), 26, 17),
+    GHOST(R.string.journey_foe_ghost, Stats(46, 0, 21, 6, 10), setOf(School.LIGHT), setOf(School.PHYSICAL), 26, 17, blow = School.ICE),
     ARMOR(R.string.journey_foe_armor, Stats(62, 0, 22, 17, 5), setOf(School.ARCANE), setOf(School.ICE), 28, 19),
-    SPIDER(R.string.journey_foe_spider, Stats(48, 0, 23, 8, 11), setOf(School.FIRE), setOf(School.NATURE), 27, 18),
-    GOLEM(R.string.journey_foe_golem, Stats(400, 0, 29, 17, 4), setOf(School.ARCANE), setOf(School.FIRE), 260, 300, boss = true),
+    SPIDER(R.string.journey_foe_spider, Stats(48, 0, 23, 8, 11), setOf(School.FIRE), setOf(School.NATURE), 27, 18, blow = School.NATURE),
+    GOLEM(R.string.journey_foe_golem, Stats(400, 0, 29, 17, 4), setOf(School.ARCANE), setOf(School.FIRE), 260, 300, boss = true, blow = School.ARCANE),
 
     // The castle.
-    IMP(R.string.journey_foe_imp, Stats(56, 0, 27, 9, 12), setOf(School.ICE), setOf(School.FIRE), 33, 22),
+    IMP(R.string.journey_foe_imp, Stats(56, 0, 27, 9, 12), setOf(School.ICE), setOf(School.FIRE), 33, 22, blow = School.FIRE),
     GARGOYLE(R.string.journey_foe_gargoyle, Stats(70, 0, 28, 19, 6), setOf(School.NATURE), setOf(School.ICE), 35, 24),
-    DARK_KNIGHT(R.string.journey_foe_dark_knight, Stats(76, 0, 30, 16, 8), setOf(School.LIGHT), setOf(School.ARCANE), 37, 26),
-    SHADOW_KING(R.string.journey_foe_shadow_king, Stats(520, 0, 34, 19, 7), setOf(School.LIGHT), setOf(School.ARCANE), 400, 500, boss = true),
+    DARK_KNIGHT(R.string.journey_foe_dark_knight, Stats(76, 0, 30, 16, 8), setOf(School.LIGHT), setOf(School.ARCANE), 37, 26, blow = School.ARCANE),
+    SHADOW_KING(R.string.journey_foe_shadow_king, Stats(520, 0, 34, 19, 7), setOf(School.LIGHT), setOf(School.ARCANE), 400, 500, boss = true, blow = School.ARCANE),
 }
 
 /** What waits at a spot of the map. */
@@ -253,15 +255,113 @@ enum class Region(@StringRes val label: Int, @StringRes val chapterDone: Int, va
 /** Gear sold in the village shop, for the hero. One of each slot is worn at a time. */
 enum class Slot { WEAPON, ARMOR, CHARM }
 
-enum class Gear(@StringRes val label: Int, val slot: Slot, val price: Int, val atk: Int = 0, val def: Int = 0, val mp: Int = 0) {
+/**
+ * A piece of gear. [resist] is how much less (in percent) the enemies' blows of each kind hurt
+ * the hero wearing it; it only counts in the classic mode.
+ */
+enum class Gear(@StringRes val label: Int, val slot: Slot, val price: Int, val atk: Int = 0, val def: Int = 0, val mp: Int = 0, val resist: Map<School, Int> = emptyMap()) {
     IRON_SWORD(R.string.journey_gear_iron_sword, Slot.WEAPON, 80, atk = 3),
     STEEL_SWORD(R.string.journey_gear_steel_sword, Slot.WEAPON, 220, atk = 6),
     ROYAL_SWORD(R.string.journey_gear_royal_sword, Slot.WEAPON, 480, atk = 10),
-    LEATHER(R.string.journey_gear_leather, Slot.ARMOR, 60, def = 2),
-    CHAIN_MAIL(R.string.journey_gear_chain_mail, Slot.ARMOR, 190, def = 5),
-    PLATE(R.string.journey_gear_plate, Slot.ARMOR, 420, def = 9),
-    MOON_CHARM(R.string.journey_gear_moon_charm, Slot.CHARM, 150, mp = 10),
-    STAR_CHARM(R.string.journey_gear_star_charm, Slot.CHARM, 360, mp = 20),
+    LEATHER(R.string.journey_gear_leather, Slot.ARMOR, 60, def = 2, resist = mapOf(School.NATURE to 10)),
+    CHAIN_MAIL(R.string.journey_gear_chain_mail, Slot.ARMOR, 190, def = 5, resist = mapOf(School.ICE to 15)),
+    PLATE(R.string.journey_gear_plate, Slot.ARMOR, 420, def = 9, resist = mapOf(School.FIRE to 15, School.ICE to 15)),
+    MOON_CHARM(R.string.journey_gear_moon_charm, Slot.CHARM, 150, mp = 10, resist = mapOf(School.ARCANE to 15)),
+    STAR_CHARM(R.string.journey_gear_star_charm, Slot.CHARM, 360, mp = 20, resist = mapOf(School.ARCANE to 25, School.FIRE to 10)),
+}
+
+/**
+ * How the journey is played (backlog item 36). Both tell the same story; the classic one only
+ * adds layers on top: points to spend, a talent tree, numbers worked out from the others and a
+ * bag with a limited number of spaces. The key of each is saved and never changes.
+ */
+enum class JourneyMode(@StringRes val label: Int, @StringRes val description: Int) {
+    SIMPLE(R.string.journey_mode_simple, R.string.journey_mode_simple_desc),
+    CLASSIC(R.string.journey_mode_classic, R.string.journey_mode_classic_desc),
+}
+
+/** What a talent does. [amount] of the talent says how much, where it has a number. */
+enum class TalentEffect(@StringRes val text: Int) {
+    LIFE(R.string.journey_talent_life),
+    MANA(R.string.journey_talent_mana),
+    SPEED(R.string.journey_talent_speed),
+    CRIT_CHANCE(R.string.journey_talent_crit_chance),
+    CRIT_DAMAGE(R.string.journey_talent_crit_damage),
+    MAGIC(R.string.journey_talent_magic),
+    RESIST_ALL(R.string.journey_talent_resist_all),
+    HEAL(R.string.journey_talent_heal),
+    POTION(R.string.journey_talent_potion),
+    DEFEND_MANA(R.string.journey_talent_defend_mana),
+    GUARD_START(R.string.journey_talent_guard_start),
+    COURAGE_START(R.string.journey_talent_courage_start),
+    BAG(R.string.journey_talent_bag),
+}
+
+/** A branch of a class's talent tree: three steps, learned one after the other. */
+enum class Branch(@StringRes val label: Int, val heroClass: HeroClass) {
+    KNIGHT_GUARD(R.string.journey_branch_knight_guard, HeroClass.KNIGHT),
+    KNIGHT_BLADE(R.string.journey_branch_knight_blade, HeroClass.KNIGHT),
+    KNIGHT_BANNER(R.string.journey_branch_knight_banner, HeroClass.KNIGHT),
+    ARCHER_EYE(R.string.journey_branch_archer_eye, HeroClass.ARCHER),
+    ARCHER_SWIFT(R.string.journey_branch_archer_swift, HeroClass.ARCHER),
+    ARCHER_WILD(R.string.journey_branch_archer_wild, HeroClass.ARCHER),
+    MAGE_POWER(R.string.journey_branch_mage_power, HeroClass.MAGE),
+    MAGE_WARD(R.string.journey_branch_mage_ward, HeroClass.MAGE),
+    MAGE_WELL(R.string.journey_branch_mage_well, HeroClass.MAGE),
+    HEALER_MEND(R.string.journey_branch_healer_mend, HeroClass.HEALER),
+    HEALER_LIGHT(R.string.journey_branch_healer_light, HeroClass.HEALER),
+    HEALER_SHELTER(R.string.journey_branch_healer_shelter, HeroClass.HEALER),
+    ;
+
+    /** The steps of the branch, in order. */
+    val steps: List<Talent> get() = Talent.entries.filter { it.branch == this }
+
+    companion object {
+        fun of(c: HeroClass): List<Branch> = entries.filter { it.heroClass == c }
+    }
+}
+
+/**
+ * The talents of the classic mode: for each class, three short branches of three steps. A step
+ * opens once the one before it is learned. The names are saved and never change.
+ */
+enum class Talent(val branch: Branch, val step: Int, val effect: TalentEffect, val amount: Int = 0) {
+    KNIGHT_GUARD_1(Branch.KNIGHT_GUARD, 1, TalentEffect.LIFE, 10),
+    KNIGHT_GUARD_2(Branch.KNIGHT_GUARD, 2, TalentEffect.GUARD_START),
+    KNIGHT_GUARD_3(Branch.KNIGHT_GUARD, 3, TalentEffect.RESIST_ALL, 15),
+    KNIGHT_BLADE_1(Branch.KNIGHT_BLADE, 1, TalentEffect.CRIT_CHANCE, 5),
+    KNIGHT_BLADE_2(Branch.KNIGHT_BLADE, 2, TalentEffect.CRIT_DAMAGE, 25),
+    KNIGHT_BLADE_3(Branch.KNIGHT_BLADE, 3, TalentEffect.CRIT_CHANCE, 10),
+    KNIGHT_BANNER_1(Branch.KNIGHT_BANNER, 1, TalentEffect.COURAGE_START),
+    KNIGHT_BANNER_2(Branch.KNIGHT_BANNER, 2, TalentEffect.POTION, 25),
+    KNIGHT_BANNER_3(Branch.KNIGHT_BANNER, 3, TalentEffect.BAG, 4),
+    ARCHER_EYE_1(Branch.ARCHER_EYE, 1, TalentEffect.CRIT_CHANCE, 5),
+    ARCHER_EYE_2(Branch.ARCHER_EYE, 2, TalentEffect.CRIT_DAMAGE, 25),
+    ARCHER_EYE_3(Branch.ARCHER_EYE, 3, TalentEffect.CRIT_CHANCE, 10),
+    ARCHER_SWIFT_1(Branch.ARCHER_SWIFT, 1, TalentEffect.SPEED, 2),
+    ARCHER_SWIFT_2(Branch.ARCHER_SWIFT, 2, TalentEffect.BAG, 4),
+    ARCHER_SWIFT_3(Branch.ARCHER_SWIFT, 3, TalentEffect.SPEED, 3),
+    ARCHER_WILD_1(Branch.ARCHER_WILD, 1, TalentEffect.MAGIC, 3),
+    ARCHER_WILD_2(Branch.ARCHER_WILD, 2, TalentEffect.RESIST_ALL, 10),
+    ARCHER_WILD_3(Branch.ARCHER_WILD, 3, TalentEffect.MAGIC, 4),
+    MAGE_POWER_1(Branch.MAGE_POWER, 1, TalentEffect.MAGIC, 3),
+    MAGE_POWER_2(Branch.MAGE_POWER, 2, TalentEffect.MAGIC, 4),
+    MAGE_POWER_3(Branch.MAGE_POWER, 3, TalentEffect.CRIT_DAMAGE, 25),
+    MAGE_WARD_1(Branch.MAGE_WARD, 1, TalentEffect.RESIST_ALL, 10),
+    MAGE_WARD_2(Branch.MAGE_WARD, 2, TalentEffect.LIFE, 15),
+    MAGE_WARD_3(Branch.MAGE_WARD, 3, TalentEffect.GUARD_START),
+    MAGE_WELL_1(Branch.MAGE_WELL, 1, TalentEffect.MANA, 15),
+    MAGE_WELL_2(Branch.MAGE_WELL, 2, TalentEffect.DEFEND_MANA, 2),
+    MAGE_WELL_3(Branch.MAGE_WELL, 3, TalentEffect.MANA, 15),
+    HEALER_MEND_1(Branch.HEALER_MEND, 1, TalentEffect.HEAL, 15),
+    HEALER_MEND_2(Branch.HEALER_MEND, 2, TalentEffect.POTION, 25),
+    HEALER_MEND_3(Branch.HEALER_MEND, 3, TalentEffect.HEAL, 20),
+    HEALER_LIGHT_1(Branch.HEALER_LIGHT, 1, TalentEffect.MAGIC, 3),
+    HEALER_LIGHT_2(Branch.HEALER_LIGHT, 2, TalentEffect.CRIT_CHANCE, 5),
+    HEALER_LIGHT_3(Branch.HEALER_LIGHT, 3, TalentEffect.MAGIC, 4),
+    HEALER_SHELTER_1(Branch.HEALER_SHELTER, 1, TalentEffect.RESIST_ALL, 10),
+    HEALER_SHELTER_2(Branch.HEALER_SHELTER, 2, TalentEffect.LIFE, 10),
+    HEALER_SHELTER_3(Branch.HEALER_SHELTER, 3, TalentEffect.DEFEND_MANA, 2),
 }
 
 /** Old names kept so earlier code and saves still find the forest. */

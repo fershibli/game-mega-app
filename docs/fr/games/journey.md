@@ -45,7 +45,7 @@ Chaque ennemi est **faible** face à une magie (une fois et demie les dégâts) 
 Si tout le groupe s'évanouit, il se réveille reposé à l'auberge, avec tout ce qu'il avait.
 
 ## Niveaux
-Les combats donnent de l'expérience et de l'or. À chaque nouveau niveau, vous choisissez un bonus : plus de vie, d'attaque, de défense, de mana ou de vitesse, ou un nouveau sort.
+Les combats donnent de l'expérience et de l'or. À chaque nouveau niveau, vous choisissez un bonus : plus de vie, d'attaque, de défense, de mana ou de vitesse, ou un nouveau sort. En mode **Classique**, les niveaux apportent plutôt des points et des talents : voir plus bas.
 
 ## Cinq régions
 La carte a des flèches pour passer d'une région à l'autre. Chacune s'ouvre quand le chef de la précédente s'est enfui.
@@ -77,3 +77,31 @@ Touchez le héros ou un ami pour voir sa fiche : dans le groupe sous la carte et
 - les sorts et les coups, avec leur mana et leur école.
 
 Touchez **Fermer**, ou en dehors de la carte, pour revenir. À la **boutique**, chaque pièce montre comment un chiffre changerait par rapport à ce que le héros porte maintenant, avec des mots, une flèche et une couleur : « Attaque : 15 → 18 ▲ » quand c'est mieux, « Défense : 14 → 11 ▼ » quand c'est moins bien.
+
+## Mode classique
+Choisissez **Simple** ou **Classique** en créant le héros ; vous pouvez changer quand vous voulez au **village**, sur la ligne **Mode** (pas au milieu d'un combat). Une aventure commencée avant les modes s'ouvre en Simple. Les deux modes racontent la même histoire, avec les mêmes régions, amis et chefs ; le Classique ajoute seulement quelques couches par-dessus.
+
+- **Points** : chaque nouveau niveau apporte **2 points** à répartir entre les cinq nombres. Un point donne Vie +4, Mana +3, Attaque +1, Défense +1 ou Vitesse +1. Au nouveau niveau, une carte s'affiche d'elle-même : touchez le **+** à côté d'un nombre (**Annuler** recommence), puis **Terminé**. Rien ne presse : ce que vous laissez vous attend sur la fiche, dans **Points et talents**.
+- **Talents** : tous les deux niveaux (2, 4, 6…), vous choisissez un talent. Chaque classe a trois branches de trois étapes, apprises dans l'ordre :
+
+| Classe | Branches |
+|---|---|
+| Chevalier | **Gardien** (plus de vie, un bouclier au début de chaque combat, résistances), **Lame** (coups critiques), **Bannière** (courage au début, potions plus fortes, un sac plus grand) |
+| Archère | **Œil vif** (coups critiques), **Pieds légers** (vitesse, un sac plus grand), **Magie des bois** (sorts plus forts, résistances) |
+| Mage | **Puissance** (sorts plus forts, critiques plus forts), **Protection** (résistances, vie, un bouclier au début), **Source de mana** (plus de mana, plus de mana rendu en se défendant) |
+| Guérisseuse | **Soins** (soigne plus, potions plus fortes), **Soleil** (sorts plus forts, coups critiques), **Abri** (résistances, vie, plus de mana rendu en se défendant) |
+
+- **Sorts** : les sorts de la classe arrivent d'eux-mêmes, un tous les deux niveaux.
+- **En combat**, une nouvelle partie de la fiche du héros : **Chance de coup critique** (certains coups frappent plus fort ; elle commence à 5 % et la vitesse l'augmente), **Coup critique** (un coup critique enlève 150 % de ce qu'enlève un coup normal, ou plus ; l'attaque l'augmente), **Puissance magique** (les sorts de Feu, Glace, Lumière, Nature et Arcane frappent avec elle ; l'attaque et le mana l'augmentent) et **Résistances**. Certains ennemis frappent avec le Feu, la Glace, la Nature ou l'Arcane, et une résistance rend ces coups moins douloureux (jusqu'à 60 %) ; le journal du combat dit quand elle aide. Les armures et les amulettes en donnent :
+
+| Pièce | Résistance |
+|---|---|
+| Gilet de cuir | Nature 10 % |
+| Cotte de mailles | Glace 15 % |
+| Armure de plaques | Feu 15 %, Glace 15 % |
+| Amulette de lune | Arcane 15 % |
+| Amulette d'étoile | Arcane 25 %, Feu 10 % |
+
+  Les amis jouent comme en Simple.
+- **Sac** : **10 places**. Chaque potion ou éther en prend une ; l'équipement n'en prend pas. Avec le sac plein, la boutique ne vend plus de potions ni d'éthers, et ce qu'un coffre ou un ami donne et qui ne rentre pas est vendu à moitié prix : l'or est pour vous.
+- **Changer de mode** : rien n'est perdu. Les bonus choisis en Simple et les points et talents du Classique restent gardés ; chaque mode utilise les siens. Les niveaux gagnés en Classique apportent aussi leurs bonus du Simple, qui attendent votre retour en Simple. Un sac avec plus de 10 objets les garde tous ; il n'accepte simplement plus rien tant qu'il n'y a pas de place.

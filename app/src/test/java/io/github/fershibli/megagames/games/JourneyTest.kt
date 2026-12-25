@@ -14,6 +14,13 @@ import io.github.fershibli.megagames.games.journey.HeroClass
 import io.github.fershibli.megagames.games.journey.Item
 import io.github.fershibli.megagames.games.journey.Journey
 import io.github.fershibli.megagames.games.journey.JourneyWorld
+import io.github.fershibli.megagames.games.journey.JourneyMode
+import io.github.fershibli.megagames.games.journey.Points
+import io.github.fershibli.megagames.games.journey.Talent
+import io.github.fershibli.megagames.games.journey.Branch
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 import io.github.fershibli.megagames.games.journey.Outcome
 import io.github.fershibli.megagames.games.journey.Regions
 import io.github.fershibli.megagames.games.journey.School
@@ -404,21 +411,35 @@ class JourneyTest {
         assertTrue(Friend.IARA in w.reserve)
     }
 
+    /** How many battles a whole journey took (more battles: more of them lost). */
+    private fun battles(result: String) = Regex("battles=(\\d+)").find(result)!!.groupValues[1].toInt()
+
     @Test
     fun theWholeJourneyCanBePlayedFollowingTheBestMove() {
-        // Easy and Medium: every class gets to the end, practising a little when needed.
+        // Easy and Medium: every class gets to the end, practising a little when needed. The
+        // classic mode, spending points and talents like a person might, is at least as winnable.
         for (d in listOf(Difficulty.EASY, Difficulty.MEDIUM)) for (c in HeroClass.entries) {
             val result = wholeJourney(c, d)
             assertFalse("$d $c: $result", result.startsWith("STUCK"))
+            val classic = wholeJourney(c, d, JourneyMode.CLASSIC)
+            assertFalse("$d $c classic: $classic", classic.startsWith("STUCK"))
+            assertTrue("$d $c classic: $classic, simple: $result", battles(classic) <= battles(result))
         }
-        // Hard asks for more practice, but a knight still makes it.
+        // Hard asks for more practice, but a knight still makes it, in both modes; in the classic
+        // one even spreading the points over all five numbers without a plan.
         val hard = wholeJourney(HeroClass.KNIGHT, Difficulty.HARD)
         assertFalse(hard, hard.startsWith("STUCK"))
+        for (smart in listOf(true, false)) {
+            val classic = wholeJourney(HeroClass.KNIGHT, Difficulty.HARD, JourneyMode.CLASSIC, smart)
+            assertFalse(classic, classic.startsWith("STUCK"))
+            assertTrue("classic: $classic, simple: $hard", battles(classic) <= battles(hard))
+        }
     }
 
-    private fun wholeJourney(cls: HeroClass, d: Difficulty): String {
-        var w = world(cls).copy(difficulty = d)
+    private fun wholeJourney(cls: HeroClass, d: Difficulty, mode: JourneyMode = JourneyMode.SIMPLE, smart: Boolean = true): String {
+        var w = world(cls).copy(difficulty = d, mode = mode)
         var battles = 0
+        var lost = 0
         for (region in Region.entries) {
             for (i in region.spots.indices) {
                 val id = Regions.id(region, i)
@@ -427,31 +448,36 @@ class JourneyTest {
                     // Rest and shop between fights, like a person would.
                     w = Journey.rest(w)
                     for (g in Gear.entries) if (w.gold >= g.price + 60) w = Journey.buy(w, g)
-                    while (w.gold >= 80 && w.potions < 6) w = Journey.buy(w, io.github.fershibli.megagames.games.journey.Item.POTION)
+                    while (w.gold >= 80 && w.potions < 6 && !Journey.bagFull(w)) w = Journey.buy(w, io.github.fershibli.megagames.games.journey.Item.POTION)
                     w = Journey.visit(w, id)
                     val b = w.battle
                     if (b != null) {
                         battles++
                         w = w.copy(battle = play(b, w.known))
+                        if (w.battle!!.outcome == Outcome.LOST) lost++
                         w = Journey.finish(w).let { it.copy(known = it.known + Foe.entries) }
                         // Not strong enough yet: practise on the battle before.
                         if (id !in w.cleared && i > 0) {
                             val practice = (0 until i).map { Regions.id(region, it) }.lastOrNull { Regions.spot(it).kind == SpotKind.BATTLE }
                             if (practice != null) {
                                 w = Journey.visit(Journey.rest(w), practice)
-                                w.battle?.let { pb -> w = Journey.finish(w.copy(battle = play(pb, w.known))) }
+                                w.battle?.let { pb ->
+                                    val played = play(pb, w.known)
+                                    if (played.outcome == Outcome.LOST) lost++
+                                    w = Journey.finish(w.copy(battle = played))
+                                }
                             }
                         }
                     }
-                    while (w.levelUps > 0) w = Journey.choose(w, Journey.choices(w).first)
+                    if (mode == JourneyMode.CLASSIC) w = growClassic(w, smart) else while (w.levelUps > 0) w = Journey.choose(w, Journey.choices(w).first)
                 }
-                if (id !in w.cleared) return "STUCK $region $i battles=$battles level=${w.hero!!.level}"
+                if (id !in w.cleared) return "STUCK $region $i battles=$battles lost=$lost level=${w.hero!!.level}"
             }
             assertTrue(Journey.chapterDone(w, region))
         }
         // Every friend was met on the way.
         assertEquals(Friend.entries.toSet(), Journey.friends(w).toSet())
-        return "battles=$battles level=${w.hero!!.level}"
+        return "battles=$battles lost=$lost level=${w.hero!!.level}"
     }
 
     @Test
@@ -551,5 +577,288 @@ class JourneyTest {
         // After buying, the sheet shows what the shop promised.
         val bought = Journey.buy(w.copy(gold = 500), Gear.STEEL_SWORD)
         assertEquals(18, Journey.sheet(bought, "hero").first { it.stat == Stat.ATK }.total)
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // The classic mode (item 36).
+    // ---------------------------------------------------------------------------------------
+
+    /** Spends the free points and learns the free talents like a person might: a few numbers by class, the branches in turn. */
+    private fun growClassic(w0: JourneyWorld, smart: Boolean = true): JourneyWorld {
+        var w = w0
+        val h = w.hero!!
+        val order = if (!smart) Stat.entries else when (h.heroClass) {
+            HeroClass.KNIGHT -> listOf(Stat.ATK, Stat.HP, Stat.DEF)
+            HeroClass.ARCHER -> listOf(Stat.ATK, Stat.SPD, Stat.HP)
+            HeroClass.MAGE -> listOf(Stat.ATK, Stat.MP, Stat.HP)
+            HeroClass.HEALER -> listOf(Stat.HP, Stat.MP, Stat.ATK)
+        }
+        var p = Points()
+        var k = h.points.total
+        repeat(Journey.freePoints(h)) { p = p.plus(order[k++ % order.size]) }
+        if (p.total > 0) w = Journey.spend(w, p)
+        while (Journey.freeTalents(w.hero!!) > 0) {
+            val next = Journey.nextTalents(w.hero!!)
+            w = Journey.learn(w, if (smart) next[w.hero!!.talents.size % next.size] else next.first())
+        }
+        return Journey.grew(w)
+    }
+
+    private fun classic(cls: HeroClass = HeroClass.KNIGHT) = Journey.start("Ana", cls, mode = JourneyMode.CLASSIC)
+
+    /** [w] with the hero at [level] (the waiting level ups of the simple mode left as they come). */
+    private fun atLevel(w: JourneyWorld, level: Int): JourneyWorld = Journey.gainXp(w, (1 until level).sumOf { Journey.xpFor(it) })
+
+    @Test
+    fun theDerivedNumbersComeFromTheNumbersTheGearAndTheTalents() {
+        val gear = setOf(Gear.STEEL_SWORD, Gear.PLATE, Gear.STAR_CHARM)
+        val w = classic().copy(owned = gear, worn = gear)
+        // The knight at level 1: attack 12 + 6, mana 8 + 20, speed 5.
+        val d = Journey.derived(w, "hero")
+        assertEquals(5 + 5 / 2, d.critChance)
+        assertEquals(150 + 5 * (18 / 10), d.critDamage)
+        assertEquals(18 + 28 / 10, d.magic)
+        // The plate gives Fire and Ice, the star charm Arcana and Fire.
+        assertEquals(mapOf(School.FIRE to 25, School.ICE to 15, School.ARCANE to 25), d.resist)
+        // Talents add on top; a resistance never passes the most it can reach.
+        val t = w.copy(hero = w.hero!!.copy(talents = listOf(Talent.KNIGHT_GUARD_1, Talent.KNIGHT_GUARD_2, Talent.KNIGHT_GUARD_3, Talent.KNIGHT_BLADE_1, Talent.KNIGHT_BLADE_2)))
+        val dt = Journey.derived(t, "hero")
+        assertEquals(d.critChance + 5, dt.critChance)
+        assertEquals(d.critDamage + 25, dt.critDamage)
+        assertEquals(mapOf(School.FIRE to 40, School.ICE to 30, School.ARCANE to 40, School.NATURE to 15), dt.resist)
+        val many = t.copy(worn = gear + Gear.STAR_CHARM).let { x -> x.copy(hero = x.hero!!.copy(talents = x.hero!!.talents)) }
+        assertTrue(Journey.derived(many, "hero").resist.values.all { it <= Journey.MAX_RESIST })
+        // In battle: the hero brings them in the classic mode; friends and the simple mode bring nothing.
+        val b = Journey.newBattle(t, 0, listOf(Foe.SLIME))
+        val hero = b.fighters.first { it.id == "hero" }
+        assertEquals(dt.critChance, hero.edge!!.crit)
+        assertEquals(dt.resist, hero.edge!!.resist)
+        assertNull(b.fighters.first { it.id == "BENTO" }.edge)
+        assertEquals(Journey.bagSize(t), b.bag)
+        val simple = Journey.newBattle(Journey.setMode(t, JourneyMode.SIMPLE), 0, listOf(Foe.SLIME))
+        assertTrue(simple.fighters.all { it.edge == null })
+        assertEquals(0, simple.bag)
+    }
+
+    @Test
+    fun criticalBlowsMagicPowerAndResistancesActInClassicBattles() {
+        val w = classic(HeroClass.MAGE).copy(owned = setOf(Gear.LEATHER), worn = setOf(Gear.LEATHER))
+        val b = battleWith(w, listOf(Foe.SLIME, Foe.SLIME))
+        val sure = b.copy(fighters = b.fighters.map { if (it.id == "hero") it.copy(edge = it.edge!!.copy(crit = 100)) else it })
+        val foe = b.fighters.indexOfFirst { !it.ally }
+        // A critical blow says so and hits harder than the same blow without it.
+        val plain = Journey.act(b.copy(fighters = b.fighters.map { if (it.id == "hero") it.copy(edge = it.edge!!.copy(crit = 0)) else it }), Action(Action.Kind.ATTACK, target = foe))
+        val crit = Journey.act(sure, Action(Action.Kind.ATTACK, target = foe))
+        val hitPlain = plain.events.first { it.kind == EventKind.DAMAGE }
+        val hitCrit = crit.events.first { it.kind == EventKind.DAMAGE }
+        assertFalse(hitPlain.crit)
+        assertTrue(hitCrit.crit)
+        assertTrue(hitCrit.amount > hitPlain.amount)
+        // Spells hit with the magic power: the mage's spark is stronger than in the simple mode.
+        val spark = Action(Action.Kind.SPELL, Spell.SPARK, foe)
+        val noCrit = b.copy(fighters = b.fighters.map { if (it.id == "hero") it.copy(edge = it.edge!!.copy(crit = 0)) else it })
+        val classicSpark = Journey.act(noCrit, spark).events.first { it.kind == EventKind.DAMAGE }.amount
+        val simpleSpark = Journey.act(battleWith(Journey.setMode(w, JourneyMode.SIMPLE), listOf(Foe.SLIME, Foe.SLIME)), spark).events.first { it.kind == EventKind.DAMAGE }.amount
+        assertTrue("$classicSpark > $simpleSpark", classicSpark > simpleSpark)
+        // Slimes hit with Nature; the leather vest softens it, and the log says so.
+        var e = b.copy(queue = listOf(foe) + b.queue.filter { it != foe })
+        e = e.copy(fighters = e.fighters.map { if (it.ally && it.id != "hero") it.copy(hp = 999, maxHp = 999) else it })
+        var softened = false
+        repeat(12) { k ->
+            val turn = Journey.act(e.copy(rng = k.toLong()), Action(Action.Kind.ATTACK, target = e.fighters.indexOfFirst { it.id == "hero" }))
+            val hit = turn.events.first { it.kind == EventKind.DAMAGE }
+            if (hit.softened == School.NATURE) softened = true
+        }
+        assertTrue(softened)
+        assertEquals(School.NATURE, Foe.SLIME.blow)
+    }
+
+    @Test
+    fun pointsComeWithEachLevelAndOnlyCountInClassic() {
+        var w = atLevel(classic(), 3)
+        val h = w.hero!!
+        assertEquals(3, h.level)
+        assertEquals(2 * Journey.POINTS_PER_LEVEL, Journey.freePoints(h))
+        w = Journey.spend(w, Points(hp = 1, atk = 3))
+        assertEquals(0, Journey.freePoints(w.hero!!))
+        // Knight at level 3: attack 12 + 2 x 2 + 3; life 60 + 2 x 8 + 4.
+        assertEquals(19, Journey.maxStats(w, "hero").atk)
+        assertEquals(80, Journey.maxStats(w, "hero").hp)
+        assertEquals(3, Journey.sheet(w, "hero").first { it.stat == Stat.ATK }.fromPoints)
+        // More than is free, or a negative point: nothing.
+        assertEquals(w, Journey.spend(w, Points(atk = 1)))
+        val fresh = atLevel(classic(), 3)
+        assertEquals(fresh, Journey.spend(fresh, Points(atk = 3, def = -1)))
+        // In the simple mode the points wait: the numbers are the simple ones, nothing can be spent.
+        val simple = Journey.setMode(w, JourneyMode.SIMPLE)
+        assertEquals(16, Journey.maxStats(simple, "hero").atk)
+        assertTrue(Journey.sheet(simple, "hero").all { it.fromPoints == 0 })
+        assertEquals(Journey.setMode(fresh, JourneyMode.SIMPLE), Journey.spend(Journey.setMode(fresh, JourneyMode.SIMPLE), Points(atk = 1)))
+    }
+
+    @Test
+    fun talentsGrowAlongABranchOneStepAfterTheOther() {
+        var w = atLevel(classic(), 4)
+        assertEquals(2, Journey.freeTalents(w.hero!!))
+        assertEquals(listOf(Talent.KNIGHT_GUARD_1, Talent.KNIGHT_BLADE_1, Talent.KNIGHT_BANNER_1), Journey.nextTalents(w.hero!!))
+        // Step 2 before step 1, or another class's talent: nothing.
+        assertEquals(w, Journey.learn(w, Talent.KNIGHT_GUARD_2))
+        assertEquals(w, Journey.learn(w, Talent.MAGE_POWER_1))
+        w = Journey.learn(Journey.learn(w, Talent.KNIGHT_GUARD_1), Talent.KNIGHT_GUARD_2)
+        assertEquals(listOf(Talent.KNIGHT_GUARD_1, Talent.KNIGHT_GUARD_2), w.hero!!.talents)
+        assertEquals(0, Journey.freeTalents(w.hero!!))
+        assertEquals(w, Journey.learn(w, Talent.KNIGHT_BLADE_1))
+        // Life +10 %: 60 + 3 x 8 = 84, then 92. The shield is up when a battle starts.
+        assertEquals(92, Journey.maxStats(w, "hero").hp)
+        val b = Journey.newBattle(w, 0, listOf(Foe.SLIME))
+        assertTrue(b.fighters.first { it.id == "hero" }.has(Status.SHIELD))
+        // Neither counts in the simple mode.
+        val simple = Journey.setMode(w, JourneyMode.SIMPLE)
+        assertEquals(84, Journey.maxStats(simple, "hero").hp)
+        assertTrue(Journey.newBattle(simple, 0, listOf(Foe.SLIME)).fighters.first { it.id == "hero" }.effects.isEmpty())
+        // With the whole tree learned there is nothing left to choose.
+        val all = atLevel(classic(), 20).let { x -> x.copy(hero = x.hero!!.copy(talents = Branch.of(HeroClass.KNIGHT).flatMap { it.steps })) }
+        assertEquals(0, Journey.freeTalents(all.hero!!))
+        assertTrue(Journey.nextTalents(all.hero!!).isEmpty())
+    }
+
+    @Test
+    fun inClassicTheClassSpellsComeWithTheLevels() {
+        val w = atLevel(classic(HeroClass.MAGE), 4)
+        // Level 4: the first two spells of the mage's list, without choosing.
+        assertEquals(HeroClass.MAGE.start + HeroClass.MAGE.later.take(2), Journey.spellsOf(w, "hero"))
+        assertEquals(Journey.spellsOf(w, "hero"), Journey.newBattle(w, 0, listOf(Foe.SLIME)).fighters.first { it.id == "hero" }.spells)
+        // In the simple mode they are chosen at the level ups, as before.
+        assertEquals(HeroClass.MAGE.start, Journey.spellsOf(Journey.setMode(w, JourneyMode.SIMPLE), "hero"))
+    }
+
+    @Test
+    fun theBagHoldsTenThingsAndWhatDoesNotFitIsSold() {
+        var w = classic().copy(gold = 500, potions = 8, ethers = 1)
+        assertEquals(Journey.BAG_SIZE, Journey.bagSize(w))
+        w = Journey.buy(w, Item.POTION)
+        assertEquals(10, Journey.bagUsed(w))
+        assertTrue(Journey.bagFull(w))
+        // Full: the shop sells nothing more.
+        assertEquals(w, Journey.buy(w, Item.POTION))
+        assertEquals(w, Journey.buy(w, Item.ETHER))
+        // A chest with the bag full: its two potions are sold for half their price.
+        val chest = Regions.FOREST[1]
+        val opened = Journey.visit(w.copy(cleared = setOf(0)), 1)
+        assertEquals(10, Journey.bagUsed(opened))
+        assertEquals(w.gold + chest.gold + chest.potions * Item.POTION.price / 2, opened.gold)
+        assertEquals(chest.potions * Item.POTION.price / 2, Journey.soldFor(w, chest.potions, 0))
+        // With room for one thing: a potion goes in (potions first), the other potion and the ether are sold.
+        val roomy = Journey.stow(w.copy(potions = 8), 2, 1)
+        assertEquals(9, roomy.potions)
+        assertEquals(1, roomy.ethers)
+        assertEquals(w.gold + Item.POTION.price / 2 + Item.ETHER.price / 2, roomy.gold)
+        // The simple mode has no limit; back in the classic one, nothing is taken away.
+        val simple = Journey.buy(Journey.setMode(w, JourneyMode.SIMPLE), Item.POTION)
+        assertEquals(11, Journey.bagUsed(simple))
+        val back = Journey.setMode(simple, JourneyMode.CLASSIC)
+        assertEquals(11, Journey.bagUsed(back))
+        assertEquals(back, Journey.buy(back, Item.POTION))
+        // The banner's last step makes room for four more.
+        val big = back.copy(hero = back.hero!!.copy(talents = Branch.KNIGHT_BANNER.steps))
+        assertEquals(Journey.BAG_SIZE + 4, Journey.bagSize(big))
+    }
+
+    @Test
+    fun withTheBagFullZecaPicksUpGoldInsteadOfPotions() {
+        val w = classic().copy(party = listOf(Friend.ZECA), potions = 9, ethers = 1)
+        val b0 = battleWith(w, listOf(Foe.SLIME), Friend.ZECA.name)
+        val foe = b0.fighters.indexOfFirst { !it.ally }
+        val big = b0.copy(fighters = b0.fighters.map { if (it.ally) it else it.copy(hp = 999, maxHp = 999) })
+        val stolen = (0L until 60L).map { Journey.act(big.copy(rng = it), Action(Action.Kind.SPELL, Spell.STEAL, foe)) }
+        assertTrue(stolen.all { it.potions == 9 && it.ethers == 1 })
+        assertTrue(stolen.flatMap { it.events }.none { it.kind == EventKind.STOLE && it.item != null })
+        assertTrue(stolen.any { it.loot > 0 })
+    }
+
+    @Test
+    fun switchingModesBackAndForthIsSafeAndPredictable() {
+        // A simple hero at level 5 with extras chosen, who later spends points and a talent in classic.
+        var w = atLevel(world(), 5)
+        while (w.levelUps > 0) w = Journey.choose(w, Journey.choices(w).first)
+        val simpleStats = Journey.maxStats(w, "hero")
+        val simpleSpells = Journey.spellsOf(w, "hero")
+        w = Journey.setMode(w, JourneyMode.CLASSIC)
+        assertTrue(Journey.needsGrowing(w))
+        w = Journey.learn(Journey.spend(w, Points(atk = 4, hp = 4)), Talent.KNIGHT_BLADE_1)
+        w = Journey.grew(w)
+        assertFalse(Journey.needsGrowing(w))
+        val classicStats = Journey.maxStats(w, "hero")
+        // Back and forth: each mode finds its own numbers exactly as it left them, the hero is the same.
+        var x = w
+        repeat(3) {
+            x = Journey.setMode(x, JourneyMode.SIMPLE)
+            assertEquals(simpleStats, Journey.maxStats(x, "hero"))
+            assertEquals(simpleSpells, Journey.spellsOf(x, "hero"))
+            assertEquals(0, x.levelUps)
+            x = Journey.setMode(x, JourneyMode.CLASSIC)
+            assertEquals(classicStats, Journey.maxStats(x, "hero"))
+        }
+        assertEquals(w, x)
+        // Levels gained in classic give the simple extras too: they wait for the simple mode.
+        val later = Journey.gainXp(w, Journey.xpFor(5))
+        assertEquals(1, later.levelUps)
+        assertTrue(Journey.needsGrowing(later))
+        assertEquals(1, Journey.setMode(later, JourneyMode.SIMPLE).levelUps)
+        assertFalse(Journey.needsGrowing(Journey.setMode(later, JourneyMode.SIMPLE)))
+        // Life above the simple maximum is brought down to it, never lost below.
+        val tired = w.copy(hp = mapOf("hero" to classicStats.hp))
+        assertEquals(simpleStats.hp, Journey.hp(Journey.setMode(tired, JourneyMode.SIMPLE), "hero"))
+        // Not in the middle of a battle.
+        val fighting = Journey.visit(w, 0)
+        assertEquals(fighting, Journey.setMode(fighting, JourneyMode.SIMPLE))
+    }
+
+    @Test
+    fun anOldSaveOpensInTheSimpleModeWithEverythingKept() {
+        var old = atLevel(world(HeroClass.ARCHER), 4).copy(gold = 77, potions = 14, cleared = setOf(0, 1, 2))
+        while (old.levelUps > 1) old = Journey.choose(old, Journey.choices(old).first)
+        // The save as it was written before the modes: no mode, no growth card, no points or talents.
+        val json = AppJson.parseToJsonElement(AppJson.encodeToString(JourneyWorld.serializer(), old)).jsonObject
+        val hero = json.getValue("hero").jsonObject
+        val stripped = JsonObject(json - "mode" - "grown" + ("hero" to JsonObject(hero - "points" - "talents")))
+        assertFalse("mode" in stripped || "points" in stripped.getValue("hero").jsonObject)
+        val back = AppJson.decodeFromString(JourneyWorld.serializer(), stripped.toString())
+        assertEquals(JourneyMode.SIMPLE, back.mode)
+        assertEquals(old, back)
+        assertEquals(Journey.maxStats(old, "hero"), Journey.maxStats(back, "hero"))
+        // Fourteen potions stay fourteen, even if the bag of the classic mode holds ten.
+        assertEquals(14, Journey.setMode(back, JourneyMode.CLASSIC).potions)
+        // A battle saved before the modes opens too, with nothing of the classic mode in it.
+        val fighting = Journey.visit(back, 0)
+        val battleJson = AppJson.parseToJsonElement(AppJson.encodeToString(JourneyWorld.serializer(), fighting)).jsonObject
+        val oldBattle = battleJson.getValue("battle").jsonObject.let { b ->
+            JsonObject(b - "bag" + ("fighters" to kotlinx.serialization.json.JsonArray(b.getValue("fighters").jsonArray.map { JsonObject(it.jsonObject - "edge") })))
+        }
+        val reopened = AppJson.decodeFromString(JourneyWorld.serializer(), JsonObject(battleJson + ("battle" to oldBattle)).toString())
+        assertEquals(fighting, reopened)
+    }
+
+    @Test
+    fun theGrowthCardShowsOnceALevelOnlyInClassic() {
+        val w = atLevel(classic(), 2)
+        assertTrue(Journey.needsGrowing(w))
+        assertFalse(Journey.needsGrowing(Journey.setMode(w, JourneyMode.SIMPLE)))
+        // Closed without spending: the points stay, the card waits for the next level.
+        val closed = Journey.grew(w)
+        assertFalse(Journey.needsGrowing(closed))
+        assertEquals(2, Journey.freePoints(closed.hero!!))
+        assertTrue(Journey.needsGrowing(Journey.gainXp(closed, Journey.xpFor(2))))
+        // A level 1 hero has nothing to spend.
+        assertFalse(Journey.needsGrowing(classic()))
+    }
+
+    @Test
+    fun aChangeLineNeverWrapsALoneNumberOrTriangle() {
+        val nb = '\u00A0'
+        assertEquals("Attack: 29${nb}→${nb}30${nb}▲", io.github.fershibli.megagames.games.journey.glueChange("Attack: 29 → 30 ▲"))
+        assertEquals("Défense : 14${nb}→${nb}11${nb}▼", io.github.fershibli.megagames.games.journey.glueChange("Défense : 14 → 11 ▼"))
+        // Arabic writes the arrow the other way.
+        assertEquals("الهجوم: 29${nb}←${nb}30${nb}▲", io.github.fershibli.megagames.games.journey.glueChange("الهجوم: 29 ← 30 ▲"))
     }
 }
