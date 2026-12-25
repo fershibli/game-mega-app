@@ -668,4 +668,69 @@ class JourneyUiTest {
         rule.onNodeWithTag("journey-ask-no").performClick()
         assertEquals(WalkMap.SPOTS[0].from, here())
     }
+
+    @Test
+    fun holdingAnArmKeepsWalkingAndLettingGoStops() {
+        // A long stretch of path to the right, with nothing on it.
+        seed(walking(at = Cell(2, 14), cleared = setOf(0)))
+        show()
+        rule.mainClock.autoAdvance = false
+        val arm = rule.onNodeWithTag("journey-walk-right")
+        arm.performTouchInput { down(center) }
+        rule.mainClock.advanceTimeBy(100)
+        rule.waitForIdle()
+        // One square at once, on the press.
+        assertEquals(Cell(3, 14), here())
+        // Held on: a pause, then square by square.
+        repeat(20) {
+            rule.mainClock.advanceTimeBy(100)
+            rule.waitForIdle()
+        }
+        val held = here()
+        assertTrue("$held", held.x > 3)
+        arm.performTouchInput { up() }
+        rule.waitForIdle()
+        val letGo = here()
+        // Let go: no step more, however long the wait.
+        repeat(30) {
+            rule.mainClock.advanceTimeBy(100)
+            rule.waitForIdle()
+        }
+        rule.mainClock.autoAdvance = true
+        assertEquals(letGo, here())
+        assertEquals(14, letGo.y)
+    }
+
+    @Test
+    fun aBattleLostInTheForestWakesTheGroupAtTheInnAndKeepsThePlace() {
+        val from = WalkMap.SPOTS[0].from
+        val w = Journey.visit(walking(at = from), WalkMap.id(0))
+        seed(w.copy(battle = w.battle!!.copy(outcome = io.github.fershibli.megagames.games.journey.Outcome.LOST)))
+        show()
+        rule.onNodeWithTag("journey-ok").performClick()
+        rule.waitForIdle()
+        // In the village, rested, with nothing lost; the place on the map is kept.
+        rule.onNodeWithTag("journey-to-map").assertExists()
+        val after = saved()
+        assertEquals(null, after.battle)
+        assertEquals(Journey.maxStats(after, "hero").hp, Journey.hp(after, "hero"))
+        rule.onNodeWithTag("journey-to-map").performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-walk-map").assertExists()
+        assertEquals(from, here())
+    }
+
+    @Test
+    fun whereAmIAlwaysOffersTheNextPlaceAndAScreenReaderCanWalkThere() {
+        // Just after Lia's rescue: the thicket is farther than the card looks around, and still listed.
+        seed(walking(at = WalkMap.SPOTS[4].from, cleared = (0..4).toSet()))
+        show()
+        val thicket = app.getString(io.github.fershibli.megagames.R.string.journey_spot_thicket)
+        val action = rule.onNodeWithTag("journey-walk-map").fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsActions.CustomActions]
+            .first { it.label.contains(thicket) }
+        rule.runOnIdle { action.action() }
+        settle()
+        rule.onNodeWithText("Fight now?", substring = true).assertExists()
+        assertEquals(WalkMap.SPOTS[5].from, here())
+    }
 }

@@ -1066,4 +1066,44 @@ class JourneyTest {
         // Nothing is left blocking the path: only the flags, the landmarks, the chests and the people.
         assertTrue(WalkMap.things(w).none { it is Thing.Foes || it is Thing.Captive })
     }
+
+    @Test
+    fun theNextPlaceIsAlwaysAmongWhatIsNearEvenWhenFarAway() {
+        // Just after Lia's rescue the thicket is 7 squares away, beyond the "Where am I?" radius,
+        // but it is the way on: it comes last in the list (and so in the screen reader's actions).
+        val w = standing(advanced().copy(cleared = (0..4).toSet()), WalkMap.SPOTS[4].from)
+        val thicket = Thing.Foes(5, WalkMap.SPOTS[5].at)
+        assertTrue(WalkMap.place(w).cell.steps(thicket.cell) > 6)
+        val near = WalkMap.nearby(w, 6)
+        assertEquals(thicket, near.last())
+        assertEquals(thicket, WalkMap.next(w))
+        // Once it is near, it is not listed twice; with the forest done, nothing is added.
+        val close = standing(w, WalkMap.SPOTS[5].from)
+        assertEquals(1, WalkMap.nearby(close, 6).count { it == thicket })
+        val done = advanced().copy(cleared = Regions.FOREST.indices.toSet())
+        assertNull(WalkMap.next(done))
+        assertTrue(WalkMap.nearby(standing(done, WalkMap.ENTRANCE), 6).all { it.cell.steps(WalkMap.ENTRANCE) <= 6 })
+        // A place met out of turn names the one whose turn it is.
+        assertEquals(1, WalkMap.toDo(advanced().copy(cleared = setOf(0)))!!.spot)
+    }
+
+    @Test
+    fun theClassicRulesCountInTheAdvancedMode() {
+        val w = Journey.gainXp(advanced(), Journey.xpFor(1))
+        assertTrue(JourneyMode.ADVANCED.classic && JourneyMode.ADVANCED.walks)
+        assertFalse(JourneyMode.CLASSIC.walks)
+        // The bag has its spaces, points can be spent and the growth card shows, as in Classic.
+        assertEquals(Journey.bagSize(w.copy(mode = JourneyMode.CLASSIC)), Journey.bagSize(w))
+        assertTrue(Journey.bagSize(w) < Int.MAX_VALUE)
+        assertTrue(Journey.needsGrowing(w))
+        val spent = Journey.spend(w, Points(atk = 1))
+        assertEquals(1, spent.hero!!.points.atk)
+        assertEquals(Journey.maxStats(spent.copy(mode = JourneyMode.CLASSIC), "hero"), Journey.maxStats(spent, "hero"))
+        assertEquals(Journey.derived(spent.copy(mode = JourneyMode.CLASSIC), "hero"), Journey.derived(spent, "hero"))
+        // A battle in Advanced carries the bag and the hero's edge, exactly as in Classic.
+        val b = Journey.visit(spent, WalkMap.id(0)).battle!!
+        val c = Journey.visit(spent.copy(mode = JourneyMode.CLASSIC), WalkMap.id(0)).battle!!
+        assertEquals(c.bag, b.bag)
+        assertEquals(c.fighters.first { it.id == "hero" }.edge, b.fighters.first { it.id == "hero" }.edge)
+    }
 }

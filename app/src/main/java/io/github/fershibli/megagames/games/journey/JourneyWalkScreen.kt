@@ -174,18 +174,27 @@ internal fun WalkScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld
         }
     }
 
-    /** Meets [t]: a question before a battle, practice or leaving; otherwise what happens is told at once. */
-    fun meet(t: Thing) {
+    /** Stops a walk under way and a held arm (before a card opens over the map). */
+    fun stop() {
         queue = emptyList()
         goal = null
         marked = null
         held = null
+    }
+
+    /** Meets [t]: a question before a battle, practice or leaving; otherwise what happens is told at once. */
+    fun meet(t: Thing) {
+        stop()
         val now = latest
-        fun first(spot: Int): String = res.getString(R.string.journey_walk_first, res.getString(Regions.spot(WalkMap.id(spot - 1)).label))
+        // "Not yet": names the place whose turn it is (the first one not done), not just the one before.
+        fun first(spot: Int): String {
+            val due = WalkMap.toDo(now)?.spot ?: (spot - 1)
+            return res.getString(R.string.journey_walk_first, res.getString(Regions.spot(WalkMap.id(due)).label))
+        }
         card = when (t) {
             is Thing.Foes, is Thing.Captive -> {
                 val spot = if (t is Thing.Foes) t.spot else (t as Thing.Captive).spot
-                val foes = things.firstOrNull { it is Thing.Foes && it.spot == spot } ?: t
+                val foes = WalkMap.things(now).firstOrNull { it is Thing.Foes && it.spot == spot } ?: t
                 if (Journey.canVisit(now, WalkMap.id(spot))) WalkCard.Ask(foes) else WalkCard.Say(res.getString(Regions.spot(WalkMap.id(spot)).label), thingArt(now, foes), listOf(first(spot)))
             }
             is Thing.Practice, is Thing.Exit -> WalkCard.Ask(t)
@@ -223,8 +232,9 @@ internal fun WalkScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld
             }
             is Thing.Person -> {
                 val sold = Journey.soldFor(now, t.villager.potions, 0)
-                val (next, talk) = WalkMap.talk(now, t.villager)
-                change { next }
+                val talk = WalkMap.talk(now, t.villager).second
+                // On the world as it is now (a turn just made is kept): the gift still comes only once.
+                change { WalkMap.talk(it, t.villager).first }
                 val lines = ArrayList(talk.lines.map { res.getString(it, talk.potions) })
                 if (talk.potions > 0 && sold > 0) lines += res.getString(R.string.journey_bag_sold, sold)
                 WalkCard.Say(res.getString(t.villager.label), WalkSprites.villager(t.villager), lines)
@@ -355,10 +365,10 @@ internal fun WalkScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld
                     )
                 }
                 val village = @Composable {
-                    RetroPill(stringResource(R.string.journey_village), { card = WalkCard.Ask(Thing.Exit(WalkMap.EXIT)) }, Modifier.testTag("journey-walk-village"))
+                    RetroPill(stringResource(R.string.journey_village), { stop(); card = WalkCard.Ask(Thing.Exit(WalkMap.EXIT)) }, Modifier.testTag("journey-walk-village"))
                 }
                 val where = @Composable {
-                    RetroButton(stringResource(R.string.journey_walk_where), PadIcon.LOOK, { down -> if (down) card = WalkCard.Where }, Modifier.testTag("journey-walk-where"), captionLines = 2)
+                    RetroButton(stringResource(R.string.journey_walk_where), PadIcon.LOOK, { down -> if (down) { stop(); card = WalkCard.Where } }, Modifier.testTag("journey-walk-where"), captionLines = 2)
                 }
                 if (!leftHanded) {
                     cross(); village(); where()

@@ -292,10 +292,25 @@ object WalkMap {
     /** Whether the hero stands next to [t] (and can meet it). */
     fun beside(w: JourneyWorld, t: Thing) = place(w).cell.steps(t.cell) == 1
 
-    /** Things within [radius] squares of the hero, nearest first: what the "Where am I?" card tells. */
+    /** The forest's first place not done yet (the one whose turn it is), or none with the forest done. */
+    fun toDo(w: JourneyWorld): MapSpot? = SPOTS.firstOrNull { id(it.spot) !in w.cleared }
+
+    /** What stands at the place whose turn it is: its enemies, or the chest or friend. */
+    fun next(w: JourneyWorld): Thing? {
+        val s = toDo(w) ?: return null
+        return things(w).firstOrNull { (it is Thing.Foes && it.spot == s.spot) || (it is Thing.Landmark && it.spot == s.spot) }
+    }
+
+    /**
+     * Things within [radius] squares of the hero, nearest first: what the "Where am I?" card tells
+     * (and what a screen reader can walk to). The place whose turn it is always comes too, last when
+     * it is farther away, so the way on is never missing.
+     */
     fun nearby(w: JourneyWorld, radius: Int = 6): List<Thing> {
         val here = place(w).cell
-        return things(w).filter { it.cell.steps(here) <= radius }.sortedBy { it.cell.steps(here) }
+        val near = things(w).filter { it.cell.steps(here) <= radius }.sortedBy { it.cell.steps(here) }
+        val next = next(w)
+        return if (next == null || next in near) near else near + next
     }
 
     /** The forest's place nearest the hero, to say where they are ("near the Clearing"). */
