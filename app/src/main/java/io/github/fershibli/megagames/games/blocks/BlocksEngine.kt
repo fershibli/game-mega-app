@@ -36,6 +36,12 @@ data class BlocksState(
      * piece of its level, as it had.
      */
     val round: Int? = null,
+    /**
+     * Very hard: trays dealt since the last one with a plus or a diagonal cross. Neither comes
+     * again until [Blocks.RARE_GAP] trays went by without them. A game saved before this rule
+     * starts as if the last one came long ago.
+     */
+    val traysSinceRare: Int = Blocks.RARE_GAP,
     val over: Boolean = false,
     /** Best score of this level when the game started (a higher score at the end is a new record). */
     val recordToBeat: Int = 0,
@@ -93,15 +99,21 @@ object Blocks {
      * Hard add the four-block shapes and the long hooks to the original set; Very hard deals every
      * piece, with the awkward ones (stairs, diagonals, the rectangle and the big square) often.
      * The plus is the rarest piece wherever it is dealt (Medium and Hard: half as often as the next
-     * rarest).
+     * rarest), and on Very hard the diagonal cross is as rare as the plus.
      */
     private val WEIGHTS = mapOf(
         //                              0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
         Difficulty.EASY to intArrayOf(6, 6, 5, 2, 0, 6, 5, 0, 2, 0, 0, 0, 2, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
         Difficulty.MEDIUM to intArrayOf(6, 8, 8, 6, 4, 8, 8, 4, 6, 1, 2, 4, 4, 2, 2, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
         Difficulty.HARD to intArrayOf(2, 4, 6, 6, 6, 6, 6, 6, 6, 1, 4, 6, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0),
-        Difficulty.VERY_HARD to intArrayOf(1, 1, 1, 2, 3, 1, 2, 3, 2, 1, 2, 2, 3, 3, 3, 2, 2, 3, 3, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2),
+        Difficulty.VERY_HARD to intArrayOf(1, 1, 1, 2, 3, 1, 2, 3, 2, 1, 2, 2, 3, 3, 3, 2, 2, 3, 3, 2, 2, 2, 3, 2, 2, 2, 2, 2, 1, 2, 2, 2),
     )
+
+    /**
+     * On Very hard, the plus and the diagonal cross never come in trays close together: after a
+     * tray with one of them, this many trays go by without either.
+     */
+    const val RARE_GAP = 3
 
     /** On Very hard, the share of trays chosen to get in the way (the others are dealt at random). */
     const val TRICKY_SHARE = 0.5f
@@ -181,9 +193,15 @@ object Blocks {
     fun newGame(d: Difficulty, seed: Long, recordToBeat: Int = 0): BlocksState {
         val size = sizeFor(d)
         val empty = List(size * size) { 0 }
-        val (tray, dealt) = deal(d, seed, 0, empty, size, round = 1)
-        return BlocksState(size, d, empty, tray, seed = seed, dealt = dealt, round = 1, recordToBeat = recordToBeat)
+        val deal = deal(d, seed, 0, empty, size, round = 1, traysSinceRare = RARE_GAP)
+        return BlocksState(
+            size, d, empty, deal.tray, seed = seed, dealt = deal.dealt, round = 1,
+            traysSinceRare = deal.traysSinceRare, recordToBeat = recordToBeat,
+        )
     }
+
+    /** A new tray, the trays dealt so far and, on Very hard, the trays since the last plus or cross. */
+    private class Deal(val tray: List<BlocksPiece?>, val dealt: Int, val traysSinceRare: Int)
 
     /**
      * Deals three pieces. Easy and Medium make sure at least one of them fits the board (when
@@ -191,18 +209,22 @@ object Blocks {
      * deals at random too, except that about half of the trays are [tricky]. Only the groups open
      * at [round] are dealt.
      */
-    private fun deal(d: Difficulty, seed: Long, dealt: Int, board: List<Int>, size: Int, round: Int?): Pair<List<BlocksPiece?>, Int> {
+    private fun deal(d: Difficulty, seed: Long, dealt: Int, board: List<Int>, size: Int, round: Int?, traysSinceRare: Int): Deal {
         val groups = groupsOpen(d, round)
         var n = dealt
         var tray: List<BlocksPiece?> = emptyList()
         repeat(if (d == Difficulty.HARD || d == Difficulty.VERY_HARD) 1 else 30) {
             val random = Random(seed * 1_000_003L + n * 7_919L)
             n++
-            if (d == Difficulty.VERY_HARD) return deal(random, board, size, groups) to n
+            if (d == Difficulty.VERY_HARD) {
+                tray = deal(random, board, size, groups, rareOk = traysSinceRare >= RARE_GAP)
+                val rare = tray.any { it!!.shape == PLUS || it.shape == CROSS }
+                return Deal(tray, n, if (rare) 0 else traysSinceRare + 1)
+            }
             tray = randomTray(d, random, groups)
-            if (tray.any { fitsAnywhere(board, size, it!!, d == Difficulty.EASY) }) return tray to n
+            if (tray.any { fitsAnywhere(board, size, it!!, d == Difficulty.EASY) }) return Deal(tray, n, traysSinceRare)
         }
-        return tray to n
+        return Deal(tray, n, traysSinceRare)
     }
 
     /** How often each shape is dealt on [d] with [groups] groups open. */
@@ -225,8 +247,9 @@ object Blocks {
     fun isEasy(shape: Int) = shape < ORIGINAL_SHAPES
     fun isHard(shape: Int) = GROUP_OF[shape] >= HARD_GROUP
 
-    private fun randomTray(d: Difficulty, random: Random, groups: Int): List<BlocksPiece?> {
-        val weights = weights(d, groups)
+    /** Three pieces at random; on Very hard, no plus or cross unless [rareOk]. */
+    private fun randomTray(d: Difficulty, random: Random, groups: Int, rareOk: Boolean = true): List<BlocksPiece?> {
+        val weights = weights(d, groups).let { w -> if (rareOk) w else without(w) { it == PLUS || it == CROSS } }
         val tray = MutableList(3) { BlocksPiece(draw(weights, random), random.nextInt(4), random.nextInt(COLORS)) }
         // Never two pluses in one tray, on any level: a second one is dealt again.
         val noPlus = without(weights) { it == PLUS }
@@ -234,7 +257,7 @@ object Blocks {
         for (i in tray.indices) if (tray[i].shape == PLUS) {
             if (plus) tray[i] = tray[i].copy(shape = draw(noPlus, random)) else plus = true
         }
-        if (d == Difficulty.VERY_HARD && groups > HARD_GROUP) balance(tray, random)
+        if (d == Difficulty.VERY_HARD && groups > HARD_GROUP) balance(tray, random, rareOk)
         return tray
     }
 
@@ -243,7 +266,7 @@ object Blocks {
      * piece nor with the plus, and every tray has at least one of the original pieces, so a tray of hard pieces
      * always leaves the player something to work with.
      */
-    private fun balance(tray: MutableList<BlocksPiece>, random: Random) {
+    private fun balance(tray: MutableList<BlocksPiece>, random: Random, rareOk: Boolean) {
         val all = weights(Difficulty.VERY_HARD, GROUPS.size)
         val cross = tray.indexOfFirst { it.shape == CROSS }
         if (cross >= 0) {
@@ -255,8 +278,8 @@ object Blocks {
         if (tray.none { isEasy(it.shape) }) {
             val slots = tray.indices.filter { it != cross }
             val i = slots[random.nextInt(slots.size)]
-            // The easy piece is no second plus, and no plus next to the cross.
-            val noPlus = cross >= 0 || tray.any { it.shape == PLUS }
+            // The easy piece is no second plus, no plus next to the cross, and no plus too soon after the last one.
+            val noPlus = cross >= 0 || tray.any { it.shape == PLUS } || !rareOk
             tray[i] = tray[i].copy(shape = draw(without(all) { !isEasy(it) || (noPlus && it == PLUS) }, random))
         }
     }
@@ -272,8 +295,8 @@ object Blocks {
     }
 
     /** A Very hard tray: tricky about [TRICKY_SHARE] of the time, otherwise at random. */
-    private fun deal(random: Random, board: List<Int>, size: Int, groups: Int): List<BlocksPiece?> {
-        val candidates = List(TRICKY_CANDIDATES) { randomTray(Difficulty.VERY_HARD, random, groups) }
+    private fun deal(random: Random, board: List<Int>, size: Int, groups: Int, rareOk: Boolean): List<BlocksPiece?> {
+        val candidates = List(TRICKY_CANDIDATES) { randomTray(Difficulty.VERY_HARD, random, groups, rareOk) }
         if (random.nextFloat() >= TRICKY_SHARE) return candidates.first()
         return tricky(board, size, candidates) ?: candidates.first()
     }
@@ -382,9 +405,14 @@ object Blocks {
         var tray = s.tray.toMutableList().also { it[slot] = null }.toList()
         var dealt = s.dealt
         var round = s.round
+        var traysSinceRare = s.traysSinceRare
         if (tray.all { it == null }) {
             round = round?.plus(1)
-            deal(s.difficulty, s.seed, s.dealt, board, s.size, round).let { tray = it.first; dealt = it.second }
+            deal(s.difficulty, s.seed, s.dealt, board, s.size, round, traysSinceRare).let {
+                tray = it.tray
+                dealt = it.dealt
+                traysSinceRare = it.traysSinceRare
+            }
         }
         val sinceClear = if (lines.isEmpty()) s.sinceClear + 1 else 0
         val combo = when {
@@ -393,7 +421,8 @@ object Blocks {
             else -> s.combo
         }
         val next = s.copy(
-            board = board, tray = tray, dealt = dealt, round = round, combo = combo, sinceClear = sinceClear,
+            board = board, tray = tray, dealt = dealt, round = round, traysSinceRare = traysSinceRare,
+            combo = combo, sinceClear = sinceClear,
             score = s.score + cells(piece).size / 2 + linePoints(lines.size) + comboPoints(combo, lines.size),
             lines = s.lines + lines.size,
         )
