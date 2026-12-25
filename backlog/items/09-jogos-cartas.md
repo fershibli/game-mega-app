@@ -1,11 +1,11 @@
 # 09 — Jogos novos de cartas
 
-Aprovados. Feito: Dominó (PR #199). Em andamento: Tranca (branch `clean-authorship/project-thread-jdqf3v`); os outros não começados. Cada jogo é um PR próprio. Reaproveitar `games/cards/` (cartas, baralho, desenho), o motor de truques (`games/tricks/`) e o `Handoff` para revezar o celular.
+Aprovados. Feito: Dominó (PR #199). Em andamento: Tranca (branch `clean-authorship/project-thread-jdqf3v`) e Canastra; os outros não começados. Cada jogo é um PR próprio. Reaproveitar `games/cards/` (cartas, baralho, desenho), o motor de truques (`games/tricks/`) e o `Handoff` para revezar o celular.
 
 | Jogo | Notas |
 |---|---|
 | Tranca | Rummy brasileiro parecido com o Buraco: reaproveitar boa parte do motor do Buraco (`games/buraco/`); as diferenças são as trancas (3 pretos), os curingas e a contagem. **Em andamento:** usa a mesa e o placar do Buraco (`games/cards/RummyTable.kt`); regras mais comuns no Brasil: sequências do 4 ao Ás ou trincas, o 2 sempre curinga (um por jogo), 3 vermelho baixa sozinho e vale ±100 pela canastra, 3 preto tranca o lixo, lixo só com a carta de cima num jogo na hora; uma mão por partida, a 2 ou 4 em duplas |
-| Canastra | Canastra clássica (2 baralhos com curingas, canastras de 7) |
+| Canastra | Canastra clássica (2 baralhos com curingas, canastras de 7). **Em andamento:** duas regras à escolha antes da partida. A brasileira é a padrão: sequências do mesmo naipe, sem coringas, um 2 curinga por jogo, lixo livre (só um 2 em cima tranca), morto só para quem já tem canastra, canastra limpa para bater. A clássica é a internacional: jogos do mesmo valor, 4 coringas, abrir com 50 pontos, lixo congelado, 3 vermelhos e pretos. Uma mão por partida, a 2 ou 4 em duplas. Ficaram de fora o samba (3 baralhos), o prêmio por bater de mão escondida e a partida em várias mãos |
 | 8 maluco | Descarte por naipe ou número; o 8 muda o naipe. De 2 a 4 jogadores |
 | Durak | Jogo russo de ataque e defesa, com trunfo; de 2 a 4 |
 | Hanafuda | Koi-koi com as 48 cartas de flores, desenhadas em Canvas (sem copiar arte de ninguém) |
