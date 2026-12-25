@@ -4,7 +4,7 @@
 
 **64 klassische Spiele in einer kleinen, privaten Android-App — gemacht für ältere Menschen.**
 
-Karten (13) · Brettspiele (14) · Rätsel (27) · Geschicklichkeitsspiele (5) · Zeitvertreib (5)
+Karten (12) · Brettspiele (15) · Rätsel (27) · Geschicklichkeitsspiele (5) · Zeitvertreib (5)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Deutsch** · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -55,7 +55,7 @@ Karten (13) · Brettspiele (14) · Rätsel (27) · Geschicklichkeitsspiele (5) �
 
 ## Die Spiele
 
-### 🃏 Karten · 13
+### 🃏 Karten · 12
 
 <table>
 <tr>
@@ -74,14 +74,14 @@ Karten (13) · Brettspiele (14) · Rätsel (27) · Geschicklichkeitsspiele (5) �
 </tr>
 <tr>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="Escova (Scopa)"><br><sub><b>Escova (Scopa)</b></sub></td>
-<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="Domino"><br><sub><b>Domino</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="Tranca (Canasta)"><br><sub><b>Tranca (Canasta)</b></sub></td>
+<td width="20%"></td>
 <td width="20%"></td>
 <td width="20%"></td>
 </tr>
 </table>
 
-### ♟️ Brettspiele · 14
+### ♟️ Brettspiele · 15
 
 <table>
 <tr>
@@ -103,7 +103,7 @@ Karten (13) · Brettspiele (14) · Rätsel (27) · Geschicklichkeitsspiele (5) �
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/morris.png" width="140" alt="Mühle"><br><sub><b>Mühle</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/mancala.png" width="140" alt="Mancala"><br><sub><b>Mancala</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/battleship.png" width="140" alt="Schiffe versenken"><br><sub><b>Schiffe versenken</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="Domino"><br><sub><b>Domino</b></sub></td>
 </tr>
 </table>
 

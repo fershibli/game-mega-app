@@ -4,7 +4,7 @@
 
 **64 款经典游戏，装在一个小巧、注重隐私的安卓应用里——专为老年人设计。**
 
-纸牌（13） · 棋类（14） · 益智（27） · 技巧游戏（5） · 休闲（5）
+纸牌（12） · 棋类（15） · 益智（27） · 技巧游戏（5） · 休闲（5）
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · **中文** · [العربية](README.ar.md)
 
@@ -55,7 +55,7 @@
 
 ## 游戏介绍
 
-### 🃏 纸牌 · 13
+### 🃏 纸牌 · 12
 
 <table>
 <tr>
@@ -74,14 +74,14 @@
 </tr>
 <tr>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="埃斯科瓦（凑十五）"><br><sub><b>埃斯科瓦（凑十五）</b></sub></td>
-<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="多米诺骨牌"><br><sub><b>多米诺骨牌</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="特兰卡（卡纳斯塔）"><br><sub><b>特兰卡（卡纳斯塔）</b></sub></td>
+<td width="20%"></td>
 <td width="20%"></td>
 <td width="20%"></td>
 </tr>
 </table>
 
-### ♟️ 棋类 · 14
+### ♟️ 棋类 · 15
 
 <table>
 <tr>
@@ -103,7 +103,7 @@
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/morris.png" width="140" alt="九子棋"><br><sub><b>九子棋</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/mancala.png" width="140" alt="播棋"><br><sub><b>播棋</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/battleship.png" width="140" alt="海战棋"><br><sub><b>海战棋</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="多米诺骨牌"><br><sub><b>多米诺骨牌</b></sub></td>
 </tr>
 </table>
 

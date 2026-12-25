@@ -4,7 +4,7 @@
 
 **64 classic games in one tiny, private Android app — designed for older adults.**
 
-Cards (13) · Board games (14) · Puzzles (27) · Dexterity games (5) · Pastimes (5)
+Cards (12) · Board games (15) · Puzzles (27) · Dexterity games (5) · Pastimes (5)
 
 🌐 **English** · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -55,7 +55,7 @@ Cards (13) · Board games (14) · Puzzles (27) · Dexterity games (5) · Pastime
 
 ## The games
 
-### 🃏 Cards · 13
+### 🃏 Cards · 12
 
 <table>
 <tr>
@@ -74,14 +74,14 @@ Cards (13) · Board games (14) · Puzzles (27) · Dexterity games (5) · Pastime
 </tr>
 <tr>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="Escova (scopa)"><br><sub><b>Escova (scopa)</b></sub></td>
-<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="Dominoes"><br><sub><b>Dominoes</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="Tranca (canasta)"><br><sub><b>Tranca (canasta)</b></sub></td>
+<td width="20%"></td>
 <td width="20%"></td>
 <td width="20%"></td>
 </tr>
 </table>
 
-### ♟️ Board games · 14
+### ♟️ Board games · 15
 
 <table>
 <tr>
@@ -103,7 +103,7 @@ Cards (13) · Board games (14) · Puzzles (27) · Dexterity games (5) · Pastime
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/morris.png" width="140" alt="Nine Men’s Morris"><br><sub><b>Nine Men’s Morris</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/mancala.png" width="140" alt="Mancala"><br><sub><b>Mancala</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/battleship.png" width="140" alt="Battleship"><br><sub><b>Battleship</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="Dominoes"><br><sub><b>Dominoes</b></sub></td>
 </tr>
 </table>
 

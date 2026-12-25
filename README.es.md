@@ -4,7 +4,7 @@
 
 **64 juegos clásicos en una aplicación Android pequeña y privada, pensada para personas mayores.**
 
-Cartas (13) · Juegos de mesa (14) · Rompecabezas (27) · Juegos de destreza (5) · Pasatiempos (5)
+Cartas (12) · Juegos de mesa (15) · Rompecabezas (27) · Juegos de destreza (5) · Pasatiempos (5)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · **Español** · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -55,7 +55,7 @@ Cartas (13) · Juegos de mesa (14) · Rompecabezas (27) · Juegos de destreza (5
 
 ## Los juegos
 
-### 🃏 Cartas · 13
+### 🃏 Cartas · 12
 
 <table>
 <tr>
@@ -74,14 +74,14 @@ Cartas (13) · Juegos de mesa (14) · Rompecabezas (27) · Juegos de destreza (5
 </tr>
 <tr>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="Escoba"><br><sub><b>Escoba</b></sub></td>
-<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="Dominó"><br><sub><b>Dominó</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="Tranca (canasta)"><br><sub><b>Tranca (canasta)</b></sub></td>
+<td width="20%"></td>
 <td width="20%"></td>
 <td width="20%"></td>
 </tr>
 </table>
 
-### ♟️ Juegos de mesa · 14
+### ♟️ Juegos de mesa · 15
 
 <table>
 <tr>
@@ -103,7 +103,7 @@ Cartas (13) · Juegos de mesa (14) · Rompecabezas (27) · Juegos de destreza (5
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/morris.png" width="140" alt="Juego del molino"><br><sub><b>Juego del molino</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/mancala.png" width="140" alt="Mancala"><br><sub><b>Mancala</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/battleship.png" width="140" alt="Batalla naval"><br><sub><b>Batalla naval</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="Dominó"><br><sub><b>Dominó</b></sub></td>
 </tr>
 </table>
 

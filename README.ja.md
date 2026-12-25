@@ -4,7 +4,7 @@
 
 **昔ながらのゲーム64種類を、小さくて安心なAndroidアプリ1つに。ご年配の方のために作りました。**
 
-トランプ（13） · ボードゲーム（14） · パズル（27） · 腕だめしゲーム（5） · おたのしみ（5）
+トランプ（12） · ボードゲーム（15） · パズル（27） · 腕だめしゲーム（5） · おたのしみ（5）
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · **日本語** · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -55,7 +55,7 @@
 
 ## ゲームの紹介
 
-### 🃏 トランプ · 13
+### 🃏 トランプ · 12
 
 <table>
 <tr>
@@ -74,14 +74,14 @@
 </tr>
 <tr>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="エスコバ（スコパ）"><br><sub><b>エスコバ（スコパ）</b></sub></td>
-<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="ドミノ"><br><sub><b>ドミノ</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="トランカ（カナスタ）"><br><sub><b>トランカ（カナスタ）</b></sub></td>
+<td width="20%"></td>
 <td width="20%"></td>
 <td width="20%"></td>
 </tr>
 </table>
 
-### ♟️ ボードゲーム · 14
+### ♟️ ボードゲーム · 15
 
 <table>
 <tr>
@@ -103,7 +103,7 @@
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/morris.png" width="140" alt="ナイン・メンズ・モリス"><br><sub><b>ナイン・メンズ・モリス</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/mancala.png" width="140" alt="マンカラ"><br><sub><b>マンカラ</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/battleship.png" width="140" alt="海戦ゲーム"><br><sub><b>海戦ゲーム</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="ドミノ"><br><sub><b>ドミノ</b></sub></td>
 </tr>
 </table>
 
