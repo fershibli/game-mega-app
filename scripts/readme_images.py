@@ -78,15 +78,24 @@ def with_shadow(image, pad):
     shadow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
     alpha = image.getchannel("A").point(lambda a: a * 70 // 255)
     shadow.paste((0, 0, 0, 255), (pad, pad + pad // 3), alpha)
-    canvas = Image.alpha_composite(canvas, shadow.filter(ImageFilter.GaussianBlur(pad / 2)))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(pad / 3))
+    # The faintest edge of the shadow would turn into a grey haze once the colors are reduced: cut it off.
+    shadow.putalpha(shadow.getchannel("A").point(lambda a: 0 if a < 16 else a))
+    canvas = Image.alpha_composite(canvas, shadow)
     canvas.alpha_composite(image, (pad, pad))
     return canvas
 
 
 def save_png(image, path, colors=256):
-    """Saves with a palette (keeping transparency), so the file stays small."""
+    """Saves with a palette, so the file stays small, keeping the fully transparent pixels exactly transparent."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    image.quantize(colors=colors, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(path, optimize=True)
+    image = image.convert("RGBA")
+    quantized = image.quantize(colors=colors - 1, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+    palette = quantized.getpalette(rawmode="RGBA")
+    clear = len(palette) // 4  # one more entry, fully transparent
+    quantized.paste(clear, mask=image.getchannel("A").point(lambda a: 255 if a == 0 else 0))
+    quantized.putpalette(palette + [0, 0, 0, 0], rawmode="RGBA")
+    quantized.save(path, optimize=True)
 
 
 def read_tour(lang):
