@@ -55,6 +55,13 @@ jobs:
           path: ~/.m2/repository/org/robolectric
           key: robolectric-jars-${{ steps.robolectric.outputs.version }}
 
+      # Luck checks (app/src/test/.../luck) play many games of a game's dealer with fixed seeds and
+      # fail when the numbers that make it fair drift out of their bands. They run on their own
+      # first, in a few seconds, so a luck problem shows as its own red step; they run again below
+      # with every other test.
+      - name: Luck checks
+        run: ./gradlew --no-daemon testDebugUnitTest --tests 'io.github.fershibli.megagames.luck.*'
+
       - name: Unit tests, UI tests (Robolectric) and lint
         run: ./gradlew --no-daemon testDebugUnitTest lintDebug
 
