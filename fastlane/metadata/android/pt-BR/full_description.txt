@@ -1,10 +1,10 @@
-61 jogos clássicos num app pequeno, pensado para os idosos jogarem com conforto: peças grandes, contraste claro, zoom em todos os tabuleiros e botões ao alcance do polegar.
+64 jogos clássicos num app pequeno, pensado para os idosos jogarem com conforto: peças grandes, contraste claro, zoom em todos os tabuleiros e botões ao alcance do polegar.
 
 JOGOS
-• Cartas: Paciência · Buraco · Cacheta · Truco · Paciência Spider · Células livres · Pirâmide · Sueca · Bisca · Copas · Escova
+• Cartas: Paciência · Buraco · Cacheta · Truco · Paciência Spider · Células livres · Pirâmide · Sueca · Bisca · Copas · Escova · Dominó · Tranca
 • Tabuleiro: Gamão · Reversi · Damas · Xadrez · Xadrez chinês · Xadrez coreano · Shogi · Go · Cinco em linha · Quatro em linha · Ludo · Trilha · Mancala · Batalha naval
 • Quebra-cabeças: Sudoku · Mahjong · Palavras cruzadas · Encanamento · Ligue as cores · Pontinhos · Cubo mágico · Quebra-cabeça de blocos · Gotas de cor · Resta um · Jogo da memória · Siga as cores · Nonograma · Kakuro · Sudoku de somas · Caça-palavras · Anagramas · Palavra do dia · Adivinhe a palavra · Criptograma · Labirinto · Apague as luzes · Empurra-caixas · Junta números · Tangram · Estacionamento · Garrafas coloridas
-• Jogos de destreza: Cobrinha · Pinball · Atravessar vias · Argolas na água
+• Jogos de destreza: Cobrinha · Pinball · Atravessar vias · Argolas na água · Pula Gatinho
 • Passatempos: Bichinho · Fazenda · Trilha da vida · Jornada · Aquário
 
 Nos jogos de tabuleiro e nos de cartas com adversário, você joga contra o computador ou com outras pessoas, passando o celular de mão em mão.

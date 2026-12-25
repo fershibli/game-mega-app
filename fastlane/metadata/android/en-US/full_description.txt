@@ -1,10 +1,10 @@
-61 classic games in one small app, designed so older adults can play comfortably: big pieces, clear contrast, zoom on every board and buttons within reach of the thumb.
+64 classic games in one small app, designed so older adults can play comfortably: big pieces, clear contrast, zoom on every board and buttons within reach of the thumb.
 
 GAMES
-• Cards: Solitaire · Buraco (canasta) · Cacheta (rummy) · Truco (bluff) · Spider · Free Cells · Pyramid · Sueca (trumps) · Bisca (briscola) · Hearts · Escova (scopa)
+• Cards: Solitaire · Buraco (canasta) · Cacheta (rummy) · Truco (bluff) · Spider · Free Cells · Pyramid · Sueca (trumps) · Bisca (briscola) · Hearts · Escova (scopa) · Dominoes · Tranca (canasta)
 • Board games: Backgammon · Reversi · Checkers · Chess · Chinese chess · Korean chess · Shogi · Go · Gomoku · Four in a row · Ludo · Nine Men’s Morris · Mancala · Battleship
 • Puzzles: Sudoku · Mahjong · Crossword · Pipes · Connect · Dots · Magic cube · Block puzzle · Color drops · Peg solitaire · Find the pairs · Follow the colors · Nonogram · Kakuro · Killer sudoku · Word search · Anagrams · Word of the day · Guess the word · Cryptogram · Maze · Switch off the lights · Box pusher · Number merge · Tangram · Parking lot · Color bottles
-• Dexterity games: Snake · Pinball · Crossing roads · Water rings
+• Dexterity games: Snake · Pinball · Crossing roads · Water rings · Kitty Hop
 • Pastimes: Pet friend · Farm · Life trail · Journey · Aquarium
 
 In board games and card games with opponents, you play against the computer or with other people, passing the phone around.
