@@ -1,6 +1,9 @@
 package io.github.fershibli.megagames.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -74,15 +77,25 @@ fun BigButton(
     bigText: Boolean = false,
 ) {
     ButtonShell(onClick, modifier, style, enabled, compact) { fg, alpha ->
+        val style = if (bigText) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.labelLarge
+        val marquee = LocalLongText.current == LongText.MARQUEE
+        BoxWithConstraints(contentAlignment = Alignment.Center) {
+        // With big letters in a narrow button, the picture gives its room to the words when even the
+        // smallest letters would not fit beside it: the word is what tells the button apart.
+        val measurer = rememberTextMeasurer()
+        val iconRoom = with(LocalDensity.current) { 36.dp.toPx() }
+        val showIcon = icon != null && (text.isEmpty() || marquee || !constraints.hasBoundedWidth || remember(text, constraints.maxWidth, measurer) {
+            val longest = text.split(' ').filter { it.isNotEmpty() }.maxOfOrNull { measurer.measure(it, style.copy(fontSize = 11.sp)).size.width } ?: 0
+            longest <= constraints.maxWidth - iconRoom
+        })
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-            if (icon != null) {
+            if (icon != null && showIcon) {
                 IconView(icon, fg.copy(alpha = alpha), size = 26.dp)
                 if (text.isNotEmpty()) Spacer(Modifier.width(10.dp))
             }
             if (text.isNotEmpty()) {
-                val style = if (bigText) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.labelLarge
                 val lines = if (' ' in text.trim()) 2 else 1
-                if (LocalLongText.current == LongText.MARQUEE) {
+                if (marquee) {
                     // In dialogs the letters keep the chosen size and a label that does not fit scrolls.
                     MarqueeText(
                         text,
@@ -102,6 +115,7 @@ fun BigButton(
                     )
                 }
             }
+        }
         }
     }
 }
