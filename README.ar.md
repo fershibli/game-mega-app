@@ -4,9 +4,9 @@
 
 # Mili Games
 
-**61 لعبة كلاسيكية في تطبيق أندرويد صغير يحترم خصوصيتك، صُمم لكبار السن.**
+**64 لعبة كلاسيكية في تطبيق أندرويد صغير يحترم خصوصيتك، صُمم لكبار السن.**
 
-ألعاب الورق (11) · ألعاب اللوحة (14) · ألغاز (27) · ألعاب المهارة (4) · تسلية (5)
+ألعاب الورق (13) · ألعاب اللوحة (14) · ألغاز (27) · ألعاب المهارة (5) · تسلية (5)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · **العربية**
 
@@ -17,7 +17,7 @@
 ![APK about 4.5 MB](https://img.shields.io/badge/APK-~4.5%20MB-blue)
 ![No permissions](https://img.shields.io/badge/permissions-none-brightgreen)
 
-<img src="docs/screenshots/home.png" width="220" alt="الشاشة الرئيسية مع صور الألعاب"> <img src="docs/screenshots/game_mahjong_easy.png" width="220" alt="ماهجونغ"> <img src="docs/screenshots/game_backgammon.png" width="220" alt="طاولة الزهر">
+<img src="docs/screenshots/readme/banner.png" alt="الشاشة الرئيسية، صورة لكل فئة">
 
 </div>
 
@@ -31,15 +31,19 @@
 3. [مصمم لكبار السن](#مصمم-لكبار-السن)
 4. [التثبيت](#التثبيت)
 5. [لماذا يمكنك الوثوق به](#لماذا-يمكنك-الوثوق-به)
-6. [لقطات الشاشة](#لقطات-الشاشة)
-7. [التوثيق](#التوثيق)
-8. [البناء من الشيفرة المصدرية](#البناء-من-الشيفرة-المصدرية)
-9. [صنع بمساعدة الذكاء الاصطناعي](#صنع-بمساعدة-الذكاء-الاصطناعي)
-10. [الترخيص](#الترخيص)
+6. [التوثيق](#التوثيق)
+7. [البناء من الشيفرة المصدرية](#البناء-من-الشيفرة-المصدرية)
+8. [صنع بمساعدة الذكاء الاصطناعي](#صنع-بمساعدة-الذكاء-الاصطناعي)
+9. [الترخيص](#الترخيص)
 
 ## أبرز المزايا
 
-- **61 لعبة** في خمس فئات، ولمعظمها ثلاثة مستويات: **سهل / متوسط / صعب**.
+<table>
+<tr>
+<td width="300" valign="top"><img src="docs/screenshots/readme/tour.webp" width="280" alt="جولة قصيرة بين الفئات حتى فتح «صديقي الأليف»"></td>
+<td valign="top">
+
+- **64 لعبة** في خمس فئات، ولمعظمها ثلاثة مستويات: **سهل / متوسط / صعب**.
 - **الألغاز تُصنع في لحظتها** (سودوكو، ماهجونغ، الأنابيب، صِل الألوان، الكلمات المتقاطعة…)، فلا تتكرر أبدًا، وكل لغز منها **يمكن حله دائمًا**.
 - **منافسون من الكمبيوتر** في كل ألعاب الورق والطاولة التي فيها خصم، أو **مرّروا الهاتف** للعب مع أشخاص آخرين.
 - **التكبير بإصبعين في كل لعبة**، والتكبير بإصبع واحد في وضع اليد الواحدة.
@@ -47,28 +51,134 @@
 - **10 لغات**: الإنجليزية، والبرتغالية (البرازيل)، والإسبانية، والفرنسية، والإيطالية، والألمانية، والروسية، واليابانية، والصينية المبسطة، والعربية. الترجمة تشمل الواجهة *و*قواميس الكلمات المتقاطعة.
 - **صغير وخفيف**: نحو **4.5 ميغابايت**، مكتوب بلغة Kotlin الأصلية مع Jetpack Compose، بلا محرك ألعاب وبلا صور: كل الرسوم مرسومة بالشيفرة.
 
+</td>
+</tr>
+</table>
+
 ## الألعاب
 
-- **ألعاب الورق:** سوليتير، بوراكو (كاناستا)، كاشيتا (رامي)، تروكو (خداع)، سوليتير العنكبوت، الخلايا الحرة، الهرم، سويكا (الحكم)، بيسكا (بريسكولا)، القلوب، إسكوفا (سكوبا)
-- **ألعاب اللوحة:** طاولة الزهر، ريفيرسي، الداما، الشطرنج، الشطرنج الصيني، الشطرنج الكوري، الشوغي، غو، غوموكو، أربعة في صف، لودو، لعبة الطاحونة، المنقلة، المعركة البحرية
-- **ألغاز:** سودوكو، ماهجونغ، الكلمات المتقاطعة، الأنابيب، صِل الألوان، النقاط، المكعب السحري، لغز المكعبات، قطرات ملونة، سوليتير الأوتاد، لعبة الذاكرة، اتبع الألوان، الرسم بالأرقام، كاكورو، سودوكو المجاميع، البحث عن الكلمات، ترتيب الحروف، كلمة اليوم، خمّن الكلمة، الكلمات المشفرة، متاهة، أطفئ الأنوار، ادفع الصناديق، ادمج الأرقام، تانغرام، موقف السيارات، زجاجات الألوان
-- **ألعاب المهارة:** الثعبان، الكرة والدبابيس، عبور الطرق، حلقات في الماء
-- **تسلية:** صديقي الأليف، المزرعة، درب الحياة، الرحلة، حوض السمك
+### 🃏 ألعاب الورق · 13
 
-الألعاب العشر الأولى بمزيد من التفصيل:
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/solitaire.png" width="140" alt="سوليتير"><br><sub><b>سوليتير</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/buraco.png" width="140" alt="بوراكو (كاناستا)"><br><sub><b>بوراكو (كاناستا)</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/cacheta.png" width="140" alt="كاشيتا (رامي)"><br><sub><b>كاشيتا (رامي)</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/truco.png" width="140" alt="تروكو (خداع)"><br><sub><b>تروكو (خداع)</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/spider.png" width="140" alt="سوليتير العنكبوت"><br><sub><b>سوليتير العنكبوت</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/freecell.png" width="140" alt="الخلايا الحرة"><br><sub><b>الخلايا الحرة</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pyramid.png" width="140" alt="الهرم"><br><sub><b>الهرم</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/sueca.png" width="140" alt="سويكا (الحكم)"><br><sub><b>سويكا (الحكم)</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/bisca.png" width="140" alt="بيسكا (بريسكولا)"><br><sub><b>بيسكا (بريسكولا)</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/hearts.png" width="140" alt="القلوب"><br><sub><b>القلوب</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="إسكوفا (سكوبا)"><br><sub><b>إسكوفا (سكوبا)</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="الدومينو"><br><sub><b>الدومينو</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="ترانكا (كاناستا)"><br><sub><b>ترانكا (كاناستا)</b></sub></td>
+<td width="20%"></td>
+<td width="20%"></td>
+</tr>
+</table>
 
-| | اللعبة | ما هي | كيف تتغير الصعوبة |
-|---|---|---|---|
-| <img src="docs/screenshots/game_sudoku.png" width="70"> | **سودوكو** | لغز الأرقام الكلاسيكي 9×9، مع ملاحظات وتلميحات وتراجع | 40 → 32 → 26 رقمًا في البداية؛ الأخطاء تظهر بالأحمر في السهل والمتوسط |
-| <img src="docs/screenshots/game_solitaire.png" width="70"> | **سوليتير** | كلوندايك؛ اضغط على ورقة فتنتقل إلى أفضل مكان | سحب ورقة واحدة → سحب 3 أوراق → سحب 3 أوراق مع 3 دورات فقط للرزمة |
-| <img src="docs/screenshots/game_buraco.png" width="70"> | **بوراكو** | لعبة الورق البرازيلية ضد الكمبيوتر (رزمتان، ورقة 2 جوكر، أوراق احتياطية، كاناستا) | كمبيوتر أذكى: يأخذ الكومة بحكمة، ويحافظ على الجوكر، ويتجنب أن يعطيك أوراقًا مفيدة |
-| <img src="docs/screenshots/game_backgammon.png" width="70"> | **طاولة الزهر** | القواعد الكاملة (الحاجز، ضرب القطع، إخراج القطع، الغامون) | من كمبيوتر «عفوي» إلى كمبيوتر يتوقع الرمية التالية (expectimax) |
-| <img src="docs/screenshots/game_mahjong_easy.png" width="70"> | **ماهجونغ** | ماهجونغ سوليتير بقطع ثلاثية الأبعاد؛ القطع المحجوزة باهتة | 48 → 96 → 144 قطعة (السلحفاة الكلاسيكية) |
-| <img src="docs/screenshots/game_reversi.png" width="70"> | **ريفيرسي** | عُطيل ضد الكمبيوتر؛ الحركات الممكنة معروضة | بحث ألفا-بيتا بعمق 1 → 3 → 6 (نهاية مثالية) |
-| <img src="docs/screenshots/game_crossword_easy.png" width="70"> | **الكلمات المتقاطعة** | شبكة جديدة في كل مرة، بلغتك | أزرار الحروف → لوحة مفاتيح كاملة؛ لا يُظهر الأخطاء في المستوى الصعب (بالعربية: أزرار الحروف دائمًا) |
-| <img src="docs/screenshots/game_pipes.png" width="70"> | **الأنابيب** | أدِر قطع الأنابيب حتى يصل الماء إلى كل مكان | 5×5 → 7×7 → 9×9 |
-| <img src="docs/screenshots/game_connect.png" width="70"> | **صِل الألوان** | صِل النقاط التي لها اللون نفسه دون أن تتقاطع الخطوط | 5×5/4 ألوان → 7×7/6 → 9×9/8؛ في المتوسط والصعب يجب ملء اللوحة كلها |
-| <img src="docs/screenshots/game_dots.png" width="70"> | **النقاط** | صِل النقاط التي لها اللون نفسه؛ أغلق مربعًا لتزيل لونًا كاملًا | لوحة أكبر، وألوان أكثر، وحركات أقل |
+### ♟️ ألعاب اللوحة · 14
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/backgammon.png" width="140" alt="طاولة الزهر"><br><sub><b>طاولة الزهر</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/reversi.png" width="140" alt="ريفيرسي"><br><sub><b>ريفيرسي</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/checkers.png" width="140" alt="الداما"><br><sub><b>الداما</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/chess.png" width="140" alt="الشطرنج"><br><sub><b>الشطرنج</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/xiangqi.png" width="140" alt="الشطرنج الصيني"><br><sub><b>الشطرنج الصيني</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/janggi.png" width="140" alt="الشطرنج الكوري"><br><sub><b>الشطرنج الكوري</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/shogi.png" width="140" alt="الشوغي"><br><sub><b>الشوغي</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/go.png" width="140" alt="غو"><br><sub><b>غو</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/gomoku.png" width="140" alt="غوموكو"><br><sub><b>غوموكو</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/fourinrow.png" width="140" alt="أربعة في صف"><br><sub><b>أربعة في صف</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/ludo.png" width="140" alt="لودو"><br><sub><b>لودو</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/morris.png" width="140" alt="لعبة الطاحونة"><br><sub><b>لعبة الطاحونة</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/mancala.png" width="140" alt="المنقلة"><br><sub><b>المنقلة</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/battleship.png" width="140" alt="المعركة البحرية"><br><sub><b>المعركة البحرية</b></sub></td>
+<td width="20%"></td>
+</tr>
+</table>
+
+### 🧩 ألغاز · 27
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/sudoku.png" width="140" alt="سودوكو"><br><sub><b>سودوكو</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/mahjong.png" width="140" alt="ماهجونغ"><br><sub><b>ماهجونغ</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/crossword.png" width="140" alt="الكلمات المتقاطعة"><br><sub><b>الكلمات المتقاطعة</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pipes.png" width="140" alt="الأنابيب"><br><sub><b>الأنابيب</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/connect.png" width="140" alt="صِل الألوان"><br><sub><b>صِل الألوان</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/dots.png" width="140" alt="النقاط"><br><sub><b>النقاط</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/cube.png" width="140" alt="المكعب السحري"><br><sub><b>المكعب السحري</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/blocks.png" width="140" alt="لغز المكعبات"><br><sub><b>لغز المكعبات</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pairs.png" width="140" alt="قطرات ملونة"><br><sub><b>قطرات ملونة</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pegs.png" width="140" alt="سوليتير الأوتاد"><br><sub><b>سوليتير الأوتاد</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/memory.png" width="140" alt="لعبة الذاكرة"><br><sub><b>لعبة الذاكرة</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/sequence.png" width="140" alt="اتبع الألوان"><br><sub><b>اتبع الألوان</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/nonogram.png" width="140" alt="الرسم بالأرقام"><br><sub><b>الرسم بالأرقام</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/kakuro.png" width="140" alt="كاكورو"><br><sub><b>كاكورو</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/killer.png" width="140" alt="سودوكو المجاميع"><br><sub><b>سودوكو المجاميع</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/wordsearch.png" width="140" alt="البحث عن الكلمات"><br><sub><b>البحث عن الكلمات</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/anagram.png" width="140" alt="ترتيب الحروف"><br><sub><b>ترتيب الحروف</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/dayword.png" width="140" alt="كلمة اليوم"><br><sub><b>كلمة اليوم</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/guessword.png" width="140" alt="خمّن الكلمة"><br><sub><b>خمّن الكلمة</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/cryptogram.png" width="140" alt="الكلمات المشفرة"><br><sub><b>الكلمات المشفرة</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/maze.png" width="140" alt="متاهة"><br><sub><b>متاهة</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/lights.png" width="140" alt="أطفئ الأنوار"><br><sub><b>أطفئ الأنوار</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/boxes.png" width="140" alt="ادفع الصناديق"><br><sub><b>ادفع الصناديق</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/merge.png" width="140" alt="ادمج الأرقام"><br><sub><b>ادمج الأرقام</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/tangram.png" width="140" alt="تانغرام"><br><sub><b>تانغرام</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/parking.png" width="140" alt="موقف السيارات"><br><sub><b>موقف السيارات</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/bottles.png" width="140" alt="زجاجات الألوان"><br><sub><b>زجاجات الألوان</b></sub></td>
+<td width="20%"></td>
+<td width="20%"></td>
+<td width="20%"></td>
+</tr>
+</table>
+
+### 🎯 ألعاب المهارة · 5
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/snake.png" width="140" alt="الثعبان"><br><sub><b>الثعبان</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pinball.png" width="140" alt="الكرة والدبابيس"><br><sub><b>الكرة والدبابيس</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/crossing.png" width="140" alt="عبور الطرق"><br><sub><b>عبور الطرق</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/waterrings.png" width="140" alt="حلقات في الماء"><br><sub><b>حلقات في الماء</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/platforms.png" width="140" alt="قفزة القطّ"><br><sub><b>قفزة القطّ</b></sub></td>
+</tr>
+</table>
+
+### 🌻 تسلية · 5
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pet.png" width="140" alt="صديقي الأليف"><br><sub><b>صديقي الأليف</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/farm.png" width="140" alt="المزرعة"><br><sub><b>المزرعة</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/trail.png" width="140" alt="درب الحياة"><br><sub><b>درب الحياة</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/journey.png" width="140" alt="الرحلة"><br><sub><b>الرحلة</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/aquarium.png" width="140" alt="حوض السمك"><br><sub><b>حوض السمك</b></sub></td>
+</tr>
+</table>
 
 القواعد الكاملة والنصائح: **[دليل الاستخدام](docs/ar/user-guide.md)**.
 
@@ -82,6 +192,16 @@
 - أهداف لمس كبيرة (56 dp)، وخط كبير، وتلميحات، وتراجع بلا حدود، ولا مؤقتات في أي مكان.
 
 المزيد: **[قسم إمكانية الوصول في دليل الاستخدام](docs/ar/user-guide.md#إمكانية-الوصول)**.
+
+| الشاشة الرئيسية (داكن) | تباين عالٍ | عمى الألوان + داكن | وضع اليد الواحدة |
+|---|---|---|---|
+| <img src="docs/screenshots/home_dark.png" width="180"> | <img src="docs/screenshots/home_high_contrast.png" width="180"> | <img src="docs/screenshots/home_colorblind_dark.png" width="180"> | <img src="docs/screenshots/home_one_hand.png" width="180"> |
+
+| الصعوبة | الإعدادات | هل تتابع؟ | بوراكو (Português) |
+|---|---|---|---|
+| <img src="docs/screenshots/start_mahjong.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_buraco_pt.png" width="180"> |
+
+كل لقطات الشاشة تُنشأ تلقائيًّا من الشيفرة الحقيقية (انظر [Building](docs/en/building.md#screenshots)، بالإنجليزية).
 
 ## التثبيت
 
@@ -98,22 +218,10 @@
 | لا إنترنت ولا تتبع | ملف manifest **لا يطلب أي إذن على الإطلاق** ([AndroidManifest.xml](app/src/main/AndroidManifest.xml))؛ ومن دون إذن `INTERNET` يمنع أندرويد أي اتصال بالشبكة. |
 | لا شيفرة مخفية | مفتوح المصدر 100 %؛ يستخدم فقط مكتبات AndroidX وKotlin الرسمية ([libs.versions.toml](gradle/libs.versions.toml)). لا أدوات للإعلانات أو الإحصاءات. |
 | ما تبنيه CI هو ما تحصل عليه | كل تعديل يُبنى ويُختبر ويُفحص بـ lint على GitHub Actions؛ وتُنشر ملفات APK مع بصمات SHA-256. كتلة «dependency info» من Google معطلة، لذلك يمكن فحص محتوى ملف APK بالكامل. |
-| إنه يعمل | أكثر من 1100 اختبار آلي في كل بناء: القواعد، والمولّدات (كل لغز قابل للحل)، ومنافسو الكمبيوتر، والترجمات، والحفظ التلقائي، ومسار الواجهة (التكبير بإصبعين، والتكبير بيد واحدة، والتنقل). ويعامل lint التحذيرات كأخطاء. |
+| إنه يعمل | أكثر من 1600 اختبار آلي في كل بناء: القواعد، والمولّدات (كل لغز قابل للحل)، ومنافسو الكمبيوتر، والترجمات، والحفظ التلقائي، ومسار الواجهة (التكبير بإصبعين، والتكبير بيد واحدة، والتنقل). ويعامل lint التحذيرات كأخطاء. |
 | أدوات بناء آمنة | بصمة Gradle wrapper مثبتة ويُتحقق منها في CI؛ وDependabot يُبقي المكتبات محدّثة. |
 
 التفاصيل: **[الثقة والخصوصية والأمان](docs/ar/trust.md)** · [SECURITY.md](SECURITY.md)
-
-## لقطات الشاشة
-
-| الشاشة الرئيسية (داكن) | تباين عالٍ | عمى الألوان + داكن | وضع اليد الواحدة |
-|---|---|---|---|
-| <img src="docs/screenshots/home_dark.png" width="180"> | <img src="docs/screenshots/home_high_contrast.png" width="180"> | <img src="docs/screenshots/home_colorblind_dark.png" width="180"> | <img src="docs/screenshots/home_one_hand.png" width="180"> |
-
-| الصعوبة | الإعدادات | هل تتابع؟ | بوراكو (Português) |
-|---|---|---|---|
-| <img src="docs/screenshots/start_mahjong.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_buraco_pt.png" width="180"> |
-
-كل لقطات الشاشة تُنشأ تلقائيًّا من الشيفرة الحقيقية (انظر [Building](docs/en/building.md#screenshots)، بالإنجليزية).
 
 ## التوثيق
 
