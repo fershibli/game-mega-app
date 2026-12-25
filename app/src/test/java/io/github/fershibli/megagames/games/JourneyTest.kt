@@ -32,6 +32,12 @@ import io.github.fershibli.megagames.games.journey.Spell
 import io.github.fershibli.megagames.games.journey.SpotKind
 import io.github.fershibli.megagames.games.journey.Story
 import io.github.fershibli.megagames.games.journey.journeyLesson
+import io.github.fershibli.megagames.games.journey.Cell
+import io.github.fershibli.megagames.games.journey.Dir
+import io.github.fershibli.megagames.games.journey.Thing
+import io.github.fershibli.megagames.games.journey.Villager
+import io.github.fershibli.megagames.games.journey.Walk
+import io.github.fershibli.megagames.games.journey.WalkMap
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -860,5 +866,244 @@ class JourneyTest {
         assertEquals("Défense : 14${nb}→${nb}11${nb}▼", io.github.fershibli.megagames.games.journey.glueChange("Défense : 14 → 11 ▼"))
         // Arabic writes the arrow the other way.
         assertEquals("الهجوم: 29${nb}←${nb}30${nb}▲", io.github.fershibli.megagames.games.journey.glueChange("الهجوم: 29 ← 30 ▲"))
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // The advanced mode: the forest as a map to walk (item 37).
+    // ---------------------------------------------------------------------------------------
+
+    private fun advanced(cls: HeroClass = HeroClass.KNIGHT) = Journey.start("Helena", cls, mode = JourneyMode.ADVANCED)
+
+    /** [w] with the hero standing at [c], facing up. */
+    private fun standing(w: JourneyWorld, c: Cell) = w.copy(walk = WalkMap.place(w).copy(x = c.x, y = c.y, facing = Dir.UP))
+
+    /** Walks [w] along a tapped way to [to], one square at a time, as the screen does. */
+    private fun walkTo(w: JourneyWorld, to: Cell): JourneyWorld = WalkMap.path(w, to).fold(w) { acc, c -> WalkMap.moveTo(acc, c) }
+
+    @Test
+    fun theMapIsWellFormedAndEverythingStandsOnTheGround() {
+        assertTrue(WalkMap.ROWS.all { it.length == WalkMap.WIDTH })
+        assertEquals(Regions.FOREST.size, WalkMap.SPOTS.size)
+        val all = WalkMap.SPOTS.flatMap { listOfNotNull(it.at, it.from, it.flag, it.captive) } +
+            WalkMap.CHESTS.map { it.at } + Villager.entries.map { it.at } + listOf(WalkMap.ENTRANCE, WalkMap.EXIT)
+        for (c in all) assertTrue("$c", WalkMap.ground(c))
+        // No two things share a square, and each place is met from the square next to it.
+        assertEquals(all.size, all.toSet().size)
+        for (s in WalkMap.SPOTS) assertEquals(1, s.at.steps(s.from))
+        // Every place, chest and person can be reached once the forest is done.
+        val done = advanced().copy(cleared = Regions.FOREST.indices.toSet())
+        for (t in WalkMap.things(done)) {
+            val w = standing(done, WalkMap.ENTRANCE)
+            assertTrue("$t", WalkMap.beside(walkTo(w, t.cell), t))
+        }
+    }
+
+    @Test
+    fun theHeroWalksOnTheGroundAndTreesAndThingsStopThem() {
+        var w = advanced()
+        assertEquals(WalkMap.ENTRANCE, WalkMap.place(w).cell)
+        // Up the path: one square.
+        w = WalkMap.step(w, Dir.UP).first
+        assertEquals(Cell(2, 17), WalkMap.place(w).cell)
+        // A tree to the left: the hero only turns.
+        val (turned, met) = WalkMap.step(w, Dir.LEFT)
+        assertEquals(Cell(2, 17), WalkMap.place(turned).cell)
+        assertEquals(Dir.LEFT, WalkMap.place(turned).facing)
+        assertNull(met)
+        // Down from the entrance stands the sign to the village: it is met, not walked over.
+        val (atSign, sign) = WalkMap.step(advanced(), Dir.DOWN)
+        assertEquals(WalkMap.ENTRANCE, WalkMap.place(atSign).cell)
+        assertEquals(Thing.Exit(WalkMap.EXIT), sign)
+    }
+
+    @Test
+    fun walkingIntoEnemiesOnlyAsksAndTheBattleStartsWhenChosen() {
+        // The slimes stand across the path: bumping into them is meeting them, never a battle.
+        var w = standing(advanced(), WalkMap.SPOTS[0].from)
+        val (after, met) = WalkMap.step(w, Dir.UP)
+        assertEquals(Thing.Foes(0, WalkMap.SPOTS[0].at), met)
+        assertNull(after.battle)
+        assertEquals(WalkMap.SPOTS[0].from, WalkMap.place(after).cell)
+        // Choosing to fight is the same visit as on the map of places.
+        w = Journey.visit(after, WalkMap.id(0))
+        assertNotNull(w.battle)
+        w = Journey.finish(w.copy(battle = play(w.battle!!)))
+        assertTrue(WalkMap.id(0) in w.cleared)
+        // Beaten enemies stay gone: the path is open, the hero stays where they were and a flag
+        // beside the path offers practice.
+        assertNull(WalkMap.things(w).firstOrNull { it is Thing.Foes && it.spot == 0 })
+        assertEquals(WalkMap.SPOTS[0].from, WalkMap.place(w).cell)
+        assertTrue(Thing.Practice(0, WalkMap.SPOTS[0].flag!!) in WalkMap.things(w))
+        assertEquals(WalkMap.SPOTS[0].at, WalkMap.place(WalkMap.step(w, Dir.UP).first).cell)
+    }
+
+    @Test
+    fun aTapWalksAroundTreesAndStopsNextToWhatWasTapped() {
+        val w = advanced().copy(cleared = setOf(0, 1))
+        val start = standing(w, WalkMap.SPOTS[1].from)
+        // The herb gatherer: the way goes around the trees and ends next to her.
+        val herbalist = Thing.Person(Villager.HERBALIST)
+        val way = WalkMap.path(start, Villager.HERBALIST.at)
+        assertTrue(way.isNotEmpty())
+        var prev = WalkMap.place(start).cell
+        for (c in way) {
+            assertEquals(1, prev.steps(c))
+            assertTrue("$c", WalkMap.free(start, c))
+            prev = c
+        }
+        assertTrue(WalkMap.beside(walkTo(start, Villager.HERBALIST.at), herbalist))
+        // An open square is reached exactly.
+        assertEquals(Cell(9, 13), WalkMap.place(walkTo(start, Cell(9, 13))).cell)
+        // Before the slimes are beaten, the way up is closed: the walk goes as near as it can.
+        val closed = advanced()
+        val near = WalkMap.place(walkTo(closed, WalkMap.SPOTS[3].at)).cell
+        assertTrue(near.y >= WalkMap.SPOTS[0].from.y)
+        // Tapping where the hero stands goes nowhere.
+        assertTrue(WalkMap.path(closed, WalkMap.ENTRANCE).isEmpty())
+    }
+
+    @Test
+    fun aPlaceWhoseTurnHasNotComeCannotBeVisited() {
+        // A chest place met before the slimes are beaten (only reachable with a test shortcut).
+        val w = standing(advanced(), WalkMap.SPOTS[1].from)
+        assertFalse(Journey.canVisit(w, WalkMap.id(1)))
+        assertFalse(Journey.canVisit(w, WalkMap.id(2)))
+    }
+
+    @Test
+    fun aMapChestGivesItsGiftsOnceAndIsSaved() {
+        val chest = WalkMap.CHESTS.first()
+        var w = advanced()
+        val potions = w.potions
+        w = WalkMap.openChest(w, chest)
+        assertEquals(potions + chest.potions, w.potions)
+        assertEquals(chest.gold, w.gold)
+        assertTrue(WalkMap.opened(w, chest))
+        assertEquals(w, WalkMap.openChest(w, chest))
+        val back = AppJson.decodeFromString(JourneyWorld.serializer(), AppJson.encodeToString(JourneyWorld.serializer(), w))
+        assertTrue(WalkMap.opened(back, chest))
+    }
+
+    @Test
+    fun villagersSayWhatFitsTheForestsProgressAndGiveTheirGiftOnce() {
+        var w = advanced()
+        val (_, before) = WalkMap.talk(w, Villager.WOODCUTTER)
+        assertEquals(2, before.lines.size)
+        val (_, after) = WalkMap.talk(w.copy(cleared = setOf(0)), Villager.WOODCUTTER)
+        assertEquals(1, after.lines.size)
+        assertTrue(after.lines.first() !in before.lines)
+        // The herb gatherer's potion comes on the first talk only.
+        val potions = w.potions
+        val (w1, first) = WalkMap.talk(w, Villager.HERBALIST)
+        assertEquals(1, first.potions)
+        assertEquals(potions + 1, w1.potions)
+        val (w2, second) = WalkMap.talk(w1, Villager.HERBALIST)
+        assertEquals(0, second.potions)
+        assertEquals(w1.potions, w2.potions)
+        assertTrue(first.lines != second.lines)
+        // The fisher talks about Lia until she is rescued.
+        w = w.copy(cleared = (0..3).toSet())
+        val (_, worried) = WalkMap.talk(w, Villager.FISHER)
+        val (_, glad) = WalkMap.talk(w.copy(cleared = (0..4).toSet()), Villager.FISHER)
+        assertTrue(worried.lines != glad.lines)
+    }
+
+    @Test
+    fun thePlaceOnTheMapIsKeptAndAnOldSaveOpensWhereItMakesSense() {
+        // Saved and loaded: the same square and facing.
+        val walked = WalkMap.step(WalkMap.step(advanced(), Dir.UP).first, Dir.UP).first
+        val back = AppJson.decodeFromString(JourneyWorld.serializer(), AppJson.encodeToString(JourneyWorld.serializer(), walked))
+        assertEquals(WalkMap.place(walked), WalkMap.place(back))
+        // A save from before the map (no "walk" at all) loads, and opens by the next place to do.
+        val json = AppJson.parseToJsonElement(AppJson.encodeToString(JourneyWorld.serializer(), world().copy(cleared = setOf(0, 1, 2))))
+        val old = JsonObject(json.jsonObject.filterKeys { it != "walk" })
+        val loaded = AppJson.decodeFromJsonElement(JourneyWorld.serializer(), old)
+        assertNull(loaded.walk)
+        assertEquals(WalkMap.SPOTS[3].from, WalkMap.place(loaded.copy(mode = JourneyMode.ADVANCED)).cell)
+        // Nothing done yet: the forest's entrance; everything done: in front of the den.
+        assertEquals(WalkMap.ENTRANCE, WalkMap.place(world()).cell)
+        assertEquals(WalkMap.SPOTS.last().from, WalkMap.place(world().copy(cleared = Regions.FOREST.indices.toSet())).cell)
+        // Switching to classic and back loses nothing: the place, the chests and the talks stay.
+        val opened = WalkMap.openChest(walked, WalkMap.CHESTS.first())
+        val round = Journey.setMode(Journey.setMode(opened, JourneyMode.CLASSIC), JourneyMode.ADVANCED)
+        assertEquals(WalkMap.place(opened), WalkMap.place(round))
+        assertEquals(opened.potions, round.potions)
+        // A saved square that is no longer free (a test shortcut) falls back to a sensible one.
+        val stuck = advanced().copy(walk = Walk(WalkMap.SPOTS[0].at.x, WalkMap.SPOTS[0].at.y))
+        assertEquals(WalkMap.ENTRANCE, WalkMap.place(stuck).cell)
+    }
+
+    @Test
+    fun theWholeForestCanBeWalkedAndWonOnTheMap() {
+        var w = advanced()
+        for (s in WalkMap.SPOTS) {
+            var tries = 0
+            while (WalkMap.id(s.spot) !in w.cleared && tries++ < 20) {
+                // Walk up to the place (the path is open only once the places before are done).
+                w = walkTo(w, s.at)
+                val t = WalkMap.thingAt(w, s.at)!!
+                assertTrue("spot ${s.spot} from ${WalkMap.place(w).cell}", WalkMap.beside(w, t))
+                w = Journey.visit(Journey.rest(w), WalkMap.id(s.spot))
+                val b = w.battle ?: continue
+                w = w.copy(battle = play(b, w.known))
+                val won = w.battle!!.outcome == Outcome.WON
+                w = Journey.finish(w).let { it.copy(known = it.known + Foe.entries) }
+                w = growClassic(w)
+                if (!won) {
+                    // Practise on the flag of the battle before, as a person might.
+                    val flag = WalkMap.things(w).filterIsInstance<Thing.Practice>().lastOrNull() ?: continue
+                    w = walkTo(w, flag.cell)
+                    assertTrue(WalkMap.beside(w, flag))
+                    w = Journey.visit(Journey.rest(w), WalkMap.id(flag.spot))
+                    w = Journey.finish(w.copy(battle = play(w.battle!!, w.known)))
+                    w = growClassic(w)
+                }
+            }
+            assertTrue("spot ${s.spot}", WalkMap.id(s.spot) in w.cleared)
+        }
+        assertTrue(Journey.chapterDone(w))
+        assertTrue(Friend.LIA in w.party)
+        // Nothing is left blocking the path: only the flags, the landmarks, the chests and the people.
+        assertTrue(WalkMap.things(w).none { it is Thing.Foes || it is Thing.Captive })
+    }
+
+    @Test
+    fun theNextPlaceIsAlwaysAmongWhatIsNearEvenWhenFarAway() {
+        // Just after Lia's rescue the thicket is 7 squares away, beyond the "Where am I?" radius,
+        // but it is the way on: it comes last in the list (and so in the screen reader's actions).
+        val w = standing(advanced().copy(cleared = (0..4).toSet()), WalkMap.SPOTS[4].from)
+        val thicket = Thing.Foes(5, WalkMap.SPOTS[5].at)
+        assertTrue(WalkMap.place(w).cell.steps(thicket.cell) > 6)
+        val near = WalkMap.nearby(w, 6)
+        assertEquals(thicket, near.last())
+        assertEquals(thicket, WalkMap.next(w))
+        // Once it is near, it is not listed twice; with the forest done, nothing is added.
+        val close = standing(w, WalkMap.SPOTS[5].from)
+        assertEquals(1, WalkMap.nearby(close, 6).count { it == thicket })
+        val done = advanced().copy(cleared = Regions.FOREST.indices.toSet())
+        assertNull(WalkMap.next(done))
+        assertTrue(WalkMap.nearby(standing(done, WalkMap.ENTRANCE), 6).all { it.cell.steps(WalkMap.ENTRANCE) <= 6 })
+        // A place met out of turn names the one whose turn it is.
+        assertEquals(1, WalkMap.toDo(advanced().copy(cleared = setOf(0)))!!.spot)
+    }
+
+    @Test
+    fun theClassicRulesCountInTheAdvancedMode() {
+        val w = Journey.gainXp(advanced(), Journey.xpFor(1))
+        assertTrue(JourneyMode.ADVANCED.classic && JourneyMode.ADVANCED.walks)
+        assertFalse(JourneyMode.CLASSIC.walks)
+        // The bag has its spaces, points can be spent and the growth card shows, as in Classic.
+        assertEquals(Journey.bagSize(w.copy(mode = JourneyMode.CLASSIC)), Journey.bagSize(w))
+        assertTrue(Journey.bagSize(w) < Int.MAX_VALUE)
+        assertTrue(Journey.needsGrowing(w))
+        val spent = Journey.spend(w, Points(atk = 1))
+        assertEquals(1, spent.hero!!.points.atk)
+        assertEquals(Journey.maxStats(spent.copy(mode = JourneyMode.CLASSIC), "hero"), Journey.maxStats(spent, "hero"))
+        assertEquals(Journey.derived(spent.copy(mode = JourneyMode.CLASSIC), "hero"), Journey.derived(spent, "hero"))
+        // A battle in Advanced carries the bag and the hero's edge, exactly as in Classic.
+        val b = Journey.visit(spent, WalkMap.id(0)).battle!!
+        val c = Journey.visit(spent.copy(mode = JourneyMode.CLASSIC), WalkMap.id(0)).battle!!
+        assertEquals(c.bag, b.bag)
+        assertEquals(c.fighters.first { it.id == "hero" }.edge, b.fighters.first { it.id == "hero" }.edge)
     }
 }

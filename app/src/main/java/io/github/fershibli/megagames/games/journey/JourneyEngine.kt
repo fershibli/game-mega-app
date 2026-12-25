@@ -127,10 +127,16 @@ data class JourneyWorld(
     val worn: Set<Gear> = emptySet(),
     /** Scenes of the story already told (see [Story]). */
     val seen: Set<String> = emptySet(),
-    /** Simple or classic; a save from before the modes is simple. */
+    /** Simple, classic or advanced; a save from before the modes is simple. */
     val mode: JourneyMode = JourneyMode.SIMPLE,
     /** The hero's level when the classic growth card was last closed, so it shows once a level. */
     val grown: Int = 0,
+    /**
+     * Where the hero stands on the forest's walking map (advanced mode) and what was found there.
+     * None before the hero first walks there (a save from before the map, or another mode): the
+     * map then opens at a place that matches the forest's progress (see [WalkMap.place]).
+     */
+    val walk: Walk? = null,
 )
 
 /** One side of a battle, with its numbers fixed for the fight. */
@@ -348,7 +354,7 @@ object Journey {
         val total = maxStats(w, id)
         val hero = id == "hero"
         val gear = if (hero) gearStats(w.worn) else Stats(0, 0, 0, 0, 0)
-        val pts = if (hero && w.mode == JourneyMode.CLASSIC) w.hero!!.points else Points()
+        val pts = if (hero && w.mode.classic) w.hero!!.points else Points()
         return Stat.entries.map { s ->
             val pick = { st: Stats -> when (s) { Stat.HP -> st.hp; Stat.MP -> st.mp; Stat.ATK -> st.atk; Stat.DEF -> st.def; Stat.SPD -> st.spd } }
             SheetNumber(s, pick(total), pick(gear), pts.of(s) * s.point)
@@ -364,7 +370,7 @@ object Journey {
     fun spellsOf(w: JourneyWorld, id: String): List<Spell> {
         if (id != "hero") return Friend.valueOf(id).spells
         val h = w.hero!!
-        return if (w.mode == JourneyMode.CLASSIC) (h.spells + h.heroClass.later.take(h.level / 2)).distinct() else h.spells
+        return if (w.mode.classic) (h.spells + h.heroClass.later.take(h.level / 2)).distinct() else h.spells
     }
 
     /**
@@ -445,7 +451,7 @@ object Journey {
     private fun friendFighter(w: JourneyWorld, id: String): Fighter {
         val m = maxStats(w, id)
         // The classic layers belong to the hero (points, talents, gear); friends play as in the simple mode.
-        val edge = if (w.mode == JourneyMode.CLASSIC && id == "hero") edge(w, id) else null
+        val edge = if (w.mode.classic && id == "hero") edge(w, id) else null
         return Fighter(id, true, null, hp(w, id).coerceAtLeast(1), m.hp, mp(w, id), m.mp, m.atk, m.def, m.spd, spellsOf(w, id), edge = edge)
     }
 
@@ -460,7 +466,7 @@ object Journey {
         // In the classic mode, talents can start the hero off with a shield or with courage.
         val allies = members(w).map { id ->
             val f = friendFighter(w, id)
-            if (id != "hero" || w.mode != JourneyMode.CLASSIC) return@map f
+            if (id != "hero" || !w.mode.classic) return@map f
             val start = listOfNotNull(
                 (Status.SHIELD to START_ROUNDS).takeIf { talent(h, TalentEffect.GUARD_START) > 0 },
                 (Status.COURAGE to START_ROUNDS).takeIf { talent(h, TalentEffect.COURAGE_START) > 0 },
@@ -479,7 +485,7 @@ object Journey {
         val fighters = allies + enemies
         val rng = w.seed * 6364136223846793005L + spot * 1442695040888963407L + w.cleared.size
         val bench = w.reserve.map { friendFighter(w, it.name) }
-        val bag = if (w.mode == JourneyMode.CLASSIC) bagSize(w) else 0
+        val bag = if (w.mode.classic) bagSize(w) else 0
         return Battle(spot, fighters, order(fighters), potions = w.potions, ethers = w.ethers, rng = rng, bench = bench, bag = bag)
     }
 
@@ -982,7 +988,7 @@ object Journey {
     /** Spends [p] on the numbers, when the hero has those points free (classic mode only). */
     fun spend(w: JourneyWorld, p: Points): JourneyWorld {
         val h = w.hero ?: return w
-        if (w.mode != JourneyMode.CLASSIC || p.total <= 0 || p.total > freePoints(h)) return w
+        if (!w.mode.classic || p.total <= 0 || p.total > freePoints(h)) return w
         if (listOf(p.hp, p.mp, p.atk, p.def, p.spd).any { it < 0 }) return w
         return w.copy(hero = h.copy(points = h.points + p))
     }
@@ -990,14 +996,14 @@ object Journey {
     /** Learns talent [t], when one is free and [t] is the next step of a branch of the hero's class. */
     fun learn(w: JourneyWorld, t: Talent): JourneyWorld {
         val h = w.hero ?: return w
-        if (w.mode != JourneyMode.CLASSIC || freeTalents(h) <= 0 || t !in nextTalents(h)) return w
+        if (!w.mode.classic || freeTalents(h) <= 0 || t !in nextTalents(h)) return w
         return w.copy(hero = h.copy(talents = h.talents + t))
     }
 
     /** Whether the classic growth card should show by itself: a new level with points or a talent to choose. */
     fun needsGrowing(w: JourneyWorld): Boolean {
         val h = w.hero ?: return false
-        return w.mode == JourneyMode.CLASSIC && w.battle == null && h.level > w.grown && (freePoints(h) > 0 || freeTalents(h) > 0)
+        return w.mode.classic && w.battle == null && h.level > w.grown && (freePoints(h) > 0 || freeTalents(h) > 0)
     }
 
     /** The growth card was closed: it waits for the next level (the free points stay). */
@@ -1013,7 +1019,7 @@ object Journey {
     fun derived(w: JourneyWorld, id: String): Derived {
         val m = maxStats(w, id)
         val h = w.hero!!
-        val hero = id == "hero" && w.mode == JourneyMode.CLASSIC
+        val hero = id == "hero" && w.mode.classic
         val t = { e: TalentEffect -> if (hero) talent(h, e) else 0 }
         val resist = if (id != "hero") emptyMap() else RESISTED.associateWith { s ->
             (w.worn.sumOf { it.resist[s] ?: 0 } + t(TalentEffect.RESIST_ALL)).coerceAtMost(MAX_RESIST)
@@ -1048,7 +1054,7 @@ object Journey {
     /** Spaces in the bag: [BAG_SIZE] plus talents in the classic mode; no limit in the simple one. */
     fun bagSize(w: JourneyWorld): Int {
         val h = w.hero
-        return if (w.mode != JourneyMode.CLASSIC || h == null) Int.MAX_VALUE else BAG_SIZE + talent(h, TalentEffect.BAG)
+        return if (!w.mode.classic || h == null) Int.MAX_VALUE else BAG_SIZE + talent(h, TalentEffect.BAG)
     }
 
     /** Each potion and each ether takes one space of the bag. */

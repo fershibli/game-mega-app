@@ -271,13 +271,23 @@ enum class Gear(@StringRes val label: Int, val slot: Slot, val price: Int, val a
 }
 
 /**
- * How the journey is played (backlog item 36). Both tell the same story; the classic one only
- * adds layers on top: points to spend, a talent tree, numbers worked out from the others and a
- * bag with a limited number of spaces. The key of each is saved and never changes.
+ * How the journey is played (backlog items 36 and 37). All three tell the same story; each one
+ * only adds layers on top of the one before. The classic one adds points to spend, a talent tree,
+ * numbers worked out from the others and a bag with a limited number of spaces; the advanced one
+ * is all of the classic one plus a map to walk in the forest. The key of each is saved and never
+ * changes.
  */
 enum class JourneyMode(@StringRes val label: Int, @StringRes val description: Int) {
     SIMPLE(R.string.journey_mode_simple, R.string.journey_mode_simple_desc),
     CLASSIC(R.string.journey_mode_classic, R.string.journey_mode_classic_desc),
+    ADVANCED(R.string.journey_mode_advanced, R.string.journey_mode_advanced_desc),
+    ;
+
+    /** Whether the classic layers count (points, talents, derived numbers, the bag): in Classic and in Advanced. */
+    val classic: Boolean get() = this != SIMPLE
+
+    /** Whether the forest is a map to walk (Advanced); the other regions keep their map of places. */
+    val walks: Boolean get() = this == ADVANCED
 }
 
 /** What a talent does. [amount] of the talent says how much, where it has a number. */

@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -115,10 +113,13 @@ fun JourneyGame(host: GameHost) {
     Box(Modifier.fillMaxSize()) {
         when {
             w.hero == null -> CreateScreen { name, cls, mode -> change { Journey.start(name, cls, seed = System.nanoTime() and 0xFFFFFF, mode = mode) } }
-            w.battle != null -> BattleScreen(w, change, say, open, sheet != null)
+            // In the advanced mode a battle lost in the forest ends at the inn, in the village: the place on the walking map stays kept.
+            w.battle != null -> BattleScreen(w, change, say, open, sheet != null) { if (w.mode.walks && Regions.region(w.battle.spot) == Region.FOREST) place = Place.VILLAGE }
             place == Place.VILLAGE -> VillageScreen(w, change, { place = it }, say, open)
             place == Place.SHOP -> ShopScreen(w, change, { place = Place.VILLAGE }, say)
             place == Place.TAVERN -> TavernScreen(w, change, open) { place = Place.VILLAGE }
+            // The advanced mode walks the forest on a map; the other regions keep their map of places.
+            w.mode.walks && w.region == Region.FOREST -> WalkScreen(w, change, { place = Place.VILLAGE }, say, open)
             else -> MapScreen(w, change, { place = Place.VILLAGE }, say, open)
         }
         val text = shown
@@ -170,13 +171,13 @@ private fun CreateScreen(onStart: (String, HeroClass, JourneyMode) -> Unit) {
             }
         }
         OutlinedTextField(name, { name = it.take(14) }, Modifier.fillMaxWidth().testTag("journey-name"), label = { Text(stringResource(R.string.journey_name)) }, singleLine = true, textStyle = MaterialTheme.typography.titleLarge)
-        // Simple or classic: the same story; it can change later at the inn.
+        // Simple, classic or advanced: the same story; it can change later in the village.
         Text(stringResource(R.string.journey_mode_question), style = MaterialTheme.typography.titleLarge, color = p.text, textAlign = TextAlign.Center)
-        Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             for (m in JourneyMode.entries) {
                 val chosen = m == mode
                 Column(
-                    Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(14.dp))
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
                         .background(if (chosen) p.primary.copy(alpha = 0.18f) else p.surfaceAlt)
                         .border(BorderStroke(if (chosen) 3.dp else 1.dp, if (chosen) p.primary else p.outline), RoundedCornerShape(14.dp))
                         .clickable { mode = m }.semantics(mergeDescendants = true) { role = Role.RadioButton; selected = chosen }
@@ -197,7 +198,7 @@ private fun CreateScreen(onStart: (String, HeroClass, JourneyMode) -> Unit) {
 // -------------------------------------------------------------------------------------------
 
 @Composable
-private fun statusLine(w: JourneyWorld): String {
+internal fun statusLine(w: JourneyWorld): String {
     val h = w.hero!!
     return h.name + " · " + stringResource(R.string.journey_status, h.level, w.gold) + "\n" + stringResource(R.string.journey_items, w.potions, w.ethers) +
         " · " + stringResource(R.string.journey_lights, Story.lights(w), Region.entries.size)
@@ -210,18 +211,7 @@ private fun MapScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) 
     val region = w.region
     Column(Modifier.fillMaxSize().padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         StatusPill(statusLine(w), Modifier.testTag("journey-status"))
-        // The regions: the next one opens once the boss of the one before is beaten.
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            val prev = Region.entries.getOrNull(region.ordinal - 1)
-            val next = Region.entries.getOrNull(region.ordinal + 1)
-            BigButton("◀", { prev?.let { r -> change { Journey.showRegion(it, r) } } }, Modifier.size(56.dp).testTag("journey-region-prev"), style = ButtonStyle.SECONDARY, compact = true, enabled = prev != null)
-            Text(stringResource(region.label), Modifier.weight(1f).testTag("journey-region"), style = MaterialTheme.typography.titleLarge, color = p.text, textAlign = TextAlign.Center)
-            BigButton("▶", {
-                if (next != null) {
-                    if (Journey.regionOpen(w, next)) change { Journey.showRegion(it, next) } else say(res.getString(R.string.journey_region_locked))
-                }
-            }, Modifier.size(56.dp).testTag("journey-region-next"), style = ButtonStyle.SECONDARY, compact = true, enabled = next != null)
-        }
+        RegionRow(w, change, say)
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(12.dp))) {
             val mapDescription = stringResource(R.string.journey_map_board, stringResource(region.label))
             Canvas(Modifier.fillMaxSize().semantics { contentDescription = mapDescription }) {
@@ -268,9 +258,28 @@ private fun MapScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) 
     }
 }
 
+/** The regions, with arrows: the next one opens once the boss of the one before is beaten. */
+@Composable
+internal fun RegionRow(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) -> Unit, say: (String) -> Unit) {
+    val p = LocalPalette.current
+    val res = LocalResources.current
+    val region = w.region
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        val prev = Region.entries.getOrNull(region.ordinal - 1)
+        val next = Region.entries.getOrNull(region.ordinal + 1)
+        BigButton("◀", { prev?.let { r -> change { Journey.showRegion(it, r) } } }, Modifier.size(56.dp).testTag("journey-region-prev"), style = ButtonStyle.SECONDARY, compact = true, enabled = prev != null)
+        Text(stringResource(region.label), Modifier.weight(1f).testTag("journey-region"), style = MaterialTheme.typography.titleLarge, color = p.text, textAlign = TextAlign.Center)
+        BigButton("▶", {
+            if (next != null) {
+                if (Journey.regionOpen(w, next)) change { Journey.showRegion(it, next) } else say(res.getString(R.string.journey_region_locked))
+            }
+        }, Modifier.size(56.dp).testTag("journey-region-next"), style = ButtonStyle.SECONDARY, compact = true, enabled = next != null)
+    }
+}
+
 /** The group in a row: each one's picture, life and mana. A tap opens the character sheet. */
 @Composable
-private fun PartyRow(w: JourneyWorld, open: (String) -> Unit) {
+internal fun PartyRow(w: JourneyWorld, open: (String) -> Unit) {
     val p = LocalPalette.current
     val seeSheet = stringResource(R.string.journey_sheet_open)
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -340,7 +349,13 @@ private fun VillageScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWor
                         if (w.mode != m) {
                             change { Journey.setMode(it, m) }
                             val bag = Journey.bagSize(w.copy(mode = JourneyMode.CLASSIC))
-                            say(if (m == JourneyMode.CLASSIC) res.getString(R.string.journey_mode_now_classic, bag) else res.getString(R.string.journey_mode_now_simple))
+                            say(
+                                when (m) {
+                                    JourneyMode.SIMPLE -> res.getString(R.string.journey_mode_now_simple)
+                                    JourneyMode.CLASSIC -> res.getString(R.string.journey_mode_now_classic, bag)
+                                    JourneyMode.ADVANCED -> res.getString(R.string.journey_mode_now_advanced, bag)
+                                },
+                            )
                         }
                     }, Modifier.weight(1f).testTag("journey-inn-mode-${m.name.lowercase()}"),
                     style = if (w.mode == m) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, compact = true,
@@ -366,7 +381,7 @@ private fun ShopScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld)
     ) {
         StatusPill(statusLine(w), Modifier.testTag("journey-status"))
         Text(stringResource(R.string.journey_shop), style = MaterialTheme.typography.titleLarge, color = p.text)
-        val classic = w.mode == JourneyMode.CLASSIC
+        val classic = w.mode.classic
         // Classic mode: potions and ethers take a space of the bag each.
         if (classic) Text(stringResource(R.string.journey_shop_bag, Journey.bagUsed(w), Journey.bagSize(w)), Modifier.testTag("journey-shop-bag"), style = MaterialTheme.typography.titleMedium, color = p.text)
         for (item in Item.entries) {
@@ -472,7 +487,7 @@ private fun fighterArt(w: JourneyWorld, f: Fighter) = when {
 }
 
 @Composable
-private fun BattleScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) -> Unit, say: (String) -> Unit, open: (String) -> Unit, sheetOpen: Boolean) {
+private fun BattleScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) -> Unit, say: (String) -> Unit, open: (String) -> Unit, sheetOpen: Boolean, onLost: () -> Unit) {
     val b = w.battle!!
     val p = LocalPalette.current
     val pace = currentPace
@@ -556,6 +571,7 @@ private fun BattleScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorl
                     val won = b.outcome == Outcome.WON
                     val newFriend = spot.recruit?.takeIf { it !in Journey.friends(w) }
                     change { Journey.finish(it) }
+                    if (!won) onLost()
                     if (won && newFriend != null) say(res.getString(R.string.journey_joins, res.getString(newFriend.label), res.getString(newFriend.role)))
                     if (won && spot.kind == SpotKind.BOSS) {
                         val r = Regions.region(b.spot)

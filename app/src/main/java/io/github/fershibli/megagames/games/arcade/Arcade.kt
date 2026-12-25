@@ -112,8 +112,8 @@ fun GameTicker(running: Boolean, intervalMs: Long, onTick: () -> Unit) {
     }
 }
 
-/** What a [PadButton] shows. */
-enum class PadIcon { UP, DOWN, LEFT, RIGHT, ROTATE, DROP }
+/** What a [PadButton] (or a [RetroButton]) shows. [LOOK], an eye, is only moulded into a [RetroButton]. */
+enum class PadIcon { UP, DOWN, LEFT, RIGHT, ROTATE, DROP, LOOK }
 
 /**
  * Big square button for moving a piece. Arrows are drawn in board coordinates, so "left" points

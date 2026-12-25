@@ -118,7 +118,8 @@ fun RetroCross(
 
 /**
  * A round button of coloured plastic, [diameter] wide, with a short [caption] under it and an
- * [icon] moulded into its top. [onPress] reports each press and release.
+ * [icon] moulded into its top. [onPress] reports each press and release. A longer caption may
+ * take up to [captionLines] lines.
  */
 @Composable
 fun RetroButton(
@@ -132,6 +133,7 @@ fun RetroButton(
     enabled: Boolean = true,
     allowsTouch: () -> Boolean = { true },
     diameter: Dp = 84.dp,
+    captionLines: Int = 1,
 ) {
     val p = LocalPalette.current
     val motion = currentMotion
@@ -149,7 +151,7 @@ fun RetroButton(
             }
             PressArea(description, enabled, pressed, onDown = { down = it; onPress(it) }, allowsTouch = allowsTouch, modifier = Modifier.fillMaxSize())
         }
-        Caption(caption, modifier = Modifier.widthIn(max = diameter + 24.dp))
+        Caption(caption, modifier = Modifier.widthIn(max = diameter + 24.dp), lines = captionLines)
     }
 }
 
@@ -192,11 +194,11 @@ fun RetroPill(caption: String, onTap: () -> Unit, modifier: Modifier = Modifier,
 }
 
 @Composable
-private fun Caption(text: String, modifier: Modifier = Modifier) {
+private fun Caption(text: String, modifier: Modifier = Modifier, lines: Int = 1) {
     val p = LocalPalette.current
     Text(
         text, modifier.clearAndSetSemantics {}, color = p.text, style = MaterialTheme.typography.labelLarge,
-        textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        textAlign = TextAlign.Center, maxLines = lines, overflow = TextOverflow.Ellipsis,
     )
 }
 
@@ -365,6 +367,10 @@ private fun DrawScope.drawRoundButton(plastic: Color, sink: Float, depth: Float,
 /** An [icon] pressed into the plastic of a button: darker, with a thin light edge below it. */
 private fun DrawScope.drawMouldedIcon(icon: PadIcon, center: Offset, r: Float, plastic: Color, p: Palette) {
     val ink = if (p.strongOutlines) p.onPrimary else lerp(plastic, Color.Black, 0.45f)
+    if (icon == PadIcon.LOOK) {
+        drawMouldedEye(center, r, ink)
+        return
+    }
     val s = r * 0.9f
     val degrees = when (icon) {
         PadIcon.RIGHT -> 0f
@@ -378,6 +384,23 @@ private fun DrawScope.drawMouldedIcon(icon: PadIcon, center: Offset, r: Float, p
             drawPath(triangle(s, 0f, 0f), ink)
         }
     }
+}
+
+/** An open eye pressed into the plastic: an almond outline with a round pupil, and a light edge below. */
+private fun DrawScope.drawMouldedEye(center: Offset, r: Float, ink: Color) {
+    val w = r * 0.62f
+    val h = r * 0.34f
+    fun almond(dy: Float) = Path().apply {
+        moveTo(center.x - w, center.y + dy)
+        quadraticTo(center.x, center.y - h * 1.6f + dy, center.x + w, center.y + dy)
+        quadraticTo(center.x, center.y + h * 1.6f + dy, center.x - w, center.y + dy)
+        close()
+    }
+    val stroke = Stroke(r * 0.1f)
+    drawPath(almond(r * 0.05f), Color.White.copy(alpha = 0.3f), style = stroke)
+    drawPath(almond(0f), ink, style = stroke)
+    drawCircle(Color.White.copy(alpha = 0.3f), h * 0.62f, center + Offset(0f, r * 0.05f))
+    drawCircle(ink, h * 0.62f, center)
 }
 
 /** A rubber pill, lying flat, that sinks when pressed. */

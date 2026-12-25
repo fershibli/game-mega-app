@@ -7,6 +7,8 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.performTextReplacement
@@ -28,6 +30,12 @@ import io.github.fershibli.megagames.games.journey.JourneyWorld
 import io.github.fershibli.megagames.games.journey.JourneyMode
 import io.github.fershibli.megagames.games.journey.Points
 import io.github.fershibli.megagames.games.journey.Talent
+import io.github.fershibli.megagames.games.journey.Cell
+import io.github.fershibli.megagames.games.journey.Dir
+import io.github.fershibli.megagames.games.journey.Villager
+import io.github.fershibli.megagames.games.journey.Walk
+import io.github.fershibli.megagames.games.journey.WalkMap
+import io.github.fershibli.megagames.games.journey.WalkView
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -487,5 +495,242 @@ class JourneyUiTest {
         assertEquals(9, saved().potions)
         assertEquals(200, saved().gold)
     }
-}
 
+    // ---------------------------------------------------------------------------------------
+    // The advanced mode: the forest as a map to walk (item 37).
+    // ---------------------------------------------------------------------------------------
+
+    /** An advanced journey with the story told, the hero standing at [at] (the entrance when `null`). */
+    private fun walking(at: Cell? = null, cleared: Set<Int> = emptySet()): JourneyWorld {
+        val w = Journey.start("Helena", HeroClass.KNIGHT, mode = JourneyMode.ADVANCED).copy(seen = allTold, cleared = cleared)
+        return if (at == null) w else w.copy(walk = Walk(at.x, at.y))
+    }
+
+    private fun here(): Cell = WalkMap.place(saved()).cell
+
+    /** Taps square [c] of the map on screen. */
+    private fun tapSquare(c: Cell) {
+        val node = rule.onNodeWithTag("journey-walk-map").fetchSemanticsNode()
+        val hero = here()
+        val v = WalkView.of(node.size.width.toFloat(), node.size.height.toFloat(), node.layoutInfo.density.density, hero.x.toFloat(), hero.y.toFloat())
+        rule.onNodeWithTag("journey-walk-map").performTouchInput { click(v.center(c)) }
+        settle()
+    }
+
+    /** Lets a walk under way get to its end (each step waits a moment, at the player's pace). */
+    private fun settle() {
+        repeat(30) {
+            rule.mainClock.advanceTimeBy(300)
+            rule.waitForIdle()
+        }
+    }
+
+    @Test
+    fun advancedIsChosenWhenTheHeroIsMadeAndTheForestIsAMap() {
+        show()
+        rule.onNodeWithTag("journey-class-archer").performClick()
+        rule.onNodeWithTag("journey-name").performTextReplacement("Helena")
+        rule.onNodeWithTag("journey-mode-advanced").performScrollTo().performClick()
+        rule.onNodeWithTag("journey-start").performScrollTo().performClick()
+        rule.waitForIdle()
+        listen()
+        assertEquals(JourneyMode.ADVANCED, saved().mode)
+        rule.onNodeWithTag("journey-walk-map").assertExists()
+        rule.onNodeWithTag("journey-walk-up").assertExists()
+        assertEquals(WalkMap.ENTRANCE, here())
+    }
+
+    @Test
+    fun theCrossWalksOneSquareAtATimeAndTreesStopTheHero() {
+        seed(walking())
+        show()
+        rule.onNodeWithTag("journey-walk-up").performClick()
+        rule.waitForIdle()
+        assertEquals(Cell(2, 17), here())
+        // A tree to the left: the hero turns, and stays.
+        rule.onNodeWithTag("journey-walk-left").performClick()
+        rule.waitForIdle()
+        assertEquals(Cell(2, 17), here())
+        assertEquals(Dir.LEFT, saved().walk!!.facing)
+        rule.onNodeWithTag("journey-walk-right").performClick()
+        rule.waitForIdle()
+        assertEquals(Cell(3, 17), here())
+    }
+
+    @Test
+    fun aTapOnTheMapWalksThereAndThePlaceIsKept() {
+        seed(walking())
+        show()
+        tapSquare(Cell(4, 16))
+        assertEquals(Cell(4, 16), here())
+        // Back in the village and again on the map: the hero is where they were.
+        rule.onNodeWithTag("journey-walk-village").performClick()
+        rule.onNodeWithTag("journey-ask-yes").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-to-map").performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-walk-map").assertExists()
+        assertEquals(Cell(4, 16), here())
+    }
+
+    @Test
+    fun aTapOnAVillagerWalksUpAndTalks() {
+        seed(walking())
+        show()
+        tapSquare(Villager.WOODCUTTER.at)
+        assertEquals(1, here().steps(Villager.WOODCUTTER.at))
+        rule.onNodeWithTag("journey-say").assertExists()
+        rule.onNodeWithText("Woodcutter").assertExists()
+        rule.onNodeWithText("Good morning", substring = true).assertExists()
+        rule.onNodeWithTag("journey-say-next").performClick()
+        rule.onNodeWithText("only fight if you want", substring = true).assertExists()
+        rule.onNodeWithTag("journey-say-next").performClick()
+        rule.waitForIdle()
+        assertTrue(rule.onAllNodes(hasTestTag("journey-say")).fetchSemanticsNodes().isEmpty())
+        assertTrue(Villager.WOODCUTTER.name in saved().walk!!.talked)
+    }
+
+    @Test
+    fun aChestOnTheMapOpensOnceAndThenIsEmpty() {
+        val chest = WalkMap.CHESTS.first()
+        seed(walking(at = Cell(chest.at.x - 1, chest.at.y), cleared = setOf(0, 1, 2)))
+        show()
+        val potions = saved().potions
+        rule.onNodeWithTag("journey-walk-right").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("Little chest").assertExists()
+        rule.onNodeWithTag("journey-say-next").performClick()
+        rule.waitForIdle()
+        assertEquals(potions + chest.potions, saved().potions)
+        assertTrue(chest.id in saved().walk!!.opened)
+        rule.onNodeWithTag("journey-walk-right").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("Empty", substring = true).assertExists()
+        rule.onNodeWithTag("journey-say-next").performClick()
+        rule.waitForIdle()
+        assertEquals(potions + chest.potions, saved().potions)
+    }
+
+    @Test
+    fun visibleEnemiesAskFirstAndAWonBattleClearsThePath() {
+        val from = WalkMap.SPOTS[0].from
+        seed(walking(at = from))
+        show()
+        // Walking into the slimes asks; "Not now" starts nothing.
+        rule.onNodeWithTag("journey-walk-up").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("Fight now?", substring = true).assertExists()
+        rule.onNodeWithTag("journey-ask-no").performClick()
+        rule.waitForIdle()
+        assertEquals(null, saved().battle)
+        // Again, and this time the fight.
+        rule.onNodeWithTag("journey-walk-up").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-ask-yes").performClick()
+        rule.waitForIdle()
+        assertNotNull(saved().battle)
+        rule.onNodeWithTag("journey-auto").performClick()
+        rule.mainClock.autoAdvance = false
+        var ms = 0L
+        while (ms < 120_000L && rule.onAllNodes(hasText("Victory", substring = true)).fetchSemanticsNodes().isEmpty()) {
+            rule.mainClock.advanceTimeBy(500)
+            ms += 500
+        }
+        rule.mainClock.autoAdvance = true
+        rule.onNodeWithTag("journey-ok").performClick()
+        rule.waitForIdle()
+        val w = saved()
+        assertTrue(WalkMap.id(0) in w.cleared)
+        // Back on the map, where the hero stood; the slimes are gone and the way up is open.
+        rule.onAllNodes(hasTestTag("journey-grow-done")).fetchSemanticsNodes().takeIf { it.isNotEmpty() }?.let {
+            rule.onNodeWithTag("journey-grow-done").performClick()
+            rule.waitForIdle()
+        }
+        rule.onNodeWithTag("journey-walk-map").assertExists()
+        assertEquals(from, here())
+        rule.onNodeWithTag("journey-walk-up").performClick()
+        rule.waitForIdle()
+        assertEquals(WalkMap.SPOTS[0].at, here())
+    }
+
+    @Test
+    fun whereAmITellsWhatIsNearAndWalksThere() {
+        seed(walking())
+        show()
+        rule.onNodeWithTag("journey-walk-where").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-where").assertExists()
+        rule.onNodeWithText("Forest, near: Clearing", substring = true).assertExists()
+        // The nearest thing is the sign to the village; the next, the slimes on the path.
+        rule.onNodeWithTag("journey-where-go-1").performScrollTo().performClick()
+        settle()
+        rule.onNodeWithText("Fight now?", substring = true).assertExists()
+        rule.onNodeWithTag("journey-ask-no").performClick()
+        assertEquals(WalkMap.SPOTS[0].from, here())
+    }
+
+    @Test
+    fun holdingAnArmKeepsWalkingAndLettingGoStops() {
+        // A long stretch of path to the right, with nothing on it.
+        seed(walking(at = Cell(2, 14), cleared = setOf(0)))
+        show()
+        rule.mainClock.autoAdvance = false
+        val arm = rule.onNodeWithTag("journey-walk-right")
+        arm.performTouchInput { down(center) }
+        rule.mainClock.advanceTimeBy(100)
+        rule.waitForIdle()
+        // One square at once, on the press.
+        assertEquals(Cell(3, 14), here())
+        // Held on: a pause, then square by square.
+        repeat(20) {
+            rule.mainClock.advanceTimeBy(100)
+            rule.waitForIdle()
+        }
+        val held = here()
+        assertTrue("$held", held.x > 3)
+        arm.performTouchInput { up() }
+        rule.waitForIdle()
+        val letGo = here()
+        // Let go: no step more, however long the wait.
+        repeat(30) {
+            rule.mainClock.advanceTimeBy(100)
+            rule.waitForIdle()
+        }
+        rule.mainClock.autoAdvance = true
+        assertEquals(letGo, here())
+        assertEquals(14, letGo.y)
+    }
+
+    @Test
+    fun aBattleLostInTheForestWakesTheGroupAtTheInnAndKeepsThePlace() {
+        val from = WalkMap.SPOTS[0].from
+        val w = Journey.visit(walking(at = from), WalkMap.id(0))
+        seed(w.copy(battle = w.battle!!.copy(outcome = io.github.fershibli.megagames.games.journey.Outcome.LOST)))
+        show()
+        rule.onNodeWithTag("journey-ok").performClick()
+        rule.waitForIdle()
+        // In the village, rested, with nothing lost; the place on the map is kept.
+        rule.onNodeWithTag("journey-to-map").assertExists()
+        val after = saved()
+        assertEquals(null, after.battle)
+        assertEquals(Journey.maxStats(after, "hero").hp, Journey.hp(after, "hero"))
+        rule.onNodeWithTag("journey-to-map").performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-walk-map").assertExists()
+        assertEquals(from, here())
+    }
+
+    @Test
+    fun whereAmIAlwaysOffersTheNextPlaceAndAScreenReaderCanWalkThere() {
+        // Just after Lia's rescue: the thicket is farther than the card looks around, and still listed.
+        seed(walking(at = WalkMap.SPOTS[4].from, cleared = (0..4).toSet()))
+        show()
+        val thicket = app.getString(io.github.fershibli.megagames.R.string.journey_spot_thicket)
+        val action = rule.onNodeWithTag("journey-walk-map").fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsActions.CustomActions]
+            .first { it.label.contains(thicket) }
+        rule.runOnIdle { action.action() }
+        settle()
+        rule.onNodeWithText("Fight now?", substring = true).assertExists()
+        assertEquals(WalkMap.SPOTS[5].from, here())
+    }
+}
