@@ -79,7 +79,7 @@ Tocca l'eroe o un amico per vedere la sua scheda: nel gruppo sotto la mappa e ne
 Tocca **Chiudi**, o fuori dalla scheda, per tornare. Nel **negozio**, ogni pezzo mostra come cambierebbe un numero rispetto a quello che l'eroe porta ora, con parole, una freccia e un colore: "Attacco: 15 → 18 ▲" quando migliora, "Difesa: 14 → 11 ▼" quando peggiora.
 
 ## Modalità classica
-Scegli **Semplice** o **Classica** quando crei l'eroe; puoi cambiarla quando vuoi nel **villaggio**, nella riga **Modalità** (non nel mezzo di una battaglia). Un'avventura iniziata prima delle modalità si apre in Semplice. Le due modalità raccontano la stessa storia, con le stesse regioni, gli stessi amici e boss; la Classica aggiunge solo qualche strato in più.
+Scegli **Semplice**, **Classica** o **Avanzata** (più sotto) quando crei l'eroe; puoi cambiarla quando vuoi nel **villaggio**, nella riga **Modalità** (non nel mezzo di una battaglia). Un'avventura iniziata prima delle modalità si apre in Semplice. Tutte le modalità raccontano la stessa storia, con le stesse regioni, gli stessi amici e boss; la Classica aggiunge solo qualche strato in più.
 
 - **Punti**: ogni nuovo livello porta **2 punti** da distribuire tra i cinque numeri. Un punto dà Vita +4, Mana +3, Attacco +1, Difesa +1 o Velocità +1. Al nuovo livello compare da sola una scheda: tocca il **+** accanto a un numero (**Annulla** ricomincia), poi **Fatto**. Nessuna fretta: quello che lasci ti aspetta nella scheda, in **Punti e talenti**.
 - **Talenti**: ogni due livelli (2, 4, 6…) scegli un talento. Ogni classe ha tre rami di tre passi, da imparare in ordine:
@@ -105,3 +105,13 @@ Scegli **Semplice** o **Classica** quando crei l'eroe; puoi cambiarla quando vuo
   Gli amici giocano come in Semplice.
 - **Zaino**: **10 posti**. Ogni pozione o etere ne occupa uno; l'equipaggiamento no. Con lo zaino pieno il negozio non vende più pozioni né eteri, e quello che un forziere o un amico dà e non entra viene venduto a metà prezzo: l'oro va a te.
 - **Cambiare modalità**: non si perde niente. Gli extra scelti in Semplice e i punti e talenti della Classica restano salvati; ogni modalità usa i suoi. I livelli guadagnati in Classica portano anche gli extra della Semplice, che aspettano il tuo ritorno alla Semplice. Uno zaino con più di 10 cose le tiene tutte; solo non accetta altro finché non c'è posto.
+
+## Modalità avanzata
+L'**Avanzata** è tutto della classica e in più una **foresta da percorrere a piedi**. Per ora solo la Foresta diventa una mappa; le altre regioni restano con la mappa dei luoghi.
+
+- **Camminare**: tieni premuta una freccia della croce in basso (l'eroe cammina casella per casella, al tuo ritmo, e si ferma quando lasci) oppure tocca una casella della mappa e l'eroe ci va da solo, girando intorno agli alberi. I comandi sono gli stessi di Salta Gattino: a destra, o a sinistra con l'opzione per mancini delle impostazioni. In arabo, la sinistra resta la sinistra.
+- **I luoghi della foresta** sono sul sentiero: le gelatine della Radura, il Vecchio forziere, il Curupira, i lupi che circondano Lia, il cinghiale gigante in cima. I nemici aspettano fermi sul cammino e **non ti inseguono mai**: vai contro di loro, o toccali, e prima ti verrà chiesto **Combattere adesso?**. **Non ora** lascia tutto com'era. I nemici battuti non tornano; una **bandiera** accanto al sentiero permette di rifare quella battaglia per allenarti.
+- **Persone e forzieri**: un taglialegna, una raccoglitrice di erbe e un piccolo pescatore hanno una parola per te (che cambia man mano che la foresta va avanti); due piccoli forzieri lungo la strada si aprono una volta.
+- **Dove sono?**: il pulsante rotondo dice dove si trova l'eroe e cosa c'è vicino, in quale direzione, con un pulsante **Vai** per ogni cosa. Anche il lettore di schermo lo dice, e la mappa ha le azioni «Vai a».
+- **Villaggio**: la pillola al centro torna al villaggio. Il posto sulla mappa resta salvato, e una battaglia persa risveglia il gruppo alla locanda senza perdere nulla e con il posto salvato.
+- **Cambiare modalità**: non si perde nulla, in nessuna direzione. Un'avventura che arriva all'Avanzata per la prima volta parte davanti al prossimo luogo da fare (o all'ingresso della foresta).

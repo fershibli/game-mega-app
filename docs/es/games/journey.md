@@ -79,7 +79,7 @@ Toca al héroe o a un amigo para ver su ficha: en el grupo debajo del mapa y en 
 Toca **Cerrar**, o fuera de la tarjeta, para volver. En la **tienda**, cada pieza muestra cómo cambiaría un número frente a lo que el héroe lleva ahora, con palabras, una flecha y un color: "Ataque: 15 → 18 ▲" cuando mejora, "Defensa: 14 → 11 ▼" cuando empeora.
 
 ## Modo clásico
-Elige **Sencillo** o **Clásico** al crear al héroe; puedes cambiarlo cuando quieras en la **aldea**, en la fila **Modo** (no en medio de una batalla). Una aventura empezada antes de los modos se abre en Sencillo. Los dos modos cuentan la misma historia, con las mismas regiones, amigos y jefes; el Clásico solo añade algunas capas encima.
+Elige **Sencillo**, **Clásico** o **Avanzado** (abajo) al crear al héroe; puedes cambiarlo cuando quieras en la **aldea**, en la fila **Modo** (no en medio de una batalla). Una aventura empezada antes de los modos se abre en Sencillo. Todos los modos cuentan la misma historia, con las mismas regiones, amigos y jefes; el Clásico solo añade algunas capas encima.
 
 - **Puntos**: cada nivel nuevo trae **2 puntos** para repartir entre los cinco números. Un punto da Vida +4, Maná +3, Ataque +1, Defensa +1 o Velocidad +1. En el nivel nuevo aparece una tarjeta sola: toca el **+** junto a un número (**Deshacer** empieza de nuevo) y luego **Listo**. Sin prisa: lo que dejes te espera en la ficha, en **Puntos y talentos**.
 - **Talentos**: cada dos niveles (2, 4, 6…) eliges un talento. Cada clase tiene tres ramas de tres pasos, que se aprenden en orden:
@@ -105,3 +105,13 @@ Elige **Sencillo** o **Clásico** al crear al héroe; puedes cambiarlo cuando qu
   Los amigos juegan como en Sencillo.
 - **Mochila**: **10 espacios**. Cada poción o éter ocupa uno; el equipo no ocupa. Con la mochila llena la tienda ya no vende pociones ni éteres, y lo que un cofre o un amigo dé y no quepa se vende por la mitad de su precio: el oro es para ti.
 - **Cambiar de modo**: no se pierde nada. Los extras elegidos en Sencillo y los puntos y talentos del Clásico siguen guardados; cada modo usa los suyos. Los niveles ganados en Clásico también traen los extras del Sencillo, que esperan a que vuelvas al Sencillo. Una mochila con más de 10 cosas las guarda todas; solo no acepta nada más hasta que haya sitio.
+
+## Modo avanzado
+El **Avanzado** es todo lo del clásico y además un **bosque para recorrer**. Por ahora solo el Bosque es un mapa; las otras regiones siguen con el mapa de lugares.
+
+- **Caminar**: mantén pulsada una flecha de la cruz de abajo (el héroe camina casilla a casilla, a tu ritmo, y se detiene al soltar) o toca una casilla del mapa y el héroe va solo hasta allí, rodeando los árboles. Los controles son los mismos que en Salta Gatito: a la derecha, o a la izquierda con la opción para zurdos de los ajustes. En árabe, la izquierda sigue siendo la izquierda.
+- **Los lugares del bosque** están en el sendero: las babosas del Claro, el Cofre viejo, el Curupira, los lobos que rodean a Lia, el jabalí gigante arriba del todo. Los enemigos esperan quietos en el camino y **nunca te persiguen**: choca con ellos, o tócalos, y antes se te preguntará **¿Luchar ahora?**. **Ahora no** deja todo como estaba. Los enemigos vencidos no vuelven; una **bandera** junto al sendero permite entrenar otra vez esa batalla.
+- **Gente y cofres**: un leñador, una recolectora de hierbas y un pescadorcito tienen algo que decirte (y cambia según avanza el bosque); dos cofres pequeños del camino se abren una vez.
+- **¿Dónde estoy?**: el botón redondo dice dónde está el héroe y qué hay cerca, en qué dirección, con un botón **Ir** para cada cosa. El lector de pantalla también lo dice, y el mapa tiene acciones «Ir a».
+- **Aldea**: la píldora del centro vuelve a la aldea. El lugar en el mapa queda guardado, y una batalla perdida despierta al grupo en la posada sin perder nada y con el lugar guardado.
+- **Cambiar de modo**: no se pierde nada, en ningún sentido. Una aventura que llega al Avanzado por primera vez empieza delante del siguiente lugar por hacer (o en la entrada del bosque).

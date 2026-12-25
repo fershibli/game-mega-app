@@ -79,7 +79,7 @@ Toque no herói ou num amigo para ver a ficha dele: no grupo embaixo do mapa e n
 Toque em **Fechar**, ou fora do cartão, para voltar. Na **loja**, cada peça mostra como um número mudaria em relação ao que o herói usa agora, com palavras, setinha e cor: "Ataque: 15 → 18 ▲" quando melhora, "Defesa: 14 → 11 ▼" quando piora.
 
 ## Modo clássico
-Escolha **Simples** ou **Clássico** ao criar o herói; dá para trocar quando quiser na **vila**, na linha **Modo** (menos no meio de uma batalha). Uma aventura começada antes dos modos abre no Simples. Os dois modos contam a mesma história, com as mesmas regiões, amigos e chefes; o Clássico só acrescenta algumas camadas por cima.
+Escolha **Simples**, **Clássico** ou **Avançado** (abaixo) ao criar o herói; dá para trocar quando quiser na **vila**, na linha **Modo** (menos no meio de uma batalha). Uma aventura começada antes dos modos abre no Simples. Todos os modos contam a mesma história, com as mesmas regiões, amigos e chefes; o Clássico só acrescenta algumas camadas por cima.
 
 - **Pontos**: cada nível novo traz **2 pontos** para distribuir entre os cinco números. Um ponto dá Vida +4, Mana +3, Ataque +1, Defesa +1 ou Velocidade +1. No nível novo, um cartão aparece sozinho: toque no **+** ao lado de um número (**Desfazer** começa de novo) e depois em **Pronto**. Sem pressa: o que você deixar espera na ficha, em **Pontos e talentos**.
 - **Talentos**: a cada dois níveis (2, 4, 6…) você escolhe um talento. Cada classe tem três ramos de três passos, aprendidos em ordem:
@@ -105,3 +105,13 @@ Escolha **Simples** ou **Clássico** ao criar o herói; dá para trocar quando q
   Os amigos jogam como no Simples.
 - **Mochila**: **10 espaços**. Cada poção ou éter ocupa um; o equipamento não ocupa. Com a mochila cheia a loja não vende mais poções nem éteres, e o que um baú ou um amigo der e não couber é vendido pela metade do preço: o ouro fica com você.
 - **Trocar de modo**: nada se perde. Os extras escolhidos no Simples e os pontos e talentos do Clássico continuam guardados; cada modo usa os seus. Os níveis ganhos no Clássico também trazem os extras do Simples, que esperam você voltar para o Simples. Uma mochila com mais de 10 coisas guarda tudo; só não aceita mais nada até abrir espaço.
+
+## Modo avançado
+O **Avançado** é tudo do clássico e mais uma **floresta para andar**. Por enquanto só a Floresta vira mapa; as outras regiões continuam com o mapa de lugares.
+
+- **Andar**: segure uma seta da cruz embaixo (o herói anda quadradinho por quadradinho, no seu ritmo, e para quando você solta) ou toque num quadradinho do mapa e o herói vai sozinho até lá, contornando as árvores. Os controles são os mesmos do Pula Gatinho: à direita, ou à esquerda com a opção de canhoto nos ajustes. Em árabe, esquerda continua sendo esquerda.
+- **Os lugares da floresta** ficam na trilha: as gosmas da Clareira, o Baú velho, o Curupira, os lobos que cercam a Lia, o javali gigante lá no alto. Os inimigos ficam parados no caminho e **nunca vêm atrás de você**: encoste neles, ou toque neles, e antes vem a pergunta **Lutar agora?**. **Agora não** deixa tudo como estava. Inimigo vencido não volta; uma **bandeira** ao lado da trilha deixa treinar aquela batalha de novo.
+- **Gente e baús**: um lenhador, uma colhedora de ervas e um pescadorzinho têm uma palavra para você (e ela muda conforme a floresta avança); dois baús pequenos no caminho abrem uma vez.
+- **Onde estou?**: o botão redondo diz onde o herói está e o que tem por perto, em que direção, com um botão **Ir** para cada coisa. O leitor de tela também diz, e o mapa tem ações "Ir até".
+- **Vila**: a pílula do meio volta para a vila. O lugar no mapa fica guardado, e uma batalha perdida acorda o grupo na estalagem sem perder nada e com o lugar guardado.
+- **Trocar de modo**: nada se perde, nos dois sentidos. Uma aventura que chega ao Avançado pela primeira vez começa diante do próximo lugar a fazer (ou na entrada da floresta).

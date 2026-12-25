@@ -79,7 +79,7 @@ Touchez le héros ou un ami pour voir sa fiche : dans le groupe sous la carte et
 Touchez **Fermer**, ou en dehors de la carte, pour revenir. À la **boutique**, chaque pièce montre comment un chiffre changerait par rapport à ce que le héros porte maintenant, avec des mots, une flèche et une couleur : « Attaque : 15 → 18 ▲ » quand c'est mieux, « Défense : 14 → 11 ▼ » quand c'est moins bien.
 
 ## Mode classique
-Choisissez **Simple** ou **Classique** en créant le héros ; vous pouvez changer quand vous voulez au **village**, sur la ligne **Mode** (pas au milieu d'un combat). Une aventure commencée avant les modes s'ouvre en Simple. Les deux modes racontent la même histoire, avec les mêmes régions, amis et chefs ; le Classique ajoute seulement quelques couches par-dessus.
+Choisissez **Simple**, **Classique** ou **Avancé** (plus bas) en créant le héros ; vous pouvez changer quand vous voulez au **village**, sur la ligne **Mode** (pas au milieu d'un combat). Une aventure commencée avant les modes s'ouvre en Simple. Tous les modes racontent la même histoire, avec les mêmes régions, amis et chefs ; le Classique ajoute seulement quelques couches par-dessus.
 
 - **Points** : chaque nouveau niveau apporte **2 points** à répartir entre les cinq nombres. Un point donne Vie +4, Mana +3, Attaque +1, Défense +1 ou Vitesse +1. Au nouveau niveau, une carte s'affiche d'elle-même : touchez le **+** à côté d'un nombre (**Annuler** recommence), puis **Terminé**. Rien ne presse : ce que vous laissez vous attend sur la fiche, dans **Points et talents**.
 - **Talents** : tous les deux niveaux (2, 4, 6…), vous choisissez un talent. Chaque classe a trois branches de trois étapes, apprises dans l'ordre :
@@ -105,3 +105,13 @@ Choisissez **Simple** ou **Classique** en créant le héros ; vous pouvez change
   Les amis jouent comme en Simple.
 - **Sac** : **10 places**. Chaque potion ou éther en prend une ; l'équipement n'en prend pas. Avec le sac plein, la boutique ne vend plus de potions ni d'éthers, et ce qu'un coffre ou un ami donne et qui ne rentre pas est vendu à moitié prix : l'or est pour vous.
 - **Changer de mode** : rien n'est perdu. Les bonus choisis en Simple et les points et talents du Classique restent gardés ; chaque mode utilise les siens. Les niveaux gagnés en Classique apportent aussi leurs bonus du Simple, qui attendent votre retour en Simple. Un sac avec plus de 10 objets les garde tous ; il n'accepte simplement plus rien tant qu'il n'y a pas de place.
+
+## Mode avancé
+L'**Avancé**, c'est tout le classique et en plus une **forêt à parcourir à pied**. Pour l'instant seule la Forêt devient une carte ; les autres régions gardent leur carte des lieux.
+
+- **Marcher** : maintenez une flèche de la croix en bas (le héros avance case par case, à votre rythme, et s'arrête quand vous relâchez), ou touchez une case de la carte et le héros y va tout seul, en contournant les arbres. Les commandes sont les mêmes que dans Saute Minou : à droite, ou à gauche avec l'option gaucher des réglages. En arabe, la gauche reste la gauche.
+- **Les lieux de la forêt** sont sur le sentier : les gelées de la Clairière, le Vieux coffre, le Curupira, les loups qui entourent Lia, le sanglier géant tout en haut. Les ennemis attendent sur le chemin et **ne vous poursuivent jamais** : avancez contre eux, ou touchez-les, et on vous demande d'abord **Combattre maintenant ?**. **Pas maintenant** laisse tout comme avant. Un ennemi vaincu ne revient pas ; un **drapeau** au bord du sentier permet de rejouer ce combat pour s'entraîner.
+- **Habitants et coffres** : un bûcheron, une cueilleuse d'herbes et un petit pêcheur ont un mot pour vous (qui change à mesure que la forêt avance) ; deux petits coffres sur le chemin s'ouvrent une fois.
+- **Où suis-je ?** : le bouton rond dit où est le héros et ce qu'il y a autour, dans quelle direction, avec un bouton **Aller** pour chaque chose. Le lecteur d'écran le dit aussi, et la carte propose des actions « Aller à ».
+- **Village** : la pastille du milieu ramène au village. La place sur la carte est gardée, et un combat perdu réveille le groupe à l'auberge sans rien perdre, la place toujours gardée.
+- **Changer de mode** : rien ne se perd, dans un sens comme dans l'autre. Une aventure qui arrive en Avancé pour la première fois commence devant le prochain lieu à faire (ou à l'entrée de la forêt).

@@ -1260,6 +1260,49 @@ class ScreenshotTest {
         save("game_journey_bag_full_pt")
     }
 
+    /** The forest as a map to walk (the advanced mode): the hero on the path, in front of the boars, with the fisher and the herb gatherer near. */
+    private fun journeyWalkWorld(x: Int = 9, y: Int = 12): io.github.fershibli.megagames.games.journey.JourneyWorld =
+        io.github.fershibli.megagames.games.journey.Journey.start("Helena", io.github.fershibli.megagames.games.journey.HeroClass.KNIGHT, mode = io.github.fershibli.megagames.games.journey.JourneyMode.ADVANCED)
+            .copy(cleared = setOf(0, 1, 2), gold = 46, walk = io.github.fershibli.megagames.games.journey.Walk(x, y))
+
+    private fun journeyWalkShot(name: String, settings: Settings, x: Int = 9, y: Int = 12, then: () -> Unit = {}) {
+        seedJourney(journeyWalkWorld(x, y))
+        gameShot(name, GameId.JOURNEY, settings = settings)
+        then()
+        rule.waitForIdle()
+        save(name)
+    }
+    @Test fun journeyWalkPt() = journeyWalkShot("game_journey_walk_pt", journeyPt)
+    @Test fun journeyWalkDarkPt() = journeyWalkShot("game_journey_walk_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    @Test fun journeyWalkHighContrast() = journeyWalkShot("game_journey_walk_high_contrast", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST))
+    @Test fun journeyWalkColorblind() = journeyWalkShot("game_journey_walk_colorblind", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.COLORBLIND))
+    @Test fun journeyWalkBigTextPt() = journeyWalkShot("game_journey_walk_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+    @Test fun journeyWalkAr() = journeyWalkShot("game_journey_walk_ar", Settings(language = io.github.fershibli.megagames.core.AppLanguage.ARABIC))
+    @Test fun journeyWalkLeftPt() = journeyWalkShot("game_journey_walk_left_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, leftHanded = true))
+
+    /** Walking into the boars: the question before the battle. */
+    @Test fun journeyWalkFightPt() = journeyWalkShot("game_journey_walk_fight_pt", journeyPt) { rule.onNodeWithTag("journey-walk-up").performClick() }
+
+    /** A word with the young fisher. */
+    @Test fun journeyWalkTalkPt() = journeyWalkShot("game_journey_walk_talk_pt", journeyPt, x = 10) { rule.onNodeWithTag("journey-walk-right").performClick() }
+
+    /** The little chest by the stream, just opened. */
+    @Test fun journeyWalkChestPt() = journeyWalkShot("game_journey_walk_chest_pt", journeyPt, x = 10, y = 15) { rule.onNodeWithTag("journey-walk-right").performClick() }
+
+    /** "Where am I?": what is near, the way to it and a Go button each. */
+    @Test fun journeyWalkWherePt() = journeyWalkShot("game_journey_walk_where_pt", journeyPt) { rule.onNodeWithTag("journey-walk-where").performClick() }
+    @Test fun journeyWalkWhereBigTextPt() = journeyWalkShot("game_journey_walk_where_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX)) { rule.onNodeWithTag("journey-walk-where").performClick() }
+
+    /** The making of the hero with Advanced chosen: the three modes, one under the other. */
+    @Test fun journeyCreateAdvancedPt() {
+        seedJourney(null)
+        gameShot("game_journey_create_advanced_pt", GameId.JOURNEY, settings = journeyPt)
+        rule.onNodeWithTag("journey-name").performTextReplacement("Helena")
+        rule.onNodeWithTag("journey-mode-advanced").performScrollTo().performClick()
+        rule.waitForIdle()
+        save("game_journey_create_advanced_pt")
+    }
+
     /** Saves the world of a shot; the story is already told unless [story] (so no scene covers the screen). */
     private fun seedJourney(world: io.github.fershibli.megagames.games.journey.JourneyWorld?, story: Boolean = false) {
         val told = if (story || world == null) world else world.copy(seen = io.github.fershibli.megagames.games.journey.Story.ALL.map { it.id }.toSet())

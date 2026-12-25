@@ -44,7 +44,7 @@ Status: `livre` (ninguém pegou), `em andamento` (diga a branch), `aguardando de
 | 34 | [Jogo de ritmo: notas que descem até as teclas](items/34-jogo-de-ritmo.md) | jogo novo + som | 01 | aguardando decisão (17.16 e 17.17) |
 | 35 | [Jornada: ficha do personagem (modo simplificado)](items/35-jornada-ficha-do-personagem.md) | jogo + tela | 07 | feito |
 | 36 | [Jornada: modo clássico](items/36-jornada-modo-classico.md) | jogo | 35 | feito |
-| 37 | [Jornada: modo avançado (mapa andável)](items/37-jornada-modo-avancado-mapa.md) | jogo (grande) | 36 | livre depois do 36 |
+| 37 | [Jornada: modo avançado (mapa andável)](items/37-jornada-modo-avancado-mapa.md) | jogo (grande) | 36 | feito |
 
 ### Fazenda (issue #111): ordem sugerida
 

@@ -79,7 +79,7 @@ Tippe auf den Helden oder einen Freund, um seinen Bogen zu sehen: in der Gruppe 
 Tippe auf **Schließen** oder neben die Karte, um zurückzugehen. Im **Laden** zeigt jedes Stück, wie sich ein Wert gegenüber dem ändern würde, was der Held jetzt trägt, mit Worten, einem Pfeil und einer Farbe: „Angriff: 15 → 18 ▲“, wenn es besser wird, „Abwehr: 14 → 11 ▼“, wenn es schlechter wird.
 
 ## Spielart Klassisch
-Wähle **Einfach** oder **Klassisch**, wenn du den Helden erstellst; du kannst es jederzeit im **Dorf** in der Zeile **Spielart** ändern (nicht mitten im Kampf). Ein Abenteuer, das vor den Spielarten begonnen wurde, öffnet sich in Einfach. Beide Spielarten erzählen dieselbe Geschichte, mit denselben Regionen, Freunden und Endgegnern; Klassisch legt nur ein paar Schichten darüber.
+Wähle **Einfach**, **Klassisch** oder **Erweitert** (unten), wenn du den Helden erstellst; du kannst es jederzeit im **Dorf** in der Zeile **Spielart** ändern (nicht mitten im Kampf). Ein Abenteuer, das vor den Spielarten begonnen wurde, öffnet sich in Einfach. Alle Spielarten erzählen dieselbe Geschichte, mit denselben Regionen, Freunden und Endgegnern; Klassisch legt nur ein paar Schichten darüber.
 
 - **Punkte**: Jede neue Stufe bringt **2 Punkte**, die du auf die fünf Zahlen verteilst. Ein Punkt gibt Leben +4, Mana +3, Angriff +1, Abwehr +1 oder Tempo +1. Bei einer neuen Stufe erscheint von selbst eine Karte: Tippe auf **+** neben einer Zahl (**Rückgängig** fängt neu an), dann auf **Fertig**. Keine Eile: Was du liegen lässt, wartet auf dem Steckbrief unter **Punkte und Talente**.
 - **Talente**: Alle zwei Stufen (2, 4, 6 …) wählst du ein Talent. Jede Klasse hat drei Zweige mit je drei Stufen, die der Reihe nach gelernt werden:
@@ -105,3 +105,13 @@ Wähle **Einfach** oder **Klassisch**, wenn du den Helden erstellst; du kannst e
   Die Freunde spielen wie in Einfach.
 - **Rucksack**: **10 Plätze**. Jeder Trank und jeder Äther braucht einen; die Ausrüstung braucht keinen. Ist der Rucksack voll, verkauft der Laden keine Tränke und Äther mehr, und was eine Truhe oder ein Freund gibt und nicht mehr hineinpasst, wird zum halben Preis verkauft: Das Gold bekommst du.
 - **Spielart wechseln**: Nichts geht verloren. Die in Einfach gewählten Extras und die Punkte und Talente von Klassisch bleiben gespeichert; jede Spielart nutzt ihre eigenen. Stufen aus Klassisch bringen auch ihre Extras für Einfach mit, die warten, bis du zu Einfach zurückkehrst. Ein Rucksack mit mehr als 10 Dingen behält alle; er nimmt nur nichts mehr auf, bis wieder Platz ist.
+
+## Spielart Erweitert
+**Erweitert** ist alles aus Klassisch und dazu ein **Wald zum Durchwandern**. Vorerst ist nur der Wald eine Karte; die anderen Gebiete behalten ihre Karte der Orte.
+
+- **Gehen**: Halte einen Pfeil des Kreuzes unten gedrückt (der Held geht Feld für Feld, in deinem Tempo, und bleibt stehen, wenn du loslässt), oder tippe auf ein Feld der Karte, und der Held geht allein dorthin, um die Bäume herum. Die Steuerung ist dieselbe wie bei „Hüpf, Kätzchen“: rechts, oder links mit der Linkshänder-Option in den Einstellungen. Auf Arabisch bleibt links links.
+- **Die Orte des Waldes** liegen am Pfad: die Schleime der Lichtung, die Alte Truhe, der Curupira, die Wölfe um Lia, das Riesenwildschwein ganz oben. Die Gegner stehen still auf dem Weg und **kommen dir nie nach**: Lauf gegen sie oder tippe sie an, und vorher kommt die Frage **Jetzt kämpfen?**. **Jetzt nicht** lässt alles, wie es war. Besiegte Gegner bleiben fort; eine **Fahne** neben dem Pfad lässt dich diesen Kampf noch einmal üben.
+- **Leute und Truhen**: Ein Holzfäller, eine Kräutersammlerin und ein kleiner Angler haben ein Wort für dich (das sich mit dem Wald ändert); zwei kleine Truhen am Weg öffnen sich einmal.
+- **Wo bin ich?**: Der runde Knopf sagt, wo der Held steht und was in der Nähe ist, in welcher Richtung, mit einem Knopf **Hin** für jedes Ding. Der Bildschirmleser sagt es auch, und die Karte hat Aktionen „Gehe zu“.
+- **Dorf**: Die Pille in der Mitte führt zurück ins Dorf. Der Platz auf der Karte bleibt gespeichert, und nach einem verlorenen Kampf wacht die Gruppe im Gasthaus auf, ohne etwas zu verlieren, mit gespeichertem Platz.
+- **Spielart wechseln**: Nichts geht verloren, in keiner Richtung. Ein Abenteuer, das zum ersten Mal zu Erweitert kommt, beginnt vor dem nächsten offenen Ort (oder am Waldrand).

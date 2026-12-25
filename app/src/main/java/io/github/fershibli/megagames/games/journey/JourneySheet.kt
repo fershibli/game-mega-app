@@ -114,7 +114,7 @@ internal fun CharacterSheet(w: JourneyWorld, id: String, onGrow: (() -> Unit)?, 
     val p = LocalPalette.current
     val h = w.hero ?: return
     val hero = id == "hero"
-    val classic = w.mode == JourneyMode.CLASSIC
+    val classic = w.mode.classic
     val friend = if (hero) null else Friend.valueOf(id)
     val art = if (hero) JourneySprites.hero(h.heroClass) else JourneySprites.friend(friend!!)
     val scroll = rememberScrollState()
