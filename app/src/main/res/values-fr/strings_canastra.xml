@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_canastra">Canasta</string>
+    <string name="howto_canastra">Posez des combinaisons et agrandissez-les jusqu’à 7 cartes ou plus : une canasta. Jouez avec les règles brésiliennes ou classiques.</string>
+    <string name="canastra_variant_brazilian">Brésilienne</string>
+    <string name="canastra_variant_brazilian_desc">Suites de la même couleur, deux morts sur la table et chaque 2 est un joker. Un 2 sur la défausse la bloque.</string>
+    <string name="canastra_variant_classic">Classique</string>
+    <string name="canastra_variant_classic_desc">Canasta internationale : cartes de même valeur, avec jokers. On ouvre avec 50 points et les jokers gèlent la défausse.</string>
+    <string name="canastra_draw_two">Piocher deux</string>
+    <string name="canastra_prompt_locked">La carte du dessus bloque la défausse : piochez</string>
+    <string name="canastra_prompt_draw">À vous : piochez, ou prenez la défausse si sa carte du dessus entre dans une combinaison</string>
+    <string name="canastra_prompt_frozen">La défausse est gelée : piochez, ou prenez-la avec deux cartes égales à celle du dessus</string>
+    <string name="canastra_prompt_opening">Pour ouvrir, choisissez des combinaisons valant %1$d points ou plus. Choisis : %2$d</string>
+    <string name="canastra_err_opening">Pas encore assez pour ouvrir : vos premières combinaisons doivent valoir %1$d points ou plus.</string>
+    <string name="canastra_err_set">Ces cartes ne forment pas une combinaison : 3 ou plus de même valeur, avec au moins deux naturelles et trois jokers au plus.</string>
+    <string name="canastra_err_pair">Pour prendre la défausse, choisissez deux cartes égales à celle du dessus.</string>
+    <string name="canastra_err_black_threes">Les 3 noirs ne se posent qu’au moment de finir.</string>
+    <string name="canastra_err_morto">Pour prendre le mort, il faut d’abord une canasta : 7 cartes ou plus.</string>
+    <string name="canastra_err_go_out">Canastas nécessaires pour finir : %1$d. Une canasta compte 7 cartes ou plus.</string>
+    <string name="canastra_no_morto">pas encore le mort</string>
+    <string name="canastra_count">Canastas : %1$d sur %2$d</string>
+    <string name="canastra_locked">bloquée</string>
+    <string name="canastra_frozen">gelée</string>
+    <string name="canastra_joker">Joker</string>
+    <string name="tutorial_canastra_goal">Le but : poser des combinaisons et vous débarrasser de vos cartes. Une combinaison : 3 cartes ou plus de la même couleur qui se suivent, comme 4♥ 5♥ 6♥.</string>
+    <string name="tutorial_canastra_pile">À votre tour, piochez une carte ou prenez toute la défausse. Le 6♥ du dessus va avec votre 4♥ et votre 5♥.</string>
+    <string name="tutorial_canastra_take">Touchez la défausse. Toutes ses cartes arrivent dans votre main.</string>
+    <string name="tutorial_canastra_choose">Vous avez maintenant 4♥ 5♥ 6♥. Choisissez les trois.</string>
+    <string name="tutorial_canastra_meld">Touchez Poser. La suite va sur la table.</string>
+    <string name="tutorial_canastra_wild">Chaque 2 est un joker : il remplace n’importe quelle carte, un par combinaison.</string>
+    <string name="tutorial_canastra_canasta">Ajoutez des cartes à votre combinaison jusqu’à 7 : c’est une canasta. Sans joker elle est propre et vaut 200 ; avec un, 100.</string>
+    <string name="tutorial_canastra_lock">Un 2 jeté sur la défausse la bloque : le joueur suivant ne peut pas la prendre.</string>
+    <string name="tutorial_canastra_king">Pour finir votre tour, jetez une carte inutile. Choisissez le K♠.</string>
+    <string name="tutorial_canastra_discard">Touchez Défausser.</string>
+    <string name="tutorial_canastra_end">Avec une canasta faite, vous prenez le mort quand votre main est vide. Pour finir, il faut une canasta propre. Bon jeu !</string>
+</resources>

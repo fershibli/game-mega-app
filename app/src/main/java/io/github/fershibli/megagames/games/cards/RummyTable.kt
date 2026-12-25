@@ -48,9 +48,9 @@ import io.github.fershibli.megagames.ui.theme.currentMotion
 import io.github.fershibli.megagames.ui.theme.spec
 
 /*
- * The table of the rummy games played with a morto (Buraco and Tranca): the score bar, the deck and
+ * The table of the rummy games of the canasta family (Buraco, Tranca and Canastra): the score bar, the deck and
  * pile, the games laid on the table and the cards in hand. Each game keeps its own rules and passes
- * them in (what a game on the table is worth, whether a side picked up its morto).
+ * them in (what a game on the table is worth, the note under each score).
  */
 
 /** Gold border and label of a clean canasta. */
@@ -59,8 +59,8 @@ val CleanCanastaColor = Color(0xFFE8B923)
 /** Silver border and label of a dirty canasta. */
 val DirtyCanastaColor = Color(0xFFC0C0C0)
 
-/** How one game on the table is shown: the wild 2 to mark, whether it is a canasta and a clean one, and what it is worth. */
-data class MeldLook(val wild: Card?, val canasta: Boolean, val clean: Boolean, val points: Int)
+/** How one game on the table is shown: the wild cards to mark, whether it is a canasta and a clean one, and what it is worth. */
+data class MeldLook(val wilds: List<Card>, val canasta: Boolean, val clean: Boolean, val points: Int)
 
 /** Names of the seats: you and the computers (by where they sit), or "Player 1"... taking turns. */
 @Composable
@@ -76,8 +76,7 @@ fun rummySeatNames(players: Int, partners: Boolean, together: Boolean): List<Str
 }
 
 /**
- * The running score of each side, and whether it picked up its morto (or still loses [mortoPenalty]
- * for it). Each score counts up or down to its new value as points are added. With more than two
+ * The running score of each side, with a [note] under it (such as [mortoNote]). Each score counts up or down to its new value as points are added. With more than two
  * sides (up to four, or three pairs at a full table of six) every side gets an equal column, its
  * symbols above its name, so the whole table fits across the screen. The bar is tagged
  * "[tag]-scores" and each score "[tag]-score-<side>".
@@ -88,8 +87,7 @@ fun RummySideScores(
     mySide: Int,
     seatsOf: (Int) -> List<Int>,
     points: (Int) -> Int,
-    tookMorto: (Int) -> Boolean,
-    mortoPenalty: Int,
+    note: @Composable (Int) -> String,
     sideName: (Int) -> String,
     tag: String,
     modifier: Modifier = Modifier,
@@ -124,7 +122,7 @@ fun RummySideScores(
                     style = if (compact) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
                 )
                 Text(
-                    if (tookMorto(side)) stringResource(R.string.buraco_morto_taken) else stringResource(R.string.buraco_no_morto, -mortoPenalty),
+                    note(side),
                     color = p.textMuted, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center,
                     maxLines = if (compact) 2 else 1, overflow = TextOverflow.Ellipsis,
                 )
@@ -132,6 +130,11 @@ fun RummySideScores(
         }
     }
 }
+
+/** Whether a side picked up its morto, or what it still loses for it. */
+@Composable
+fun mortoNote(took: Boolean, penalty: Int): String =
+    if (took) stringResource(R.string.buraco_morto_taken) else stringResource(R.string.buraco_no_morto, -penalty)
 
 /** The back of a card in hand (while the phone is being passed). */
 @Composable
@@ -146,13 +149,13 @@ fun RummyLabel(text: String) {
     Text(text, color = Color.White, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
 }
 
-/** A card in hand, raised when [selected]; every 2 carries the wild mark. */
+/** A card in hand, raised when [selected]; every 2 and joker carries the wild mark. */
 @Composable
 fun RummyCard(card: Card, width: Dp, selected: Boolean, french: Boolean, modifier: Modifier = Modifier) {
     val p = LocalPalette.current
     val measurer = rememberTextMeasurer()
     Canvas(modifier.size(width, width * 1.42f)) {
-        drawCard(card, Offset.Zero, size, p, measurer, selected = selected, french = french, wildMark = card.rank == 2)
+        drawCard(card, Offset.Zero, size, p, measurer, selected = selected, french = french, wildMark = card.rank == 2 || card.isJoker)
     }
 }
 
@@ -228,7 +231,7 @@ fun RummyMelds(
                         val stepPx = step.toPx()
                         val cw = cardWidth.toPx()
                         meld.forEachIndexed { k, c ->
-                            drawCard(c, Offset(k * stepPx, 0f), Size(cw, cw * 1.42f), p, measurer, french = french, shadow = k == 0, wildMark = c == l.wild)
+                            drawCard(c, Offset(k * stepPx, 0f), Size(cw, cw * 1.42f), p, measurer, french = french, shadow = k == 0, wildMark = c in l.wilds)
                         }
                     }
                 }

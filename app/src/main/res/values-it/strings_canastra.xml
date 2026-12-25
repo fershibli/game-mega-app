@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_canastra">Canasta</string>
+    <string name="howto_canastra">Cala giochi e falli crescere fino a 7 carte o più: una canasta. Gioca con le regole brasiliane o con quelle classiche.</string>
+    <string name="canastra_variant_brazilian">Brasiliana</string>
+    <string name="canastra_variant_brazilian_desc">Scale dello stesso seme, due pozzetti sul tavolo e ogni 2 è un jolly. Un 2 sugli scarti li blocca.</string>
+    <string name="canastra_variant_classic">Classica</string>
+    <string name="canastra_variant_classic_desc">Canasta internazionale: carte dello stesso valore, con i jolly. Si apre con 50 punti e i jolly congelano gli scarti.</string>
+    <string name="canastra_draw_two">Pesca due</string>
+    <string name="canastra_prompt_locked">La carta in cima blocca gli scarti: pesca dal mazzo</string>
+    <string name="canastra_prompt_draw">Tocca a te: pesca dal mazzo, o prendi gli scarti se la carta in cima entra in un gioco</string>
+    <string name="canastra_prompt_frozen">Gli scarti sono congelati: pesca, o prendili con due carte uguali a quella in cima</string>
+    <string name="canastra_prompt_opening">Per aprire, scegli giochi che valgano %1$d punti o più. Scelti: %2$d</string>
+    <string name="canastra_err_opening">Non basta ancora per aprire: i tuoi primi giochi devono valere %1$d punti o più.</string>
+    <string name="canastra_err_set">Queste carte non formano un gioco: 3 o più dello stesso valore, con almeno due naturali e al massimo tre jolly.</string>
+    <string name="canastra_err_pair">Per prendere gli scarti, scegli due carte uguali a quella in cima.</string>
+    <string name="canastra_err_black_threes">I 3 neri si calano solo quando si chiude.</string>
+    <string name="canastra_err_morto">Per prendere il pozzetto ti serve prima una canasta: 7 o più carte.</string>
+    <string name="canastra_err_go_out">Canaste necessarie per chiudere: %1$d. Una canasta ha 7 o più carte.</string>
+    <string name="canastra_no_morto">ancora senza pozzetto</string>
+    <string name="canastra_count">Canaste: %1$d di %2$d</string>
+    <string name="canastra_locked">bloccati</string>
+    <string name="canastra_frozen">congelati</string>
+    <string name="canastra_joker">Jolly</string>
+    <string name="tutorial_canastra_goal">Lo scopo: calare giochi e restare senza carte. Un gioco sono 3 o più carte dello stesso seme in ordine, come 4♥ 5♥ 6♥.</string>
+    <string name="tutorial_canastra_pile">Al tuo turno, pesca una carta o prendi tutti gli scarti. Il 6♥ in cima va con il tuo 4♥ e il tuo 5♥.</string>
+    <string name="tutorial_canastra_take">Tocca gli scarti. Tutte le loro carte arrivano nella tua mano.</string>
+    <string name="tutorial_canastra_choose">Ora hai 4♥ 5♥ 6♥. Scegli le tre carte.</string>
+    <string name="tutorial_canastra_meld">Tocca Cala. La scala va sul tavolo.</string>
+    <string name="tutorial_canastra_wild">Ogni 2 è un jolly: prende il posto di qualsiasi carta, uno per gioco.</string>
+    <string name="tutorial_canastra_canasta">Aggiungi carte al tuo gioco finché ne ha 7: è una canasta. Senza jolly è pulita e vale 200; con uno, 100.</string>
+    <string name="tutorial_canastra_lock">Un 2 buttato sugli scarti li blocca: il giocatore dopo non può prenderli.</string>
+    <string name="tutorial_canastra_king">Per finire il turno, butta una carta che non ti serve. Scegli il K♠.</string>
+    <string name="tutorial_canastra_discard">Tocca Scarta.</string>
+    <string name="tutorial_canastra_end">Con una canasta fatta, prendi il pozzetto quando finisci le carte. Per chiudere serve una canasta pulita. Buon gioco!</string>
+</resources>

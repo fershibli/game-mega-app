@@ -2,7 +2,7 @@
 
 # Mili Games
 
-**64 klassische Spiele in einer kleinen, privaten Android-App — gemacht für ältere Menschen.**
+**65 klassische Spiele in einer kleinen, privaten Android-App — gemacht für ältere Menschen.**
 
 Karten (13) · Brettspiele (14) · Rätsel (27) · Geschicklichkeitsspiele (5) · Zeitvertreib (5)
 
@@ -41,7 +41,7 @@ Karten (13) · Brettspiele (14) · Rätsel (27) · Geschicklichkeitsspiele (5) �
 <td width="300" valign="top"><img src="docs/screenshots/readme/tour.webp" width="280" alt="Ein kurzer Rundgang durch die Kategorien bis zum Öffnen von Tierfreund"></td>
 <td valign="top">
 
-- **64 Spiele** in fünf Kategorien, die meisten in **Leicht / Mittel / Schwer**.
+- **65 Spiele** in fünf Kategorien, die meisten in **Leicht / Mittel / Schwer**.
 - **Rätsel werden jedes Mal neu erzeugt** (Sudoku, Mahjong, Rohre, Farben verbinden, Kreuzworträtsel…), sie wiederholen sich also nie — und jedes erzeugte Rätsel ist **garantiert lösbar**.
 - **Computergegner** in allen Karten- und Brettspielen mit Gegnern, oder ihr **gebt das Telefon weiter** und spielt mit anderen Menschen.
 - **Zoomen mit zwei Fingern in jedem Spiel**, dazu Zoom mit einem Finger im Einhand-Modus.
@@ -55,7 +55,7 @@ Karten (13) · Brettspiele (14) · Rätsel (27) · Geschicklichkeitsspiele (5) �
 
 ## Die Spiele
 
-### 🃏 Karten · 13
+### 🃏 Karten · 14
 
 <table>
 <tr>
@@ -76,7 +76,7 @@ Karten (13) · Brettspiele (14) · Rätsel (27) · Geschicklichkeitsspiele (5) �
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="Escova (Scopa)"><br><sub><b>Escova (Scopa)</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="Domino"><br><sub><b>Domino</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="Tranca (Canasta)"><br><sub><b>Tranca (Canasta)</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/canastra.png" width="140" alt="Canasta"><br><sub><b>Canasta</b></sub></td>
 <td width="20%"></td>
 </tr>
 </table>

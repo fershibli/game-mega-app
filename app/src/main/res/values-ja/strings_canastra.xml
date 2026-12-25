@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_canastra">カナスタ</string>
+    <string name="howto_canastra">組を場に出し、7枚以上に育てるとカナスタになります。ブラジルのルールとクラシックのルールで遊べます。</string>
+    <string name="canastra_variant_brazilian">ブラジル式</string>
+    <string name="canastra_variant_brazilian_desc">同じマークの続き札で遊びます。予備の手札が2つあり、2はすべてジョーカー。2を捨てると捨て札がロックされます。</string>
+    <string name="canastra_variant_classic">クラシック</string>
+    <string name="canastra_variant_classic_desc">世界で遊ばれるカナスタ。同じ数字を集め、ジョーカーも使います。最初は50点以上で場に出し、ジョーカーは捨て札を凍らせます。</string>
+    <string name="canastra_draw_two">2枚引く</string>
+    <string name="canastra_prompt_locked">いちばん上の札が捨て札をロックしています：山札から引いてください</string>
+    <string name="canastra_prompt_draw">あなたの番：山札から引くか、いちばん上の札が組に入るなら捨て札を取ります</string>
+    <string name="canastra_prompt_frozen">捨て札は凍っています：山札から引くか、いちばん上と同じ数字の2枚で取ります</string>
+    <string name="canastra_prompt_opening">最初は合計%1$d点以上の組を選んでください。選んだ点数：%2$d</string>
+    <string name="canastra_err_opening">まだ場に出せません：最初の組は合計%1$d点以上が必要です。</string>
+    <string name="canastra_err_set">この組み合わせは組になりません：同じ数字3枚以上で、ふつうの札が2枚以上、ジョーカーは3枚までです。</string>
+    <string name="canastra_err_pair">捨て札を取るには、いちばん上と同じ数字の札を2枚選んでください。</string>
+    <string name="canastra_err_black_threes">黒い3は、上がるときだけ場に出せます。</string>
+    <string name="canastra_err_morto">予備の手札を取るには、先に7枚以上のカナスタが必要です。</string>
+    <string name="canastra_err_go_out">上がるのに必要なカナスタ：%1$d。カナスタは7枚以上の組です。</string>
+    <string name="canastra_no_morto">予備の手札はまだ</string>
+    <string name="canastra_count">カナスタ：%1$d／%2$d</string>
+    <string name="canastra_locked">ロック中</string>
+    <string name="canastra_frozen">凍結中</string>
+    <string name="canastra_joker">ジョーカー</string>
+    <string name="tutorial_canastra_goal">目的：組を場に出して、手札をなくすこと。組とは、4♥ 5♥ 6♥ のような同じマークの続き札3枚以上です。</string>
+    <string name="tutorial_canastra_pile">自分の番には、1枚引くか、捨て札を全部取ります。いちばん上の6♥は、手札の4♥と5♥につながります。</string>
+    <string name="tutorial_canastra_take">捨て札をタップ。全部のカードが手札に入ります。</string>
+    <string name="tutorial_canastra_choose">4♥ 5♥ 6♥がそろいました。3枚を選んでください。</string>
+    <string name="tutorial_canastra_meld">「場に出す」をタップ。続き札が場に出ます。</string>
+    <string name="tutorial_canastra_wild">2はすべてジョーカーです。どのカードの代わりにもなり、1つの組に1枚までです。</string>
+    <string name="tutorial_canastra_canasta">組にカードを加えて7枚になるとカナスタです。ジョーカーがなければきれいで200点、あれば100点です。</string>
+    <string name="tutorial_canastra_lock">2を捨てると捨て札がロックされ、次の人は取れません。</string>
+    <string name="tutorial_canastra_king">番の終わりに、いらないカードを1枚捨てます。K♠を選んでください。</string>
+    <string name="tutorial_canastra_discard">「捨てる」をタップ。</string>
+    <string name="tutorial_canastra_end">カナスタを作ってから手札がなくなると、予備の手札を取ります。上がるにはきれいなカナスタが必要です。楽しんでください！</string>
+</resources>

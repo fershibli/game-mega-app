@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_canastra">Canasta</string>
+    <string name="howto_canastra">Lege Kombinationen aus und baue sie auf 7 oder mehr Karten aus: eine Canasta. Spiele nach brasilianischen oder klassischen Regeln.</string>
+    <string name="canastra_variant_brazilian">Brasilianisch</string>
+    <string name="canastra_variant_brazilian_desc">Folgen derselben Farbe, zwei Reservestapel und jede Zwei ist ein Joker. Eine Zwei auf der Ablage sperrt sie.</string>
+    <string name="canastra_variant_classic">Klassisch</string>
+    <string name="canastra_variant_classic_desc">Internationales Canasta: gleiche Karten, mit Jokern. Eröffnet wird mit 50 Punkten, Joker frieren die Ablage ein.</string>
+    <string name="canastra_draw_two">Zwei ziehen</string>
+    <string name="canastra_prompt_locked">Die oberste Karte sperrt die Ablage: Zieh vom Stapel</string>
+    <string name="canastra_prompt_draw">Du bist dran: Zieh vom Stapel oder nimm die Ablage, wenn ihre oberste Karte in eine Kombination passt</string>
+    <string name="canastra_prompt_frozen">Die Ablage ist eingefroren: Zieh, oder nimm sie mit zwei Karten, die der obersten gleichen</string>
+    <string name="canastra_prompt_opening">Zum Eröffnen wähle Kombinationen mit mindestens %1$d Punkten. Gewählt: %2$d</string>
+    <string name="canastra_err_opening">Das reicht noch nicht zum Eröffnen: Deine ersten Kombinationen müssen zusammen mindestens %1$d Punkte zählen.</string>
+    <string name="canastra_err_set">Diese Karten ergeben keine Kombination: 3 oder mehr gleiche Karten, davon mindestens zwei echte und höchstens drei Joker.</string>
+    <string name="canastra_err_pair">Um die Ablage zu nehmen, wähle zwei Karten, die der obersten gleichen.</string>
+    <string name="canastra_err_black_threes">Schwarze Dreien legt man nur beim Ausmachen aus.</string>
+    <string name="canastra_err_morto">Für den Reservestapel brauchst du zuerst eine Canasta: 7 oder mehr Karten.</string>
+    <string name="canastra_err_go_out">Canastas, die du zum Ausmachen brauchst: %1$d. Eine Canasta hat 7 oder mehr Karten.</string>
+    <string name="canastra_no_morto">noch kein Reservestapel</string>
+    <string name="canastra_count">Canastas: %1$d von %2$d</string>
+    <string name="canastra_locked">gesperrt</string>
+    <string name="canastra_frozen">eingefroren</string>
+    <string name="canastra_joker">Joker</string>
+    <string name="tutorial_canastra_goal">Das Ziel: Kombinationen auslegen und die Karten loswerden. Eine Kombination sind 3 oder mehr Karten derselben Farbe der Reihe nach, wie 4♥ 5♥ 6♥.</string>
+    <string name="tutorial_canastra_pile">Wenn du dran bist, zieh eine Karte oder nimm die ganze Ablage. Die 6♥ oben passt zu deiner 4♥ und 5♥.</string>
+    <string name="tutorial_canastra_take">Tippe auf die Ablage. Alle ihre Karten kommen auf deine Hand.</string>
+    <string name="tutorial_canastra_choose">Jetzt hast du 4♥ 5♥ 6♥. Wähle die drei Karten.</string>
+    <string name="tutorial_canastra_meld">Tippe auf Auslegen. Die Folge kommt auf den Tisch.</string>
+    <string name="tutorial_canastra_wild">Jede Zwei ist ein Joker: Sie ersetzt jede Karte, eine pro Kombination.</string>
+    <string name="tutorial_canastra_canasta">Lege Karten an, bis deine Kombination 7 hat: Das ist eine Canasta. Ohne Joker ist sie rein und zählt 200, mit einem 100.</string>
+    <string name="tutorial_canastra_lock">Eine Zwei auf der Ablage sperrt sie: Die nächste Person kann sie nicht nehmen.</string>
+    <string name="tutorial_canastra_king">Zum Schluss wirfst du eine Karte ab, die du nicht brauchst. Wähle den K♠.</string>
+    <string name="tutorial_canastra_discard">Tippe auf Ablegen.</string>
+    <string name="tutorial_canastra_end">Mit einer fertigen Canasta nimmst du den Reservestapel, wenn deine Hand leer ist. Zum Ausmachen brauchst du eine reine Canasta. Viel Spaß!</string>
+</resources>

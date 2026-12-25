@@ -53,6 +53,7 @@ import io.github.fershibli.megagames.games.cards.RummyLabel
 import io.github.fershibli.megagames.games.cards.RummyMelds
 import io.github.fershibli.megagames.games.cards.RummyPile
 import io.github.fershibli.megagames.games.cards.RummySideScores
+import io.github.fershibli.megagames.games.cards.mortoNote
 import io.github.fershibli.megagames.games.cards.rummySeatNames
 import io.github.fershibli.megagames.games.cards.SeatChip
 import io.github.fershibli.megagames.games.cards.SeatMark
@@ -275,7 +276,7 @@ private fun BuracoScreen(state: MutableState<BuracoState>, host: GameHost) {
                 // table scrolls. A lesson leaves it out: its card takes that room, and the hand must stay
                 // on screen to be touched.
                 if (guide == null) RummySideScores(
-                    s.sides, mySide, s::seatsOf, { Buraco.currentPoints(s, it) }, { s.tookMorto[it] }, Buraco.MORTO_PENALTY, ::sideName, "buraco",
+                    s.sides, mySide, s::seatsOf, { Buraco.currentPoints(s, it) }, { mortoNote(s.tookMorto[it], Buraco.MORTO_PENALTY) }, ::sideName, "buraco",
                     Modifier.padding(start = 10.dp, top = 10.dp, end = 10.dp),
                 )
                 Column(
@@ -382,5 +383,5 @@ private fun BuracoScreen(state: MutableState<BuracoState>, host: GameHost) {
 /** How a sequence of Buraco looks on the table. */
 private fun buracoLook(meld: List<Card>): MeldLook {
     val wild = BuracoRules.arrange(meld)?.wild
-    return MeldLook(wild, BuracoRules.isCanasta(meld), wild == null, Buraco.meldPoints(meld))
+    return MeldLook(listOfNotNull(wild), BuracoRules.isCanasta(meld), wild == null, Buraco.meldPoints(meld))
 }

@@ -2104,6 +2104,18 @@ class ScreenshotTest {
     @Test fun trancaBigTextPt() = TrancaUiTest.twoHost().let { host -> shot("game_tranca_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX)) { GameContent(GameId.TRANCA, host) } }
     @Test fun trancaStartPt() = startShot("start_tranca_pt", GameId.TRANCA, GameChoices(table = GameId.TRANCA.tables[1]), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), scrollTo = "start-table")
     @Test fun tutorialTrancaPt() = lessonShot("tutorial_tranca_pt", GameId.TRANCA, io.github.fershibli.megagames.games.tranca.trancaTutorial, tryStep = 3)
+
+    @Test fun canastra() = CanastraUiTest.brazilianHost().let { host -> shot("game_canastra") { GameContent(GameId.CANASTRA, host) } }
+    @Test fun canastraPt() = CanastraUiTest.brazilianHost().let { host -> shot("game_canastra_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) { GameContent(GameId.CANASTRA, host) } }
+    @Test fun canastraPairsDarkPt() = CanastraUiTest.brazilianPairsHost().let { host -> shot("game_canastra_pairs_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true)) { GameContent(GameId.CANASTRA, host) } }
+    @Test fun canastraLockedHighContrastPt() = CanastraUiTest.brazilianLockedHost().let { host -> shot("game_canastra_locked_high_contrast_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST)) { GameContent(GameId.CANASTRA, host) } }
+    @Test fun canastraClassic() = CanastraUiTest.classicHost().let { host -> shot("game_canastra_classic") { GameContent(GameId.CANASTRA, host) } }
+    @Test fun canastraClassicPt() = CanastraUiTest.classicHost().let { host -> shot("game_canastra_classic_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) { GameContent(GameId.CANASTRA, host) } }
+    @Test fun canastraClassicFrozenColorblindPt() = CanastraUiTest.classicFrozenHost().let { host -> shot("game_canastra_classic_frozen_colorblind_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, colorMode = io.github.fershibli.megagames.core.ColorMode.COLORBLIND)) { GameContent(GameId.CANASTRA, host) } }
+    @Test fun canastraBigTextPt() = CanastraUiTest.brazilianHost().let { host -> shot("game_canastra_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX)) { GameContent(GameId.CANASTRA, host) } }
+    @Test fun canastraClassicAr() = CanastraUiTest.classicHost().let { host -> shot("game_canastra_classic_ar", Settings(language = io.github.fershibli.megagames.core.AppLanguage.ARABIC)) { GameContent(GameId.CANASTRA, host) } }
+    @Test fun canastraStartPt() = startShot("start_canastra_pt", GameId.CANASTRA, GameChoices(variant = GameId.CANASTRA.variant(null), table = GameId.CANASTRA.tables[0]), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), scrollTo = "start-rules")
+    @Test fun tutorialCanastraPt() = lessonShot("tutorial_canastra_pt", GameId.CANASTRA, io.github.fershibli.megagames.games.canastra.canastraTutorial, tryStep = 2)
 }
 
 /** When the pictures of a delivered order are taken: the stamp has landed, and half way out. */
