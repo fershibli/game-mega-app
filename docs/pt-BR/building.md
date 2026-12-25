@@ -58,6 +58,8 @@ Depois, reduza o tamanho antes do commit: `python3 scripts/optimize_screenshots.
 
 Para incluir uma nova, adicione um `@Test` em `app/src/test/.../ScreenshotTest.kt` usando `shot(...)` ou `gameShot(...)`.
 
+As imagens do topo do README e a grade de jogos (`docs/screenshots/readme/`) saem dessas capturas: rode o comando acima também com `--tests '*ReadmeTourTest*'` (os quadros do passeio animado) e depois `python3 scripts/readme_images.py`. Para pôr um jogo na grade, inclua-o em `GAMES` nesse script.
+
 ## Benchmarks da IA
 
 ```bash

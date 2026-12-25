@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**61 juegos clásicos en una aplicación Android pequeña y privada, pensada para personas mayores.**
+**64 juegos clásicos en una aplicación Android pequeña y privada, pensada para personas mayores.**
 
-Cartas (11) · Juegos de mesa (14) · Rompecabezas (27) · Juegos de destreza (4) · Pasatiempos (5)
+Cartas (13) · Juegos de mesa (14) · Rompecabezas (27) · Juegos de destreza (5) · Pasatiempos (5)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · **Español** · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -15,7 +15,7 @@ Cartas (11) · Juegos de mesa (14) · Rompecabezas (27) · Juegos de destreza (4
 ![APK unos 4,5 MB](https://img.shields.io/badge/APK-~4%2C5%20MB-blue)
 ![Sin permisos](https://img.shields.io/badge/permisos-ninguno-brightgreen)
 
-<img src="docs/screenshots/home.png" width="220" alt="Pantalla de inicio con miniaturas de los juegos"> <img src="docs/screenshots/game_mahjong_easy.png" width="220" alt="Mahjong"> <img src="docs/screenshots/game_backgammon.png" width="220" alt="Backgammon">
+<img src="docs/screenshots/readme/banner.png" alt="La pantalla de inicio, una imagen por categoría">
 
 </div>
 
@@ -29,15 +29,19 @@ Cartas (11) · Juegos de mesa (14) · Rompecabezas (27) · Juegos de destreza (4
 3. [Pensada para personas mayores](#pensada-para-personas-mayores)
 4. [Instalación](#instalación)
 5. [Por qué puedes confiar en ella](#por-qué-puedes-confiar-en-ella)
-6. [Capturas](#capturas)
-7. [Documentación](#documentación)
-8. [Compilar desde el código](#compilar-desde-el-código)
-9. [Hecha con ayuda de IA](#hecha-con-ayuda-de-ia)
-10. [Licencia](#licencia)
+6. [Documentación](#documentación)
+7. [Compilar desde el código](#compilar-desde-el-código)
+8. [Hecha con ayuda de IA](#hecha-con-ayuda-de-ia)
+9. [Licencia](#licencia)
 
 ## Lo más destacado
 
-- **61 juegos** en cinco categorías, la mayoría con **Fácil / Medio / Difícil**.
+<table>
+<tr>
+<td width="300" valign="top"><img src="docs/screenshots/readme/tour.webp" width="280" alt="Un recorrido rápido por las categorías, hasta abrir Mascotita"></td>
+<td valign="top">
+
+- **64 juegos** en cinco categorías, la mayoría con **Fácil / Medio / Difícil**.
 - **Los retos se generan al momento** (Sudoku, Mahjong, Tuberías, Une los colores, Crucigrama…), así que nunca se repiten, y todos **tienen solución garantizada**.
 - **Rivales en el ordenador** en todos los juegos de cartas y de tablero con rival, o **pasa el teléfono** para jugar con otras personas.
 - **Zoom con dos dedos en todos los juegos**, y zoom con un dedo en el modo una mano.
@@ -45,28 +49,134 @@ Cartas (11) · Juegos de mesa (14) · Rompecabezas (27) · Juegos de destreza (4
 - **10 idiomas**: inglés, portugués de Brasil, español, francés, italiano, alemán, ruso, japonés, chino simplificado y árabe, tanto la interfaz *como* los diccionarios del crucigrama.
 - **Pequeña y ligera**: unos **4,5 MB**, Kotlin nativo + Jetpack Compose, sin motor de juego y sin imágenes: todo el arte se dibuja con código.
 
+</td>
+</tr>
+</table>
+
 ## Los juegos
 
-- **Cartas:** Solitario · Buraco (canasta) · Cacheta (rummy) · Truco brasileño · Solitario Spider · Carta blanca · Pirámide · Sueca (triunfo) · Brisca · Corazones · Escoba
-- **Juegos de mesa:** Backgammon · Reversi · Damas · Ajedrez · Ajedrez chino · Ajedrez coreano · Shogi · Go · Cinco en raya · Cuatro en línea · Parchís · Juego del molino · Mancala · Batalla naval
-- **Rompecabezas:** Sudoku · Mahjong · Crucigrama · Tuberías · Une los colores · Puntos · Cubo mágico · Puzle de bloques · Gotas de color · Senku · Parejas · Sigue los colores · Nonograma · Kakuro · Sudoku de sumas · Sopa de letras · Anagramas · Palabra del día · Adivina la palabra · Criptograma · Laberinto · Apaga las luces · Empuja cajas · Une números · Tangram · Aparcamiento · Botellas de colores
-- **Juegos de destreza:** Serpiente · Pinball · Cruzar caminos · Aros en el agua
-- **Pasatiempos:** Mascotita · Granja · Camino de la vida · Travesía · Acuario
+### 🃏 Cartas · 13
 
-Los diez primeros juegos, con más detalle:
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/solitaire.png" width="140" alt="Solitario"><br><sub><b>Solitario</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/buraco.png" width="140" alt="Buraco (canasta)"><br><sub><b>Buraco (canasta)</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/cacheta.png" width="140" alt="Cacheta (rummy)"><br><sub><b>Cacheta (rummy)</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/truco.png" width="140" alt="Truco brasileño"><br><sub><b>Truco brasileño</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/spider.png" width="140" alt="Solitario Spider"><br><sub><b>Solitario Spider</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/freecell.png" width="140" alt="Carta blanca"><br><sub><b>Carta blanca</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pyramid.png" width="140" alt="Pirámide"><br><sub><b>Pirámide</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/sueca.png" width="140" alt="Sueca (triunfo)"><br><sub><b>Sueca (triunfo)</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/bisca.png" width="140" alt="Brisca"><br><sub><b>Brisca</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/hearts.png" width="140" alt="Corazones"><br><sub><b>Corazones</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="Escoba"><br><sub><b>Escoba</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="Dominó"><br><sub><b>Dominó</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="Tranca (canasta)"><br><sub><b>Tranca (canasta)</b></sub></td>
+<td width="20%"></td>
+<td width="20%"></td>
+</tr>
+</table>
 
-| | Juego | Qué es | Cómo cambia la dificultad |
-|---|---|---|---|
-| <img src="docs/screenshots/game_sudoku.png" width="70"> | **Sudoku** | El clásico 9×9 con notas, pistas y deshacer | 40 → 32 → 26 números iniciales; errores en rojo en Fácil y Medio |
-| <img src="docs/screenshots/game_solitaire.png" width="70"> | **Solitario** | Klondike; toca una carta y va al mejor sitio | Robar 1 → robar 3 → robar 3 con solo 3 vueltas al mazo |
-| <img src="docs/screenshots/game_buraco.png" width="70"> | **Buraco** | Rummy brasileño contra el ordenador (dos barajas, los 2 son comodines, muertos, canastas) | Ordenador más listo: toma el pozo con criterio, guarda sus comodines, evita darte cartas |
-| <img src="docs/screenshots/game_backgammon.png" width="70"> | **Backgammon** | Reglas completas (barra, capturas, sacar fichas, gammon) | Desde un ordenador "despistado" hasta uno que mira una tirada por delante (expectimax) |
-| <img src="docs/screenshots/game_mahjong_easy.png" width="70"> | **Mahjong** | Mahjong solitario con fichas en 3D; las fichas bloqueadas se oscurecen | 48 → 96 → 144 fichas (la tortuga clásica) |
-| <img src="docs/screenshots/game_reversi.png" width="70"> | **Reversi** | Othello contra el ordenador; se muestran las jugadas posibles | Búsqueda alfa-beta de profundidad 1 → 3 → 6 (final perfecto) |
-| <img src="docs/screenshots/game_crossword_easy.png" width="70"> | **Crucigrama** | Un crucigrama nuevo cada vez, en tu idioma | Banco de letras → teclado completo; sin marcar errores en Difícil |
-| <img src="docs/screenshots/game_pipes.png" width="70"> | **Tuberías** | Gira las piezas hasta que el agua llegue a todas | 5×5 → 7×7 → 9×9 |
-| <img src="docs/screenshots/game_connect.png" width="70"> | **Une los colores** | Une los puntos del mismo color sin cruzar líneas | 5×5/4 colores → 7×7/6 → 9×9/8; en Medio y Difícil hay que llenar el tablero |
-| <img src="docs/screenshots/game_dots.png" width="70"> | **Puntos** | Une puntos del mismo color; cierra un cuadrado para limpiar un color | Tablero más grande, más colores, menos movimientos |
+### ♟️ Juegos de mesa · 14
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/backgammon.png" width="140" alt="Backgammon"><br><sub><b>Backgammon</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/reversi.png" width="140" alt="Reversi"><br><sub><b>Reversi</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/checkers.png" width="140" alt="Damas"><br><sub><b>Damas</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/chess.png" width="140" alt="Ajedrez"><br><sub><b>Ajedrez</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/xiangqi.png" width="140" alt="Ajedrez chino"><br><sub><b>Ajedrez chino</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/janggi.png" width="140" alt="Ajedrez coreano"><br><sub><b>Ajedrez coreano</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/shogi.png" width="140" alt="Shogi"><br><sub><b>Shogi</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/go.png" width="140" alt="Go"><br><sub><b>Go</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/gomoku.png" width="140" alt="Cinco en raya"><br><sub><b>Cinco en raya</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/fourinrow.png" width="140" alt="Cuatro en línea"><br><sub><b>Cuatro en línea</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/ludo.png" width="140" alt="Parchís"><br><sub><b>Parchís</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/morris.png" width="140" alt="Juego del molino"><br><sub><b>Juego del molino</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/mancala.png" width="140" alt="Mancala"><br><sub><b>Mancala</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/battleship.png" width="140" alt="Batalla naval"><br><sub><b>Batalla naval</b></sub></td>
+<td width="20%"></td>
+</tr>
+</table>
+
+### 🧩 Rompecabezas · 27
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/sudoku.png" width="140" alt="Sudoku"><br><sub><b>Sudoku</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/mahjong.png" width="140" alt="Mahjong"><br><sub><b>Mahjong</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/crossword.png" width="140" alt="Crucigrama"><br><sub><b>Crucigrama</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pipes.png" width="140" alt="Tuberías"><br><sub><b>Tuberías</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/connect.png" width="140" alt="Une los colores"><br><sub><b>Une los colores</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/dots.png" width="140" alt="Puntos"><br><sub><b>Puntos</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/cube.png" width="140" alt="Cubo mágico"><br><sub><b>Cubo mágico</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/blocks.png" width="140" alt="Puzle de bloques"><br><sub><b>Puzle de bloques</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pairs.png" width="140" alt="Gotas de color"><br><sub><b>Gotas de color</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pegs.png" width="140" alt="Senku"><br><sub><b>Senku</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/memory.png" width="140" alt="Parejas"><br><sub><b>Parejas</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/sequence.png" width="140" alt="Sigue los colores"><br><sub><b>Sigue los colores</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/nonogram.png" width="140" alt="Nonograma"><br><sub><b>Nonograma</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/kakuro.png" width="140" alt="Kakuro"><br><sub><b>Kakuro</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/killer.png" width="140" alt="Sudoku de sumas"><br><sub><b>Sudoku de sumas</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/wordsearch.png" width="140" alt="Sopa de letras"><br><sub><b>Sopa de letras</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/anagram.png" width="140" alt="Anagramas"><br><sub><b>Anagramas</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/dayword.png" width="140" alt="Palabra del día"><br><sub><b>Palabra del día</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/guessword.png" width="140" alt="Adivina la palabra"><br><sub><b>Adivina la palabra</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/cryptogram.png" width="140" alt="Criptograma"><br><sub><b>Criptograma</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/maze.png" width="140" alt="Laberinto"><br><sub><b>Laberinto</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/lights.png" width="140" alt="Apaga las luces"><br><sub><b>Apaga las luces</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/boxes.png" width="140" alt="Empuja cajas"><br><sub><b>Empuja cajas</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/merge.png" width="140" alt="Une números"><br><sub><b>Une números</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/tangram.png" width="140" alt="Tangram"><br><sub><b>Tangram</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/parking.png" width="140" alt="Aparcamiento"><br><sub><b>Aparcamiento</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/bottles.png" width="140" alt="Botellas de colores"><br><sub><b>Botellas de colores</b></sub></td>
+<td width="20%"></td>
+<td width="20%"></td>
+<td width="20%"></td>
+</tr>
+</table>
+
+### 🎯 Juegos de destreza · 5
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/snake.png" width="140" alt="Serpiente"><br><sub><b>Serpiente</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pinball.png" width="140" alt="Pinball"><br><sub><b>Pinball</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/crossing.png" width="140" alt="Cruzar caminos"><br><sub><b>Cruzar caminos</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/waterrings.png" width="140" alt="Aros en el agua"><br><sub><b>Aros en el agua</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/platforms.png" width="140" alt="Salta Gatito"><br><sub><b>Salta Gatito</b></sub></td>
+</tr>
+</table>
+
+### 🌻 Pasatiempos · 5
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pet.png" width="140" alt="Mascotita"><br><sub><b>Mascotita</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/farm.png" width="140" alt="Granja"><br><sub><b>Granja</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/trail.png" width="140" alt="Camino de la vida"><br><sub><b>Camino de la vida</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/journey.png" width="140" alt="Travesía"><br><sub><b>Travesía</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/aquarium.png" width="140" alt="Acuario"><br><sub><b>Acuario</b></sub></td>
+</tr>
+</table>
 
 Reglas completas y consejos: **[Guía de uso](docs/es/user-guide.md)**.
 
@@ -80,6 +190,16 @@ Reglas completas y consejos: **[Guía de uso](docs/es/user-guide.md)**.
 - Zonas táctiles grandes (56 dp), letra grande, pistas y deshacer ilimitado, y ningún cronómetro.
 
 Más: **[Sección de accesibilidad de la guía](docs/es/user-guide.md#accesibilidad)**.
+
+| Inicio (oscuro) | Alto contraste | Daltonismo + oscuro | Modo una mano |
+|---|---|---|---|
+| <img src="docs/screenshots/home_dark.png" width="180"> | <img src="docs/screenshots/home_high_contrast.png" width="180"> | <img src="docs/screenshots/home_colorblind_dark.png" width="180"> | <img src="docs/screenshots/home_one_hand.png" width="180"> |
+
+| Dificultad | Ajustes | ¿Continuar? | Conectar (daltonismo) |
+|---|---|---|---|
+| <img src="docs/screenshots/start_mahjong.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_connect_colorblind.png" width="180"> |
+
+Todas las capturas se generan automáticamente desde el código real (ver [Compilar](docs/es/building.md#capturas)).
 
 ## Instalación
 
@@ -96,22 +216,10 @@ Necesita Android 7.0 o posterior. Paso a paso: [Guía → Instalación](docs/es/
 | Sin internet ni rastreo | El manifiesto **no declara ningún permiso** ([AndroidManifest.xml](app/src/main/AndroidManifest.xml)); sin `INTERNET`, Android bloquea cualquier conexión. |
 | Sin código oculto | 100 % código abierto; solo bibliotecas oficiales AndroidX/Kotlin ([libs.versions.toml](gradle/libs.versions.toml)). Ningún SDK de publicidad ni de analítica. |
 | Lo que compila el CI es lo que instalas | Cada push se compila, se prueba y se analiza en GitHub Actions; los APK se publican con sumas SHA-256. El bloque de "información de dependencias" de Google está desactivado, así que todo el contenido del APK se puede inspeccionar. |
-| Funciona | Más de 1.100 pruebas automáticas en cada compilación: reglas, generadores (todo reto tiene solución), IA, traducciones, guardado automático y el flujo de la interfaz (zoom, una mano, navegación). Lint trata las advertencias como errores. |
+| Funciona | Más de 1.600 pruebas automáticas en cada compilación: reglas, generadores (todo reto tiene solución), IA, traducciones, guardado automático y el flujo de la interfaz (zoom, una mano, navegación). Lint trata las advertencias como errores. |
 | Herramientas de compilación seguras | El checksum del Gradle wrapper está fijado y se valida en el CI; Dependabot mantiene las dependencias al día. |
 
 Detalles: **[Confianza, privacidad y seguridad](docs/es/trust.md)** · [SECURITY.md](SECURITY.md)
-
-## Capturas
-
-| Inicio (oscuro) | Alto contraste | Daltonismo + oscuro | Modo una mano |
-|---|---|---|---|
-| <img src="docs/screenshots/home_dark.png" width="180"> | <img src="docs/screenshots/home_high_contrast.png" width="180"> | <img src="docs/screenshots/home_colorblind_dark.png" width="180"> | <img src="docs/screenshots/home_one_hand.png" width="180"> |
-
-| Dificultad | Ajustes | ¿Continuar? | Conectar (daltonismo) |
-|---|---|---|---|
-| <img src="docs/screenshots/start_mahjong.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_connect_colorblind.png" width="180"> |
-
-Todas las capturas se generan automáticamente desde el código real (ver [Compilar](docs/es/building.md#capturas)).
 
 ## Documentación
 

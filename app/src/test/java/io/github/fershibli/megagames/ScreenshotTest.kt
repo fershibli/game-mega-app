@@ -1627,6 +1627,27 @@ class ScreenshotTest {
     @Test fun homeDexterity() = shot("home_dexterity") { HomeScreen({}, {}, order = dexterityFirst) }
     @Test fun homeDexterityPt() = shot("home_dexterity_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)) { HomeScreen({}, {}, order = dexterityFirst) }
 
+    // One plain picture (English, light, with the title bar) for the games that only had one in another language,
+    // theme or size, so the README can show every game the same way.
+    private fun hostShot(name: String, game: GameId, host: GameHost) = shot(name) {
+        Column(Modifier.fillMaxSize()) {
+            TopBar(stringResource(game.title), {})
+            Box(Modifier.weight(1f)) { GameContent(game, host) }
+        }
+    }
+    @Test fun truco() = hostShot("game_truco", GameId.TRUCO, TrucoUiTest.screenshotHost())
+    @Test fun sueca() = hostShot("game_sueca", GameId.SUECA, TrickCardsUiTest.suecaScreenshotHost())
+    @Test fun hearts() = hostShot("game_hearts", GameId.HEARTS, TrickCardsUiTest.heartsScreenshotHost())
+    @Test fun janggi() = gameShot("game_janggi", GameId.JANGGI)
+    @Test fun shogi() = gameShot("game_shogi", GameId.SHOGI)
+    @Test fun killer() = gameShot("game_killer", GameId.KILLER)
+    @Test fun anagram() = gameShot("game_anagram", GameId.ANAGRAM, Difficulty.MEDIUM)
+    @Test fun lights() = gameShot("game_lights", GameId.LIGHTS, Difficulty.MEDIUM)
+    @Test fun boxes() = gameShot("game_boxes", GameId.BOXES, Difficulty.MEDIUM)
+    @Test fun merge() = gameShot("game_merge", GameId.MERGE)
+    @Test fun tangram() = gameShot("game_tangram", GameId.TANGRAM)
+    @Test fun mancalaPlain() = gameShot("game_mancala_plain", GameId.MANCALA)
+
     private fun noMovesShot(name: String, difficulty: Difficulty, undos: Int, waitText: String) {
         val store = SaveStore(org.robolectric.RuntimeEnvironment.getApplication()).apply { clear() }
         // Blue was just poured into the last empty bottle: nothing goes anywhere now.
