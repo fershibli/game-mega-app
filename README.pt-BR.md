@@ -2,7 +2,7 @@
 
 # Mili Games
 
-**64 jogos clássicos num app Android pequeno e privado — pensado para pessoas idosas.**
+**65 jogos clássicos num app Android pequeno e privado — pensado para pessoas idosas.**
 
 Cartas (13) · Tabuleiro (14) · Quebra-cabeças (27) · Jogos de destreza (5) · Passatempos (5)
 
@@ -41,7 +41,7 @@ Cartas (13) · Tabuleiro (14) · Quebra-cabeças (27) · Jogos de destreza (5) �
 <td width="300" valign="top"><img src="docs/screenshots/readme/tour_pt.webp" width="280" alt="Um passeio rápido pelas categorias, até abrir o Bichinho"></td>
 <td valign="top">
 
-- **64 jogos** em cinco categorias, a maioria com **Fácil / Médio / Difícil**.
+- **65 jogos** em cinco categorias, a maioria com **Fácil / Médio / Difícil**.
 - **Os desafios são gerados na hora** (Sudoku, Mahjong, Encanamento, Ligue as cores, Palavras cruzadas…), então nunca se repetem — e todo desafio gerado **tem solução garantida**.
 - **Adversários no computador** em todos os jogos de cartas e de tabuleiro com adversário, ou **passe o celular** para jogar com outras pessoas.
 - **Zoom com pinça em todos os jogos**, e zoom com um dedo no modo uma mão.
@@ -55,7 +55,7 @@ Cartas (13) · Tabuleiro (14) · Quebra-cabeças (27) · Jogos de destreza (5) �
 
 ## Os jogos
 
-### 🃏 Cartas · 13
+### 🃏 Cartas · 14
 
 <table>
 <tr>
@@ -76,7 +76,7 @@ Cartas (13) · Tabuleiro (14) · Quebra-cabeças (27) · Jogos de destreza (5) �
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="Escova"><br><sub><b>Escova</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="Dominó"><br><sub><b>Dominó</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="Tranca"><br><sub><b>Tranca</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/canastra.png" width="140" alt="Canastra"><br><sub><b>Canastra</b></sub></td>
 <td width="20%"></td>
 </tr>
 </table>
