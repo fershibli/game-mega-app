@@ -195,9 +195,12 @@ fun DrawScope.drawCard(
     val pad = size.width * 0.08f
     val header = size.width * 0.34f
     text(measurer, Card.rankLabel(card.rank, french), Offset(topLeft.x + pad + header * 0.42f, topLeft.y + pad + header * 0.5f), color, pxToSp(header * 0.82f))
-    drawSuit(card.suit, Offset(topLeft.x + size.width - pad - header * 0.42f, topLeft.y + pad + header * 0.5f), header * 0.78f, color)
+    // A joker has no suit: only its star and its cap.
+    if (!card.isJoker) drawSuit(card.suit, Offset(topLeft.x + size.width - pad - header * 0.42f, topLeft.y + pad + header * 0.5f), header * 0.78f, color)
     val bodyCenter = Offset(topLeft.x + size.width / 2, topLeft.y + size.height * 0.62f)
-    if (card.rank in 11..13) {
+    if (card.isJoker) {
+        drawJesterCap(Offset(bodyCenter.x, bodyCenter.y - size.width * 0.04f), size.width * 0.74f, color, p)
+    } else if (card.rank in 11..13) {
         text(measurer, Card.rankLabel(card.rank, french), bodyCenter - Offset(0f, size.width * 0.06f), color, pxToSp(size.width * 0.5f))
         drawSuit(card.suit, bodyCenter + Offset(0f, size.width * 0.33f), size.width * 0.22f, color)
         // Small crown for face cards.
@@ -218,6 +221,40 @@ fun DrawScope.drawCard(
         text(measurer, "★", Offset(topLeft.x + size.width * 0.16f, topLeft.y + size.height - size.width * 0.16f), Color.White, pxToSp(size.width * 0.13f))
     }
     if (dimmed) drawRoundRect(Color.Black.copy(alpha = 0.3f), topLeft, size, CornerRadius(r))
+}
+
+/** The joker's picture: a three-pointed cap of width [w] with a bell on each point, over a band. */
+private fun DrawScope.drawJesterCap(center: Offset, w: Float, color: Color, p: Palette) {
+    val gold = Color(0xFFD4A21F)
+    val left = center.x - w / 2
+    val base = center.y + w * 0.34f
+    val line = Stroke(w * if (p.strongOutlines) 0.05f else 0.025f)
+    val edge = if (p.strongOutlines) Color.Black else color.darker(0.35f)
+    // The two side points hang down; the middle one stands over them.
+    for (side in listOf(-1f, 1f)) {
+        val horn = Path().apply {
+            moveTo(center.x, base)
+            lineTo(center.x + side * w * 0.3f, base)
+            quadraticTo(center.x + side * w * 0.34f, center.y, center.x + side * w * 0.46f, center.y + w * 0.06f)
+            quadraticTo(center.x + side * w * 0.4f, center.y - w * 0.36f, center.x, center.y - w * 0.1f)
+            close()
+        }
+        drawPath(horn, color)
+        drawPath(horn, edge, style = line)
+    }
+    val middle = Path().apply {
+        moveTo(center.x - w * 0.17f, base)
+        quadraticTo(center.x - w * 0.2f, center.y - w * 0.1f, center.x, center.y - w * 0.44f)
+        quadraticTo(center.x + w * 0.2f, center.y - w * 0.1f, center.x + w * 0.17f, base)
+        close()
+    }
+    drawPath(middle, color.lighter(0.35f))
+    drawPath(middle, edge, style = line)
+    drawRoundRect(gold, Offset(left + w * 0.17f, base - w * 0.02f), Size(w * 0.66f, w * 0.13f), CornerRadius(w * 0.05f))
+    for (bell in listOf(Offset(left + w * 0.05f, center.y + w * 0.1f), Offset(center.x, center.y - w * 0.46f), Offset(left + w * 0.95f, center.y + w * 0.1f))) {
+        drawCircle(gold, w * 0.075f, bell)
+        drawCircle(gold.darker(0.45f), w * 0.075f, bell, style = line)
+    }
 }
 
 fun DrawScope.drawCardBack(topLeft: Offset, size: Size, p: Palette) {

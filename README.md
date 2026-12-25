@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**64 classic games in one tiny, private Android app — designed for older adults.**
+**65 classic games in one tiny, private Android app — designed for older adults.**
 
-Cards (12) · Board games (15) · Puzzles (27) · Dexterity games (5) · Pastimes (5)
+Cards (13) · Board games (15) · Puzzles (27) · Dexterity games (5) · Pastimes (5)
 
 🌐 **English** · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -41,7 +41,7 @@ Cards (12) · Board games (15) · Puzzles (27) · Dexterity games (5) · Pastime
 <td width="300" valign="top"><img src="docs/screenshots/readme/tour.webp" width="280" alt="A short tour through the categories, ending with Pet friend opening"></td>
 <td valign="top">
 
-- **64 games** in five categories, most of them with **Easy / Medium / Hard**.
+- **65 games** in five categories, most of them with **Easy / Medium / Hard**.
 - **Puzzles are generated on the fly** (Sudoku, Mahjong, Pipes, Connect, Crossword…), so they never repeat — and every generated puzzle is **guaranteed to be solvable**.
 - **Computer opponents** in every card and board game played against someone, or **take turns** with other people on the same phone.
 - **Pinch to zoom on every game**, plus one-finger zoom for one-hand mode.
@@ -55,7 +55,7 @@ Cards (12) · Board games (15) · Puzzles (27) · Dexterity games (5) · Pastime
 
 ## The games
 
-### 🃏 Cards · 12
+### 🃏 Cards · 13
 
 <table>
 <tr>
@@ -75,7 +75,7 @@ Cards (12) · Board games (15) · Puzzles (27) · Dexterity games (5) · Pastime
 <tr>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="Escova (scopa)"><br><sub><b>Escova (scopa)</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="Tranca (canasta)"><br><sub><b>Tranca (canasta)</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/canastra.png" width="140" alt="Canasta"><br><sub><b>Canasta</b></sub></td>
 <td width="20%"></td>
 <td width="20%"></td>
 </tr>

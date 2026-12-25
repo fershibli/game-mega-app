@@ -1,7 +1,7 @@
-64 jeux classiques dans une petite application, pensée pour que les seniors jouent confortablement : grandes pièces, contraste net, zoom sur tous les plateaux et boutons à portée du pouce.
+65 jeux classiques dans une petite application, pensée pour que les seniors jouent confortablement : grandes pièces, contraste net, zoom sur tous les plateaux et boutons à portée du pouce.
 
 JEUX
-• Cartes : Solitaire · Buraco (canasta) · Cacheta (rami) · Truco (bluff) · Araignée · Cellules libres · Pyramide · Sueca (atout) · Bisca (briscola) · Dame de pique · Escova (scopa) · Tranca (canasta)
+• Cartes : Solitaire · Buraco (canasta) · Cacheta (rami) · Truco (bluff) · Araignée · Cellules libres · Pyramide · Sueca (atout) · Bisca (briscola) · Dame de pique · Escova (scopa) · Tranca (canasta) · Canasta
 • Jeux de plateau : Backgammon · Reversi · Dames · Échecs · Échecs chinois · Échecs coréens · Shōgi · Go · Gomoku · Quatre en ligne · Ludo · Jeu du moulin · Mancala · Bataille navale · Dominos
 • Casse-tête : Sudoku · Mahjong · Mots croisés · Tuyaux · Relie les couleurs · Points · Cube magique · Puzzle de blocs · Gouttes de couleur · Solitaire à billes · Jeu des paires · Suis les couleurs · Nonogramme · Kakuro · Sudoku des sommes · Mots mêlés · Anagrammes · Mot du jour · Devine le mot · Cryptogramme · Labyrinthe · Éteins les lumières · Pousse-caisses · Fusion de nombres · Tangram · Parking · Bouteilles de couleurs
 • Jeux d’adresse : Serpent · Flipper · Traverser les voies · Anneaux dans l’eau · Saute Minou

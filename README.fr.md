@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**64 jeux classiques dans une petite application Android respectueuse de la vie privée, pensée pour les personnes âgées.**
+**65 jeux classiques dans une petite application Android respectueuse de la vie privée, pensée pour les personnes âgées.**
 
-Cartes (12) · Jeux de plateau (15) · Casse-tête (27) · Jeux d’adresse (5) · Passe-temps (5)
+Cartes (13) · Jeux de plateau (15) · Casse-tête (27) · Jeux d’adresse (5) · Passe-temps (5)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · **Français** · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -41,7 +41,7 @@ Cartes (12) · Jeux de plateau (15) · Casse-tête (27) · Jeux d’adresse (5) 
 <td width="300" valign="top"><img src="docs/screenshots/readme/tour.webp" width="280" alt="Une courte visite des catégories, jusqu’à l’ouverture de Petit compagnon"></td>
 <td valign="top">
 
-- **64 jeux** en cinq catégories, la plupart en **Facile / Moyen / Difficile**.
+- **65 jeux** en cinq catégories, la plupart en **Facile / Moyen / Difficile**.
 - **Les grilles sont générées à la volée** (Sudoku, Mahjong, Tuyaux, Relie les couleurs, Mots croisés…) : elles ne se répètent jamais, et chacune **a une solution garantie**.
 - **Des adversaires à l’ordinateur** dans tous les jeux de cartes et de plateau à plusieurs, ou **passez-vous le téléphone** pour jouer avec d’autres personnes.
 - **Zoom à deux doigts dans tous les jeux**, et zoom à un doigt en mode une main.
@@ -55,7 +55,7 @@ Cartes (12) · Jeux de plateau (15) · Casse-tête (27) · Jeux d’adresse (5) 
 
 ## Les jeux
 
-### 🃏 Cartes · 12
+### 🃏 Cartes · 13
 
 <table>
 <tr>
@@ -75,7 +75,7 @@ Cartes (12) · Jeux de plateau (15) · Casse-tête (27) · Jeux d’adresse (5) 
 <tr>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="Escova (scopa)"><br><sub><b>Escova (scopa)</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="Tranca (canasta)"><br><sub><b>Tranca (canasta)</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/canastra.png" width="140" alt="Canasta"><br><sub><b>Canasta</b></sub></td>
 <td width="20%"></td>
 <td width="20%"></td>
 </tr>

@@ -116,6 +116,7 @@ fun GameThumbnail(game: GameId, modifier: Modifier = Modifier) {
             GameId.PLATFORMS -> io.github.fershibli.megagames.games.platforms.platformsThumbnail(this, p)
             GameId.DOMINO -> io.github.fershibli.megagames.games.domino.dominoThumbnail(this, p)
             GameId.TRANCA -> io.github.fershibli.megagames.games.tranca.trancaThumbnail(this, p, m)
+            GameId.CANASTRA -> io.github.fershibli.megagames.games.canastra.canastraThumbnail(this, p, m)
         }
     }
 }

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_canastra">Canasta</string>
+    <string name="howto_canastra">Baja juegos y hazlos crecer hasta 7 cartas o más: una canasta. Juega con las reglas brasileñas o con las clásicas.</string>
+    <string name="canastra_variant_brazilian">Brasileña</string>
+    <string name="canastra_variant_brazilian_desc">Escaleras del mismo palo, dos muertos en la mesa y cada 2 es comodín. Un 2 en el pozo lo cierra.</string>
+    <string name="canastra_variant_classic">Clásica</string>
+    <string name="canastra_variant_classic_desc">Canasta internacional: cartas del mismo valor, con jokers. Se abre con 50 puntos y los comodines congelan el pozo.</string>
+    <string name="canastra_draw_two">Robar dos</string>
+    <string name="canastra_prompt_locked">La carta de arriba cierra el pozo: roba del mazo</string>
+    <string name="canastra_prompt_draw">Tu turno: roba del mazo, o toma el pozo si su carta de arriba entra en un juego</string>
+    <string name="canastra_prompt_frozen">El pozo está congelado: roba, o tómalo con dos cartas iguales a la de arriba</string>
+    <string name="canastra_prompt_opening">Para abrir, elige juegos que sumen %1$d puntos o más. Elegidos: %2$d</string>
+    <string name="canastra_err_opening">Aún no puedes abrir: tus primeros juegos deben sumar %1$d puntos o más.</string>
+    <string name="canastra_err_set">Estas cartas no forman un juego: 3 o más del mismo valor, con al menos dos naturales y hasta tres comodines.</string>
+    <string name="canastra_err_pair">Para tomar el pozo, elige dos cartas iguales a la de arriba.</string>
+    <string name="canastra_err_black_threes">Los 3 negros solo se bajan al cerrar.</string>
+    <string name="canastra_err_morto">Para tomar el muerto necesitas antes una canasta: 7 cartas o más.</string>
+    <string name="canastra_err_go_out">Canastas necesarias para cerrar: %1$d. Una canasta tiene 7 cartas o más.</string>
+    <string name="canastra_no_morto">aún sin muerto</string>
+    <string name="canastra_count">Canastas: %1$d de %2$d</string>
+    <string name="canastra_locked">cerrado</string>
+    <string name="canastra_frozen">congelado</string>
+    <string name="canastra_joker">Joker</string>
+    <string name="tutorial_canastra_goal">El objetivo: bajar juegos y quedarte sin cartas. Un juego son 3 o más cartas del mismo palo en orden, como 4♥ 5♥ 6♥.</string>
+    <string name="tutorial_canastra_pile">En tu turno, roba una carta o toma todo el pozo. El 6♥ de arriba va con tu 4♥ y tu 5♥.</string>
+    <string name="tutorial_canastra_take">Toca el pozo. Todas sus cartas van a tu mano.</string>
+    <string name="tutorial_canastra_choose">Ahora tienes 4♥ 5♥ 6♥. Elige las tres.</string>
+    <string name="tutorial_canastra_meld">Toca Bajar juego. La escalera pasa a la mesa.</string>
+    <string name="tutorial_canastra_wild">Cada 2 es un comodín: ocupa el lugar de cualquier carta, uno por juego.</string>
+    <string name="tutorial_canastra_canasta">Añade cartas a tu juego hasta que tenga 7: es una canasta. Sin comodín es limpia y vale 200; con uno, 100.</string>
+    <string name="tutorial_canastra_lock">Un 2 tirado al pozo lo cierra: el siguiente jugador no puede tomarlo.</string>
+    <string name="tutorial_canastra_king">Para terminar tu turno, tira una carta que no te sirva. Elige el K♠.</string>
+    <string name="tutorial_canastra_discard">Toca Descartar.</string>
+    <string name="tutorial_canastra_end">Con una canasta hecha, tomas el muerto cuando se acaba tu mano. Para cerrar necesitas una canasta limpia. ¡Buen juego!</string>
+</resources>

@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**64 款经典游戏，装在一个小巧、注重隐私的安卓应用里——专为老年人设计。**
+**65 款经典游戏，装在一个小巧、注重隐私的安卓应用里——专为老年人设计。**
 
-纸牌（12） · 棋类（15） · 益智（27） · 技巧游戏（5） · 休闲（5）
+纸牌（13） · 棋类（15） · 益智（27） · 技巧游戏（5） · 休闲（5）
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · **中文** · [العربية](README.ar.md)
 
@@ -41,7 +41,7 @@
 <td width="300" valign="top"><img src="docs/screenshots/readme/tour.webp" width="280" alt="快速浏览各个类别，并打开“小宠物”"></td>
 <td valign="top">
 
-- **64 款游戏**，分为五类，大多数都有 **简单 / 中等 / 困难** 三个难度。
+- **65 款游戏**，分为五类，大多数都有 **简单 / 中等 / 困难** 三个难度。
 - **题目即时生成**（数独、麻将、接水管、颜色连线、填字游戏……），永远不会重复——而且每一道生成的题目都**保证有解**。
 - 有对手的牌类和棋类游戏都可以**和电脑对战**，也可以**轮流用同一部手机**和其他人一起玩。
 - **所有游戏都支持双指缩放**，单手模式下还能用一根手指缩放。
@@ -55,7 +55,7 @@
 
 ## 游戏介绍
 
-### 🃏 纸牌 · 12
+### 🃏 纸牌 · 13
 
 <table>
 <tr>
@@ -75,7 +75,7 @@
 <tr>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="埃斯科瓦（凑十五）"><br><sub><b>埃斯科瓦（凑十五）</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="特兰卡（卡纳斯塔）"><br><sub><b>特兰卡（卡纳斯塔）</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/canastra.png" width="140" alt="卡纳斯塔"><br><sub><b>卡纳斯塔</b></sub></td>
 <td width="20%"></td>
 <td width="20%"></td>
 </tr>

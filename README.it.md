@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**64 giochi classici in una piccola app Android che rispetta la tua privacy, pensata per le persone anziane.**
+**65 giochi classici in una piccola app Android che rispetta la tua privacy, pensata per le persone anziane.**
 
-Carte (12) · Giochi da tavolo (15) · Rompicapo (27) · Giochi di abilità (5) · Passatempi (5)
+Carte (13) · Giochi da tavolo (15) · Rompicapo (27) · Giochi di abilità (5) · Passatempi (5)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · **Italiano** · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -41,7 +41,7 @@ Carte (12) · Giochi da tavolo (15) · Rompicapo (27) · Giochi di abilità (5) 
 <td width="300" valign="top"><img src="docs/screenshots/readme/tour.webp" width="280" alt="Un breve giro tra le categorie, fino ad aprire Cucciolo"></td>
 <td valign="top">
 
-- **64 giochi** in cinque categorie, quasi tutti con i livelli **Facile / Medio / Difficile**.
+- **65 giochi** in cinque categorie, quasi tutti con i livelli **Facile / Medio / Difficile**.
 - **I rompicapi vengono creati sul momento** (Sudoku, Mahjong, Tubi, Unisci i colori, Cruciverba…), quindi non si ripetono mai, e ognuno di essi **si può sempre risolvere**.
 - **Avversari al computer** in tutti i giochi di carte e da tavolo con avversari, oppure **passatevi il telefono** per giocare con altre persone.
 - **Zoom con due dita in ogni gioco**, più lo zoom con un dito solo nella modalità una mano.
@@ -55,7 +55,7 @@ Carte (12) · Giochi da tavolo (15) · Rompicapo (27) · Giochi di abilità (5) 
 
 ## I giochi
 
-### 🃏 Carte · 12
+### 🃏 Carte · 13
 
 <table>
 <tr>
@@ -75,7 +75,7 @@ Carte (12) · Giochi da tavolo (15) · Rompicapo (27) · Giochi di abilità (5) 
 <tr>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="Scopa a 15"><br><sub><b>Scopa a 15</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="Tranca (canasta)"><br><sub><b>Tranca (canasta)</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/canastra.png" width="140" alt="Canasta"><br><sub><b>Canasta</b></sub></td>
 <td width="20%"></td>
 <td width="20%"></td>
 </tr>

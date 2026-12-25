@@ -63,6 +63,7 @@ import io.github.fershibli.megagames.games.cards.RummySideScores
 import io.github.fershibli.megagames.games.cards.SeatChip
 import io.github.fershibli.megagames.games.cards.SeatMark
 import io.github.fershibli.megagames.games.cards.Suit
+import io.github.fershibli.megagames.games.cards.mortoNote
 import io.github.fershibli.megagames.games.cards.rummySeatNames
 import io.github.fershibli.megagames.games.cards.tableSeat
 import io.github.fershibli.megagames.ui.art.drawCard
@@ -113,7 +114,7 @@ private fun cardName(c: Card, french: Boolean) = Card.rankLabel(c.rank, french) 
 
 /** How a game of Tranca looks on the table. */
 private fun trancaLook(meld: List<Card>) =
-    MeldLook(meld.firstOrNull { TrancaRules.isWild(it) }, TrancaRules.isCanasta(meld), TrancaRules.isClean(meld), Tranca.meldPoints(meld))
+    MeldLook(meld.filter { TrancaRules.isWild(it) }, TrancaRules.isCanasta(meld), TrancaRules.isClean(meld), Tranca.meldPoints(meld))
 
 @Composable
 private fun TrancaScreen(state: MutableState<TrancaState>, host: GameHost) {
@@ -302,7 +303,7 @@ private fun TrancaScreen(state: MutableState<TrancaState>, host: GameHost) {
                 // The running score of both sides, fixed above the table. A lesson leaves it out: its
                 // card takes that room, and the hand must stay on screen to be touched.
                 if (guide == null) RummySideScores(
-                    s.sides, mySide, s::seatsOf, { Tranca.currentPoints(s, it) }, { s.tookMorto[it] }, Tranca.MORTO_PENALTY, ::sideName, "tranca",
+                    s.sides, mySide, s::seatsOf, { Tranca.currentPoints(s, it) }, { mortoNote(s.tookMorto[it], Tranca.MORTO_PENALTY) }, ::sideName, "tranca",
                     Modifier.padding(start = 10.dp, top = 10.dp, end = 10.dp),
                 )
                 Column(

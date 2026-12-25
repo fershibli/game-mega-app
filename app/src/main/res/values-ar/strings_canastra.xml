@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_canastra">كاناستا</string>
+    <string name="howto_canastra">ضع مجموعات على الطاولة وكبّرها حتى 7 أوراق أو أكثر: هذه كاناستا. العب بالقواعد البرازيلية أو الكلاسيكية.</string>
+    <string name="canastra_variant_brazilian">برازيلية</string>
+    <string name="canastra_variant_brazilian_desc">متتاليات من الشكل نفسه، واحتياطان على الطاولة، وكل 2 جوكر. رمي 2 على الكومة يقفلها.</string>
+    <string name="canastra_variant_classic">كلاسيكية</string>
+    <string name="canastra_variant_classic_desc">الكاناستا العالمية: أوراق من القيمة نفسها مع أوراق الجوكر. تبدأ بـ 50 نقطة، والجوكر يجمّد الكومة.</string>
+    <string name="canastra_draw_two">اسحب ورقتين</string>
+    <string name="canastra_prompt_locked">الورقة العليا تقفل الكومة: اسحب من الرزمة</string>
+    <string name="canastra_prompt_draw">دورك: اسحب من الرزمة، أو خذ الكومة إذا دخلت ورقتها العليا في مجموعة</string>
+    <string name="canastra_prompt_frozen">الكومة مجمّدة: اسحب، أو خذها بورقتين من قيمة ورقتها العليا</string>
+    <string name="canastra_prompt_opening">للبدء اختر مجموعات قيمتها %1$d نقطة أو أكثر. المختار: %2$d</string>
+    <string name="canastra_err_opening">لا يكفي للبدء بعد: يجب أن تساوي مجموعاتك الأولى معًا %1$d نقطة أو أكثر.</string>
+    <string name="canastra_err_set">هذه الأوراق لا تكوّن مجموعة: 3 أوراق أو أكثر من القيمة نفسها، منها ورقتان عاديتان على الأقل وثلاث أوراق جوكر على الأكثر.</string>
+    <string name="canastra_err_pair">لتأخذ الكومة اختر ورقتين من قيمة ورقتها العليا.</string>
+    <string name="canastra_err_black_threes">لا توضع أوراق 3 السوداء إلا عند إنهاء اللعب.</string>
+    <string name="canastra_err_morto">لتأخذ الاحتياط تحتاج أولًا إلى كاناستا: 7 أوراق أو أكثر.</string>
+    <string name="canastra_err_go_out">عدد الكاناستا اللازم لإنهاء اللعب: %1$d. الكاناستا 7 أوراق أو أكثر.</string>
+    <string name="canastra_no_morto">لم يأخذ الاحتياط بعد</string>
+    <string name="canastra_count">كاناستا: %1$d من %2$d</string>
+    <string name="canastra_locked">مقفلة</string>
+    <string name="canastra_frozen">مجمّدة</string>
+    <string name="canastra_joker">جوكر</string>
+    <string name="tutorial_canastra_goal">الهدف: أن تضع مجموعات على الطاولة وتتخلص من أوراقك. المجموعة 3 أوراق أو أكثر متتالية من الشكل نفسه، مثل 4♥ 5♥ 6♥.</string>
+    <string name="tutorial_canastra_pile">في دورك اسحب ورقة أو خذ الكومة كلها. ورقة 6♥ العليا تناسب 4♥ و5♥ في يدك.</string>
+    <string name="tutorial_canastra_take">المس الكومة. تأتي كل أوراقها إلى يدك.</string>
+    <string name="tutorial_canastra_choose">لديك الآن 4♥ 5♥ 6♥. اختر الأوراق الثلاث.</string>
+    <string name="tutorial_canastra_meld">المس «ضع على الطاولة». تذهب المتتالية إلى الطاولة.</string>
+    <string name="tutorial_canastra_wild">كل ورقة 2 جوكر: تأخذ مكان أي ورقة، واحدة في كل مجموعة.</string>
+    <string name="tutorial_canastra_canasta">أضف أوراقًا إلى مجموعتك حتى تصبح 7: هذه كاناستا. من دون جوكر تكون نظيفة وتساوي 200، ومعه 100.</string>
+    <string name="tutorial_canastra_lock">رمي 2 على الكومة يقفلها: لا يستطيع اللاعب التالي أخذها.</string>
+    <string name="tutorial_canastra_king">لتنهي دورك ارمِ ورقة لا تحتاج إليها. اختر K♠.</string>
+    <string name="tutorial_canastra_discard">المس «ارمِ ورقة».</string>
+    <string name="tutorial_canastra_end">بعد أن تصنع كاناستا، تأخذ الاحتياط عندما تنتهي أوراق يدك. لتنهي اللعب تحتاج إلى كاناستا نظيفة. لعبًا ممتعًا!</string>
+</resources>
