@@ -59,7 +59,7 @@ Durante una partita, il pulsante o il gesto **Indietro** del telefono apre (o ch
 
 Alcuni giochi si possono fare tra persone sedute insieme, a turno sullo stesso telefono: nella pagina del gioco, sotto **Come vuoi giocare?**, scegli **A turno su questo telefono**. Nessuno gioca contro il computer, quindi la difficoltà non viene chiesta. Tra un turno e l’altro lo schermo dice chi gioca; la scacchiera non si gira mai. **Annulla mossa** toglie una mossa. Giochi: Reversi, Dama, Scacchi, Backgammon, Scacchi cinesi, Scacchi coreani, Shogi, Go, Gomoku, Quattro in fila, Mulino, Mancala, Ludo. Nel backgammon ognuno lancia i suoi dadi; il Ludo è per 2–4 persone e nella pagina del gioco chiede anche **Quanti al tavolo?**
 
-Si possono giocare così anche i giochi di carte: Buraco (canasta), Cacheta (ramino), Truco brasiliano, Sueca (briscola a coppie), Briscola, Cuori, Scopa a 15, Domino e Tranca (canasta), e inoltre Sentiero della vita e Battaglia navale. In questi giochi la schermata tra un turno e l’altro nasconde le carte o le navi di ogni giocatore finché la persona successiva non tocca il pulsante.
+Si possono giocare così anche i giochi di carte: Buraco (canasta), Cacheta (ramino), Truco brasiliano, Sueca (briscola a coppie), Briscola, Cuori, Scopa a 15 e Tranca (canasta), e inoltre Domino, Sentiero della vita e Battaglia navale. In questi giochi la schermata tra un turno e l’altro nasconde le carte, le tessere o le navi di ogni giocatore finché la persona successiva non tocca il pulsante.
 
 ## Salvataggio automatico e “Continuare?”
 

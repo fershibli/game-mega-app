@@ -59,7 +59,7 @@ Le bouton ou geste **Retour** du téléphone, dans un jeu, ouvre (ou ferme) les 
 
 Certains jeux se jouent à plusieurs personnes assises ensemble, chacune son tour sur le même téléphone : sur la page du jeu, sous **Comment voulez-vous jouer ?**, choisissez **Chacun son tour sur ce téléphone** (sur une tablette : *Chacun son tour sur cette tablette*). Personne ne joue contre l’ordinateur, donc la difficulté n’est pas demandée. Entre deux tours, l’écran dit qui joue ; le plateau ne tourne jamais. **Annuler** reprend un coup. Jeux : Reversi, Dames, Échecs, Backgammon, Échecs chinois, Échecs coréens, Shōgi, Go, Gomoku, Quatre en ligne, Jeu du moulin, Mancala, Ludo. Au backgammon chacun lance ses dés ; le Ludo se joue de 2 à 4 personnes et demande aussi **Combien à table ?** sur la page du jeu.
 
-Les jeux de cartes se jouent aussi de cette façon : Buraco (canasta), Cacheta (rami), Truco (bluff), Sueca (atout), Bisca (briscola), Dame de pique, Escova (scopa), Dominos et Tranca (canasta), ainsi que Chemin de vie et Bataille navale. Dans ces jeux, l’écran entre deux tours cache les cartes ou les navires de chaque joueur jusqu’à ce que la personne suivante touche le bouton.
+Les jeux de cartes se jouent aussi de cette façon : Buraco (canasta), Cacheta (rami), Truco (bluff), Sueca (atout), Bisca (briscola), Dame de pique, Escova (scopa) et Tranca (canasta), ainsi que Dominos, Chemin de vie et Bataille navale. Dans ces jeux, l’écran entre deux tours cache les cartes, les dominos ou les navires de chaque joueur jusqu’à ce que la personne suivante touche le bouton.
 
 ## Sauvegarde automatique et « continuer ? »
 

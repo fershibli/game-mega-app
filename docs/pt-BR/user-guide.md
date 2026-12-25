@@ -61,7 +61,7 @@ Alguns jogos também podem ser jogados por pessoas juntas, revezando o mesmo cel
 
 Jogos que podem ser jogados assim: Reversi, Damas, Xadrez, Gamão, Xadrez chinês, Xadrez coreano, Shogi, Go, Cinco em linha, Quatro em linha, Trilha, Mancala, Ludo. No Gamão cada jogador joga os próprios dados; o Ludo é para 2 a 4 pessoas; no Xadrez vale para uma partida normal, não para as partidas famosas. Nesses jogos de tabuleiro tudo fica à vista dos dois jogadores, então a tela entre as vezes só diz quem joga a seguir. **Desfazer** volta uma jogada, e no fim do Go os dois combinam na mesma tela quais pedras estão mortas.
 
-Jogos de cartas também podem ser jogados assim: Buraco, Cacheta, Truco, Sueca, Bisca, Copas, Escova, Dominó e Tranca, e ainda Trilha da vida e Batalha naval. Neles, a tela entre as vezes esconde as cartas ou os navios de cada jogador até a próxima pessoa tocar no botão.
+Jogos de cartas também podem ser jogados assim: Buraco, Cacheta, Truco, Sueca, Bisca, Copas, Escova e Tranca, e ainda Dominó, Trilha da vida e Batalha naval. Neles, a tela entre as vezes esconde as cartas, as peças ou os navios de cada jogador até a próxima pessoa tocar no botão.
 
 Quando acaba a vez, a tela esconde o que é daquele jogador (por exemplo as cartas da mão) e mostra um botão grande com duas mãos segurando um celular, **Passar para o próximo jogador** e quem é (uma cor ou um número). A próxima pessoa toca no botão: o cenário escurece, muda para o lado dela da mesa e, depois de uma pequena pausa (veja *Tempo de espera* nas configurações), mostra as coisas dela. O tabuleiro nunca gira, para ninguém ficar tonto.
 

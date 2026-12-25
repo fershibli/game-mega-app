@@ -59,7 +59,7 @@ Die **Zurück**-Taste bzw. -Geste des Telefons öffnet (oder schließt) während
 
 Manche Spiele können Menschen, die zusammensitzen, abwechselnd am selben Telefon spielen: Wähle auf der Seite des Spiels unter **Wie möchtest du spielen?** **Abwechselnd an diesem Telefon**. Niemand spielt gegen den Computer, deshalb wird nicht nach dem Schwierigkeitsgrad gefragt. Zwischen den Zügen zeigt der Bildschirm, wer dran ist; das Brett dreht sich nie. **Rückgängig** nimmt einen Zug zurück. Spiele: Reversi, Dame, Schach, Backgammon, Chinesisches Schach, Koreanisches Schach, Shogi, Go, Gomoku, Vier in einer Reihe, Mühle, Mancala, Ludo. Beim Backgammon würfelt jeder selbst; Ludo ist für 2 bis 4 Personen und fragt auf der Seite des Spiels auch **Wie viele am Tisch?**
 
-Auch Kartenspiele lassen sich so spielen: Buraco (Canasta), Cacheta (Rommé), Truco (Bluff), Sueca (Trumpf), Bisca (Briscola), Hearts, Escova (Scopa), Domino und Tranca (Canasta), außerdem Lebensweg und Schiffe versenken. Dabei verdeckt der Bildschirm zwischen den Zügen die Karten oder Schiffe jedes Spielers, bis die nächste Person auf die Schaltfläche tippt.
+Auch Kartenspiele lassen sich so spielen: Buraco (Canasta), Cacheta (Rommé), Truco (Bluff), Sueca (Trumpf), Bisca (Briscola), Hearts, Escova (Scopa) und Tranca (Canasta), außerdem Domino, Lebensweg und Schiffe versenken. Dabei verdeckt der Bildschirm zwischen den Zügen die Karten, Steine oder Schiffe jedes Spielers, bis die nächste Person auf die Schaltfläche tippt.
 
 ## Automatisches Speichern und „Weiterspielen?“
 

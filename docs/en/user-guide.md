@@ -61,7 +61,7 @@ Some games can also be played by people sitting together, taking turns on the sa
 
 Games you can play this way: Reversi, Checkers, Chess, Backgammon, Chinese chess, Korean chess, Shogi, Go, Gomoku, Four in a row, Nine Men’s Morris, Mancala, Ludo. In Backgammon each player rolls their own dice; Ludo is for 2 to 4 people; Chess takes turns in a normal game, not with the famous games. In these board games everything is in view of both players, so the cover between turns only says who plays next. **Undo** takes back one move, and at the end of Go both players agree on the same screen which stones are dead.
 
-Card games can be played this way too: Buraco (canasta), Cacheta (rummy), Truco (bluff), Sueca (trumps), Bisca (briscola), Hearts, Escova (scopa), Dominoes and Tranca (canasta), and also Life trail and Battleship. In them the cover between turns hides each player’s cards or ships until the next person taps the button.
+Card games can be played this way too: Buraco (canasta), Cacheta (rummy), Truco (bluff), Sueca (trumps), Bisca (briscola), Hearts, Escova (scopa) and Tranca (canasta), and also Dominoes, Life trail and Battleship. In them the cover between turns hides each player’s cards, tiles or ships until the next person taps the button.
 
 When a turn ends, the screen covers what belongs to that player (for example the cards in hand) and shows a big button with two hands holding a phone, **Pass to the next player** and who that is (a color or a number). The next person taps the button: the scene dims, switches to their side of the table and, after a short pause (see *Waiting time* in the settings), shows their things. The board never turns around, so nobody gets dizzy.
 

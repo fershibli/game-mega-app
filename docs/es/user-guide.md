@@ -59,7 +59,7 @@ El botón o gesto **Atrás** del teléfono, dentro de un juego, abre (o cierra) 
 
 Algunos juegos se pueden jugar entre personas sentadas juntas, por turnos en el mismo teléfono: en la página del juego, en **¿Cómo quieres jugar?**, elige **Por turnos en este teléfono** (en una tableta: *Por turnos en esta tableta*). Nadie juega contra el ordenador, así que no se pregunta la dificultad. Entre turnos la pantalla dice quién juega ahora; el tablero nunca gira. **Deshacer** devuelve una jugada. Juegos: Reversi, Damas, Ajedrez, Backgammon, Ajedrez chino, Ajedrez coreano, Shogi, Go, Cinco en raya, Cuatro en línea, Juego del molino, Mancala, Parchís. En el Backgammon cada uno tira sus dados; el Parchís es para 2 a 4 personas, y en la página del juego también pregunta **¿Cuántos en la mesa?**
 
-Los juegos de cartas también se pueden jugar así: Buraco (canasta), Cacheta (rummy), Truco brasileño, Sueca (triunfo), Brisca, Corazones, Escoba, Dominó y Tranca (canasta), y además Camino de la vida y Batalla naval. En ellos, la pantalla entre turnos oculta las cartas o los barcos de cada jugador hasta que la siguiente persona toca el botón.
+Los juegos de cartas también se pueden jugar así: Buraco (canasta), Cacheta (rummy), Truco brasileño, Sueca (triunfo), Brisca, Corazones, Escoba y Tranca (canasta), y además Dominó, Camino de la vida y Batalla naval. En ellos, la pantalla entre turnos oculta las cartas, las fichas o los barcos de cada jugador hasta que la siguiente persona toca el botón.
 
 ## Guardado automático y "¿continuar?"
 
