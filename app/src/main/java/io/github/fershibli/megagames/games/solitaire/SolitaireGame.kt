@@ -1,6 +1,15 @@
 package io.github.fershibli.megagames.games.solitaire
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -260,23 +269,39 @@ private fun SolitaireScreen(state: MutableState<SolitaireState>, host: GameHost)
             StatusPill(if (noHint) stringResource(R.string.solitaire_no_hint) else parts.joinToString("  ·  "))
         },
         controls = {
-            ActionBar {
+            // Three equal buttons left too little room for "Undo" and "Hint" in most languages (they were cut),
+            // so turning the table, a choice made once, is a small picture button on the far side from the thumb.
+            val rotateLabel = stringResource(R.string.backgammon_rotate)
+            val rotate = @Composable {
                 BigButton(
-                    stringResource(R.string.undo), { undo(); guide?.completed() }, Modifier.tutorialSpot("undo"), icon = AppIcon.UNDO, style = ButtonStyle.SECONDARY,
-                    enabled = history.isNotEmpty() && !autoFinishing && (guide == null || guide.expected == "undo"),
-                )
-                if (s.canAutoFinish) {
-                    BigButton(stringResource(R.string.solitaire_finish), { autoFinishing = true }, icon = AppIcon.CHECK, enabled = !autoFinishing)
-                } else {
-                    BigButton(
-                        stringResource(R.string.hint), { showHint(); guide?.completed() }, Modifier.tutorialSpot("hint"), icon = AppIcon.HINT, style = ButtonStyle.SECONDARY,
-                        enabled = guide == null || guide.expected == "hint",
-                    )
-                }
-                BigButton(
-                    stringResource(R.string.backgammon_rotate), { updateSettings(settings.copy(solitaireSideways = !sideways)) },
+                    "", { updateSettings(settings.copy(solitaireSideways = !sideways)) },
+                    Modifier.testTag("solitaire-rotate").semantics { contentDescription = rotateLabel },
                     icon = AppIcon.ROTATE, style = ButtonStyle.SECONDARY, compact = true, enabled = guide == null,
                 )
+            }
+            val direction = LocalLayoutDirection.current
+            // The order follows the hand, as in the ActionBar, also in right-to-left languages.
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (!leftHanded) rotate()
+                    CompositionLocalProvider(LocalLayoutDirection provides direction) {
+                        ActionBar(Modifier.weight(1f)) {
+                            BigButton(
+                                stringResource(R.string.undo), { undo(); guide?.completed() }, Modifier.tutorialSpot("undo"), icon = AppIcon.UNDO, style = ButtonStyle.SECONDARY,
+                                enabled = history.isNotEmpty() && !autoFinishing && (guide == null || guide.expected == "undo"), compact = true,
+                            )
+                            if (s.canAutoFinish) {
+                                BigButton(stringResource(R.string.solitaire_finish), { autoFinishing = true }, icon = AppIcon.CHECK, enabled = !autoFinishing, compact = true)
+                            } else {
+                                BigButton(
+                                    stringResource(R.string.hint), { showHint(); guide?.completed() }, Modifier.tutorialSpot("hint"), icon = AppIcon.HINT, style = ButtonStyle.SECONDARY,
+                                    enabled = guide == null || guide.expected == "hint", compact = true,
+                                )
+                            }
+                        }
+                    }
+                    if (leftHanded) rotate()
+                }
             }
         },
     ) {
