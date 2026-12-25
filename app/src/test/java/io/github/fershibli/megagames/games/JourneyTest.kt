@@ -17,6 +17,10 @@ import io.github.fershibli.megagames.games.journey.JourneyWorld
 import io.github.fershibli.megagames.games.journey.Outcome
 import io.github.fershibli.megagames.games.journey.Regions
 import io.github.fershibli.megagames.games.journey.School
+import io.github.fershibli.megagames.games.journey.SheetNumber
+import io.github.fershibli.megagames.games.journey.Slot
+import io.github.fershibli.megagames.games.journey.Stat
+import io.github.fershibli.megagames.games.journey.StatChange
 import io.github.fershibli.megagames.games.journey.Spell
 import io.github.fershibli.megagames.games.journey.SpotKind
 import io.github.fershibli.megagames.games.journey.Story
@@ -490,5 +494,72 @@ class JourneyTest {
         val next = Journey.act(b, Action(Action.Kind.SPELL, Spell.SPARK, b.fighters.indexOfFirst { it.id == "foe0" }))
         assertEquals(Friend.BENTO.name.lowercase(), next.fighters[next.current].id.lowercase())
         assertNull(Story.next(journeyLesson))
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // The character sheet and the shop difference (item 35).
+    // ---------------------------------------------------------------------------------------
+
+    @Test
+    fun theSheetShowsEachNumberAndThePartThatComesFromTheGear() {
+        val gear = setOf(Gear.STEEL_SWORD, Gear.CHAIN_MAIL, Gear.MOON_CHARM)
+        val w = Journey.start("Rosa", HeroClass.KNIGHT).copy(owned = gear, worn = gear)
+        // Knight at level 1: life 60, mana 8, attack 12, defense 9, speed 5; the gear adds 6 attack, 5 defense and 10 mana.
+        assertEquals(
+            listOf(SheetNumber(Stat.HP, 60, 0), SheetNumber(Stat.MP, 18, 10), SheetNumber(Stat.ATK, 18, 6), SheetNumber(Stat.DEF, 14, 5), SheetNumber(Stat.SPD, 5, 0)),
+            Journey.sheet(w, "hero"),
+        )
+        // The totals are the numbers the battle uses.
+        val total = Journey.maxStats(w, "hero")
+        assertEquals(listOf(total.hp, total.mp, total.atk, total.def, total.spd), Journey.sheet(w, "hero").map { it.total })
+        assertEquals(Gear.STEEL_SWORD, Journey.wornIn(w, Slot.WEAPON))
+        assertNull(Journey.wornIn(w.copy(worn = emptySet()), Slot.CHARM))
+    }
+
+    @Test
+    fun friendsWearNoGearAndFollowTheHerosLevel() {
+        val gear = setOf(Gear.ROYAL_SWORD)
+        var w = Journey.start("Rosa", HeroClass.MAGE).copy(owned = gear, worn = gear, reserve = listOf(Friend.TITO))
+        w = Journey.gainXp(w, 60).copy(levelUps = 0)
+        assertEquals(3, w.hero!!.level)
+        // Bento travels, Tito waits at the tavern: both have a sheet, with nothing from the gear.
+        for (f in listOf(Friend.BENTO, Friend.TITO)) {
+            val numbers = Journey.sheet(w, f.name)
+            val expected = Journey.companionStats(f, 3)
+            assertEquals(listOf(expected.hp, expected.mp, expected.atk, expected.def, expected.spd), numbers.map { it.total })
+            assertTrue(numbers.all { it.fromGear == 0 })
+            assertEquals(f.spells, Journey.spellsOf(w, f.name))
+        }
+        assertEquals(w.hero!!.spells, Journey.spellsOf(w, "hero"))
+    }
+
+    @Test
+    fun theShopTellsHowTheNumbersChangeAgainstWhatIsWorn() {
+        val worn = setOf(Gear.IRON_SWORD, Gear.CHAIN_MAIL)
+        val w = Journey.start("Rosa", HeroClass.KNIGHT).copy(owned = worn, worn = worn)
+        // Attack 12 + 3 with the iron sword; the steel sword gives 6.
+        assertEquals(listOf(StatChange(Stat.ATK, 15, 18)), Journey.gearChange(w, Gear.STEEL_SWORD))
+        assertTrue(Journey.gearChange(w, Gear.STEEL_SWORD).single().better)
+        // Leather is weaker than the chain mail worn now: defense goes down.
+        val leather = Journey.gearChange(w, Gear.LEATHER).single()
+        assertEquals(StatChange(Stat.DEF, 14, 11), leather)
+        assertFalse(leather.better)
+        // Nothing worn in the charm slot yet: the moon charm only adds.
+        assertEquals(listOf(StatChange(Stat.MP, 8, 18)), Journey.gearChange(w, Gear.MOON_CHARM))
+        // The piece already worn changes nothing.
+        assertTrue(Journey.gearChange(w, Gear.IRON_SWORD).isEmpty())
+        // After buying, the sheet shows what the shop promised.
+        val bought = Journey.buy(w.copy(gold = 500), Gear.STEEL_SWORD)
+        assertEquals(18, Journey.sheet(bought, "hero").first { it.stat == Stat.ATK }.total)
+    }
+
+    @Test
+    fun theSheetNeverChangesTheWorld() {
+        val w = Journey.start("Rosa", HeroClass.HEALER).copy(worn = setOf(Gear.LEATHER), owned = setOf(Gear.LEATHER))
+        val before = AppJson.encodeToString(JourneyWorld.serializer(), w)
+        Journey.sheet(w, "hero")
+        Journey.sheet(w, Friend.BENTO.name)
+        Gear.entries.forEach { Journey.gearChange(w, it) }
+        assertEquals(before, AppJson.encodeToString(JourneyWorld.serializer(), w))
     }
 }

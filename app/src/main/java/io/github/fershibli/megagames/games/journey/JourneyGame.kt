@@ -99,6 +99,9 @@ fun JourneyGame(host: GameHost) {
     }
     var place by remember { mutableStateOf(Place.MAP) }
     var shown by remember { mutableStateOf<String?>(null) }
+    // The character sheet open, by member id ("hero" or a friend's name); it only reads the world.
+    var sheet by remember { mutableStateOf<String?>(null) }
+    val open: (String) -> Unit = { sheet = it }
     // Two things to say at once (a new friend and a light back) are read one after the other.
     val say: (String) -> Unit = { text -> shown = shown?.let { it + "\n\n" + text } ?: text }
     val w = world
@@ -107,11 +110,11 @@ fun JourneyGame(host: GameHost) {
     Box(Modifier.fillMaxSize()) {
         when {
             w.hero == null -> CreateScreen { name, cls -> change { Journey.start(name, cls, seed = System.nanoTime() and 0xFFFFFF) } }
-            w.battle != null -> BattleScreen(w, change, say)
-            place == Place.VILLAGE -> VillageScreen(w, change, { place = it }, say)
+            w.battle != null -> BattleScreen(w, change, say, open, sheet != null)
+            place == Place.VILLAGE -> VillageScreen(w, change, { place = it }, say, open)
             place == Place.SHOP -> ShopScreen(w, change, { place = Place.VILLAGE }, say)
-            place == Place.TAVERN -> TavernScreen(w, change) { place = Place.VILLAGE }
-            else -> MapScreen(w, change, { place = Place.VILLAGE }, say)
+            place == Place.TAVERN -> TavernScreen(w, change, open) { place = Place.VILLAGE }
+            else -> MapScreen(w, change, { place = Place.VILLAGE }, say, open)
         }
         val text = shown
         val scene = Story.next(w)
@@ -120,6 +123,7 @@ fun JourneyGame(host: GameHost) {
             w.hero != null && w.battle == null && w.levelUps > 0 -> LevelUpCard(w, change, p)
             scene != null -> SceneCard(w, scene, p) { change { Story.told(it, scene) } }
         }
+        sheet?.let { id -> if (w.hero != null) CharacterSheet(w, id) { sheet = null } }
     }
 }
 
@@ -174,7 +178,7 @@ private fun statusLine(w: JourneyWorld): String {
 }
 
 @Composable
-private fun MapScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) -> Unit, toVillage: () -> Unit, say: (String) -> Unit) {
+private fun MapScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) -> Unit, toVillage: () -> Unit, say: (String) -> Unit, open: (String) -> Unit) {
     val p = LocalPalette.current
     val res = LocalResources.current
     val region = w.region
@@ -230,21 +234,29 @@ private fun MapScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) 
                 )
             }
         }
-        PartyRow(w)
+        PartyRow(w, open)
         BigButton(stringResource(R.string.journey_to_village), toVillage, Modifier.fillMaxWidth().testTag("journey-to-village"), style = ButtonStyle.SECONDARY, compact = true)
     }
 }
 
-/** The group in a row: each one's picture, life and mana. */
+/** The group in a row: each one's picture, life and mana. A tap opens the character sheet. */
 @Composable
-private fun PartyRow(w: JourneyWorld) {
+private fun PartyRow(w: JourneyWorld, open: (String) -> Unit) {
     val p = LocalPalette.current
+    val seeSheet = stringResource(R.string.journey_sheet_open)
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         for (id in Journey.members(w)) {
             val m = Journey.maxStats(w, id)
             val art = if (id == "hero") JourneySprites.hero(w.hero!!.heroClass) else JourneySprites.friend(Friend.valueOf(id))
-            val name = if (id == "hero") w.hero!!.name else stringResource(Friend.valueOf(id).label)
-            Column(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(p.surfaceAlt).padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            val name = memberName(w, id)
+            val description = stringResource(R.string.journey_sheet_of, name)
+            Column(
+                Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(p.surfaceAlt)
+                    .clickable(onClickLabel = seeSheet, role = Role.Button) { open(id) }
+                    .semantics { contentDescription = description }
+                    .padding(6.dp).testTag("journey-member-${id.lowercase()}"),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
                 Canvas(Modifier.size(40.dp)) { drawSprite(art, 0f, 0f, size.width, size.height, p) }
                 Text(name, style = MaterialTheme.typography.labelLarge, color = p.text, maxLines = 1)
                 Text(
@@ -257,7 +269,7 @@ private fun PartyRow(w: JourneyWorld) {
 }
 
 @Composable
-private fun VillageScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) -> Unit, go: (Place) -> Unit, say: (String) -> Unit) {
+private fun VillageScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) -> Unit, go: (Place) -> Unit, say: (String) -> Unit, open: (String) -> Unit) {
     val p = LocalPalette.current
     val res = LocalResources.current
     var tip by remember { mutableIntStateOf(0) }
@@ -291,19 +303,12 @@ private fun VillageScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWor
             }
         }
         Text(stringResource(R.string.journey_group), style = MaterialTheme.typography.titleMedium, color = p.text)
-        PartyRow(w)
+        PartyRow(w, open)
         val h = w.hero!!
         Text(stringResource(R.string.journey_xp, h.xp, Journey.xpFor(h.level)), style = MaterialTheme.typography.bodyLarge, color = p.textMuted)
         BigButton(stringResource(R.string.journey_to_map), { go(Place.MAP) }, Modifier.fillMaxWidth().testTag("journey-to-map"), style = ButtonStyle.SECONDARY)
     }
 }
-
-@Composable
-private fun gearLine(g: Gear): String = listOfNotNull(
-    if (g.atk > 0) stringResource(R.string.journey_gear_atk, g.atk) else null,
-    if (g.def > 0) stringResource(R.string.journey_gear_def, g.def) else null,
-    if (g.mp > 0) stringResource(R.string.journey_gear_mp, g.mp) else null,
-).joinToString(" · ")
 
 /** The shop: potions and ethers, and gear for the hero (one weapon, one armor and one charm worn at a time). */
 @Composable
@@ -329,9 +334,12 @@ private fun ShopScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld)
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(if (worn) p.primary.copy(alpha = 0.15f) else p.surfaceAlt).padding(8.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                Canvas(Modifier.size(44.dp)) { drawSprite(JourneySprites.gear(g), 0f, 0f, size.width, size.height, p) }
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(g.label), style = MaterialTheme.typography.titleMedium, color = p.text)
                     Text(gearLine(g), style = MaterialTheme.typography.bodyMedium, color = p.textMuted)
+                    // Against what the hero wears now: "Attack: 12 → 15 ▲".
+                    if (!worn) for (c in Journey.gearChange(w, g)) GearChangeLine(c, Modifier.testTag("journey-change-${g.name.lowercase()}"))
                 }
                 when {
                     worn -> Text(stringResource(R.string.journey_worn), style = MaterialTheme.typography.titleSmall, color = p.success)
@@ -353,8 +361,9 @@ private fun ShopScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld)
 
 /** The tavern: the friends met so far; up to three travel with the hero, the others wait here. */
 @Composable
-private fun TavernScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) -> Unit, back: () -> Unit) {
+private fun TavernScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) -> Unit, open: (String) -> Unit, back: () -> Unit) {
     val p = LocalPalette.current
+    val seeSheet = stringResource(R.string.journey_sheet_open)
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally,
@@ -367,10 +376,20 @@ private fun TavernScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorl
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(if (travelling) p.primary.copy(alpha = 0.15f) else p.surfaceAlt).padding(8.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Canvas(Modifier.size(48.dp)) { drawSprite(JourneySprites.friend(f), 0f, 0f, size.width, size.height, p) }
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(f.label), style = MaterialTheme.typography.titleMedium, color = p.text)
-                    Text(stringResource(f.role), style = MaterialTheme.typography.bodyMedium, color = p.textMuted)
+                // The picture and the name open the friend's sheet; the button beside them takes or leaves.
+                val description = stringResource(R.string.journey_sheet_of, stringResource(f.label))
+                Row(
+                    Modifier.weight(1f).clip(RoundedCornerShape(10.dp))
+                        .clickable(onClickLabel = seeSheet, role = Role.Button) { open(f.name) }
+                        .semantics { contentDescription = description }
+                        .testTag("journey-friend-${f.name.lowercase()}"),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Canvas(Modifier.size(48.dp)) { drawSprite(JourneySprites.friend(f), 0f, 0f, size.width, size.height, p) }
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(f.label), style = MaterialTheme.typography.titleMedium, color = p.text)
+                        Text(stringResource(f.role), style = MaterialTheme.typography.bodyMedium, color = p.textMuted)
+                    }
                 }
                 if (travelling) {
                     BigButton(stringResource(R.string.journey_leave), { change { Journey.setTravelling(it, f, false) } }, Modifier.testTag("journey-leave-${f.name.lowercase()}"), compact = true, style = ButtonStyle.SECONDARY)
@@ -401,7 +420,7 @@ private fun fighterArt(w: JourneyWorld, f: Fighter) = when {
 }
 
 @Composable
-private fun BattleScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) -> Unit, say: (String) -> Unit) {
+private fun BattleScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) -> Unit, say: (String) -> Unit, open: (String) -> Unit, sheetOpen: Boolean) {
     val b = w.battle!!
     val p = LocalPalette.current
     val pace = currentPace
@@ -422,9 +441,9 @@ private fun BattleScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorl
         picking = Picking.Main
     }
 
-    // Enemies play by themselves, slowly; so does the group on Automatic.
-    LaunchedEffect(b, auto) {
-        if (b.outcome != null || current < 0) return@LaunchedEffect
+    // Enemies play by themselves, slowly; so does the group on Automatic. Both wait while a character sheet is open.
+    LaunchedEffect(b, auto, sheetOpen) {
+        if (b.outcome != null || current < 0 || sheetOpen) return@LaunchedEffect
         if (!b.fighters[current].ally) {
             pace.wait(ENEMY_PAUSE)
             change { wd -> wd.battle?.let { bd -> val next = Journey.enemyTurn(bd); wd.copy(battle = next, known = wd.known + Journey.discovered(next)) } ?: wd }
@@ -460,9 +479,11 @@ private fun BattleScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorl
                 val canTarget = target != null && f.up && targetOk(b, target.action, i)
                 // In a lesson, the picture answers only when its button is the one asked for.
                 val tappable = canTarget && guide.lets("target:${f.id}")
+                // Out of the choice of a target (and out of a lesson), a friend's picture opens the sheet.
+                val sheet = if (target == null && f.ally && guide == null) ({ open(f.id) }) else null
                 FighterView(
                     w, f, names[i], i == current && b.outcome == null, tappable, f.foe != null && f.foe in w.known,
-                    Modifier.offset(x, if (boss) maxHeight * 0.08f else y).size(boxW, boxH).tutorialSpot("fighter:${f.id}"),
+                    Modifier.offset(x, if (boss) maxHeight * 0.08f else y).size(boxW, boxH).tutorialSpot("fighter:${f.id}"), sheet,
                 ) {
                     if (tappable) {
                         play(target.action.copy(target = i))
@@ -530,7 +551,7 @@ private fun TurnStrip(w: JourneyWorld, b: Battle) {
 
 /** One fighter: the picture, a life bar, the name, and the weak spots once found. */
 @Composable
-private fun FighterView(w: JourneyWorld, f: Fighter, name: String, turn: Boolean, canTarget: Boolean, known: Boolean, modifier: Modifier, onTap: () -> Unit) {
+private fun FighterView(w: JourneyWorld, f: Fighter, name: String, turn: Boolean, canTarget: Boolean, known: Boolean, modifier: Modifier, onSheet: (() -> Unit)?, onTap: () -> Unit) {
     val p = LocalPalette.current
     // Once the weak spot is known, screen readers say it too.
     val spots = if (known && f.foe != null) {
@@ -542,11 +563,13 @@ private fun FighterView(w: JourneyWorld, f: Fighter, name: String, turn: Boolean
         emptyList()
     }
     val label = (listOf("$name ${f.hp}/${f.maxHp}") + spots).joinToString(" · ")
+    val seeSheet = stringResource(R.string.journey_sheet_open)
     Column(
         modifier.clip(RoundedCornerShape(10.dp))
             .then(if (canTarget) Modifier.border(3.dp, p.highlight, RoundedCornerShape(10.dp)).background(p.highlight.copy(alpha = 0.15f)) else Modifier)
-            .clickable(enabled = canTarget, onClick = onTap)
-            .semantics { contentDescription = label; if (canTarget) role = Role.Button }
+            // While choosing a target a tap only chooses it; otherwise a friend's picture opens the sheet.
+            .clickable(enabled = canTarget || onSheet != null, onClickLabel = if (canTarget) null else seeSheet) { if (canTarget) onTap() else onSheet?.invoke() }
+            .semantics { contentDescription = label; if (canTarget || onSheet != null) role = Role.Button }
             .testTag("journey-fighter-${f.id}"),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

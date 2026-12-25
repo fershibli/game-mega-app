@@ -1116,6 +1116,52 @@ class ScreenshotTest {
         return w.copy(battle = b)
     }
 
+    /** Later in the river: the knight at level 5 with a sword, a chain mail and a charm, and Bento, Lia and Iara. */
+    private fun journeySheetWorld(): io.github.fershibli.megagames.games.journey.JourneyWorld {
+        val j = io.github.fershibli.megagames.games.journey.Journey
+        val forest = JourneyRegion.FOREST.spots.indices.map { io.github.fershibli.megagames.games.journey.Regions.id(JourneyRegion.FOREST, it) }.toSet()
+        val river = (0..4).map { io.github.fershibli.megagames.games.journey.Regions.id(JourneyRegion.RIVER, it) }.toSet()
+        val gear = setOf(io.github.fershibli.megagames.games.journey.Gear.IRON_SWORD, io.github.fershibli.megagames.games.journey.Gear.CHAIN_MAIL, io.github.fershibli.megagames.games.journey.Gear.MOON_CHARM)
+        val w = j.gainXp(j.start("Rosa", io.github.fershibli.megagames.games.journey.HeroClass.KNIGHT), 200).copy(levelUps = 0)
+        return w.copy(
+            hero = w.hero!!.copy(spells = w.hero!!.spells + io.github.fershibli.megagames.games.journey.Spell.RADIANCE),
+            cleared = forest + river, region = JourneyRegion.RIVER, gold = 140, party = listOf(JourneyFriend.BENTO, JourneyFriend.LIA, JourneyFriend.IARA),
+            owned = gear, worn = gear,
+        )
+    }
+
+    /** The character sheet of [member] ("hero" or a friend), opened from the group under the map; scrolled to [scrollTo] if given. */
+    private fun journeySheetShot(name: String, member: String, settings: Settings, scrollTo: String? = null) {
+        seedJourney(journeySheetWorld())
+        gameShot(name, GameId.JOURNEY, settings = settings)
+        rule.onNodeWithTag("journey-member-$member").performClick()
+        rule.waitForIdle()
+        if (scrollTo != null) {
+            rule.onNodeWithTag(scrollTo).performScrollTo()
+            rule.waitForIdle()
+        }
+        save(name)
+    }
+    @Test fun journeySheetPt() = journeySheetShot("game_journey_sheet_pt", "hero", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun journeySheetDarkPt() = journeySheetShot("game_journey_sheet_dark_pt", "hero", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), scrollTo = "journey-sheet-close")
+    @Test fun journeySheetFriendPt() = journeySheetShot("game_journey_sheet_friend_pt", "iara", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun journeySheetAr() = journeySheetShot("game_journey_sheet_ar", "hero", Settings(language = io.github.fershibli.megagames.core.AppLanguage.ARABIC))
+    @Test fun journeySheetHighContrast() = journeySheetShot("game_journey_sheet_high_contrast", "hero", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST), scrollTo = "journey-sheet-close")
+
+    /** The shop with the knight's gear on: each piece says how the numbers would change ("Ataque: 15 → 18 ▲"). */
+    @Test fun journeyShopChangePt() = journeyShopChangeShot("game_journey_shop_change_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE))
+    @Test fun journeyShopChangeColorblind() = journeyShopChangeShot("game_journey_shop_change_colorblind", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.COLORBLIND))
+    private fun journeyShopChangeShot(name: String, settings: Settings) {
+        seedJourney(journeySheetWorld().copy(gold = 260))
+        gameShot(name, GameId.JOURNEY, settings = settings)
+        rule.onNodeWithTag("journey-to-village").performClick()
+        rule.onNodeWithTag("journey-shop").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-gear-plate").performScrollTo()
+        rule.waitForIdle()
+        save(name)
+    }
+
     /** Saves the world of a shot; the story is already told unless [story] (so no scene covers the screen). */
     private fun seedJourney(world: io.github.fershibli.megagames.games.journey.JourneyWorld?, story: Boolean = false) {
         val told = if (story || world == null) world else world.copy(seen = io.github.fershibli.megagames.games.journey.Story.ALL.map { it.id }.toSet())

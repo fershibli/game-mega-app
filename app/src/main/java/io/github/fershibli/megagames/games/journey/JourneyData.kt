@@ -83,31 +83,37 @@ data class Stats(val hp: Int, val mp: Int, val atk: Int, val def: Int, val spd: 
 enum class HeroClass(
     @StringRes val label: Int,
     @StringRes val description: Int,
+    /** A short sentence about the hero of this class, for the character sheet. */
+    @StringRes val bio: Int,
     val base: Stats,
     val growth: Stats,
     val start: List<Spell>,
     val later: List<Spell>,
 ) {
-    KNIGHT(R.string.journey_class_knight, R.string.journey_class_knight_desc, Stats(60, 8, 12, 9, 5), Stats(8, 1, 2, 2, 0), listOf(Spell.POWER_STRIKE), listOf(Spell.RADIANCE, Spell.PROTECT, Spell.BARRIER)),
-    ARCHER(R.string.journey_class_archer, R.string.journey_class_archer_desc, Stats(46, 12, 11, 6, 9), Stats(6, 2, 2, 1, 1), listOf(Spell.ARROW_RAIN), listOf(Spell.FROST, Spell.THORNS, Spell.BLIZZARD)),
-    MAGE(R.string.journey_class_mage, R.string.journey_class_mage_desc, Stats(40, 24, 7, 5, 7), Stats(5, 4, 1, 1, 0), listOf(Spell.SPARK, Spell.FROST), listOf(Spell.BLAZE, Spell.ARCANE_BOLT, Spell.BLIZZARD, Spell.SLEEP)),
-    HEALER(R.string.journey_class_healer, R.string.journey_class_healer_desc, Stats(44, 22, 8, 6, 6), Stats(6, 3, 1, 1, 0), listOf(Spell.MEND, Spell.RADIANCE), listOf(Spell.PRAYER, Spell.BARRIER, Spell.THORNS, Spell.FROST)),
+    KNIGHT(R.string.journey_class_knight, R.string.journey_class_knight_desc, R.string.journey_bio_knight, Stats(60, 8, 12, 9, 5), Stats(8, 1, 2, 2, 0), listOf(Spell.POWER_STRIKE), listOf(Spell.RADIANCE, Spell.PROTECT, Spell.BARRIER)),
+    ARCHER(R.string.journey_class_archer, R.string.journey_class_archer_desc, R.string.journey_bio_archer, Stats(46, 12, 11, 6, 9), Stats(6, 2, 2, 1, 1), listOf(Spell.ARROW_RAIN), listOf(Spell.FROST, Spell.THORNS, Spell.BLIZZARD)),
+    MAGE(R.string.journey_class_mage, R.string.journey_class_mage_desc, R.string.journey_bio_mage, Stats(40, 24, 7, 5, 7), Stats(5, 4, 1, 1, 0), listOf(Spell.SPARK, Spell.FROST), listOf(Spell.BLAZE, Spell.ARCANE_BOLT, Spell.BLIZZARD, Spell.SLEEP)),
+    HEALER(R.string.journey_class_healer, R.string.journey_class_healer_desc, R.string.journey_bio_healer, Stats(44, 22, 8, 6, 6), Stats(6, 3, 1, 1, 0), listOf(Spell.MEND, Spell.RADIANCE), listOf(Spell.PRAYER, Spell.BARRIER, Spell.THORNS, Spell.FROST)),
 }
 
 /** Friends who join the hero, each with a clear part in the group. Their level follows the hero's. */
 enum class Friend(
     @StringRes val label: Int,
     @StringRes val role: Int,
+    /** A short name of their part ("Blacksmith"), under the name on the character sheet. */
+    @StringRes val title: Int,
+    /** Their story, for the character sheet. */
+    @StringRes val bio: Int,
     val base: Stats,
     val growth: Stats,
     val spells: List<Spell>,
 ) {
-    BENTO(R.string.journey_bento, R.string.journey_bento_role, Stats(70, 8, 10, 11, 4), Stats(9, 1, 1, 2, 0), listOf(Spell.PROTECT, Spell.POWER_STRIKE)),
-    LIA(R.string.journey_lia, R.string.journey_lia_role, Stats(38, 26, 7, 5, 8), Stats(5, 4, 1, 1, 0), listOf(Spell.SPARK, Spell.BLAZE)),
-    IARA(R.string.journey_iara, R.string.journey_iara_role, Stats(44, 26, 7, 6, 7), Stats(6, 4, 1, 1, 0), listOf(Spell.MEND, Spell.BARRIER, Spell.WAVE)),
-    ZECA(R.string.journey_zeca, R.string.journey_zeca_role, Stats(42, 12, 10, 5, 13), Stats(5, 2, 2, 1, 1), listOf(Spell.STEAL, Spell.OIL_FLASK)),
-    TITO(R.string.journey_tito, R.string.journey_tito_role, Stats(40, 26, 7, 5, 7), Stats(5, 4, 1, 1, 0), listOf(Spell.SLEEP, Spell.ARCANE_BOLT, Spell.VINES)),
-    DORA(R.string.journey_dora, R.string.journey_dora_role, Stats(46, 24, 8, 6, 6), Stats(6, 3, 1, 1, 0), listOf(Spell.SONG, Spell.MELODY)),
+    BENTO(R.string.journey_bento, R.string.journey_bento_role, R.string.journey_bento_title, R.string.journey_bio_bento, Stats(70, 8, 10, 11, 4), Stats(9, 1, 1, 2, 0), listOf(Spell.PROTECT, Spell.POWER_STRIKE)),
+    LIA(R.string.journey_lia, R.string.journey_lia_role, R.string.journey_lia_title, R.string.journey_bio_lia, Stats(38, 26, 7, 5, 8), Stats(5, 4, 1, 1, 0), listOf(Spell.SPARK, Spell.BLAZE)),
+    IARA(R.string.journey_iara, R.string.journey_iara_role, R.string.journey_iara_title, R.string.journey_bio_iara, Stats(44, 26, 7, 6, 7), Stats(6, 4, 1, 1, 0), listOf(Spell.MEND, Spell.BARRIER, Spell.WAVE)),
+    ZECA(R.string.journey_zeca, R.string.journey_zeca_role, R.string.journey_zeca_title, R.string.journey_bio_zeca, Stats(42, 12, 10, 5, 13), Stats(5, 2, 2, 1, 1), listOf(Spell.STEAL, Spell.OIL_FLASK)),
+    TITO(R.string.journey_tito, R.string.journey_tito_role, R.string.journey_tito_title, R.string.journey_bio_tito, Stats(40, 26, 7, 5, 7), Stats(5, 4, 1, 1, 0), listOf(Spell.SLEEP, Spell.ARCANE_BOLT, Spell.VINES)),
+    DORA(R.string.journey_dora, R.string.journey_dora_role, R.string.journey_dora_title, R.string.journey_bio_dora, Stats(46, 24, 8, 6, 6), Stats(6, 3, 1, 1, 0), listOf(Spell.SONG, Spell.MELODY)),
 }
 
 /**

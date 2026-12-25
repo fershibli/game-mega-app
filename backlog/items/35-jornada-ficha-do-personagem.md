@@ -1,6 +1,6 @@
 # 35 — Jornada: ficha do personagem (modo simplificado)
 
-**Issue:** [#98](https://github.com/fershibli/game-mega-app/issues/98) (de @isabelmaito). **Área:** jogo (Jornada), tela. **Depende de:** 07 (feito). **Status:** livre. **Primeiro dos três modos** (decisão 17.12): simplificado (este), clássico ([36](36-jornada-modo-classico.md)) e avançado ([37](37-jornada-modo-avancado-mapa.md)).
+**Issue:** [#98](https://github.com/fershibli/game-mega-app/issues/98) (de @isabelmaito). **Área:** jogo (Jornada), tela. **Depende de:** 07 (feito). **Status:** feito. **Primeiro dos três modos** (decisão 17.12): simplificado (este), clássico ([36](36-jornada-modo-classico.md)) e avançado ([37](37-jornada-modo-avancado-mapa.md)).
 
 ## Problema
 Na Jornada não há como ver o que um personagem está usando nem o que cada número faz. Na loja, a pessoa compra uma espada sem saber quanto o ataque melhora.
@@ -34,3 +34,11 @@ Na Jornada não há como ver o que um personagem está usando nem o que cada nú
 ## Testes esperados
 - `JourneyTest`: os números da ficha (total e parte do equipamento) e a diferença da loja.
 - `JourneyUiTest`: abrir e fechar a ficha no grupo e na batalha; a escolha de alvo não abre a ficha.
+
+## Como ficou
+- **Onde abre:** tocar no herói ou num amigo no grupo (embaixo do mapa e na vila), num amigo da taverna (o desenho e o nome; o botão ao lado continua levando ou deixando) e num aliado na batalha. Durante a escolha de alvo o toque só escolhe o alvo; fora dela, abre a ficha, e os turnos dos inimigos e o Automático esperam enquanto ela está aberta. Na lição da batalha a ficha não abre, para não atrapalhar os passos.
+- **Janela:** um cartão no meio da tela num `AppDialog` (como os cartões da Fazenda), que rola quando o texto é grande; fecha em **Fechar** ou com um toque fora. O nome usa `DialogTitle` (letreiro se não couber).
+- **Conteúdo:** retrato grande com a mesma arte do jogo; nome; a classe do herói ou um título curto do amigo (string nova `journey_<amigo>_title`, como "Ferreiro" e "Cantora do rio", para não repetir a primeira frase da biografia); nível; biografia (as da Isabel, idênticas em português e traduzidas nos outros 9 idiomas; o herói tem uma frase por classe, para a Isabel revisar); equipamento (só o herói), com um desenho novo por peça (`JourneySprites.gear`), o nome e o que acrescenta, ou "Nada ainda" com o desenho apagado; os cinco números com uma frase cada e, entre parênteses, a parte do equipamento; as magias e golpes com a mana e a escola, com os nomes e os ícones da batalha (sobre um quadradinho claro, para o ícone cinza do golpe aparecer no escuro).
+- **Loja:** cada peça ganhou o desenho e, quando não está em uso, uma linha por número que muda: "Ataque: 15 → 18 ▲" em verde (cor de sucesso da paleta) ou "Defesa: 14 → 11 ▼" em vermelho (cor de perigo); no daltonismo, azul e laranja. Leitores de tela ouvem "Ataque sobe de 15 para 18". No árabe a seta é "←", porque a frase corre da direita para a esquerda.
+- **Regras:** `Journey.sheet` (total e parte do equipamento), `Journey.gearChange` (antes e depois, só o que muda), `Journey.gearStats`, `Journey.wornIn` e `Journey.spellsOf`, em Kotlin puro. Nada muda no save.
+- **Miniatura:** não mudou; a ficha é uma janela por cima do jogo e o visual da Jornada continua o mesmo.

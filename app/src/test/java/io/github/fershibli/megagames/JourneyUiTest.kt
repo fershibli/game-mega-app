@@ -8,6 +8,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.assertTextEquals
 import io.github.fershibli.megagames.core.Difficulty
 import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.GameId
@@ -24,6 +26,7 @@ import io.github.fershibli.megagames.games.journey.Journey
 import io.github.fershibli.megagames.games.journey.JourneyWorld
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -191,5 +194,82 @@ class JourneyUiTest {
         assertEquals(listOf("Queen Clara", "Saci", "Rosa"), listen())
         assertTrue("epilogue" in saved().seen)
         rule.onNodeWithText("Lights: 5/5", substring = true).assertExists()
+    }
+
+    private fun sheetShown() = rule.onAllNodes(hasTestTag("journey-sheet")).fetchSemanticsNodes().isNotEmpty()
+
+    @Test
+    fun theSheetOpensFromTheGroupAndTheTavernAndSavesNothing() {
+        val gear = setOf(Gear.IRON_SWORD, Gear.LEATHER)
+        val w = Journey.start("Rosa", HeroClass.KNIGHT).copy(owned = gear, worn = gear, party = listOf(Friend.BENTO, Friend.LIA), reserve = listOf(Friend.TITO))
+            .copy(seen = io.github.fershibli.megagames.games.journey.Story.ALL.map { it.id }.toSet())
+        seed(w)
+        show()
+        // The hero, from the group under the map: class, level, story, gear and numbers.
+        rule.onNodeWithTag("journey-member-hero").performClick()
+        rule.waitForIdle()
+        assertTrue(sheetShown())
+        rule.onNodeWithTag("journey-sheet-level", useUnmergedTree = true).assertTextEquals("Level 1")
+        rule.onNodeWithText("Trained at the castle", substring = true).assertExists()
+        rule.onNodeWithText("Iron sword").assertExists()
+        rule.onNodeWithText("Attack: 15 (gear: +3)").assertExists()
+        rule.onNodeWithText("Defense: 11 (gear: +2)").assertExists()
+        rule.onNodeWithText("Whoever is faster plays first.").assertExists()
+        rule.onNodeWithTag("journey-sheet-spell-power_strike").assertExists()
+        rule.onNodeWithTag("journey-sheet-close").performScrollTo().performClick()
+        rule.waitForIdle()
+        assertFalse(sheetShown())
+        // A friend: the short title and Isabel's story, and no gear.
+        rule.onNodeWithTag("journey-member-bento").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("Blacksmith").assertExists()
+        rule.onNodeWithText("The village blacksmith", substring = true).assertExists()
+        rule.onNodeWithTag("journey-sheet-slot-weapon").assertDoesNotExist()
+        rule.onNodeWithTag("journey-sheet-close").performScrollTo().performClick()
+        rule.waitForIdle()
+        assertFalse(sheetShown())
+        // At the tavern, a friend who waits there has a sheet too.
+        rule.onNodeWithTag("journey-to-village").performClick()
+        rule.onNodeWithTag("journey-tavern").performClick()
+        rule.onNodeWithTag("journey-friend-tito").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("An owl wizard", substring = true).assertExists()
+        rule.onNodeWithTag("journey-sheet-close").performScrollTo().performClick()
+        rule.waitForIdle()
+        assertFalse(sheetShown())
+        // The tavern buttons still work as before, and the sheet changed nothing in the save.
+        assertEquals(w, saved())
+    }
+
+    @Test
+    fun inBattleTheSheetOpensButATargetChoiceOnlyChoosesTheTarget() {
+        var w = Journey.visit(Journey.start("Rosa", HeroClass.KNIGHT), 0)
+        var b = w.battle!!
+        while (!b.fighters[b.current].ally) b = Journey.enemyTurn(b)
+        w = w.copy(battle = b)
+        seed(w)
+        show()
+        // Out of the choice of a target, the hero's picture opens the sheet (and the battle waits).
+        rule.onNodeWithTag("journey-fighter-hero").performClick()
+        rule.waitForIdle()
+        assertTrue(sheetShown())
+        rule.onNodeWithText("Trained at the castle", substring = true).assertExists()
+        rule.onNodeWithTag("journey-sheet-close").performScrollTo().performClick()
+        rule.waitForIdle()
+        assertFalse(sheetShown())
+        assertEquals(b, saved().battle)
+        // Choosing whom to attack: a tap on a friend opens nothing, a tap on the enemy attacks it.
+        rule.onNodeWithTag("journey-attack").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-fighter-hero").performClick()
+        rule.waitForIdle()
+        assertFalse(sheetShown())
+        assertEquals(b, saved().battle)
+        rule.onNodeWithTag("journey-fighter-foe0").performClick()
+        rule.waitForIdle()
+        assertFalse(sheetShown())
+        // The blow landed: the first slime has less life (the battle goes on by itself from here).
+        val foe = { battle: io.github.fershibli.megagames.games.journey.Battle -> battle.fighters.first { it.id == "foe0" }.hp }
+        assertTrue(foe(saved().battle!!) < foe(b))
     }
 }

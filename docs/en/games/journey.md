@@ -68,3 +68,12 @@ Each region also has a friendly figure with a tip (the Boto, the Caipora, a wise
 - **Nature**: Thorns (poison: a little life lost each turn), Vines (all enemies, slower), Wave (soaks them).
 - **Arcane**: Arcane bolt, Sleep (skips turns until hit; bosses only doze), Barrier (half damage for a while), Song of courage (stronger blows).
 - **Combos**: a **soaked** enemy hit by **Ice** freezes (more damage, and it loses a turn); an enemy covered in **oil** hit by **Fire** burns twice as hard.
+
+## The character sheet
+Tap the hero or a friend to see their sheet: in the group under the map and in the village, at the tavern, and in battle (except while you choose a target: then a tap only chooses the target). The sheet shows:
+- the big picture, the name, the class (or the friend's part in the group), the level and a short story;
+- the hero's gear: **weapon** (attack), **armor** (defense) and **charm** (mana), with what each piece adds. Friends wear no gear;
+- the five numbers: **Life** (when it runs out, the character faints), **Mana** (each spell spends a little), **Attack** (stronger blows and spells), **Defense** (the enemies' blows hurt less) and **Speed** (whoever is faster plays first). In brackets, how much comes from the gear;
+- the spells and skills, with their mana and their school.
+
+Tap **Close**, or outside the card, to go back. In the **shop**, each piece shows how a number would change against what the hero wears now, in words, an arrow and a colour: "Attack: 15 → 18 ▲" when it is better, "Defense: 14 → 11 ▼" when it is worse.

@@ -30,6 +30,14 @@ data class LevelChoice(val stat: Stat? = null, val spell: Spell? = null)
 /** The numbers a level-up choice can raise, and by how much. */
 enum class Stat(val amount: Int) { HP(8), MP(5), ATK(2), DEF(2), SPD(1) }
 
+/** A number of the character sheet: the whole of it, and how much of that the gear gives. */
+data class SheetNumber(val stat: Stat, val total: Int, val fromGear: Int)
+
+/** In the shop: a number now and with the piece on. */
+data class StatChange(val stat: Stat, val now: Int, val then: Int) {
+    val better: Boolean get() = then > now
+}
+
 /**
  * The whole lasting journey. [party] are the friends travelling with the hero (up to three);
  * [reserve] the others, waiting at the tavern. [hp] and [mp] are each member's current life and
@@ -212,6 +220,52 @@ object Journey {
     fun wear(w: JourneyWorld, g: Gear): JourneyWorld {
         if (g !in w.owned) return w
         return w.copy(worn = w.worn.filter { it.slot != g.slot }.toSet() + g)
+    }
+
+    // -------------------------------------------------------------------------------------
+    // The character sheet (it only reads the world, nothing is saved).
+    // -------------------------------------------------------------------------------------
+
+    /** What the worn [gear] adds to each number. */
+    fun gearStats(gear: Set<Gear>): Stats = Stats(0, gear.sumOf { it.mp }, gear.sumOf { it.atk }, gear.sumOf { it.def }, 0)
+
+    /** The piece the hero wears in [slot], if any. */
+    fun wornIn(w: JourneyWorld, slot: Slot): Gear? = w.worn.firstOrNull { it.slot == slot }
+
+    /**
+     * The five numbers of member [id] ("hero" or a friend's name, travelling or at the tavern):
+     * the whole of each, and the part that comes from the gear (only the hero wears gear).
+     */
+    fun sheet(w: JourneyWorld, id: String): List<SheetNumber> {
+        val total = maxStats(w, id)
+        val gear = if (id == "hero") gearStats(w.worn) else Stats(0, 0, 0, 0, 0)
+        return listOf(
+            SheetNumber(Stat.HP, total.hp, gear.hp),
+            SheetNumber(Stat.MP, total.mp, gear.mp),
+            SheetNumber(Stat.ATK, total.atk, gear.atk),
+            SheetNumber(Stat.DEF, total.def, gear.def),
+            SheetNumber(Stat.SPD, total.spd, gear.spd),
+        )
+    }
+
+    /** The spells and skills member [id] knows. */
+    fun spellsOf(w: JourneyWorld, id: String): List<Spell> = if (id == "hero") w.hero!!.spells else Friend.valueOf(id).spells
+
+    /**
+     * In the shop: how the hero's numbers would change wearing [g] in place of the piece worn in
+     * its slot now. Only the numbers that change; nothing when [g] is already worn.
+     */
+    fun gearChange(w: JourneyWorld, g: Gear): List<StatChange> {
+        val h = w.hero ?: return emptyList()
+        val now = heroStats(h, w.worn)
+        val then = heroStats(h, w.worn.filter { it.slot != g.slot }.toSet() + g)
+        return listOf(
+            StatChange(Stat.HP, now.hp, then.hp),
+            StatChange(Stat.MP, now.mp, then.mp),
+            StatChange(Stat.ATK, now.atk, then.atk),
+            StatChange(Stat.DEF, now.def, then.def),
+            StatChange(Stat.SPD, now.spd, then.spd),
+        ).filter { it.now != it.then }
     }
 
     fun buy(w: JourneyWorld, item: Item): JourneyWorld {
