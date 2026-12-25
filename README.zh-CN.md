@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**61 款经典游戏，装在一个小巧、注重隐私的安卓应用里——专为老年人设计。**
+**64 款经典游戏，装在一个小巧、注重隐私的安卓应用里——专为老年人设计。**
 
-纸牌（11） · 棋类（14） · 益智（27） · 技巧游戏（4） · 休闲（5）
+纸牌（13） · 棋类（14） · 益智（27） · 技巧游戏（5） · 休闲（5）
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · **中文** · [العربية](README.ar.md)
 
@@ -15,7 +15,7 @@
 ![APK 约 4.5 MB](https://img.shields.io/badge/APK-~4.5%20MB-blue)
 ![无任何权限](https://img.shields.io/badge/permissions-none-brightgreen)
 
-<img src="docs/screenshots/home_zh.png" width="220" alt="游戏选择主界面"> <img src="docs/screenshots/game_mahjong_easy.png" width="220" alt="麻将连连看"> <img src="docs/screenshots/game_crossword_zh.png" width="220" alt="中文填字游戏">
+<img src="docs/screenshots/readme/banner.png" alt="主界面，每个类别一张">
 
 </div>
 
@@ -29,15 +29,19 @@
 3. [为老年人设计](#为老年人设计)
 4. [安装](#安装)
 5. [为什么可以信任它](#为什么可以信任它)
-6. [截图](#截图)
-7. [文档](#文档)
-8. [从源代码构建](#从源代码构建)
-9. [在 AI 帮助下完成](#在-ai-帮助下完成)
-10. [许可证](#许可证)
+6. [文档](#文档)
+7. [从源代码构建](#从源代码构建)
+8. [在 AI 帮助下完成](#在-ai-帮助下完成)
+9. [许可证](#许可证)
 
 ## 亮点
 
-- **61 款游戏**，分为五类，大多数都有 **简单 / 中等 / 困难** 三个难度。
+<table>
+<tr>
+<td width="300" valign="top"><img src="docs/screenshots/readme/tour.webp" width="280" alt="快速浏览各个类别，并打开“小宠物”"></td>
+<td valign="top">
+
+- **64 款游戏**，分为五类，大多数都有 **简单 / 中等 / 困难** 三个难度。
 - **题目即时生成**（数独、麻将、接水管、颜色连线、填字游戏……），永远不会重复——而且每一道生成的题目都**保证有解**。
 - 有对手的牌类和棋类游戏都可以**和电脑对战**，也可以**轮流用同一部手机**和其他人一起玩。
 - **所有游戏都支持双指缩放**，单手模式下还能用一根手指缩放。
@@ -45,28 +49,134 @@
 - **10 种语言**：英语、巴西葡萄牙语、西班牙语、法语、意大利语、德语、俄语、日语、简体中文和阿拉伯语——界面和填字游戏的词库都已翻译。
 - **小巧轻便**：约 **4.5 MB**，原生 Kotlin + Jetpack Compose，没有游戏引擎，也没有图片——所有画面都由代码绘制。
 
+</td>
+</tr>
+</table>
+
 ## 游戏介绍
 
-- **纸牌：** 纸牌接龙、巴西拉米（Buraco）、卡舍塔（拉米）、特鲁科（诈唬）、蜘蛛纸牌、空当接龙、金字塔纸牌、苏埃卡（将牌）、比斯卡（吃墩）、红心大战、埃斯科瓦（凑十五）
-- **棋类：** 双陆棋、黑白棋、西洋跳棋、国际象棋、中国象棋、韩国象棋、日本将棋、围棋、五子棋、四子棋、鲁多、九子棋、播棋、海战棋
-- **益智：** 数独、麻将连连看、填字游戏、接水管、颜色连线、点点消除、魔方、方块拼图、彩色水滴、孔明棋、翻牌配对、跟着颜色、数织、数和、杀手数独、找词游戏、词语重组、每日一词、猜词、密码谜题、迷宫、关灯、推箱子、数字合并、七巧板、停车场、彩色瓶子
-- **技巧游戏：** 贪吃蛇、弹球、过马路、水中套圈
-- **休闲：** 小宠物、农场、人生之路、旅程、水族箱
+### 🃏 纸牌 · 13
 
-前十款游戏的详细介绍：
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/solitaire.png" width="140" alt="纸牌接龙"><br><sub><b>纸牌接龙</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/buraco.png" width="140" alt="巴西拉米（Buraco）"><br><sub><b>巴西拉米（Buraco）</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/cacheta.png" width="140" alt="卡舍塔（拉米）"><br><sub><b>卡舍塔（拉米）</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/truco.png" width="140" alt="特鲁科（诈唬）"><br><sub><b>特鲁科（诈唬）</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/spider.png" width="140" alt="蜘蛛纸牌"><br><sub><b>蜘蛛纸牌</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/freecell.png" width="140" alt="空当接龙"><br><sub><b>空当接龙</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pyramid.png" width="140" alt="金字塔纸牌"><br><sub><b>金字塔纸牌</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/sueca.png" width="140" alt="苏埃卡（将牌）"><br><sub><b>苏埃卡（将牌）</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/bisca.png" width="140" alt="比斯卡（吃墩）"><br><sub><b>比斯卡（吃墩）</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/hearts.png" width="140" alt="红心大战"><br><sub><b>红心大战</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="埃斯科瓦（凑十五）"><br><sub><b>埃斯科瓦（凑十五）</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="多米诺骨牌"><br><sub><b>多米诺骨牌</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="特兰卡（卡纳斯塔）"><br><sub><b>特兰卡（卡纳斯塔）</b></sub></td>
+<td width="20%"></td>
+<td width="20%"></td>
+</tr>
+</table>
 
-| | 游戏 | 简介 | 难度如何变化 |
-|---|---|---|---|
-| <img src="docs/screenshots/game_sudoku.png" width="70"> | **数独** | 经典 9×9 数字谜题，可做笔记、提示和撤销 | 初始数字 40 → 32 → 26；简单和中等难度会用红色标出错误 |
-| <img src="docs/screenshots/game_solitaire.png" width="70"> | **纸牌接龙** | 克朗代克接龙；点一下牌，它会自动移到最合适的位置 | 每次翻 1 张 → 翻 3 张 → 翻 3 张且只能翻 3 轮 |
-| <img src="docs/screenshots/game_buraco.png" width="70"> | **巴西拉米** | 和电脑对战的巴西拉米牌（两副牌、2 是百搭、备用牌、卡纳斯塔） | 电脑更聪明：适时拿弃牌堆，保护百搭牌，避免给你送牌 |
-| <img src="docs/screenshots/game_backgammon.png" width="70"> | **双陆棋** | 完整规则（中间栏、打子、移出、全胜） | 从“随意”的电脑到能多看一步骰子的电脑（期望极大极小搜索） |
-| <img src="docs/screenshots/game_mahjong_easy.png" width="70"> | **麻将连连看** | 立体麻将牌；被挡住的牌会变暗 | 48 → 96 → 144 张牌（经典“乌龟”阵） |
-| <img src="docs/screenshots/game_reversi.png" width="70"> | **黑白棋** | 和电脑下奥赛罗棋；会显示可以落子的位置 | Alpha-Beta 搜索深度 1 → 3 → 6（残局完美） |
-| <img src="docs/screenshots/game_crossword_zh.png" width="70"> | **填字游戏** | 每次都是新的填字题，使用你的语言 | 字库选字 → 完整键盘；困难模式不提示错误 |
-| <img src="docs/screenshots/game_pipes.png" width="70"> | **接水管** | 旋转管子，直到水流到每一节 | 5×5 → 7×7 → 9×9 |
-| <img src="docs/screenshots/game_connect.png" width="70"> | **颜色连线** | 把同色的点连起来，线不能交叉 | 5×5/4 色 → 7×7/6 色 → 9×9/8 色；中等和困难要铺满棋盘 |
-| <img src="docs/screenshots/game_dots.png" width="70"> | **点点消除** | 连接同色圆点；连成方框可消除整种颜色 | 棋盘更大、颜色更多、步数更少 |
+### ♟️ 棋类 · 14
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/backgammon.png" width="140" alt="双陆棋"><br><sub><b>双陆棋</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/reversi.png" width="140" alt="黑白棋"><br><sub><b>黑白棋</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/checkers.png" width="140" alt="西洋跳棋"><br><sub><b>西洋跳棋</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/chess.png" width="140" alt="国际象棋"><br><sub><b>国际象棋</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/xiangqi.png" width="140" alt="中国象棋"><br><sub><b>中国象棋</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/janggi.png" width="140" alt="韩国象棋"><br><sub><b>韩国象棋</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/shogi.png" width="140" alt="日本将棋"><br><sub><b>日本将棋</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/go.png" width="140" alt="围棋"><br><sub><b>围棋</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/gomoku.png" width="140" alt="五子棋"><br><sub><b>五子棋</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/fourinrow.png" width="140" alt="四子棋"><br><sub><b>四子棋</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/ludo.png" width="140" alt="鲁多"><br><sub><b>鲁多</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/morris.png" width="140" alt="九子棋"><br><sub><b>九子棋</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/mancala.png" width="140" alt="播棋"><br><sub><b>播棋</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/battleship.png" width="140" alt="海战棋"><br><sub><b>海战棋</b></sub></td>
+<td width="20%"></td>
+</tr>
+</table>
+
+### 🧩 益智 · 27
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/sudoku.png" width="140" alt="数独"><br><sub><b>数独</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/mahjong.png" width="140" alt="麻将连连看"><br><sub><b>麻将连连看</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/crossword.png" width="140" alt="填字游戏"><br><sub><b>填字游戏</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pipes.png" width="140" alt="接水管"><br><sub><b>接水管</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/connect.png" width="140" alt="颜色连线"><br><sub><b>颜色连线</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/dots.png" width="140" alt="点点消除"><br><sub><b>点点消除</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/cube.png" width="140" alt="魔方"><br><sub><b>魔方</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/blocks.png" width="140" alt="方块拼图"><br><sub><b>方块拼图</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pairs.png" width="140" alt="彩色水滴"><br><sub><b>彩色水滴</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pegs.png" width="140" alt="孔明棋"><br><sub><b>孔明棋</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/memory.png" width="140" alt="翻牌配对"><br><sub><b>翻牌配对</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/sequence.png" width="140" alt="跟着颜色"><br><sub><b>跟着颜色</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/nonogram.png" width="140" alt="数织"><br><sub><b>数织</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/kakuro.png" width="140" alt="数和"><br><sub><b>数和</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/killer.png" width="140" alt="杀手数独"><br><sub><b>杀手数独</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/wordsearch.png" width="140" alt="找词游戏"><br><sub><b>找词游戏</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/anagram.png" width="140" alt="词语重组"><br><sub><b>词语重组</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/dayword.png" width="140" alt="每日一词"><br><sub><b>每日一词</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/guessword.png" width="140" alt="猜词"><br><sub><b>猜词</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/cryptogram.png" width="140" alt="密码谜题"><br><sub><b>密码谜题</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/maze.png" width="140" alt="迷宫"><br><sub><b>迷宫</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/lights.png" width="140" alt="关灯"><br><sub><b>关灯</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/boxes.png" width="140" alt="推箱子"><br><sub><b>推箱子</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/merge.png" width="140" alt="数字合并"><br><sub><b>数字合并</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/tangram.png" width="140" alt="七巧板"><br><sub><b>七巧板</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/parking.png" width="140" alt="停车场"><br><sub><b>停车场</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/bottles.png" width="140" alt="彩色瓶子"><br><sub><b>彩色瓶子</b></sub></td>
+<td width="20%"></td>
+<td width="20%"></td>
+<td width="20%"></td>
+</tr>
+</table>
+
+### 🎯 技巧游戏 · 5
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/snake.png" width="140" alt="贪吃蛇"><br><sub><b>贪吃蛇</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pinball.png" width="140" alt="弹球"><br><sub><b>弹球</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/crossing.png" width="140" alt="过马路"><br><sub><b>过马路</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/waterrings.png" width="140" alt="水中套圈"><br><sub><b>水中套圈</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/platforms.png" width="140" alt="小猫跳跳"><br><sub><b>小猫跳跳</b></sub></td>
+</tr>
+</table>
+
+### 🌻 休闲 · 5
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pet.png" width="140" alt="小宠物"><br><sub><b>小宠物</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/farm.png" width="140" alt="农场"><br><sub><b>农场</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/trail.png" width="140" alt="人生之路"><br><sub><b>人生之路</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/journey.png" width="140" alt="旅程"><br><sub><b>旅程</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/aquarium.png" width="140" alt="水族箱"><br><sub><b>水族箱</b></sub></td>
+</tr>
+</table>
 
 完整规则和技巧：**[用户指南](docs/zh-CN/user-guide.md)**。
 
@@ -80,6 +190,16 @@
 - 触控区域大（56 dp），字体大，有提示和无限撤销，没有任何计时器。
 
 更多内容：**[用户指南中的无障碍部分](docs/zh-CN/user-guide.md#无障碍)**。
+
+| 主界面（深色） | 高对比度 | 色盲友好 + 深色 | 单手模式 |
+|---|---|---|---|
+| <img src="docs/screenshots/home_dark.png" width="180"> | <img src="docs/screenshots/home_high_contrast.png" width="180"> | <img src="docs/screenshots/home_colorblind_dark.png" width="180"> | <img src="docs/screenshots/home_one_hand.png" width="180"> |
+
+| 选择难度 | 设置 | 继续吗？ | 中文填字游戏 |
+|---|---|---|---|
+| <img src="docs/screenshots/start_mahjong.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_crossword_zh.png" width="180"> |
+
+所有截图都由真实代码自动生成（见[构建文档](docs/zh-CN/building.md#截图)）。
 
 ## 安装
 
@@ -96,22 +216,10 @@
 | 不联网，不追踪 | 清单文件**没有声明任何权限**（[AndroidManifest.xml](app/src/main/AndroidManifest.xml)）；没有 `INTERNET` 权限，安卓会阻止一切网络连接。 |
 | 没有隐藏代码 | 100% 开源；只使用官方的 AndroidX/Kotlin 库（[libs.versions.toml](gradle/libs.versions.toml)）。没有任何广告或统计 SDK。 |
 | CI 构建的就是你安装的 | 每次推送都会在 GitHub Actions 上构建、测试和检查；APK 附带 SHA-256 校验和发布。已关闭 Google 的“依赖信息”区块，APK 的全部内容都可检查。 |
-| 运行可靠 | 每次构建运行 1,100 多个自动化测试：游戏规则、题目生成（每道题都有解）、AI、翻译、自动保存以及界面流程（缩放、单手模式、导航）。Lint 把警告当作错误处理。 |
+| 运行可靠 | 每次构建运行 1,600 多个自动化测试：游戏规则、题目生成（每道题都有解）、AI、翻译、自动保存以及界面流程（缩放、单手模式、导航）。Lint 把警告当作错误处理。 |
 | 构建工具安全 | Gradle wrapper 的校验和已固定，并在 CI 中验证；Dependabot 负责保持依赖更新。 |
 
 详情：**[信任、隐私与安全](docs/zh-CN/trust.md)** · [SECURITY.md](SECURITY.md)
-
-## 截图
-
-| 主界面（深色） | 高对比度 | 色盲友好 + 深色 | 单手模式 |
-|---|---|---|---|
-| <img src="docs/screenshots/home_dark.png" width="180"> | <img src="docs/screenshots/home_high_contrast.png" width="180"> | <img src="docs/screenshots/home_colorblind_dark.png" width="180"> | <img src="docs/screenshots/home_one_hand.png" width="180"> |
-
-| 选择难度 | 设置 | 继续吗？ | 中文填字游戏 |
-|---|---|---|---|
-| <img src="docs/screenshots/start_mahjong.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_crossword_zh.png" width="180"> |
-
-所有截图都由真实代码自动生成（见[构建文档](docs/zh-CN/building.md#截图)）。
 
 ## 文档
 
