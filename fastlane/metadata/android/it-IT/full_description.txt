@@ -1,4 +1,4 @@
-61 giochi classici in una piccola app, pensata perché le persone anziane possano giocare comodamente: pezzi grandi, contrasto chiaro, zoom su ogni tabellone e pulsanti a portata di pollice.
+64 giochi classici in una piccola app, pensata perché le persone anziane possano giocare comodamente: pezzi grandi, contrasto chiaro, zoom su ogni tabellone e pulsanti a portata di pollice.
 
 GIOCHI
 • Carte: Solitario · Buraco (canasta) · Cacheta (ramino) · Truco brasiliano · Spider · Celle libere · Piramide · Sueca (briscola a coppie) · Briscola · Cuori · Scopa a 15

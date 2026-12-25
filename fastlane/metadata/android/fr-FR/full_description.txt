@@ -1,4 +1,4 @@
-61 jeux classiques dans une petite application, pensée pour que les seniors jouent confortablement : grandes pièces, contraste net, zoom sur tous les plateaux et boutons à portée du pouce.
+64 jeux classiques dans une petite application, pensée pour que les seniors jouent confortablement : grandes pièces, contraste net, zoom sur tous les plateaux et boutons à portée du pouce.
 
 JEUX
 • Cartes : Solitaire · Buraco (canasta) · Cacheta (rami) · Truco (bluff) · Araignée · Cellules libres · Pyramide · Sueca (atout) · Bisca (briscola) · Dame de pique · Escova (scopa)
