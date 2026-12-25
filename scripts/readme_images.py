@@ -31,7 +31,7 @@ GAMES = {
         ("solitaire", "game_solitaire"), ("buraco", "game_buraco"), ("cacheta", "game_cacheta"), ("truco", "game_truco"),
         ("spider", "game_spider"), ("freecell", "game_freecell"), ("pyramid", "game_pyramid"), ("sueca", "game_sueca"),
         ("bisca", "game_bisca"), ("hearts", "game_hearts"), ("escova", "game_escova"), ("domino", "game_domino"),
-        ("tranca", "game_tranca"),
+        ("tranca", "game_tranca"), ("canastra", "game_canastra"),
     ],
     "board": [
         ("backgammon", "game_backgammon"), ("reversi", "game_reversi"), ("checkers", "game_checkers"), ("chess", "game_chess"),

@@ -2,7 +2,7 @@
 
 # Mili Games
 
-**64 juegos clásicos en una aplicación Android pequeña y privada, pensada para personas mayores.**
+**65 juegos clásicos en una aplicación Android pequeña y privada, pensada para personas mayores.**
 
 Cartas (13) · Juegos de mesa (14) · Rompecabezas (27) · Juegos de destreza (5) · Pasatiempos (5)
 
@@ -41,7 +41,7 @@ Cartas (13) · Juegos de mesa (14) · Rompecabezas (27) · Juegos de destreza (5
 <td width="300" valign="top"><img src="docs/screenshots/readme/tour.webp" width="280" alt="Un recorrido rápido por las categorías, hasta abrir Mascotita"></td>
 <td valign="top">
 
-- **64 juegos** en cinco categorías, la mayoría con **Fácil / Medio / Difícil**.
+- **65 juegos** en cinco categorías, la mayoría con **Fácil / Medio / Difícil**.
 - **Los retos se generan al momento** (Sudoku, Mahjong, Tuberías, Une los colores, Crucigrama…), así que nunca se repiten, y todos **tienen solución garantizada**.
 - **Rivales en el ordenador** en todos los juegos de cartas y de tablero con rival, o **pasa el teléfono** para jugar con otras personas.
 - **Zoom con dos dedos en todos los juegos**, y zoom con un dedo en el modo una mano.
@@ -55,7 +55,7 @@ Cartas (13) · Juegos de mesa (14) · Rompecabezas (27) · Juegos de destreza (5
 
 ## Los juegos
 
-### 🃏 Cartas · 13
+### 🃏 Cartas · 14
 
 <table>
 <tr>
@@ -76,7 +76,7 @@ Cartas (13) · Juegos de mesa (14) · Rompecabezas (27) · Juegos de destreza (5
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="Escoba"><br><sub><b>Escoba</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="Dominó"><br><sub><b>Dominó</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="Tranca (canasta)"><br><sub><b>Tranca (canasta)</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/canastra.png" width="140" alt="Canasta"><br><sub><b>Canasta</b></sub></td>
 <td width="20%"></td>
 </tr>
 </table>

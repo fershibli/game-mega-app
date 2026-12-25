@@ -466,4 +466,105 @@ class BlocksTest {
         // Saved again, it reads back the same.
         assertEquals(next, AppJson.decodeFromString(BlocksState.serializer(), AppJson.encodeToString(BlocksState.serializer(), next)))
     }
+
+    /** Every tray dealt in a Very hard game played by the hint, in order, as shapes. */
+    private fun veryHardTrays(seed: Long, moves: Int = 600): List<List<Int>> {
+        var s = Blocks.newGame(Difficulty.VERY_HARD, seed)
+        val trays = mutableListOf(s.tray.filterNotNull().map { it.shape })
+        var n = 0
+        while (!s.over && n < moves) {
+            val move = Blocks.bestMove(s) ?: break
+            s = Blocks.place(s, move.slot, move.row, move.col)!!
+            n++
+            if (s.tray.count { it != null } == 3) trays += s.tray.filterNotNull().map { it.shape }
+        }
+        return trays
+    }
+
+    @Test
+    fun veryHardNeverDealsThePlusOrTheCrossInTraysCloseTogether() {
+        fun rare(tray: List<Int>) = Blocks.PLUS in tray || Blocks.CROSS in tray
+        var rares = 0
+        for (seed in 1L..60L) {
+            val trays = veryHardTrays(seed)
+            for (i in trays.indices) if (rare(trays[i])) {
+                rares++
+                assertEquals("seed $seed, tray ${i + 1}: ${trays[i]}", 1, trays[i].count { it == Blocks.PLUS || it == Blocks.CROSS })
+                for (k in 1..Blocks.RARE_GAP) {
+                    val next = trays.getOrNull(i + k) ?: break
+                    assertFalse("seed $seed, tray ${i + 1 + k} after a rare piece: $next", rare(next))
+                }
+            }
+        }
+        assertTrue("rare trays $rares", rares > 10)
+        // The diagonal cross is as rare as the plus on Very hard, and both are the rarest pieces.
+        val weights = Blocks.weights(Difficulty.VERY_HARD, Blocks.GROUPS.size)
+        assertEquals(weights[Blocks.PLUS], weights[Blocks.CROSS])
+        assertEquals(weights.min(), weights[Blocks.CROSS])
+        // A restored game keeps the count, and a save from before it can have either at once.
+        val s = Blocks.newGame(Difficulty.VERY_HARD, 5).copy(traysSinceRare = 1)
+        assertEquals(s, AppJson.decodeFromString(BlocksState.serializer(), AppJson.encodeToString(BlocksState.serializer(), s)))
+        val old = AppJson.encodeToString(BlocksState.serializer(), s).replace(",\"traysSinceRare\":1", "")
+        assertEquals(Blocks.RARE_GAP, AppJson.decodeFromString(BlocksState.serializer(), old).traysSinceRare)
+    }
+
+    @Test
+    fun veryHardDealsAFirstGroupPieceAtLeastEveryOtherTray() {
+        // The first group: single block, two, lines of three and four, small corner, small square.
+        assertEquals(listOf(0, 1, 2, 3, 5, 6), Blocks.SHAPES.indices.filter { Blocks.isFirstGroup(it) })
+        var trays = 0
+        var small = 0
+        for (seed in 1L..60L) {
+            val dealt = veryHardTrays(seed)
+            // From the 10th tray, no two trays in a row go without one.
+            for (i in 10 until dealt.size) {
+                assertTrue("seed $seed, trays $i and ${i + 1}: ${dealt[i - 1]} ${dealt[i]}", (dealt[i - 1] + dealt[i]).any { Blocks.isFirstGroup(it) })
+            }
+            for (tray in dealt.drop(10)) { trays++; if (tray.any { Blocks.isFirstGroup(it) }) small++ }
+        }
+        // So they keep coming all game long: more than half of the later trays have one.
+        assertTrue("$small of $trays", small * 2 > trays)
+        // The other levels are dealt as before: a Hard tray can still have none.
+        assertTrue((1L..200L).any { seed -> dealAt(Difficulty.HARD, seed, 30).tray.none { Blocks.isFirstGroup(it!!.shape) } })
+    }
+
+    @Test
+    fun aCrowdedVeryHardBoardGetsASmallPieceThatFits() {
+        val size = 12
+        // Full but for one lonely cell in each row and column, and one more next to the top row's,
+        // where the single block played last goes without clearing anything.
+        val lonely = (0 until size).map { r -> r * size + (5 * r) % size }
+        val board = List(size * size) { if (it in lonely || it == 1) 0 else 1 }
+        assertTrue(Blocks.isTight(board, size, Blocks.weights(Difficulty.VERY_HARD, Blocks.GROUPS.size)))
+        assertFalse(Blocks.isTight(List(size * size) { 0 }, size, Blocks.weights(Difficulty.VERY_HARD, Blocks.GROUPS.size)))
+        val last = BlocksPiece(0, 0, 0)
+        for (round in listOf(4, 12, 20, null)) for (seed in 1L..150L) {
+            // The last piece of a tray fills the extra cell, and the new tray is dealt on the crowded board.
+            val before = BlocksState(size, Difficulty.VERY_HARD, board, listOf(last, null, null), seed = seed, round = round)
+            val s = Blocks.place(before, 0, 0, 1)!!
+            val tray = s.tray.filterNotNull()
+            assertFalse("round $round, seed $seed", s.over)
+            assertEquals(board.count { it == 0 } - 1, s.board.count { it == 0 })
+            // Only a single block fits now, and it clears a line wherever it goes: the rescue deals one.
+            assertTrue("round $round, seed $seed: $tray", tray.any { p ->
+                Blocks.isFirstGroup(p.shape) && (0 until size).any { r -> (0 until size).any { c -> Blocks.fits(s.board, size, p, r, c) && Blocks.linesCompleted(s.board, size, p, r, c).isNotEmpty() } }
+            })
+            assertTrue(tray.none { it.shape == Blocks.PLUS || it.shape == Blocks.CROSS })
+        }
+    }
+
+    @Test
+    fun veryHardNeverDealsATrayWhereNothingFitsWhileSomethingCould() {
+        for (seed in 1L..60L) {
+            var s = Blocks.newGame(Difficulty.VERY_HARD, seed)
+            var n = 0
+            while (!s.over && n < 600) {
+                val move = Blocks.bestMove(s) ?: break
+                s = Blocks.place(s, move.slot, move.row, move.col)!!
+                n++
+            }
+            // A game ends after some piece of its last tray was played, never on a tray dealt with no way to play it.
+            if (s.over) assertTrue("seed $seed ended on a fresh tray", s.tray.any { it == null })
+        }
+    }
 }

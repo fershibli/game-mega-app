@@ -90,5 +90,6 @@ fun GameContent(game: GameId, host: GameHost) {
         GameId.PLATFORMS -> io.github.fershibli.megagames.games.platforms.PlatformsGame(host)
         GameId.DOMINO -> io.github.fershibli.megagames.games.domino.DominoGame(host)
         GameId.TRANCA -> io.github.fershibli.megagames.games.tranca.TrancaGame(host)
+        GameId.CANASTRA -> io.github.fershibli.megagames.games.canastra.CanastraGame(host)
     }
 }

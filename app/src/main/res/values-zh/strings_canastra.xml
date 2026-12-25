@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_canastra">卡纳斯塔</string>
+    <string name="howto_canastra">放出牌组，凑到7张或更多就是卡纳斯塔。可以选巴西规则或经典规则。</string>
+    <string name="canastra_variant_brazilian">巴西规则</string>
+    <string name="canastra_variant_brazilian_desc">同花色的顺子，桌上有两份备用牌，所有的2都是百搭牌。弃出2会锁住弃牌堆。</string>
+    <string name="canastra_variant_classic">经典规则</string>
+    <string name="canastra_variant_classic_desc">国际卡纳斯塔：收集同点数的牌，带大小王。第一次出牌要满50分，百搭牌会冻结弃牌堆。</string>
+    <string name="canastra_draw_two">摸两张</string>
+    <string name="canastra_prompt_locked">最上面的牌锁住了弃牌堆：请从牌堆摸牌</string>
+    <string name="canastra_prompt_draw">轮到你：从牌堆摸牌；如果弃牌堆最上面的牌能放进牌组，也可以拿走弃牌堆</string>
+    <string name="canastra_prompt_frozen">弃牌堆已冻结：请摸牌，或用两张与最上面相同点数的牌拿走它</string>
+    <string name="canastra_prompt_opening">第一次出牌，请选总共%1$d分或更多的牌组。已选：%2$d</string>
+    <string name="canastra_err_opening">还不够第一次出牌：最初的牌组合计要有%1$d分或更多。</string>
+    <string name="canastra_err_set">这些牌组不成牌组：要3张或更多同点数的牌，至少两张普通牌，最多三张百搭牌。</string>
+    <string name="canastra_err_pair">要拿走弃牌堆，请选两张与最上面相同点数的牌。</string>
+    <string name="canastra_err_black_threes">黑3只能在出完牌结束时放到桌上。</string>
+    <string name="canastra_err_morto">要拿备用牌，先要有一个卡纳斯塔：7张或更多。</string>
+    <string name="canastra_err_go_out">出完牌结束需要的卡纳斯塔：%1$d。卡纳斯塔要有7张或更多的牌。</string>
+    <string name="canastra_no_morto">还没拿备用牌</string>
+    <string name="canastra_count">卡纳斯塔：%1$d／%2$d</string>
+    <string name="canastra_locked">已锁</string>
+    <string name="canastra_frozen">已冻结</string>
+    <string name="canastra_joker">王牌</string>
+    <string name="tutorial_canastra_goal">目标：放出牌组，把手里的牌出完。牌组是3张或更多同花色的顺子，比如 4♥ 5♥ 6♥。</string>
+    <string name="tutorial_canastra_pile">轮到你时，摸一张牌，或拿走整个弃牌堆。最上面的6♥正好配你的4♥和5♥。</string>
+    <string name="tutorial_canastra_take">点弃牌堆。里面所有的牌都进到你手里。</string>
+    <string name="tutorial_canastra_choose">现在你有 4♥ 5♥ 6♥。选这三张。</string>
+    <string name="tutorial_canastra_meld">点“放到桌上”。顺子放到桌上。</string>
+    <string name="tutorial_canastra_wild">所有的2都是百搭牌：可以代替任何一张牌，每个牌组只能有一张。</string>
+    <string name="tutorial_canastra_canasta">往牌组里加牌，加到7张就是卡纳斯塔。没有百搭牌就是干净的，值200分；有一张就是100分。</string>
+    <string name="tutorial_canastra_lock">把2弃到弃牌堆会锁住它：下一位玩家不能拿走。</string>
+    <string name="tutorial_canastra_king">要结束这一轮，弃掉一张用不上的牌。选K♠。</string>
+    <string name="tutorial_canastra_discard">点“弃牌”。</string>
+    <string name="tutorial_canastra_end">有了卡纳斯塔，手里的牌出完时就能拿备用牌。要出完牌结束，需要一个干净的卡纳斯塔。祝你玩得开心！</string>
+</resources>

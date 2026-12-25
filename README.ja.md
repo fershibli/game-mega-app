@@ -2,7 +2,7 @@
 
 # Mili Games
 
-**昔ながらのゲーム64種類を、小さくて安心なAndroidアプリ1つに。ご年配の方のために作りました。**
+**昔ながらのゲーム65種類を、小さくて安心なAndroidアプリ1つに。ご年配の方のために作りました。**
 
 トランプ（13） · ボードゲーム（14） · パズル（27） · 腕だめしゲーム（5） · おたのしみ（5）
 
@@ -41,7 +41,7 @@
 <td width="300" valign="top"><img src="docs/screenshots/readme/tour.webp" width="280" alt="カテゴリーを順に見て「ペットのおともだち」を開く短いツアー"></td>
 <td valign="top">
 
-- **64種類のゲーム**を5つのジャンルに分けています。ほとんどのゲームは **かんたん／ふつう／むずかしい** から選べます。
+- **65種類のゲーム**を5つのジャンルに分けています。ほとんどのゲームは **かんたん／ふつう／むずかしい** から選べます。
 - **問題はその場で新しく作られます**（ナンプレ、麻雀ソリティア、パイプつなぎ、色つなぎ、クロスワードなど）。同じ問題がくり返されることはなく、作られた問題は**必ず解ける**ようになっています。
 - 対戦するトランプやボードゲームは、**コンピューターと対戦**することも、**スマホを回して**ほかの人と遊ぶこともできます。
 - **すべてのゲームで2本指の拡大**ができます。片手モードでは1本指でも拡大できます。
@@ -55,7 +55,7 @@
 
 ## ゲームの紹介
 
-### 🃏 トランプ · 13
+### 🃏 トランプ · 14
 
 <table>
 <tr>
@@ -76,7 +76,7 @@
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="エスコバ（スコパ）"><br><sub><b>エスコバ（スコパ）</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="ドミノ"><br><sub><b>ドミノ</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="トランカ（カナスタ）"><br><sub><b>トランカ（カナスタ）</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/canastra.png" width="140" alt="カナスタ"><br><sub><b>カナスタ</b></sub></td>
 <td width="20%"></td>
 </tr>
 </table>
