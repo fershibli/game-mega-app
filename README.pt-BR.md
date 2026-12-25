@@ -38,7 +38,7 @@ Cartas (13) · Tabuleiro (14) · Quebra-cabeças (27) · Jogos de destreza (5) �
 
 <table>
 <tr>
-<td width="300" valign="top"><img src="docs/screenshots/readme/tour_pt.webp" width="280" alt="Um passeio rápido pelas categorias, terminando com Bichinho abrindo"></td>
+<td width="300" valign="top"><img src="docs/screenshots/readme/tour_pt.webp" width="280" alt="Um passeio rápido pelas categorias, até abrir o Bichinho"></td>
 <td valign="top">
 
 - **64 jogos** em cinco categorias, a maioria com **Fácil / Médio / Difícil**.
