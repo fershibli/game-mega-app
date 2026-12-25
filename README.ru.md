@@ -4,7 +4,7 @@
 
 **65 классических игр в одном маленьком приложении для Android, которое бережёт вашу частную жизнь. Создано для пожилых людей.**
 
-Карты (13) · Настольные игры (14) · Головоломки (27) · Игры на ловкость (5) · Досуг (5)
+Карты (13) · Настольные игры (15) · Головоломки (27) · Игры на ловкость (5) · Досуг (5)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · **Русский** · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -55,7 +55,7 @@
 
 ## Игры
 
-### 🃏 Карты · 14
+### 🃏 Карты · 13
 
 <table>
 <tr>
@@ -74,14 +74,14 @@
 </tr>
 <tr>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="Эскова (скопа)"><br><sub><b>Эскова (скопа)</b></sub></td>
-<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="Домино"><br><sub><b>Домино</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="Транка (канаста)"><br><sub><b>Транка (канаста)</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/canastra.png" width="140" alt="Канаста"><br><sub><b>Канаста</b></sub></td>
+<td width="20%"></td>
 <td width="20%"></td>
 </tr>
 </table>
 
-### ♟️ Настольные игры · 14
+### ♟️ Настольные игры · 15
 
 <table>
 <tr>
@@ -103,7 +103,7 @@
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/morris.png" width="140" alt="Мельница"><br><sub><b>Мельница</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/mancala.png" width="140" alt="Манкала"><br><sub><b>Манкала</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/battleship.png" width="140" alt="Морской бой"><br><sub><b>Морской бой</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="Домино"><br><sub><b>Домино</b></sub></td>
 </tr>
 </table>
 

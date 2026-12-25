@@ -30,14 +30,14 @@ GAMES = {
     "cards": [
         ("solitaire", "game_solitaire"), ("buraco", "game_buraco"), ("cacheta", "game_cacheta"), ("truco", "game_truco"),
         ("spider", "game_spider"), ("freecell", "game_freecell"), ("pyramid", "game_pyramid"), ("sueca", "game_sueca"),
-        ("bisca", "game_bisca"), ("hearts", "game_hearts"), ("escova", "game_escova"), ("domino", "game_domino"),
-        ("tranca", "game_tranca"), ("canastra", "game_canastra"),
+        ("bisca", "game_bisca"), ("hearts", "game_hearts"), ("escova", "game_escova"), ("tranca", "game_tranca"),
+        ("canastra", "game_canastra"),
     ],
     "board": [
         ("backgammon", "game_backgammon"), ("reversi", "game_reversi"), ("checkers", "game_checkers"), ("chess", "game_chess"),
         ("xiangqi", "game_xiangqi"), ("janggi", "game_janggi"), ("shogi", "game_shogi"), ("go", "game_go"),
         ("gomoku", "game_gomoku"), ("fourinrow", "game_fourinrow"), ("ludo", "game_ludo"), ("morris", "game_morris"),
-        ("mancala", "game_mancala_plain"), ("battleship", "game_battleship"),
+        ("mancala", "game_mancala_plain"), ("battleship", "game_battleship"), ("domino", "game_domino"),
     ],
     "puzzles": [
         ("sudoku", "game_sudoku"), ("mahjong", "game_mahjong_easy"), ("crossword", "game_crossword_easy"), ("pipes", "game_pipes"),
