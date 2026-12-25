@@ -1,8 +1,8 @@
 # Confianza, privacidad y seguridad
 
-🌐 [English](../en/trust.md) · [Português](../pt-BR/trust.md) · **Español** · [Français](../fr/trust.md) · [中文](../zh-CN/trust.md)
+🌐 [English](../en/trust.md) · [Português](../pt-BR/trust.md) · **Español** · [Français](../fr/trust.md) · [Italiano](../it/trust.md) · [Deutsch](../de/trust.md) · [Русский](../ru/trust.md) · [日本語](../ja/trust.md) · [中文](../zh-CN/trust.md) · [العربية](../ar/trust.md)
 
-Mega Games está pensada para instalarse en los teléfonos de personas que quizá no puedan valorar una aplicación por sí mismas. Esta página explica qué hace y qué no hace la aplicación y, sobre todo, **cómo cualquiera puede comprobarlo** sin tener que fiarse del autor.
+Mili Games está pensada para instalarse en los teléfonos de personas que quizá no puedan valorar una aplicación por sí mismas. Esta página explica qué hace y qué no hace la aplicación y, sobre todo, **cómo cualquiera puede comprobarlo** sin tener que fiarse del autor.
 
 ## Contenido
 
@@ -33,7 +33,7 @@ Mega Games está pensada para instalarse en los teléfonos de personas que quiz�
 La aplicación guarda exactamente dos cosas, ambas en su almacenamiento **privado**, que otras aplicaciones no pueden leer:
 
 1. `settings.xml`: lo que eliges en Ajustes (idioma, tamaños, colores…).
-2. `current_game.json`: la partida en curso, para poder retomarla si la aplicación se cierra. Se borra cuando la partida termina o se abandona.
+2. `saves/`: la partida en curso de cada juego (un archivo pequeño por juego), para poder retomarla más tarde, incluso si la aplicación se cierra. El archivo se borra cuando la partida termina o cuando se empieza una partida nueva de ese juego.
 
 Si activaste la copia de seguridad del propio Android, este puede incluir esos dos archivos en *tu* copia de Google (y en la transferencia entre dispositivos), para que un teléfono nuevo conserve tus ajustes. Esto se configura en [`backup_rules.xml`](../../app/src/main/res/xml/backup_rules.xml) y [`data_extraction_rules.xml`](../../app/src/main/res/xml/data_extraction_rules.xml). No se guarda ni se envía nada más.
 
@@ -44,7 +44,7 @@ El botón "Abrir la página del proyecto" de Ajustes → Acerca de solo pide a A
 El [manifiesto](../../app/src/main/AndroidManifest.xml) **no** declara ningún `<uses-permission>`. Se puede comprobar en cualquier APK con el Android SDK:
 
 ```bash
-aapt2 dump permissions MegaGames-v1.0.0.apk
+aapt2 dump permissions MiliGames-v1.0.0.apk
 ```
 
 Aparece una única entrada que termina en `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. No es un permiso de usuario: es un permiso privado, de nivel de firma, que la biblioteca AndroidX añade automáticamente para proteger los receptores internos de la propia aplicación frente a otras aplicaciones. No concede nada a nadie.
@@ -77,7 +77,7 @@ Cada push y pull request ejecuta el [CI](../../.github/workflows/ci.yml) en GitH
    - las reglas de todos los juegos (jugadas válidas, puntuación, sacar fichas, escaleras y comodines del Buraco…);
    - los generadores: todo Sudoku tiene solución única, todo reparto de Mahjong tiene solución, todo Tuberías y todo Une los colores tienen solución completa, los crucigramas nunca se contradicen;
    - los rivales del ordenador terminan sus partidas rápido y nunca pierden ni duplican una carta o ficha;
-   - los cinco idiomas traducen todos los textos y conservan los mismos marcadores;
+   - los diez idiomas traducen todos los textos y conservan los mismos marcadores;
    - guardar y recuperar la partida, archivo de guardado dañado, persistencia de los ajustes;
    - la interfaz real: zoom con dos dedos activado/desactivado, zoom de una mano por doble toque y por mantener y girar, elegir un juego, salir de él desde Ajustes y la pregunta "¿continuar?" tras volver a abrir.
 3. **Android Lint** tratando *las advertencias como errores*.
@@ -87,18 +87,18 @@ Ejecuta tú mismo las mismas comprobaciones: ver [building.md](building.md).
 
 ## Comprobar un APK descargado
 
-1. Descarga `MegaGames-vX.Y.Z.apk` y `SHA256SUMS.txt` de la misma [versión](https://github.com/fershibli/game-mega-app/releases).
+1. Descarga `MiliGames-vX.Y.Z.apk` y `SHA256SUMS.txt` de la misma [versión](https://github.com/fershibli/game-mega-app/releases).
 2. Calcula el checksum y compáralo:
 
    ```bash
-   sha256sum MegaGames-vX.Y.Z.apk      # Linux / macOS: shasum -a 256
-   certutil -hashfile MegaGames-vX.Y.Z.apk SHA256   # Windows
+   sha256sum MiliGames-vX.Y.Z.apk      # Linux / macOS: shasum -a 256
+   certutil -hashfile MiliGames-vX.Y.Z.apk SHA256   # Windows
    ```
 
 3. Comprueba que el certificado de firma es el mismo entre versiones (Android además se niega a actualizar una aplicación firmada con otra clave):
 
    ```bash
-   apksigner verify --print-certs MegaGames-vX.Y.Z.apk
+   apksigner verify --print-certs MiliGames-vX.Y.Z.apk
    ```
 
 4. Para tener plena garantía, compílala tú mismo desde el código de la etiqueta y compara el contenido (`unzip -l`, `aapt2 dump badging`).

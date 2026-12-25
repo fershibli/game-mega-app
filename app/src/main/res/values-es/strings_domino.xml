@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_domino">Dominó</string>
+    <string name="howto_domino">Pon una ficha en un extremo con el mismo número. Quien juegue todas sus fichas primero se anota los puntos de las demás.</string>
+    <string name="domino_table_pairs">Dos contra dos, los compañeros frente a frente</string>
+    <string name="domino_prompt_tile">Tu turno: toca una ficha que encaje</string>
+    <string name="domino_prompt_end">Encaja en los dos extremos: toca dónde va</string>
+    <string name="domino_prompt_again">Toca otra vez la ficha (o Jugar) para jugarla</string>
+    <string name="domino_prompt_first">Empieza la mano con la ficha %1$s</string>
+    <string name="domino_must_draw">Ninguna ficha encaja: toca Robar para tomar una del pozo</string>
+    <string name="domino_must_pass">Ninguna ficha encaja y el pozo se acabó: toca Pasar</string>
+    <string name="domino_play">Jugar</string>
+    <string name="domino_on_end">En el %1$d</string>
+    <string name="domino_draw">Robar</string>
+    <string name="domino_pass">Pasar</string>
+    <string name="domino_goal">Meta: %1$d</string>
+    <string name="domino_stock">Pozo: %1$d</string>
+    <string name="domino_played">%1$s jugó %2$s</string>
+    <string name="domino_passed">%1$s pasó</string>
+    <string name="domino_drew">%1$s robó fichas: %2$d</string>
+    <string name="domino_hand_over">Fin de la mano: mira los puntos</string>
+    <string name="domino_out">Última ficha: %1$s</string>
+    <string name="domino_blocked">Juego cerrado</string>
+    <string name="domino_blocked_note">Nadie puede jugar: gana el lado con menos puntos en la mano</string>
+    <string name="domino_in_hand">Quedó en la mano: %1$d</string>
+    <string name="domino_points_go">Los puntos que le quedaron a %2$s van para %3$s: %1$d</string>
+    <string name="domino_tie_note">Los dos lados tienen los mismos puntos en la mano: nadie se anota esta mano</string>
+    <string name="domino_final">Puntos — %1$s: %2$d, %3$s: %4$d</string>
+    <string name="domino_empty_line">La mesa está vacía</string>
+    <string name="domino_line_ends">Fila de fichas, extremos: %1$d y %2$d</string>
+    <string name="tutorial_domino_goal">Dominó: las fichas se unen donde los números coinciden. Juega todas tus fichas primero para ganar la mano.</string>
+    <string name="tutorial_domino_ends">Solo cuentan los dos extremos de la fila. Aquí son un 2 y un 4.</string>
+    <string name="tutorial_domino_choose">Toca una de tus fichas: la 4–6 sube y se ilumina el lugar donde va.</string>
+    <string name="tutorial_domino_place">Toca el lugar iluminado: el 4 queda junto al 4.</string>
+    <string name="tutorial_domino_answer">El ordenador respondió con la 6–3. Ahora los extremos son 2 y 3.</string>
+    <string name="tutorial_domino_your_tile">Tu turno: toca la 3–5.</string>
+    <string name="tutorial_domino_your_end">Ahora toca su lugar, junto al 3.</string>
+    <string name="tutorial_domino_no_fit">El ordenador jugó la 1–2. Los extremos son 1 y 5, y ninguna de tus fichas tiene un 1 o un 5.</string>
+    <string name="tutorial_domino_buy">Cuando nada encaja, roba una ficha del pozo: toca Robar.</string>
+    <string name="tutorial_domino_bought">Robaste la 5–6, ¡y encaja en el 5! Tócala.</string>
+    <string name="tutorial_domino_bought_end">Y toca su lugar, junto al 5.</string>
+    <string name="tutorial_domino_points">Quien juega la última ficha gana la mano y se anota los puntos de las fichas que les quedan a los demás. Si nadie puede jugar, gana el lado con menos puntos en la mano.</string>
+    <string name="tutorial_domino_end">Entre cuatro, los compañeros se sientan frente a frente y no hay pozo: quien no puede jugar pasa. Gana quien llegue a 50 puntos. ¡Buen juego!</string>
+</resources>

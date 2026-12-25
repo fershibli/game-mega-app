@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_crossing">عبور الطرق</string>
+    <string name="howto_crossing">خذ حيوانك الصغير من المرج إلى الحديقة، خانة بكل لمسة. انتظر فراغًا بين السيارات واقفز على جذوع الأشجار في الأنهار.</string>
+    <string name="crossing_score">مرات العبور: %1$d · الأفضل: %2$d</string>
+    <string name="crossing_hearts">القلوب: %1$d من %2$d</string>
+    <string name="crossing_bump">أوه، يا للخوف! عودة إلى العشب.</string>
+    <string name="crossing_splash">طرطشة! عودة إلى العشب.</string>
+    <string name="crossing_home">وصلنا! إلى العبور التالي.</string>
+    <string name="crossing_over">نفدت القلوب. أحسنت!</string>
+    <string name="crossing_final">مرات العبور: %1$d\nالأفضل: %2$d</string>
+    <string name="crossing_new_best">أفضل رقم لك في العبور!</string>
+    <string name="crossing_board">طريق فيه شوارع وأنهار. رقم العبور: %1$d</string>
+    <string name="crossing_up">أعلى</string>
+    <string name="crossing_down">أسفل</string>
+    <string name="crossing_left">يسار</string>
+    <string name="crossing_right">يمين</string>
+    <string name="crossing_pause">إيقاف مؤقت</string>
+    <string name="crossing_continue">متابعة</string>
+    <string name="crossing_start">ابدأ</string>
+    <string name="crossing_paused">متوقف مؤقتًا. خذ وقتك.</string>
+    <string name="crossing_ready">ابدأ عندما تكون مستعدًا</string>
+    <string name="crossing_variant_chick">كتكوت</string>
+    <string name="crossing_variant_chick_desc">كتكوت أصفر مستدير. كل الحيوانات تلعب بالطريقة نفسها.</string>
+    <string name="crossing_variant_bunny">أرنب</string>
+    <string name="crossing_variant_bunny_desc">أرنب أبيض بأذنين طويلتين.</string>
+    <string name="crossing_variant_turtle">سلحفاة</string>
+    <string name="crossing_variant_turtle_desc">سلحفاة خضراء تطل من صدفتها.</string>
+    <string name="crossing_variant_hedgehog">قنفذ</string>
+    <string name="crossing_variant_hedgehog_desc">قنفذ صغير بأشواك ناعمة.</string>
+</resources>

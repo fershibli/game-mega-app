@@ -58,6 +58,8 @@ Depois, reduza o tamanho antes do commit: `python3 scripts/optimize_screenshots.
 
 Para incluir uma nova, adicione um `@Test` em `app/src/test/.../ScreenshotTest.kt` usando `shot(...)` ou `gameShot(...)`.
 
+As imagens do topo do README e a grade de jogos (`docs/screenshots/readme/`) saem dessas capturas: rode o comando acima também com `--tests '*ReadmeTourTest*'` (os quadros do passeio animado) e depois `python3 scripts/readme_images.py`. Para pôr um jogo na grade, inclua-o em `GAMES` nesse script.
+
 ## Benchmarks da IA
 
 ```bash
@@ -77,7 +79,7 @@ O [pipeline de deploy](#versionamento-e-deploy) assina todo APK e AAB com essa c
 **Localmente**: com o arquivo da chave (de um backup), crie `keystore.properties` na raiz do projeto (ele é ignorado pelo git):
 
 ```properties
-storeFile=megagames-release.p12
+storeFile=miligames-release.p12
 storePassword=...
 keyAlias=megagames
 keyPassword=...
@@ -108,7 +110,7 @@ A primeira versão é `1.0.0`. Branches:
 O que acontece em cada versão:
 
 1. O `versioning.yml` lê os commits desde a última tag estável, escolhe o incremento, monta as notas agrupadas (mudanças incompatíveis, novidades, correções, desempenho, outras) e envia uma tag anotada `vX.Y.Z`.
-2. O `deploy.yml` faz checkout dessa tag, roda os testes e o lint, compila o APK final com `-PappVersion=X.Y.Z`, assina, **verifica** (assinatura, `versionName`, nenhuma permissão pedida) e publica uma Release no GitHub com `MegaGames-vX.Y.Z.apk`, `SHA256SUMS.txt` e as notas.
+2. O `deploy.yml` faz checkout dessa tag, roda os testes e o lint, compila o APK final com `-PappVersion=X.Y.Z`, assina, **verifica** (assinatura, `versionName`, nenhuma permissão pedida) e publica uma Release no GitHub com `MiliGames-vX.Y.Z.apk`, `SHA256SUMS.txt` e as notas.
 
 O `versionCode` do Android é derivado da versão para sempre crescer: `MAIOR×1.000.000 + MENOR×10.000 + CORREÇÃO×100 + n`, em que `n` é o número da rc, ou 99 na versão final (assim `1.5.0-rc.2` < `1.5.0`). MENOR e CORREÇÃO devem ficar abaixo de 100.
 
@@ -146,7 +148,7 @@ Os dicionários são texto puro em `app/src/main/assets/crossword/<idioma>.txt`,
 RESPOSTA|Uma dica curta e simpática
 ```
 
-- Palavras do dia a dia, de 2 a 13 letras (chinês: 2 a 4 caracteres), sem nomes próprios que exijam conhecimento específico.
+- Palavras do dia a dia, de 2 a 13 letras (chinês: 2 a 4 caracteres; japonês: 2 a 6 kana, em katakana), sem nomes próprios que exijam conhecimento específico.
 - As dicas devem ser gentis e sem ambiguidade — pense em alguém de oitenta anos.
 - Pode usar acentos nas respostas; eles são removidos automaticamente (o espanhol mantém o Ñ).
 - Linhas que começam com `#` são comentários. O `CrosswordTest` confere se cada dicionário continua com pelo menos 120 palavras utilizáveis.
@@ -161,8 +163,10 @@ RESPOSTA|Uma dica curta e simpática
 
 ## Adicionando um jogo
 
-1. Crie uma entrada em `GameId` (a `key` dela fica gravada nos salvamentos: nunca a mude depois) com os textos de título e de como jogar.
+1. Crie uma entrada em `GameId` (a `key` dela fica gravada nos salvamentos: nunca a mude depois) com os textos de título e de como jogar. Um jogo que não funciona em todos os idiomas (um criptograma não tem alfabeto para trocar em japonês ou chinês) lista os que aceita com `languages = setOf(AppLanguage.ENGLISH, AppLanguage.PORTUGUESE, ...)`: ele continua na tela inicial e, quando o idioma do app não está na lista, o jogador escolhe antes um deles; o jogo lê esse idioma em `LocalGameLanguage` (e os textos dele vêm nesse idioma).
 2. Crie `games/<nome>/` com um motor em Kotlin puro (estado `@Serializable`) e testes.
 3. Escreva a tela com `LoadGame(host, State.serializer(), create = { ... })` e `GameLayout(status, controls) { tabuleiro }`; chame `host.finish(GameOutcome(...))` no fim.
 4. Ligue-o em `GameContent.kt` e desenhe a miniatura em `ui/art/Thumbnails.kt`.
 5. Adicione um teste de captura de tela e documente as regras nos cinco guias do usuário.
+
+Quando um pull request para `stag` é mesclado, o workflow **Sync open PRs** (`sync-prs.yml`) mescla `stag` em cada outro pull request aberto que passou a ter conflito. Se os conflitos estão só nas listas de jogos (`GameId`, `GameContent.kt`, `Thumbnails.kt`, `ScreenshotTest.kt` e o changelog), ele mantém os dois lados (`scripts/merge_game_lists.py`), confere se tudo compila, envia a mesclagem e roda o CI. Qualquer outro conflito aparece no resumo da execução para uma pessoa resolver.

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_tranca">トランカ（カナスタ）</string>
+    <string name="howto_tranca">同じマークの続き札か、同じ数字の組を場に出します。2はジョーカー、赤い3は得点、黒い3は捨て札をロックします。</string>
+    <string name="tranca_meld">場に出す</string>
+    <string name="tranca_prompt_draw">あなたの番：カードを引くか、いちばん上の札が組に入るなら捨て札を取ります</string>
+    <string name="tranca_prompt_locked">黒い3が捨て札をロックしています：カードを引いてください</string>
+    <string name="tranca_prompt_play">場に出すカードを3枚以上、または捨てるカードを1枚選んでください</string>
+    <string name="tranca_prompt_add">自分の組をタップすると、選んだカードを加えます</string>
+    <string name="tranca_err_invalid">この組み合わせは組になりません：4からエースまでの同じマークの続き札か、同じ数字3枚で、ジョーカーの2は1枚まで、3は使えません。</string>
+    <string name="tranca_err_pile">捨て札のいちばん上の札を組に入れる必要があります：合う札を2枚選ぶか、自分の組をタップしてください。</string>
+    <string name="tranca_err_locked">黒い3が捨て札をロックしています：ほかの札で隠れるまで誰も取れません。</string>
+    <string name="tranca_your_games">あなたの組</string>
+    <string name="tranca_our_games">私たちの組</string>
+    <string name="tranca_their_games">相手の組</string>
+    <string name="tranca_red_threes">赤い3：%1$s</string>
+    <string name="tranca_locked">ロック中</string>
+    <string name="tutorial_tranca_goal">目的：組を場に出して、手札をなくすこと。組とは、4♥ 5♥ 6♥ のような同じマークの続き札か、同じ数字の3枚です。</string>
+    <string name="tutorial_tranca_pile">捨て札は、いちばん上の札がすぐに組に入るときだけ取れます。いちばん上は8♠です。</string>
+    <string name="tutorial_tranca_choose_set">8♣と8♦があります。8♠と合わせて同じ数字の3枚になります。</string>
+    <string name="tutorial_tranca_take">捨て札をタップ。3枚の8が場に出て、残りの捨て札は手札に入ります。</string>
+    <string name="tutorial_tranca_choose_run">4♥は捨て札といっしょに来ました。4♥ 5♥ 6♥を選んでください。</string>
+    <string name="tutorial_tranca_meld">「場に出す」をタップ。続き札が場に出ます。</string>
+    <string name="tutorial_tranca_wild">2はすべてジョーカーです。どのカードの代わりにもなり、1つの組に1枚までです。</string>
+    <string name="tutorial_tranca_canasta">7枚以上でカナスタになります。ジョーカーの2がなければきれいで200点、あれば100点です。</string>
+    <string name="tutorial_tranca_red">赤い3は自動で場に出て、代わりのカードがもらえます。自分の側がカナスタを作れば1枚100点、作れなければ100点を引かれます。</string>
+    <string name="tutorial_tranca_black">黒い3は組に入れられません。3♠を選んでください。</string>
+    <string name="tutorial_tranca_discard">「捨てる」をタップ。黒い3が上にあると捨て札はロックされ、コンピューターは取れません。</string>
+    <string name="tutorial_tranca_end">手札がなくなったら予備の手札を取ります。上がるにはきれいなカナスタが必要です。楽しんでください！</string>
+</resources>

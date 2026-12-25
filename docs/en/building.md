@@ -58,6 +58,8 @@ Then shrink them before committing: `python3 scripts/optimize_screenshots.py` (n
 
 To add one, add a `@Test` to `app/src/test/.../ScreenshotTest.kt` using `shot(...)` or `gameShot(...)`.
 
+The pictures at the top of the README and its grid of games (`docs/screenshots/readme/`) are built from these renders: run the command above with `--tests '*ReadmeTourTest*'` too (the frames of the animated tour), then `python3 scripts/readme_images.py`. To add a game to the grid, add it to `GAMES` in that script.
+
 ## AI benchmarks
 
 ```bash
@@ -77,7 +79,7 @@ The [deploy pipeline](#versioning-and-deploy) signs every APK and AAB with that 
 **Locally**: with the key file (from a backup), create `keystore.properties` in the project root (it is git-ignored):
 
 ```properties
-storeFile=megagames-release.p12
+storeFile=miligames-release.p12
 storePassword=...
 keyAlias=megagames
 keyPassword=...
@@ -108,7 +110,7 @@ The first release is `1.0.0`. Branches:
 What happens on each release:
 
 1. `versioning.yml` reads the commits since the last stable tag, picks the bump, writes grouped release notes (breaking changes, features, fixes, performance, others) and pushes an annotated tag `vX.Y.Z`.
-2. `deploy.yml` checks out that tag, runs the tests and lint, builds the release APK with `-PappVersion=X.Y.Z`, signs it, **verifies** it (signature, `versionName`, no permissions requested), and publishes a GitHub Release with `MegaGames-vX.Y.Z.apk`, `SHA256SUMS.txt` and the notes.
+2. `deploy.yml` checks out that tag, runs the tests and lint, builds the release APK with `-PappVersion=X.Y.Z`, signs it, **verifies** it (signature, `versionName`, no permissions requested), and publishes a GitHub Release with `MiliGames-vX.Y.Z.apk`, `SHA256SUMS.txt` and the notes.
 
 The Android `versionCode` is derived from the version so it always increases: `MAJOR×1,000,000 + MINOR×10,000 + PATCH×100 + n` where `n` is the rc number, or 99 for the final release (so `1.5.0-rc.2` < `1.5.0`). Minor and patch must stay below 100.
 
@@ -134,7 +136,7 @@ Guidelines:
 - **Accessibility first**: touch targets ≥ 56 dp, main actions in the lower half of the screen and mirrored for left-handed mode (`ActionBar`), never color alone (use `drawSymbol` in accessible palettes), no timers or time pressure.
 - **Stay tiny and private**: no new permissions, no network, no analytics, no image assets (draw in code), no new dependency without a strong reason.
 - **Engines are pure Kotlin** with unit tests; the UI only draws state and calls the engine.
-- Every user-visible text goes to `strings.xml` **in all five languages** (`TranslationsTest` enforces it).
+- Every user-visible text goes to `strings.xml` (or the game's own `strings_<key>.xml`) **in all ten languages** (`TranslationsTest` enforces it).
 - Write commit messages as [Conventional Commits](https://www.conventionalcommits.org) (`feat: …`, `fix: …`, `docs: …`): they decide the next version (see [Versioning and deploy](#versioning-and-deploy)).
 - Code comments and identifiers in English; follow the existing style (`.editorconfig`, Kotlin official style).
 
@@ -146,7 +148,7 @@ Dictionaries are plain text in `app/src/main/assets/crossword/<lang>.txt`, one e
 ANSWER|A short, friendly clue
 ```
 
-- Everyday words, 2–13 letters (Chinese: 2–4 characters), no proper names that need specific knowledge.
+- Everyday words, 2–13 letters (Chinese: 2–4 characters; Japanese: 2–6 kana, in katakana), no proper names that need specific knowledge.
 - Clues should be gentle and unambiguous — think of someone in their eighties.
 - Accents are fine in answers; they are removed automatically (Spanish keeps Ñ).
 - Lines starting with `#` are comments. `CrosswordTest` checks every dictionary still has at least 120 usable words.
@@ -161,8 +163,16 @@ ANSWER|A short, friendly clue
 
 ## Adding a game
 
-1. Add an entry to `GameId` (its `key` is stored in save files: never change it later) with title and how-to strings.
-2. Create `games/<name>/` with a pure-Kotlin engine (`@Serializable` state) and unit tests.
-3. Write the screen with `LoadGame(host, State.serializer(), create = { ... })` and `GameLayout(status, controls) { board }`; call `host.finish(GameOutcome(...))` at the end.
-4. Route it in `GameContent.kt` and draw its thumbnail in `ui/art/Thumbnails.kt`.
-5. Add a screenshot test and document the rules in all five user guides.
+Each game lives in its own files, so several games can be developed in parallel branches and only a few one-line additions meet in shared files.
+
+1. **Register it** with one line in `GameId` (`core/Model.kt`): a `key` that is stored in save files and must never change, title and how-to strings, a `GameCategory` (cards, board games, puzzles, dexterity games, pastimes) and, when it has regional rules, its `variants`. A `GameVariant` has a stable `key`, a name and a one-line description; the rules screen shows them before the difficulty and preselects the last choice. Set `hasDifficulty = false` for games without levels (a pet, a farm). A game that cannot work in every language (a cryptogram has no alphabet to swap in Japanese or Chinese) lists the ones it can with `languages = setOf(AppLanguage.ENGLISH, AppLanguage.PORTUGUESE, ...)`: it stays on the home screen, and when the app language is not in the set the player first picks one of them; the game then reads it from `LocalGameLanguage` (and its own strings come in that language).
+2. **Engine** in `games/<name>/`: pure Kotlin, a `@Serializable` state and unit tests. Computer opponents run on the phone, without network, and must answer in well under a second on a slow phone (`AiBenchmarkTest` style).
+3. **Screen**: `LoadGame(host, State.serializer(), create = { ... })` and `GameLayout(status, controls) { board }`; read the rules from `host.variant` and the level from `host.difficulty`; call `host.finish(GameOutcome(...))` at the end. Boards are drawn in left-to-right coordinates even in Arabic: draw everything in code (no image files) and keep touch targets big.
+4. **Lasting worlds** (a pet, a farm) keep their state with `rememberWorldStore()` instead of the autosave, which only holds the one game in progress and is erased when another game starts. Never punish absence: no deaths, no withering, no notifications.
+5. **Route** it in `GameContent.kt` and draw its text-free thumbnail in `ui/art/Thumbnails.kt` (one line each; the drawing itself goes in the game's own file).
+6. **Texts** go to `res/values*/strings_<key>.xml`, one file per game, **in all ten languages** (`TranslationsTest` checks every key and placeholder in every language).
+7. **Rules for players** go to `docs/<lang>/games/<key>.md` in the ten languages.
+8. **Tests**: engine tests, at least one UI test that plays a few moves by tapping the board like a person would, and a screenshot in `ScreenshotTest`. `CatalogTest` already opens every game with every set of rules.
+9. **Names and looks**: only generic, descriptive names, and pictures of our own. Game rules are free to use, but names, characters, artwork and the look of a commercial game are not (see [Trust](trust.md)). When in doubt, leave it out: a single complaint can take the whole app off the store.
+
+When a pull request to `stag` is merged, the **Sync open PRs** workflow (`sync-prs.yml`) merges `stag` into every other open pull request that now conflicts. If the conflicts are only in the lists above (`GameId`, `GameContent.kt`, `Thumbnails.kt`, `ScreenshotTest.kt` and the changelog), it keeps both sides (`scripts/merge_game_lists.py`), checks that everything compiles, pushes the merge and starts CI. Any other conflict is listed in the run summary for a person to solve.

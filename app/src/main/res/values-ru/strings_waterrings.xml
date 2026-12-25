@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Water rings -->
+    <string name="game_waterrings">Кольца в воде</string>
+    <string name="howto_waterrings">Нажимайте на два насоса, чтобы толкать воду и опустить каждое кольцо на штырёк. Спешить некуда: ничего не теряется.</string>
+    <string name="waterrings_status">Кольца: %1$d/%2$d</string>
+    <string name="waterrings_presses">Нажатий: %1$d</string>
+    <string name="waterrings_points">Очки: %1$d/%2$d</string>
+    <string name="waterrings_best">Рекорд: %1$d</string>
+    <string name="waterrings_best_game">Рекорд — очки: %1$d, нажатий: %2$d</string>
+    <string name="waterrings_final">Очки: %1$d из %2$d, нажатий: %3$d</string>
+    <string name="waterrings_new_best">Лучший результат!</string>
+    <string name="waterrings_left">Левый насос</string>
+    <string name="waterrings_right">Правый насос</string>
+    <string name="waterrings_tank">Аквариум с водой, кольцами и штырьками. Очки за штырьки слева направо: %1$s. Колец на штырьках: %2$d/%3$d, очки: %4$d.</string>
+    <string name="waterrings_ready">Нажмите на насос, чтобы толкнуть воду. Опускайте кольца на штырьки: чем больше точек на подставке, тем больше очков.</string>
+    <string name="waterrings_paused">Пауза</string>
+    <string name="waterrings_start">Начать</string>
+    <string name="waterrings_continue">Продолжить</string>
+    <string name="waterrings_done">Все кольца на штырьках!</string>
+    <string name="tutorial_waterrings_goal">Этот маленький аквариум полон воды. Цель — надеть каждое кольцо на штырёк и набрать как можно больше очков.</string>
+    <string name="tutorial_waterrings_pegs">Это штырьки. Подставка под каждым показывает, сколько стоит кольцо на нём: одна, две или три точки. На штырёк помещаются три кольца.</string>
+    <string name="tutorial_waterrings_left">Нажмите на левый насос: вода толкает кольца вверх.</string>
+    <string name="tutorial_waterrings_rings">Кольца тонут медленно. Кольцо, которое опускается плашмя над штырьком, соскальзывает на него и остаётся там.</string>
+    <string name="tutorial_waterrings_right">Теперь нажмите на правый насос. Короткое нажатие слегка толкает, а если удерживать — толкает сильнее.</string>
+    <string name="tutorial_waterrings_status">Здесь видно, сколько колец уже на штырьках, ваши очки и сколько нажатий вы использовали.</string>
+    <string name="tutorial_waterrings_end">Спешить некуда и терять нечего. Приятной игры!</string>
+    <string name="waterrings_variant_none">Без поворота</string>
+    <string name="waterrings_variant_none_desc">Поворот телефона ничего не меняет: кольца всегда опускаются на дно.</string>
+    <string name="waterrings_variant_limited">Ограниченный поворот</string>
+    <string name="waterrings_variant_limited_desc">Наклон телефона до 45° в каждую сторону (всего 90°) тянет кольца и пузырьки в ту сторону.</string>
+    <string name="waterrings_variant_partial">Частичный поворот</string>
+    <string name="waterrings_variant_partial_desc">До 90° в каждую сторону (всего 180°): аквариум можно положить на бок.</string>
+    <string name="waterrings_variant_total">Полный поворот</string>
+    <string name="waterrings_variant_total_desc">Все 360°: вверх дном кольца падают к крышке, пузырьки идут вниз, а вода следует за ними.</string>
+</resources>

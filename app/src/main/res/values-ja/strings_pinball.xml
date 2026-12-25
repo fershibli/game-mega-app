@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_pinball">ピンボール</string>
+    <string name="howto_pinball">ボールを発射し、「左」「右」を押してフリッパーを上げます。バンパーや星、ターゲットに当てて得点しましょう。</string>
+    <string name="pinball_points">点数：%1$s</string>
+    <string name="pinball_trophy">新記録</string>
+    <string name="pinball_balls">残りのボール：%1$d</string>
+    <string name="pinball_left">◀ 左</string>
+    <string name="pinball_right">右 ▶</string>
+    <string name="pinball_tilt">ゆらす</string>
+    <string name="pinball_left_description">左のフリッパー：押している間、上がります</string>
+    <string name="pinball_right_description">右のフリッパー：押している間、上がります</string>
+    <string name="pinball_tilt_description">台をゆらして、止まったボールを動かします</string>
+    <string name="pinball_continue">つづける</string>
+    <string name="pinball_serve">ボールを出す</string>
+    <string name="pinball_ready">「左」「右」のボタンを押している間、フリッパーが動きます。</string>
+    <string name="pinball_next">次のボールの用意はいいですか？</string>
+    <string name="pinball_lost">ボールが落ちました。残りのボール：%1$d。</string>
+    <string name="pinball_saved">セーフ！ボールがもどります。</string>
+    <string name="pinball_all_stars">星が4つそろいました！ボーナス +500。</string>
+    <string name="pinball_paused">一時停止中</string>
+    <string name="pinball_board">ピンボール台</string>
+    <string name="pinball_new_best">このレベルの新記録です！</string>
+    <string name="pinball_final">点数：%1$d。最高：%2$d。</string>
+    <string name="pinball_launch">発射</string>
+    <string name="pinball_double">得点2倍</string>
+    <string name="pinball_all_lanes">3つのレーンが光りました！このボールが落ちるまで得点 ×2。</string>
+    <string name="pinball_all_targets">3つのターゲットを全部たおしました！ボーナス +400。</string>
+    <string name="pinball_strength">強さ</string>
+    <string name="pinball_strength_description">発射の強さ: %1$d%%</string>
+</resources>

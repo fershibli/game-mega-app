@@ -28,7 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -112,6 +112,11 @@ class PlayAssetsTest {
     @Test fun screenshotsPortuguese() = screenshots("pt-BR", AppLanguage.PORTUGUESE)
     @Test fun screenshotsSpanish() = screenshots("es-419", AppLanguage.SPANISH)
     @Test fun screenshotsFrench() = screenshots("fr-FR", AppLanguage.FRENCH)
+    @Test fun screenshotsItalian() = screenshots("it-IT", AppLanguage.ITALIAN)
+    @Test fun screenshotsGerman() = screenshots("de-DE", AppLanguage.GERMAN)
+    @Test fun screenshotsRussian() = screenshots("ru-RU", AppLanguage.RUSSIAN)
+    @Test fun screenshotsJapanese() = screenshots("ja-JP", AppLanguage.JAPANESE)
+    @Test fun screenshotsArabic() = screenshots("ar", AppLanguage.ARABIC)
     @Test fun screenshotsChinese() = screenshots("zh-CN", AppLanguage.CHINESE)
 
     /** 512x512, full square: Google Play rounds the corners itself. */
@@ -139,7 +144,7 @@ class PlayAssetsTest {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text("Mega Games", color = Color.White, fontSize = 44.sp, fontWeight = FontWeight.Bold, lineHeight = 46.sp)
+                        Text("Mili Games", color = Color.White, fontSize = 44.sp, fontWeight = FontWeight.Bold, lineHeight = 46.sp)
                     }
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         for (row in GameId.entries.chunked(3).take(2)) {

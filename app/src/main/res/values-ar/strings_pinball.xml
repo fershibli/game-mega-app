@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_pinball">الكرة والدبابيس</string>
+    <string name="howto_pinball">أطلق الكرة واضغط مطولًا على يسار ويمين لرفع المضارب. أصب المصدات والنجوم والأهداف لتجمع النقاط.</string>
+    <string name="pinball_points">النقاط: %1$s</string>
+    <string name="pinball_trophy">رقم قياسي جديد</string>
+    <string name="pinball_balls">الكرات الباقية: %1$d</string>
+    <string name="pinball_left">◀ يسار</string>
+    <string name="pinball_right">يمين ▶</string>
+    <string name="pinball_tilt">هز</string>
+    <string name="pinball_left_description">المضرب الأيسر: اضغط مطولًا لرفعه</string>
+    <string name="pinball_right_description">المضرب الأيمن: اضغط مطولًا لرفعه</string>
+    <string name="pinball_tilt_description">هزّ الطاولة لتحرير كرة عالقة</string>
+    <string name="pinball_continue">متابعة</string>
+    <string name="pinball_serve">ضع الكرة</string>
+    <string name="pinball_ready">اضغط مطولًا على يسار ويمين لتحريك المضارب.</string>
+    <string name="pinball_next">هل أنت مستعد للكرة التالية؟</string>
+    <string name="pinball_lost">سقطت الكرة. الكرات الباقية: %1$d.</string>
+    <string name="pinball_saved">أُنقذت! الكرة تعود.</string>
+    <string name="pinball_all_stars">النجوم الأربع! مكافأة ‎+500.</string>
+    <string name="pinball_paused">متوقف مؤقتًا</string>
+    <string name="pinball_board">طاولة الكرة والدبابيس</string>
+    <string name="pinball_new_best">رقم قياسي جديد في هذا المستوى!</string>
+    <string name="pinball_final">النقاط: %1$d. الأفضل: %2$d.</string>
+    <string name="pinball_launch">أطلق</string>
+    <string name="pinball_double">نقاط مضاعفة</string>
+    <string name="pinball_all_lanes">المسارات الثلاثة مضاءة! النقاط ×2 حتى تسقط هذه الكرة.</string>
+    <string name="pinball_all_targets">سقطت الأهداف الثلاثة! مكافأة ‎+400.</string>
+    <string name="pinball_strength">القوة</string>
+    <string name="pinball_strength_description">قوة الإطلاق: %1$d%%</string>
+</resources>

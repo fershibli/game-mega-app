@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_bottles">Bouteilles de couleurs</string>
+    <string name="howto_bottles">Triez les couleurs pour que chaque bouteille n’en ait qu’une. Touchez une bouteille, puis où verser : sur la même couleur ou dans une vide.</string>
+    <string name="bottles_moves">Coups : %1$d</string>
+    <string name="bottles_par">Minimum : %1$d</string>
+    <string name="bottles_record">Record : %1$d</string>
+    <string name="bottles_done_par">Minimum estimé de coups : %1$d.</string>
+    <string name="bottles_new_record">Nouveau record : moins de coups que le minimum !</string>
+    <string name="bottles_pick">Touchez maintenant la bouteille où verser.</string>
+    <string name="bottles_cannot">Cette bouteille ne prend pas cette couleur : seulement la même couleur ou une bouteille vide.</string>
+    <string name="bottles_hint_move">Versez la bouteille entourée dans celle en pointillés.</string>
+    <string name="bottles_stuck">Plus de solution d’ici. Utilisez Annuler ou Recommencer.</string>
+    <string name="bottles_done">Toutes les couleurs sont triées !</string>
+    <string name="bottles_restart">Recommencer</string>
+    <string name="bottles_board">Étagère avec bouteilles : %1$d</string>
+    <string name="bottles_done_moves">Triées avec coups : %1$d.</string>
+    <string name="bottles_hints_used">Indices utilisés : %1$d.</string>
+    <string name="bottles_variant_small">Petites bouteilles</string>
+    <string name="bottles_variant_small_desc">Bouteilles de 4 ou 5 doses, qu\'on soulève et incline pour verser.</string>
+    <string name="bottles_variant_medium">Bouteilles moyennes</string>
+    <string name="bottles_variant_medium_desc">Bouteilles plus hautes, de 6 ou 7 doses : plus de couches à trier.</string>
+    <string name="bottles_variant_large">Grands tubes</string>
+    <string name="bottles_variant_large_desc">Tubes de 8 à 12 doses. Ils restent sur l\'étagère : une éponge aspire le liquide du dessus et le presse dans l\'autre tube.</string>
+    <string name="bottles_undo_left">Annuler (%1$d)</string>
+    <string name="bottles_no_moves_title">Plus de coup possible</string>
+    <plurals name="bottles_no_moves_undo">
+        <item quantity="one">Aucun versement n’est plus possible. Vous pouvez encore annuler %1$d fois.</item>
+        <item quantity="many">Aucun versement n’est plus possible. Vous pouvez encore annuler %1$d fois.</item>
+        <item quantity="other">Aucun versement n’est plus possible. Vous pouvez encore annuler %1$d fois.</item>
+    </plurals>
+    <string name="bottles_no_moves_undo_free">Aucun versement n’est plus possible. Annulez un versement pour essayer un autre chemin.</string>
+    <string name="bottles_no_moves_end">Aucun versement n’est plus possible et vous ne pouvez plus annuler. Recommencez cette étagère, choisissez d’autres options ou revenez au menu principal.</string>
+</resources>

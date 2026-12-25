@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_kakuro">كاكورو</string>
+    <string name="howto_kakuro">كلمات متقاطعة بالأرقام: استخدم الأرقام من 1 إلى 9 ليساوي مجموع كل سلسلة رقم مربعها الأسود، دون تكرار.</string>
+    <string name="kakuro_tap_cell">المس مربعًا أبيض، ثم رقمًا</string>
+    <string name="kakuro_hint_again">المس تلميح مرة أخرى لملء هذا المربع.</string>
+</resources>

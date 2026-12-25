@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_kakuro">たし算クロス</string>
+    <string name="howto_kakuro">数字のクロスワードです。1〜9を入れ、続いたマスの合計を黒いマスの数字に合わせます。同じ数字はくり返せません。</string>
+    <string name="kakuro_tap_cell">白いマスをタッチしてから数字をえらびます</string>
+    <string name="kakuro_hint_again">もう一度ヒントをおすと、このマスに数字が入ります。</string>
+</resources>

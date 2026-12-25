@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_blocks">لغز المكعبات</string>
+    <string name="howto_blocks">اسحب القطع إلى اللوحة واملأ صفوفًا أو أعمدة لتختفي. تنتهي اللعبة عندما لا تتسع أي قطعة.</string>
+    <string name="blocks_score">النقاط: %1$d · الأفضل: %2$d</string>
+    <string name="blocks_rotate">تدوير</string>
+    <string name="blocks_no_fit">لم تعد أي قطعة تتسع</string>
+    <string name="blocks_final">النقاط: %1$d\nأفضل نتيجة: %2$d</string>
+    <string name="blocks_new_best">رقم قياسي جديد!</string>
+    <string name="blocks_combo">سلسلة\u00A0×%1$d</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_mancala">Mancala</string>
+    <string name="howto_mancala">Escolha uma casa e semeie as sementes nas seguintes. Quem terminar com mais sementes ganha.</string>
+    <string name="mancala_variant_kalah">Kalah</string>
+    <string name="mancala_variant_kalah_desc">6 casas com 4 sementes e um depósito. A última semente no seu depósito dá outra jogada; numa casa sua vazia, ela captura as sementes da frente.</string>
+    <string name="mancala_variant_oware">Oware</string>
+    <string name="mancala_variant_oware_desc">Os depósitos não recebem sementes. Deixe 2 ou 3 sementes nas casas do computador para capturá-las, e nunca o deixe sem sementes.</string>
+    <string name="mancala_score">Seu depósito: %1$d · Computador: %2$d</string>
+    <string name="mancala_pick">Sua vez: toque numa das suas casas (fileira de baixo)</string>
+    <string name="mancala_again">Sua última semente caiu no seu depósito: jogue de novo!</string>
+    <string name="mancala_feed">O computador está sem sementes: escolha uma casa que lhe dê algumas</string>
+    <string name="mancala_final">Resultado final: você %1$d, computador %2$d.</string>
+    <string name="mancala_draw">Empate: cada um ficou com %1$d.</string>
+    <!-- Played by people taking turns on this phone -->
+    <string name="mancala_score_together">Depósitos: baixo %1$d · cima %2$d</string>
+    <string name="mancala_feed_together">O outro lado não tem sementes: escolha uma casa que lhe dê algumas</string>
+    <string name="mancala_final_together">Contagem final: baixo %1$d, cima %2$d.</string>
+</resources>

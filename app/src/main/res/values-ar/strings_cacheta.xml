@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_cacheta">كاشيتا (رامي)</string>
+    <string name="howto_cacheta">اسحب وارمِ الأوراق حتى تكوّن كل أوراقك متتاليات وثلاثيات، ثم اضغط Bater! لتنهي قبل الكمبيوتر.</string>
+    <string name="cacheta_variant_classic">كلاسيكية</string>
+    <string name="cacheta_variant_classic_desc">مجموعتا ورق، 9 أوراق لكل لاعب، بلا جوكر.</string>
+    <string name="cacheta_variant_wild">مع الجوكر</string>
+    <string name="cacheta_variant_wild_desc">ورقة مكشوفة (الفيرا) تجعل الورقة التالية من شكلها جوكر.</string>
+    <string name="cacheta_variant_pife">بيفي</string>
+    <string name="cacheta_variant_pife_desc">بلا جوكر، المتتالية يمكن أن تلتف (K-A-2) ويمكنك أخذ أي ورقة مرمية لتنهي.</string>
+    <string name="cacheta_computer">الكمبيوتر %1$d</string>
+    <string name="cacheta_playing">الكمبيوتر %1$d يلعب…</string>
+    <string name="cacheta_deck">الكومة (%1$d)</string>
+    <string name="cacheta_pile">المرمى</string>
+    <string name="cacheta_vira">الفيرا</string>
+    <string name="cacheta_wild">الجوكر</string>
+    <string name="cacheta_draw">اسحب</string>
+    <string name="cacheta_take">خذ المرمية</string>
+    <string name="cacheta_discard">ارمِ</string>
+    <string name="cacheta_go_out">Bater!</string>
+    <string name="cacheta_sort_suit">حسب الشكل</string>
+    <string name="cacheta_sort_rank">حسب الرقم</string>
+    <string name="cacheta_skip">لا، شكرًا</string>
+    <string name="cacheta_prompt_draw">دورك: اسحب من الكومة أو خذ الورقة المرمية</string>
+    <string name="cacheta_prompt_discard">اضغط ورقة ثم اضغط ارمِ</string>
+    <string name="cacheta_prompt_go_out">كل أوراقك متوافقة! اضغط Bater!</string>
+    <string name="cacheta_offer">يمكنك أن تنهي بالورقة %1$s المرمية! هل تأخذها؟</string>
+    <string name="cacheta_err_taken">لا يمكنك رمي الورقة التي أخذتها للتو من المرمى.</string>
+    <string name="cacheta_won">لقد أنهيت!</string>
+    <string name="cacheta_won_ten">لقد أنهيت بكل الأوراق العشر!</string>
+    <string name="cacheta_lost">الكمبيوتر %1$d أنهى.</string>
+    <string name="cacheta_deck_over">انتهت الأوراق: لم ينهِ أحد.</string>
+    <string name="cacheta_your_hand">أوراقك</string>
+    <string name="cacheta_groups_note">شريط أخضر = ضمن مجموعة</string>
+    <string name="cacheta_seat_playing">%1$s يلعب الآن…</string>
+    <string name="cacheta_went_out_seat">%1$s أنهى!</string>
+    <string name="cacheta_went_out_ten_seat">%1$s أنهى بكل الأوراق العشر!</string>
+</resources>

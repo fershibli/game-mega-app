@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dots_variant_goals">С заданиями</string>
+    <string name="dots_variant_goals_desc">Соберите нужные точки, пока не закончились ходы.</string>
+    <string name="dots_variant_free">Свободная игра</string>
+    <string name="dots_variant_free_desc">Без ограничения ходов: каждая линия приносит очки. Линия из 5 точек или больше оставляет звезду; нажмите на неё, чтобы убрать точки вокруг.</string>
+    <string name="dots_points">Очки: %1$d</string>
+</resources>

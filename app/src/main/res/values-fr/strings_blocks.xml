@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_blocks">Puzzle de blocs</string>
+    <string name="howto_blocks">Faites glisser les pièces sur le plateau et remplissez lignes ou colonnes pour les effacer. La partie finit quand aucune pièce ne rentre.</string>
+    <string name="blocks_score">Score : %1$d · Record : %2$d</string>
+    <string name="blocks_rotate">Tourner</string>
+    <string name="blocks_no_fit">Plus aucune pièce ne rentre</string>
+    <string name="blocks_final">Score : %1$d\nRecord : %2$d</string>
+    <string name="blocks_new_best">Nouveau record !</string>
+    <string name="blocks_combo">Combo\u00A0×%1$d</string>
+</resources>

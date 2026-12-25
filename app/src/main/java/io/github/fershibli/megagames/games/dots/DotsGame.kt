@@ -1,5 +1,7 @@
 package io.github.fershibli.megagames.games.dots
 
+import io.github.fershibli.megagames.ui.theme.wait
+import io.github.fershibli.megagames.ui.theme.currentPace
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -27,10 +29,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.fershibli.megagames.R
 import io.github.fershibli.megagames.core.GameHost
@@ -45,12 +53,15 @@ import io.github.fershibli.megagames.ui.components.GameLayout
 import io.github.fershibli.megagames.ui.components.LoadGame
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.Palette
-import kotlinx.coroutines.delay
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 import kotlin.random.Random
 
 @Composable
 fun DotsGame(host: GameHost) {
-    LoadGame(host, DotsState.serializer(), { Dots.newGame(host.difficulty, Random.Default) }) { state -> DotsScreen(state, host) }
+    val free = host.variant?.key == Dots.FREE
+    LoadGame(host, DotsState.serializer(), { Dots.newGame(host.difficulty, Random.Default, free) }) { state -> DotsScreen(state, host) }
 }
 
 @Composable
@@ -61,13 +72,14 @@ private fun DotsScreen(state: MutableState<DotsState>, host: GameHost) {
     var loop by remember { mutableStateOf(false) }
     val p = LocalPalette.current
 
+    val pace = currentPace
     LaunchedEffect(s.won, s.lost) {
-        if (s.won) { delay(500); host.finish(GameOutcome(true, null)) }
-        else if (s.lost) { delay(700); host.finish(GameOutcome(false, null)) }
+        if (s.won) { pace.wait(500); host.finish(GameOutcome(true, null)) }
+        else if (s.lost) { pace.wait(700); host.finish(GameOutcome(false, null)) }
     }
 
     GameLayout(
-        status = { GoalsBar(s, p) },
+        status = { if (s.free) PointsBar(s, p) else GoalsBar(s, p) },
         controls = {
             ActionBar {
                 BigButton(stringResource(R.string.undo), { history.removeLastOrNull()?.let { state.value = it } }, icon = AppIcon.UNDO, style = ButtonStyle.SECONDARY, enabled = history.isNotEmpty() && !s.won && !s.lost)
@@ -76,9 +88,12 @@ private fun DotsScreen(state: MutableState<DotsState>, host: GameHost) {
     ) {
         BoxWithConstraints(Modifier.fillMaxSize().padding(12.dp), contentAlignment = Alignment.Center) {
             val cell = minOf(maxWidth / s.cols, maxHeight / s.rows)
+            val boardDescription = stringResource(R.string.game_dots)
             Canvas(
                 Modifier
                     .size(cell * s.cols, cell * s.rows)
+                    .testTag("dots-board")
+                    .semantics { contentDescription = boardDescription }
                     .pointerInput(s.cols) {
                         awaitEachGesture {
                             val down = awaitFirstDown()
@@ -94,6 +109,8 @@ private fun DotsScreen(state: MutableState<DotsState>, host: GameHost) {
                                 return if ((o - center).getDistance() < cellPx * 0.48f) r * cur.cols + c else null
                             }
                             val first = cellAt(down.position) ?: return@awaitEachGesture
+                            // A star (free play) is tapped, not dragged: it never starts a line.
+                            val star = cur.grid[first] == Dots.BURST
                             var line = listOf(first)
                             var closed = false
                             path = line
@@ -107,7 +124,7 @@ private fun DotsScreen(state: MutableState<DotsState>, host: GameHost) {
                                 if (c != null && c != line.last()) {
                                     when {
                                         line.size >= 2 && c == line[line.size - 2] -> { line = line.dropLast(1); closed = false }
-                                        closed -> Unit
+                                        closed || star -> Unit
                                         cur.grid[c] != cur.grid[first] || !Dots.adjacent(line.last(), c, cur.cols) -> Unit
                                         c in line -> { closed = line.size >= 3; if (closed) line = line + c }
                                         else -> line = line + c
@@ -118,7 +135,12 @@ private fun DotsScreen(state: MutableState<DotsState>, host: GameHost) {
                                 change.consume()
                             }
                             val distinct = line.distinct()
-                            if (distinct.size >= 2) {
+                            if (star && distinct.size == 1) {
+                                Dots.burst(cur, first, Random.Default)?.let {
+                                    history += cur
+                                    state.value = it
+                                }
+                            } else if (distinct.size >= 2) {
                                 Dots.play(cur, distinct, closed, Random.Default)?.let {
                                     history += cur
                                     state.value = it
@@ -131,16 +153,27 @@ private fun DotsScreen(state: MutableState<DotsState>, host: GameHost) {
             ) {
                 val cellPx = size.width / s.cols
                 drawRoundRect(p.boardLight, Offset.Zero, size, CornerRadius(cellPx * 0.3f))
-                val pathColor = path.firstOrNull()?.let { p.pieces[s.grid[it] % p.pieces.size] }
+                val pathColor = path.firstOrNull()?.let { s.grid[it] }?.takeIf { it >= 0 }?.let { p.pieces[it % p.pieces.size] }
                 if (loop && pathColor != null) drawRoundRect(pathColor.copy(alpha = 0.25f), Offset.Zero, size, CornerRadius(cellPx * 0.3f))
                 fun center(i: Int) = Offset((i % s.cols + 0.5f) * cellPx, (i / s.cols + 0.5f) * cellPx)
                 if (pathColor != null && path.size >= 2) {
                     path.zipWithNext().forEach { (a, b) -> drawLine(pathColor, center(a), center(b), cellPx * 0.16f) }
                 }
+                // While a star is held, the square it will clear lights up.
+                val held = path.singleOrNull()?.takeIf { s.grid.getOrNull(it) == Dots.BURST }
+                if (held != null) {
+                    for (i in Dots.burstArea(s, held)) {
+                        drawRoundRect(p.highlight.copy(alpha = 0.45f), Offset((i % s.cols) * cellPx, (i / s.cols) * cellPx), Size(cellPx, cellPx), CornerRadius(cellPx * 0.2f))
+                    }
+                }
                 for (i in s.grid.indices) {
-                    val color = p.pieces[s.grid[i] % p.pieces.size]
                     val inPath = i in path
                     val c = center(i)
+                    if (s.grid[i] == Dots.BURST) {
+                        burstStar(c, cellPx * (if (inPath) 0.34f else 0.3f), p)
+                        continue
+                    }
+                    val color = p.pieces[s.grid[i] % p.pieces.size]
                     glossyDisc(c, cellPx * (if (inPath) 0.3f else 0.26f), color, rim = if (inPath) p.text else null)
                     if (p.symbols) drawSymbol(s.grid[i], c, cellPx * 0.22f, Color.White.copy(alpha = 0.85f))
                 }
@@ -170,4 +203,30 @@ private fun GoalsBar(s: DotsState, p: Palette) {
         Spacer(Modifier.width(4.dp))
         Text(stringResource(R.string.dots_moves, s.movesLeft), style = MaterialTheme.typography.titleMedium, color = if (s.movesLeft <= 3) p.danger else p.text)
     }
+}
+
+/** Free play: the points so far instead of the goals and moves. */
+@Composable
+private fun PointsBar(s: DotsState, p: Palette) {
+    Row(
+        Modifier.background(p.surfaceAlt, RoundedCornerShape(50)).padding(horizontal = 14.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.dots_points, s.score), style = MaterialTheme.typography.titleMedium, color = p.text)
+    }
+}
+
+/** A star left by a long line: a disc with a five-pointed star, so it never looks like a colored dot. */
+private fun DrawScope.burstStar(center: Offset, radius: Float, p: Palette) {
+    glossyDisc(center, radius, p.text)
+    val star = Path()
+    for (k in 0 until 10) {
+        val r = if (k % 2 == 0) radius * 0.78f else radius * 0.34f
+        val a = -PI / 2 + k * PI / 5
+        val x = center.x + (r * cos(a)).toFloat()
+        val y = center.y + (r * sin(a)).toFloat()
+        if (k == 0) star.moveTo(x, y) else star.lineTo(x, y)
+    }
+    star.close()
+    drawPath(star, p.highlight)
 }

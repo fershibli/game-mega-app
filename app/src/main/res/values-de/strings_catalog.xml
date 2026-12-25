@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_cards">Karten</string>
+    <string name="category_board">Brettspiele</string>
+    <string name="category_puzzles">Rätsel</string>
+    <string name="category_calm_action">Geschicklichkeitsspiele</string>
+    <string name="category_pastimes">Zeitvertreib</string>
+    <string name="choose_variant">Nach welchen Regeln spielst du?</string>
+
+    <!-- Settings: order of the home screen -->
+    <string name="section_game_list">Spieleliste</string>
+    <string name="show_categories">Nach Kategorien gruppieren</string>
+    <string name="show_categories_desc">Die Spiele erscheinen in Gruppen: Karten, Brettspiele, Rätsel… Ausschalten für eine einzige Liste.</string>
+    <string name="show_game_names">Namen der Spiele zeigen</string>
+    <string name="show_game_names_desc">Jedes Bild zeigt den Namen des Spiels auf einem Streifen unten. Ein zu langer Name endet mit „…“.</string>
+    <string name="name_scroll_title">Wann lange Namen laufen</string>
+    <string name="name_scroll_hold">Beim Gedrückthalten</string>
+    <string name="name_scroll_hold_desc">Halte ein Spiel gedrückt, um seinen ganzen Namen zu lesen.</string>
+    <string name="name_scroll_after">Wenn die Liste anhält</string>
+    <string name="name_scroll_after_desc">Wenn du aufhörst zu scrollen, laufen die langen Namen auf dem Bildschirm einmal durch, einer nach dem anderen.</string>
+    <string name="name_scroll_always">Immer</string>
+    <string name="name_scroll_always_desc">Die langen Namen auf dem Bildschirm laufen abwechselnd durch, solange die Liste still steht.</string>
+    <string name="recent_first">Zuletzt gespielte zuerst</string>
+    <string name="recent_first_desc">Das Spiel, das du öffnest, rückt an den Anfang seiner Gruppe, und die Gruppe an den Anfang der Liste. Der Rest behält seine Reihenfolge, so bleiben deine Lieblingsspiele oben.</string>
+    <string name="open_last_game">Mit dem letzten Spiel starten</string>
+    <string name="open_last_game_desc">Beim Öffnen springt die App zum letzten Spiel und fragt, ob du weiterspielen möchtest. Aus: Sie startet im Hauptmenü. Deine Partien bleiben in beiden Fällen gespeichert.</string>
+</resources>

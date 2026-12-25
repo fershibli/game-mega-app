@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_bottles">Color bottles</string>
+    <string name="howto_bottles">Sort the colors until each bottle holds just one. Tap a bottle, then where to pour: onto the same color or into an empty one.</string>
+    <string name="bottles_moves">Moves: %1$d</string>
+    <string name="bottles_par">Minimum: %1$d</string>
+    <string name="bottles_record">Record: %1$d</string>
+    <string name="bottles_done_par">Estimated minimum moves: %1$d.</string>
+    <string name="bottles_new_record">New record: fewer moves than the minimum!</string>
+    <string name="bottles_pick">Now tap the bottle to pour into.</string>
+    <string name="bottles_cannot">That bottle cannot take this color: only the same color or an empty bottle.</string>
+    <string name="bottles_hint_move">Pour from the ringed bottle into the dashed one.</string>
+    <string name="bottles_stuck">No way out from here. Use Undo or Restart.</string>
+    <string name="bottles_done">Every color is sorted!</string>
+    <string name="bottles_restart">Restart</string>
+    <string name="bottles_board">Shelf with bottles: %1$d</string>
+    <string name="bottles_done_moves">Sorted with moves: %1$d.</string>
+    <string name="bottles_hints_used">Hints used: %1$d.</string>
+    <string name="bottles_variant_small">Small bottles</string>
+    <string name="bottles_variant_small_desc">Bottles of 4 or 5 doses, lifted and tipped to pour.</string>
+    <string name="bottles_variant_medium">Medium bottles</string>
+    <string name="bottles_variant_medium_desc">Taller bottles of 6 or 7 doses: more layers to sort.</string>
+    <string name="bottles_variant_large">Tall tubes</string>
+    <string name="bottles_variant_large_desc">Tubes of 8 to 12 doses. They stay on the shelf: a sponge drinks the liquid on top and squeezes it into the other tube.</string>
+    <string name="bottles_undo_left">Undo (%1$d)</string>
+    <string name="bottles_no_moves_title">No moves left</string>
+    <plurals name="bottles_no_moves_undo">
+        <item quantity="one">No pour is left. You can still undo %1$d time.</item>
+        <item quantity="other">No pour is left. You can still undo %1$d times.</item>
+    </plurals>
+    <string name="bottles_no_moves_undo_free">No pour is left. Undo a pour to try another way.</string>
+    <string name="bottles_no_moves_end">No pour is left and you cannot undo any more. Start this shelf over, choose other options or go back to the main menu.</string>
+</resources>

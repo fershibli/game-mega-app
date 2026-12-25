@@ -1,5 +1,6 @@
 package io.github.fershibli.megagames.ui.screens
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
@@ -32,9 +33,21 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.withFrameMillis
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,24 +63,79 @@ import io.github.fershibli.megagames.R
 import io.github.fershibli.megagames.core.AppLanguage
 import io.github.fershibli.megagames.core.ColorMode
 import io.github.fershibli.megagames.core.Difficulty
+import io.github.fershibli.megagames.core.Motion
+import io.github.fershibli.megagames.core.NameScroll
 import io.github.fershibli.megagames.core.OneHandZoom
+import io.github.fershibli.megagames.core.Pace
 import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.ui.components.ActionBar
+import io.github.fershibli.megagames.ui.components.AppAlertDialog
 import io.github.fershibli.megagames.ui.components.AppIcon
 import io.github.fershibli.megagames.ui.components.BigButton
 import io.github.fershibli.megagames.ui.components.BigDialog
 import io.github.fershibli.megagames.ui.components.ButtonStyle
+import io.github.fershibli.megagames.ui.components.DialogTitle
 import io.github.fershibli.megagames.ui.components.RoundIconButton
 import io.github.fershibli.megagames.ui.components.Stepper
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.LocalSettings
 import io.github.fershibli.megagames.ui.theme.Palette
+import io.github.fershibli.megagames.ui.theme.currentHaptics
 import kotlin.math.roundToInt
 
 /** Extra actions shown when Settings is opened from inside a game. */
-class InGameActions(val onResume: () -> Unit, val onNewGame: () -> Unit, val onMainMenu: () -> Unit)
+/**
+ * Buttons shown when the settings are opened during a game. Without [onNewGame] (pastimes) nothing can be lost, so leaving asks nothing.
+ * [onNewOptions] starts a new game of the same game choosing its rules, level and table again, without the main menu.
+ */
+class InGameActions(
+    val onResume: () -> Unit,
+    val onNewGame: (() -> Unit)?,
+    val onNewOptions: (() -> Unit)? = null,
+    val onLearn: (() -> Unit)? = null,
+    /**
+     * Forgets the game in progress of this game for good (null: nothing saved to forget). Named
+     * [deleteSaveOf] in the button; asked about in three steps before it runs.
+     */
+    val onDeleteSave: (() -> Unit)? = null,
+    val deleteSaveOf: String = "",
+    val onMainMenu: () -> Unit,
+)
+
+/** How long the "deleting" bar takes to fill. Until it is full, the person can still interrupt. */
+const val DELETE_SAVE_MILLIS = 4_000L
 
 const val PROJECT_URL = "https://github.com/fershibli/game-mega-app"
+
+/** Opens the project page (source code and documentation) in the browser. The app itself never connects. */
+private fun openProject(context: Context) {
+    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PROJECT_URL)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+}
+
+/** "Why Mili Games exists": the promise (free, no ads, ever) and how the app was made. */
+@Composable
+internal fun MissionDialog(onClose: () -> Unit) {
+    val p = LocalPalette.current
+    val context = LocalContext.current
+    AppAlertDialog(
+        onDismissRequest = onClose,
+        containerColor = p.surface,
+        title = { DialogTitle(stringResource(R.string.mission_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                for (id in listOf(R.string.mission_why, R.string.mission_promise, R.string.mission_ai, R.string.mission_open)) {
+                    Text(stringResource(id), style = MaterialTheme.typography.bodyLarge, color = p.text)
+                }
+            }
+        },
+        confirmButton = {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                BigButton(stringResource(R.string.close), onClose, Modifier.fillMaxWidth())
+                BigButton(stringResource(R.string.mission_source), { openProject(context) }, Modifier.fillMaxWidth(), style = ButtonStyle.SECONDARY)
+            }
+        },
+    )
+}
 
 /**
  * Settings. The list starts below a tall header so that the first options are already in the
@@ -79,12 +147,17 @@ fun SettingsScreen(
     onChange: (Settings) -> Unit,
     onClose: () -> Unit,
     inGame: InGameActions?,
+    /** Opens the first-run questions again (only offered from the menu, not during a game). */
+    onSetup: (() -> Unit)? = null,
 ) {
     val p = LocalPalette.current
     val left = LocalSettings.current.leftHanded
-    var confirmExit by remember { mutableStateOf(false) }
     var confirmNew by remember { mutableStateOf(false) }
+    var confirmOptions by remember { mutableStateOf(false) }
     var pickLanguage by remember { mutableStateOf(false) }
+    var showMission by remember { mutableStateOf(false) }
+    // The steps of "delete the saved game": 0 none, 1 warning, 2 confirmation, 3 the bar filling up.
+    var deleteStep by remember { mutableIntStateOf(0) }
 
     Column(Modifier.fillMaxSize().background(p.background)) {
         Box(Modifier.fillMaxWidth().height(68.dp).background(p.surface).padding(horizontal = 8.dp)) {
@@ -94,7 +167,7 @@ fun SettingsScreen(
             )
             RoundIconButton(
                 AppIcon.CLOSE, stringResource(R.string.close), inGame?.onResume ?: onClose,
-                Modifier.align(if (left) Alignment.CenterStart else Alignment.CenterEnd),
+                Modifier.align(if (left) AbsoluteAlignment.CenterLeft else AbsoluteAlignment.CenterRight),
             )
         }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
@@ -113,6 +186,9 @@ fun SettingsScreen(
                     )
                 }
 
+                inGame?.onLearn?.let { learn ->
+                    BigButton(stringResource(R.string.learn_to_play), learn, Modifier.fillMaxWidth(), icon = AppIcon.INFO, style = ButtonStyle.SECONDARY)
+                }
                 Section(stringResource(R.string.section_language)) {
                     val current = if (settings.language == AppLanguage.SYSTEM) stringResource(R.string.language_system) else settings.language.nativeName
                     BigButton(current, { pickLanguage = true }, Modifier.fillMaxWidth(), style = ButtonStyle.SECONDARY)
@@ -154,13 +230,58 @@ fun SettingsScreen(
 
                 Section(stringResource(R.string.default_difficulty)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Difficulty.entries.forEach { d ->
+                        Difficulty.STANDARD.forEach { d ->
                             BigButton(
                                 stringResource(d.label), { onChange(settings.copy(defaultDifficulty = d)) },
                                 Modifier.weight(1f), compact = true,
                                 style = if (settings.defaultDifficulty == d) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY,
                             )
                         }
+                    }
+                    Text(stringResource(R.string.default_difficulty_desc), style = MaterialTheme.typography.bodyMedium, color = p.textMuted)
+                }
+
+                Section(stringResource(R.string.section_pace_motion)) {
+                    ChoiceRow(stringResource(R.string.pace_title), Pace.entries, settings.pace, { stringResource(it.label) }, { stringResource(it.description) }) {
+                        onChange(settings.copy(pace = it))
+                    }
+                    ChoiceRow(stringResource(R.string.motion_title), Motion.entries, settings.motion, { stringResource(it.label) }, { stringResource(it.description) }) {
+                        onChange(settings.copy(motion = it))
+                    }
+                }
+
+                Section(stringResource(R.string.section_vibration)) {
+                    ToggleRow(stringResource(R.string.vibrate_moves), stringResource(R.string.vibrate_moves_desc), settings.vibrateMoves) {
+                        onChange(settings.copy(vibrateMoves = it))
+                    }
+                    ToggleRow(stringResource(R.string.vibrate_buttons), stringResource(R.string.vibrate_buttons_desc), settings.vibrateButtons) {
+                        onChange(settings.copy(vibrateButtons = it))
+                    }
+                    ToggleRow(stringResource(R.string.vibrate_alerts), stringResource(R.string.vibrate_alerts_desc), settings.vibrateAlerts) {
+                        onChange(settings.copy(vibrateAlerts = it))
+                    }
+                }
+
+                Section(stringResource(R.string.section_game_list)) {
+                    ToggleRow(stringResource(R.string.show_categories), stringResource(R.string.show_categories_desc), settings.showCategories) {
+                        onChange(settings.copy(showCategories = it))
+                    }
+                    ToggleRow(stringResource(R.string.show_game_names), stringResource(R.string.show_game_names_desc), settings.showGameNames) {
+                        onChange(settings.copy(showGameNames = it))
+                    }
+                    if (settings.showGameNames) {
+                        Text(stringResource(R.string.name_scroll_title), style = MaterialTheme.typography.titleMedium, color = p.text)
+                        NameScroll.entries.forEach { mode ->
+                            RadioCard(stringResource(mode.label), stringResource(mode.description), settings.nameScroll == mode) {
+                                onChange(settings.copy(nameScroll = mode))
+                            }
+                        }
+                    }
+                    ToggleRow(stringResource(R.string.recent_first), stringResource(R.string.recent_first_desc), settings.recentFirst) {
+                        onChange(settings.copy(recentFirst = it))
+                    }
+                    ToggleRow(stringResource(R.string.open_last_game), stringResource(R.string.open_last_game_desc), settings.openLastGame) {
+                        onChange(settings.copy(openLastGame = it))
                     }
                 }
 
@@ -170,10 +291,17 @@ fun SettingsScreen(
                     Text(stringResource(R.string.about_ai), style = MaterialTheme.typography.bodyMedium, color = p.textMuted)
                     Text(stringResource(R.string.about_version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodyMedium, color = p.textMuted)
                     val context = LocalContext.current
-                    BigButton(stringResource(R.string.about_open_project), {
-                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PROJECT_URL)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                    }, Modifier.fillMaxWidth(), style = ButtonStyle.SECONDARY)
+                    BigButton(stringResource(R.string.about_open_project), { openProject(context) }, Modifier.fillMaxWidth(), style = ButtonStyle.SECONDARY)
+                    if (onSetup != null) BigButton(stringResource(R.string.setup_again), onSetup, Modifier.fillMaxWidth(), style = ButtonStyle.SECONDARY)
                     BigButton(stringResource(R.string.reset_settings), { onChange(Settings()) }, Modifier.fillMaxWidth(), style = ButtonStyle.SECONDARY)
+                    BigButton(stringResource(R.string.mission_button), { showMission = true }, Modifier.fillMaxWidth(), icon = AppIcon.INFO, style = ButtonStyle.SECONDARY)
+                }
+                // Last of all, and only with a game open that has something saved.
+                if (inGame?.onDeleteSave != null) {
+                    BigButton(
+                        stringResource(R.string.delete_save_button, inGame.deleteSaveOf), { deleteStep = 1 },
+                        Modifier.fillMaxWidth().testTag("delete-save"), icon = AppIcon.TRASH, style = ButtonStyle.DANGER,
+                    )
                 }
                 Spacer(Modifier.height(24.dp))
             }
@@ -182,14 +310,22 @@ fun SettingsScreen(
             if (inGame != null) {
                 ActionBar {
                     BigButton(stringResource(R.string.resume), inGame.onResume, icon = AppIcon.CHECK)
-                    BigButton(stringResource(R.string.new_game), { confirmNew = true }, icon = AppIcon.NEW_GAME, style = ButtonStyle.SECONDARY)
+                    if (inGame.onNewGame != null) {
+                        BigButton(stringResource(R.string.new_game), { confirmNew = true }, icon = AppIcon.NEW_GAME, style = ButtonStyle.SECONDARY)
+                    }
                 }
-                BigButton(stringResource(R.string.main_menu), { confirmExit = true }, Modifier.fillMaxWidth(), icon = AppIcon.HOME, style = ButtonStyle.DANGER)
+                if (inGame.onNewOptions != null) {
+                    BigButton(stringResource(R.string.new_game_options), { confirmOptions = true }, Modifier.fillMaxWidth(), icon = AppIcon.NEW_GAME, style = ButtonStyle.SECONDARY)
+                }
+                // The game stays saved, so going to the menu needs no "are you sure?".
+                BigButton(stringResource(R.string.main_menu), inGame.onMainMenu, Modifier.fillMaxWidth(), icon = AppIcon.HOME, style = ButtonStyle.SECONDARY)
             } else {
                 BigButton(stringResource(R.string.done), onClose, Modifier.fillMaxWidth(), icon = AppIcon.CHECK)
             }
         }
     }
+
+    if (showMission) MissionDialog(onClose = { showMission = false })
 
     if (pickLanguage) {
         BigDialog(
@@ -206,15 +342,47 @@ fun SettingsScreen(
             primaryIndex = AppLanguage.entries.indexOf(settings.language),
         )
     }
-    if (confirmExit && inGame != null) {
+    if (confirmOptions && inGame != null) {
         BigDialog(
-            title = stringResource(R.string.leave_game_title),
-            message = stringResource(R.string.leave_game_message),
-            onDismiss = { confirmExit = false },
+            title = stringResource(R.string.new_game_title),
+            message = stringResource(R.string.new_game_message),
+            onDismiss = { confirmOptions = false },
             buttons = listOf(
-                stringResource(R.string.leave_game_yes) to { confirmExit = false; inGame.onMainMenu() },
-                stringResource(R.string.cancel) to { confirmExit = false },
+                stringResource(R.string.new_game_options) to { confirmOptions = false; inGame.onNewOptions?.invoke() },
+                stringResource(R.string.cancel) to { confirmOptions = false },
             ),
+        )
+    }
+    if (deleteStep == 1 && inGame != null) {
+        BigDialog(
+            title = stringResource(R.string.delete_save_warn_title),
+            message = stringResource(R.string.delete_save_warn_message, inGame.deleteSaveOf),
+            onDismiss = { deleteStep = 0 },
+            buttons = listOf(
+                stringResource(R.string.delete_save_understood) to { deleteStep = 2 },
+                stringResource(R.string.cancel) to { deleteStep = 0 },
+            ),
+        )
+    }
+    if (deleteStep == 2 && inGame != null) {
+        // The safe answer is the highlighted one; the one that deletes is red.
+        BigDialog(
+            title = stringResource(R.string.delete_save_confirm_title),
+            message = stringResource(R.string.delete_save_confirm_message, inGame.deleteSaveOf),
+            onDismiss = { deleteStep = 0 },
+            buttons = listOf(
+                stringResource(R.string.delete_save_yes) to { deleteStep = 3 },
+                stringResource(R.string.delete_save_no) to { deleteStep = 0 },
+            ),
+            primaryIndex = 1,
+            dangerIndex = 0,
+        )
+    }
+    if (deleteStep == 3 && inGame != null) {
+        DeleteSaveProgress(
+            gameName = inGame.deleteSaveOf,
+            onInterrupt = { deleteStep = 0 },
+            onDone = { deleteStep = 0; inGame.onDeleteSave?.invoke() },
         )
     }
     if (confirmNew && inGame != null) {
@@ -223,11 +391,84 @@ fun SettingsScreen(
             message = stringResource(R.string.new_game_message),
             onDismiss = { confirmNew = false },
             buttons = listOf(
-                stringResource(R.string.new_game) to { confirmNew = false; inGame.onNewGame() },
+                stringResource(R.string.new_game) to { confirmNew = false; inGame.onNewGame?.invoke() },
                 stringResource(R.string.cancel) to { confirmNew = false },
             ),
         )
     }
+}
+
+/**
+ * The last step of deleting a saved game: a bar that fills over [DELETE_SAVE_MILLIS] (a pause to
+ * think again, not real work) and a big "Interrupt". Only when it is full does [onDone] run.
+ * Leaving the dialog any other way is the same as interrupting.
+ */
+@Composable
+private fun DeleteSaveProgress(gameName: String, onInterrupt: () -> Unit, onDone: () -> Unit) {
+    val p = LocalPalette.current
+    var progress by remember { mutableFloatStateOf(0f) }
+    val done by rememberUpdatedState(onDone)
+    LaunchedEffect(Unit) {
+        val start = withFrameMillis { it }
+        while (progress < 1f) {
+            val now = withFrameMillis { it }
+            progress = ((now - start).toFloat() / DELETE_SAVE_MILLIS).coerceIn(0f, 1f)
+        }
+        done()
+    }
+    val title = stringResource(R.string.delete_save_progress_title)
+    AppAlertDialog(
+        onDismissRequest = onInterrupt,
+        containerColor = p.surface,
+        title = { DialogTitle(title) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(stringResource(R.string.delete_save_progress_message, gameName), style = MaterialTheme.typography.bodyLarge, color = p.text)
+                val shape = RoundedCornerShape(14.dp)
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(28.dp)
+                        .testTag("delete-save-bar")
+                        .clip(shape)
+                        .background(p.surfaceAlt)
+                        .border(2.dp, p.outline, shape)
+                        .semantics {
+                            contentDescription = title
+                            progressBarRangeInfo = ProgressBarRangeInfo(progress, 0f..1f)
+                        },
+                ) {
+                    Box(Modifier.fillMaxHeight().fillMaxWidth(progress).background(p.danger))
+                }
+            }
+        },
+        confirmButton = {
+            BigButton(stringResource(R.string.delete_save_interrupt), onInterrupt, Modifier.fillMaxWidth(), icon = AppIcon.CLOSE)
+        },
+    )
+}
+
+/** A title, one big button per option (the chosen one highlighted) and what the chosen option does. */
+@Composable
+private fun <T> ChoiceRow(
+    title: String,
+    options: List<T>,
+    selected: T,
+    label: @Composable (T) -> String,
+    description: @Composable (T) -> String,
+    onSelect: (T) -> Unit,
+) {
+    val p = LocalPalette.current
+    Text(title, style = MaterialTheme.typography.titleMedium, color = p.text)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        options.forEach { option ->
+            BigButton(
+                label(option), { onSelect(option) }, Modifier.weight(1f), compact = true,
+                style = if (option == selected) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY,
+            )
+        }
+    }
+    Text(description(selected), style = MaterialTheme.typography.bodyMedium, color = p.textMuted)
 }
 
 @Composable
@@ -265,12 +506,13 @@ private fun ScaleRow(label: String, value: Float, onValue: (Float) -> Unit) {
 
 @Composable
 private fun ToggleRow(title: String, description: String, checked: Boolean, onChecked: (Boolean) -> Unit) {
+    val haptics = currentHaptics
     val p = LocalPalette.current
     Row(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .toggleable(checked, role = Role.Switch, onValueChange = onChecked)
+            .toggleable(checked, role = Role.Switch) { haptics.button(); onChecked(it) }
             .padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

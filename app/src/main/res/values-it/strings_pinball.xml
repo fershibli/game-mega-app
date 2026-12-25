@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_pinball">Flipper</string>
+    <string name="howto_pinball">Lancia la pallina e tieni premuti Sinistra e Destra per alzare le palette. Colpisci bumper, stelle e bersagli per fare punti.</string>
+    <string name="pinball_points">Punti: %1$s</string>
+    <string name="pinball_trophy">Nuovo record</string>
+    <string name="pinball_balls">Palline: %1$d</string>
+    <string name="pinball_left">◀ Sinistra</string>
+    <string name="pinball_right">Destra ▶</string>
+    <string name="pinball_tilt">Scuoti</string>
+    <string name="pinball_left_description">Paletta sinistra: tieni premuto per alzare</string>
+    <string name="pinball_right_description">Paletta destra: tieni premuto per alzare</string>
+    <string name="pinball_tilt_description">Scuoti il tavolo per liberare una pallina bloccata</string>
+    <string name="pinball_continue">Continua</string>
+    <string name="pinball_serve">Metti la pallina</string>
+    <string name="pinball_ready">Tieni premuti Sinistra e Destra per muovere le palette.</string>
+    <string name="pinball_next">Pronto per la prossima pallina?</string>
+    <string name="pinball_lost">La pallina è caduta. Palline: %1$d.</string>
+    <string name="pinball_saved">Salvata! La pallina torna.</string>
+    <string name="pinball_all_stars">Tutte e quattro le stelle! Bonus +500.</string>
+    <string name="pinball_paused">In pausa</string>
+    <string name="pinball_board">Tavolo del flipper</string>
+    <string name="pinball_new_best">Nuovo record per questo livello!</string>
+    <string name="pinball_final">Punti: %1$d. Record: %2$d.</string>
+    <string name="pinball_launch">Lancia</string>
+    <string name="pinball_double">Punti doppi</string>
+    <string name="pinball_all_lanes">Tutte e tre le corsie accese! Punti ×2 finché non perdi questa pallina.</string>
+    <string name="pinball_all_targets">Tutti e tre i bersagli abbattuti! Bonus +400.</string>
+    <string name="pinball_strength">Forza</string>
+    <string name="pinball_strength_description">Forza del lancio: %1$d%%</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_cards">纸牌</string>
+    <string name="category_board">棋类</string>
+    <string name="category_puzzles">益智</string>
+    <string name="category_calm_action">技巧游戏</string>
+    <string name="category_pastimes">休闲</string>
+    <string name="choose_variant">你按哪种规则玩？</string>
+
+    <!-- Settings: order of the home screen -->
+    <string name="section_game_list">游戏列表</string>
+    <string name="show_categories">按类别分组</string>
+    <string name="show_categories_desc">游戏按类别分组显示：纸牌、棋类、益智……关闭后显示为一个列表。</string>
+    <string name="show_game_names">显示游戏名称</string>
+    <string name="show_game_names_desc">每张图片底部的条带上显示游戏名称。名称太长时以“…”结尾。</string>
+    <string name="name_scroll_title">长名称何时滚动</string>
+    <string name="name_scroll_hold">长按时</string>
+    <string name="name_scroll_hold_desc">长按一个游戏即可阅读完整名称。</string>
+    <string name="name_scroll_after">停止滚动时</string>
+    <string name="name_scroll_after_desc">停止滚动后，屏幕上的长名称依次滚动一遍。</string>
+    <string name="name_scroll_always">始终</string>
+    <string name="name_scroll_always_desc">列表静止时，屏幕上的长名称轮流滚动。</string>
+    <string name="recent_first">最近玩的在前</string>
+    <string name="recent_first_desc">你打开的游戏会移到所在分类的最前面，这个分类也会移到列表最前面。其余顺序不变，所以常玩的游戏会留在上面。</string>
+    <string name="open_last_game">打开时进入上次的游戏</string>
+    <string name="open_last_game_desc">打开应用时会回到上次玩的游戏，并询问是否继续。关闭时进入主菜单。两种情况下游戏都会保存。</string>
+</resources>

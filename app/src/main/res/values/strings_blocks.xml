@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_blocks">Block puzzle</string>
+    <string name="howto_blocks">Drag pieces onto the board and fill rows or columns to clear them. The game ends when no piece fits.</string>
+    <string name="blocks_score">Score: %1$d · Best: %2$d</string>
+    <string name="blocks_rotate">Turn piece</string>
+    <string name="blocks_no_fit">No piece fits anymore</string>
+    <string name="blocks_final">Score: %1$d\nBest score: %2$d</string>
+    <string name="blocks_new_best">A new best score!</string>
+    <string name="blocks_combo">Combo\u00A0×%1$d</string>
+</resources>

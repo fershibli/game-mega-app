@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_bottles">زجاجات الألوان</string>
+    <string name="howto_bottles">افصل الألوان حتى تحمل كل زجاجة لونًا واحدًا. المس زجاجة ثم مكان الصب: فوق اللون نفسه أو في زجاجة فارغة.</string>
+    <string name="bottles_moves">الحركات: %1$d</string>
+    <string name="bottles_par">الأدنى: %1$d</string>
+    <string name="bottles_record">الرقم القياسي: %1$d</string>
+    <string name="bottles_done_par">الحد الأدنى التقديري للحركات: %1$d.</string>
+    <string name="bottles_new_record">رقم قياسي جديد: حركات أقل من الحد الأدنى!</string>
+    <string name="bottles_pick">المس الآن الزجاجة التي تصب فيها.</string>
+    <string name="bottles_cannot">هذه الزجاجة لا تقبل هذا اللون: فقط اللون نفسه أو زجاجة فارغة.</string>
+    <string name="bottles_hint_move">صب من الزجاجة المحاطة بدائرة في الزجاجة المحاطة بخط متقطع.</string>
+    <string name="bottles_stuck">لا مخرج من هنا. استخدم «تراجع» أو «من البداية».</string>
+    <string name="bottles_done">تم فصل كل الألوان!</string>
+    <string name="bottles_restart">من البداية</string>
+    <string name="bottles_board">رف عليه زجاجات: %1$d</string>
+    <string name="bottles_done_moves">تم الفصل بعدد حركات: %1$d.</string>
+    <string name="bottles_hints_used">التلميحات المستخدمة: %1$d.</string>
+    <string name="bottles_variant_small">زجاجات صغيرة</string>
+    <string name="bottles_variant_small_desc">زجاجات من 4 أو 5 جرعات، تُرفع وتُمال للصب.</string>
+    <string name="bottles_variant_medium">زجاجات متوسطة</string>
+    <string name="bottles_variant_medium_desc">زجاجات أطول من 6 أو 7 جرعات: طبقات أكثر للفرز.</string>
+    <string name="bottles_variant_large">أنابيب طويلة</string>
+    <string name="bottles_variant_large_desc">أنابيب من 8 إلى 12 جرعة. تبقى على الرف: إسفنجة تمتص السائل العلوي وتعصره في الأنبوب الآخر.</string>
+    <string name="bottles_undo_left">تراجع (%1$d)</string>
+    <string name="bottles_no_moves_title">لا توجد حركات</string>
+    <plurals name="bottles_no_moves_undo">
+        <item quantity="zero">لم يعد هناك سكب ممكن. ما زال بإمكانك التراجع %1$d مرة.</item>
+        <item quantity="one">لم يعد هناك سكب ممكن. ما زال بإمكانك التراجع مرة واحدة (%1$d).</item>
+        <item quantity="two">لم يعد هناك سكب ممكن. ما زال بإمكانك التراجع مرتين (%1$d).</item>
+        <item quantity="few">لم يعد هناك سكب ممكن. ما زال بإمكانك التراجع %1$d مرات.</item>
+        <item quantity="many">لم يعد هناك سكب ممكن. ما زال بإمكانك التراجع %1$d مرة.</item>
+        <item quantity="other">لم يعد هناك سكب ممكن. ما زال بإمكانك التراجع %1$d مرة.</item>
+    </plurals>
+    <string name="bottles_no_moves_undo_free">لم يعد هناك سكب ممكن. تراجع عن سكبة لتجرب طريقًا آخر.</string>
+    <string name="bottles_no_moves_end">لم يعد هناك سكب ممكن ولم يعد بإمكانك التراجع. ابدأ هذا الرف من البداية، أو اختر خيارات أخرى، أو عد إلى القائمة الرئيسية.</string>
+</resources>

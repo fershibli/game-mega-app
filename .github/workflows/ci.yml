@@ -2,8 +2,13 @@
 # together with their SHA-256 checksums so anyone can verify what CI produced.
 name: CI
 
+# Once per change: a push to a pull request's branch already starts the pull_request run, so
+# pushes only start CI on stag and main. Running both doubled the downloads from Maven Central
+# and made "429 Too Many Requests" more likely. The robot that updates open pull requests
+# (sync-prs.yml) starts CI on their branches with workflow_dispatch.
 on:
   push:
+    branches: [main, stag]
   pull_request:
   workflow_dispatch:
 
@@ -24,18 +29,68 @@ jobs:
       # Makes sure gradle-wrapper.jar is the official one published by Gradle.
       - uses: gradle/actions/wrapper-validation@v6
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
 
+      # By default only the default branch (main) saves the Gradle cache, and main is rarely
+      # pushed: no run found a cache to restore, so every run downloaded everything again. stag
+      # saves it too, and pull requests to stag restore stag's cache.
       - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/stag' }}
+
+      # Robolectric downloads the Android it runs the UI tests on (one jar of about 200 MB) by
+      # itself, outside Gradle, so the Gradle cache doesn't keep it. It is kept here, one entry
+      # per Robolectric version, saved by stag and main like the Gradle cache.
+      - name: Robolectric version
+        id: robolectric
+        run: echo "version=$(sed -n 's/^robolectric = "\(.*\)"$/\1/p' gradle/libs.versions.toml)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore Robolectric's Android jars
+        id: robolectric-jars
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-jars-${{ steps.robolectric.outputs.version }}
 
       - name: Unit tests, UI tests (Robolectric) and lint
         run: ./gradlew --no-daemon testDebugUnitTest lintDebug
 
+      - name: Save Robolectric's Android jars
+        if: >-
+          !cancelled() && steps.robolectric-jars.outputs.cache-hit != 'true'
+          && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/stag')
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-jars-${{ steps.robolectric.outputs.version }}
+
       - name: Build APKs
         run: ./gradlew --no-daemon assembleDebug assembleRelease
+
+      # The app should stay far lighter than the usual card and puzzle apps (20-60 MB): every
+      # picture is drawn in code. A warning shows up past 10 MB and the build fails past 20 MB,
+      # time to think about compressing assets before it reaches phones with little space.
+      - name: APK size budget
+        run: |
+          warn=$((10 * 1024 * 1024)); limit=$((20 * 1024 * 1024))
+          echo "| APK | Size |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          for apk in app/build/outputs/apk/release/*.apk; do
+            size=$(stat -c %s "$apk")
+            echo "| $(basename "$apk") | $((size / 1024)) KB |" >> "$GITHUB_STEP_SUMMARY"
+            echo "$(basename "$apk"): $((size / 1024)) KB"
+            if [ "$size" -gt "$limit" ]; then
+              echo "::error file=$apk::The release APK is $((size / 1024)) KB, over the 20 MB budget."
+              status=1
+            elif [ "$size" -gt "$warn" ]; then
+              echo "::warning file=$apk::The release APK is $((size / 1024)) KB, over the 10 MB warning line."
+            fi
+          done
+          exit $status
 
       - name: Checksums
         run: |

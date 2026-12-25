@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_pinball">Пинбол</string>
+    <string name="howto_pinball">Запустите шарик и удерживайте «Левый» и «Правый», чтобы поднимать флипперы. Попадайте в бамперы, звёзды и мишени ради очков.</string>
+    <string name="pinball_points">Очки: %1$s</string>
+    <string name="pinball_trophy">Новый рекорд</string>
+    <string name="pinball_balls">Шарики: %1$d</string>
+    <string name="pinball_left">◀ Левый</string>
+    <string name="pinball_right">Правый ▶</string>
+    <string name="pinball_tilt">Тряска</string>
+    <string name="pinball_left_description">Левый флиппер: удерживайте, чтобы поднять</string>
+    <string name="pinball_right_description">Правый флиппер: удерживайте, чтобы поднять</string>
+    <string name="pinball_tilt_description">Потрясти стол, чтобы освободить застрявший шарик</string>
+    <string name="pinball_continue">Продолжить</string>
+    <string name="pinball_serve">Поставить шарик</string>
+    <string name="pinball_ready">Удерживайте «Левый» и «Правый», чтобы двигать флипперы.</string>
+    <string name="pinball_next">Готовы к следующему шарику?</string>
+    <string name="pinball_lost">Шарик упал. Шарики: %1$d.</string>
+    <string name="pinball_saved">Спасён! Шарик возвращается.</string>
+    <string name="pinball_all_stars">Все четыре звезды! Бонус +500.</string>
+    <string name="pinball_paused">Пауза</string>
+    <string name="pinball_board">Стол пинбола</string>
+    <string name="pinball_new_best">Новый рекорд на этом уровне!</string>
+    <string name="pinball_final">Очки: %1$d. Рекорд: %2$d.</string>
+    <string name="pinball_launch">Запустить</string>
+    <string name="pinball_double">Двойные очки</string>
+    <string name="pinball_all_lanes">Все три дорожки горят! Очки ×2, пока этот шарик в игре.</string>
+    <string name="pinball_all_targets">Все три мишени сбиты! Бонус +400.</string>
+    <string name="pinball_strength">Сила</string>
+    <string name="pinball_strength_description">Сила запуска: %1$d%%</string>
+</resources>

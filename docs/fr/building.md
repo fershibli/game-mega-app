@@ -58,6 +58,8 @@ Réduisez-les ensuite avant le commit : `python3 scripts/optimize_screenshots.py
 
 Pour en ajouter une, ajoutez un `@Test` dans `app/src/test/.../ScreenshotTest.kt` avec `shot(...)` ou `gameShot(...)`.
 
+Les images en haut du README et sa grille de jeux (`docs/screenshots/readme/`) sont faites à partir de ces captures : lancez aussi la commande ci-dessus avec `--tests '*ReadmeTourTest*'` (les images de la visite animée), puis `python3 scripts/readme_images.py`. Pour ajouter un jeu à la grille, ajoutez-le à `GAMES` dans ce script.
+
 ## Benchmarks de l’IA
 
 ```bash
@@ -77,7 +79,7 @@ Le [pipeline de déploiement](#versionnage-et-déploiement) signe chaque APK et 
 **En local** : avec le fichier de la clé (issu d’une sauvegarde), créez `keystore.properties` à la racine du projet (ignoré par git) :
 
 ```properties
-storeFile=megagames-release.p12
+storeFile=miligames-release.p12
 storePassword=...
 keyAlias=megagames
 keyPassword=...
@@ -108,7 +110,7 @@ La première version est `1.0.0`. Branches :
 À chaque version :
 
 1. `versioning.yml` lit les commits depuis la dernière étiquette stable, choisit l’incrément, rédige des notes regroupées (changements incompatibles, nouveautés, corrections, performances, autres) et pousse une étiquette annotée `vX.Y.Z`.
-2. `deploy.yml` récupère cette étiquette, lance les tests et lint, compile l’APK final avec `-PappVersion=X.Y.Z`, le signe, le **vérifie** (signature, `versionName`, aucune autorisation demandée) et publie une Release GitHub avec `MegaGames-vX.Y.Z.apk`, `SHA256SUMS.txt` et les notes.
+2. `deploy.yml` récupère cette étiquette, lance les tests et lint, compile l’APK final avec `-PappVersion=X.Y.Z`, le signe, le **vérifie** (signature, `versionName`, aucune autorisation demandée) et publie une Release GitHub avec `MiliGames-vX.Y.Z.apk`, `SHA256SUMS.txt` et les notes.
 
 Le `versionCode` Android est dérivé de la version pour toujours augmenter : `MAJEUR×1 000 000 + MINEUR×10 000 + CORRECTIF×100 + n`, où `n` est le numéro de la rc, ou 99 pour la version finale (ainsi `1.5.0-rc.2` < `1.5.0`). MINEUR et CORRECTIF doivent rester inférieurs à 100.
 
@@ -146,7 +148,7 @@ Les dictionnaires sont en texte brut dans `app/src/main/assets/crossword/<langue
 RÉPONSE|Une définition courte et bienveillante
 ```
 
-- Des mots du quotidien de 2 à 13 lettres (chinois : 2 à 4 caractères), sans noms propres demandant des connaissances particulières.
+- Des mots du quotidien de 2 à 13 lettres (chinois : 2 à 4 caractères ; japonais : 2 à 6 kana, en katakana), sans noms propres demandant des connaissances particulières.
 - Les définitions doivent être bienveillantes et sans ambiguïté — pensez à une personne de quatre-vingts ans.
 - Les accents sont permis dans les réponses ; ils sont retirés automatiquement (l’espagnol garde le Ñ).
 - Les lignes commençant par `#` sont des commentaires. `CrosswordTest` vérifie que chaque dictionnaire garde au moins 120 mots utilisables.
@@ -166,3 +168,5 @@ RÉPONSE|Une définition courte et bienveillante
 3. Écrivez l’écran avec `LoadGame(host, State.serializer(), create = { ... })` et `GameLayout(status, controls) { plateau }` ; appelez `host.finish(GameOutcome(...))` à la fin.
 4. Branchez-le dans `GameContent.kt` et dessinez sa vignette dans `ui/art/Thumbnails.kt`.
 5. Ajoutez un test de capture d’écran et documentez les règles dans les cinq guides d’utilisation.
+
+Quand une pull request vers `stag` est fusionnée, le workflow **Sync open PRs** (`sync-prs.yml`) fusionne `stag` dans chaque autre pull request ouverte qui a désormais un conflit. Si les conflits ne touchent que les listes de jeux (`GameId`, `GameContent.kt`, `Thumbnails.kt`, `ScreenshotTest.kt` et le changelog), il garde les deux côtés (`scripts/merge_game_lists.py`), vérifie que tout compile, pousse la fusion et lance la CI. Tout autre conflit est listé dans le résumé de l’exécution pour qu’une personne le règle.

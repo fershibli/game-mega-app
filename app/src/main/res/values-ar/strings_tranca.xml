@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_tranca">ترانكا (كاناستا)</string>
+    <string name="howto_tranca">ضع متتاليات من الشكل نفسه أو مجموعات من القيمة نفسها. كل 2 جوكر، و3 الحمراء تمنح نقاطًا، و3 السوداء تقفل الكومة.</string>
+    <string name="tranca_meld">ضع على الطاولة</string>
+    <string name="tranca_prompt_draw">دورك: اسحب ورقة، أو خذ الكومة إذا دخلت ورقتها العليا في مجموعة</string>
+    <string name="tranca_prompt_locked">ورقة 3 سوداء تقفل الكومة: اسحب ورقة</string>
+    <string name="tranca_prompt_play">اختر 3 أوراق أو أكثر لتضعها على الطاولة، أو ورقة واحدة لترميها</string>
+    <string name="tranca_prompt_add">المس إحدى مجموعاتك لتضيف إليها الأوراق المختارة</string>
+    <string name="tranca_err_invalid">هذه الأوراق لا تكوّن مجموعة: متتالية من الشكل نفسه من 4 إلى الآس، أو ثلاث أوراق من القيمة نفسها، مع ورقة 2 جوكر واحدة على الأكثر ومن دون 3.</string>
+    <string name="tranca_err_pile">يجب أن تدخل الورقة العليا من الكومة في مجموعة: اختر ورقتين تناسبانها، أو المس إحدى مجموعاتك.</string>
+    <string name="tranca_err_locked">ورقة 3 سوداء تقفل الكومة: لا يأخذها أحد حتى تغطيها ورقة أخرى.</string>
+    <string name="tranca_your_games">مجموعاتك</string>
+    <string name="tranca_our_games">مجموعاتنا</string>
+    <string name="tranca_their_games">مجموعاتهم</string>
+    <string name="tranca_red_threes">أوراق 3 الحمراء: %1$s</string>
+    <string name="tranca_locked">مقفلة</string>
+    <string name="tutorial_tranca_goal">الهدف: أن تضع مجموعات على الطاولة وتتخلص من أوراقك. المجموعة متتالية من الشكل نفسه مثل 4♥ 5♥ 6♥، أو ثلاث أوراق من القيمة نفسها.</string>
+    <string name="tutorial_tranca_pile">لا تؤخذ الكومة إلا إذا دخلت ورقتها العليا في مجموعة فورًا. في الأعلى ورقة 8♠.</string>
+    <string name="tutorial_tranca_choose_set">معك 8♣ و8♦: مع 8♠ تصبح ثلاث أوراق من القيمة نفسها.</string>
+    <string name="tutorial_tranca_take">المس الكومة. تذهب أوراق 8 الثلاث إلى الطاولة، وتأتي بقية الكومة إلى يدك.</string>
+    <string name="tutorial_tranca_choose_run">جاءت 4♥ مع الكومة. اختر 4♥ 5♥ 6♥.</string>
+    <string name="tutorial_tranca_meld">المس «ضع على الطاولة». تذهب المتتالية إلى الطاولة.</string>
+    <string name="tutorial_tranca_wild">كل ورقة 2 جوكر: تأخذ مكان أي ورقة، واحدة في كل مجموعة.</string>
+    <string name="tutorial_tranca_canasta">7 أوراق أو أكثر تصنع كاناستا. من دون 2 جوكر تكون نظيفة وتساوي 200، ومعها 100.</string>
+    <string name="tutorial_tranca_red">أوراق 3 الحمراء تنزل وحدها وتأخذ ورقة أخرى بدلها. كل واحدة تساوي 100 إذا صنع فريقك كاناستا، وتخصم 100 إن لم يصنع.</string>
+    <string name="tutorial_tranca_black">أوراق 3 السوداء لا تدخل أبدًا في مجموعة. اختر 3♠.</string>
+    <string name="tutorial_tranca_discard">المس «ارمِ ورقة». ورقة 3 سوداء في الأعلى تقفل الكومة: لا يستطيع الكمبيوتر أخذها.</string>
+    <string name="tutorial_tranca_end">عندما تنتهي أوراق يدك، تأخذ الاحتياط. لتنهي اللعب تحتاج إلى كاناستا نظيفة. لعبًا ممتعًا!</string>
+</resources>

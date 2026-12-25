@@ -1,21 +1,21 @@
 <div align="center">
 
-# Mega Games
+# Mili Games
 
-**Ten classic games in one tiny, private Android app — designed for older adults.**
+**64 classic games in one tiny, private Android app — designed for older adults.**
 
-Sudoku · Solitaire · Buraco · Backgammon · Mahjong · Reversi · Crossword · Pipes · Connect · Dots
+Cards (13) · Board games (14) · Puzzles (27) · Dexterity games (5) · Pastimes (5)
 
-🌐 **English** · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [中文](README.zh-CN.md)
+🌐 **English** · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
 [![CI](https://github.com/fershibli/game-mega-app/actions/workflows/ci.yml/badge.svg)](https://github.com/fershibli/game-mega-app/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/fershibli/game-mega-app?include_prereleases&sort=semver)](https://github.com/fershibli/game-mega-app/releases)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
-![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-3DDC84)
-![APK about 1.3 MB](https://img.shields.io/badge/APK-~1.3%20MB-blue)
+![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84)
+![APK about 4.5 MB](https://img.shields.io/badge/APK-~4.5%20MB-blue)
 ![No permissions](https://img.shields.io/badge/permissions-none-brightgreen)
 
-<img src="docs/screenshots/home.png" width="220" alt="Home screen with game thumbnails"> <img src="docs/screenshots/game_mahjong_easy.png" width="220" alt="Mahjong"> <img src="docs/screenshots/game_backgammon.png" width="220" alt="Backgammon">
+<img src="docs/screenshots/readme/banner.png" alt="The home screen, one picture per category">
 
 </div>
 
@@ -29,42 +29,160 @@ Sudoku · Solitaire · Buraco · Backgammon · Mahjong · Reversi · Crossword �
 3. [Made for older adults](#made-for-older-adults)
 4. [Install](#install)
 5. [Why you can trust it](#why-you-can-trust-it)
-6. [Screenshots](#screenshots)
-7. [Documentation](#documentation)
-8. [Build from source](#build-from-source)
-9. [Made with AI assistance](#made-with-ai-assistance)
-10. [License](#license)
+6. [Documentation](#documentation)
+7. [Build from source](#build-from-source)
+8. [Made with AI assistance](#made-with-ai-assistance)
+9. [License](#license)
 
 ## Highlights
 
-- **10 games**, each with **Easy / Medium / Hard**.
+<table>
+<tr>
+<td width="300" valign="top"><img src="docs/screenshots/readme/tour.webp" width="280" alt="A short tour through the categories, ending with Pet friend opening"></td>
+<td valign="top">
+
+- **64 games** in five categories, most of them with **Easy / Medium / Hard**.
 - **Puzzles are generated on the fly** (Sudoku, Mahjong, Pipes, Connect, Crossword…), so they never repeat — and every generated puzzle is **guaranteed to be solvable**.
-- **Real computer opponents** written specifically for Backgammon, Buraco and Reversi.
+- **Computer opponents** in every card and board game played against someone, or **take turns** with other people on the same phone.
 - **Pinch to zoom on every game**, plus one-finger zoom for one-hand mode.
-- **Automatic save**: close the app by accident and it offers to pick up exactly where you left off.
-- **5 languages**: English, Portuguese (Brazil), Spanish, French and Simplified Chinese — the interface *and* the crossword dictionaries.
-- **Tiny and light**: about **1.3 MB**, native Kotlin + Jetpack Compose, no game engine, no images — all art is vector-drawn in code.
+- **Automatic save**: close the app by accident and it offers to pick up exactly where you left off (turn on **Open the last game on start** in Settings to see it as soon as the app opens).
+- **10 languages**: English, Portuguese (Brazil), Spanish, French, Italian, German, Russian, Japanese, Simplified Chinese and Arabic — the interface *and* the crossword dictionaries.
+- **Tiny and light**: about **4.5 MB**, native Kotlin + Jetpack Compose, no game engine, no images — all art is vector-drawn in code.
+
+</td>
+</tr>
+</table>
 
 ## The games
 
-| | Game | What it is | How difficulty changes |
-|---|---|---|---|
-| <img src="docs/screenshots/game_sudoku.png" width="70"> | **Sudoku** | Classic 9×9 number puzzle with notes, hints and undo | 40 → 32 → 26 starting numbers; mistakes shown in red on Easy/Medium |
-| <img src="docs/screenshots/game_solitaire.png" width="70"> | **Solitaire** | Klondike; tap a card and it moves to the best place | Draw 1 → draw 3 → draw 3 with only 3 passes |
-| <img src="docs/screenshots/game_buraco.png" width="70"> | **Buraco** | Brazilian rummy against the computer (two decks, 2s are wild, mortos, canastas) | Smarter computer: takes the pile wisely, guards its wild cards, avoids feeding you |
-| <img src="docs/screenshots/game_backgammon.png" width="70"> | **Backgammon** | Full rules (bar, hitting, bearing off, gammons) | Computer from "casual" to a one-roll look-ahead (expectimax) |
-| <img src="docs/screenshots/game_mahjong_easy.png" width="70"> | **Mahjong** | Mahjong solitaire with 3D tiles; blocked tiles are dimmed | 48 → 96 → 144 tiles (classic turtle) |
-| <img src="docs/screenshots/game_reversi.png" width="70"> | **Reversi** | Othello against the computer; legal moves are shown | Alpha-beta search depth 1 → 3 → 6 (perfect endgame) |
-| <img src="docs/screenshots/game_crossword_easy.png" width="70"> | **Crossword** | New crossword every time, in your language | Letter bank → full keyboard; error highlighting off on Hard |
-| <img src="docs/screenshots/game_pipes.png" width="70"> | **Pipes** | Turn pipe pieces until water reaches everything | 5×5 → 7×7 → 9×9 |
-| <img src="docs/screenshots/game_connect.png" width="70"> | **Connect** | Join dots of the same color without crossing lines | 5×5/4 colors → 7×7/6 → 9×9/8, must fill the board on Medium/Hard |
-| <img src="docs/screenshots/game_dots.png" width="70"> | **Dots** | Connect same-colored dots; close a square to clear a color | Bigger board, more colors, fewer moves |
+### 🃏 Cards · 13
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/solitaire.png" width="140" alt="Solitaire"><br><sub><b>Solitaire</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/buraco.png" width="140" alt="Buraco (canasta)"><br><sub><b>Buraco (canasta)</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/cacheta.png" width="140" alt="Cacheta (rummy)"><br><sub><b>Cacheta (rummy)</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/truco.png" width="140" alt="Truco (bluff)"><br><sub><b>Truco (bluff)</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/spider.png" width="140" alt="Spider"><br><sub><b>Spider</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/freecell.png" width="140" alt="Free Cells"><br><sub><b>Free Cells</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pyramid.png" width="140" alt="Pyramid"><br><sub><b>Pyramid</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/sueca.png" width="140" alt="Sueca (trumps)"><br><sub><b>Sueca (trumps)</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/bisca.png" width="140" alt="Bisca (briscola)"><br><sub><b>Bisca (briscola)</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/hearts.png" width="140" alt="Hearts"><br><sub><b>Hearts</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/escova.png" width="140" alt="Escova (scopa)"><br><sub><b>Escova (scopa)</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/domino.png" width="140" alt="Dominoes"><br><sub><b>Dominoes</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/tranca.png" width="140" alt="Tranca (canasta)"><br><sub><b>Tranca (canasta)</b></sub></td>
+<td width="20%"></td>
+<td width="20%"></td>
+</tr>
+</table>
+
+### ♟️ Board games · 14
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/backgammon.png" width="140" alt="Backgammon"><br><sub><b>Backgammon</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/reversi.png" width="140" alt="Reversi"><br><sub><b>Reversi</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/checkers.png" width="140" alt="Checkers"><br><sub><b>Checkers</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/chess.png" width="140" alt="Chess"><br><sub><b>Chess</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/xiangqi.png" width="140" alt="Chinese chess"><br><sub><b>Chinese chess</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/janggi.png" width="140" alt="Korean chess"><br><sub><b>Korean chess</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/shogi.png" width="140" alt="Shogi"><br><sub><b>Shogi</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/go.png" width="140" alt="Go"><br><sub><b>Go</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/gomoku.png" width="140" alt="Gomoku"><br><sub><b>Gomoku</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/fourinrow.png" width="140" alt="Four in a row"><br><sub><b>Four in a row</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/ludo.png" width="140" alt="Ludo"><br><sub><b>Ludo</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/morris.png" width="140" alt="Nine Men’s Morris"><br><sub><b>Nine Men’s Morris</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/mancala.png" width="140" alt="Mancala"><br><sub><b>Mancala</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/battleship.png" width="140" alt="Battleship"><br><sub><b>Battleship</b></sub></td>
+<td width="20%"></td>
+</tr>
+</table>
+
+### 🧩 Puzzles · 27
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/sudoku.png" width="140" alt="Sudoku"><br><sub><b>Sudoku</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/mahjong.png" width="140" alt="Mahjong"><br><sub><b>Mahjong</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/crossword.png" width="140" alt="Crossword"><br><sub><b>Crossword</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pipes.png" width="140" alt="Pipes"><br><sub><b>Pipes</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/connect.png" width="140" alt="Connect"><br><sub><b>Connect</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/dots.png" width="140" alt="Dots"><br><sub><b>Dots</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/cube.png" width="140" alt="Magic cube"><br><sub><b>Magic cube</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/blocks.png" width="140" alt="Block puzzle"><br><sub><b>Block puzzle</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pairs.png" width="140" alt="Color drops"><br><sub><b>Color drops</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pegs.png" width="140" alt="Peg solitaire"><br><sub><b>Peg solitaire</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/memory.png" width="140" alt="Find the pairs"><br><sub><b>Find the pairs</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/sequence.png" width="140" alt="Follow the colors"><br><sub><b>Follow the colors</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/nonogram.png" width="140" alt="Nonogram"><br><sub><b>Nonogram</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/kakuro.png" width="140" alt="Kakuro"><br><sub><b>Kakuro</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/killer.png" width="140" alt="Killer sudoku"><br><sub><b>Killer sudoku</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/wordsearch.png" width="140" alt="Word search"><br><sub><b>Word search</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/anagram.png" width="140" alt="Anagrams"><br><sub><b>Anagrams</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/dayword.png" width="140" alt="Word of the day"><br><sub><b>Word of the day</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/guessword.png" width="140" alt="Guess the word"><br><sub><b>Guess the word</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/cryptogram.png" width="140" alt="Cryptogram"><br><sub><b>Cryptogram</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/maze.png" width="140" alt="Maze"><br><sub><b>Maze</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/lights.png" width="140" alt="Switch off the lights"><br><sub><b>Switch off the lights</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/boxes.png" width="140" alt="Box pusher"><br><sub><b>Box pusher</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/merge.png" width="140" alt="Number merge"><br><sub><b>Number merge</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/tangram.png" width="140" alt="Tangram"><br><sub><b>Tangram</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/parking.png" width="140" alt="Parking lot"><br><sub><b>Parking lot</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/bottles.png" width="140" alt="Color bottles"><br><sub><b>Color bottles</b></sub></td>
+<td width="20%"></td>
+<td width="20%"></td>
+<td width="20%"></td>
+</tr>
+</table>
+
+### 🎯 Dexterity games · 5
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/snake.png" width="140" alt="Snake"><br><sub><b>Snake</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pinball.png" width="140" alt="Pinball"><br><sub><b>Pinball</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/crossing.png" width="140" alt="Crossing roads"><br><sub><b>Crossing roads</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/waterrings.png" width="140" alt="Water rings"><br><sub><b>Water rings</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/platforms.png" width="140" alt="Kitty Hop"><br><sub><b>Kitty Hop</b></sub></td>
+</tr>
+</table>
+
+### 🌻 Pastimes · 5
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/pet.png" width="140" alt="Pet friend"><br><sub><b>Pet friend</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/farm.png" width="140" alt="Farm"><br><sub><b>Farm</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/trail.png" width="140" alt="Life trail"><br><sub><b>Life trail</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/journey.png" width="140" alt="Journey"><br><sub><b>Journey</b></sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/aquarium.png" width="140" alt="Aquarium"><br><sub><b>Aquarium</b></sub></td>
+</tr>
+</table>
 
 Full rules and tips: **[User guide](docs/en/user-guide.md)**.
 
 ## Made for older adults
 
-- **Very simple navigation**: pick a game (picture only, no reading needed) → pick a difficulty on a scroll wheel → play. The gear (⚙) is always in the same corner.
+- **Very simple navigation**: pick a game (picture only, no reading needed) → its page, with every question at once (who plays, the difficulty...) and your last answers already chosen → **Play**. The gear (⚙) is always in the same corner.
 - **Buttons where the thumb is**: almost every action button sits in the lower half of the screen. **Left-handed mode** mirrors them.
 - **One-hand mode**: the gear becomes a floating bubble that tucks into the screen edge; zoom works with **double tap** or **press-and-rotate**.
 - **Adjustable text size and piece/button size** (80 % to 160 %).
@@ -73,13 +191,23 @@ Full rules and tips: **[User guide](docs/en/user-guide.md)**.
 
 More: **[Accessibility section of the user guide](docs/en/user-guide.md#accessibility)**.
 
+| Home (dark) | High contrast | Color-blind + dark | One-hand mode |
+|---|---|---|---|
+| <img src="docs/screenshots/home_dark.png" width="180"> | <img src="docs/screenshots/home_high_contrast.png" width="180"> | <img src="docs/screenshots/home_colorblind_dark.png" width="180"> | <img src="docs/screenshots/home_one_hand.png" width="180"> |
+
+| Difficulty | Settings | Continue? | Buraco (Português) |
+|---|---|---|---|
+| <img src="docs/screenshots/start_mahjong.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_buraco_pt.png" width="180"> |
+
+All screenshots are generated automatically from the real code (see [Building](docs/en/building.md#screenshots)).
+
 ## Install
 
-1. Open **[Releases](https://github.com/fershibli/game-mega-app/releases)** on your Android phone and download the latest `MegaGames-vX.Y.Z.apk`.
+1. Open **[Releases](https://github.com/fershibli/game-mega-app/releases)** on your Android phone and download the latest `MiliGames-vX.Y.Z.apk`.
 2. Open the file. If Android asks, allow your browser/files app to "install unknown apps".
 3. Optional: compare the file's SHA-256 with `SHA256SUMS.txt` in the same release.
 
-Requires Android 6.0 or newer. Step-by-step instructions with pictures: [User guide → Installing](docs/en/user-guide.md#installing).
+Requires Android 7.0 or newer. Step-by-step instructions with pictures: [User guide → Installing](docs/en/user-guide.md#installing).
 
 ## Why you can trust it
 
@@ -88,22 +216,10 @@ Requires Android 6.0 or newer. Step-by-step instructions with pictures: [User gu
 | No internet, no tracking | The manifest declares **no permissions at all** ([AndroidManifest.xml](app/src/main/AndroidManifest.xml)); without `INTERNET` Android blocks all network access. |
 | No hidden code | 100 % open source; only official AndroidX/Kotlin libraries ([libs.versions.toml](gradle/libs.versions.toml)). No ads/analytics SDKs. |
 | What CI builds is what you get | Every push is built, tested and linted on GitHub Actions; APKs are published with SHA-256 checksums. The Google "dependency info" blob is disabled so the APK contents are fully inspectable. |
-| It works | 50 automated tests on every build: rules, generators (every puzzle solvable), AI, translations, autosave and the UI flow (pinch, one-hand zoom, navigation). Lint runs with warnings as errors. |
+| It works | More than 1,600 automated tests on every build: rules, generators (every puzzle solvable), AI, translations, autosave and the UI flow (pinch, one-hand zoom, navigation). Lint runs with warnings as errors. |
 | Safe build tooling | Gradle wrapper checksum is pinned and validated in CI; Dependabot keeps dependencies current. |
 
 Details: **[Trust, privacy and security](docs/en/trust.md)** · [SECURITY.md](SECURITY.md)
-
-## Screenshots
-
-| Home (dark) | High contrast | Color-blind + dark | One-hand mode |
-|---|---|---|---|
-| <img src="docs/screenshots/home_dark.png" width="180"> | <img src="docs/screenshots/home_high_contrast.png" width="180"> | <img src="docs/screenshots/home_colorblind_dark.png" width="180"> | <img src="docs/screenshots/home_one_hand.png" width="180"> |
-
-| Difficulty | Settings | Continue? | Buraco (Português) |
-|---|---|---|---|
-| <img src="docs/screenshots/difficulty.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/resume_dialog.png" width="180"> | <img src="docs/screenshots/game_buraco_pt.png" width="180"> |
-
-All screenshots are generated automatically from the real code (see [Building](docs/en/building.md#screenshots)).
 
 ## Documentation
 
@@ -113,7 +229,12 @@ All screenshots are generated automatically from the real code (see [Building](d
 | Português | [guia](docs/pt-BR/user-guide.md) | [confiança](docs/pt-BR/trust.md) | [técnico](docs/pt-BR/technical.md) | [compilar](docs/pt-BR/building.md) |
 | Español | [guía](docs/es/user-guide.md) | [confianza](docs/es/trust.md) | [técnico](docs/es/technical.md) | [compilar](docs/es/building.md) |
 | Français | [guide](docs/fr/user-guide.md) | [confiance](docs/fr/trust.md) | [technique](docs/fr/technical.md) | [compiler](docs/fr/building.md) |
+| Italiano | [guida](docs/it/user-guide.md) | [fiducia](docs/it/trust.md) | [tecnico](docs/it/technical.md) | [building (EN)](docs/en/building.md) |
+| Deutsch | [Anleitung](docs/de/user-guide.md) | [Vertrauen](docs/de/trust.md) | [Technik](docs/de/technical.md) | [building (EN)](docs/en/building.md) |
+| Русский | [руководство](docs/ru/user-guide.md) | [доверие](docs/ru/trust.md) | [техническое](docs/ru/technical.md) | [building (EN)](docs/en/building.md) |
+| 日本語 | [使い方](docs/ja/user-guide.md) | [信頼](docs/ja/trust.md) | [技術設計](docs/ja/technical.md) | [building (EN)](docs/en/building.md) |
 | 中文 | [用户指南](docs/zh-CN/user-guide.md) | [信任与隐私](docs/zh-CN/trust.md) | [技术设计](docs/zh-CN/technical.md) | [构建与贡献](docs/zh-CN/building.md) |
+| العربية | [دليل الاستخدام](docs/ar/user-guide.md) | [الثقة والخصوصية](docs/ar/trust.md) | [التصميم التقني](docs/ar/technical.md) | [building (EN)](docs/en/building.md) |
 
 Full index: [docs/README.md](docs/README.md).
 
@@ -130,7 +251,7 @@ Needs JDK 17+ and the Android SDK (API 37). See [docs/en/building.md](docs/en/bu
 
 ## Made with AI assistance
 
-Everything in this repository — the code, the artwork (every card, tile, board and icon is drawn in code) and this documentation in five languages — was created with the assistance of **Claude**, the AI assistant made by **Anthropic**, under the direction of the maintainer. The design choices are explained in [docs/en/technical.md](docs/en/technical.md), and the test suite exists so that nobody has to take the code on faith.
+Everything in this repository — the code, the artwork (every card, tile, board and icon is drawn in code) and this documentation in ten languages — was created with the assistance of **Claude**, the AI assistant made by **Anthropic**, under the direction of the maintainer. The design choices are explained in [docs/en/technical.md](docs/en/technical.md), and the test suite exists so that nobody has to take the code on faith.
 
 ## License
 

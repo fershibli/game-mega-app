@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_blocks">方块拼图</string>
+    <string name="howto_blocks">把方块拖到棋盘上，填满一整行或一整列就会消除。放不下任何方块时游戏结束。</string>
+    <string name="blocks_score">得分：%1$d · 最佳：%2$d</string>
+    <string name="blocks_rotate">旋转</string>
+    <string name="blocks_no_fit">没有方块能放下了</string>
+    <string name="blocks_final">得分：%1$d\n最佳得分：%2$d</string>
+    <string name="blocks_new_best">新纪录！</string>
+    <string name="blocks_combo">连击\u00A0×%1$d</string>
+</resources>

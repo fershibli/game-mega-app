@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_bottles">Цветные бутылки</string>
+    <string name="howto_bottles">Разделите цвета, чтобы в каждой бутылке остался один. Коснитесь бутылки, а затем той, куда налить: на тот же цвет или в пустую.</string>
+    <string name="bottles_moves">Ходы: %1$d</string>
+    <string name="bottles_par">Минимум: %1$d</string>
+    <string name="bottles_record">Рекорд: %1$d</string>
+    <string name="bottles_done_par">Оценка минимума ходов: %1$d.</string>
+    <string name="bottles_new_record">Новый рекорд: меньше ходов, чем минимум!</string>
+    <string name="bottles_pick">Теперь коснитесь бутылки, куда налить.</string>
+    <string name="bottles_cannot">Эта бутылка не примет этот цвет: только тот же цвет или пустая бутылка.</string>
+    <string name="bottles_hint_move">Перелейте из обведённой бутылки в пунктирную.</string>
+    <string name="bottles_stuck">Отсюда выхода нет. Нажмите Отменить ход или Сначала.</string>
+    <string name="bottles_done">Все цвета разделены!</string>
+    <string name="bottles_restart">Сначала</string>
+    <string name="bottles_board">Полка с бутылками: %1$d</string>
+    <string name="bottles_done_moves">Разделено, ходов: %1$d.</string>
+    <string name="bottles_hints_used">Использовано подсказок: %1$d.</string>
+    <string name="bottles_variant_small">Маленькие бутылки</string>
+    <string name="bottles_variant_small_desc">Бутылки на 4 или 5 порций: их поднимают и наклоняют, чтобы перелить.</string>
+    <string name="bottles_variant_medium">Средние бутылки</string>
+    <string name="bottles_variant_medium_desc">Бутылки повыше, на 6 или 7 порций: больше слоёв для сортировки.</string>
+    <string name="bottles_variant_large">Высокие пробирки</string>
+    <string name="bottles_variant_large_desc">Пробирки на 8–12 порций. Они стоят на полке: губка впитывает верхнюю жидкость и выжимает её в другую пробирку.</string>
+    <string name="bottles_undo_left">Отменить (%1$d)</string>
+    <string name="bottles_no_moves_title">Ходов нет</string>
+    <plurals name="bottles_no_moves_undo">
+        <item quantity="one">Больше нельзя ничего перелить. Можно отменить ещё %1$d раз.</item>
+        <item quantity="few">Больше нельзя ничего перелить. Можно отменить ещё %1$d раза.</item>
+        <item quantity="many">Больше нельзя ничего перелить. Можно отменить ещё %1$d раз.</item>
+        <item quantity="other">Больше нельзя ничего перелить. Можно отменить ещё %1$d раза.</item>
+    </plurals>
+    <string name="bottles_no_moves_undo_free">Больше нельзя ничего перелить. Отмените переливание, чтобы попробовать другой путь.</string>
+    <string name="bottles_no_moves_end">Больше нельзя ничего перелить, и отменять тоже больше нельзя. Начните эту полку сначала, выберите другие настройки или вернитесь в главное меню.</string>
+</resources>

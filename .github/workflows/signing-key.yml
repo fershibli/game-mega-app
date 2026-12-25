@@ -8,7 +8,10 @@
 #   - password changed    -> re-encrypts the SAME key with the new password;
 #   - nothing changed     -> does nothing.
 # It writes the secrets used by deploy.yml: MEGAGAMES_KEYSTORE_BASE64, MEGAGAMES_KEYSTORE_PASSWORD,
-# MEGAGAMES_KEY_PASSWORD and MEGAGAMES_KEY_ALIAS.
+# MEGAGAMES_KEY_PASSWORD. The key alias is "megagames" (the app's first name, kept because the key
+# cannot change) and is not a secret: GitHub hides every secret value in the logs, so a secret
+# "megagames" would hide that word everywhere. An old MEGAGAMES_KEY_ALIAS secret with that value is
+# deleted.
 #
 # GitHub has no event for "a secret changed", so the check runs every hour (only on the default
 # branch) and can be started at any time with "Run workflow". Writing secrets needs a fine-grained
@@ -94,7 +97,7 @@ jobs:
           if [ -z "$KEYSTORE_BASE64" ]; then
             keytool -genkeypair -keystore "$ks" -storetype PKCS12 -alias "$alias" \
               -keyalg RSA -keysize 4096 -validity 36500 \
-              -dname "CN=Mega Games, O=$GITHUB_REPOSITORY_OWNER" \
+              -dname "CN=Mili Games, O=$GITHUB_REPOSITORY_OWNER" \
               -storepass:env NEW_PASS -keypass:env NEW_PASS
             change=created
           else
@@ -120,9 +123,10 @@ jobs:
             [ "$change" = passwords ] || put MEGAGAMES_KEYSTORE_BASE64 "$(base64 -w0 "$ks")"
             put MEGAGAMES_KEYSTORE_PASSWORD "$wanted"
             put MEGAGAMES_KEY_PASSWORD "$wanted"
-            put MEGAGAMES_KEY_ALIAS "$alias"
             if [ "$generated" = true ]; then put MEGAGAMES_SIGNING_PASSWORD "$wanted"; fi
           fi
+
+          if [ "$KEY_ALIAS" = megagames ]; then gh secret delete MEGAGAMES_KEY_ALIAS --repo "$GITHUB_REPOSITORY"; fi
 
           fingerprint=$(keytool -list -v -keystore "$ks" -storetype PKCS12 -storepass:env NEW_PASS -alias "$alias" | sed -n 's/^[[:space:]]*SHA256: //p')
           {
@@ -138,10 +142,9 @@ jobs:
             echo "Certificate SHA-256: \`$fingerprint\`"
           } >> "$GITHUB_STEP_SUMMARY"
           echo "Release key: $change ($fingerprint)"
-          echo "alias=$alias" >> "$GITHUB_OUTPUT"
           echo "generated=$generated" >> "$GITHUB_OUTPUT"
           # For the backup and export steps below (the runner is discarded at the end of the job).
-          (umask 077 && printf '%s' "$wanted" > "$RUNNER_TEMP/key-pass")
+          (umask 077 && printf '%s' "$wanted" > "$RUNNER_TEMP/key-pass" && printf '%s' "$alias" > "$RUNNER_TEMP/key-alias")
 
       - name: Backup (encrypted with your password)
         if: inputs.action == 'backup'
@@ -158,12 +161,12 @@ jobs:
           # Artifacts of a public repository can be downloaded by any signed-in GitHub user, so the
           # key (already protected by its password) is encrypted again with 600 000 PBKDF2 rounds.
           openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:NEW_PASS \
-            -in "$RUNNER_TEMP/release.p12" -out backup/megagames-release.p12.enc
+            -in "$RUNNER_TEMP/release.p12" -out backup/miligames-release.p12.enc
           {
             echo "### Backup"
-            echo "Download the **megagames-key-backup** artifact below (kept for 1 day), then:"
+            echo "Download the **miligames-key-backup** artifact below (kept for 1 day), then:"
             echo '```'
-            echo "openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in megagames-release.p12.enc -out megagames-release.p12"
+            echo "openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in miligames-release.p12.enc -out miligames-release.p12"
             echo '```'
             echo "Keep the file and the password in a password manager."
           } >> "$GITHUB_STEP_SUMMARY"
@@ -171,11 +174,11 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: inputs.action == 'backup'
         with:
-          name: megagames-key-backup
+          name: miligames-key-backup
           path: backup/
           retention-days: 1
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         if: inputs.action == 'export-for-play'
         with:
           distribution: temurin
@@ -185,10 +188,10 @@ jobs:
         if: inputs.action == 'export-for-play'
         env:
           PLAY_KEY: ${{ inputs.play_encryption_key }}
-          KEY_ALIAS: ${{ steps.sync.outputs.alias }}
         run: |
           set -euo pipefail
           NEW_PASS=$(cat "$RUNNER_TEMP/key-pass")
+          KEY_ALIAS=$(cat "$RUNNER_TEMP/key-alias")
           [ -n "$PLAY_KEY" ] || { echo "::error::Paste the content of encryption_public_key.pem (Play Console) in play_encryption_key."; exit 1; }
           # The form field is one line, so rebuild the PEM from its base64 body.
           body=$(printf '%s' "$PLAY_KEY" | sed -e 's/-----[A-Z ]*-----//g' | tr -d ' \r\n\t')
@@ -199,18 +202,18 @@ jobs:
             || { echo "::error::pepk.jar changed upstream. Check the version linked from Play Console and update PEPK_SHA256."; exit 1; }
           mkdir -p play
           java -jar "$RUNNER_TEMP/pepk.jar" --keystore="$RUNNER_TEMP/release.p12" --alias="$KEY_ALIAS" \
-            --keystore-pass="$NEW_PASS" --output=play/megagames-play-signing-key.zip \
+            --keystore-pass="$NEW_PASS" --output=play/miligames-play-signing-key.zip \
             --include-cert --rsa-aes-encryption --encryption-key-path="$RUNNER_TEMP/play.pem"
           {
             echo "### Key for Google Play"
-            echo "Download the **megagames-play-signing-key** artifact, unzip it once and upload the inner"
-            echo "**megagames-play-signing-key.zip** in Play Console (App signing → Export and upload a key from Java keystore)."
+            echo "Download the **miligames-play-signing-key** artifact, unzip it once and upload the inner"
+            echo "**miligames-play-signing-key.zip** in Play Console (App signing → Export and upload a key from Java keystore)."
             echo "It is encrypted for Google, so only Google Play can read it."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v7
         if: inputs.action == 'export-for-play'
         with:
-          name: megagames-play-signing-key
+          name: miligames-play-signing-key
           path: play/
           retention-days: 7

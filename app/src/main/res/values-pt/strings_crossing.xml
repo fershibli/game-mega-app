@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_crossing">Atravessar vias</string>
+    <string name="howto_crossing">Leve o bichinho do campo até o jardim, uma casa por toque. Espere os carros passarem e pule nos troncos dos rios.</string>
+    <string name="crossing_score">Travessias: %1$d · Recorde: %2$d</string>
+    <string name="crossing_hearts">Corações: %1$d de %2$d</string>
+    <string name="crossing_bump">Opa, que susto! De volta à grama.</string>
+    <string name="crossing_splash">Tchibum! De volta à grama.</string>
+    <string name="crossing_home">Chegou! Vamos à próxima travessia.</string>
+    <string name="crossing_over">Acabaram os corações. Muito bem!</string>
+    <string name="crossing_final">Travessias: %1$d\nRecorde: %2$d</string>
+    <string name="crossing_new_best">Seu recorde de travessias!</string>
+    <string name="crossing_board">Travessia com ruas e rios. Travessia número: %1$d</string>
+    <string name="crossing_up">Para cima</string>
+    <string name="crossing_down">Para baixo</string>
+    <string name="crossing_left">Esquerda</string>
+    <string name="crossing_right">Direita</string>
+    <string name="crossing_pause">Pausar</string>
+    <string name="crossing_continue">Continuar</string>
+    <string name="crossing_start">Começar</string>
+    <string name="crossing_paused">Pausado. Sem pressa.</string>
+    <string name="crossing_ready">Comece quando quiser</string>
+    <string name="crossing_variant_chick">Pintinho</string>
+    <string name="crossing_variant_chick_desc">Um pintinho amarelo e redondo. Todos os bichinhos jogam igual.</string>
+    <string name="crossing_variant_bunny">Coelhinho</string>
+    <string name="crossing_variant_bunny_desc">Um coelhinho branco de orelhas compridas.</string>
+    <string name="crossing_variant_turtle">Tartaruga</string>
+    <string name="crossing_variant_turtle_desc">Uma tartaruga verde espiando do casco.</string>
+    <string name="crossing_variant_hedgehog">Ouriço</string>
+    <string name="crossing_variant_hedgehog_desc">Um ouricinho de espinhos macios.</string>
+</resources>

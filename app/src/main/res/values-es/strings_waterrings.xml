@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Water rings -->
+    <string name="game_waterrings">Aros en el agua</string>
+    <string name="howto_waterrings">Pulsa las dos bombas para empujar el agua y llevar cada aro hasta un palito. Sin prisa: nada se pierde.</string>
+    <string name="waterrings_status">Aros: %1$d/%2$d</string>
+    <string name="waterrings_presses">Pulsaciones: %1$d</string>
+    <string name="waterrings_points">Puntos: %1$d/%2$d</string>
+    <string name="waterrings_best">Mejor: %1$d</string>
+    <string name="waterrings_best_game">Mejor hasta ahora: %1$d puntos con %2$d pulsaciones</string>
+    <string name="waterrings_final">%1$d de %2$d puntos, con %3$d pulsaciones</string>
+    <string name="waterrings_new_best">¡Tu mejor puntuación hasta ahora!</string>
+    <string name="waterrings_left">Bomba izquierda</string>
+    <string name="waterrings_right">Bomba derecha</string>
+    <string name="waterrings_tank">Pecera con agua, aros y palitos. De izquierda a derecha, los palitos valen %1$s puntos. Aros en los palitos: %2$d/%3$d, puntos: %4$d.</string>
+    <string name="waterrings_ready">Pulsa una bomba para empujar el agua. Lleva los aros hasta los palitos: cuantos más puntitos en la base, más puntos.</string>
+    <string name="waterrings_paused">En pausa</string>
+    <string name="waterrings_start">Empezar</string>
+    <string name="waterrings_continue">Continuar</string>
+    <string name="waterrings_done">¡Todos los aros están en los palitos!</string>
+    <string name="tutorial_waterrings_goal">Esta pecera pequeña está llena de agua. El objetivo es poner cada aro en un palito y sumar todos los puntos que puedas.</string>
+    <string name="tutorial_waterrings_pegs">Estos son los palitos. La base de cada uno muestra cuánto vale un aro allí: uno, dos o tres puntitos. Cada palito sostiene tres aros.</string>
+    <string name="tutorial_waterrings_left">Pulsa la bomba izquierda: el agua empuja los aros hacia arriba.</string>
+    <string name="tutorial_waterrings_rings">Los aros se hunden despacio. Un aro que baja plano sobre un palito se desliza por él y se queda allí.</string>
+    <string name="tutorial_waterrings_right">Ahora pulsa la bomba derecha. Una pulsación corta da un empujoncito; si la mantienes, empuja más fuerte.</string>
+    <string name="tutorial_waterrings_status">Aquí ves cuántos aros hay en los palitos, tus puntos y cuántas pulsaciones has usado.</string>
+    <string name="tutorial_waterrings_end">No hay prisa y no hay nada que perder. ¡Diviértete!</string>
+    <string name="waterrings_variant_none">Sin giro</string>
+    <string name="waterrings_variant_none_desc">Girar el teléfono no cambia nada: los aros siempre se hunden hasta el fondo.</string>
+    <string name="waterrings_variant_limited">Giro limitado</string>
+    <string name="waterrings_variant_limited_desc">Inclinar el teléfono hasta 45° a cada lado (90° en total) lleva los aros y las burbujas hacia ese lado.</string>
+    <string name="waterrings_variant_partial">Giro parcial</string>
+    <string name="waterrings_variant_partial_desc">Hasta 90° a cada lado (180° en total): la pecera puede quedar de costado.</string>
+    <string name="waterrings_variant_total">Giro total</string>
+    <string name="waterrings_variant_total_desc">Los 360°: boca abajo, los aros caen a la tapa, las burbujas bajan y el agua las sigue.</string>
+</resources>

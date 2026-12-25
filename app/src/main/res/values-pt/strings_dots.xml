@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dots_variant_goals">Com metas</string>
+    <string name="dots_variant_goals_desc">Junte as bolinhas pedidas antes de as jogadas acabarem.</string>
+    <string name="dots_variant_free">Jogo livre</string>
+    <string name="dots_variant_free_desc">Sem limite de jogadas: toda linha vale pontos. Uma linha de 5 ou mais bolinhas deixa uma estrela; toque nela para tirar as bolinhas em volta.</string>
+    <string name="dots_points">Pontos: %1$d</string>
+</resources>

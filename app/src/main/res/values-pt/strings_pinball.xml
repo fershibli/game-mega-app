@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_pinball">Pinball</string>
+    <string name="howto_pinball">Lance a bola e segure Esquerda e Direita para mover as palhetas. Acerte pinos, estrelas e alvos para somar pontos.</string>
+    <string name="pinball_points">Pontos: %1$s</string>
+    <string name="pinball_trophy">Novo recorde</string>
+    <string name="pinball_balls">Bolas: %1$d</string>
+    <string name="pinball_left">◀ Esquerda</string>
+    <string name="pinball_right">Direita ▶</string>
+    <string name="pinball_tilt">Tilt</string>
+    <string name="pinball_left_description">Palheta esquerda: segure para levantar</string>
+    <string name="pinball_right_description">Palheta direita: segure para levantar</string>
+    <string name="pinball_tilt_description">Balançar a mesa para soltar uma bola presa</string>
+    <string name="pinball_continue">Continuar</string>
+    <string name="pinball_serve">Colocar a bola</string>
+    <string name="pinball_ready">Segure os botões Esquerda e Direita para mexer as palhetas.</string>
+    <string name="pinball_next">Pronto para a próxima bola?</string>
+    <string name="pinball_lost">A bola caiu. Bolas: %1$d.</string>
+    <string name="pinball_saved">Salva! A bola volta.</string>
+    <string name="pinball_all_stars">As quatro estrelas! Bônus +500.</string>
+    <string name="pinball_paused">Pausado</string>
+    <string name="pinball_board">Mesa de pinball</string>
+    <string name="pinball_new_best">Novo recorde neste nível!</string>
+    <string name="pinball_final">Pontos: %1$d. Recorde: %2$d.</string>
+    <string name="pinball_launch">Lançar</string>
+    <string name="pinball_double">Pontos em dobro</string>
+    <string name="pinball_all_lanes">As três raias acesas! Pontos ×2 até perder esta bola.</string>
+    <string name="pinball_all_targets">Os três alvos derrubados! Bônus +400.</string>
+    <string name="pinball_strength">Força</string>
+    <string name="pinball_strength_description">Força do lançamento: %1$d%%</string>
+</resources>

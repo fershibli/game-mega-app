@@ -3,7 +3,6 @@
 <resources>
     <string name="choose_game">Elige tu juego</string>
     <string name="choose_difficulty">Elige la dificultad</string>
-    <string name="confirm">Confirmar</string>
     <string name="back">Volver</string>
     <string name="settings">Ajustes</string>
     <string name="close">Cerrar</string>
@@ -13,14 +12,19 @@
     <string name="decrease">Disminuir</string>
     <string name="increase">Aumentar</string>
     <string name="zoom_reset">Volver al tamaño normal</string>
+    <string name="zoom_home">Volver a la vista inicial</string>
+    <string name="zoom_hint">Arrastra con dos dedos para ver el resto del tablero</string>
+    <string name="zoom_hint_one">Arrastra para ver el resto del tablero</string>
+    <string name="zoom_hint_clues">Arrastra los números para ver el resto del tablero</string>
 
     <string name="difficulty_easy">Fácil</string>
     <string name="difficulty_medium">Medio</string>
     <string name="difficulty_hard">Difícil</string>
+    <string name="difficulty_very_hard">Muy difícil</string>
 
     <string name="game_sudoku">Sudoku</string>
     <string name="game_solitaire">Solitario</string>
-    <string name="game_buraco">Buraco</string>
+    <string name="game_buraco">Buraco (canasta)</string>
     <string name="game_backgammon">Backgammon</string>
     <string name="game_mahjong">Mahjong</string>
     <string name="game_reversi">Reversi</string>
@@ -42,15 +46,21 @@
 
     <string name="resume">Volver al juego</string>
     <string name="new_game">Nuevo juego</string>
+    <string name="new_game_options">Nuevo juego con otras opciones</string>
     <string name="main_menu">Menú principal</string>
-    <string name="leave_game_title">¿Salir de este juego?</string>
-    <string name="leave_game_message">Si vuelves al menú principal, esta partida se abandonará y no se podrá continuar.</string>
-    <string name="leave_game_yes">Sí, salir del juego</string>
     <string name="new_game_title">¿Empezar un juego nuevo?</string>
     <string name="new_game_message">Se perderá la partida actual.</string>
+    <string name="restart_title">¿Empezar de nuevo?</string>
+    <string name="restart_message">Todo vuelve a como estaba al principio.</string>
+    <string name="restart_message_timed">Todo vuelve a como estaba al principio. También puedes volver el reloj al tiempo completo.</string>
+    <string name="restart_positions_time">Reiniciar posiciones y tiempo</string>
+    <string name="restart_positions">Reiniciar posiciones</string>
+    <string name="restart_confirm">Reiniciar</string>
     <string name="resume_title">¡Qué bueno verte de nuevo!</string>
     <string name="resume_message">Tienes una partida de %1$s sin terminar. ¿Quieres seguir donde lo dejaste o volver al menú principal?</string>
     <string name="resume_continue">Seguir jugando</string>
+    <string name="saved_game_message">Tienes una partida de %1$s sin terminar. ¿Quieres seguir donde lo dejaste o empezar una partida nueva?</string>
+    <string name="game_in_progress">partida sin terminar</string>
     <string name="win_title">¡Felicidades!</string>
     <string name="win_message">¡Has ganado! 🎉</string>
     <string name="lose_title">Fin del juego</string>
@@ -90,12 +100,20 @@
     <string name="onehand_rotate">Mantener y girar</string>
     <string name="onehand_rotate_desc">Mantén el dedo y luego dibuja círculos: en sentido horario acerca, en sentido antihorario aleja. Toca dos veces y arrastra para moverte.</string>
     <string name="default_difficulty">Dificultad predeterminada</string>
+    <string name="default_difficulty_desc">Para los juegos que aún no has jugado. Después, cada juego guarda el último nivel elegido.</string>
     <string name="section_about">Acerca de</string>
-    <string name="about_text">Mega Games es gratuito y de código abierto. No tiene anuncios, ni cuentas, ni compras dentro de la aplicación.</string>
+    <string name="about_text">Mili Games es gratuito y de código abierto. No tiene anuncios, ni cuentas, ni compras dentro de la aplicación.</string>
     <string name="about_privacy">Privacidad: la aplicación no usa internet y no recoge ningún dato. Tus ajustes y tu partida actual se quedan solo en este teléfono.</string>
     <string name="about_ai">El código, el arte y los textos se crearon con la ayuda de Claude, el asistente de IA de Anthropic.</string>
     <string name="about_version">Versión %1$s</string>
     <string name="about_open_project">Abrir la página del proyecto</string>
+    <string name="mission_button">Por qué existe Mili Games</string>
+    <string name="mission_title">Por qué existe Mili Games</string>
+    <string name="mission_why">Muchas personas mayores, y otras personas vulnerables, son blanco de juegos llenos de anuncios engañosos, pensados para que toquen sin querer, instalen otras apps sin darse cuenta y gasten dinero.</string>
+    <string name="mission_promise">Mili Games se hizo para ser lo contrario: un lugar tranquilo para jugar. Por eso es, y siempre será, gratis: sin anuncios, sin compras, sin cuenta y sin recoger datos. Ni siquiera tiene acceso a internet.</string>
+    <string name="mission_ai">La app se desarrolló con la ayuda de Claude, un asistente de inteligencia artificial de Anthropic. Pero dentro del juego no hay ningún chat de IA ni modelo de lenguaje: los rivales de la computadora son reglas y cálculos clásicos que funcionan en tu propio teléfono, sin internet.</string>
+    <string name="mission_open">El código es abierto: cualquiera puede comprobar todo esto.</string>
+    <string name="mission_source">Ver el código y la documentación</string>
     <string name="reset_settings">Restablecer ajustes predeterminados</string>
 
     <string name="sudoku_notes">Notas</string>
@@ -106,6 +124,10 @@
     <string name="solitaire_passes">Vueltas al mazo restantes: %1$d</string>
     <string name="solitaire_finish">Terminar</string>
     <string name="solitaire_no_hint">No hay jugada clara. Prueba con el mazo.</string>
+    <string name="solitaire_variant_draw1">Voltear 1 carta</string>
+    <string name="solitaire_variant_draw1_desc">Una carta cada vez del mazo. Todas las cartas del mazo quedan fáciles de alcanzar.</string>
+    <string name="solitaire_variant_draw3">Voltear 3 cartas</string>
+    <string name="solitaire_variant_draw3_desc">Tres cartas cada vez, y solo se puede jugar la de arriba. La forma clásica, un poco más difícil.</string>
 
     <string name="reversi_tie">¡Empate!</string>
     <string name="reversi_ai_passed">El ordenador no tenía jugada. Vuelve a ser tu turno.</string>
@@ -171,4 +193,35 @@
         <item quantity="many">%1$d cartas</item>
         <item quantity="other">%1$d cartas</item>
     </plurals>
+    <string name="options_match">Partida</string>
+    <string name="options_single">Partida única</string>
+    <string name="options_best_of">Al mejor de %d</string>
+    <string name="options_time">Tiempo</string>
+    <string name="options_no_limit">Sin límite</string>
+    <string name="options_minutes">%d min</string>
+    <string name="match_score">Marcador — tú: %1$d · computadora: %2$d · al mejor de %3$d</string>
+    <string name="match_next">Siguiente partida</string>
+    <string name="match_won">¡Ganaste la serie!</string>
+    <string name="match_lost">La computadora ganó la serie</string>
+    <string name="time_up">¡Se acabó el tiempo!</string>
+    <string name="time_left">Tiempo restante: %s</string>
+    <string name="section_vibration">Vibración</string>
+    <string name="vibrate_moves">En los juegos</string>
+    <string name="vibrate_moves_desc">Una vibración leve al tocar el tablero o una carta.</string>
+    <string name="vibrate_buttons">Botones y menús</string>
+    <string name="vibrate_buttons_desc">Una vibración en los botones, interruptores y opciones.</string>
+    <string name="vibrate_alerts">Fin del juego</string>
+    <string name="vibrate_alerts_desc">Una vibración distinta cuando ganas o pierdes.</string>
+    <string name="learn_to_play">Aprende a jugar</string>
+    <string name="delete_save_button">Borrar la partida guardada de %1$s</string>
+    <string name="delete_save_warn_title">¿Borrar la partida guardada?</string>
+    <string name="delete_save_warn_message">La partida guardada de %1$s y todo su progreso se perderán. No se puede deshacer.</string>
+    <string name="delete_save_understood">Entendido</string>
+    <string name="delete_save_confirm_title">¿Seguro?</string>
+    <string name="delete_save_confirm_message">¿De verdad quieres borrar para siempre la partida guardada de %1$s?</string>
+    <string name="delete_save_yes">Sí, borrar</string>
+    <string name="delete_save_no">No, cancelar</string>
+    <string name="delete_save_progress_title">Borrando…</string>
+    <string name="delete_save_progress_message">Borrando la partida guardada de %1$s. Aún puedes detenerlo hasta que la barra se llene.</string>
+    <string name="delete_save_interrupt">Interrumpir</string>
 </resources>

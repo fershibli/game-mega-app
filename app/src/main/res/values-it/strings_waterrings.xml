@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Water rings -->
+    <string name="game_waterrings">Anelli nell’acqua</string>
+    <string name="howto_waterrings">Premi le due pompe per spingere l’acqua e portare ogni anello su un’asta. Senza fretta: non si perde nulla.</string>
+    <string name="waterrings_status">Anelli: %1$d/%2$d</string>
+    <string name="waterrings_presses">Pressioni: %1$d</string>
+    <string name="waterrings_points">Punti: %1$d/%2$d</string>
+    <string name="waterrings_best">Record: %1$d</string>
+    <string name="waterrings_best_game">Record finora: %1$d punti con %2$d pressioni</string>
+    <string name="waterrings_final">%1$d punti su %2$d, con %3$d pressioni</string>
+    <string name="waterrings_new_best">Il tuo miglior punteggio finora!</string>
+    <string name="waterrings_left">Pompa sinistra</string>
+    <string name="waterrings_right">Pompa destra</string>
+    <string name="waterrings_tank">Vasca con acqua, anelli e aste. Da sinistra a destra le aste valgono %1$s punti. Anelli sulle aste: %2$d/%3$d, punti: %4$d.</string>
+    <string name="waterrings_ready">Premi una pompa per spingere l’acqua. Fai scendere gli anelli sulle aste: più pallini ha la base, più punti.</string>
+    <string name="waterrings_paused">In pausa</string>
+    <string name="waterrings_start">Inizia</string>
+    <string name="waterrings_continue">Continua</string>
+    <string name="waterrings_done">Tutti gli anelli sono sulle aste!</string>
+    <string name="tutorial_waterrings_goal">Questa vaschetta è piena d’acqua. Lo scopo è mettere ogni anello su un’asta e fare più punti possibile.</string>
+    <string name="tutorial_waterrings_pegs">Queste sono le aste. La base di ognuna mostra quanto vale un anello lì: uno, due o tre pallini. Ogni asta regge tre anelli.</string>
+    <string name="tutorial_waterrings_left">Premi la pompa sinistra: l’acqua spinge gli anelli verso l’alto.</string>
+    <string name="tutorial_waterrings_rings">Gli anelli affondano piano. Un anello che scende piatto sopra un’asta ci scivola sopra e resta lì.</string>
+    <string name="tutorial_waterrings_right">Ora premi la pompa destra. Una pressione breve dà una piccola spinta; tenendo premuto spinge più forte.</string>
+    <string name="tutorial_waterrings_status">Qui vedi quanti anelli sono sulle aste, i tuoi punti e quante pressioni hai usato.</string>
+    <string name="tutorial_waterrings_end">Non c’è fretta e non c’è niente da perdere. Buon divertimento!</string>
+    <string name="waterrings_variant_none">Senza rotazione</string>
+    <string name="waterrings_variant_none_desc">Girare il telefono non cambia nulla: gli anelli affondano sempre verso il fondo.</string>
+    <string name="waterrings_variant_limited">Rotazione limitata</string>
+    <string name="waterrings_variant_limited_desc">Inclinare il telefono fino a 45° per lato (90° in tutto) porta anelli e bolle da quella parte.</string>
+    <string name="waterrings_variant_partial">Rotazione parziale</string>
+    <string name="waterrings_variant_partial_desc">Fino a 90° per lato (180° in tutto): la vasca può stare su un fianco.</string>
+    <string name="waterrings_variant_total">Rotazione completa</string>
+    <string name="waterrings_variant_total_desc">Tutti i 360°: a testa in giù gli anelli cadono sul coperchio, le bolle scendono e l’acqua segue.</string>
+</resources>

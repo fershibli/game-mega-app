@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_cards">Карты</string>
+    <string name="category_board">Настольные игры</string>
+    <string name="category_puzzles">Головоломки</string>
+    <string name="category_calm_action">Игры на ловкость</string>
+    <string name="category_pastimes">Досуг</string>
+    <string name="choose_variant">По каким правилам вы играете?</string>
+
+    <!-- Settings: order of the home screen -->
+    <string name="section_game_list">Список игр</string>
+    <string name="show_categories">Группировать по категориям</string>
+    <string name="show_categories_desc">Игры разделены на группы: карты, настольные игры, головоломки… Выключите, чтобы видеть один общий список.</string>
+    <string name="show_game_names">Показывать названия игр</string>
+    <string name="show_game_names_desc">На каждой картинке внизу есть полоска с названием игры. Слишком длинное название заканчивается на «…».</string>
+    <string name="name_scroll_title">Когда прокручиваются длинные названия</string>
+    <string name="name_scroll_hold">При долгом нажатии</string>
+    <string name="name_scroll_hold_desc">Нажмите на игру и удерживайте, чтобы прочитать название целиком.</string>
+    <string name="name_scroll_after">Когда список остановится</string>
+    <string name="name_scroll_after_desc">Когда вы перестаёте прокручивать, длинные названия на экране прокручиваются по одному разу, одно за другим.</string>
+    <string name="name_scroll_always">Всегда</string>
+    <string name="name_scroll_always_desc">Длинные названия на экране прокручиваются по очереди, пока список стоит на месте.</string>
+    <string name="recent_first">Недавние сначала</string>
+    <string name="recent_first_desc">Игра, которую вы открываете, поднимается в начало своей группы, а группа — в начало списка. Остальные сохраняют порядок, поэтому любимые игры остаются наверху.</string>
+    <string name="open_last_game">Открывать последнюю игру</string>
+    <string name="open_last_game_desc">При запуске приложение возвращается к последней игре и спрашивает, продолжить ли. Выключено: открывается главное меню. Партии сохраняются в любом случае.</string>
+</resources>

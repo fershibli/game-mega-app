@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_pinball">Flipper</string>
+    <string name="howto_pinball">Schieß die Kugel ab und halte Links und Rechts, um die Flipperarme zu heben. Triff Bumper, Sterne und Ziele für Punkte.</string>
+    <string name="pinball_points">Punkte: %1$s</string>
+    <string name="pinball_trophy">Neuer Bestwert</string>
+    <string name="pinball_balls">Kugeln: %1$d</string>
+    <string name="pinball_left">◀ Links</string>
+    <string name="pinball_right">Rechts ▶</string>
+    <string name="pinball_tilt">Rütteln</string>
+    <string name="pinball_left_description">Linker Flipperarm: gedrückt halten zum Heben</string>
+    <string name="pinball_right_description">Rechter Flipperarm: gedrückt halten zum Heben</string>
+    <string name="pinball_tilt_description">Den Tisch rütteln, um eine festsitzende Kugel zu lösen</string>
+    <string name="pinball_continue">Weiter</string>
+    <string name="pinball_serve">Kugel bereitlegen</string>
+    <string name="pinball_ready">Halte Links und Rechts gedrückt, um die Flipperarme zu bewegen.</string>
+    <string name="pinball_next">Bereit für die nächste Kugel?</string>
+    <string name="pinball_lost">Die Kugel ist weg. Kugeln: %1$d.</string>
+    <string name="pinball_saved">Gerettet! Die Kugel kommt zurück.</string>
+    <string name="pinball_all_stars">Alle vier Sterne! Bonus +500.</string>
+    <string name="pinball_paused">Pause</string>
+    <string name="pinball_board">Flippertisch</string>
+    <string name="pinball_new_best">Neuer Bestwert auf dieser Stufe!</string>
+    <string name="pinball_final">Punkte: %1$d. Bestwert: %2$d.</string>
+    <string name="pinball_launch">Abschießen</string>
+    <string name="pinball_double">Doppelte Punkte</string>
+    <string name="pinball_all_lanes">Alle drei Bahnen leuchten! Punkte ×2, bis diese Kugel verloren geht.</string>
+    <string name="pinball_all_targets">Alle drei Ziele umgeworfen! Bonus +400.</string>
+    <string name="pinball_strength">Stärke</string>
+    <string name="pinball_strength_description">Abschussstärke: %1$d %%</string>
+</resources>

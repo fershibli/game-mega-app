@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_fourinrow">Four in a row</string>
+    <string name="howto_fourinrow">Drop discs into the columns and line up four of yours, in any direction, before the other side.</string>
+    <string name="fourinrow_your_turn">Your turn (light discs): tap a column</string>
+    <string name="fourinrow_win">Four in a row! You win.</string>
+    <string name="fourinrow_lose">The computer lined up four.</string>
+    <string name="fourinrow_draw">The board is full: it’s a draw.</string>
+</resources>

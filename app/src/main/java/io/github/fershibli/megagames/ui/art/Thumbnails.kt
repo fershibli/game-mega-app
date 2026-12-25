@@ -8,7 +8,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -19,20 +21,36 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import io.github.fershibli.megagames.core.GameId
 import io.github.fershibli.megagames.games.cards.Card
 import io.github.fershibli.megagames.games.cards.Suit
+import io.github.fershibli.megagames.games.pet.petThumbnail
+import io.github.fershibli.megagames.games.cube.cubeThumbnail
+import io.github.fershibli.megagames.games.blocks.blocksThumbnail
+import io.github.fershibli.megagames.games.pairs.pairsThumbnail
+import io.github.fershibli.megagames.games.memory.memoryThumbnail
+import io.github.fershibli.megagames.games.pegs.pegsThumbnail
+import io.github.fershibli.megagames.games.sequence.sequenceThumbnail
 import io.github.fershibli.megagames.games.pipes.Pipes
 import io.github.fershibli.megagames.games.pipes.drawPipe
+import io.github.fershibli.megagames.games.snake.snakeThumbnail
+import io.github.fershibli.megagames.games.janggi.janggiThumbnail
+import io.github.fershibli.megagames.games.shogi.shogiThumbnail
+import io.github.fershibli.megagames.games.xiangqi.xiangqiThumbnail
 import io.github.fershibli.megagames.ui.theme.LocalPalette
 import io.github.fershibli.megagames.ui.theme.Palette
 
 /**
  * Text-free picture of each game for the home screen. Each one shows the game as you would
  * recognise it on a table: a sudoku grid, a cascade of cards, a backgammon board...
+ *
+ * The picture is drawn into its own offscreen layer, so while the home screen scrolls the phone
+ * moves a finished image instead of replaying every shape again on each frame. The pixel-art
+ * scenes (farm, pet, journey, pinball) are thousands of small rectangles, and replaying them
+ * frame after frame made the list stutter where they come on screen.
  */
 @Composable
 fun GameThumbnail(game: GameId, modifier: Modifier = Modifier) {
     val p = LocalPalette.current
     val m = rememberTextMeasurer()
-    Canvas(modifier) {
+    Canvas(modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
         when (game) {
             GameId.SUDOKU -> sudoku(p, m)
             GameId.SOLITAIRE -> solitaire(p, m)
@@ -44,6 +62,60 @@ fun GameThumbnail(game: GameId, modifier: Modifier = Modifier) {
             GameId.PIPES -> pipes(p)
             GameId.CONNECT -> connect(p)
             GameId.DOTS -> dots(p)
+            GameId.CHECKERS -> io.github.fershibli.megagames.games.checkers.checkersThumbnail(this, p)
+            GameId.CHESS -> io.github.fershibli.megagames.games.chess.chessThumbnail(this, p)
+            GameId.PET -> petThumbnail(p)
+            GameId.CACHETA -> io.github.fershibli.megagames.games.cacheta.cachetaThumbnail(this, p, m)
+            GameId.TRUCO -> io.github.fershibli.megagames.games.truco.trucoThumbnail(this, p, m)
+            GameId.CUBE -> cubeThumbnail(p)
+            GameId.BLOCKS -> blocksThumbnail(p)
+            GameId.PAIRS -> pairsThumbnail(p)
+            GameId.SNAKE -> snakeThumbnail(p)
+            GameId.XIANGQI -> xiangqiThumbnail(p, m)
+            GameId.JANGGI -> janggiThumbnail(p, m)
+            GameId.SHOGI -> shogiThumbnail(p, m)
+            GameId.PEGS -> pegsThumbnail(p)
+            GameId.MEMORY -> memoryThumbnail(p)
+            GameId.SEQUENCE -> sequenceThumbnail(p)
+            GameId.NONOGRAM -> io.github.fershibli.megagames.games.nonogram.nonogramThumbnail(this, p, m)
+            GameId.KAKURO -> io.github.fershibli.megagames.games.kakuro.kakuroThumbnail(this, p, m)
+            GameId.KILLER -> io.github.fershibli.megagames.games.killer.killerThumbnail(this, p, m)
+            GameId.SPIDER -> io.github.fershibli.megagames.games.spider.spiderThumbnail(this, p, m)
+            GameId.FREECELL -> io.github.fershibli.megagames.games.freecell.freeCellThumbnail(this, p, m)
+            GameId.PYRAMID -> io.github.fershibli.megagames.games.pyramid.pyramidThumbnail(this, p, m)
+            GameId.WORDSEARCH -> io.github.fershibli.megagames.games.wordsearch.wordSearchThumbnail(this, p, m)
+            GameId.ANAGRAM -> io.github.fershibli.megagames.games.anagram.anagramThumbnail(this, p, m)
+            GameId.DAYWORD -> io.github.fershibli.megagames.games.dayword.dayWordThumbnail(this, p, m)
+            GameId.GO -> io.github.fershibli.megagames.games.go.goThumbnail(this, p)
+            GameId.GOMOKU -> io.github.fershibli.megagames.games.gomoku.gomokuThumbnail(this, p)
+            GameId.FOURINROW -> io.github.fershibli.megagames.games.fourinrow.fourInRowThumbnail(this, p)
+            GameId.LUDO -> io.github.fershibli.megagames.games.ludo.ludoThumbnail(this, p)
+            GameId.MORRIS -> io.github.fershibli.megagames.games.morris.morrisThumbnail(this, p)
+            GameId.MANCALA -> io.github.fershibli.megagames.games.mancala.mancalaThumbnail(this, p)
+            GameId.GUESSWORD -> io.github.fershibli.megagames.games.guessword.guessWordThumbnail(this, p, m)
+            GameId.CRYPTOGRAM -> io.github.fershibli.megagames.games.cryptogram.cryptogramThumbnail(this, p, m)
+            GameId.MAZE -> io.github.fershibli.megagames.games.maze.mazeThumbnail(this, p)
+            GameId.LIGHTS -> io.github.fershibli.megagames.games.lights.lightsThumbnail(this, p)
+            GameId.BOXES -> io.github.fershibli.megagames.games.boxes.boxesThumbnail(this, p)
+            GameId.MERGE -> io.github.fershibli.megagames.games.merge.mergeThumbnail(this, p)
+            GameId.FARM -> io.github.fershibli.megagames.games.farm.farmThumbnail(this, p)
+            GameId.JOURNEY -> io.github.fershibli.megagames.games.journey.journeyThumbnail(this, p)
+            GameId.PINBALL -> io.github.fershibli.megagames.games.pinball.pinballThumbnail(this, p)
+            GameId.TRAIL -> io.github.fershibli.megagames.games.trail.trailThumbnail(this, p)
+            GameId.PARKING -> io.github.fershibli.megagames.games.parking.parkingThumbnail(this, p)
+            GameId.BATTLESHIP -> io.github.fershibli.megagames.games.battleship.battleshipThumbnail(this, p)
+            GameId.BOTTLES -> io.github.fershibli.megagames.games.bottles.bottlesThumbnail(this, p)
+            GameId.TANGRAM -> io.github.fershibli.megagames.games.tangram.tangramThumbnail(this, p)
+            GameId.SUECA -> io.github.fershibli.megagames.games.sueca.suecaThumbnail(this, p, m)
+            GameId.BISCA -> io.github.fershibli.megagames.games.bisca.biscaThumbnail(this, p, m)
+            GameId.HEARTS -> io.github.fershibli.megagames.games.hearts.heartsThumbnail(this, p, m)
+            GameId.ESCOVA -> io.github.fershibli.megagames.games.escova.escovaThumbnail(this, p, m)
+            GameId.AQUARIUM -> io.github.fershibli.megagames.games.aquarium.aquariumThumbnail(this, p)
+            GameId.CROSSING -> io.github.fershibli.megagames.games.crossing.crossingThumbnail(this, p)
+            GameId.WATER_RINGS -> io.github.fershibli.megagames.games.waterrings.waterRingsThumbnail(this, p)
+            GameId.PLATFORMS -> io.github.fershibli.megagames.games.platforms.platformsThumbnail(this, p)
+            GameId.DOMINO -> io.github.fershibli.megagames.games.domino.dominoThumbnail(this, p)
+            GameId.TRANCA -> io.github.fershibli.megagames.games.tranca.trancaThumbnail(this, p, m)
         }
     }
 }

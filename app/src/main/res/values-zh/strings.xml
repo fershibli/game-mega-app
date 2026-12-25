@@ -3,7 +3,6 @@
 <resources>
     <string name="choose_game">选择游戏</string>
     <string name="choose_difficulty">选择难度</string>
-    <string name="confirm">确定</string>
     <string name="back">返回</string>
     <string name="settings">设置</string>
     <string name="close">关闭</string>
@@ -13,10 +12,15 @@
     <string name="decrease">减小</string>
     <string name="increase">增大</string>
     <string name="zoom_reset">恢复正常大小</string>
+    <string name="zoom_home">回到最初的位置</string>
+    <string name="zoom_hint">用两根手指拖动，查看棋盘的其余部分</string>
+    <string name="zoom_hint_one">拖动即可查看棋盘的其余部分</string>
+    <string name="zoom_hint_clues">拖动数字，查看棋盘的其余部分</string>
 
     <string name="difficulty_easy">简单</string>
     <string name="difficulty_medium">中等</string>
     <string name="difficulty_hard">困难</string>
+    <string name="difficulty_very_hard">非常困难</string>
 
     <string name="game_sudoku">数独</string>
     <string name="game_solitaire">纸牌接龙</string>
@@ -42,15 +46,21 @@
 
     <string name="resume">返回游戏</string>
     <string name="new_game">新游戏</string>
+    <string name="new_game_options">换个设置开新游戏</string>
     <string name="main_menu">主菜单</string>
-    <string name="leave_game_title">要离开这局游戏吗？</string>
-    <string name="leave_game_message">回到主菜单后，这局游戏将被放弃，不能再继续。</string>
-    <string name="leave_game_yes">是的，离开游戏</string>
     <string name="new_game_title">开始新游戏吗？</string>
     <string name="new_game_message">当前这局游戏会丢失。</string>
+    <string name="restart_title">要重新开始吗？</string>
+    <string name="restart_message">一切都会回到开始时的样子。</string>
+    <string name="restart_message_timed">一切都会回到开始时的样子。也可以把计时恢复到完整时间。</string>
+    <string name="restart_positions_time">重置位置和时间</string>
+    <string name="restart_positions">仅重置位置</string>
+    <string name="restart_confirm">重新开始</string>
     <string name="resume_title">欢迎回来！</string>
     <string name="resume_message">你有一局“%1$s”还没玩完。要接着玩，还是回到主菜单？</string>
     <string name="resume_continue">继续游戏</string>
+    <string name="saved_game_message">你有一局“%1$s”还没玩完。要接着玩，还是开始新的一局？</string>
+    <string name="game_in_progress">有未完成的一局</string>
     <string name="win_title">恭喜！</string>
     <string name="win_message">你赢了！🎉</string>
     <string name="lose_title">游戏结束</string>
@@ -90,12 +100,20 @@
     <string name="onehand_rotate">按住旋转</string>
     <string name="onehand_rotate_desc">按住不放，然后画圈：顺时针放大，逆时针缩小。双击后拖动可以移动画面。</string>
     <string name="default_difficulty">默认难度</string>
+    <string name="default_difficulty_desc">用于还没玩过的游戏。之后每个游戏都会记住上次选的难度。</string>
     <string name="section_about">关于</string>
-    <string name="about_text">Mega Games 免费、开源。没有广告，不用注册，也没有应用内购买。</string>
+    <string name="about_text">Mili Games 免费、开源。没有广告，不用注册，也没有应用内购买。</string>
     <string name="about_privacy">隐私：本应用不联网，不收集任何数据。你的设置和当前游戏只保存在这部手机上。</string>
     <string name="about_ai">代码、美术和文字都是在 Anthropic 公司的 AI 助手 Claude 的帮助下完成的。</string>
     <string name="about_version">版本 %1$s</string>
     <string name="about_open_project">打开项目主页</string>
+    <string name="mission_button">为什么会有 Mili Games</string>
+    <string name="mission_title">为什么会有 Mili Games</string>
+    <string name="mission_why">很多老年人和其他容易受到伤害的人，常常成为充斥误导性广告的游戏的目标：这些广告让人不小心点到、在不知情时安装其他应用，甚至花钱。</string>
+    <string name="mission_promise">Mili Games 就是要反其道而行：做一个安安静静玩游戏的地方。所以它现在免费，将来也永远免费：没有广告、没有购买、不用注册，也不收集任何数据。它甚至无法连接互联网。</string>
+    <string name="mission_ai">这个应用是在 Anthropic 公司的 AI 助手 Claude 的帮助下开发的。但游戏里没有任何 AI 聊天或语言模型：电脑对手只是经典的规则和计算，在你的手机上运行，不需要联网。</string>
+    <string name="mission_open">源代码是公开的，任何人都可以核实以上内容。</string>
+    <string name="mission_source">查看源代码和文档</string>
     <string name="reset_settings">恢复默认设置</string>
 
     <string name="sudoku_notes">笔记</string>
@@ -106,6 +124,10 @@
     <string name="solitaire_passes">剩余翻牌次数：%1$d</string>
     <string name="solitaire_finish">自动完成</string>
     <string name="solitaire_no_hint">没有明显的走法，试试翻牌堆。</string>
+    <string name="solitaire_variant_draw1">每次翻1张</string>
+    <string name="solitaire_variant_draw1_desc">每次从牌堆翻1张牌。牌堆里的每张牌都容易拿到。</string>
+    <string name="solitaire_variant_draw3">每次翻3张</string>
+    <string name="solitaire_variant_draw3_desc">每次翻3张牌，只能使用最上面的一张。经典玩法，稍难一些。</string>
 
     <string name="reversi_tie">平局！</string>
     <string name="reversi_ai_passed">电脑无处可下，还是你下。</string>
@@ -169,4 +191,35 @@
     <plurals name="buraco_cards">
         <item quantity="other">%1$d 张牌</item>
     </plurals>
+    <string name="options_match">比赛</string>
+    <string name="options_single">单局</string>
+    <string name="options_best_of">%d局定胜负</string>
+    <string name="options_time">时间</string>
+    <string name="options_no_limit">不限时</string>
+    <string name="options_minutes">%d 分钟</string>
+    <string name="match_score">比分 — 你：%1$d · 电脑：%2$d · %3$d局</string>
+    <string name="match_next">下一局</string>
+    <string name="match_won">你赢得了这轮比赛！</string>
+    <string name="match_lost">电脑赢得了这轮比赛</string>
+    <string name="time_up">时间到了！</string>
+    <string name="time_left">剩余时间：%s</string>
+    <string name="section_vibration">振动</string>
+    <string name="vibrate_moves">游戏中</string>
+    <string name="vibrate_moves_desc">触碰棋盘或卡牌时轻轻振动。</string>
+    <string name="vibrate_buttons">按钮和菜单</string>
+    <string name="vibrate_buttons_desc">点按按钮、开关和选项时振动。</string>
+    <string name="vibrate_alerts">游戏结束</string>
+    <string name="vibrate_alerts_desc">赢了或输了时有不同的振动。</string>
+    <string name="learn_to_play">玩法说明</string>
+    <string name="delete_save_button">删除“%1$s”的存档</string>
+    <string name="delete_save_warn_title">删除存档？</string>
+    <string name="delete_save_warn_message">“%1$s”的存档和全部进度都会丢失，而且无法恢复。</string>
+    <string name="delete_save_understood">我明白了</string>
+    <string name="delete_save_confirm_title">确定吗？</string>
+    <string name="delete_save_confirm_message">你真的要永久删除“%1$s”的存档吗？</string>
+    <string name="delete_save_yes">是，删除</string>
+    <string name="delete_save_no">不，取消</string>
+    <string name="delete_save_progress_title">正在删除…</string>
+    <string name="delete_save_progress_message">正在删除“%1$s”的存档。进度条填满之前，你还可以中止。</string>
+    <string name="delete_save_interrupt">中止</string>
 </resources>

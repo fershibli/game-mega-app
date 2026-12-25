@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_domino">ドミノ</string>
+    <string name="howto_domino">同じ数字の端に牌をつなげます。先に手牌を出し切った人が、ほかの人の残りの目を点数にします。</string>
+    <string name="domino_table_pairs">2対2、パートナーは向かい合わせ</string>
+    <string name="domino_prompt_tile">あなたの番：つながる牌をタッチ</string>
+    <string name="domino_prompt_end">両方の端につながります：置く方をタッチ</string>
+    <string name="domino_prompt_again">もう一度牌（または「出す」）をタッチ</string>
+    <string name="domino_prompt_first">最初は %1$s の牌から始めます</string>
+    <string name="domino_must_draw">つながる牌がありません：「買う」で山から1枚取ります</string>
+    <string name="domino_must_pass">つながる牌がなく、山もありません：「パス」をタッチ</string>
+    <string name="domino_play">出す</string>
+    <string name="domino_on_end">%1$d の端へ</string>
+    <string name="domino_draw">買う</string>
+    <string name="domino_pass">パス</string>
+    <string name="domino_goal">目標：%1$d</string>
+    <string name="domino_stock">山：%1$d</string>
+    <string name="domino_played">%1$s が %2$s を出しました</string>
+    <string name="domino_passed">%1$s はパス</string>
+    <string name="domino_drew">%1$s が山から取った数：%2$d</string>
+    <string name="domino_hand_over">この回は終わり：点数を見てください</string>
+    <string name="domino_out">最後の牌：%1$s</string>
+    <string name="domino_blocked">列が止まりました</string>
+    <string name="domino_blocked_note">だれも出せません：手の目が少ない側の勝ちです</string>
+    <string name="domino_in_hand">手に残った目：%1$d</string>
+    <string name="domino_points_go">%2$s の残りの目は %3$s の点に：%1$d</string>
+    <string name="domino_tie_note">両側の目が同じなので、この回はだれも点が入りません</string>
+    <string name="domino_final">点数 — %1$s：%2$d、%3$s：%4$d</string>
+    <string name="domino_empty_line">テーブルは空です</string>
+    <string name="domino_line_ends">牌の列、両端：%1$d と %2$d</string>
+    <string name="tutorial_domino_goal">ドミノ：数字が同じところに牌をつなげます。先に手牌を全部出せば、その回の勝ちです。</string>
+    <string name="tutorial_domino_ends">数えるのは列の両端だけ。ここでは2と4です。</string>
+    <string name="tutorial_domino_choose">自分の牌をタッチ：4–6が持ち上がり、置ける場所が光ります。</string>
+    <string name="tutorial_domino_place">光る場所をタッチ：4が4にくっつきます。</string>
+    <string name="tutorial_domino_answer">コンピューターは6–3を出しました。両端は2と3になりました。</string>
+    <string name="tutorial_domino_your_tile">あなたの番：3–5をタッチ。</string>
+    <string name="tutorial_domino_your_end">次はその場所、3のとなりをタッチ。</string>
+    <string name="tutorial_domino_no_fit">コンピューターは1–2を出しました。両端は1と5で、あなたの牌には1も5もありません。</string>
+    <string name="tutorial_domino_buy">つながる牌がないときは山から1枚買います：「買う」をタッチ。</string>
+    <string name="tutorial_domino_bought">5–6を買いました。5につながります！タッチしてください。</string>
+    <string name="tutorial_domino_bought_end">そしてその場所、5のとなりをタッチ。</string>
+    <string name="tutorial_domino_points">最後の牌を出した人がその回に勝ち、ほかの人の手に残った目を点数にします。だれも出せなくなったら、手の目が少ない側の勝ちです。</string>
+    <string name="tutorial_domino_end">4人では、パートナーは向かい合わせで山はありません：出せない人はパスします。先に50点の側の勝ち。楽しんで！</string>
+</resources>

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -17,6 +18,9 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.rememberTextMeasurer
 import io.github.fershibli.megagames.R
@@ -31,11 +35,20 @@ import io.github.fershibli.megagames.ui.components.BigButton
 import io.github.fershibli.megagames.ui.components.ButtonStyle
 import io.github.fershibli.megagames.ui.components.GameLayout
 import io.github.fershibli.megagames.ui.components.LoadGame
+import io.github.fershibli.megagames.ui.components.LocalTutorial
 import io.github.fershibli.megagames.ui.components.StatusPill
+import io.github.fershibli.megagames.ui.components.lets
+import io.github.fershibli.megagames.ui.components.toWindow
+import io.github.fershibli.megagames.ui.components.tutorialSpot
+import io.github.fershibli.megagames.ui.components.OneFingerPan
+import io.github.fershibli.megagames.ui.components.ZoomAnchor
+import io.github.fershibli.megagames.ui.components.rememberZoomState
 import io.github.fershibli.megagames.ui.theme.LocalPalette
-import kotlinx.coroutines.delay
-import kotlinx.serialization.Serializable
+import io.github.fershibli.megagames.ui.theme.LocalSettings
+import io.github.fershibli.megagames.ui.theme.currentPace
+import io.github.fershibli.megagames.ui.theme.wait
 import kotlin.random.Random
+import kotlinx.serialization.Serializable
 
 @Serializable
 data class MahjongState(
@@ -50,7 +63,7 @@ const val UNLIMITED = 99
 
 fun newMahjong(d: Difficulty, random: Random = Random.Default): MahjongState {
     val tiles = Mahjong.newGame(d, random)
-    return MahjongState(tiles, tiles.size, shufflesLeft = when (d) { Difficulty.EASY -> UNLIMITED; Difficulty.MEDIUM -> 3; Difficulty.HARD -> 1 })
+    return MahjongState(tiles, tiles.size, shufflesLeft = when (d) { Difficulty.EASY -> UNLIMITED; Difficulty.MEDIUM -> 3; Difficulty.HARD, Difficulty.VERY_HARD -> 1 })
 }
 
 @Composable
@@ -79,25 +92,33 @@ private class MahjongGeometry(tiles: List<MTile>, all: List<Pos>, width: Float, 
     fun hit(p: Offset): MTile? = order.lastOrNull { rect(it).contains(p) }
 }
 
+/** The tile named by a place of a lesson ("tile:12"), or `null`. */
+private fun tileOf(place: String): Int? = place.removePrefix("tile:").takeIf { place.startsWith("tile:") }?.toIntOrNull()
+
 @Composable
 private fun MahjongScreen(state: MutableState<MahjongState>, host: GameHost) {
     val s = state.value
     val history = remember { mutableStateListOf<MahjongState>() }
     var hint by remember { mutableStateOf<Set<Int>>(emptySet()) }
-    // Layout bounds come from the full layout so the board does not jump as it empties.
-    val initialTiles = remember { MahjongLayouts.forDifficulty(host.difficulty) }
+    // In a lesson, the guide says which tile or button may be touched and is told where they are.
+    val guide = LocalTutorial.current
+    // Layout bounds come from the full layout so the board does not jump as it empties. A lesson
+    // has its own small table, so it is fitted to that one.
+    val initialTiles = remember { if (guide != null) s.tiles.map { Pos(it.x, it.y, it.z) } else MahjongLayouts.forDifficulty(host.difficulty) }
     val pairs = remember(s.tiles) { Mahjong.availablePairs(s.tiles) }
     val dimBlocked = host.difficulty != Difficulty.HARD
     val free = remember(s.tiles) { s.tiles.filter { Mahjong.isFree(it, s.tiles) }.map { it.id }.toSet() }
+    var board by remember { mutableStateOf<LayoutCoordinates?>(null) }
 
+    val pace = currentPace
     LaunchedEffect(s.tiles.size, pairs.isEmpty(), s.shufflesLeft) {
         if (s.tiles.isEmpty()) host.finish(GameOutcome(true, null))
         else if (pairs.isEmpty() && s.shufflesLeft == 0) {
-            delay(800)
+            pace.wait(800)
             host.finish(GameOutcome(false, null))
         }
     }
-    LaunchedEffect(hint) { if (hint.isNotEmpty()) { delay(2500); hint = emptySet() } }
+    LaunchedEffect(hint) { if (hint.isNotEmpty()) { pace.wait(2500); hint = emptySet() } }
 
     fun tap(t: MTile?) {
         if (t == null) { state.value = s.copy(selected = -1); return }
@@ -114,7 +135,45 @@ private fun MahjongScreen(state: MutableState<MahjongState>, host: GameHost) {
         }
     }
 
+    fun undo() {
+        history.removeLastOrNull()?.let { state.value = it.copy(shufflesLeft = s.shufflesLeft) }
+    }
+    fun showHint() {
+        hint = pairs.firstOrNull()?.let { setOf(it.first.id, it.second.id) } ?: emptySet()
+    }
+    fun shuffle() {
+        history.clear()
+        state.value = s.copy(tiles = Mahjong.reshuffle(s.tiles, Random.Default), selected = -1, shufflesLeft = if (s.shufflesLeft >= UNLIMITED) UNLIMITED else s.shufflesLeft - 1)
+    }
+    if (guide != null) {
+        SideEffect {
+            guide.perform = { spot ->
+                when (spot) {
+                    "undo" -> undo()
+                    "hint" -> showHint()
+                    "shuffle" -> shuffle()
+                    else -> tileOf(spot)?.let { id -> s.tiles.firstOrNull { it.id == id } }?.let { tap(it) }
+                }
+            }
+            guide.resolver = { place ->
+                board?.takeIf { it.isAttached }?.let { c ->
+                    val g = MahjongGeometry(s.tiles, initialTiles, c.size.width.toFloat(), c.size.height.toFloat())
+                    val tile = tileOf(place)?.let { id -> s.tiles.firstOrNull { it.id == id } }
+                    when {
+                        tile != null -> c.toWindow(g.rect(tile))
+                        place == "board" && s.tiles.isNotEmpty() -> s.tiles.map { g.rect(it) }.let { r -> c.toWindow(Rect(r.minOf { it.left }, r.minOf { it.top }, r.maxOf { it.right }, r.maxOf { it.bottom })) }
+                        else -> null
+                    }
+                }
+            }
+        }
+    }
+
     GameLayout(
+        // The layout always fits the screen, so a bigger piece size starts the board zoomed in.
+        // Its tiles pile up around the middle, so it looks at the center; the reset button or a
+        // pinch shows the whole layout again.
+        zoom = rememberZoomState(LocalSettings.current.pieceScale, ZoomAnchor.CENTER, hintKey = "mahjong", onePan = OneFingerPan.ANYWHERE),
         status = {
             val text = if (pairs.isEmpty() && s.tiles.isNotEmpty()) stringResource(R.string.mahjong_stuck)
             else stringResource(R.string.mahjong_status, s.tiles.size, pairs.size)
@@ -122,23 +181,37 @@ private fun MahjongScreen(state: MutableState<MahjongState>, host: GameHost) {
         },
         controls = {
             ActionBar {
-                BigButton(stringResource(R.string.undo), { history.removeLastOrNull()?.let { state.value = it.copy(shufflesLeft = s.shufflesLeft) } }, icon = AppIcon.UNDO, style = ButtonStyle.SECONDARY, enabled = history.isNotEmpty(), compact = true)
-                BigButton(stringResource(R.string.hint), { hint = pairs.firstOrNull()?.let { setOf(it.first.id, it.second.id) } ?: emptySet() }, icon = AppIcon.HINT, style = ButtonStyle.SECONDARY, enabled = pairs.isNotEmpty(), compact = true)
+                BigButton(
+                    stringResource(R.string.undo), { undo(); guide?.completed() }, Modifier.tutorialSpot("undo"), icon = AppIcon.UNDO, style = ButtonStyle.SECONDARY,
+                    enabled = history.isNotEmpty() && guide.lets("undo"), compact = true,
+                )
+                BigButton(
+                    stringResource(R.string.hint), { showHint(); guide?.completed() }, Modifier.tutorialSpot("hint"), icon = AppIcon.HINT, style = ButtonStyle.SECONDARY,
+                    enabled = pairs.isNotEmpty() && guide.lets("hint"), compact = true,
+                )
                 val label = if (s.shufflesLeft >= UNLIMITED) stringResource(R.string.mahjong_shuffle) else stringResource(R.string.mahjong_shuffle_count, s.shufflesLeft)
-                BigButton(label, {
-                    history.clear()
-                    state.value = s.copy(tiles = Mahjong.reshuffle(s.tiles, Random.Default), selected = -1, shufflesLeft = if (s.shufflesLeft >= UNLIMITED) UNLIMITED else s.shufflesLeft - 1)
-                }, icon = AppIcon.SHUFFLE, style = if (pairs.isEmpty()) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, enabled = s.shufflesLeft > 0 && s.tiles.isNotEmpty(), compact = true)
+                BigButton(
+                    label, { shuffle(); guide?.completed() }, Modifier.tutorialSpot("shuffle"), icon = AppIcon.SHUFFLE,
+                    style = if (pairs.isEmpty()) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY, enabled = s.shufflesLeft > 0 && s.tiles.isNotEmpty() && guide.lets("shuffle"), compact = true,
+                )
             }
         },
     ) {
         val p = LocalPalette.current
         val measurer = rememberTextMeasurer()
+        val pieceScale = LocalSettings.current.pieceScale
         Canvas(
             Modifier
                 .fillMaxSize()
+                .testTag("mahjong-board")
+                .onGloballyPositioned { board = it }
                 .pointerInput(s) {
-                    detectTapGestures { pos -> tap(MahjongGeometry(s.tiles, initialTiles, size.width.toFloat(), size.height.toFloat()).hit(pos)) }
+                    detectTapGestures { pos ->
+                        val hit = MahjongGeometry(s.tiles, initialTiles, size.width.toFloat(), size.height.toFloat()).hit(pos)
+                        if (guide != null && !guide.allows(hit?.let { "tile:${it.id}" })) return@detectTapGestures
+                        tap(hit)
+                        guide?.completed()
+                    }
                 },
         ) {
             drawRect(Brush.verticalGradient(listOf(p.felt, p.feltDark.darker(0.1f))))
@@ -149,7 +222,7 @@ private fun MahjongScreen(state: MutableState<MahjongState>, host: GameHost) {
                 drawMahjongTile(
                     t.face, r.topLeft, r.size, g.depth, p, measurer,
                     selected = t.id == s.selected, hinted = t.id in hint,
-                    dimmed = dimBlocked && t.id !in free,
+                    dimmed = dimBlocked && t.id !in free, pieceScale = pieceScale,
                 )
             }
         }

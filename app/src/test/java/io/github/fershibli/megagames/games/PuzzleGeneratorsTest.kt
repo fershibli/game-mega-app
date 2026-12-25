@@ -14,7 +14,7 @@ import kotlin.random.Random
 class PuzzleGeneratorsTest {
     @Test
     fun pipesSolutionIsATreeAndScrambleIsNotSolved() {
-        for (d in Difficulty.entries) for (seed in 1..5) {
+        for (d in Difficulty.STANDARD) for (seed in 1..5) {
             val p = Pipes.generate(Pipes.sizeFor(d), Random(seed))
             assertTrue(Pipes.isSolved(p.solution, p.size, p.source))
             assertFalse(Pipes.isSolved(p.scrambled, p.size, p.source))
@@ -35,7 +35,7 @@ class PuzzleGeneratorsTest {
 
     @Test
     fun connectPuzzlesCoverTheBoardWithValidSegments() {
-        for (d in Difficulty.entries) for (seed in 1..5) {
+        for (d in Difficulty.STANDARD) for (seed in 1..5) {
             val size = Connect.sizeFor(d)
             val p = Connect.generate(size, Connect.colorsFor(d), Random(seed))
             assertEquals(Connect.colorsFor(d), p.segments.size)

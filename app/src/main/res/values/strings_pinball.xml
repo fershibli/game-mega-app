@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_pinball">Pinball</string>
+    <string name="howto_pinball">Launch the ball and hold Left and Right to raise the flippers. Hit bumpers, stars and targets to score points.</string>
+    <string name="pinball_points">Points: %1$s</string>
+    <string name="pinball_trophy">New best</string>
+    <string name="pinball_balls">Balls left: %1$d</string>
+    <string name="pinball_left">◀ Left</string>
+    <string name="pinball_right">Right ▶</string>
+    <string name="pinball_tilt">Tilt</string>
+    <string name="pinball_left_description">Left flipper: hold to raise</string>
+    <string name="pinball_right_description">Right flipper: hold to raise</string>
+    <string name="pinball_tilt_description">Shake the table to free a stuck ball</string>
+    <string name="pinball_continue">Continue</string>
+    <string name="pinball_serve">Serve the ball</string>
+    <string name="pinball_ready">Hold the Left and Right buttons to move the flippers.</string>
+    <string name="pinball_next">Ready for the next ball?</string>
+    <string name="pinball_lost">The ball went down. Balls left: %1$d.</string>
+    <string name="pinball_saved">Saved! The ball comes back.</string>
+    <string name="pinball_all_stars">All four stars! Bonus +500.</string>
+    <string name="pinball_paused">Paused</string>
+    <string name="pinball_board">Pinball table</string>
+    <string name="pinball_new_best">A new best for this level!</string>
+    <string name="pinball_final">Points: %1$d. Best: %2$d.</string>
+    <string name="pinball_launch">Launch</string>
+    <string name="pinball_double">Double points</string>
+    <string name="pinball_all_lanes">Three lanes lit! Points ×2 until this ball is lost.</string>
+    <string name="pinball_all_targets">All three targets down! Bonus +400.</string>
+    <string name="pinball_strength">Strength</string>
+    <string name="pinball_strength_description">Launch strength: %1$d%%</string>
+</resources>

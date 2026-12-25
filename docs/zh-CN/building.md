@@ -58,6 +58,8 @@ README 中的所有图片都由真实代码渲染：
 
 要添加截图，在 `app/src/test/.../ScreenshotTest.kt` 中用 `shot(...)` 或 `gameShot(...)` 添加一个 `@Test`。
 
+README 顶部的图片和游戏网格（`docs/screenshots/readme/`）都由这些截图生成：上面的命令再加上 `--tests '*ReadmeTourTest*'` 运行一次（动画导览的画面），然后运行 `python3 scripts/readme_images.py`。要把新游戏加入网格，请把它加到该脚本的 `GAMES` 里。
+
 ## AI 基准测试
 
 ```bash
@@ -77,7 +79,7 @@ README 中的所有图片都由真实代码渲染：
 **本地签名**：拿到密钥文件（来自备份）后，在项目根目录创建 `keystore.properties`（已被 git 忽略）：
 
 ```properties
-storeFile=megagames-release.p12
+storeFile=miligames-release.p12
 storePassword=...
 keyAlias=megagames
 keyPassword=...
@@ -108,7 +110,7 @@ keyPassword=...
 每次发布时：
 
 1. `versioning.yml` 读取上一个正式版标签之后的提交，决定版本升级幅度，生成分组的版本说明（不兼容变更、新功能、修复、性能、其他），并推送带注释的标签 `vX.Y.Z`。
-2. `deploy.yml` 检出这个标签，运行测试和 Lint，用 `-PappVersion=X.Y.Z` 构建正式版 APK，签名并**验证**（签名、`versionName`、没有申请任何权限），然后在 GitHub 发布 Release，附带 `MegaGames-vX.Y.Z.apk`、`SHA256SUMS.txt` 和版本说明。
+2. `deploy.yml` 检出这个标签，运行测试和 Lint，用 `-PappVersion=X.Y.Z` 构建正式版 APK，签名并**验证**（签名、`versionName`、没有申请任何权限），然后在 GitHub 发布 Release，附带 `MiliGames-vX.Y.Z.apk`、`SHA256SUMS.txt` 和版本说明。
 
 安卓的 `versionCode` 由版本号推导，保证始终递增：`主版本×1,000,000 + 次版本×10,000 + 修订号×100 + n`，其中 `n` 是 rc 序号，正式版为 99（因此 `1.5.0-rc.2` < `1.5.0`）。次版本和修订号必须小于 100。
 
@@ -146,7 +148,7 @@ keyPassword=...
 答案|简短、友好的提示
 ```
 
-- 使用日常词语，2 到 13 个字母（中文：2 到 4 个汉字），不要需要专门知识的专有名词。
+- 使用日常词语，2 到 13 个字母（中文：2 到 4 个汉字；日语：2 到 6 个假名，用片假名书写），不要需要专门知识的专有名词。
 - 提示要温和、不含糊——想象一位八十岁的读者。
 - 答案可以带重音符号，会被自动去掉（西班牙语保留 Ñ）。
 - 以 `#` 开头的行是注释。`CrosswordTest` 会检查每个词库至少有 120 个可用的词。
@@ -166,3 +168,5 @@ keyPassword=...
 3. 用 `LoadGame(host, State.serializer(), create = { ... })` 和 `GameLayout(status, controls) { 棋盘 }` 编写界面；游戏结束时调用 `host.finish(GameOutcome(...))`。
 4. 在 `GameContent.kt` 中注册，并在 `ui/art/Thumbnails.kt` 中绘制缩略图。
 5. 添加截图测试，并在五种语言的用户指南中写明规则。
+
+当一个指向 `stag` 的 pull request 被合并后，**Sync open PRs** 工作流（`sync-prs.yml`）会把 `stag` 合并进其他所有因此产生冲突的 pull request。如果冲突只出现在游戏列表里（`GameId`、`GameContent.kt`、`Thumbnails.kt`、`ScreenshotTest.kt` 和更新日志），它会保留双方的内容（`scripts/merge_game_lists.py`），确认一切都能编译，推送合并结果并启动 CI。其他冲突会列在运行摘要中，留给人来解决。

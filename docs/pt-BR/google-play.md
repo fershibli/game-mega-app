@@ -42,8 +42,8 @@ Em outubro de 2026 o Google anunciou que apps criados no Google AI Studio podem 
 
 | Campo | Valor |
 |---|---|
-| Nome do app | `Mega Games` |
-| Idioma padrão | à sua escolha (os textos estão prontos para en-US, pt-BR, es-419, fr-FR e zh-CN) |
+| Nome do app | `Mili Games` |
+| Idioma padrão | à sua escolha (os textos estão prontos para en-US, pt-BR, es-419, fr-FR, it-IT, de-DE, ru-RU, ja-JP e zh-CN) |
 | App ou jogo | Jogo |
 | Gratuito ou pago | Gratuito |
 
@@ -75,7 +75,7 @@ Em outubro de 2026 o Google anunciou que apps criados no Google AI Studio podem 
 | Imagem de destaque (1024×500) | `en-US/images/featureGraphic.jpg` |
 | Capturas de tela do celular | `<idioma>/images/phoneScreenshots/` |
 
-Categoria: *Tabuleiro*. E-mail de contato: obrigatório pelo Google e exibido publicamente.
+Categoria: *Tabuleiro*. Dados de contato: o e-mail é obrigatório pelo Google e exibido publicamente; em **Site**, coloque `https://github.com/fershibli/game-mega-app` para qualquer pessoa chegar ao código-fonte e à documentação.
 
 Para redesenhar as imagens depois de mudar a interface: `./gradlew :app:testDebugUnitTest -PplayAssets=true --tests '*PlayAssetsTest*' && python3 scripts/optimize_screenshots.py`.
 
@@ -85,16 +85,30 @@ Por padrão a Play reassina os apps com uma chave gerada pelo Google. Aí o APK 
 
 1. No Play Console, ao criar a primeira versão, abra as opções de assinatura do app e escolha usar **a sua própria chave**, *Exportar e enviar uma chave de um keystore Java*. Baixe `encryption_public_key.pem` e abra-o num editor de texto.
 2. Execute [Signing key](https://github.com/fershibli/game-mega-app/actions/workflows/signing-key.yml) com a ação `export-for-play`, colando o conteúdo do arquivo em `play_encryption_key`.
-3. Baixe o artefato `megagames-play-signing-key`, descompacte-o uma vez e envie o `megagames-play-signing-key.zip` de dentro no Play Console. Ele vem criptografado para o Google: só a Google Play consegue lê-lo.
+3. Baixe o artefato `miligames-play-signing-key`, descompacte-o uma vez e envie o `miligames-play-signing-key.zip` de dentro no Play Console. Ele vem criptografado para o Google: só a Google Play consegue lê-lo.
 
 ## 7. Teste fechado: 12 testadores por 14 dias
 
 Contas pessoais criadas depois de novembro de 2023 precisam [fazer um teste fechado](https://support.google.com/googleplay/android-developer/answer/14151465) com **pelo menos 12 testadores inscritos por 14 dias seguidos** antes de publicar para todos.
 
 1. *Testar e lançar → Teste fechado* → a faixa padrão *Alpha* → **Criar versão**.
-2. Envie o `MegaGames-vX.Y.Z.aab` da [última versão no GitHub](https://github.com/fershibli/game-mega-app/releases) (o primeiro pacote precisa ser enviado à mão).
+2. Envie o `MiliGames-vX.Y.Z.aab` da [última versão no GitHub](https://github.com/fershibli/game-mega-app/releases) (o primeiro pacote precisa ser enviado à mão).
 3. *Testadores*: crie uma lista de e-mails com 12 ou mais contas Google (família e amigos com Android), copie o link de participação e envie para eles. Cada um precisa abrir o link, aceitar e instalar o app.
 4. Envie a versão para revisão. Depois de 14 dias com 12 ou mais testadores, vá em *Painel → Solicitar acesso à produção* e responda às perguntas sobre o teste.
+
+Cada versão candidata vai para o **teste interno** (até 100 testadores por e-mail, sem revisão demorada; não conta para os 14 dias). Coloque lá quem acompanha cada build (*Testar e lançar → Teste interno → Testadores*). Quando uma estiver boa há alguns dias, promova-a para o teste fechado: *Teste interno → Versões → Promover versão → Teste fechado (Alpha)*. Assim os testadores do teste fechado recebem uma versão testada mais ou menos uma vez por semana, e não cada rc.
+
+Com o envio automático (seção 8), a branch `closed-testing` faz essa promoção: envie para ela um commit da `stag` e a rc dele vai para o teste fechado e é enviada para revisão, sem clique no Play Console.
+
+```bash
+git fetch origin
+git push origin origin/stag:closed-testing
+```
+
+- Nada é compilado de novo: é o mesmo pacote que os testadores internos já têm, com o mesmo código de versão, então nunca colide com as rcs da `stag`. Quando o push chega antes de a `stag` criar a rc e enviá-la, o job ([`closed-testing.yml`](../../.github/workflows/closed-testing.yml), script [`scripts/play-promote.sh`](../../scripts/play-promote.sh)) espera por elas.
+- A branch só aceita commits que já estão na `stag`; um commit feito só na `closed-testing` é recusado, porque não tem rc. *Actions → Closed testing → Run workflow* também promove uma versão escolhida (por exemplo, uma rc mais antiga para voltar atrás).
+- O teste fechado guarda uma versão só: um push novo substitui a que está em revisão, e o Google revisa a nova do começo (igual a trocar à mão). Por isso, envie mais ou menos uma vez por semana, e não a cada merge.
+- Se o Play Console não conseguir mandar a mudança para revisão sozinho (por exemplo, depois de uma rejeição), o job salva e avisa; aí clique em *Visão geral da publicação → Enviar para revisão*.
 
 ## 8. Envio automático (opcional)
 
@@ -102,15 +116,23 @@ Com uma conta de serviço, o [`deploy.yml`](../../.github/workflows/deploy.yml) 
 
 1. [Ative a Google Play Android Developer API](https://console.cloud.google.com/apis/library/androidpublisher.googleapis.com) num projeto do Google Cloud.
 2. [Crie uma conta de serviço](https://console.cloud.google.com/iam-admin/serviceaccounts) e uma **chave JSON** para ela.
-3. Play Console → *Usuários e permissões* → **Convidar novos usuários** → o e-mail da conta de serviço, com permissão para lançar em faixas de teste (e em produção, mais tarde).
+3. Play Console → *Usuários e permissões* → **Convidar novos usuários** → o e-mail da conta de serviço, com permissão para lançar em faixas de teste (interno e fechado; produção, mais tarde).
 4. Salve o JSON inteiro como o secret `PLAY_SERVICE_ACCOUNT_JSON`: [novo secret do repositório](https://github.com/fershibli/game-mega-app/settings/secrets/actions/new).
 
-Assim as versões candidatas vão para a faixa de teste, e as estáveis seguem estas [variáveis do repositório](https://github.com/fershibli/game-mega-app/settings/variables/actions):
+Assim cada branch tem a sua faixa, definida por estas [variáveis do repositório](https://github.com/fershibli/game-mega-app/settings/variables/actions):
+
+| Branch | Versão | Faixa da Google Play |
+|---|---|---|
+| `stag` | candidata (`vX.Y.Z-rc.N`) | teste interno |
+| `main` | estável (`vX.Y.Z`) | teste fechado (Alpha) até `PLAY_PRODUCTION` ser `true`, depois produção |
+| `closed-testing` | a rc do commit da `stag` enviado, sem compilar de novo | teste fechado (Alpha), enviado para revisão |
 
 | Variável | Padrão | Significado |
 |---|---|---|
-| `PLAY_TESTING_TRACK` | `alpha` | faixa das versões candidatas (e das estáveis até liberar a produção) |
+| `PLAY_TESTING_TRACK` | `internal` | faixa das versões candidatas; `alpha` manda direto para o teste fechado |
 | `PLAY_RELEASE_STATUS` | `draft` | troque para `completed` depois que o app passar pela primeira revisão (antes disso o Google só aceita rascunhos) |
+| `PLAY_CLOSED_TRACK` | `alpha` | faixa do teste fechado: da `closed-testing` e das versões estáveis até liberar a produção |
+| `PLAY_CLOSED_STATUS` | `completed` | status do que a `closed-testing` coloca no teste fechado; `draft` deixa para um clique no Play Console |
 | `PLAY_PRODUCTION` | — | coloque `true` quando o Google liberar a produção: as versões estáveis passam a ir para produção |
 
 Nunca há envio com a chave de debug.
@@ -119,4 +141,4 @@ Nunca há envio com a chave de debug.
 
 Desde 30 de setembro de 2026, o Android no Brasil, Indonésia, Singapura e Tailândia exige que os apps das lojas participantes (inclusive a Google Play) sejam registrados por um desenvolvedor verificado; quem publica na Play é verificado pelo Play Console. Por enquanto isso não vale para APKs instalados diretamente (como os das versões do GitHub), mas o Google pretende estender a regra a todos os apps em 2027 ([detalhes](https://developer.android.com/developer-verification)).
 
-Para manter o APK do GitHub instalável pela família sem pagar nada, uma [conta de distribuição limitada](https://developer.android.com/developer-verification/guides/limited-distribution), gratuita, registra o pacote `io.github.fershibli.megagames` para até 20 aparelhos, sem documento e sem taxa.
+Para manter o APK do GitHub instalável pela família sem pagar nada, uma [conta de distribuição limitada](https://developer.android.com/developer-verification/guides/limited-distribution), gratuita, registra o pacote `io.github.fershibli.miligames` para até 20 aparelhos, sem documento e sem taxa.

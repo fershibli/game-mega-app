@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_crossing">Cruzar caminos</string>
+    <string name="howto_crossing">Lleva a tu animalito del prado al jardín, una casilla por toque. Espera un hueco entre los coches y salta a los troncos de los ríos.</string>
+    <string name="crossing_score">Cruces: %1$d · Récord: %2$d</string>
+    <string name="crossing_hearts">Corazones: %1$d de %2$d</string>
+    <string name="crossing_bump">¡Uy, qué susto! De vuelta a la hierba.</string>
+    <string name="crossing_splash">¡Chapuzón! De vuelta a la hierba.</string>
+    <string name="crossing_home">¡Llegó! Al siguiente cruce.</string>
+    <string name="crossing_over">Se acabaron los corazones. ¡Muy bien!</string>
+    <string name="crossing_final">Cruces: %1$d\nRécord: %2$d</string>
+    <string name="crossing_new_best">¡Tu récord de cruces!</string>
+    <string name="crossing_board">Camino con calles y ríos. Cruce número: %1$d</string>
+    <string name="crossing_up">Arriba</string>
+    <string name="crossing_down">Abajo</string>
+    <string name="crossing_left">Izquierda</string>
+    <string name="crossing_right">Derecha</string>
+    <string name="crossing_pause">Pausa</string>
+    <string name="crossing_continue">Continuar</string>
+    <string name="crossing_start">Empezar</string>
+    <string name="crossing_paused">En pausa. Sin prisa.</string>
+    <string name="crossing_ready">Empieza cuando quieras</string>
+    <string name="crossing_variant_chick">Pollito</string>
+    <string name="crossing_variant_chick_desc">Un pollito amarillo y redondo. Todos los animalitos juegan igual.</string>
+    <string name="crossing_variant_bunny">Conejito</string>
+    <string name="crossing_variant_bunny_desc">Un conejito blanco de orejas largas.</string>
+    <string name="crossing_variant_turtle">Tortuga</string>
+    <string name="crossing_variant_turtle_desc">Una tortuga verde que se asoma de su caparazón.</string>
+    <string name="crossing_variant_hedgehog">Erizo</string>
+    <string name="crossing_variant_hedgehog_desc">Un erizo pequeño de púas suaves.</string>
+</resources>

@@ -3,7 +3,6 @@
 <resources>
     <string name="choose_game">Choisissez votre jeu</string>
     <string name="choose_difficulty">Choisissez la difficulté</string>
-    <string name="confirm">Confirmer</string>
     <string name="back">Retour</string>
     <string name="settings">Réglages</string>
     <string name="close">Fermer</string>
@@ -13,14 +12,19 @@
     <string name="decrease">Diminuer</string>
     <string name="increase">Augmenter</string>
     <string name="zoom_reset">Revenir à la taille normale</string>
+    <string name="zoom_home">Revenir à la vue d’origine</string>
+    <string name="zoom_hint">Faites glisser deux doigts pour voir le reste du plateau</string>
+    <string name="zoom_hint_one">Faites glisser pour voir le reste du plateau</string>
+    <string name="zoom_hint_clues">Faites glisser les nombres pour voir le reste du plateau</string>
 
     <string name="difficulty_easy">Facile</string>
     <string name="difficulty_medium">Moyen</string>
     <string name="difficulty_hard">Difficile</string>
+    <string name="difficulty_very_hard">Très difficile</string>
 
     <string name="game_sudoku">Sudoku</string>
     <string name="game_solitaire">Solitaire</string>
-    <string name="game_buraco">Buraco</string>
+    <string name="game_buraco">Buraco (canasta)</string>
     <string name="game_backgammon">Backgammon</string>
     <string name="game_mahjong">Mahjong</string>
     <string name="game_reversi">Reversi</string>
@@ -42,15 +46,21 @@
 
     <string name="resume">Retour au jeu</string>
     <string name="new_game">Nouvelle partie</string>
+    <string name="new_game_options">Nouvelle partie, autres options</string>
     <string name="main_menu">Menu principal</string>
-    <string name="leave_game_title">Quitter cette partie ?</string>
-    <string name="leave_game_message">Si vous revenez au menu principal, cette partie sera abandonnée et ne pourra pas être reprise.</string>
-    <string name="leave_game_yes">Oui, quitter la partie</string>
     <string name="new_game_title">Commencer une nouvelle partie ?</string>
     <string name="new_game_message">La partie en cours sera perdue.</string>
+    <string name="restart_title">Recommencer ?</string>
+    <string name="restart_message">Tout revient comme au départ.</string>
+    <string name="restart_message_timed">Tout revient comme au départ. Vous pouvez aussi remettre l’horloge au temps complet.</string>
+    <string name="restart_positions_time">Recommencer positions et temps</string>
+    <string name="restart_positions">Recommencer les positions</string>
+    <string name="restart_confirm">Recommencer</string>
     <string name="resume_title">Bon retour !</string>
     <string name="resume_message">Vous avez une partie de %1$s en cours. Voulez-vous reprendre là où vous vous étiez arrêté ou revenir au menu principal ?</string>
     <string name="resume_continue">Continuer la partie</string>
+    <string name="saved_game_message">Vous avez une partie de %1$s en cours. Voulez-vous reprendre là où vous vous étiez arrêté ou commencer une nouvelle partie ?</string>
+    <string name="game_in_progress">partie en cours</string>
     <string name="win_title">Bravo !</string>
     <string name="win_message">Vous avez gagné ! 🎉</string>
     <string name="lose_title">Partie terminée</string>
@@ -90,12 +100,20 @@
     <string name="onehand_rotate">Appuyer et tourner</string>
     <string name="onehand_rotate_desc">Gardez le doigt appuyé, puis faites des cercles : dans le sens des aiguilles d’une montre pour agrandir, dans l’autre sens pour réduire. Touchez deux fois et glissez pour vous déplacer.</string>
     <string name="default_difficulty">Difficulté par défaut</string>
+    <string name="default_difficulty_desc">Pour les jeux auxquels vous n’avez pas encore joué. Ensuite, chaque jeu garde le dernier niveau choisi.</string>
     <string name="section_about">À propos</string>
-    <string name="about_text">Mega Games est gratuit et open source. Pas de publicité, pas de compte, pas d’achats intégrés.</string>
+    <string name="about_text">Mili Games est gratuit et open source. Pas de publicité, pas de compte, pas d’achats intégrés.</string>
     <string name="about_privacy">Confidentialité : l’application n’utilise pas Internet et ne collecte aucune donnée. Vos réglages et la partie en cours restent uniquement sur ce téléphone.</string>
     <string name="about_ai">Le code, les illustrations et les textes ont été créés avec l’aide de Claude, l’assistant d’IA d’Anthropic.</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_open_project">Ouvrir la page du projet</string>
+    <string name="mission_button">Pourquoi Mili Games existe</string>
+    <string name="mission_title">Pourquoi Mili Games existe</string>
+    <string name="mission_why">Beaucoup de personnes âgées, et d’autres personnes vulnérables, sont la cible de jeux remplis de publicités trompeuses, conçues pour les faire toucher par erreur, installer d’autres applications sans le vouloir et dépenser de l’argent.</string>
+    <string name="mission_promise">Mili Games a été fait pour être tout le contraire : un endroit calme pour jouer. C’est pourquoi il est, et restera toujours, gratuit : sans publicité, sans achat, sans compte et sans collecte de données. Il n’a même pas accès à Internet.</string>
+    <string name="mission_ai">L’application a été développée avec l’aide de Claude, un assistant d’intelligence artificielle créé par Anthropic. Mais il n’y a ni chat d’IA ni modèle de langage dans le jeu : les adversaires de l’ordinateur sont des règles et des calculs classiques qui tournent sur votre téléphone, sans Internet.</string>
+    <string name="mission_open">Le code source est ouvert : chacun peut vérifier tout cela.</string>
+    <string name="mission_source">Voir le code source et la documentation</string>
     <string name="reset_settings">Rétablir les réglages par défaut</string>
 
     <string name="sudoku_notes">Notes</string>
@@ -106,6 +124,10 @@
     <string name="solitaire_passes">Tours de talon restants : %1$d</string>
     <string name="solitaire_finish">Terminer</string>
     <string name="solitaire_no_hint">Pas de coup évident. Essayez le talon.</string>
+    <string name="solitaire_variant_draw1">Retourner 1 carte</string>
+    <string name="solitaire_variant_draw1_desc">Une carte à la fois du talon. Chaque carte du talon est facile à atteindre.</string>
+    <string name="solitaire_variant_draw3">Retourner 3 cartes</string>
+    <string name="solitaire_variant_draw3_desc">Trois cartes à la fois, et seule celle du dessus se joue. La façon classique, un peu plus difficile.</string>
 
     <string name="reversi_tie">Égalité !</string>
     <string name="reversi_ai_passed">L’ordinateur n’avait aucun coup. À vous de nouveau.</string>
@@ -171,4 +193,35 @@
         <item quantity="many">%1$d cartes</item>
         <item quantity="other">%1$d cartes</item>
     </plurals>
+    <string name="options_match">Partie</string>
+    <string name="options_single">Partie unique</string>
+    <string name="options_best_of">Au meilleur des %d</string>
+    <string name="options_time">Temps</string>
+    <string name="options_no_limit">Sans limite</string>
+    <string name="options_minutes">%d min</string>
+    <string name="match_score">Score — vous : %1$d · ordinateur : %2$d · au meilleur des %3$d</string>
+    <string name="match_next">Partie suivante</string>
+    <string name="match_won">Vous avez gagné la série !</string>
+    <string name="match_lost">L’ordinateur a gagné la série</string>
+    <string name="time_up">Le temps est écoulé !</string>
+    <string name="time_left">Temps restant : %s</string>
+    <string name="section_vibration">Vibration</string>
+    <string name="vibrate_moves">Dans les jeux</string>
+    <string name="vibrate_moves_desc">Une légère vibration quand vous touchez le plateau ou une carte.</string>
+    <string name="vibrate_buttons">Boutons et menus</string>
+    <string name="vibrate_buttons_desc">Une vibration sur les boutons, les interrupteurs et les options.</string>
+    <string name="vibrate_alerts">Fin de partie</string>
+    <string name="vibrate_alerts_desc">Une vibration différente quand vous gagnez ou perdez.</string>
+    <string name="learn_to_play">Apprendre à jouer</string>
+    <string name="delete_save_button">Supprimer la partie enregistrée de %1$s</string>
+    <string name="delete_save_warn_title">Supprimer la partie enregistrée ?</string>
+    <string name="delete_save_warn_message">La partie enregistrée de %1$s et toute sa progression seront perdues. C’est irréversible.</string>
+    <string name="delete_save_understood">J’ai compris</string>
+    <string name="delete_save_confirm_title">Êtes-vous sûr ?</string>
+    <string name="delete_save_confirm_message">Voulez-vous vraiment supprimer définitivement la partie enregistrée de %1$s ?</string>
+    <string name="delete_save_yes">Oui, supprimer</string>
+    <string name="delete_save_no">Non, annuler</string>
+    <string name="delete_save_progress_title">Suppression…</string>
+    <string name="delete_save_progress_message">Suppression de la partie enregistrée de %1$s. Vous pouvez encore l’arrêter tant que la barre n’est pas pleine.</string>
+    <string name="delete_save_interrupt">Interrompre</string>
 </resources>

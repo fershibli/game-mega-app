@@ -1,8 +1,8 @@
 # 信任、隐私与安全
 
-🌐 [English](../en/trust.md) · [Português](../pt-BR/trust.md) · [Español](../es/trust.md) · [Français](../fr/trust.md) · **中文**
+🌐 [English](../en/trust.md) · [Português](../pt-BR/trust.md) · [Español](../es/trust.md) · [Français](../fr/trust.md) · [Italiano](../it/trust.md) · [Deutsch](../de/trust.md) · [Русский](../ru/trust.md) · [日本語](../ja/trust.md) · **中文** · [العربية](../ar/trust.md)
 
-Mega Games 的用户可能无法自己判断一个应用是否可靠。本页说明这个应用做什么、不做什么——更重要的是，**任何人都可以自己验证**，不需要相信作者。
+Mili Games 的用户可能无法自己判断一个应用是否可靠。本页说明这个应用做什么、不做什么——更重要的是，**任何人都可以自己验证**，不需要相信作者。
 
 ## 目录
 
@@ -33,7 +33,7 @@ Mega Games 的用户可能无法自己判断一个应用是否可靠。本页说
 应用只保存两样东西，都在其他应用无法读取的**私有**存储中：
 
 1. `settings.xml`——你在设置中的选择（语言、大小、颜色……）。
-2. `current_game.json`——正在进行的游戏，以便应用关闭后可以继续。游戏结束或被放弃时会删除。
+2. `saves/`——每个游戏正在进行的那一局（每个游戏一个小文件），以便之后继续，即使应用已经关闭。这一局结束或重新开始新的一局时，文件会被删除。
 
 如果你开启了安卓系统自带的备份，系统可能会把这两个文件包含在*你自己的*谷歌备份（以及设备间迁移）中，让新手机保留你的设置。这一点在 [`backup_rules.xml`](../../app/src/main/res/xml/backup_rules.xml) 和 [`data_extraction_rules.xml`](../../app/src/main/res/xml/data_extraction_rules.xml) 中配置。除此之外，不会保存或发送任何东西。
 
@@ -44,7 +44,7 @@ Mega Games 的用户可能无法自己判断一个应用是否可靠。本页说
 [清单文件](../../app/src/main/AndroidManifest.xml)**没有**声明任何 `<uses-permission>`。可以用 Android SDK 在任意 APK 上确认：
 
 ```bash
-aapt2 dump permissions MegaGames-v1.0.0.apk
+aapt2 dump permissions MiliGames-v1.0.0.apk
 ```
 
 你会看到唯一一条以 `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` 结尾的条目。它不是用户权限，而是 AndroidX 库自动添加的签名级私有权限，用来防止其他应用调用本应用的内部广播接收器。它不会授予任何人任何东西。
@@ -77,7 +77,7 @@ aapt2 dump permissions MegaGames-v1.0.0.apk
    - 所有游戏的规则（合法走法、计分、双陆棋移出、巴西拉米的顺子和百搭牌……）；
    - 题目生成：每道数独都有唯一解，每局麻将都能消完，每道接水管和颜色连线都有完整解，填字游戏绝不冲突；
    - 电脑对手能快速下完一局，且从不丢失或复制任何一张牌或一颗棋子；
-   - 五种语言翻译了所有文字，并保留相同的占位符；
+   - 十种语言翻译了所有文字，并保留相同的占位符；
    - 游戏的保存与读取、损坏的存档、设置的持久化；
    - 真实界面：双指缩放的开/关、单手双击缩放和按住旋转缩放、选择游戏、从设置中离开游戏，以及重新打开后的“继续吗？”提示。
 3. **Android Lint**，*警告视为错误*。
@@ -87,18 +87,18 @@ aapt2 dump permissions MegaGames-v1.0.0.apk
 
 ## 验证下载的 APK
 
-1. 从同一个[版本](https://github.com/fershibli/game-mega-app/releases)下载 `MegaGames-vX.Y.Z.apk` 和 `SHA256SUMS.txt`。
+1. 从同一个[版本](https://github.com/fershibli/game-mega-app/releases)下载 `MiliGames-vX.Y.Z.apk` 和 `SHA256SUMS.txt`。
 2. 计算校验和并对比：
 
    ```bash
-   sha256sum MegaGames-vX.Y.Z.apk      # Linux / macOS：shasum -a 256
-   certutil -hashfile MegaGames-vX.Y.Z.apk SHA256   # Windows
+   sha256sum MiliGames-vX.Y.Z.apk      # Linux / macOS：shasum -a 256
+   certutil -hashfile MiliGames-vX.Y.Z.apk SHA256   # Windows
    ```
 
 3. 确认各版本的签名证书相同（安卓也会拒绝用不同密钥签名的更新）：
 
    ```bash
-   apksigner verify --print-certs MegaGames-vX.Y.Z.apk
+   apksigner verify --print-certs MiliGames-vX.Y.Z.apk
    ```
 
 4. 如需完全确认，可以从对应标签的源代码自行构建并比较内容（`unzip -l`、`aapt2 dump badging`）。

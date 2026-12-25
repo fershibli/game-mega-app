@@ -2,6 +2,7 @@ package io.github.fershibli.megagames.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -36,6 +37,7 @@ fun GameLayout(
     zoom: ZoomState = rememberZoomState(),
     status: (@Composable () -> Unit)? = null,
     controls: (@Composable ColumnScope.() -> Unit)? = null,
+    controlsPadding: PaddingValues = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
     board: @Composable BoxScope.() -> Unit,
 ) {
     val p = LocalPalette.current
@@ -43,10 +45,10 @@ fun GameLayout(
         if (status != null) {
             Box(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), contentAlignment = Alignment.Center) { status() }
         }
-        ZoomableBoard(Modifier.weight(1f).fillMaxWidth(), zoom, board)
+        ZoomableBoard(Modifier.weight(1f).fillMaxWidth(), zoom, content = board)
         if (controls != null) {
             Column(
-                Modifier.fillMaxWidth().background(p.surface).padding(horizontal = 12.dp, vertical = 10.dp),
+                Modifier.fillMaxWidth().background(p.surface).padding(controlsPadding),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 content = controls,
             )
@@ -69,9 +71,14 @@ fun <T : Any> LoadGame(
     var loaded by remember(host) { mutableStateOf<MutableState<T>?>(null) }
     LaunchedEffect(host) {
         val initial = host.restore(serializer) ?: withContext(Dispatchers.Default) { create() }
-        val state = mutableStateOf(initial)
-        loaded = state
-        snapshotFlow { state.value }.collect { host.save(serializer, it) }
+        // Back to the main thread before touching the screen: an effect running unconfined (as in
+        // tests) would otherwise carry on in the worker thread that created the game.
+        withContext(Dispatchers.Main) {
+            val state = mutableStateOf(initial)
+            loaded = state
+            host.markReady()
+            snapshotFlow { state.value }.collect { host.save(serializer, it) }
+        }
     }
     val state = loaded
     if (state == null) LoadingBox(Modifier.fillMaxSize()) else content(state)

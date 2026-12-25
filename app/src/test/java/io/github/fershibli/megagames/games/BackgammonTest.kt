@@ -62,7 +62,7 @@ class BackgammonTest {
 
     @Test
     fun computerGamesAlwaysFinishAndConserveCheckers() {
-        for (d in Difficulty.entries) {
+        for (d in Difficulty.STANDARD) {
             val r = Random(11)
             var p = BgPosition.initial()
             var side = HUMAN

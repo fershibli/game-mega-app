@@ -1,0 +1,127 @@
+# Closed test on Google Play, updated by a branch: every push to `closed-testing` puts the release
+# candidate of the pushed commit on the closed test (track PLAY_CLOSED_TRACK, "alpha" by default)
+# and sends it for review. Nothing is built: it is the same bundle that deploy.yml already sent to
+# internal testing, with the same version code, so it never collides with the rcs of stag.
+#
+# The branch only takes commits that are already on stag. To send the current stag:
+#   git fetch origin && git push origin origin/stag:closed-testing
+# A commit made only on closed-testing (a merge commit of a pull request too) is refused, because it
+# has no rc.
+#
+# When the push arrives before stag's own run has made the rc (versioning.yml) and uploaded it
+# (deploy.yml), this waits for them. "Run workflow" (manual) can also promote a given version.
+# See docs/en/google-play.md#7-closed-test-12-testers-for-14-days.
+name: Closed testing
+
+on:
+  push:
+    branches: [closed-testing]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to put on the closed test, e.g. 2.0.0-rc.110 (empty: the rc of the branch's last commit)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+# Only the newest push matters: Google Play keeps one release per track.
+concurrency:
+  group: closed-testing
+  cancel-in-progress: true
+
+jobs:
+  promote:
+    name: Put the rc on the closed test
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # tags and stag's history are needed to find the rc
+
+      - name: Find the version of the pushed commit
+        id: v
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [ -n "$INPUT_VERSION" ]; then
+            version=${INPUT_VERSION#v}
+          else
+            git fetch --quiet origin +refs/heads/stag:refs/remotes/origin/stag
+            if ! git merge-base --is-ancestor HEAD origin/stag; then
+              echo "::error::This commit is not on stag, so it has no release candidate. closed-testing only takes commits from stag: git push origin origin/stag:closed-testing"
+              exit 1
+            fi
+            # Same rule as versioning.yml: an rc is made only when something releasable arrived since
+            # the last version tag. Until that rc's tag exists, wait for stag's run to make it.
+            deadline=$(( $(date +%s) + 20 * 60 ))
+            while true; do
+              git fetch --tags --force --quiet
+              tag=$(git describe --tags --abbrev=0 --match 'v*' HEAD 2>/dev/null || true)
+              range=${tag:+$tag..}HEAD
+              pending=$(git log --no-merges --format=%s "$range" | grep -cE '^(feat|fix|perf|revert|refactor|build)(\(.*\))?!?:' || true)
+              [ -n "$tag" ] && [ "$pending" -eq 0 ] && break
+              if [ "$(date +%s)" -ge "$deadline" ]; then
+                echo "::error::After 20 minutes there is still no version tag for this commit. Check the Semantic versioning run of stag."
+                exit 1
+              fi
+              echo "Waiting for stag's run to tag the rc of this commit..."
+              sleep 30
+            done
+            version=${tag#v}
+          fi
+          if ! [[ "$version" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)(-rc\.([0-9]+))?$ ]]; then
+            echo "::error::'$version' is not a valid version (expected 1.2.3 or 1.2.3-rc.4)"; exit 1
+          fi
+          git rev-parse -q --verify "refs/tags/v$version" > /dev/null || { echo "::error::Tag v$version doesn't exist"; exit 1; }
+          # Same formula as app/build.gradle.kts (appVersionCode); keep both in step.
+          rc=${BASH_REMATCH[5]:-999}
+          code=$(( 10#${BASH_REMATCH[1]} * 10000000 + 10#${BASH_REMATCH[2]} * 100000 + 10#${BASH_REMATCH[3]} * 1000 + 10#$rc ))
+          package=$(sed -n 's/^ *applicationId = "\([^"]*\)".*/\1/p' app/build.gradle.kts)
+          [ -n "$package" ] || { echo "::error::applicationId not found in app/build.gradle.kts"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "package=$package" >> "$GITHUB_OUTPUT"
+          echo "Closed test: v$version (version code $code) of $package"
+
+      # deploy.yml publishes the GitHub release a few minutes before it uploads to Google Play. Its
+      # AAB is only uploaded by play-promote.sh if Google Play never gets the bundle from deploy.yml.
+      - name: Wait for the GitHub release and download its AAB
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          set -euo pipefail
+          deadline=$(( $(date +%s) + 45 * 60 ))
+          until gh release download "v$VERSION" --pattern '*.aab' --dir dist --clobber 2> /dev/null; do
+            if [ "$(date +%s)" -ge "$deadline" ]; then
+              echo "::warning::No AAB in the GitHub release v$VERSION after 45 minutes; going on with what Google Play has."
+              exit 0
+            fi
+            echo "Waiting for the Deploy run of v$VERSION to publish its release..."
+            sleep 60
+          done
+          ls -l dist
+
+      - name: Put it on the closed test
+        id: play
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PACKAGE_NAME: ${{ steps.v.outputs.package }}
+          VERSION: ${{ steps.v.outputs.version }}
+          VERSION_CODE: ${{ steps.v.outputs.code }}
+          TRACK: ${{ vars.PLAY_CLOSED_TRACK || 'alpha' }}
+          STATUS: ${{ vars.PLAY_CLOSED_STATUS || 'completed' }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::PLAY_SERVICE_ACCOUNT_JSON is not set: see docs/en/google-play.md#8-automatic-uploads-optional"; exit 1
+          fi
+          AAB=$(ls dist/*.aab 2> /dev/null | head -n1 || true) ./scripts/play-promote.sh
+          {
+            echo "### ✅ Closed test: v$VERSION"
+            echo "- Google Play: version code $VERSION_CODE on the **$TRACK** track ($STATUS)"
+          } >> "$GITHUB_STEP_SUMMARY"

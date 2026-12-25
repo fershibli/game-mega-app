@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_fourinrow">Cuatro en línea</string>
+    <string name="howto_fourinrow">Suelta fichas en las columnas y alinea cuatro tuyas, en cualquier dirección, antes que el otro lado.</string>
+    <string name="fourinrow_your_turn">Tu turno (fichas claras): toca una columna</string>
+    <string name="fourinrow_win">¡Cuatro en línea! Has ganado.</string>
+    <string name="fourinrow_lose">El ordenador ha alineado cuatro.</string>
+    <string name="fourinrow_draw">El tablero está lleno: empate.</string>
+</resources>

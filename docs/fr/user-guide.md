@@ -1,6 +1,6 @@
-# Mega Games — Guide d’utilisation
+# Mili Games — Guide d’utilisation
 
-🌐 [English](../en/user-guide.md) · [Português](../pt-BR/user-guide.md) · [Español](../es/user-guide.md) · **Français** · [中文](../zh-CN/user-guide.md)
+🌐 [English](../en/user-guide.md) · [Português](../pt-BR/user-guide.md) · [Español](../es/user-guide.md) · **Français** · [Italiano](../it/user-guide.md) · [Deutsch](../de/user-guide.md) · [Русский](../ru/user-guide.md) · [日本語](../ja/user-guide.md) · [中文](../zh-CN/user-guide.md) · [العربية](../ar/user-guide.md)
 
 Ce guide s’adresse aux joueurs et aux proches qui préparent le téléphone pour eux.
 
@@ -8,59 +8,69 @@ Ce guide s’adresse aux joueurs et aux proches qui préparent le téléphone po
 
 1. [Installation](#installation)
 2. [Se déplacer dans l’application](#se-déplacer-dans-lapplication)
-3. [Sauvegarde automatique et « continuer ? »](#sauvegarde-automatique-et--continuer-)
-4. [Zoom](#zoom)
-5. [Réglages](#réglages)
-6. [Accessibilité](#accessibilité)
-7. [Les jeux](#les-jeux)
+3. [Jouer ensemble sur un seul téléphone](#jouer-ensemble-sur-un-seul-téléphone)
+4. [Sauvegarde automatique et « continuer ? »](#sauvegarde-automatique-et--continuer--)
+5. [Zoom](#zoom)
+6. [Réglages](#réglages)
+7. [Accessibilité](#accessibilité)
+8. [Tous les jeux](#tous-les-jeux)
+9. [Les jeux](#les-jeux)
    - [Sudoku](#sudoku) · [Solitaire](#solitaire) · [Buraco](#buraco) · [Backgammon](#backgammon) · [Mahjong](#mahjong)
    - [Reversi](#reversi) · [Mots croisés](#mots-croisés) · [Tuyaux](#tuyaux) · [Relie les couleurs](#relie-les-couleurs) · [Points](#points)
-8. [Questions fréquentes](#questions-fréquentes)
+10. [Questions fréquentes](#questions-fréquentes)
 
 ---
 
 ## Installation
 
-Mega Games n’est pas dans une boutique d’applications ; on l’installe depuis sa page GitHub. C’est sûr, à condition de le télécharger depuis la page officielle ci-dessous.
+Mili Games n’est pas dans une boutique d’applications ; on l’installe depuis sa page GitHub. C’est sûr, à condition de le télécharger depuis la page officielle ci-dessous.
 
 1. Sur le téléphone Android, ouvrez le navigateur et allez sur **https://github.com/fershibli/game-mega-app/releases**.
-2. Dans la version la plus récente, touchez **`MegaGames-vX.Y.Z.apk`** pour le télécharger.
+2. Dans la version la plus récente, touchez **`MiliGames-vX.Y.Z.apk`** pour le télécharger.
 3. Ouvrez le fichier téléchargé (depuis la notification ou l’application *Fichiers / Téléchargements*).
 4. Android peut indiquer que le navigateur « n’est pas autorisé à installer des applications inconnues ». Touchez **Paramètres**, activez **Autoriser cette source**, revenez et touchez **Installer**.
-5. C’est prêt : l’icône **Mega Games** (une carte, un dé, une grille de sudoku et deux pions) apparaît avec vos autres applications.
+5. C’est prêt : l’icône **Mili Games** (une carte, un dé, une grille de sudoku et deux pions) apparaît avec vos autres applications.
 
 **Mettre à jour :** téléchargez le nouvel APK et installez-le par-dessus l’ancien. Les réglages sont conservés.
 
-**Vérification facultative :** chaque version contient un `SHA256SUMS.txt`. Un proche à l’aise avec l’informatique peut le comparer au fichier (`sha256sum MegaGames-*.apk`) pour s’assurer qu’il n’a pas été modifié.
+**Vérification facultative :** chaque version contient un `SHA256SUMS.txt`. Un proche à l’aise avec l’informatique peut le comparer au fichier (`sha256sum MiliGames-*.apk`) pour s’assurer qu’il n’a pas été modifié.
 
-Configuration requise : Android 6.0 ou plus récent, environ 5 Mo libres. L’application n’a jamais besoin d’Internet.
+Configuration requise : Android 7.0 ou plus récent, environ 5 Mo libres. L’application n’a jamais besoin d’Internet.
 
 ## Se déplacer dans l’application
 
-L’application n’a que trois sortes d’écrans.
+À la première ouverture après une nouvelle installation (pas après une mise à jour), l’application pose quelques questions rapides, une par écran (taille du texte, main utilisée, présentation de la liste des jeux, fond clair ou sombre, difficulté). Chaque réponse s’applique tout de suite, **Passer** laisse tout tel quel, et **Réglages de départ**, à la fin des réglages, repose les questions.
 
-1. **Choisissez votre jeu.** Une grille d’images, deux par ligne. Il n’y a volontairement pas de texte : chaque image *est* le jeu (une grille de sudoku, des cartes, un plateau de backgammon…). La liste défile sans fin dans les deux sens : continuez et les jeux reviennent. Touchez une image pour la choisir.
-2. **Choisissez la difficulté.** Une courte explication du jeu et, en dessous, une roue **Facile / Moyen / Difficile**. Votre difficulté par défaut est déjà sélectionnée. Tournez la roue (ou touchez un niveau) puis appuyez sur **Confirmer**. **Retour** revient aux jeux.
+Ensuite, l’application n’a que trois sortes d’écrans.
+
+1. **Choisissez votre jeu.** Une grille d’images, deux par ligne. Chaque image *est* le jeu (une grille de sudoku, des cartes, un plateau de backgammon…), avec son nom sur une bande discrète en bas. Un nom trop long pour la bande se termine par « … » : appuyez longuement sur l’image pour lire la suite. La liste défile sans fin dans les deux sens : continuez et les jeux reviennent. Touchez une image pour la choisir.
+2. **La page du jeu.** L’image du jeu avec une phrase à son sujet et **Apprendre à jouer**, qui ouvre la page complète des règles (dans les jeux qui ont une leçon, comme le Solitaire, il enseigne d’abord sur le plateau lui-même : une main montre chaque coup, puis c’est à vous d’essayer). En dessous, sur la même page, viennent les questions que le jeu propose, chacune sous forme d’une rangée de gros boutons : avec quelles règles jouer, **Comment voulez-vous jouer ?** (avec l’ordinateur, ou à plusieurs chacun son tour sur ce téléphone), la difficulté (**Facile / Moyen / Difficile** ; le puzzle de blocs a aussi **Très difficile**), **Combien à table ?**, la longueur de la série ou la limite de temps. Ce que vous avez choisi la dernière fois que vous avez joué à ce jeu est déjà sélectionné : il suffit de toucher **Jouer** pour commencer ; pour changer quelque chose, touchez d’abord un autre bouton. Un jeu auquel vous n’avez jamais joué commence à votre difficulté par défaut. **Retour** revient à la liste. Quand tout ne tient pas à l’écran, le bas de la page s’estompe avec une flèche vers le bas : faites glisser la page vers le haut pour voir la suite. La flèche disparaît une fois en bas.
 3. **Le jeu.** Le nom du jeu est en haut et la **roue dentée ⚙** dans le coin supérieur droit, exactement comme sur le premier écran. Les boutons du jeu (annuler, indice…) sont en bas, près du pouce.
 
 La **roue dentée** ouvre les réglages. Dans un jeu, les réglages affichent aussi trois gros boutons en bas :
 
 - **Retour au jeu** — ferme les réglages.
 - **Nouvelle partie** — recommence une partie du même jeu (avec confirmation).
-- **Menu principal** — quitte le jeu et revient à la liste. *Cela abandonne la partie* : l’application demande d’abord « Quitter cette partie ? », pour éviter toute fausse manœuvre.
+- **Menu principal** — revient à la liste des jeux. La partie reste enregistrée : rouvrez le jeu pour reprendre là où vous vous étiez arrêté.
 
 Le bouton ou geste **Retour** du téléphone, dans un jeu, ouvre (ou ferme) les réglages : personne ne quitte une partie par erreur.
 
+## Jouer ensemble sur un seul téléphone
+
+Certains jeux se jouent à plusieurs personnes assises ensemble, chacune son tour sur le même téléphone : sur la page du jeu, sous **Comment voulez-vous jouer ?**, choisissez **Chacun son tour sur ce téléphone** (sur une tablette : *Chacun son tour sur cette tablette*). Personne ne joue contre l’ordinateur, donc la difficulté n’est pas demandée. Entre deux tours, l’écran dit qui joue ; le plateau ne tourne jamais. **Annuler** reprend un coup. Jeux : Reversi, Dames, Échecs, Backgammon, Échecs chinois, Échecs coréens, Shōgi, Go, Gomoku, Quatre en ligne, Jeu du moulin, Mancala, Ludo. Au backgammon chacun lance ses dés ; le Ludo se joue de 2 à 4 personnes et demande aussi **Combien à table ?** sur la page du jeu.
+
+Les jeux de cartes se jouent aussi de cette façon : Buraco (canasta), Cacheta (rami), Truco (bluff), Sueca (atout), Bisca (briscola), Dame de pique, Escova (scopa), Dominos et Tranca (canasta), ainsi que Chemin de vie et Bataille navale. Dans ces jeux, l’écran entre deux tours cache les cartes ou les navires de chaque joueur jusqu’à ce que la personne suivante touche le bouton.
+
 ## Sauvegarde automatique et « continuer ? »
 
-Chaque coup est enregistré immédiatement sur le téléphone. Si l’application se ferme — par erreur, à cause d’un appel, parce que la batterie est vide — à la prochaine ouverture elle va directement à cette partie et demande :
+Chaque coup est enregistré immédiatement sur le téléphone. Si l’application se ferme — par erreur, à cause d’un appel, parce que la batterie est vide — à la prochaine ouverture elle va au menu principal, où la partie attend, marquée d’un ▶. Si **Ouvrir sur le dernier jeu** est activé dans Réglages (il est désactivé au départ), elle va directement à cette partie et demande :
 
 > **Bon retour !** Vous avez une partie de *Sudoku* en cours. Voulez-vous reprendre là où vous vous étiez arrêté ou revenir au menu principal ?
 
 - **Continuer la partie** — tout est exactement comme avant, y compris le tour de l’ordinateur s’il était en train de jouer.
-- **Menu principal** — la partie enregistrée est supprimée.
+- **Menu principal** — va à la liste des jeux ; la partie reste enregistrée.
 
-Une seule partie est conservée à la fois. Une partie terminée (gagnée ou perdue) n’est pas conservée.
+Chaque jeu garde sa propre partie en cours : vous pouvez laisser un sudoku au milieu, faire un solitaire et revenir ensuite. Dans la liste, un jeu qui a une partie en cours porte une petite marque ▶ ; quand vous le touchez, l’application demande si vous voulez reprendre (**Continuer la partie**) ou recommencer (**Nouvelle partie**). Une partie terminée (gagnée ou perdue) n’est pas conservée. Une partie enregistrée pèse quelques kilo-octets : tous les jeux laissés en cours en même temps prennent moins de place qu’une photo.
 
 ## Zoom
 
@@ -68,15 +78,17 @@ Tous les plateaux peuvent être agrandis.
 
 - **Zoom à deux doigts** (activé par défaut) : posez deux doigts sur le plateau et écartez-les pour agrandir, rapprochez-les pour réduire. Déplacez le plateau agrandi avec deux doigts. Un seul doigt joue toujours normalement.
 - Pendant le zoom, un bouton (quatre coins) apparaît dans le coin inférieur pour **revenir à la taille normale**.
-- En **mode une main**, deux doigts ne sont pas nécessaires ; voir plus bas.
+- **Un doigt peut aussi le déplacer.** Dans le Kakuro, le Sudoku des sommes et le Mahjong, qui se jouent seulement en touchant, faites glisser un doigt pour déplacer le plateau agrandi ; un simple toucher joue toujours. Dans le Nonogramme, où glisser colorie les cases, faites glisser un doigt en partant des nombres des indices ou de l’extérieur de la grille pour déplacer le plateau ; glisser sur la grille colorie toujours.
+- Certains jeux s’ouvrent **déjà agrandis** quand la **Taille des pièces et des boutons** dépasse 100 % (Kakuro, Sudoku des sommes, Nonogramme et Mahjong), chacun regardant l’endroit où il vaut mieux commencer. Les trois premières fois que chacun s’ouvre ainsi, l’écran s’assombrit quelques secondes et une petite main montre comment déplacer le plateau, avec un doigt (Kakuro, Sudoku des sommes et Mahjong) ou avec deux doigts (Nonogramme) ; avec le zoom à deux doigts désactivé, la main du Nonogramme fait glisser un doigt sur les nombres des indices. Touchez l’écran pour la faire disparaître.
+- En **mode une main**, deux doigts ne sont pas nécessaires ; voir plus bas. L’indication y apparaît aussi, avec un doigt.
 
 ## Réglages
 
 | Réglage | Effet |
 |---|---|
-| **Langue** | English, Português, Español, Français, 中文, ou « Comme le téléphone ». Change toute l’application, y compris les mots croisés. |
+| **Langue** | English, Português, Español, Français, Italiano, Deutsch, Русский, 日本語, 中文, العربية, ou « Comme le téléphone ». Change toute l’application, y compris les mots croisés. |
 | **Taille du texte** | De 80 % à 160 % de la taille normale. |
-| **Taille des pièces et des boutons** | De 80 % à 160 %. Agrandit pavés numériques, claviers, cartes en main et autres commandes. Les plateaux occupent toujours l’écran ; utilisez le zoom pour les agrandir davantage. |
+| **Taille des pièces et des boutons** | De 80 % à 160 %. Agrandit pavés numériques, claviers, cartes en main et autres commandes. Les plateaux occupent toujours l’écran ; utilisez le zoom pour les agrandir davantage. Kakuro, Sudoku des sommes, Nonogramme et Mahjong s’ouvrent déjà agrandis avec cette taille. Au Mahjong, le dessin de chaque tuile grandit aussi avec cette taille. |
 | **Couleurs** | *Normal* (doux, contraste moyen) · *Contraste élevé* (couleurs vives, contours épais) · *Adapté au daltonisme* (couleurs qui restent distinctes, formes dessinées sur les pièces, jeu de cartes à quatre couleurs). |
 | **Mode sombre** | Fond sombre. Chaque mode de couleur a sa propre version sombre. |
 | **Zoom à deux doigts** | Active ou désactive le zoom et le déplacement à deux doigts. |
@@ -84,10 +96,18 @@ Tous les plateaux peuvent être agrandis.
 | **Mode une main** | La roue dentée devient une bulle flottante près du pouce qui, après quelques secondes, se cache à moitié dans le bord (touchez une fois pour la faire revenir, une seconde fois pour ouvrir les réglages ; faites-la glisser vers le haut ou le bas). Le zoom fonctionne avec un seul doigt : |
 | ↳ *Double toucher* | Touchez deux fois pour agrandir : 2×, puis 3×, puis retour à la normale. Touchez deux fois **et glissez** pour vous déplacer. |
 | ↳ *Appuyer et tourner* | Gardez le doigt appuyé jusqu’à la vibration, puis faites des cercles : dans le sens des aiguilles d’une montre pour agrandir, dans l’autre sens pour réduire. Touchez deux fois et glissez pour vous déplacer ; touchez deux fois pour revenir à la normale. |
-| **Difficulté par défaut** | Le niveau présélectionné sur la roue de difficulté. |
-| **À propos** | Version, déclaration de confidentialité, lien vers ce projet et **Rétablir les réglages par défaut**. |
+| **Difficulté par défaut** | Le niveau choisi pour un jeu auquel vous n’avez pas encore joué ; ensuite, chaque jeu garde le dernier niveau que vous avez choisi. |
+| **Afficher le nom des jeux** | Activé au départ : chaque image porte le nom du jeu sur une bande discrète en bas, et un nom trop long se termine par « … ». Désactivé : seulement les images. Activé, vous choisissez quand les noms longs défilent, comme un bandeau : |
+| ↳ *En appuyant longuement* | Quand vous appuyez longuement sur le jeu (le premier choix). |
+| ↳ *Quand la liste s’arrête* | Quand vous arrêtez de faire défiler la liste : les noms longs à l’écran défilent une fois, l’un après l’autre, dans l’ordre de lecture. |
+| ↳ *Toujours* | Tant que la liste ne bouge pas : les noms longs à l’écran défilent à tour de rôle, un seul à la fois. Avec les animations désactivées, les noms ne défilent qu’en appuyant longuement. |
+| **Ouvrir sur le dernier jeu** | Désactivé au départ. Activé : à l’ouverture, l’application revient au jeu que vous avez quitté et demande si vous voulez continuer. Désactivé : elle s’ouvre sur le menu principal. Vos parties sont enregistrées dans les deux cas et se continuent depuis la liste. |
+| **À propos** | Version, déclaration de confidentialité, lien vers ce projet, **Rétablir les réglages par défaut** et, tout en bas, **Pourquoi Mili Games existe** : pourquoi l’application est et restera gratuite et sans publicité, comment elle a été faite (avec l’aide de Claude, sans aucune IA dans l’application) et un lien vers le code source. |
+| **Supprimer la partie enregistrée de …** | Dernier élément des réglages, en rouge, visible seulement quand les réglages sont ouverts depuis un jeu qui a une partie enregistrée. Il demande trois fois : un avertissement que c’est irréversible (**J’ai compris** / **Annuler**), une confirmation (**Oui, supprimer** / **Non, annuler**) et une barre de 4 secondes avec **Interrompre**. Interrompre, ou quitter l’une des trois étapes, ne supprime rien ; quand la barre est pleine, seule la partie enregistrée de ce jeu est effacée et vous revenez au menu principal. |
 
 La liste des réglages commence assez bas sur l’écran, et chaque option peut être amenée près du pouce en faisant défiler.
+
+**Jeux dans d’autres langues.** Quelques jeux ne fonctionnent pas dans toutes les langues (un casse-tête qui échange des lettres, par exemple, a besoin d’un alphabet). Ils restent sur l’écran d’accueil ; quand vous en ouvrez un qui n’existe pas dans votre langue, Mili Games vous le dit d’abord et affiche un grand bouton pour chaque langue du jeu, plus **Annuler**. Le jeu (ses règles et ses textes) se joue alors dans la langue choisie, et le reste de l’application reste dans la vôtre. La langue choisie apparaît en premier la fois suivante, et une partie enregistrée reprend toujours dans la langue où elle a commencé.
 
 ## Accessibilité
 
@@ -102,6 +122,16 @@ Pensée pour les personnes âgées :
 - **Calme** — pas de sons, pas de clignotements, pas de publicité, pas de fenêtres surprises.
 
 ---
+
+## Tous les jeux
+
+Il y a 64 jeux, dans les mêmes groupes que sur l’écran d’accueil. Chaque nom ouvre la page Apprendre à jouer du jeu, la même que dans l’application.
+
+- **Cartes (13) :** [Solitaire](games/solitaire.md) · [Buraco (canasta)](games/buraco.md) · [Cacheta (rami)](games/cacheta.md) · [Truco (bluff)](games/truco.md) · [Araignée](games/spider.md) · [Cellules libres](games/freecell.md) · [Pyramide](games/pyramid.md) · [Sueca (atout)](games/sueca.md) · [Bisca (briscola)](games/bisca.md) · [Dame de pique](games/hearts.md) · [Escova (scopa)](games/escova.md) · [Dominos](games/domino.md) · [Tranca (canasta)](games/tranca.md)
+- **Jeux de plateau (14) :** [Backgammon](games/backgammon.md) · [Reversi](games/reversi.md) · [Dames](games/checkers.md) · [Échecs](games/chess.md) · [Échecs chinois](games/xiangqi.md) · [Échecs coréens](games/janggi.md) · [Shōgi](games/shogi.md) · [Go](games/go.md) · [Gomoku](games/gomoku.md) · [Quatre en ligne](games/fourinrow.md) · [Ludo](games/ludo.md) · [Jeu du moulin](games/morris.md) · [Mancala](games/mancala.md) · [Bataille navale](games/battleship.md)
+- **Casse-tête (27) :** [Sudoku](games/sudoku.md) · [Mahjong](games/mahjong.md) · [Mots croisés](games/crossword.md) · [Tuyaux](games/pipes.md) · [Relie les couleurs](games/connect.md) · [Points](games/dots.md) · [Cube magique](games/cube.md) · [Puzzle de blocs](games/blocks.md) · [Gouttes de couleur](games/pairs.md) · [Solitaire à billes](games/pegs.md) · [Jeu des paires](games/memory.md) · [Suis les couleurs](games/sequence.md) · [Nonogramme](games/nonogram.md) · [Kakuro](games/kakuro.md) · [Sudoku des sommes](games/killer.md) · [Mots mêlés](games/wordsearch.md) · [Anagrammes](games/anagram.md) · [Mot du jour](games/dayword.md) · [Devine le mot](games/guessword.md) · [Cryptogramme](games/cryptogram.md) · [Labyrinthe](games/maze.md) · [Éteins les lumières](games/lights.md) · [Pousse-caisses](games/boxes.md) · [Fusion de nombres](games/merge.md) · [Tangram](games/tangram.md) · [Parking](games/parking.md) · [Bouteilles de couleurs](games/bottles.md)
+- **Jeux d’adresse (5) :** [Serpent](games/snake.md) · [Flipper](games/pinball.md) · [Traverser les voies](games/crossing.md) · [Anneaux dans l’eau](games/waterrings.md) · [Saute Minou](games/platforms.md)
+- **Passe-temps (5) :** [Petit compagnon](games/pet.md) · [Ferme](games/farm.md) · [Chemin de vie](games/trail.md) · [Périple](games/journey.md) · [Aquarium](games/aquarium.md)
 
 ## Les jeux
 
@@ -135,7 +165,7 @@ Chaque grille est générée à neuf et a exactement **une** solution.
 
 ### Buraco
 
-Le Buraco brésilien à deux : vous contre l’ordinateur.
+Le Buraco brésilien à deux (vous contre l’ordinateur) ou à quatre en équipes (vous et un partenaire ordinateur contre deux ordinateurs), ou chacun son tour sur un seul téléphone. Règles complètes, le jeu à quatre et conseils : [Buraco](games/buraco.md).
 
 **Cartes :** deux jeux de 52 cartes (104 cartes). **Tous les 2 sont des jokers.**
 
@@ -173,6 +203,8 @@ Le Buraco brésilien à deux : vous contre l’ordinateur.
 ### Backgammon
 
 **But :** faire le tour du plateau avec vos 15 pions clairs jusqu’à votre jan intérieur (cases 1–6, en bas à droite) puis les sortir tous avant l’ordinateur (pions foncés).
+
+**Chacun son tour sur ce téléphone :** deux personnes peuvent aussi jouer l’une contre l’autre, sans l’ordinateur. Le plateau ne tourne jamais et l’écran dit à qui c’est le tour. Chacun lance ses propres dés.
 
 Le plateau est le plateau traditionnel, **horizontal** : cases 13→24 en haut, 12→1 en bas (votre jan intérieur en bas à droite), la **barre** au milieu et le **plateau de sortie** à droite (le vôtre en bas). Pincez pour zoomer et vous déplacer sur le plateau. **Pivoter** met le plateau debout, sur tout l’écran et avec des pions plus grands : les cases 12→1 descendent alors la colonne de gauche (votre jan intérieur en bas à gauche), 13→24 celle de droite, la barre traverse le milieu et le plateau de sortie est en bas. L’application retient votre choix.
 
@@ -212,13 +244,13 @@ Une **nouvelle grille est générée** à chaque partie à partir d’un diction
 
 **Jouer :** touchez une case pour choisir son mot ; touchez à nouveau la même case pour passer d’horizontal à vertical. La définition s’affiche en bas, entre ◀ et ▶ (mot précédent / suivant). Écrivez avec les lettres du bas : après chaque lettre le curseur avance. La gomme efface une lettre. **Indice** remplit la case choisie.
 
-Les accents sont ignorés comme dans les grilles imprimées (É = E, Ç = C, Œ = OE…) ; l’espagnol garde le Ñ. En chinois, chaque case contient un caractère.
+Les accents sont ignorés comme dans les grilles imprimées (É = E, Ç = C, Œ = OE…) ; l’espagnol garde le Ñ, l’allemand écrit Ä Ö Ü ß en AE OE UE SS et le russe écrit Ё en Е. En chinois, chaque case contient un caractère ; en japonais, un katakana, les petits kana étant écrits en taille normale (ッ → ツ).
 
 | Niveau | Grille | Saisie | Erreurs en rouge |
 |---|---|---|---|
-| Facile | 9×9 (8×8 en chinois), ~7 mots (~6 en chinois) | réserve de lettres (celles du mot + 2) | oui |
-| Moyen | 11×11 (10×10 en chinois), ~11 mots (~9) | clavier complet AZERTY (chinois : réserve + 5) | oui |
-| Difficile | 13×13 (12×12 en chinois), ~16 mots (~12) | clavier complet AZERTY (chinois : réserve + 8) | non |
+| Facile | 9×9 (8×8 en chinois et en japonais), ~7 mots (~6) | réserve de lettres (celles du mot + 2) | oui |
+| Moyen | 11×11 (10×10), ~11 mots (~9) | clavier complet dans la disposition de la langue (AZERTY en français ; chinois et japonais : réserve + 5) | oui |
+| Difficile | 13×13 (12×12), ~16 mots (~12) | clavier complet (chinois et japonais : réserve + 8) | non |
 
 ### Tuyaux
 
@@ -258,7 +290,7 @@ Glissez le doigt sur des **points voisins de la même couleur** (haut, bas, gauc
 
 **Le texte est trop petit / trop grand.** Réglages → Taille → Taille du texte. La taille de police du téléphone est aussi respectée.
 
-**Puis-je jouer à deux jeux en même temps ?** Une seule partie est conservée. En commencer une nouvelle remplace celle enregistrée.
+**Puis-je jouer à deux jeux en même temps ?** Oui. Chaque jeu garde sa propre partie en cours : vous pouvez laisser un Sudoku en plein milieu, jouer au Solitaire et revenir au Sudoku. Seule une nouvelle partie du même jeu remplace celle qui était enregistrée.
 
 **L’ordinateur triche-t-il ?** Non. Il ne voit que ce qu’une personne verrait (sa propre main, la table, la défausse) et utilise les mêmes dés et mélanges. Son code est ouvert : voir [technical.md](technical.md#adversaires-de-lordinateur).
 

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_cards">Cartes</string>
+    <string name="category_board">Jeux de plateau</string>
+    <string name="category_puzzles">Casse-tête</string>
+    <string name="category_calm_action">Jeux d’adresse</string>
+    <string name="category_pastimes">Passe-temps</string>
+    <string name="choose_variant">Avec quelles règles jouez-vous ?</string>
+
+    <!-- Settings: order of the home screen -->
+    <string name="section_game_list">Liste des jeux</string>
+    <string name="show_categories">Regrouper par catégorie</string>
+    <string name="show_categories_desc">Les jeux sont rangés en groupes : cartes, jeux de plateau, casse-tête… Désactivez pour une seule liste.</string>
+    <string name="show_game_names">Afficher le nom des jeux</string>
+    <string name="show_game_names_desc">Chaque image porte le nom du jeu sur une bande en bas. Un nom trop long se termine par « … ».</string>
+    <string name="name_scroll_title">Quand les noms longs défilent</string>
+    <string name="name_scroll_hold">En appuyant longuement</string>
+    <string name="name_scroll_hold_desc">Appuyez longuement sur un jeu pour lire son nom en entier.</string>
+    <string name="name_scroll_after">Quand la liste s’arrête</string>
+    <string name="name_scroll_after_desc">Quand vous arrêtez de faire défiler, les noms longs à l’écran défilent une fois, l’un après l’autre.</string>
+    <string name="name_scroll_always">Toujours</string>
+    <string name="name_scroll_always_desc">Les noms longs à l’écran défilent à tour de rôle tant que la liste ne bouge pas.</string>
+    <string name="recent_first">Derniers joués en premier</string>
+    <string name="recent_first_desc">Le jeu que vous ouvrez remonte en tête de son groupe, et son groupe remonte en tête de la liste. Le reste garde son ordre : vos jeux préférés restent en haut.</string>
+    <string name="open_last_game">Ouvrir sur le dernier jeu</string>
+    <string name="open_last_game_desc">À l’ouverture, l’appli revient au dernier jeu et demande si vous voulez continuer. Désactivé : elle s’ouvre sur le menu principal. Vos parties restent enregistrées dans les deux cas.</string>
+</resources>

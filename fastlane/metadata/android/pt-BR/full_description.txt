@@ -1,25 +1,22 @@
-Dez jogos clássicos num app pequeno, pensado para os idosos jogarem com conforto: peças grandes, contraste claro, zoom em todos os tabuleiros e botões ao alcance do polegar.
+64 jogos clássicos num app pequeno, pensado para os idosos jogarem com conforto: peças grandes, contraste claro, zoom em todos os tabuleiros e botões ao alcance do polegar.
 
 JOGOS
-• Sudoku
-• Paciência
-• Buraco (contra o computador)
-• Gamão (contra o computador)
-• Mahjong
-• Reversi (contra o computador)
-• Palavras cruzadas
-• Encanamento
-• Ligue as cores
-• Pontinhos
+• Cartas: Paciência · Buraco · Cacheta · Truco · Paciência Spider · Células livres · Pirâmide · Sueca · Bisca · Copas · Escova · Dominó · Tranca
+• Tabuleiro: Gamão · Reversi · Damas · Xadrez · Xadrez chinês · Xadrez coreano · Shogi · Go · Cinco em linha · Quatro em linha · Ludo · Trilha · Mancala · Batalha naval
+• Quebra-cabeças: Sudoku · Mahjong · Palavras cruzadas · Encanamento · Ligue as cores · Pontinhos · Cubo mágico · Quebra-cabeça de blocos · Gotas de cor · Resta um · Jogo da memória · Siga as cores · Nonograma · Kakuro · Sudoku de somas · Caça-palavras · Anagramas · Palavra do dia · Adivinhe a palavra · Criptograma · Labirinto · Apague as luzes · Empurra-caixas · Junta números · Tangram · Estacionamento · Garrafas coloridas
+• Jogos de destreza: Cobrinha · Pinball · Atravessar vias · Argolas na água · Pula Gatinho
+• Passatempos: Bichinho · Fazenda · Trilha da vida · Jornada · Aquário
 
-Todo jogo tem Fácil, Médio e Difícil. Os desafios são criados no próprio celular, então nunca se repetem, e todos têm solução.
+Nos jogos de tabuleiro e nos de cartas com adversário, você joga contra o computador ou com outras pessoas, passando o celular de mão em mão.
+
+A maioria dos jogos tem Fácil, Médio e Difícil. Muitos desafios são criados no próprio celular, então nunca se repetem, e todos têm solução.
 
 FÁCIL PARA OS OLHOS E PARA AS MÃOS
 • Faça pinça para ampliar e navegar por qualquer tabuleiro (ou toque duas vezes / pressione e gire com uma mão só)
 • Letras e peças maiores, de 80 % a 160 %
 • Cores normais, de alto contraste e para daltônicos, cada uma com modo escuro
 • Modo canhoto e modo uma mão
-• Sem cronômetro e sem pressa
+• Cronômetro só se você quiser
 
 O JOGO FICA SEMPRE SALVO
 Fechou o app sem querer? Ele pergunta se você quer continuar de onde parou.
@@ -29,4 +26,11 @@ PRIVADO E GRATUITO
 • Não usa internet e não coleta nenhum dado
 • Código aberto: qualquer pessoa pode ler e conferir
 
-Disponível em português, inglês, espanhol, francês e chinês.
+POR QUE ELE EXISTE
+Muitos idosos e pessoas vulneráveis são alvo de jogos cheios de propagandas enganosas, que fazem instalar apps e gastar dinheiro sem querer. O Mili Games é o contrário: é, e sempre será, gratuito e sem propaganda.
+
+Feito com a ajuda do Claude, o assistente de IA da Anthropic. Nenhum chat de IA ou modelo de linguagem roda dentro do app.
+
+Código-fonte e documentação: https://github.com/fershibli/game-mega-app
+
+Disponível em português, inglês, espanhol, francês, italiano, alemão, russo, japonês, chinês e árabe.

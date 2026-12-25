@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_killer">キラーナンプレ</string>
+    <string name="howto_killer">最初の数字がないナンプレです。点線の囲みの数字の合計が、角の数字になります。同じ数字はくり返せません。</string>
+    <string name="killer_tap_cell">マスをタッチしてから数字をえらびます</string>
+    <string name="killer_hint_combos">%1$dになる組み合わせ：%2$s</string>
+    <string name="killer_hint_again">もう一度ヒントをおすと、このマスに数字が入ります。</string>
+</resources>

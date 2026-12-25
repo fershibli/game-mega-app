@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_crossing">Через дороги</string>
+    <string name="howto_crossing">Проведите зверька с луга в сад, по клетке за нажатие. Ждите просвета между машинами и прыгайте на брёвна в реках.</string>
+    <string name="crossing_score">Переходы: %1$d · Рекорд: %2$d</string>
+    <string name="crossing_hearts">Сердечки: %1$d из %2$d</string>
+    <string name="crossing_bump">Ой, испугался! Назад на траву.</string>
+    <string name="crossing_splash">Плюх! Назад на траву.</string>
+    <string name="crossing_home">Дома! Дальше следующий переход.</string>
+    <string name="crossing_over">Сердечки кончились. Молодец!</string>
+    <string name="crossing_final">Переходы: %1$d\nРекорд: %2$d</string>
+    <string name="crossing_new_best">Ваш рекорд переходов!</string>
+    <string name="crossing_board">Поле с дорогами и реками. Номер перехода: %1$d</string>
+    <string name="crossing_up">Вверх</string>
+    <string name="crossing_down">Вниз</string>
+    <string name="crossing_left">Влево</string>
+    <string name="crossing_right">Вправо</string>
+    <string name="crossing_pause">Пауза</string>
+    <string name="crossing_continue">Продолжить</string>
+    <string name="crossing_start">Начать</string>
+    <string name="crossing_paused">Пауза. Не торопитесь.</string>
+    <string name="crossing_ready">Начните, когда будете готовы</string>
+    <string name="crossing_variant_chick">Цыплёнок</string>
+    <string name="crossing_variant_chick_desc">Круглый жёлтый цыплёнок. Все зверьки играют одинаково.</string>
+    <string name="crossing_variant_bunny">Зайчик</string>
+    <string name="crossing_variant_bunny_desc">Белый зайчик с длинными ушками.</string>
+    <string name="crossing_variant_turtle">Черепаха</string>
+    <string name="crossing_variant_turtle_desc">Зелёная черепаха выглядывает из панциря.</string>
+    <string name="crossing_variant_hedgehog">Ёжик</string>
+    <string name="crossing_variant_hedgehog_desc">Маленький ёжик с мягкими иголками.</string>
+</resources>

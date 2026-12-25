@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_domino">多米诺骨牌</string>
+    <string name="howto_domino">把骨牌接在点数相同的一端。先出完所有骨牌的人，得到其他人手中剩余的点数。</string>
+    <string name="domino_table_pairs">二对二，搭档面对面坐</string>
+    <string name="domino_prompt_tile">轮到你：点一张能接上的骨牌</string>
+    <string name="domino_prompt_end">两端都能接：点它要放的那一端</string>
+    <string name="domino_prompt_again">再点一次骨牌（或“出牌”）就出牌</string>
+    <string name="domino_prompt_first">这一局先出 %1$s</string>
+    <string name="domino_must_draw">没有能接的骨牌：点“摸牌”从牌堆拿一张</string>
+    <string name="domino_must_pass">没有能接的骨牌，牌堆也空了：点“过”</string>
+    <string name="domino_play">出牌</string>
+    <string name="domino_on_end">接在 %1$d</string>
+    <string name="domino_draw">摸牌</string>
+    <string name="domino_pass">过</string>
+    <string name="domino_goal">目标：%1$d</string>
+    <string name="domino_stock">牌堆：%1$d</string>
+    <string name="domino_played">%1$s 出了 %2$s</string>
+    <string name="domino_passed">%1$s 过</string>
+    <string name="domino_drew">%1$s 摸牌数：%2$d</string>
+    <string name="domino_hand_over">这一局结束：看看得分</string>
+    <string name="domino_out">最后一张：%1$s</string>
+    <string name="domino_blocked">牌路堵死</string>
+    <string name="domino_blocked_note">谁都出不了牌：手中点数少的一方获胜</string>
+    <string name="domino_in_hand">手中剩余：%1$d</string>
+    <string name="domino_points_go">%2$s 剩下的点数归 %3$s：%1$d</string>
+    <string name="domino_tie_note">双方手中点数相同：这一局谁都不得分</string>
+    <string name="domino_final">得分 — %1$s：%2$d，%3$s：%4$d</string>
+    <string name="domino_empty_line">桌上是空的</string>
+    <string name="domino_line_ends">骨牌长龙，两端：%1$d 和 %2$d</string>
+    <string name="tutorial_domino_goal">多米诺：点数相同的地方才能接上。先把手里的骨牌出完，就赢这一局。</string>
+    <string name="tutorial_domino_ends">只有长龙的两端算数。这里是2和4。</string>
+    <string name="tutorial_domino_choose">点一张你的骨牌：4–6会抬起来，它能放的位置会亮起。</string>
+    <string name="tutorial_domino_place">点亮着的位置：4贴着4放下。</string>
+    <string name="tutorial_domino_answer">电脑接了6–3。现在两端是2和3。</string>
+    <string name="tutorial_domino_your_tile">轮到你：点3–5。</string>
+    <string name="tutorial_domino_your_end">再点它的位置，在3的旁边。</string>
+    <string name="tutorial_domino_no_fit">电脑出了1–2。两端是1和5，你的骨牌里没有1也没有5。</string>
+    <string name="tutorial_domino_buy">没有能接的骨牌时，从牌堆摸一张：点“摸牌”。</string>
+    <string name="tutorial_domino_bought">你摸到了5–6，正好能接5！点它。</string>
+    <string name="tutorial_domino_bought_end">再点它的位置，在5的旁边。</string>
+    <string name="tutorial_domino_points">出完最后一张骨牌的人赢这一局，得到其他人手中剩余的点数。如果谁都出不了，手中点数少的一方获胜。</string>
+    <string name="tutorial_domino_end">四个人玩时，搭档面对面坐，没有牌堆：出不了牌的人就过。先到50分的一方获胜。玩得开心！</string>
+</resources>
