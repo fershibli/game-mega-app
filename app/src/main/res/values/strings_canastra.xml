@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_canastra">Canasta</string>
+    <string name="howto_canastra">Lay down melds and grow them to 7 cards or more: a canasta. Play by the Brazilian rules or the classic ones.</string>
+    <string name="canastra_variant_brazilian">Brazilian</string>
+    <string name="canastra_variant_brazilian_desc">Runs of one suit, two mortos on the side and every 2 is wild. A 2 on the pile locks it.</string>
+    <string name="canastra_variant_classic">Classic</string>
+    <string name="canastra_variant_classic_desc">International canasta: cards of the same rank, with jokers. You open with 50 points and wild cards freeze the pile.</string>
+    <string name="canastra_draw_two">Draw two</string>
+    <string name="canastra_prompt_locked">The top card locks the pile: draw from the deck</string>
+    <string name="canastra_prompt_draw">Your turn: draw from the deck, or take the pile if its top card goes into a meld</string>
+    <string name="canastra_prompt_frozen">The pile is frozen: draw, or take it with two cards equal to its top one</string>
+    <string name="canastra_prompt_opening">To open, your melds must reach this score: %1$d. Selected: %2$d</string>
+    <string name="canastra_err_opening">Not enough to open yet: your first melds must reach this score together: %1$d.</string>
+    <string name="canastra_err_set">These cards do not make a meld: 3 or more of the same rank, with at least two natural cards and up to three wild ones.</string>
+    <string name="canastra_err_pair">To take the pile, select two cards equal to its top one.</string>
+    <string name="canastra_err_black_threes">Black 3s only go down when you go out.</string>
+    <string name="canastra_err_morto">To pick up the morto you need a canasta first: 7 or more cards.</string>
+    <string name="canastra_err_go_out">Canastas you need to go out: %1$d. A canasta has 7 or more cards.</string>
+    <string name="canastra_no_morto">no morto yet</string>
+    <string name="canastra_count">Canastas: %1$d of %2$d</string>
+    <string name="canastra_locked">locked</string>
+    <string name="canastra_frozen">frozen</string>
+    <string name="canastra_joker">Joker</string>
+    <string name="tutorial_canastra_goal">The goal: lay down melds and get rid of your cards. A meld is 3 or more cards of one suit in order, like 4♥ 5♥ 6♥.</string>
+    <string name="tutorial_canastra_pile">On your turn, draw one card or take the whole pile. The 6♥ on top goes with your 4♥ and 5♥.</string>
+    <string name="tutorial_canastra_take">Touch the pile. All its cards come to your hand.</string>
+    <string name="tutorial_canastra_choose">Now you have 4♥ 5♥ 6♥. Choose the three.</string>
+    <string name="tutorial_canastra_meld">Touch Lay down. The run goes to the table.</string>
+    <string name="tutorial_canastra_wild">Every 2 is a wild card: it takes the place of any card, one per meld.</string>
+    <string name="tutorial_canastra_canasta">Add cards to your meld until it has 7: that is a canasta. Without a wild card it is clean and worth 200; with one, 100.</string>
+    <string name="tutorial_canastra_lock">A 2 thrown on the pile locks it: the next player can\'t take it.</string>
+    <string name="tutorial_canastra_king">To end your turn, throw away a card you don\'t need. Choose the K♠.</string>
+    <string name="tutorial_canastra_discard">Touch Discard.</string>
+    <string name="tutorial_canastra_end">With a canasta made, you pick up the morto when your hand runs out. To go out you need a clean canasta. Have a good game!</string>
+</resources>

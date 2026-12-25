@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_canastra">Canastra</string>
+    <string name="howto_canastra">Baixe jogos e aumente-os até 7 cartas ou mais: uma canastra. Jogue pela regra brasileira ou pela clássica.</string>
+    <string name="canastra_variant_brazilian">Brasileira</string>
+    <string name="canastra_variant_brazilian_desc">Sequências do mesmo naipe, dois mortos na mesa e todo 2 é curinga. Um 2 no lixo tranca o lixo.</string>
+    <string name="canastra_variant_classic">Clássica</string>
+    <string name="canastra_variant_classic_desc">Canasta internacional: cartas do mesmo valor, com coringas. Abre com 50 pontos, e o curinga congela o lixo.</string>
+    <string name="canastra_draw_two">Comprar duas</string>
+    <string name="canastra_prompt_locked">A carta de cima tranca o lixo: compre do monte</string>
+    <string name="canastra_prompt_draw">Sua vez: compre do monte, ou pegue o lixo se a carta de cima entrar num jogo</string>
+    <string name="canastra_prompt_frozen">O lixo está congelado: compre, ou pegue-o com duas cartas iguais à de cima</string>
+    <string name="canastra_prompt_opening">Para abrir, escolha jogos que somem %1$d pontos ou mais. Escolhidos: %2$d</string>
+    <string name="canastra_err_opening">Ainda não dá para abrir: seus primeiros jogos precisam somar %1$d pontos ou mais.</string>
+    <string name="canastra_err_set">Essas cartas não formam um jogo: 3 ou mais do mesmo valor, com pelo menos duas naturais e até três curingas.</string>
+    <string name="canastra_err_pair">Para pegar o lixo, escolha duas cartas iguais à de cima.</string>
+    <string name="canastra_err_black_threes">Os 3 pretos só baixam na hora de bater.</string>
+    <string name="canastra_err_morto">Para pegar o morto, primeiro faça uma canastra: 7 cartas ou mais.</string>
+    <string name="canastra_err_go_out">Canastras necessárias para bater: %1$d. Uma canastra tem 7 cartas ou mais.</string>
+    <string name="canastra_no_morto">ainda sem morto</string>
+    <string name="canastra_count">Canastras: %1$d de %2$d</string>
+    <string name="canastra_locked">trancado</string>
+    <string name="canastra_frozen">congelado</string>
+    <string name="canastra_joker">Coringa</string>
+    <string name="tutorial_canastra_goal">O objetivo: baixar jogos e ficar sem cartas. Um jogo são 3 ou mais cartas do mesmo naipe em ordem, como 4♥ 5♥ 6♥.</string>
+    <string name="tutorial_canastra_pile">Na sua vez, compre uma carta ou pegue o lixo inteiro. O 6♥ de cima combina com o seu 4♥ e o seu 5♥.</string>
+    <string name="tutorial_canastra_take">Toque no lixo. Todas as cartas dele vêm para a sua mão.</string>
+    <string name="tutorial_canastra_choose">Agora você tem 4♥ 5♥ 6♥. Escolha as três.</string>
+    <string name="tutorial_canastra_meld">Toque em Baixar jogo. A sequência vai para a mesa.</string>
+    <string name="tutorial_canastra_wild">Todo 2 é curinga: ele ocupa o lugar de qualquer carta, um por jogo.</string>
+    <string name="tutorial_canastra_canasta">Junte cartas ao seu jogo até ele ter 7: é uma canastra. Sem curinga ela é limpa e vale 200; com um, 100.</string>
+    <string name="tutorial_canastra_lock">Um 2 jogado no lixo tranca o lixo: o próximo jogador não pode pegá-lo.</string>
+    <string name="tutorial_canastra_king">Para terminar a sua vez, jogue fora uma carta que não serve. Escolha o K♠.</string>
+    <string name="tutorial_canastra_discard">Toque em Descartar.</string>
+    <string name="tutorial_canastra_end">Com uma canastra feita, você pega o morto quando a sua mão acaba. Para bater, precisa de uma canastra limpa. Bom jogo!</string>
+</resources>
