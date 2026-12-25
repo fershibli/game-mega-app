@@ -206,8 +206,8 @@ object Blocks {
     /**
      * Deals three pieces. Easy and Medium make sure at least one of them fits the board (when
      * some piece can), so the game does not end on bad luck alone. Hard deals at random. Very hard
-     * deals at random too, except that about half of the trays are [tricky]. Only the groups open
-     * at [round] are dealt.
+     * deals at random too, except that about half of the trays are [tricky], and a crowded board
+     * gets a piece that fits (see [rescue]). Only the groups open at [round] are dealt.
      */
     private fun deal(d: Difficulty, seed: Long, dealt: Int, board: List<Int>, size: Int, round: Int?, traysSinceRare: Int): Deal {
         val groups = groupsOpen(d, round)
@@ -217,7 +217,9 @@ object Blocks {
             val random = Random(seed * 1_000_003L + n * 7_919L)
             n++
             if (d == Difficulty.VERY_HARD) {
-                tray = deal(random, board, size, groups, rareOk = traysSinceRare >= RARE_GAP, firstGroup = n % 2 == 0)
+                val tight = isTight(board, size, weights(d, groups))
+                val rareOk = traysSinceRare >= RARE_GAP && !tight
+                tray = deal(random, board, size, groups, rareOk, firstGroup = n % 2 == 0, tight)
                 val rare = tray.any { it!!.shape == PLUS || it.shape == CROSS }
                 return Deal(tray, n, if (rare) 0 else traysSinceRare + 1)
             }
@@ -303,11 +305,65 @@ object Blocks {
         return shape
     }
 
-    /** A Very hard tray: tricky about [TRICKY_SHARE] of the time, otherwise at random. */
-    private fun deal(random: Random, board: List<Int>, size: Int, groups: Int, rareOk: Boolean, firstGroup: Boolean): List<BlocksPiece?> {
+    /**
+     * A Very hard tray: tricky about [TRICKY_SHARE] of the time, otherwise at random. On a [tight]
+     * board it is never tricky and it gets a [rescue] piece; on any board, a tray where nothing
+     * fits gets one too, so the game never ends on a tray dealt with no way to play it.
+     */
+    private fun deal(random: Random, board: List<Int>, size: Int, groups: Int, rareOk: Boolean, firstGroup: Boolean, tight: Boolean): List<BlocksPiece?> {
         val candidates = List(TRICKY_CANDIDATES) { randomTray(Difficulty.VERY_HARD, random, groups, rareOk, firstGroup) }
-        if (random.nextFloat() >= TRICKY_SHARE) return candidates.first()
-        return tricky(board, size, candidates) ?: candidates.first()
+        val trickyTurn = random.nextFloat() < TRICKY_SHARE
+        val tray = if (trickyTurn && !tight) tricky(board, size, candidates) ?: candidates.first() else candidates.first()
+        return if (tight || tray.none { fitsAnywhere(board, size, it!!) }) rescue(tray, board, size, groups, random) else tray
+    }
+
+    /**
+     * Very hard calls the board tight when fewer than this share of the pieces it could deal (by
+     * their weights, in any turn) fit anywhere: a tray at random would then often hold nothing
+     * that fits.
+     */
+    const val TIGHT_SHARE = 0.5f
+
+    /** True when fewer than [TIGHT_SHARE] of the pieces dealt with [weights], counted by weight and turn, fit on [board]. */
+    fun isTight(board: List<Int>, size: Int, weights: IntArray): Boolean {
+        var fit = 0
+        var all = 0
+        for (shape in weights.indices) {
+            if (weights[shape] == 0) continue
+            for (turn in 0..3) {
+                all += weights[shape]
+                if (fitsAnywhere(board, size, BlocksPiece(shape, turn, 0))) fit += weights[shape]
+            }
+        }
+        return fit < all * TIGHT_SHARE
+    }
+
+    /**
+     * A tray for a crowded board: unless it already has one, a piece of the first group that fits
+     * takes the place of a piece that does not fit (or of the biggest one). A piece that clears a
+     * line where it fits is chosen first. When no piece of the first group fits, any piece of the
+     * open groups that fits will do; when nothing fits at all, the tray stays as it is.
+     */
+    fun rescue(tray: List<BlocksPiece?>, board: List<Int>, size: Int, groups: Int, random: Random): List<BlocksPiece?> {
+        fun fitsSomewhere(p: BlocksPiece) = fitsAnywhere(board, size, p)
+        fun clears(p: BlocksPiece) = (0 until size).any { r ->
+            (0 until size).any { c -> fits(board, size, p, r, c) && linesCompleted(board, size, p, r, c).isNotEmpty() }
+        }
+        val open = weights(Difficulty.VERY_HARD, groups)
+        fun fitting(keep: (Int) -> Boolean) = buildList {
+            for (shape in open.indices) if (open[shape] > 0 && keep(shape)) for (turn in 0..3) BlocksPiece(shape, turn, 0).let { if (fitsSomewhere(it)) add(it) }
+        }
+        val choices = fitting(::isFirstGroup).ifEmpty { fitting { isEasy(it) && it != PLUS } }
+            .ifEmpty { fitting { it != PLUS && it != CROSS } }.ifEmpty { return tray }
+        val clearing = choices.filter { clears(it) }
+        // A small piece that fits is already there, and none could do better by clearing a line.
+        val pieces = tray.filterNotNull()
+        if (pieces.any { isFirstGroup(it.shape) && clears(it) }) return tray
+        if (clearing.isEmpty() && pieces.any { isFirstGroup(it.shape) && fitsSomewhere(it) }) return tray
+        val best = clearing.ifEmpty { choices }
+        val pick = best[draw(IntArray(best.size) { open[best[it].shape] }, random)]
+        val slot = tray.indices.firstOrNull { !fitsSomewhere(tray[it]!!) } ?: tray.indices.maxBy { cells(tray[it]!!).size }
+        return tray.toMutableList().also { it[slot] = pick.copy(color = tray[slot]!!.color) }
     }
 
     /**
