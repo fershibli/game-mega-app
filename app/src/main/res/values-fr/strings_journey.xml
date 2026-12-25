@@ -397,7 +397,7 @@
     <string name="journey_villager_herbalist">Cueilleuse d\'herbes</string>
     <string name="journey_villager_fisher">Petit pêcheur</string>
     <string name="journey_talk_woodcutter_1">Bonjour ! Ce sentier monte jusqu\'à l\'antre du sanglier géant. Allez à votre rythme : le village est toujours en bas du sentier.</string>
-    <string name="journey_talk_woodcutter_2">Ici, les bêtes ne se battent que si vous le voulez. Avancez contre l\'une d\'elles, ou touchez-la, et on vous le demandera d\'abord.</string>
+    <string name="journey_talk_woodcutter_2">Ici, les bêtes ne se battent que si vous le voulez. Marchez jusqu\'à l\'une d\'elles, ou touchez-la, et on vous le demandera d\'abord.</string>
     <string name="journey_talk_woodcutter_3">Les gelées ont quitté la clairière ! Merci. Je peux enfin rapporter le bois à la maison.</string>
     <string name="journey_talk_herbalist_1">Ces herbes apaisent tout le monde. Prenez une potion pour la route : +%1$d.</string>
     <string name="journey_talk_herbalist_2">Si le groupe est fatigué, l\'auberge du village remet tout le monde d\'aplomb.</string>

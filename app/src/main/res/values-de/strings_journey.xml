@@ -373,14 +373,14 @@
     <string name="journey_walk_here">Wald, in der Nähe von: %1$s.</string>
     <string name="journey_walk_ahead">Vor dir: %1$s.</string>
     <string name="journey_walk_go_to">Gehe zu: %1$s</string>
-    <string name="journey_walk_go">Hin</string>
+    <string name="journey_walk_go">Hingehen</string>
     <string name="journey_walk_up_n">Oben: %1$d</string>
     <string name="journey_walk_down_n">Unten: %1$d</string>
     <string name="journey_walk_left_n">Links: %1$d</string>
     <string name="journey_walk_right_n">Rechts: %1$d</string>
     <string name="journey_walk_nothing">Sonst nichts in der Nähe.</string>
     <string name="journey_walk_foes">Auf dem Weg: %1$s.</string>
-    <string name="journey_walk_fight_ask">Jetzt kämpfen? Keine Eile: Sie warten hier.</string>
+    <string name="journey_walk_fight_ask">Jetzt kämpfen? Keine Eile, sie warten hier auf dich.</string>
     <string name="journey_walk_fight">Kämpfen</string>
     <string name="journey_walk_not_now">Jetzt nicht</string>
     <string name="journey_walk_first">Noch nicht. Vorher kommt: %1$s.</string>

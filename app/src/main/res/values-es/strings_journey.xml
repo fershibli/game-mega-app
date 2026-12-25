@@ -364,10 +364,10 @@
     <string name="journey_mode_advanced">Avanzado</string>
     <string name="journey_mode_advanced_desc">Todo lo del clásico, y un bosque para recorrer.</string>
     <string name="journey_mode_now_advanced">Modo avanzado: todo lo del clásico, y el Bosque se vuelve un mapa para caminar. Mantén pulsada una flecha o toca adonde quieras ir. Las otras regiones siguen con el mapa de lugares por ahora. En la mochila caben %1$d cosas.</string>
-    <string name="journey_walk_up">Caminar arriba</string>
-    <string name="journey_walk_right">Caminar a la derecha</string>
-    <string name="journey_walk_down">Caminar abajo</string>
-    <string name="journey_walk_left">Caminar a la izquierda</string>
+    <string name="journey_walk_up">Caminar hacia arriba</string>
+    <string name="journey_walk_right">Caminar hacia la derecha</string>
+    <string name="journey_walk_down">Caminar hacia abajo</string>
+    <string name="journey_walk_left">Caminar hacia la izquierda</string>
     <string name="journey_walk_where">¿Dónde estoy?</string>
     <string name="journey_walk_board">Mapa del Bosque. %1$s</string>
     <string name="journey_walk_here">Bosque, cerca de: %1$s.</string>
@@ -396,7 +396,7 @@
     <string name="journey_villager_woodcutter">Leñador</string>
     <string name="journey_villager_herbalist">Recolectora de hierbas</string>
     <string name="journey_villager_fisher">Pescadorcito</string>
-    <string name="journey_talk_woodcutter_1">¡Buenos días! Este sendero sube hasta la guarida del jabalí gigante. Ve a tu ritmo: la aldea siempre está bajando por el sendero.</string>
+    <string name="journey_talk_woodcutter_1">¡Buenos días! Este sendero sube hasta la guarida del jabalí gigante. Ve a tu ritmo: la aldea siempre queda sendero abajo.</string>
     <string name="journey_talk_woodcutter_2">Aquí los bichos solo luchan si tú quieres. Choca con uno, o tócalo, y primero te lo preguntarán.</string>
     <string name="journey_talk_woodcutter_3">¡Las babosas se fueron del claro! Gracias. Ahora puedo llevar la leña a casa.</string>
     <string name="journey_talk_herbalist_1">Estas hierbas calman a cualquiera. Llévate una poción para el camino: +%1$d.</string>

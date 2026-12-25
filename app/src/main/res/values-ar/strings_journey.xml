@@ -394,7 +394,7 @@
     <string name="journey_walk_exit_ask">هل تعود إلى القرية الآن؟ مكانك في الغابة يبقى محفوظًا.</string>
     <string name="journey_walk_stay">ابقَ</string>
     <string name="journey_villager_woodcutter">الحطّاب</string>
-    <string name="journey_villager_herbalist">جامعة الأعشاب</string>
+    <string name="journey_villager_herbalist">قاطفة الأعشاب</string>
     <string name="journey_villager_fisher">الصياد الصغير</string>
     <string name="journey_talk_woodcutter_1">صباح الخير! هذا الدرب يصعد حتى وكر الخنزير العملاق. امشِ على مهلك: القرية دائمًا في أسفل الدرب.</string>
     <string name="journey_talk_woodcutter_2">المخلوقات هنا لا تقاتل إلا إذا أردت. اصطدم بأحدها أو المسه، وسيُسأل رأيك أولًا.</string>
