@@ -296,7 +296,7 @@
     <string name="journey_mode_simple_desc">Un choix facile à chaque niveau.</string>
     <string name="journey_mode_classic">Classique</string>
     <string name="journey_mode_classic_desc">Des points, des talents et un sac à gérer.</string>
-    <string name="journey_mode_now_classic">Mode classique. Chaque niveau apporte des points à répartir et, tous les deux niveaux, un talent. Le sac contient %1$d objets. Ce que vous avez choisi en simple reste enregistré.</string>
+    <string name="journey_mode_now_classic">Mode classique. Chaque niveau apporte des points à répartir et, tous les deux niveaux, un talent. Le sac peut contenir %1$d objets. Ce que vous avez choisi en simple reste enregistré.</string>
     <string name="journey_mode_now_simple">Mode simple. Chaque niveau apporte un bonus à choisir. Vos points et vos talents restent enregistrés pour votre retour au classique.</string>
     <string name="journey_sheet_stat_points">%1$s : %2$d (points : +%3$d)</string>
     <string name="journey_sheet_stat_both">%1$s : %2$d (équipement : +%3$d, points : +%4$d)</string>
@@ -344,8 +344,8 @@
     <string name="journey_talent_heal">Les sorts de soin soignent plus : +%1$d%%.</string>
     <string name="journey_talent_potion">Les potions soignent plus : +%1$d%%.</string>
     <string name="journey_talent_defend_mana">Se défendre rend plus de mana : +%1$d.</string>
-    <string name="journey_talent_guard_start">Commence chaque combat protégé par une barrière.</string>
-    <string name="journey_talent_courage_start">Commence chaque combat plein de courage.</string>
+    <string name="journey_talent_guard_start">Chaque combat commence avec une barrière protectrice.</string>
+    <string name="journey_talent_courage_start">Chaque combat commence avec beaucoup de courage.</string>
     <string name="journey_talent_bag">Un sac plus grand : places +%1$d.</string>
     <string name="journey_branch_knight_guard">Gardien</string>
     <string name="journey_branch_knight_blade">Lame</string>

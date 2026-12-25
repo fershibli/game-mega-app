@@ -306,7 +306,7 @@
     <string name="journey_crit_damage">Golpe crítico: %1$d%%</string>
     <string name="journey_crit_damage_desc">Um golpe crítico tira %1$d%% do que tira um golpe normal. O ataque aumenta esse número.</string>
     <string name="journey_magic_power">Poder mágico: %1$d</string>
-    <string name="journey_magic_power_desc">As magias de Fogo, Gelo, Luz, Natureza e Arcana usam este número. O ataque e a mana aumentam.</string>
+    <string name="journey_magic_power_desc">As magias de Fogo, Gelo, Luz, Natureza e Arcana usam este número. O ataque e a mana aumentam este número.</string>
     <string name="journey_resist">Resistências</string>
     <string name="journey_resist_none">Resistências: nenhuma ainda</string>
     <string name="journey_resist_desc">Os golpes inimigos desses tipos machucam menos. Armaduras, amuletos e talentos dão resistência.</string>
@@ -344,8 +344,8 @@
     <string name="journey_talent_heal">Magias de cura curam mais: +%1$d%%.</string>
     <string name="journey_talent_potion">Poções curam mais: +%1$d%%.</string>
     <string name="journey_talent_defend_mana">Defender devolve mais mana: +%1$d.</string>
-    <string name="journey_talent_guard_start">Começa toda batalha protegido por uma barreira.</string>
-    <string name="journey_talent_courage_start">Começa toda batalha cheio de coragem.</string>
+    <string name="journey_talent_guard_start">Cada batalha começa com uma barreira de proteção.</string>
+    <string name="journey_talent_courage_start">Cada batalha começa com muita coragem.</string>
     <string name="journey_talent_bag">Mochila maior: espaços +%1$d.</string>
     <string name="journey_branch_knight_guard">Guardião</string>
     <string name="journey_branch_knight_blade">Lâmina</string>

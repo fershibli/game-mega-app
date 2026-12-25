@@ -296,7 +296,7 @@
     <string name="journey_mode_simple_desc">Una scelta facile a ogni livello.</string>
     <string name="journey_mode_classic">Classica</string>
     <string name="journey_mode_classic_desc">Punti, talenti e uno zaino da gestire.</string>
-    <string name="journey_mode_now_classic">Modalità classica. Ogni livello porta punti da distribuire e, ogni due livelli, un talento. Lo zaino contiene %1$d oggetti. Quello che hai scelto nella semplice resta salvato.</string>
+    <string name="journey_mode_now_classic">Modalità classica. Ogni livello porta punti da distribuire e, ogni due livelli, un talento. Lo zaino può contenere %1$d oggetti. Quello che hai scelto nella semplice resta salvato.</string>
     <string name="journey_mode_now_simple">Modalità semplice. Ogni livello porta un extra da scegliere. I tuoi punti e talenti restano salvati per quando tornerai alla classica.</string>
     <string name="journey_sheet_stat_points">%1$s: %2$d (punti: +%3$d)</string>
     <string name="journey_sheet_stat_both">%1$s: %2$d (equipaggiamento: +%3$d, punti: +%4$d)</string>
@@ -344,8 +344,8 @@
     <string name="journey_talent_heal">Le magie di cura curano di più: +%1$d%%.</string>
     <string name="journey_talent_potion">Le pozioni curano di più: +%1$d%%.</string>
     <string name="journey_talent_defend_mana">Difendersi ridà più mana: +%1$d.</string>
-    <string name="journey_talent_guard_start">Inizia ogni battaglia protetto da una barriera.</string>
-    <string name="journey_talent_courage_start">Inizia ogni battaglia pieno di coraggio.</string>
+    <string name="journey_talent_guard_start">Ogni battaglia inizia con una barriera protettiva.</string>
+    <string name="journey_talent_courage_start">Ogni battaglia inizia con tanto coraggio.</string>
     <string name="journey_talent_bag">Uno zaino più grande: spazi +%1$d.</string>
     <string name="journey_branch_knight_guard">Guardiano</string>
     <string name="journey_branch_knight_blade">Lama</string>

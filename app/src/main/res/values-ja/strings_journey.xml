@@ -358,6 +358,6 @@
     <string name="journey_branch_mage_well">マナの泉</string>
     <string name="journey_branch_healer_mend">いやし</string>
     <string name="journey_branch_healer_light">日の光</string>
-    <string name="journey_branch_healer_shelter">避難所</string>
+    <string name="journey_branch_healer_shelter">やすらぎ</string>
     <string name="journey_points_undo">やり直す</string>
 </resources>

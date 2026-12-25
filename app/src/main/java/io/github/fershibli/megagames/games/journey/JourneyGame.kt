@@ -129,7 +129,8 @@ fun JourneyGame(host: GameHost) {
             w.hero != null && w.battle == null && (growing || Journey.needsGrowing(w)) -> GrowCard(w, !growing, change) { growing = false }
             scene != null -> SceneCard(w, scene, p) { change { Story.told(it, scene) } }
         }
-        sheet?.let { id -> if (w.hero != null) CharacterSheet(w, id, { sheet = null; growing = true }) { sheet = null } }
+        // In a battle the numbers are fixed for the fight, so points and talents wait until it ends.
+        sheet?.let { id -> if (w.hero != null) CharacterSheet(w, id, if (w.battle == null) ({ sheet = null; growing = true }) else null) { sheet = null } }
     }
 }
 
@@ -237,7 +238,8 @@ private fun MapScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) 
                                 !Journey.open(w, id) -> say(res.getString(R.string.journey_locked))
                                 !Journey.canVisit(w, id) -> say(res.getString(R.string.journey_done_spot))
                                 else -> {
-                                    val knew = w.hero!!.spells
+                                    // What the hero knows now (in Classic, with the spells the levels brought).
+                                    val knew = Journey.spellsOf(w, "hero")
                                     val sold = Journey.soldFor(w, s.potions, s.ethers)
                                     change { Journey.visit(it, id) }
                                     val lines = ArrayList<String>()
@@ -246,7 +248,7 @@ private fun MapScreen(w: JourneyWorld, change: ((JourneyWorld) -> JourneyWorld) 
                                         SpotKind.FRIEND -> lines += res.getString(s.say, s.ethers)
                                         else -> Unit
                                     }
-                                    if (s.scroll != null && s.scroll !in knew) lines += res.getString(R.string.journey_scroll, w.hero.name, res.getString(s.scroll.label))
+                                    if (s.scroll != null && s.scroll !in knew) lines += res.getString(R.string.journey_scroll, w.hero!!.name, res.getString(s.scroll.label))
                                     if (sold > 0 && s.kind != SpotKind.BATTLE) lines += res.getString(R.string.journey_bag_sold, sold)
                                     if (lines.isNotEmpty()) say(lines.joinToString("\n\n"))
                                 }

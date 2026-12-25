@@ -449,6 +449,29 @@ class JourneyUiTest {
     }
 
     @Test
+    fun inABattleTheFreePointsShowButWaitForTheEnd() {
+        val grown = Journey.gainXp(Journey.start("Helena", HeroClass.KNIGHT, mode = JourneyMode.CLASSIC), Journey.xpFor(1)).let { it.copy(seen = allTold, grown = it.hero!!.level) }
+        var w = Journey.visit(grown, 0)
+        var b = w.battle!!
+        while (!b.fighters[b.current].ally) b = Journey.enemyTurn(b)
+        w = w.copy(battle = b)
+        seed(w)
+        show()
+        rule.onNodeWithTag("journey-fighter-hero").performClick()
+        rule.waitForIdle()
+        assertTrue(sheetShown())
+        // The sheet says what is left, but the numbers are fixed for the fight: no button to spend them.
+        rule.onNodeWithTag("journey-sheet-free").performScrollTo().assertExists()
+        rule.onNodeWithTag("journey-sheet-grow").assertDoesNotExist()
+        rule.onNodeWithTag("journey-sheet-close").performClick()
+        rule.waitForIdle()
+        assertFalse(sheetShown())
+        rule.onNodeWithTag("journey-grow").assertDoesNotExist()
+        assertEquals(b, saved().battle)
+        assertEquals(w.hero, saved().hero)
+    }
+
+    @Test
     fun inClassicAFullBagSaysSoInTheShop() {
         seed(Journey.start("Helena", HeroClass.KNIGHT, mode = JourneyMode.CLASSIC).copy(gold = 200, potions = 9, ethers = 1, seen = allTold))
         show()

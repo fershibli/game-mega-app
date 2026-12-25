@@ -296,7 +296,7 @@
     <string name="journey_mode_simple_desc">Una elección fácil en cada nivel.</string>
     <string name="journey_mode_classic">Clásico</string>
     <string name="journey_mode_classic_desc">Puntos, talentos y una mochila que cuidar.</string>
-    <string name="journey_mode_now_classic">Modo clásico. Cada nivel trae puntos para repartir y, cada dos niveles, un talento. La mochila lleva %1$d cosas. Lo que elegiste en el sencillo sigue guardado.</string>
+    <string name="journey_mode_now_classic">Modo clásico. Cada nivel trae puntos para repartir y, cada dos niveles, un talento. En la mochila caben %1$d cosas. Lo que elegiste en el sencillo sigue guardado.</string>
     <string name="journey_mode_now_simple">Modo sencillo. Cada nivel trae un extra para elegir. Tus puntos y talentos siguen guardados para cuando vuelvas al clásico.</string>
     <string name="journey_sheet_stat_points">%1$s: %2$d (puntos: +%3$d)</string>
     <string name="journey_sheet_stat_both">%1$s: %2$d (equipo: +%3$d, puntos: +%4$d)</string>
@@ -332,8 +332,8 @@
     <string name="journey_bag_sold">No cabía en la mochila: lo demás se vendió. Oro: +%1$d.</string>
     <string name="journey_shop_bag">Mochila: %1$d/%2$d</string>
     <string name="journey_log_crit">¡Golpe crítico!</string>
-    <string name="journey_log_softened">La resistencia al %1$s ayuda.</string>
-    <string name="journey_gear_resist">Resistencia al %1$s +%2$d%%</string>
+    <string name="journey_log_softened">La resistencia a %1$s ayuda.</string>
+    <string name="journey_gear_resist">Resistencia a %1$s +%2$d%%</string>
     <string name="journey_talent_life">Más vida: +%1$d%%.</string>
     <string name="journey_talent_mana">Más maná: +%1$d%%.</string>
     <string name="journey_talent_speed">Velocidad +%1$d: juega antes.</string>
@@ -344,8 +344,8 @@
     <string name="journey_talent_heal">Las magias de curación curan más: +%1$d%%.</string>
     <string name="journey_talent_potion">Las pociones curan más: +%1$d%%.</string>
     <string name="journey_talent_defend_mana">Defender devuelve más maná: +%1$d.</string>
-    <string name="journey_talent_guard_start">Empieza cada batalla protegido por una barrera.</string>
-    <string name="journey_talent_courage_start">Empieza cada batalla lleno de valor.</string>
+    <string name="journey_talent_guard_start">Cada batalla empieza con una barrera de protección.</string>
+    <string name="journey_talent_courage_start">Cada batalla empieza con mucho valor.</string>
     <string name="journey_talent_bag">Mochila más grande: espacios +%1$d.</string>
     <string name="journey_branch_knight_guard">Guardián</string>
     <string name="journey_branch_knight_blade">Espada</string>

@@ -344,8 +344,8 @@
     <string name="journey_talent_heal">تعاويذ الشفاء تشفي أكثر: +%1$d%%.</string>
     <string name="journey_talent_potion">الجرعات تشفي أكثر: +%1$d%%.</string>
     <string name="journey_talent_defend_mana">الدفاع يعيد مانا أكثر: +%1$d.</string>
-    <string name="journey_talent_guard_start">يبدأ كل معركة محميًّا بحاجز.</string>
-    <string name="journey_talent_courage_start">يبدأ كل معركة مليئًا بالشجاعة.</string>
+    <string name="journey_talent_guard_start">تبدأ كل معركة بحاجز واقٍ.</string>
+    <string name="journey_talent_courage_start">تبدأ كل معركة بشجاعة كبيرة.</string>
     <string name="journey_talent_bag">حقيبة أكبر: الأماكن +%1$d.</string>
     <string name="journey_branch_knight_guard">الحارس</string>
     <string name="journey_branch_knight_blade">النصل</string>

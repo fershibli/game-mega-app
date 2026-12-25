@@ -110,7 +110,7 @@ internal fun GearChangeLine(c: StatChange, modifier: Modifier = Modifier) {
  * tap outside the card or on Close closes it, like the back button.
  */
 @Composable
-internal fun CharacterSheet(w: JourneyWorld, id: String, onGrow: () -> Unit, onClose: () -> Unit) {
+internal fun CharacterSheet(w: JourneyWorld, id: String, onGrow: (() -> Unit)?, onClose: () -> Unit) {
     val p = LocalPalette.current
     val h = w.hero ?: return
     val hero = id == "hero"
@@ -243,9 +243,12 @@ private fun Line(text: String, meaning: String, tag: String) {
     }
 }
 
-/** Classic mode: what is left to spend, and a button to spend it (only when there is something). */
+/**
+ * Classic mode: what is left to spend, and a button to spend it (only when there is something,
+ * and not in a battle, where [onGrow] is null: the numbers are fixed for the fight).
+ */
 @Composable
-private fun FreePoints(h: Hero, onGrow: () -> Unit) {
+private fun FreePoints(h: Hero, onGrow: (() -> Unit)?) {
     val p = LocalPalette.current
     val points = Journey.freePoints(h)
     val talents = Journey.freeTalents(h)
@@ -253,7 +256,7 @@ private fun FreePoints(h: Hero, onGrow: () -> Unit) {
         stringResource(R.string.journey_sheet_free, points, talents), Modifier.testTag("journey-sheet-free"),
         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = if (points + talents > 0) p.primary else p.textMuted,
     )
-    if (points + talents > 0) {
+    if (points + talents > 0 && onGrow != null) {
         BigButton(stringResource(R.string.journey_grow_open), onGrow, Modifier.fillMaxWidth().testTag("journey-sheet-grow"), compact = true)
     }
 }
