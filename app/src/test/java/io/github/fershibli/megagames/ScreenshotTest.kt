@@ -40,6 +40,8 @@ import androidx.compose.ui.test.onNodeWithTag
 
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.performTextReplacement
 import io.github.fershibli.megagames.core.Settings
 import io.github.fershibli.megagames.core.SaveStore
 import io.github.fershibli.megagames.ui.screens.GameChoices
@@ -1162,6 +1164,100 @@ class ScreenshotTest {
         rule.onNodeWithTag("journey-gear-plate").performScrollTo()
         rule.waitForIdle()
         save(name)
+    }
+
+    // ---- The classic mode (item 36). ----
+    private val journeyPt get() = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)
+
+    /** Classic mode in the river: the knight Helena at level 6 with gear, points spent, two talents, a bag with potions and ethers. */
+    private fun journeyClassicWorld(): io.github.fershibli.megagames.games.journey.JourneyWorld {
+        val j = io.github.fershibli.megagames.games.journey.Journey
+        val w = journeySheetWorld().let { it.copy(hero = it.hero!!.copy(name = "Helena")) }
+        val lifted = j.gainXp(w.copy(hero = w.hero!!.copy(level = 5, xp = 0)), j.xpFor(5)).copy(levelUps = 0)
+        return lifted.copy(
+            mode = io.github.fershibli.megagames.games.journey.JourneyMode.CLASSIC, grown = 6, potions = 5, ethers = 2,
+            hero = lifted.hero!!.copy(
+                points = io.github.fershibli.megagames.games.journey.Points(hp = 3, atk = 4, def = 1),
+                talents = listOf(io.github.fershibli.megagames.games.journey.Talent.KNIGHT_GUARD_1, io.github.fershibli.megagames.games.journey.Talent.KNIGHT_BLADE_1),
+            ),
+        )
+    }
+
+    /** The making of the hero with Classic chosen. */
+    @Test fun journeyCreateClassicPt() {
+        seedJourney(null)
+        gameShot("game_journey_create_classic_pt", GameId.JOURNEY, settings = journeyPt)
+        rule.onNodeWithTag("journey-name").performTextReplacement("Helena")
+        rule.onNodeWithTag("journey-mode-classic").performScrollTo().performClick()
+        rule.onNodeWithTag("journey-start").performScrollTo()
+        rule.waitForIdle()
+        save("game_journey_create_classic_pt")
+    }
+
+    /** The village with the mode row under the enemies' strength, right after the switch to Classic. */
+    private fun journeyInnModeShot(name: String, settings: Settings) {
+        seedJourney(journeyClassicWorld().copy(mode = io.github.fershibli.megagames.games.journey.JourneyMode.SIMPLE))
+        gameShot(name, GameId.JOURNEY, settings = settings)
+        rule.onNodeWithTag("journey-to-village").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-inn-mode-classic").performScrollTo().performClick()
+        rule.waitForIdle()
+        save(name)
+    }
+    @Test fun journeyInnModePt() = journeyInnModeShot("game_journey_inn_mode_pt", journeyPt)
+
+    /** The growth card on a new level: one point on attack, one left (the note above Done says it can wait), a talent chosen. */
+    private fun journeyGrowShot(name: String, settings: Settings) {
+        val w = journeyClassicWorld()
+        seedJourney(w.copy(grown = 5))
+        gameShot(name, GameId.JOURNEY, settings = settings)
+        rule.onNodeWithTag("journey-point-atk").performScrollTo().performClick()
+        rule.onNodeWithTag("journey-talent-knight_banner_1").performScrollTo().performClick()
+        rule.onNodeWithTag("journey-grow-scroll").performTouchInput { swipeDown() }
+        rule.waitForIdle()
+        save(name)
+    }
+    @Test fun journeyGrow() = journeyGrowShot("game_journey_grow", Settings())
+    @Test fun journeyGrowPt() = journeyGrowShot("game_journey_grow_pt", journeyPt)
+    @Test fun journeyGrowDarkPt() = journeyGrowShot("game_journey_grow_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true))
+    @Test fun journeyGrowBigTextPt() = journeyGrowShot("game_journey_grow_big_text_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, fontScale = Settings.SCALE_MAX))
+    @Test fun journeyGrowAr() = journeyGrowShot("game_journey_grow_ar", Settings(language = io.github.fershibli.megagames.core.AppLanguage.ARABIC))
+
+    /** The hero's classic sheet, scrolled to [to] (a tag inside it), or at the top. */
+    private fun journeyClassicSheetShot(name: String, settings: Settings, to: String? = null) {
+        seedJourney(journeyClassicWorld())
+        gameShot(name, GameId.JOURNEY, settings = settings)
+        rule.onNodeWithTag("journey-member-hero").performClick()
+        rule.waitForIdle()
+        if (to != null) {
+            rule.onNodeWithTag(to).performScrollTo()
+            rule.waitForIdle()
+        }
+        // The bag is the last section: shown whole, at the end of the sheet.
+        if (to == "journey-sheet-bag") {
+            repeat(3) { rule.onNodeWithTag("journey-sheet-scroll").performTouchInput { swipeUp() } }
+            rule.waitForIdle()
+        }
+        save(name)
+    }
+    @Test fun journeyClassicSheet() = journeyClassicSheetShot("game_journey_classic_sheet", Settings(), "journey-sheet-spd")
+    @Test fun journeyClassicSheetPt() = journeyClassicSheetShot("game_journey_classic_sheet_pt", journeyPt, "journey-sheet-spd")
+    @Test fun journeyClassicSheetBattlePt() = journeyClassicSheetShot("game_journey_classic_sheet_battle_pt", journeyPt, "journey-sheet-branch-knight_guard")
+    @Test fun journeyClassicSheetTalentsColorblind() = journeyClassicSheetShot("game_journey_classic_sheet_talents_colorblind", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.COLORBLIND), "journey-sheet-branch-knight_banner")
+    @Test fun journeyClassicSheetBagDarkPt() = journeyClassicSheetShot("game_journey_classic_sheet_bag_dark_pt", Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE, darkMode = true), "journey-sheet-bag")
+    @Test fun journeyClassicSheetHighContrast() = journeyClassicSheetShot("game_journey_classic_sheet_high_contrast", Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST), "journey-sheet-branch-knight_guard")
+    @Test fun journeyClassicSheetAr() = journeyClassicSheetShot("game_journey_classic_sheet_ar", Settings(language = io.github.fershibli.megagames.core.AppLanguage.ARABIC), "journey-sheet-branch-knight_guard")
+
+    /** The shop in Classic with the bag full: the message asks to use something first. */
+    @Test fun journeyBagFullPt() {
+        seedJourney(journeyClassicWorld().copy(potions = 8, ethers = 2, gold = 260))
+        gameShot("game_journey_bag_full_pt", GameId.JOURNEY, settings = journeyPt)
+        rule.onNodeWithTag("journey-to-village").performClick()
+        rule.onNodeWithTag("journey-shop").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-buy-potion").performClick()
+        rule.waitForIdle()
+        save("game_journey_bag_full_pt")
     }
 
     /** Saves the world of a shot; the story is already told unless [story] (so no scene covers the screen). */

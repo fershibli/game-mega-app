@@ -66,17 +66,27 @@ private fun statMeaning(s: Stat): String = stringResource(
     },
 )
 
-/** What a piece of gear adds ("Attack +3"). */
+/** What a piece of gear adds ("Attack +3"), and in the classic mode its resistances ("Fire resistance +15%"). */
 @Composable
-internal fun gearLine(g: Gear): String = listOfNotNull(
-    if (g.atk > 0) stringResource(R.string.journey_gear_atk, g.atk) else null,
-    if (g.def > 0) stringResource(R.string.journey_gear_def, g.def) else null,
-    if (g.mp > 0) stringResource(R.string.journey_gear_mp, g.mp) else null,
-).joinToString(" · ")
+internal fun gearLine(g: Gear, classic: Boolean = false): String = (
+    listOfNotNull(
+        if (g.atk > 0) stringResource(R.string.journey_gear_atk, g.atk) else null,
+        if (g.def > 0) stringResource(R.string.journey_gear_def, g.def) else null,
+        if (g.mp > 0) stringResource(R.string.journey_gear_mp, g.mp) else null,
+    ) + if (classic) g.resist.map { (school, n) -> stringResource(R.string.journey_gear_resist, stringResource(school.label), n) } else emptyList()
+    ).joinToString(" · ")
 
 /** The name of a member of the group: the hero's own name, or the friend's. */
 @Composable
 internal fun memberName(w: JourneyWorld, id: String): String = if (id == "hero") w.hero!!.name else stringResource(Friend.valueOf(id).label)
+
+/**
+ * Keeps "15 → 18 ▲" in one piece: the spaces around the arrow and before the triangle become
+ * non-breaking, so with big letters only the name can wrap, never a lone number or triangle (the
+ * arrow is "←" in Arabic, so both arrows are glued).
+ */
+internal fun glueChange(text: String): String =
+    text.replace(" → ", "\u00A0→\u00A0").replace(" ← ", "\u00A0←\u00A0").replace(" ▲", "\u00A0▲").replace(" ▼", "\u00A0▼")
 
 /**
  * In the shop: how a number changes with the piece on, in words, numbers, an arrow and a colour
@@ -87,7 +97,7 @@ internal fun memberName(w: JourneyWorld, id: String): String = if (id == "hero")
 internal fun GearChangeLine(c: StatChange, modifier: Modifier = Modifier) {
     val p = LocalPalette.current
     val name = statName(c.stat)
-    val text = stringResource(if (c.better) R.string.journey_change_up else R.string.journey_change_down, name, c.now, c.then)
+    val text = glueChange(stringResource(if (c.better) R.string.journey_change_up else R.string.journey_change_down, name, c.now, c.then))
     val spoken = stringResource(if (c.better) R.string.journey_change_up_spoken else R.string.journey_change_down_spoken, name, c.now, c.then)
     Text(
         text, modifier.clearAndSetSemantics { contentDescription = spoken },
@@ -100,10 +110,11 @@ internal fun GearChangeLine(c: StatChange, modifier: Modifier = Modifier) {
  * tap outside the card or on Close closes it, like the back button.
  */
 @Composable
-internal fun CharacterSheet(w: JourneyWorld, id: String, onClose: () -> Unit) {
+internal fun CharacterSheet(w: JourneyWorld, id: String, onGrow: (() -> Unit)?, onClose: () -> Unit) {
     val p = LocalPalette.current
     val h = w.hero ?: return
     val hero = id == "hero"
+    val classic = w.mode == JourneyMode.CLASSIC
     val friend = if (hero) null else Friend.valueOf(id)
     val art = if (hero) JourneySprites.hero(h.heroClass) else JourneySprites.friend(friend!!)
     val scroll = rememberScrollState()
@@ -132,21 +143,35 @@ internal fun CharacterSheet(w: JourneyWorld, id: String, onClose: () -> Unit) {
                     // The gear: only the hero wears it.
                     if (hero) {
                         Heading(stringResource(R.string.journey_sheet_gear))
-                        for (slot in Slot.entries) GearSlot(w, slot)
+                        for (slot in Slot.entries) GearSlot(w, slot, classic)
                     }
 
                     // The five numbers, each with what it does and how much comes from the gear.
                     Heading(stringResource(R.string.journey_sheet_numbers))
+                    // Classic mode: the points and talents still to spend, and the way to spend them.
+                    if (hero && classic) FreePoints(h, onGrow)
                     for (n in Journey.sheet(w, id)) {
                         Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.testTag("journey-sheet-${n.stat.name.lowercase()}")) {
-                            val line = if (n.fromGear > 0) {
-                                stringResource(R.string.journey_sheet_stat_gear, statName(n.stat), n.total, n.fromGear)
-                            } else {
-                                stringResource(R.string.journey_sheet_stat, statName(n.stat), n.total)
+                            val line = when {
+                                n.fromGear > 0 && n.fromPoints > 0 -> stringResource(R.string.journey_sheet_stat_both, statName(n.stat), n.total, n.fromGear, n.fromPoints)
+                                n.fromGear > 0 -> stringResource(R.string.journey_sheet_stat_gear, statName(n.stat), n.total, n.fromGear)
+                                n.fromPoints > 0 -> stringResource(R.string.journey_sheet_stat_points, statName(n.stat), n.total, n.fromPoints)
+                                else -> stringResource(R.string.journey_sheet_stat, statName(n.stat), n.total)
                             }
                             Text(line, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = p.text)
                             Text(statMeaning(n.stat), style = MaterialTheme.typography.bodyLarge, color = p.textMuted)
                         }
+                    }
+
+                    // Classic mode: the numbers worked out from the others, the talents and the bag.
+                    // Friends play as in the simple mode, so their sheet stays the same.
+                    if (classic && hero) {
+                        Heading(stringResource(R.string.journey_sheet_battle))
+                        DerivedNumbers(Journey.derived(w, id))
+                        Heading(stringResource(R.string.journey_sheet_talents))
+                        TalentTree(h)
+                        Heading(stringResource(R.string.journey_sheet_bag))
+                        Bag(w)
                     }
 
                     // Spells and skills, with the names and the school pictures of the battle.
@@ -183,7 +208,7 @@ private fun Heading(text: String) {
 
 /** One gear slot: the picture, what kind of piece, its name and what it adds (or that it is empty). */
 @Composable
-private fun GearSlot(w: JourneyWorld, slot: Slot) {
+private fun GearSlot(w: JourneyWorld, slot: Slot, classic: Boolean) {
     val p = LocalPalette.current
     val g = Journey.wornIn(w, slot)
     Row(
@@ -203,7 +228,120 @@ private fun GearSlot(w: JourneyWorld, slot: Slot) {
             }
             Text(stringResource(kind), style = MaterialTheme.typography.labelLarge, color = p.textMuted)
             Text(if (g != null) stringResource(g.label) else stringResource(R.string.journey_slot_empty), style = MaterialTheme.typography.titleMedium, color = p.text)
-            if (g != null) Text(gearLine(g), style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold), color = p.success)
+            if (g != null) Text(gearLine(g, classic), style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold), color = p.success)
+        }
+    }
+}
+
+/** A number with its sentence, like the five numbers of the sheet. */
+@Composable
+private fun Line(text: String, meaning: String, tag: String) {
+    val p = LocalPalette.current
+    Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.testTag(tag)) {
+        Text(text, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = p.text)
+        Text(meaning, style = MaterialTheme.typography.bodyLarge, color = p.textMuted)
+    }
+}
+
+/**
+ * Classic mode: what is left to spend, and a button to spend it (only when there is something,
+ * and not in a battle, where [onGrow] is null: the numbers are fixed for the fight).
+ */
+@Composable
+private fun FreePoints(h: Hero, onGrow: (() -> Unit)?) {
+    val p = LocalPalette.current
+    val points = Journey.freePoints(h)
+    val talents = Journey.freeTalents(h)
+    Text(
+        stringResource(R.string.journey_sheet_free, points, talents), Modifier.testTag("journey-sheet-free"),
+        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = if (points + talents > 0) p.primary else p.textMuted,
+    )
+    if (points + talents > 0 && onGrow != null) {
+        BigButton(stringResource(R.string.journey_grow_open), onGrow, Modifier.fillMaxWidth().testTag("journey-sheet-grow"), compact = true)
+    }
+}
+
+/** Classic mode: critical chance and blow, magic power and resistances, each with a sentence. */
+@Composable
+private fun DerivedNumbers(d: Derived) {
+    Line(stringResource(R.string.journey_crit_chance, d.critChance), stringResource(R.string.journey_crit_chance_desc), "journey-sheet-crit")
+    Line(stringResource(R.string.journey_crit_damage, d.critDamage), stringResource(R.string.journey_crit_damage_desc, d.critDamage), "journey-sheet-crit-damage")
+    Line(stringResource(R.string.journey_magic_power, d.magic), stringResource(R.string.journey_magic_power_desc), "journey-sheet-magic")
+    // One resistance a line, so a number never wraps away from its name.
+    val parts = Journey.RESISTED.filter { (d.resist[it] ?: 0) > 0 }.map { stringResource(R.string.journey_resist_part, stringResource(it.label), d.resist.getValue(it)) }
+    val p = LocalPalette.current
+    Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.testTag("journey-sheet-resist")) {
+        val bold = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+        if (parts.isEmpty()) {
+            Text(stringResource(R.string.journey_resist_none), style = bold, color = p.text)
+        } else {
+            Text(stringResource(R.string.journey_resist), style = bold, color = p.text)
+            for ((i, part) in parts.withIndex()) {
+                Text("• $part", Modifier.padding(start = 8.dp).testTag("journey-sheet-resist-$i"), style = bold, color = p.text)
+            }
+        }
+        Text(stringResource(R.string.journey_resist_desc), style = MaterialTheme.typography.bodyLarge, color = p.textMuted)
+    }
+}
+
+/** Classic mode: the three branches of the hero's class, each step learned, ready or waiting. */
+@Composable
+private fun TalentTree(h: Hero) {
+    val p = LocalPalette.current
+    val next = Journey.nextTalents(h)
+    for (b in Branch.of(h.heroClass)) {
+        Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(p.surfaceAlt)
+                .then(if (p.strongOutlines) Modifier.border(2.dp, p.outline, RoundedCornerShape(12.dp)) else Modifier).padding(10.dp)
+                .testTag("journey-sheet-branch-${b.name.lowercase()}"),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(stringResource(b.label), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = p.text)
+            for (t in b.steps) {
+                val learned = t in h.talents
+                val state = when {
+                    learned -> R.string.journey_talent_learned
+                    t in next -> R.string.journey_talent_next
+                    else -> R.string.journey_talent_locked
+                }
+                // The mark and the words say the same: the colour is never the only clue.
+                Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.testTag("journey-sheet-talent-${t.name.lowercase()}"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(if (learned) "✓" else "${t.step}", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = if (learned) p.success else p.textMuted)
+                    Column(Modifier.weight(1f)) {
+                        Text(talentText(t), style = MaterialTheme.typography.bodyLarge, color = if (learned || t in next) p.text else p.textMuted)
+                        Text(stringResource(state), style = MaterialTheme.typography.labelLarge, color = if (learned) p.success else p.textMuted)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Classic mode: the bag, one square per space, with the potions and ethers in it. */
+@Composable
+private fun Bag(w: JourneyWorld) {
+    val p = LocalPalette.current
+    val room = Journey.bagSize(w)
+    val things = List(w.potions) { Item.POTION } + List(w.ethers) { Item.ETHER }
+    val spaces = maxOf(room, things.size)
+    Text(
+        stringResource(R.string.journey_bag_line, Journey.bagUsed(w), room) + "\n" + stringResource(R.string.journey_items, w.potions, w.ethers),
+        Modifier.testTag("journey-sheet-bag"), style = MaterialTheme.typography.titleMedium, color = p.text,
+    )
+    // The squares only repeat the line above for the eyes; screen readers hear the line.
+    Column(Modifier.clearAndSetSemantics {}, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        for (row in (0 until spaces).chunked(5)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                for (k in row) {
+                    val thing = things.getOrNull(k)
+                    Box(
+                        Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)).background(if (thing != null) p.cardFace else p.surfaceAlt)
+                            .border(if (p.strongOutlines) 2.dp else 1.dp, p.outline, RoundedCornerShape(10.dp)).padding(6.dp),
+                    ) {
+                        if (thing != null) Canvas(Modifier.size(32.dp)) { drawSprite(JourneySprites.item(thing), 0f, 0f, size.width, size.height, p) }
+                    }
+                }
+            }
         }
     }
 }

@@ -8,7 +8,11 @@ import kotlin.math.roundToInt
 /** Where the lasting journey is kept in the WorldStore. */
 const val JOURNEY_WORLD_KEY = "journey"
 
-/** The hero: chosen class and name, level, experience, the extras picked when levelling up and the spells known. */
+/**
+ * The hero: chosen class and name, level, experience, the extras picked when levelling up and the
+ * spells known. [points] and [talents] belong to the classic mode: they are kept in both modes
+ * but only count in the classic one, as [bonus] only counts in the simple one.
+ */
 @Serializable
 data class Hero(
     val name: String,
@@ -17,7 +21,32 @@ data class Hero(
     val xp: Int = 0,
     val bonus: Bonus = Bonus(),
     val spells: List<Spell> = heroClass.start,
+    val points: Points = Points(),
+    val talents: List<Talent> = emptyList(),
 )
+
+/** The points spent on each number in the classic mode (how many, not how much they add). */
+@Serializable
+data class Points(val hp: Int = 0, val mp: Int = 0, val atk: Int = 0, val def: Int = 0, val spd: Int = 0) {
+    val total: Int get() = hp + mp + atk + def + spd
+    fun of(s: Stat): Int = when (s) {
+        Stat.HP -> hp
+        Stat.MP -> mp
+        Stat.ATK -> atk
+        Stat.DEF -> def
+        Stat.SPD -> spd
+    }
+    fun plus(s: Stat, n: Int = 1): Points = when (s) {
+        Stat.HP -> copy(hp = hp + n)
+        Stat.MP -> copy(mp = mp + n)
+        Stat.ATK -> copy(atk = atk + n)
+        Stat.DEF -> copy(def = def + n)
+        Stat.SPD -> copy(spd = spd + n)
+    }
+    operator fun plus(o: Points) = Points(hp + o.hp, mp + o.mp, atk + o.atk, def + o.def, spd + o.spd)
+    /** What these points add to the numbers. */
+    fun stats(): Stats = Stats(hp * Stat.HP.point, mp * Stat.MP.point, atk * Stat.ATK.point, def * Stat.DEF.point, spd * Stat.SPD.point)
+}
 
 /** Extra points picked on level ups. */
 @Serializable
@@ -27,11 +56,40 @@ data class Bonus(val hp: Int = 0, val mp: Int = 0, val atk: Int = 0, val def: In
 @Serializable
 data class LevelChoice(val stat: Stat? = null, val spell: Spell? = null)
 
-/** The numbers a level-up choice can raise, and by how much. */
-enum class Stat(val amount: Int) { HP(8), MP(5), ATK(2), DEF(2), SPD(1) }
+/**
+ * The numbers a level-up choice can raise, and by how much ([amount], in the simple mode); [point]
+ * is what one point adds in the classic mode.
+ */
+enum class Stat(val amount: Int, val point: Int) { HP(8, 4), MP(5, 3), ATK(2, 1), DEF(2, 1), SPD(1, 1) }
 
-/** A number of the character sheet: the whole of it, and how much of that the gear gives. */
-data class SheetNumber(val stat: Stat, val total: Int, val fromGear: Int)
+/**
+ * A number of the character sheet: the whole of it, how much of that the gear gives and (in the
+ * classic mode) how much the points spent on it give.
+ */
+data class SheetNumber(val stat: Stat, val total: Int, val fromGear: Int, val fromPoints: Int = 0)
+
+/**
+ * The numbers of the classic mode worked out from the others: the chance (percent) and the
+ * strength (percent of a normal blow) of a critical blow, the power of spells, and how much less
+ * (percent) the enemies' blows of each kind hurt.
+ */
+data class Derived(val critChance: Int, val critDamage: Int, val magic: Int, val resist: Map<School, Int>)
+
+/**
+ * What a fighter brings to a battle in the classic mode (none in the simple one): the derived
+ * numbers and the talents that act in battle (more healing, stronger potions, more mana when
+ * defending).
+ */
+@Serializable
+data class Edge(
+    val crit: Int = 0,
+    val critDamage: Int = 150,
+    val magic: Int = 0,
+    val resist: Map<School, Int> = emptyMap(),
+    val heal: Int = 0,
+    val potion: Int = 0,
+    val defendMana: Int = 0,
+)
 
 /** In the shop: a number now and with the piece on. */
 data class StatChange(val stat: Stat, val now: Int, val then: Int) {
@@ -69,6 +127,10 @@ data class JourneyWorld(
     val worn: Set<Gear> = emptySet(),
     /** Scenes of the story already told (see [Story]). */
     val seen: Set<String> = emptySet(),
+    /** Simple or classic; a save from before the modes is simple. */
+    val mode: JourneyMode = JourneyMode.SIMPLE,
+    /** The hero's level when the classic growth card was last closed, so it shows once a level. */
+    val grown: Int = 0,
 )
 
 /** One side of a battle, with its numbers fixed for the fight. */
@@ -92,6 +154,8 @@ data class Fighter(
     val protecting: Boolean = false,
     /** Lasting states and the rounds they still last. */
     val effects: Map<Status, Int> = emptyMap(),
+    /** The classic mode's numbers; none in the simple mode. */
+    val edge: Edge? = null,
 ) {
     val up: Boolean get() = hp > 0
     val speed: Int get() = if (slowed > 0) max(1, spd / 2) else spd
@@ -119,6 +183,10 @@ data class Event(
     val resisted: Boolean = false,
     val status: Status? = null,
     val friend: Friend? = null,
+    /** A critical blow (classic mode). */
+    val crit: Boolean = false,
+    /** The kind of blow a friend's resistance softened (classic mode). */
+    val softened: School? = null,
 )
 
 enum class EventKind { DAMAGE, HEAL, MANA, DEFEND, PROTECT, SLOW, OUT, STATUS, POISON, ASLEEP, WAKE, FROZEN, BURN, STOLE, MISSED, SWAP }
@@ -145,6 +213,8 @@ data class Battle(
     val bench: List<Fighter> = emptyList(),
     /** Gold picked up by stealing. */
     val loot: Int = 0,
+    /** The spaces of the bag (classic mode); 0 when there is no limit. */
+    val bag: Int = 0,
 ) {
     val current: Int get() = queue.firstOrNull() ?: -1
 }
@@ -154,6 +224,22 @@ object Journey {
     const val MAX_LEVEL = 20
     const val MAX_COMPANIONS = 3
     const val DEFEND_MANA = 2
+
+    // The classic mode (backlog item 36).
+    /** Points to spend at each level. */
+    const val POINTS_PER_LEVEL = 2
+    /** A talent to learn every this many levels (levels 2, 4, 6...). */
+    const val LEVELS_PER_TALENT = 2
+    /** Spaces in the bag, before talents. */
+    const val BAG_SIZE = 10
+    /** Rounds a shield or courage from a talent lasts at the start of a battle. */
+    const val START_ROUNDS = 2
+    /** The most a resistance can reach, in percent, so no blow stops hurting at all. */
+    const val MAX_RESIST = 60
+    /** The most the chance of a critical blow can reach, in percent. */
+    const val MAX_CRIT = 50
+    /** The kinds of blow a resistance can soften: those the enemies hit with, besides plain blows (softened by defense). */
+    val RESISTED = listOf(School.FIRE, School.ICE, School.NATURE, School.ARCANE)
 
     /**
      * Experience for the next level: it grows step by step, as the enemies of each region give
@@ -168,8 +254,21 @@ object Journey {
     // The group.
     // -------------------------------------------------------------------------------------
 
-    fun heroStats(h: Hero, worn: Set<Gear> = emptySet()): Stats =
-        h.heroClass.base + h.heroClass.growth.times(h.level - 1) + Stats(h.bonus.hp, h.bonus.mp, h.bonus.atk, h.bonus.def, h.bonus.spd) + gearStats(worn)
+    /**
+     * The hero's numbers. In the simple mode: the class, the level, the extras picked and the gear.
+     * In the classic mode the points spent take the place of the extras, and the talents for
+     * life, mana and speed are added on top.
+     */
+    fun heroStats(h: Hero, worn: Set<Gear> = emptySet(), mode: JourneyMode = JourneyMode.SIMPLE): Stats {
+        val grown = h.heroClass.base + h.heroClass.growth.times(h.level - 1) + gearStats(worn)
+        if (mode == JourneyMode.SIMPLE) return grown + Stats(h.bonus.hp, h.bonus.mp, h.bonus.atk, h.bonus.def, h.bonus.spd)
+        val s = grown + h.points.stats()
+        return Stats(
+            s.hp * (100 + talent(h, TalentEffect.LIFE)) / 100,
+            s.mp * (100 + talent(h, TalentEffect.MANA)) / 100,
+            s.atk, s.def, s.spd + talent(h, TalentEffect.SPEED),
+        )
+    }
 
     fun companionStats(c: Friend, level: Int): Stats = c.base + c.growth.times(level - 1)
 
@@ -178,22 +277,29 @@ object Journey {
 
     fun maxStats(w: JourneyWorld, id: String): Stats {
         val h = w.hero ?: error("no hero")
-        return if (id == "hero") heroStats(h, w.worn) else companionStats(Friend.valueOf(id), h.level)
+        return if (id == "hero") heroStats(h, w.worn, w.mode) else companionStats(Friend.valueOf(id), h.level)
     }
 
     fun hp(w: JourneyWorld, id: String) = (w.hp[id] ?: maxStats(w, id).hp).coerceAtMost(maxStats(w, id).hp)
     fun mp(w: JourneyWorld, id: String) = (w.mp[id] ?: maxStats(w, id).mp).coerceAtMost(maxStats(w, id).mp)
 
     /** A new journey: the hero, with Bento the blacksmith at their side. */
-    fun start(name: String, heroClass: HeroClass, difficulty: Difficulty = Difficulty.EASY, seed: Long = 1L): JourneyWorld {
+    fun start(name: String, heroClass: HeroClass, difficulty: Difficulty = Difficulty.EASY, seed: Long = 1L, mode: JourneyMode = JourneyMode.SIMPLE): JourneyWorld {
         val clean = name.trim().take(14).ifEmpty { "?" }
-        return JourneyWorld(hero = Hero(clean, heroClass), party = listOf(Friend.BENTO), difficulty = difficulty, seed = seed)
+        return JourneyWorld(hero = Hero(clean, heroClass), party = listOf(Friend.BENTO), difficulty = difficulty, seed = seed, mode = mode)
     }
 
     /** A night at the inn: everyone back to full life and mana. */
     fun rest(w: JourneyWorld): JourneyWorld = w.copy(hp = emptyMap(), mp = emptyMap())
 
     fun setDifficulty(w: JourneyWorld, d: Difficulty): JourneyWorld = w.copy(difficulty = d)
+
+    /**
+     * At the inn, like the difficulty: the mode changes and nothing is lost. The points, the
+     * talents and the simple mode's extras all stay saved; each mode uses its own. Life and mana
+     * never go over the new maximum.
+     */
+    fun setMode(w: JourneyWorld, m: JourneyMode): JourneyWorld = if (w.battle != null) w else w.copy(mode = m)
 
     // -------------------------------------------------------------------------------------
     // The tavern and the shop.
@@ -240,18 +346,26 @@ object Journey {
      */
     fun sheet(w: JourneyWorld, id: String): List<SheetNumber> {
         val total = maxStats(w, id)
-        val gear = if (id == "hero") gearStats(w.worn) else Stats(0, 0, 0, 0, 0)
-        return listOf(
-            SheetNumber(Stat.HP, total.hp, gear.hp),
-            SheetNumber(Stat.MP, total.mp, gear.mp),
-            SheetNumber(Stat.ATK, total.atk, gear.atk),
-            SheetNumber(Stat.DEF, total.def, gear.def),
-            SheetNumber(Stat.SPD, total.spd, gear.spd),
-        )
+        val hero = id == "hero"
+        val gear = if (hero) gearStats(w.worn) else Stats(0, 0, 0, 0, 0)
+        val pts = if (hero && w.mode == JourneyMode.CLASSIC) w.hero!!.points else Points()
+        return Stat.entries.map { s ->
+            val pick = { st: Stats -> when (s) { Stat.HP -> st.hp; Stat.MP -> st.mp; Stat.ATK -> st.atk; Stat.DEF -> st.def; Stat.SPD -> st.spd } }
+            SheetNumber(s, pick(total), pick(gear), pts.of(s) * s.point)
+        }
     }
 
-    /** The spells and skills member [id] knows. */
-    fun spellsOf(w: JourneyWorld, id: String): List<Spell> = if (id == "hero") w.hero!!.spells else Friend.valueOf(id).spells
+    /**
+     * The spells and skills member [id] knows. In the classic mode there is no extra to pick, so
+     * the class's spells come with the levels: one more every two levels, in the same order the
+     * simple mode offers them. They are not saved: going back to the simple mode, the hero knows
+     * what was learned there (and from scrolls), as before.
+     */
+    fun spellsOf(w: JourneyWorld, id: String): List<Spell> {
+        if (id != "hero") return Friend.valueOf(id).spells
+        val h = w.hero!!
+        return if (w.mode == JourneyMode.CLASSIC) (h.spells + h.heroClass.later.take(h.level / 2)).distinct() else h.spells
+    }
 
     /**
      * In the shop: how the hero's numbers would change wearing [g] in place of the piece worn in
@@ -259,8 +373,8 @@ object Journey {
      */
     fun gearChange(w: JourneyWorld, g: Gear): List<StatChange> {
         val h = w.hero ?: return emptyList()
-        val now = heroStats(h, w.worn)
-        val then = heroStats(h, swapIn(w.worn, g))
+        val now = heroStats(h, w.worn, w.mode)
+        val then = heroStats(h, swapIn(w.worn, g), w.mode)
         return listOf(
             StatChange(Stat.HP, now.hp, then.hp),
             StatChange(Stat.MP, now.mp, then.mp),
@@ -271,7 +385,7 @@ object Journey {
     }
 
     fun buy(w: JourneyWorld, item: Item): JourneyWorld {
-        if (w.gold < item.price) return w
+        if (w.gold < item.price || bagFull(w)) return w
         return when (item) {
             Item.POTION -> w.copy(gold = w.gold - item.price, potions = w.potions + 1)
             Item.ETHER -> w.copy(gold = w.gold - item.price, ethers = w.ethers + 1)
@@ -312,7 +426,7 @@ object Journey {
             SpotKind.CHEST, SpotKind.FRIEND -> {
                 val h = w.hero!!
                 val hero = if (s.scroll != null && s.scroll !in h.spells) h.copy(spells = h.spells + s.scroll) else h
-                w.copy(hero = hero, potions = w.potions + s.potions, ethers = w.ethers + s.ethers, gold = w.gold + s.gold, cleared = w.cleared + id)
+                stow(w.copy(hero = hero, gold = w.gold + s.gold, cleared = w.cleared + id), s.potions, s.ethers)
             }
             SpotKind.BATTLE, SpotKind.RESCUE, SpotKind.BOSS -> w.copy(battle = newBattle(w, id, s.foes))
         }
@@ -330,8 +444,9 @@ object Journey {
 
     private fun friendFighter(w: JourneyWorld, id: String): Fighter {
         val m = maxStats(w, id)
-        val spells = if (id == "hero") w.hero!!.spells else Friend.valueOf(id).spells
-        return Fighter(id, true, null, hp(w, id).coerceAtLeast(1), m.hp, mp(w, id), m.mp, m.atk, m.def, m.spd, spells)
+        // The classic layers belong to the hero (points, talents, gear); friends play as in the simple mode.
+        val edge = if (w.mode == JourneyMode.CLASSIC && id == "hero") edge(w, id) else null
+        return Fighter(id, true, null, hp(w, id).coerceAtLeast(1), m.hp, mp(w, id), m.mp, m.atk, m.def, m.spd, spellsOf(w, id), edge = edge)
     }
 
     /** Enemies grow a little when the hero comes back much stronger, so old spots still give a fight. */
@@ -342,7 +457,16 @@ object Journey {
 
     fun newBattle(w: JourneyWorld, spot: Int, foes: List<Foe>): Battle {
         val h = w.hero ?: error("no hero")
-        val allies = members(w).map { friendFighter(w, it) }
+        // In the classic mode, talents can start the hero off with a shield or with courage.
+        val allies = members(w).map { id ->
+            val f = friendFighter(w, id)
+            if (id != "hero" || w.mode != JourneyMode.CLASSIC) return@map f
+            val start = listOfNotNull(
+                (Status.SHIELD to START_ROUNDS).takeIf { talent(h, TalentEffect.GUARD_START) > 0 },
+                (Status.COURAGE to START_ROUNDS).takeIf { talent(h, TalentEffect.COURAGE_START) > 0 },
+            ).toMap()
+            f.copy(effects = start)
+        }
         val k = scale(w.difficulty)
         val grow = growth(h.level, spot)
         val power = REGION_POWER[Regions.region(spot).ordinal]
@@ -355,7 +479,8 @@ object Journey {
         val fighters = allies + enemies
         val rng = w.seed * 6364136223846793005L + spot * 1442695040888963407L + w.cleared.size
         val bench = w.reserve.map { friendFighter(w, it.name) }
-        return Battle(spot, fighters, order(fighters), potions = w.potions, ethers = w.ethers, rng = rng, bench = bench)
+        val bag = if (w.mode == JourneyMode.CLASSIC) bagSize(w) else 0
+        return Battle(spot, fighters, order(fighters), potions = w.potions, ethers = w.ethers, rng = rng, bench = bench, bag = bag)
     }
 
     /** Everyone still standing, fastest first; on a tie the group goes before the enemies. */
@@ -443,7 +568,22 @@ object Journey {
             val (r, next) = roll(rng)
             rng = next
             val f = factor(target0, school)
-            var dmg = max(1f, a.atk * courage * power - target0.def * 0.5f) * f * (0.9f + 0.2f * r)
+            // In the classic mode spells hit with the magic power instead of the attack.
+            val strength = if (a.edge != null && school != School.PHYSICAL) a.edge.magic else a.atk
+            var dmg = max(1f, strength * courage * power - target0.def * 0.5f) * f * (0.9f + 0.2f * r)
+            // Classic mode: now and then a friend's blow is critical and hits harder.
+            var crit = false
+            if (a.edge != null && a.ally) {
+                val (c, n2) = roll(rng)
+                rng = n2
+                if (c * 100 < a.edge.crit) {
+                    crit = true
+                    dmg *= a.edge.critDamage / 100f
+                }
+            }
+            // Classic mode: a friend's resistance softens enemy blows of its kind.
+            val softened = soften(a, target0, spell?.school ?: a.foe?.blow ?: school)
+            if (softened != null) dmg *= (100 - target0.edge!!.resist.getValue(softened)) / 100f
             if (target0.defending) dmg *= 0.5f
             if (target0.has(Status.SHIELD)) dmg *= 0.5f
             var effects = target0.effects
@@ -469,7 +609,7 @@ object Journey {
             }
             if (spell?.status != null && hp > 0) effects = effects + (spell.status to spell.rounds)
             fs[t] = target0.copy(hp = hp, slowed = if (spell?.slows == true && hp > 0) 2 else target0.slowed, effects = effects)
-            events += Event(EventKind.DAMAGE, i, t, amount, spell, weak = f > 1f, resisted = f < 1f)
+            events += Event(EventKind.DAMAGE, i, t, amount, spell, weak = f > 1f, resisted = f < 1f, crit = crit, softened = softened)
             if (frozen) events += Event(EventKind.FROZEN, i, t)
             if (burnt) events += Event(EventKind.BURN, i, t)
             if (spell?.slows == true && hp > 0) events += Event(EventKind.SLOW, i, t)
@@ -479,7 +619,14 @@ object Journey {
 
         fun heal(target: Int, amount: Int, spell: Spell?, item: Item?) {
             val t = fs[target]
-            val gain = amount.coerceAtMost(t.maxHp - t.hp)
+            // Classic mode: talents make healing spells and potions stronger.
+            val boost = when {
+                a.edge == null -> 0
+                item == Item.POTION -> a.edge.potion
+                spell != null -> a.edge.heal
+                else -> 0
+            }
+            val gain = (amount * (100 + boost) / 100).coerceAtMost(t.maxHp - t.hp)
             fs[target] = t.copy(hp = t.hp + gain)
             events += Event(EventKind.HEAL, i, target, gain, spell, item)
         }
@@ -495,7 +642,7 @@ object Journey {
         when (action.kind) {
             Action.Kind.ATTACK -> hit(action.target, 1f, School.PHYSICAL, null)
             Action.Kind.DEFEND -> {
-                val gain = DEFEND_MANA.coerceAtMost(a.maxMp - a.mp)
+                val gain = (DEFEND_MANA + (a.edge?.defendMana ?: 0)).coerceAtMost(a.maxMp - a.mp)
                 fs[i] = a.copy(defending = true, mp = a.mp + gain)
                 events += Event(EventKind.DEFEND, i, i, gain)
             }
@@ -552,12 +699,14 @@ object Journey {
                         hit(action.target, s.power, School.PHYSICAL, s)
                         val (r, next) = roll(rng)
                         rng = next
+                        // Classic mode: with the bag full, what would be a potion or an ether is gold.
+                        val full = b.bag > 0 && potions + ethers >= b.bag
                         when {
-                            r < 0.2f -> {
+                            r < 0.2f && !full -> {
                                 potions++
                                 events += Event(EventKind.STOLE, i, action.target, item = Item.POTION)
                             }
-                            r < 0.35f -> {
+                            r < 0.35f && !full -> {
                                 ethers++
                                 events += Event(EventKind.STOLE, i, action.target, item = Item.ETHER)
                             }
@@ -659,12 +808,14 @@ object Journey {
             val (r, next) = roll(rng)
             rng = next
             var dmg = max(1f, a.atk * 0.7f - f.def * 0.5f) * (0.9f + 0.2f * r)
+            val softened = soften(a, f, a.foe?.blow ?: School.PHYSICAL)
+            if (softened != null) dmg *= (100 - f.edge!!.resist.getValue(softened)) / 100f
             if (f.defending) dmg *= 0.5f
             if (f.has(Status.SHIELD)) dmg *= 0.5f
             val amount = max(1, dmg.roundToInt())
             val hp = (f.hp - amount).coerceAtLeast(0)
             fs[t] = f.copy(hp = hp, effects = f.effects - Status.SLEEP)
-            events += Event(EventKind.DAMAGE, i, t, amount)
+            events += Event(EventKind.DAMAGE, i, t, amount, softened = softened)
             if (hp == 0) events += Event(EventKind.OUT, i, t)
         }
         return advance(b.copy(fighters = fs, events = events, rng = rng))
@@ -803,5 +954,125 @@ object Journey {
             )
         }
         return w.copy(hero = hero, levelUps = w.levelUps - 1)
+    }
+
+    // -------------------------------------------------------------------------------------
+    // The classic mode: points, talents, derived numbers and the bag. Pure Kotlin; the simple
+    // mode never calls into any of it.
+    // -------------------------------------------------------------------------------------
+
+    /** How much the hero's learned talents with [effect] add up to (0 when none). */
+    fun talent(h: Hero, effect: TalentEffect): Int =
+        h.talents.filter { it.effect == effect && it.branch.heroClass == h.heroClass }.sumOf { if (it.amount > 0) it.amount else 1 }
+
+    /** Points earned up to [level]: [POINTS_PER_LEVEL] for each level after the first. */
+    fun pointsEarned(level: Int) = (level - 1) * POINTS_PER_LEVEL
+
+    fun freePoints(h: Hero) = (pointsEarned(h.level) - h.points.total).coerceAtLeast(0)
+
+    /** Talents earned up to [level]: one every [LEVELS_PER_TALENT] levels. */
+    fun talentsEarned(level: Int) = level / LEVELS_PER_TALENT
+
+    /** Talents still to learn: earned and not learned, and only while the tree has steps left. */
+    fun freeTalents(h: Hero): Int = if (nextTalents(h).isEmpty()) 0 else (talentsEarned(h.level) - h.talents.size).coerceAtLeast(0)
+
+    /** The steps that can be learned now: the first one not learned of each branch. */
+    fun nextTalents(h: Hero): List<Talent> = Branch.of(h.heroClass).mapNotNull { b -> b.steps.firstOrNull { it !in h.talents } }
+
+    /** Spends [p] on the numbers, when the hero has those points free (classic mode only). */
+    fun spend(w: JourneyWorld, p: Points): JourneyWorld {
+        val h = w.hero ?: return w
+        if (w.mode != JourneyMode.CLASSIC || p.total <= 0 || p.total > freePoints(h)) return w
+        if (listOf(p.hp, p.mp, p.atk, p.def, p.spd).any { it < 0 }) return w
+        return w.copy(hero = h.copy(points = h.points + p))
+    }
+
+    /** Learns talent [t], when one is free and [t] is the next step of a branch of the hero's class. */
+    fun learn(w: JourneyWorld, t: Talent): JourneyWorld {
+        val h = w.hero ?: return w
+        if (w.mode != JourneyMode.CLASSIC || freeTalents(h) <= 0 || t !in nextTalents(h)) return w
+        return w.copy(hero = h.copy(talents = h.talents + t))
+    }
+
+    /** Whether the classic growth card should show by itself: a new level with points or a talent to choose. */
+    fun needsGrowing(w: JourneyWorld): Boolean {
+        val h = w.hero ?: return false
+        return w.mode == JourneyMode.CLASSIC && w.battle == null && h.level > w.grown && (freePoints(h) > 0 || freeTalents(h) > 0)
+    }
+
+    /** The growth card was closed: it waits for the next level (the free points stay). */
+    fun grew(w: JourneyWorld): JourneyWorld = w.hero?.let { w.copy(grown = it.level) } ?: w
+
+    /**
+     * The derived numbers of member [id], as the classic mode works them out:
+     * - critical chance: 5 %, plus half the speed, plus talents (at most [MAX_CRIT]);
+     * - critical blow: half again as strong (150 %), plus 5 % for every 10 of attack, plus talents;
+     * - magic power: the attack plus a tenth of the mana, plus talents;
+     * - resistances: the worn armor and charm, plus talents (each at most [MAX_RESIST]).
+     */
+    fun derived(w: JourneyWorld, id: String): Derived {
+        val m = maxStats(w, id)
+        val h = w.hero!!
+        val hero = id == "hero" && w.mode == JourneyMode.CLASSIC
+        val t = { e: TalentEffect -> if (hero) talent(h, e) else 0 }
+        val resist = if (id != "hero") emptyMap() else RESISTED.associateWith { s ->
+            (w.worn.sumOf { it.resist[s] ?: 0 } + t(TalentEffect.RESIST_ALL)).coerceAtMost(MAX_RESIST)
+        }.filterValues { it > 0 }
+        return Derived(
+            critChance = (5 + m.spd / 2 + t(TalentEffect.CRIT_CHANCE)).coerceAtMost(MAX_CRIT),
+            critDamage = 150 + 5 * (m.atk / 10) + t(TalentEffect.CRIT_DAMAGE),
+            magic = m.atk + m.mp / 10 + t(TalentEffect.MAGIC),
+            resist = resist,
+        )
+    }
+
+    /** What member [id] brings to a battle in the classic mode. */
+    fun edge(w: JourneyWorld, id: String): Edge {
+        val d = derived(w, id)
+        val h = w.hero!!
+        val hero = id == "hero"
+        return Edge(
+            crit = d.critChance, critDamage = d.critDamage, magic = d.magic, resist = d.resist,
+            heal = if (hero) talent(h, TalentEffect.HEAL) else 0,
+            potion = if (hero) talent(h, TalentEffect.POTION) else 0,
+            defendMana = if (hero) talent(h, TalentEffect.DEFEND_MANA) else 0,
+        )
+    }
+
+    /** The kind of an enemy's blow that [target]'s resistance softens, if any. */
+    private fun soften(attacker: Fighter, target: Fighter, school: School): School? {
+        if (attacker.ally || target.edge == null) return null
+        return school.takeIf { (target.edge.resist[it] ?: 0) > 0 }
+    }
+
+    /** Spaces in the bag: [BAG_SIZE] plus talents in the classic mode; no limit in the simple one. */
+    fun bagSize(w: JourneyWorld): Int {
+        val h = w.hero
+        return if (w.mode != JourneyMode.CLASSIC || h == null) Int.MAX_VALUE else BAG_SIZE + talent(h, TalentEffect.BAG)
+    }
+
+    /** Each potion and each ether takes one space of the bag. */
+    fun bagUsed(w: JourneyWorld) = w.potions + w.ethers
+
+    /** Full: nothing more goes in (a bag over its size, after a switch from the simple mode, keeps everything). */
+    fun bagFull(w: JourneyWorld) = bagUsed(w) >= bagSize(w)
+
+    /** Gold for what does not fit in the bag: each thing is sold for half its price. */
+    fun soldFor(w: JourneyWorld, potions: Int, ethers: Int): Int {
+        val room = (bagSize(w) - bagUsed(w)).coerceAtLeast(0)
+        val keptPotions = potions.coerceAtMost(room)
+        val keptEthers = ethers.coerceAtMost(room - keptPotions)
+        return (potions - keptPotions) * Item.POTION.price / 2 + (ethers - keptEthers) * Item.ETHER.price / 2
+    }
+
+    /**
+     * Puts [potions] and [ethers] found on the way into the bag. What does not fit (classic mode,
+     * bag full) is sold for half its price, so nothing found is wasted.
+     */
+    fun stow(w: JourneyWorld, potions: Int, ethers: Int): JourneyWorld {
+        val room = (bagSize(w) - bagUsed(w)).coerceAtLeast(0)
+        val keptPotions = potions.coerceAtMost(room)
+        val keptEthers = ethers.coerceAtMost(room - keptPotions)
+        return w.copy(potions = w.potions + keptPotions, ethers = w.ethers + keptEthers, gold = w.gold + soldFor(w, potions, ethers))
     }
 }

@@ -7,6 +7,8 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.assertTextEquals
 import io.github.fershibli.megagames.core.Difficulty
@@ -23,6 +25,9 @@ import io.github.fershibli.megagames.games.journey.Regions
 import io.github.fershibli.megagames.games.journey.JOURNEY_WORLD_KEY
 import io.github.fershibli.megagames.games.journey.Journey
 import io.github.fershibli.megagames.games.journey.JourneyWorld
+import io.github.fershibli.megagames.games.journey.JourneyMode
+import io.github.fershibli.megagames.games.journey.Points
+import io.github.fershibli.megagames.games.journey.Talent
 import io.github.fershibli.megagames.ui.theme.MegaGamesTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -336,4 +341,151 @@ class JourneyUiTest {
         assertFalse(sheetShown())
         assertTrue(bento(saved().battle!!) > bento(w.battle!!))
     }
+
+    // ---------------------------------------------------------------------------------------
+    // The classic mode (item 36).
+    // ---------------------------------------------------------------------------------------
+
+    private val allTold get() = io.github.fershibli.megagames.games.journey.Story.ALL.map { it.id }.toSet()
+
+    @Test
+    fun theModeIsChosenWhenTheHeroIsMade() {
+        show()
+        rule.onNodeWithTag("journey-class-knight").performClick()
+        rule.onNodeWithTag("journey-name").performTextReplacement("Helena")
+        // Simple comes chosen; Classic is one tap away.
+        rule.onNodeWithTag("journey-mode-classic").performScrollTo().performClick()
+        rule.onNodeWithTag("journey-start").performScrollTo().performClick()
+        rule.waitForIdle()
+        listen()
+        assertEquals(JourneyMode.CLASSIC, saved().mode)
+        assertEquals("Helena", saved().hero!!.name)
+    }
+
+    @Test
+    fun theModeChangesAtTheInnAndNothingIsLost() {
+        val hero = Journey.start("Helena", HeroClass.KNIGHT).let { Journey.gainXp(it, 60) }.let { it.copy(hero = it.hero!!.copy(points = Points(atk = 2)), seen = allTold, levelUps = 0) }
+        seed(hero)
+        show()
+        rule.onNodeWithTag("journey-to-village").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-inn-mode-classic").performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("Classic mode", substring = true).assertExists()
+        rule.onNodeWithTag("journey-message-ok").performClick()
+        rule.waitForIdle()
+        assertEquals(JourneyMode.CLASSIC, saved().mode)
+        // The classic growth card comes for the free points; closed, it waits for the next level.
+        rule.onNodeWithTag("journey-grow-done").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-inn-mode-simple").performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("Simple mode", substring = true).assertExists()
+        rule.onNodeWithTag("journey-message-ok").performClick()
+        rule.waitForIdle()
+        val back = saved()
+        assertEquals(JourneyMode.SIMPLE, back.mode)
+        // Points, extras and level all kept as they were.
+        assertEquals(hero.hero, back.hero)
+        assertEquals(hero.levelUps, back.levelUps)
+    }
+
+    @Test
+    fun aNewLevelInClassicAsksForPointsAndATalent() {
+        val w = Journey.gainXp(Journey.start("Helena", HeroClass.KNIGHT, mode = JourneyMode.CLASSIC), Journey.xpFor(1)).copy(seen = allTold)
+        seed(w)
+        show()
+        // The card shows by itself; the simple choice does not.
+        rule.onNodeWithTag("journey-grow").assertExists()
+        rule.onNodeWithTag("journey-choice-0").assertDoesNotExist()
+        // Nothing has to be spent at once, and the card says so.
+        rule.onNodeWithTag("journey-grow-keep").assertExists()
+        rule.onNodeWithTag("journey-point-atk").performScrollTo().performClick()
+        rule.waitForIdle()
+        // Undo gives the point back; then one on attack and one on life.
+        rule.onNodeWithTag("journey-points-undo").performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-point-atk").performScrollTo().performClick()
+        rule.onNodeWithTag("journey-point-hp").performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-point-def").assertIsNotEnabled()
+        rule.onNodeWithTag("journey-talent-knight_guard_1").performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-grow-keep").assertDoesNotExist()
+        rule.onNodeWithTag("journey-grow-done").performClick()
+        rule.waitForIdle()
+        val after = saved()
+        assertEquals(Points(hp = 1, atk = 1), after.hero!!.points)
+        assertEquals(listOf(Talent.KNIGHT_GUARD_1), after.hero!!.talents)
+        assertEquals(2, after.grown)
+        assertFalse(rule.onAllNodes(hasTestTag("journey-grow")).fetchSemanticsNodes().isNotEmpty())
+        // The sheet shows the classic sections.
+        rule.onNodeWithTag("journey-member-hero").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-sheet-free").assertExists()
+        rule.onNodeWithTag("journey-sheet-crit").performScrollTo()
+        rule.onNodeWithTag("journey-sheet-talent-knight_guard_1").performScrollTo()
+        rule.onNodeWithTag("journey-sheet-bag").performScrollTo()
+        rule.onNodeWithTag("journey-sheet-close").performClick()
+        rule.waitForIdle()
+        assertEquals(after, saved())
+    }
+
+    @Test
+    fun pointsLeftForLaterAreSpentFromTheSheet() {
+        val w = Journey.gainXp(Journey.start("Helena", HeroClass.MAGE, mode = JourneyMode.CLASSIC), Journey.xpFor(1)).let { it.copy(seen = allTold, grown = it.hero!!.level) }
+        seed(w)
+        show()
+        rule.onNodeWithTag("journey-grow").assertDoesNotExist()
+        rule.onNodeWithTag("journey-member-hero").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-sheet-grow").performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-grow").assertExists()
+        rule.onNodeWithTag("journey-point-mp").performScrollTo().performClick()
+        rule.onNodeWithTag("journey-grow-done").performClick()
+        rule.waitForIdle()
+        assertEquals(Points(mp = 1), saved().hero!!.points)
+    }
+
+    @Test
+    fun inABattleTheFreePointsShowButWaitForTheEnd() {
+        val grown = Journey.gainXp(Journey.start("Helena", HeroClass.KNIGHT, mode = JourneyMode.CLASSIC), Journey.xpFor(1)).let { it.copy(seen = allTold, grown = it.hero!!.level) }
+        var w = Journey.visit(grown, 0)
+        var b = w.battle!!
+        while (!b.fighters[b.current].ally) b = Journey.enemyTurn(b)
+        w = w.copy(battle = b)
+        seed(w)
+        show()
+        rule.onNodeWithTag("journey-fighter-hero").performClick()
+        rule.waitForIdle()
+        assertTrue(sheetShown())
+        // The sheet says what is left, but the numbers are fixed for the fight: no button to spend them.
+        rule.onNodeWithTag("journey-sheet-free").performScrollTo().assertExists()
+        rule.onNodeWithTag("journey-sheet-grow").assertDoesNotExist()
+        rule.onNodeWithTag("journey-sheet-close").performClick()
+        rule.waitForIdle()
+        assertFalse(sheetShown())
+        rule.onNodeWithTag("journey-grow").assertDoesNotExist()
+        assertEquals(b, saved().battle)
+        assertEquals(w.hero, saved().hero)
+    }
+
+    @Test
+    fun inClassicAFullBagSaysSoInTheShop() {
+        seed(Journey.start("Helena", HeroClass.KNIGHT, mode = JourneyMode.CLASSIC).copy(gold = 200, potions = 9, ethers = 1, seen = allTold))
+        show()
+        rule.onNodeWithTag("journey-to-village").performClick()
+        rule.onNodeWithTag("journey-shop").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("journey-shop-bag").assertTextEquals("Bag: 10/10")
+        rule.onNodeWithTag("journey-buy-potion").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("The bag is full", substring = true).assertExists()
+        rule.onNodeWithTag("journey-message-ok").performClick()
+        rule.waitForIdle()
+        assertEquals(9, saved().potions)
+        assertEquals(200, saved().gold)
+    }
 }
+

@@ -45,7 +45,7 @@ Cada inimigo é **fraco** contra um tipo de magia (uma vez e meia o dano) e **re
 Se o grupo inteiro desmaiar, ele acorda descansado na estalagem, com tudo o que tinha.
 
 ## Níveis
-Batalhas dão experiência e ouro. A cada nível novo você escolhe um extra: mais vida, ataque, defesa, mana ou velocidade, ou uma magia nova.
+Batalhas dão experiência e ouro. A cada nível novo você escolhe um extra: mais vida, ataque, defesa, mana ou velocidade, ou uma magia nova. No modo **Clássico**, os níveis trazem pontos e talentos: veja abaixo.
 
 ## Cinco regiões
 O mapa tem setas para passar de uma região a outra. Cada uma abre quando o chefe da anterior foge.
@@ -77,3 +77,31 @@ Toque no herói ou num amigo para ver a ficha dele: no grupo embaixo do mapa e n
 - as magias e golpes, com a mana e a escola de cada um.
 
 Toque em **Fechar**, ou fora do cartão, para voltar. Na **loja**, cada peça mostra como um número mudaria em relação ao que o herói usa agora, com palavras, setinha e cor: "Ataque: 15 → 18 ▲" quando melhora, "Defesa: 14 → 11 ▼" quando piora.
+
+## Modo clássico
+Escolha **Simples** ou **Clássico** ao criar o herói; dá para trocar quando quiser na **vila**, na linha **Modo** (menos no meio de uma batalha). Uma aventura começada antes dos modos abre no Simples. Os dois modos contam a mesma história, com as mesmas regiões, amigos e chefes; o Clássico só acrescenta algumas camadas por cima.
+
+- **Pontos**: cada nível novo traz **2 pontos** para distribuir entre os cinco números. Um ponto dá Vida +4, Mana +3, Ataque +1, Defesa +1 ou Velocidade +1. No nível novo, um cartão aparece sozinho: toque no **+** ao lado de um número (**Desfazer** começa de novo) e depois em **Pronto**. Sem pressa: o que você deixar espera na ficha, em **Pontos e talentos**.
+- **Talentos**: a cada dois níveis (2, 4, 6…) você escolhe um talento. Cada classe tem três ramos de três passos, aprendidos em ordem:
+
+| Classe | Ramos |
+|---|---|
+| Cavaleiro | **Guardião** (mais vida, uma barreira no começo de cada batalha, resistências), **Lâmina** (golpes críticos), **Estandarte** (coragem no começo, poções mais fortes, uma mochila maior) |
+| Arqueira | **Olho certeiro** (golpes críticos), **Pés ligeiros** (velocidade, uma mochila maior), **Magia da mata** (magias mais fortes, resistências) |
+| Mago | **Poder** (magias mais fortes, críticos mais fortes), **Proteção** (resistências, vida, uma barreira no começo), **Fonte de mana** (mais mana, mais mana de volta ao defender) |
+| Curandeira | **Cura** (cura mais, poções mais fortes), **Luz do sol** (magias mais fortes, golpes críticos), **Abrigo** (resistências, vida, mais mana de volta ao defender) |
+
+- **Magias**: as magias da classe chegam sozinhas, uma a cada dois níveis.
+- **Na batalha**, uma parte nova da ficha do herói: **Chance de crítico** (alguns golpes acertam com força extra; começa em 5% e a velocidade aumenta), **Golpe crítico** (um golpe crítico tira 150% do que tira um golpe normal, ou mais; o ataque aumenta), **Poder mágico** (as magias de Fogo, Gelo, Luz, Natureza e Arcana usam este número; o ataque e a mana aumentam) e **Resistências**. Alguns inimigos batem com Fogo, Gelo, Natureza ou Arcana, e uma resistência faz esses golpes machucarem menos (até 60%); o registro da batalha avisa quando ela ajuda. Armaduras e amuletos dão resistência:
+
+| Peça | Resistência |
+|---|---|
+| Colete de couro | Natureza 10% |
+| Cota de malha | Gelo 15% |
+| Armadura de placas | Fogo 15%, Gelo 15% |
+| Amuleto da lua | Arcana 15% |
+| Amuleto da estrela | Arcana 25%, Fogo 10% |
+
+  Os amigos jogam como no Simples.
+- **Mochila**: **10 espaços**. Cada poção ou éter ocupa um; o equipamento não ocupa. Com a mochila cheia a loja não vende mais poções nem éteres, e o que um baú ou um amigo der e não couber é vendido pela metade do preço: o ouro fica com você.
+- **Trocar de modo**: nada se perde. Os extras escolhidos no Simples e os pontos e talentos do Clássico continuam guardados; cada modo usa os seus. Os níveis ganhos no Clássico também trazem os extras do Simples, que esperam você voltar para o Simples. Uma mochila com mais de 10 coisas guarda tudo; só não aceita mais nada até abrir espaço.

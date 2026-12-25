@@ -934,6 +934,29 @@ object JourneySprites {
         Gear.STAR_CHARM -> starCharm
     }
 
+    // The bag of the classic mode: a red potion and a blue ether, in little flasks.
+    private fun flask(liquid: String, light: String) = pixelArt(
+        "o=2B1D14 c=A1887F w=FFFFFF g=E3F2FD r=$liquid l=$light",
+        "...oooo...",
+        "...occo...",
+        "....oo....",
+        "...owgo...",
+        "..owrrro..",
+        ".owlrrrro.",
+        "owlrrrrrro",
+        "owrrrrrrro",
+        "orrrrrrrro",
+        ".orrrrrro.",
+        "..oooooo..",
+    )
+    private val potionFlask = flask("E53935", "EF9A9A")
+    private val etherFlask = flask("1E88E5", "90CAF9")
+
+    fun item(i: Item): PixelArt = when (i) {
+        Item.POTION -> potionFlask
+        Item.ETHER -> etherFlask
+    }
+
     /** The picture of an empty [slot] (drawn faint on the sheet). */
     fun slot(s: Slot): PixelArt = when (s) {
         Slot.WEAPON -> ironSword
