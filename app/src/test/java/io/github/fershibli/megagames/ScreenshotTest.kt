@@ -2158,7 +2158,8 @@ class ScreenshotTest {
     // The second batch: a power-up and its stretch, the toy wand, a mountain, a lost cat and the choice of cat.
     private fun flagBefore(x: Float): (io.github.fershibli.megagames.games.platforms.Stage) -> Int = { st -> st.flags.filter { it < x }.maxOrNull() ?: 0 }
     private val pt = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)
-    @Test fun platformsClimbPt() = platformsShot("game_platforms_climb_pt", pt, stage = 1, walk = 2_600,
+    // At the wall with the climbing paws, a jump up it: the cat holds on, sliding down slowly.
+    @Test fun platformsClimbPt() = platformsShot("game_platforms_climb_pt", pt, stage = 1, walk = 900, jumpAt = 2_300,
         pickFlag = { st -> flagBefore(st.pickups.first { it.kind == 0 }.x)(st) })
     @Test fun platformsDoublePt() = platformsShot("game_platforms_double_pt", pt, stage = 2, walk = 1_400,
         pickFlag = { st -> flagBefore(st.pickups.first { it.kind == 1 }.x)(st) })
