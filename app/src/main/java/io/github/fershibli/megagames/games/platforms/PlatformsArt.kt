@@ -813,7 +813,7 @@ private fun DrawScope.drawCat(v: PlatformsView, stage: Stage, tick: Float, pose:
                 drawRect(Color.Black.copy(alpha = 0.3f), Offset(snap(cx - (dots - 2) * d / 2, d), sy - d), Size((dots - 2) * d, d))
             }
             art.draw(this, left, top, d, flipX = pose.facing < 0)
-            drawPowerBadge(v, cx, top, pose, p)
+            drawPowerBadge(v, cx, top, feet, pose, p)
             if (pose.cheering) {
                 for (k in 0 until 3) {
                     val t = ((pose.progress + k / 3f) % 1f)
@@ -866,18 +866,21 @@ private fun DrawScope.drawPickup(v: PlatformsView, pk: Pickup, breed: Int, tick:
 }
 
 /**
- * The power-up the cat has, right over its head where the eyes already are: its picture and a bar
- * for the time it has left, on a soft plate like the bubble the power-up floated in. The bar gets
- * shorter a dot at a time; its length, not its color, tells the time.
+ * The power-up the cat has, right over its head where the eyes already are (under its feet when
+ * there's no room above): its picture and a bar for the time it has left, on a soft plate like the
+ * bubble the power-up floated in. The bar gets shorter a dot at a time; its length, not its color,
+ * tells the time.
  */
-private fun DrawScope.drawPowerBadge(v: PlatformsView, cx: Float, catTop: Float, pose: CatPose, p: Palette) {
+private fun DrawScope.drawPowerBadge(v: PlatformsView, cx: Float, catTop: Float, catFeet: Float, pose: CatPose, p: Palette) {
     if (pose.power !in powerArt.indices) return
     val d = v.dot
     val c = PixelColors.of(p)
     val art = powerArt[pose.power].adaptedTo(p)
     val wide = art.width + BADGE_GAP + BADGE_BAR
     val left = (cx - wide / 2 * d).coerceIn(v.left + 2 * d, v.left + v.width - (wide + 2) * d)
-    val top = max(catTop - (art.height + 3) * d, v.top + 2 * d)
+    // Over the head; when the cat is near the top of the scene, under its feet instead, so it never covers the cat.
+    val over = catTop - (art.height + 3) * d
+    val top = if (over >= v.top + 2 * d) over else catFeet + 3 * d
     drawRect(PixelColors.adapt(Color(0xFFFFF3D6), p).copy(alpha = 0.7f), Offset(left - d, top - d), Size((wide + 2) * d, (art.height + 2) * d))
     art.draw(this, left, top, d)
     // The bar: an outline, a dim track and the time left, in whole dots.
