@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.lerp
 import io.github.fershibli.megagames.core.ColorMode
 import io.github.fershibli.megagames.ui.art.PixelArt
@@ -812,7 +813,14 @@ private fun DrawScope.drawCat(v: PlatformsView, stage: Stage, tick: Float, pose:
                 drawRect(Color.Black.copy(alpha = 0.3f), Offset(snap(cx - dots * d / 2, d), sy), Size(dots * d, d))
                 drawRect(Color.Black.copy(alpha = 0.3f), Offset(snap(cx - (dots - 2) * d / 2, d), sy - d), Size((dots - 2) * d, d))
             }
-            art.draw(this, left, top, d, flipX = pose.facing < 0)
+            if (pose.climbing) {
+                // Holding on to a wall: tilted 45 degrees, nose up and paws on the wall, as if jumping up it.
+                rotate(-CLIMB_TILT * pose.facing, Offset(left + w / 2, top + art.height * d / 2)) {
+                    art.draw(this, left - CLIMB_SHIFT * d * pose.facing, top, d, flipX = pose.facing < 0)
+                }
+            } else {
+                art.draw(this, left, top, d, flipX = pose.facing < 0)
+            }
             drawPowerBadge(v, cx, top, feet, pose, p)
             if (pose.cheering) {
                 for (k in 0 until 3) {
@@ -891,6 +899,10 @@ private fun DrawScope.drawPowerBadge(v: PlatformsView, cx: Float, catTop: Float,
     val dots = ceil(pose.powerLeft.coerceIn(0f, 1f) * (BADGE_BAR - 2)).toInt()
     if (dots > 0) drawRect(p.primary, Offset(bx + d, by + d), Size(dots * d, 2 * d))
 }
+
+/** How far the cat leans back while holding on to a wall (degrees), and how many dots it keeps off it. */
+private const val CLIMB_TILT = 45f
+private const val CLIMB_SHIFT = 2
 
 /** The gap between the power-up's picture and its bar, and the bar's length with its outline, in dots. */
 private const val BADGE_GAP = 2
