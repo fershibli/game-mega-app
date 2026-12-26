@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -317,15 +318,18 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
                             autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = scoreStyle.fontSize, stepSize = 1.sp),
                         )
                     }
-                    Row(
-                        Modifier.height(26.dp).semantics(mergeDescendants = true) { contentDescription = hearts }.testTag("platforms-hearts"),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        repeat(s.maxHearts) { i ->
-                            Canvas(Modifier.size(22.dp).clearAndSetSemantics {}) { drawPlatformsHeart(i < s.hearts, p) }
+                    Row(Modifier.height(26.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Row(
+                            Modifier.semantics(mergeDescendants = true) { contentDescription = hearts }.testTag("platforms-hearts"),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            repeat(s.maxHearts) { i ->
+                                Canvas(Modifier.size(22.dp).clearAndSetSemantics {}) { drawPlatformsHeart(i < s.hearts, p) }
+                            }
                         }
-                        // The power-up and how long it lasts, in a place always kept for it, so nothing moves when it comes.
-                        PowerSlot(powerNow, run, s.difficulty) { frame }
+                        // What the power-up is, in a place always kept for it, so nothing moves when it comes;
+                        // the time it has left rides over the cat.
+                        PowerSlot(powerNow, fg)
                     }
                     // Room for two lines of news is always kept, empty or not.
                     Box(Modifier.fillMaxWidth().height(lineHeight(newsStyle) * 2), contentAlignment = Alignment.Center) {
@@ -524,29 +528,31 @@ private val BREED_NAMES = intArrayOf(
 private val POWER_NAMES = intArrayOf(R.string.platforms_power_climb, R.string.platforms_power_double, R.string.platforms_power_stomp)
 
 /**
- * The power-up the cat has, with a bar for the time it has left. The room is always there, empty
- * without a power-up. [frame] is read while drawing, so the bar shrinks on every tick.
+ * The power-up the cat has: its picture and its name, which says what it does. The room is always
+ * there, empty without a power-up; the name shrinks rather than wrap. The bar for the time it has
+ * left is drawn over the cat, where the eyes are.
  */
 @Composable
-private fun PowerSlot(power: Int, run: PlatformsRun, difficulty: io.github.fershibli.megagames.core.Difficulty, frame: () -> Int) {
+private fun PowerSlot(power: Int, color: androidx.compose.ui.graphics.Color) {
     val p = LocalPalette.current
     val name = if (power in POWER_NAMES.indices) stringResource(POWER_NAMES[power]) else null
+    val style = MaterialTheme.typography.bodyLarge.copy(color = color)
     Row(
-        Modifier.padding(start = 10.dp).semantics { if (name != null) contentDescription = name }.testTag("platforms-power"),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
+        Modifier.padding(start = 10.dp).width(POWER_SLOT).semantics { if (name != null) contentDescription = name }.testTag("platforms-power"),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Canvas(Modifier.size(22.dp)) {
-            if (frame() < 0) return@Canvas
-            if (run.power in POWER_NAMES.indices) drawPlatformsPower(run.power, p)
-        }
-        Canvas(Modifier.size(width = 44.dp, height = 10.dp)) {
-            if (frame() < 0 || run.power !in POWER_NAMES.indices) return@Canvas
-            val left = run.powerTicks / Platforms.powerTicks(difficulty).toFloat()
-            drawRect(p.text.copy(alpha = 0.2f))
-            drawRect(p.primary, size = size.copy(width = size.width * left.coerceIn(0f, 1f)))
+        Canvas(Modifier.size(22.dp)) { if (power in POWER_NAMES.indices) drawPlatformsPower(power, p) }
+        if (name != null) {
+            BasicText(
+                name, Modifier.clearAndSetSemantics {}, style = style, maxLines = 1,
+                autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
+            )
         }
     }
 }
+
+/** The room kept beside the hearts for the power-up's picture and name. */
+private val POWER_SLOT = 150.dp
 
 /** The cats found so far, to pick the one to play with: tiles of four, the chosen one marked. */
 @Composable
