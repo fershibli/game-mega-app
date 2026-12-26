@@ -405,6 +405,7 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
                     }
                     pose.breed = cats.chosen
                     pose.climbing = run.climbing
+                    pose.riding = if (run.onGround) run.riding else -1
                     pose.holding = run.holding >= 0
                     pose.secret = run.secret
                     pose.taken = run.taken

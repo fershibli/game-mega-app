@@ -89,8 +89,21 @@ class PlatformsView(val left: Float, val top: Float, val dot: Float, val width: 
     }
 }
 
-/** The dot of the stage the middle of the cat is drawn on. */
-internal fun catDotX(stage: Stage, tick: Float, pose: CatPose): Int = floor((pose.x + Platforms.WIDTH / 2) * TILE_DOTS + DOT_EPS).toInt()
+/**
+ * The dot of the stage the middle of the cat is drawn on. On a gliding plank it is counted from the
+ * plank's own dot ([plankDot]): rounding the cat and the plank separately made them take turns
+ * being a dot ahead, so the cat seemed to shake on the plank.
+ */
+internal fun catDotX(stage: Stage, tick: Float, pose: CatPose): Int {
+    val middle = pose.x + Platforms.WIDTH / 2
+    val l = stage.ledges.getOrNull(pose.riding)
+    if (l == null || !l.moving) return floor(middle * TILE_DOTS + DOT_EPS).toInt()
+    val lx = l.leftSmooth(tick)
+    return plankDot(lx) + ((middle - lx) * TILE_DOTS).roundToInt()
+}
+
+/** The dot of the stage the left end of a plank at [lx] is drawn on. */
+internal fun plankDot(lx: Float): Int = floor(lx * TILE_DOTS + DOT_EPS).toInt()
 
 /** The dot of the stage the cat's feet are drawn on, from the bottom. */
 internal fun catDotY(pose: CatPose): Int = floor(pose.y * TILE_DOTS + DOT_EPS).toInt()
@@ -438,6 +451,8 @@ class CatPose(
     /** The coat of the cat ([Platforms.BREEDS]). */
     var breed: Int = 0,
     var climbing: Boolean = false,
+    /** The plank the cat stands on ([PlatformsRun.riding]), or -1. */
+    var riding: Int = -1,
     /** Holding on to a toy wand. */
     var holding: Boolean = false,
     /** Came in through the chimney: it waves from the window while cheering. */
@@ -658,7 +673,7 @@ private fun DrawScope.drawColumn(v: PlatformsView, stage: Stage, col: Int, tick:
 /** A plank whose left end is at [lx]: still ones hang from ropes, gliding ones have little wheels on a rail. */
 private fun DrawScope.drawLedge(v: PlatformsView, l: Ledge, lx: Float, tall: Boolean, sc: Scenery, p: Palette) {
     val d = v.dot
-    val left = snap(v.x(lx), d)
+    val left = v.dotX(plankDot(lx))
     val top = v.y(l.top.toFloat())
     val w = l.length * v.tile
     if (l.moving) {
