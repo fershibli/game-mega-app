@@ -549,9 +549,11 @@ private fun PowerSlot(power: Int, color: androidx.compose.ui.graphics.Color) {
     ) {
         Canvas(Modifier.size(22.dp)) { if (power in POWER_NAMES.indices) drawPlatformsPower(power, p) }
         if (name != null) {
+            // On one line, never broken between words: with large text a long name shrinks instead
+            // of showing only its first word.
             BasicText(
-                name, Modifier.clearAndSetSemantics {}, style = style, maxLines = 1,
-                autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
+                name, Modifier.clearAndSetSemantics {}, style = style, maxLines = 1, softWrap = false,
+                autoSize = TextAutoSize.StepBased(minFontSize = 7.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
             )
         }
     }
@@ -561,7 +563,7 @@ private fun PowerSlot(power: Int, color: androidx.compose.ui.graphics.Color) {
 private const val NEWS_LINE_HEIGHT = 1.25f
 
 /** The room kept beside the hearts for the power-up's picture and name. */
-private val POWER_SLOT = 150.dp
+private val POWER_SLOT = 180.dp
 
 /** The cats found so far, to pick the one to play with: tiles of four, the chosen one marked. */
 @Composable
