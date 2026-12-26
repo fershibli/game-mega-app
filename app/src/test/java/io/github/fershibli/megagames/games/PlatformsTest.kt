@@ -56,14 +56,16 @@ class PlatformsTest {
 
     /**
      * A jump made now: press Jump, hold [dir] for [steer] ticks (then let go), a second jump at
-     * tick [second] if the cat has the double jump, and let go of a toy wand [release] ticks after
-     * catching it.
+     * tick [second] if the cat has the double jump, let go of a toy wand [release] ticks after
+     * catching it, and press Jump again whenever the climbing paws hold the cat on a wall.
      */
     private fun jumpPlan(d: Difficulty, dir: Int, steer: Int, second: Int, release: Int): (PlatformsRun, Int) -> Unit {
         var caught = -1
         return { r, i ->
             if (i == 0) Platforms.jump(d, r)
             if (i == second && r.power == Platforms.DOUBLE && !r.onGround) Platforms.jump(d, r)
+            // Holding on to a wall with the climbing paws: Jump again each time the cat starts to slide.
+            if (r.climbing && r.vy <= 0f) Platforms.jump(d, r)
             if (r.holding >= 0 && caught < 0) caught = i
             if (caught >= 0 && r.holding >= 0 && i - caught >= release) Platforms.jump(d, r)
             val pushing = if (caught >= 0) r.holding < 0 else i < steer
@@ -473,10 +475,47 @@ class PlatformsTest {
         Platforms.jump(Difficulty.EASY, plain)
         s = steps(s, stage, plain, 80)
         assertTrue("a jump alone doesn't get up", plain.x < 10f)
+        // Holding the arrow against the wall is not enough with the paws either.
         val paws = PlatformsRun(x = 8f, y = 2f, power = Platforms.CLIMB, powerTicks = 400).apply { right = true }
-        steps(game(Difficulty.EASY), stage, paws, 200) { it.onGround && it.y == 5f }
+        var p = steps(game(Difficulty.EASY), stage, paws, 120)
+        assertEquals(2f, paws.y, 0.001f)
+        // A jump against the wall, then a press of Jump now and then: the cat goes up it and steps onto it.
+        Platforms.jump(Difficulty.EASY, paws)
+        repeat(12) {
+            p = steps(p, stage, paws, 12) { it.onGround && it.y == 5f }
+            if (paws.onGround && paws.y == 5f) return@repeat
+            Platforms.jump(Difficulty.EASY, paws)
+        }
         assertEquals(5f, paws.y, 0.001f)
+        assertTrue(paws.onGround)
         assertTrue(paws.x + Platforms.WIDTH > 10f)
+    }
+
+    @Test
+    fun withTheClimbingPawsTheCatHoldsOnToTheWallAndSlidesDownSlowly() {
+        val stage = flat(30, mapOf(10 to 8, 11 to 8, 12 to 8))
+        val run = PlatformsRun(x = 10f - Platforms.WIDTH, y = 2f, power = Platforms.CLIMB, powerTicks = 400)
+        var s = game(Difficulty.EASY)
+        Platforms.jump(Difficulty.EASY, run)
+        // Up to the top of the jump, then holding on: the fall is slow, far slower than a plain fall.
+        s = steps(s, stage, run, 40) { it.vy < 0f }
+        assertTrue(run.climbing)
+        val high = run.y
+        s = steps(s, stage, run, 10)
+        assertTrue("slides slowly", high - run.y < 0.35f)
+        assertTrue(run.climbing)
+        // Each press goes higher than the press before it was pressed.
+        repeat(5) {
+            val before = run.y
+            Platforms.jump(Difficulty.EASY, run)
+            s = steps(s, stage, run, 14)
+            assertTrue("a press takes the cat up", run.y > before)
+        }
+        // Without the paws, no holding on.
+        val plain = PlatformsRun(x = 10f - Platforms.WIDTH, y = 2f)
+        Platforms.jump(Difficulty.EASY, plain)
+        steps(game(Difficulty.EASY), stage, plain, 40) { it.vy < 0f }
+        assertFalse(plain.climbing)
     }
 
     @Test
