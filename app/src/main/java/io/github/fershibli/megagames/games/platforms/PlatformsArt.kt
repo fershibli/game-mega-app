@@ -55,17 +55,27 @@ class PlatformsView(val left: Float, val top: Float, val dot: Float, val width: 
     /** The columns [from, to) on screen, from their top down to the bottom. */
     fun columnsRect(from: Int, to: Int, top: Float) = Rect(x(from.toFloat()), y(top), x(to.toFloat()), y(0f))
 
+    /** Screen x of a place on the stage given in whole dots. */
+    fun dotX(dots: Int) = left + (dots - cameraX * TILE_DOTS) * dot
+
+    /** Screen y of a height on the stage given in whole dots from the bottom. */
+    fun dotY(dots: Int) = top + (Platforms.ROWS * TILE_DOTS - (dots - cameraY * TILE_DOTS)) * dot
+
     /**
      * Keeps the cat a little left of the middle, never showing past either end of the stage; on a
      * mountain the view also follows it upwards, a little below the middle.
+     *
+     * The view is worked out from the dot the cat is drawn on ([catDotX], [catDotY]), not from its
+     * exact place: rounding the two separately made the cat jump a dot back and forth on the
+     * screen while the view followed it.
      */
-    fun follow(catX: Float, catY: Float, stage: Stage) {
-        val most = max(0f, stage.columns - span)
+    fun follow(stage: Stage, tick: Float, pose: CatPose) {
         // Whole dots only, so the pixel art never shimmers between screen pixels.
-        val target = (catX + Platforms.WIDTH / 2 - span * 0.42f).coerceIn(0f, most)
-        cameraX = floor(target * TILE_DOTS) / TILE_DOTS
-        val up = (catY - Platforms.ROWS * 0.4f).coerceIn(0f, (stage.rows - Platforms.ROWS).toFloat())
-        cameraY = floor(up * TILE_DOTS) / TILE_DOTS
+        val most = floor(max(0f, stage.columns - span) * TILE_DOTS).toInt()
+        val x = (catDotX(stage, tick, pose) - (span * 0.42f * TILE_DOTS).roundToInt()).coerceIn(0, most)
+        cameraX = x / TILE_DOTS.toFloat()
+        val y = (catDotY(pose) - (Platforms.ROWS * 0.4f * TILE_DOTS).roundToInt()).coerceIn(0, (stage.rows - Platforms.ROWS) * TILE_DOTS)
+        cameraY = y / TILE_DOTS.toFloat()
     }
 
     companion object {
@@ -78,6 +88,15 @@ class PlatformsView(val left: Float, val top: Float, val dot: Float, val width: 
         }
     }
 }
+
+/** The dot of the stage the middle of the cat is drawn on. */
+internal fun catDotX(stage: Stage, tick: Float, pose: CatPose): Int = floor((pose.x + Platforms.WIDTH / 2) * TILE_DOTS + DOT_EPS).toInt()
+
+/** The dot of the stage the cat's feet are drawn on, from the bottom. */
+internal fun catDotY(pose: CatPose): Int = floor(pose.y * TILE_DOTS + DOT_EPS).toInt()
+
+/** Lets a place a hair short of a whole dot (a float that should be whole) count as that dot. */
+private const val DOT_EPS = 0.001f
 
 // ---------------------------------------------------------------------------------------------
 // The cat (13 dots wide, facing right, seen from the side) and the snail (12 x 8 dots).
@@ -739,9 +758,9 @@ private fun DrawScope.drawCat(v: PlatformsView, stage: Stage, tick: Float, pose:
     val art = catArt(pose, p)
     // The body is centered on the cat's box; the tail sticks out behind.
     val w = art.width * d
-    val cx = v.x(pose.x + Platforms.WIDTH / 2)
-    val left = snap(if (pose.facing >= 0) cx - w * 0.6f else cx - w * 0.4f, d)
-    val feet = snap(v.y(pose.y), d)
+    val cx = v.dotX(catDotX(stage, tick, pose))
+    val left = cx - ceil(art.width * (if (pose.facing >= 0) 0.6f else 0.4f)) * d
+    val feet = v.dotY(catDotY(pose))
     val top = feet - art.height * d
     when (pose.mishap) {
         PlatformsEvent.SPLASH -> {

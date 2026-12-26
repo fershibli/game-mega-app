@@ -410,7 +410,7 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
                     pose.taken = run.taken
                     pose.stomped = run.stomped
                     pose.foundCat = state.value.foundCat
-                    v.follow(run.x, run.y, stage)
+                    v.follow(stage, run.tick.toFloat(), pose)
                     drawn[0] = v
                     drawPlatforms(v, stage, run.tick.toFloat(), state.value.checkpoint, pose, p)
                 }
