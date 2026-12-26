@@ -137,6 +137,9 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
     val lessonJump = remember { booleanArrayOf(false) }
     // A walk to the flag asked for while the lesson's jump is still on its way waits until the cat lands.
     val lessonToFlag = remember { booleanArrayOf(false) }
+    // Drawing between ticks: how far the clock is into the next tick (0 to 1) and where the cat was
+    // on the tick before, so the scene moves on every frame instead of in steps of a tick.
+    val between = remember { floatArrayOf(1f, run.x, run.y) }
 
     fun react(event: PlatformsEvent) {
         when (event) {
@@ -167,7 +170,13 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
         }
     }
 
-    FrameTicker((running || guide != null) && !s.over, Platforms.TICK_MS, onFrame = { frame++ }) {
+    FrameTicker((running || guide != null) && !s.over, Platforms.TICK_MS, onStart = {
+        between[1] = run.x
+        between[2] = run.y
+    }, onFrame = {
+        between[0] = it
+        frame++
+    }) {
         if (lessonJump[0] && run.onGround && run.x >= Platforms.LESSON_EDGE - 0.01f) {
             lessonJump[0] = false
             Platforms.jump(state.value.difficulty, run)
@@ -178,7 +187,14 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
             run.walkTo = Platforms.LESSON_PAST_FLAG
         }
         val before = state.value
+        between[1] = run.x
+        between[2] = run.y
         val next = Platforms.step(before, stageNow, run, pauseTicks, cheerTicks)
+        // Back at a flag or on to a new stage: the cat is put there, it doesn't glide there.
+        if (kotlin.math.abs(run.x - between[1]) > 1f || kotlin.math.abs(run.y - between[2]) > 1f) {
+            between[1] = run.x
+            between[2] = run.y
+        }
         if (next != before) state.value = next
         react(run.event)
         if (run.power != powerNow) powerNow = run.power
@@ -388,8 +404,11 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
                     // Read on every tick, so the scene redraws as the world moves.
                     if (frame < 0) return@Canvas
                     val v = PlatformsView.of(size.width, size.height)
-                    pose.x = run.x
-                    pose.y = run.y
+                    val a = between[0]
+                    pose.x = between[1] + (run.x - between[1]) * a
+                    pose.y = between[2] + (run.y - between[2]) * a
+                    // The moving parts of the world, at the same moment between the last two ticks.
+                    val now = if (run.tick > 0) run.tick - 1 + a else 0f
                     pose.facing = run.facing
                     pose.airborne = !run.onGround && run.mishap == PlatformsEvent.NONE
                     pose.rising = run.vy > 0f
@@ -410,9 +429,9 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
                     pose.taken = run.taken
                     pose.stomped = run.stomped
                     pose.foundCat = state.value.foundCat
-                    v.follow(stage, run.tick.toFloat(), pose)
+                    v.follow(stage, now, pose)
                     drawn[0] = v
-                    drawPlatforms(v, stage, run.tick.toFloat(), state.value.checkpoint, pose, p)
+                    drawPlatforms(v, stage, now, state.value.checkpoint, pose, p)
                 }
                 if (!running && !s.over && guide == null) {
                     val first = run.tick == 0
@@ -446,18 +465,21 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
  * A plain delay between ticks drifts against the screen: some ticks were shown for one frame, others
  * for two or three, and the scene moved in uneven steps. Here the ticks owed are counted from the
  * frame times, so the game keeps its speed and every tick lands on a frame. [onFrame] gets how far
- * the clock is into the next tick (0 to 1), for drawing between ticks; after a long stall (the app
- * in the background) the world doesn't race to catch up.
+ * the clock is into the next tick (0 to 1), for drawing between ticks, and [onStart] comes when it
+ * starts or continues; after a long stall (the app in the background) the world doesn't race to
+ * catch up.
  */
 @Composable
-private fun FrameTicker(running: Boolean, intervalMs: Long, onFrame: (Float) -> Unit, onTick: () -> Unit) {
+private fun FrameTicker(running: Boolean, intervalMs: Long, onStart: () -> Unit, onFrame: (Float) -> Unit, onTick: () -> Unit) {
     val tick by rememberUpdatedState(onTick)
+    val start by rememberUpdatedState(onStart)
     val frame by rememberUpdatedState(onFrame)
     LaunchedEffect(running, intervalMs) {
         if (!running) {
             frame(1f)
             return@LaunchedEffect
         }
+        start()
         val step = intervalMs * 1_000_000L
         var last = withFrameNanos { it }
         var owed = 0L
