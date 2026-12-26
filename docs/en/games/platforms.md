@@ -16,7 +16,7 @@ Walk a little cat from left to right through stages seen from the side, to the c
 
 ## Power-ups, toy wands and lost cats
 - From the second stage on, each stage has one **power-up** floating in a bubble, right after a flag, before a stretch that needs it. It lasts a little while, and a bar at the top shows the time left.
-- **Climbing paws** take the cat up a wall too high to jump: hold the arrow against the wall. The **Double jump** lets you press Jump once more in the air, for a pond too wide for one jump. **Stomping paws** squash snails flat instead of giving a fright, for pillars with a snail asleep on each.
+- **Climbing paws** take the cat up a wall too high to jump: jump at the wall, then keep pressing Jump: each press takes the cat a little higher. The **Double jump** lets you press Jump once more in the air, for a pond too wide for one jump. **Stomping paws** squash snails flat instead of giving a fright, for pillars with a snail asleep on each.
 - Over some long ponds hangs a **cat toy wand** with feathers that swings from side to side. Jump to catch the feathers, ride across and press Jump to let go over the far bank.
 - Now and then a **lost cat** waits a little off the way, often on a plank. Reach it to take it home. From then on you can choose it in the box before you start or continue: black and white, all black, tabby, white with grey stripes, three colors, chubby or skinny. The cats you find are kept between games.
 - Every other stage among the rocks is a **mountain**: climb from plank to plank to the cottage at the top. There is no water there, and a fall only takes the cat a little lower.

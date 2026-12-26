@@ -44,7 +44,7 @@
     <string name="platforms_power_climb">攀爬爪</string>
     <string name="platforms_power_double">二段跳</string>
     <string name="platforms_power_stomp">踩踏爪</string>
-    <string name="platforms_got_climb">攀爬爪！对着高墙按住箭头就能爬上去。</string>
+    <string name="platforms_got_climb">攀爬爪！朝高墙跳过去，再一下一下按“跳”就能爬上去。</string>
     <string name="platforms_got_double">二段跳！在空中再按一次“跳”。</string>
     <string name="platforms_got_stomp">踩踏爪！一段时间内，碰到蜗牛会把它踩扁，不会吓到小猫。</string>
     <string name="platforms_rescued">你找到了一只走失的小猫：%1$s。开始游戏前可以选它。</string>

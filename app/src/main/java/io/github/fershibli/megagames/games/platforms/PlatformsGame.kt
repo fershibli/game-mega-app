@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -37,6 +38,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
@@ -59,7 +61,6 @@ import io.github.fershibli.megagames.core.GameOutcome
 import io.github.fershibli.megagames.core.WorldStore
 import io.github.fershibli.megagames.core.rememberWorldStore
 import io.github.fershibli.megagames.games.arcade.Arrow
-import io.github.fershibli.megagames.games.arcade.GameTicker
 import io.github.fershibli.megagames.games.arcade.KeepBest
 import io.github.fershibli.megagames.games.arcade.PadIcon
 import io.github.fershibli.megagames.games.arcade.Records
@@ -133,10 +134,14 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
     var board by remember { mutableStateOf<LayoutCoordinates?>(null) }
     // The last view drawn (where the camera is), for the lesson to point at; not part of the screen's state.
     val drawn = remember { arrayOfNulls<PlatformsView>(1) }
+    val drawnSize = remember { FloatArray(2) }
     // A jump asked for in the lesson before the cat reached the pond waits until it gets there.
     val lessonJump = remember { booleanArrayOf(false) }
     // A walk to the flag asked for while the lesson's jump is still on its way waits until the cat lands.
     val lessonToFlag = remember { booleanArrayOf(false) }
+    // Drawing between ticks: how far the clock is into the next tick (0 to 1) and where the cat was
+    // on the tick before, so the scene moves on every frame instead of in steps of a tick.
+    val between = remember { floatArrayOf(1f, run.x, run.y) }
 
     fun react(event: PlatformsEvent) {
         when (event) {
@@ -167,7 +172,13 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
         }
     }
 
-    GameTicker((running || guide != null) && !s.over, Platforms.TICK_MS) {
+    FrameTicker((running || guide != null) && !s.over, Platforms.TICK_MS, onStart = {
+        between[1] = run.x
+        between[2] = run.y
+    }, onFrame = {
+        between[0] = it
+        frame++
+    }) {
         if (lessonJump[0] && run.onGround && run.x >= Platforms.LESSON_EDGE - 0.01f) {
             lessonJump[0] = false
             Platforms.jump(state.value.difficulty, run)
@@ -178,13 +189,19 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
             run.walkTo = Platforms.LESSON_PAST_FLAG
         }
         val before = state.value
+        between[1] = run.x
+        between[2] = run.y
         val next = Platforms.step(before, stageNow, run, pauseTicks, cheerTicks)
+        // Back at a flag or on to a new stage: the cat is put there, it doesn't glide there.
+        if (kotlin.math.abs(run.x - between[1]) > 1f || kotlin.math.abs(run.y - between[2]) > 1f) {
+            between[1] = run.x
+            between[2] = run.y
+        }
         if (next != before) state.value = next
         react(run.event)
         if (run.power != powerNow) powerNow = run.power
         val nowWalking = !run.walkTo.isNaN()
         if (walking != nowWalking) walking = nowWalking
-        frame++
     }
 
     /** Any button also starts (or continues) the game: one touch is enough to play. */
@@ -301,15 +318,18 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
                             autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = scoreStyle.fontSize, stepSize = 1.sp),
                         )
                     }
-                    Row(
-                        Modifier.height(26.dp).semantics(mergeDescendants = true) { contentDescription = hearts }.testTag("platforms-hearts"),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        repeat(s.maxHearts) { i ->
-                            Canvas(Modifier.size(22.dp).clearAndSetSemantics {}) { drawPlatformsHeart(i < s.hearts, p) }
+                    Row(Modifier.height(26.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Row(
+                            Modifier.semantics(mergeDescendants = true) { contentDescription = hearts }.testTag("platforms-hearts"),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            repeat(s.maxHearts) { i ->
+                                Canvas(Modifier.size(22.dp).clearAndSetSemantics {}) { drawPlatformsHeart(i < s.hearts, p) }
+                            }
                         }
-                        // The power-up and how long it lasts, in a place always kept for it, so nothing moves when it comes.
-                        PowerSlot(powerNow, run, s.difficulty) { frame }
+                        // What the power-up is, in a place always kept for it, so nothing moves when it comes;
+                        // the time it has left rides over the cat.
+                        PowerSlot(powerNow, fg)
                     }
                     // Room for two lines of news is always kept, empty or not.
                     Box(Modifier.fillMaxWidth().height(lineHeight(newsStyle) * 2), contentAlignment = Alignment.Center) {
@@ -388,9 +408,17 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
                 ) {
                     // Read on every tick, so the scene redraws as the world moves.
                     if (frame < 0) return@Canvas
-                    val v = PlatformsView.of(size.width, size.height)
-                    pose.x = run.x
-                    pose.y = run.y
+                    // The same view from frame to frame while the size stays: nothing new on every frame.
+                    val v = drawn[0]?.takeIf { drawnSize[0] == size.width && drawnSize[1] == size.height }
+                        ?: PlatformsView.of(size.width, size.height).also {
+                            drawnSize[0] = size.width
+                            drawnSize[1] = size.height
+                        }
+                    val a = between[0]
+                    pose.x = between[1] + (run.x - between[1]) * a
+                    pose.y = between[2] + (run.y - between[2]) * a
+                    // The moving parts of the world, at the same moment between the last two ticks.
+                    val now = if (run.tick > 0) run.tick - 1 + a else 0f
                     pose.facing = run.facing
                     pose.airborne = !run.onGround && run.mishap == PlatformsEvent.NONE
                     pose.rising = run.vy > 0f
@@ -405,14 +433,18 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
                     }
                     pose.breed = cats.chosen
                     pose.climbing = run.climbing
+                    pose.riding = if (run.onGround) run.riding else -1
+                    pose.power = run.power
+                    // The ticks left at the moment drawn, a little before the last tick.
+                    pose.powerLeft = (run.powerTicks + 1 - a) / Platforms.powerTicks(state.value.difficulty).toFloat()
                     pose.holding = run.holding >= 0
                     pose.secret = run.secret
                     pose.taken = run.taken
                     pose.stomped = run.stomped
                     pose.foundCat = state.value.foundCat
-                    v.follow(run.x, run.y, stage)
+                    v.follow(stage, now, pose)
                     drawn[0] = v
-                    drawPlatforms(v, stage, run.tick.toFloat(), state.value.checkpoint, pose, p)
+                    drawPlatforms(v, stage, now, state.value.checkpoint, pose, p)
                 }
                 if (!running && !s.over && guide == null) {
                     val first = run.tick == 0
@@ -439,6 +471,47 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
     }
 }
 
+/**
+ * Calls [onTick] every [intervalMs] while [running], like [io.github.fershibli.megagames.games.arcade.GameTicker],
+ * but counted on the screen's own frames, and calls [onFrame] once per frame after the ticks due.
+ *
+ * A plain delay between ticks drifts against the screen: some ticks were shown for one frame, others
+ * for two or three, and the scene moved in uneven steps. Here the ticks owed are counted from the
+ * frame times, so the game keeps its speed and every tick lands on a frame. [onFrame] gets how far
+ * the clock is into the next tick (0 to 1), for drawing between ticks, and [onStart] comes when it
+ * starts or continues; after a long stall (the app in the background) the world doesn't race to
+ * catch up.
+ */
+@Composable
+private fun FrameTicker(running: Boolean, intervalMs: Long, onStart: () -> Unit, onFrame: (Float) -> Unit, onTick: () -> Unit) {
+    val tick by rememberUpdatedState(onTick)
+    val start by rememberUpdatedState(onStart)
+    val frame by rememberUpdatedState(onFrame)
+    LaunchedEffect(running, intervalMs) {
+        if (!running) {
+            frame(1f)
+            return@LaunchedEffect
+        }
+        start()
+        val step = intervalMs * 1_000_000L
+        var last = withFrameNanos { it }
+        var owed = 0L
+        while (true) {
+            val now = withFrameNanos { it }
+            owed += (now - last).coerceIn(0L, step * MAX_CATCH_UP)
+            last = now
+            while (owed >= step) {
+                tick()
+                owed -= step
+            }
+            frame(owed / step.toFloat())
+        }
+    }
+}
+
+/** At most this many ticks are made up in one frame after a stall. */
+private const val MAX_CATCH_UP = 4L
+
 /** The height of one line in [style]: it depends on the text size setting only, never on the words. */
 @Composable
 private fun lineHeight(style: TextStyle): Dp = with(LocalDensity.current) { style.lineHeight.toDp() }
@@ -455,29 +528,31 @@ private val BREED_NAMES = intArrayOf(
 private val POWER_NAMES = intArrayOf(R.string.platforms_power_climb, R.string.platforms_power_double, R.string.platforms_power_stomp)
 
 /**
- * The power-up the cat has, with a bar for the time it has left. The room is always there, empty
- * without a power-up. [frame] is read while drawing, so the bar shrinks on every tick.
+ * The power-up the cat has: its picture and its name, which says what it does. The room is always
+ * there, empty without a power-up; the name shrinks rather than wrap. The bar for the time it has
+ * left is drawn over the cat, where the eyes are.
  */
 @Composable
-private fun PowerSlot(power: Int, run: PlatformsRun, difficulty: io.github.fershibli.megagames.core.Difficulty, frame: () -> Int) {
+private fun PowerSlot(power: Int, color: androidx.compose.ui.graphics.Color) {
     val p = LocalPalette.current
     val name = if (power in POWER_NAMES.indices) stringResource(POWER_NAMES[power]) else null
+    val style = MaterialTheme.typography.bodyLarge.copy(color = color)
     Row(
-        Modifier.padding(start = 10.dp).semantics { if (name != null) contentDescription = name }.testTag("platforms-power"),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
+        Modifier.padding(start = 10.dp).width(POWER_SLOT).semantics { if (name != null) contentDescription = name }.testTag("platforms-power"),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Canvas(Modifier.size(22.dp)) {
-            if (frame() < 0) return@Canvas
-            if (run.power in POWER_NAMES.indices) drawPlatformsPower(run.power, p)
-        }
-        Canvas(Modifier.size(width = 44.dp, height = 10.dp)) {
-            if (frame() < 0 || run.power !in POWER_NAMES.indices) return@Canvas
-            val left = run.powerTicks / Platforms.powerTicks(difficulty).toFloat()
-            drawRect(p.text.copy(alpha = 0.2f))
-            drawRect(p.primary, size = size.copy(width = size.width * left.coerceIn(0f, 1f)))
+        Canvas(Modifier.size(22.dp)) { if (power in POWER_NAMES.indices) drawPlatformsPower(power, p) }
+        if (name != null) {
+            BasicText(
+                name, Modifier.clearAndSetSemantics {}, style = style, maxLines = 1,
+                autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
+            )
         }
     }
 }
+
+/** The room kept beside the hearts for the power-up's picture and name. */
+private val POWER_SLOT = 150.dp
 
 /** The cats found so far, to pick the one to play with: tiles of four, the chosen one marked. */
 @Composable

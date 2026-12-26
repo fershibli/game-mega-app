@@ -281,8 +281,13 @@ object Platforms {
     const val LOST_CAT = 3
     /** Coats of cat: the first is the cat every game starts with, the others are found lost in the stages. */
     const val BREEDS = 8
-    /** How fast the climbing paws go up a wall, and how high a squashed snail bounces the cat, in tiles per tick. */
-    const val CLIMB_SPEED = 0.07f
+    /**
+     * With the climbing paws: the push up a wall that each press of Jump gives (about a tile), and
+     * how fast the cat slides down while holding on. And how high a squashed snail bounces the cat.
+     * All in tiles per tick.
+     */
+    const val WALL_HOP = 0.19f
+    const val CLING_FALL = 0.03f
     const val BOUNCE = 0.12f
     /** Feathers this near the top of the cat (in tiles) can be caught. */
     const val GRAB = 0.6f
@@ -752,28 +757,13 @@ object Platforms {
                 dir = 0
             }
         }
+        val wasClimbing = run.climbing
         run.climbing = false
         if (dir != 0) {
             run.facing = dir
             run.walked++
-            val wasX = run.x
             moveX(stage, run, dir * f.walk)
             if (!run.walkTo.isNaN() && run.x > run.walkTo && run.onGround) run.x = run.walkTo
-            // Against a wall with the climbing paws: up it goes, until the cat can step onto it.
-            if (run.power == CLIMB) {
-                val wall = if (dir > 0) floor(run.x + WIDTH + 0.02f).toInt() else floor(run.x - 0.02f).toInt()
-                val wallTop = stage.groundAt(wall)
-                if (run.x == wasX || kotlin.math.abs(run.x - wasX) < f.walk * 0.5f) {
-                    if (wall in 0 until stage.columns && wallTop > run.y + EPS && wallTop < stage.rows) {
-                        run.climbing = true
-                        run.y = min(wallTop.toFloat(), run.y + CLIMB_SPEED)
-                        run.vy = 0f
-                        run.onGround = false
-                        run.riding = -1
-                        if (run.y >= wallTop) moveX(stage, run, dir * f.walk)
-                    }
-                }
-            }
             // Walking up and down the steps of the roof.
             if (run.onGround && run.riding == ROOF) {
                 val roof = stage.roofTop(run.centerX)
@@ -791,6 +781,13 @@ object Platforms {
                 run.riding = ledgeUnder(stage, run.x, run.y, run.tick)
             }
         }
+        // With the climbing paws, the cat in the air holds on to a wall too high to jump that it
+        // faces, sliding down slowly; once its feet are over the top it steps onto it.
+        if (!run.onGround && run.power == CLIMB && run.holding < 0) {
+            val top = wallAhead(stage, run)
+            if (top > run.y + EPS) run.climbing = true
+            else if (top >= 0 && wasClimbing) moveX(stage, run, run.facing * f.walk)
+        }
         if (run.onGround) {
             run.coyote = f.coyote
             run.airJumps = 0
@@ -803,6 +800,11 @@ object Platforms {
                 run.coyote = 0
                 run.jumpBuffer = 0
                 run.event = PlatformsEvent.JUMP
+            } else if (run.climbing) {
+                // Holding on to the wall: each press of Jump takes the cat a little higher up it.
+                run.vy = WALL_HOP
+                run.jumpBuffer = 0
+                run.event = PlatformsEvent.JUMP
             } else if (run.power == DOUBLE && run.airJumps == 0) {
                 // The second jump, in the air.
                 run.vy = JUMP_SPEED
@@ -811,8 +813,20 @@ object Platforms {
                 run.event = PlatformsEvent.JUMP
             } else run.jumpBuffer--
         }
-        if (!run.onGround && !run.climbing) moveY(stage, run)
+        if (!run.onGround) moveY(stage, run, if (run.climbing) CLING_FALL else MAX_FALL)
         return settle(s, stage, run, f, startY, pauseTicks, cheerTicks)
+    }
+
+    /**
+     * The height of the wall right in front of the cat (the way it faces), when the cat touches it
+     * and it stands inside the stage; -1 otherwise.
+     */
+    private fun wallAhead(stage: Stage, run: PlatformsRun): Int {
+        val col = if (run.facing > 0) floor(run.x + WIDTH + 0.02f).toInt() else floor(run.x - 0.02f).toInt()
+        if (col !in 0 until stage.columns) return -1
+        val gap = if (run.facing > 0) col - (run.x + WIDTH) else run.x - (col + 1)
+        val top = stage.groundAt(col)
+        return if (gap < 0.03f && top < stage.rows) top else -1
     }
 
     /** The cat back at its last flag (or the start), standing still. */
@@ -888,9 +902,9 @@ object Platforms {
         return -1
     }
 
-    /** Falls (or rises) one tick and lands on whatever is below. Planks are only stood on from above. */
-    private fun moveY(stage: Stage, run: PlatformsRun) {
-        run.vy = max(run.vy - GRAVITY, -MAX_FALL)
+    /** Falls (or rises) one tick, no faster than [maxFall], and lands on whatever is below. Planks are only stood on from above. */
+    private fun moveY(stage: Stage, run: PlatformsRun, maxFall: Float) {
+        run.vy = max(run.vy - GRAVITY, -maxFall)
         val ny = run.y + run.vy
         if (run.vy <= 0) {
             val top = surfaceUnder(stage, run.x, run.y, run.tick)

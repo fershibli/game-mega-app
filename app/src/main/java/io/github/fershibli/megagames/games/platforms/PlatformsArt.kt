@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.lerp
 import io.github.fershibli.megagames.core.ColorMode
 import io.github.fershibli.megagames.ui.art.PixelArt
@@ -55,17 +56,27 @@ class PlatformsView(val left: Float, val top: Float, val dot: Float, val width: 
     /** The columns [from, to) on screen, from their top down to the bottom. */
     fun columnsRect(from: Int, to: Int, top: Float) = Rect(x(from.toFloat()), y(top), x(to.toFloat()), y(0f))
 
+    /** Screen x of a place on the stage given in whole dots. */
+    fun dotX(dots: Int) = left + (dots - cameraX * TILE_DOTS) * dot
+
+    /** Screen y of a height on the stage given in whole dots from the bottom. */
+    fun dotY(dots: Int) = top + (Platforms.ROWS * TILE_DOTS - (dots - cameraY * TILE_DOTS)) * dot
+
     /**
      * Keeps the cat a little left of the middle, never showing past either end of the stage; on a
      * mountain the view also follows it upwards, a little below the middle.
+     *
+     * The view is worked out from the dot the cat is drawn on ([catDotX], [catDotY]), not from its
+     * exact place: rounding the two separately made the cat jump a dot back and forth on the
+     * screen while the view followed it.
      */
-    fun follow(catX: Float, catY: Float, stage: Stage) {
-        val most = max(0f, stage.columns - span)
+    fun follow(stage: Stage, tick: Float, pose: CatPose) {
         // Whole dots only, so the pixel art never shimmers between screen pixels.
-        val target = (catX + Platforms.WIDTH / 2 - span * 0.42f).coerceIn(0f, most)
-        cameraX = floor(target * TILE_DOTS) / TILE_DOTS
-        val up = (catY - Platforms.ROWS * 0.4f).coerceIn(0f, (stage.rows - Platforms.ROWS).toFloat())
-        cameraY = floor(up * TILE_DOTS) / TILE_DOTS
+        val most = floor(max(0f, stage.columns - span) * TILE_DOTS).toInt()
+        val x = (catDotX(stage, tick, pose) - (span * 0.42f * TILE_DOTS).roundToInt()).coerceIn(0, most)
+        cameraX = x / TILE_DOTS.toFloat()
+        val y = (catDotY(pose) - (Platforms.ROWS * 0.4f * TILE_DOTS).roundToInt()).coerceIn(0, (stage.rows - Platforms.ROWS) * TILE_DOTS)
+        cameraY = y / TILE_DOTS.toFloat()
     }
 
     companion object {
@@ -78,6 +89,28 @@ class PlatformsView(val left: Float, val top: Float, val dot: Float, val width: 
         }
     }
 }
+
+/**
+ * The dot of the stage the middle of the cat is drawn on. On a gliding plank it is counted from the
+ * plank's own dot ([plankDot]): rounding the cat and the plank separately made them take turns
+ * being a dot ahead, so the cat seemed to shake on the plank.
+ */
+internal fun catDotX(stage: Stage, tick: Float, pose: CatPose): Int {
+    val middle = pose.x + Platforms.WIDTH / 2
+    val l = stage.ledges.getOrNull(pose.riding)
+    if (l == null || !l.moving) return floor(middle * TILE_DOTS + DOT_EPS).toInt()
+    val lx = l.leftSmooth(tick)
+    return plankDot(lx) + ((middle - lx) * TILE_DOTS).roundToInt()
+}
+
+/** The dot of the stage the left end of a plank at [lx] is drawn on. */
+internal fun plankDot(lx: Float): Int = floor(lx * TILE_DOTS + DOT_EPS).toInt()
+
+/** The dot of the stage the cat's feet are drawn on, from the bottom. */
+internal fun catDotY(pose: CatPose): Int = floor(pose.y * TILE_DOTS + DOT_EPS).toInt()
+
+/** Lets a place a hair short of a whole dot (a float that should be whole) count as that dot. */
+private const val DOT_EPS = 0.001f
 
 // ---------------------------------------------------------------------------------------------
 // The cat (13 dots wide, facing right, seen from the side) and the snail (12 x 8 dots).
@@ -419,6 +452,11 @@ class CatPose(
     /** The coat of the cat ([Platforms.BREEDS]). */
     var breed: Int = 0,
     var climbing: Boolean = false,
+    /** The plank the cat stands on ([PlatformsRun.riding]), or -1. */
+    var riding: Int = -1,
+    /** The power-up the cat has ([PlatformsRun.power]), or -1, and the part of its time left (1 to 0). */
+    var power: Int = -1,
+    var powerLeft: Float = 0f,
     /** Holding on to a toy wand. */
     var holding: Boolean = false,
     /** Came in through the chimney: it waves from the window while cheering. */
@@ -502,13 +540,15 @@ private fun DrawScope.drawBackdrop(v: PlatformsView, sc: Scenery, tick: Float) {
             drawRect(cloud, Offset(cx + 2 * d, cy + 4 * d), Size(16 * d, 2 * d))
         }
     }
-    // The far layer, at a third of the speed of the ground.
-    val far = v.cameraX * 0.33f * TILE_DOTS
+    // The far layer, at a third of the speed of the ground. It is drawn in columns two dots wide
+    // that stay on the same stretches of the far land ([wx] always even), so the whole layer slides
+    // a dot at a time instead of being sampled anew under fixed columns, which made it shimmer.
+    val far = floor(v.cameraX * 0.33f * TILE_DOTS).toInt()
     val base = v.y(2.6f)
-    var x = 0
     val columns = (v.width / d).toInt() + 2
-    while (x < columns) {
-        val wx = x + far.toInt()
+    var wx = far - Math.floorMod(far, 2)
+    while (wx < far + columns) {
+        val x = wx - far
         when (sc.far) {
             Far.HILLS -> {
                 val h = (14f + 7f * sin(wx / 23f) + 4f * sin(wx / 9f + 1.3f)).roundToInt()
@@ -537,19 +577,23 @@ private fun DrawScope.drawBackdrop(v: PlatformsView, sc: Scenery, tick: Float) {
                 drawRect(sc.farColor, Offset(v.left + x * d, v.top), Size(2 * d, (5 + len) * d))
                 val wall = (10 + 4 * sin(wx / 7f) + 3 * sin(wx / 3f)).roundToInt()
                 drawRect(sc.farColor, Offset(v.left + x * d, base - wall * d), Size(2 * d, v.top + v.height - base + wall * d))
-                if (Math.floorMod(wx * 31, 97) == 0) drawRect(sc.flowers[0], Offset(v.left + x * d, base - (wall + 6) * d), Size(d, d))
+                if (Math.floorMod(wx / 2, 49) == 0) drawRect(sc.flowers[0], Offset(v.left + x * d, base - (wall + 6) * d), Size(d, d))
             }
         }
-        x += 2
+        wx += 2
     }
     // Trees (or cactuses, or stalagmites) between the far layer and the ground, at half its speed.
     val tree = sc.trees ?: return
     val gap = 3.4f
     val mid = v.cameraX * 0.55f
+    // The whole row moves by whole dots together: each tree has a fixed dot of its own, so two
+    // trees never shift a dot against each other while the view scrolls.
+    val midDots = floor(mid * TILE_DOTS).toInt()
     val firstTree = floor(mid / gap).toInt() - 1
     for (k in firstTree..firstTree + (v.span / gap).toInt() + 3) {
         if (Math.floorMod(k * 37, 5) == 0) continue
-        val tx = snap(v.x(k * gap + Math.floorMod(k * 13, 7) * 0.2f - mid + v.cameraX), d)
+        val treeDots = floor((k * gap + Math.floorMod(k * 13, 7) * 0.2f) * TILE_DOTS).toInt()
+        val tx = snap(v.left + (treeDots - midDots) * d, d)
         tree.draw(this, tx, v.y(2.6f) - tree.height * d, d)
     }
 }
@@ -633,7 +677,7 @@ private fun DrawScope.drawColumn(v: PlatformsView, stage: Stage, col: Int, tick:
 /** A plank whose left end is at [lx]: still ones hang from ropes, gliding ones have little wheels on a rail. */
 private fun DrawScope.drawLedge(v: PlatformsView, l: Ledge, lx: Float, tall: Boolean, sc: Scenery, p: Palette) {
     val d = v.dot
-    val left = snap(v.x(lx), d)
+    val left = v.dotX(plankDot(lx))
     val top = v.y(l.top.toFloat())
     val w = l.length * v.tile
     if (l.moving) {
@@ -733,9 +777,9 @@ private fun DrawScope.drawCat(v: PlatformsView, stage: Stage, tick: Float, pose:
     val art = catArt(pose, p)
     // The body is centered on the cat's box; the tail sticks out behind.
     val w = art.width * d
-    val cx = v.x(pose.x + Platforms.WIDTH / 2)
-    val left = snap(if (pose.facing >= 0) cx - w * 0.6f else cx - w * 0.4f, d)
-    val feet = snap(v.y(pose.y), d)
+    val cx = v.dotX(catDotX(stage, tick, pose))
+    val left = cx - ceil(art.width * (if (pose.facing >= 0) 0.6f else 0.4f)) * d
+    val feet = v.dotY(catDotY(pose))
     val top = feet - art.height * d
     when (pose.mishap) {
         PlatformsEvent.SPLASH -> {
@@ -769,7 +813,15 @@ private fun DrawScope.drawCat(v: PlatformsView, stage: Stage, tick: Float, pose:
                 drawRect(Color.Black.copy(alpha = 0.3f), Offset(snap(cx - dots * d / 2, d), sy), Size(dots * d, d))
                 drawRect(Color.Black.copy(alpha = 0.3f), Offset(snap(cx - (dots - 2) * d / 2, d), sy - d), Size((dots - 2) * d, d))
             }
-            art.draw(this, left, top, d, flipX = pose.facing < 0)
+            if (pose.climbing) {
+                // Holding on to a wall: tilted 45 degrees, nose up and paws on the wall, as if jumping up it.
+                rotate(-CLIMB_TILT * pose.facing, Offset(left + w / 2, top + art.height * d / 2)) {
+                    art.draw(this, left - CLIMB_SHIFT * d * pose.facing, top, d, flipX = pose.facing < 0)
+                }
+            } else {
+                art.draw(this, left, top, d, flipX = pose.facing < 0)
+            }
+            drawPowerBadge(v, cx, top, feet, pose, p)
             if (pose.cheering) {
                 for (k in 0 until 3) {
                     val t = ((pose.progress + k / 3f) % 1f)
@@ -820,6 +872,41 @@ private fun DrawScope.drawPickup(v: PlatformsView, pk: Pickup, breed: Int, tick:
     drawRect(ring, Offset(snap(cx - (art.width / 2 + 1) * d, d), top - d), Size((art.width + 2) * d, (art.height + 2) * d))
     art.draw(this, snap(cx - art.width * d / 2, d), top, d)
 }
+
+/**
+ * The power-up the cat has, right over its head where the eyes already are (under its feet when
+ * there's no room above): its picture and a bar for the time it has left, on a soft plate like the
+ * bubble the power-up floated in. The bar gets shorter a dot at a time; its length, not its color,
+ * tells the time.
+ */
+private fun DrawScope.drawPowerBadge(v: PlatformsView, cx: Float, catTop: Float, catFeet: Float, pose: CatPose, p: Palette) {
+    if (pose.power !in powerArt.indices) return
+    val d = v.dot
+    val c = PixelColors.of(p)
+    val art = powerArt[pose.power].adaptedTo(p)
+    val wide = art.width + BADGE_GAP + BADGE_BAR
+    val left = (cx - wide / 2 * d).coerceIn(v.left + 2 * d, v.left + v.width - (wide + 2) * d)
+    // Over the head; when the cat is near the top of the scene, under its feet instead, so it never covers the cat.
+    val over = catTop - (art.height + 3) * d
+    val top = if (over >= v.top + 2 * d) over else catFeet + 3 * d
+    drawRect(PixelColors.adapt(Color(0xFFFFF3D6), p).copy(alpha = 0.7f), Offset(left - d, top - d), Size((wide + 2) * d, (art.height + 2) * d))
+    art.draw(this, left, top, d)
+    // The bar: an outline, a dim track and the time left, in whole dots.
+    val bx = left + (art.width + BADGE_GAP) * d
+    val by = top + (art.height - 4) / 2 * d
+    drawRect(c.outline, Offset(bx, by), Size(BADGE_BAR * d, 4 * d))
+    drawRect(Color.Black.copy(alpha = 0.35f), Offset(bx + d, by + d), Size((BADGE_BAR - 2) * d, 2 * d))
+    val dots = ceil(pose.powerLeft.coerceIn(0f, 1f) * (BADGE_BAR - 2)).toInt()
+    if (dots > 0) drawRect(p.primary, Offset(bx + d, by + d), Size(dots * d, 2 * d))
+}
+
+/** How far the cat leans back while holding on to a wall (degrees), and how many dots it keeps off it. */
+private const val CLIMB_TILT = 45f
+private const val CLIMB_SHIFT = 2
+
+/** The gap between the power-up's picture and its bar, and the bar's length with its outline, in dots. */
+private const val BADGE_GAP = 2
+private const val BADGE_BAR = 16
 
 /** A power-up's picture on its own, filling the drawing area, for the panel at the top. */
 fun DrawScope.drawPlatformsPower(kind: Int, p: Palette) = drawFitted(powerArt[kind].adaptedTo(p))

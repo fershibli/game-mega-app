@@ -44,7 +44,7 @@
     <string name="platforms_power_climb">مخالب التسلق</string>
     <string name="platforms_power_double">قفزة مزدوجة</string>
     <string name="platforms_power_stomp">مخالب الدهس</string>
-    <string name="platforms_got_climb">مخالب التسلق! اضغط مطولًا على سهم أمام جدار عالٍ لتتسلقه.</string>
+    <string name="platforms_got_climb">مخالب التسلق! اقفز نحو جدار عالٍ ثم واصل الضغط على قفز لتتسلقه.</string>
     <string name="platforms_got_double">قفزة مزدوجة! اضغط قفز مرة أخرى في الهواء.</string>
     <string name="platforms_got_stomp">مخالب الدهس! لفترة، تُسحق الحلزونات بدل أن تُخيف القطّة.</string>
     <string name="platforms_rescued">وجدت قطّة تائهة: %1$s. يمكنك اختيارها قبل اللعب.</string>

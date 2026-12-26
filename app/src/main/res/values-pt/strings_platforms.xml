@@ -44,7 +44,7 @@
     <string name="platforms_power_climb">Patas de escalar</string>
     <string name="platforms_power_double">Pulo duplo</string>
     <string name="platforms_power_stomp">Patas de pisar</string>
-    <string name="platforms_got_climb">Patas de escalar! Segure uma seta contra uma parede alta para subir.</string>
+    <string name="platforms_got_climb">Patas de escalar! Pule na parede alta e continue apertando Pular para subir.</string>
     <string name="platforms_got_double">Pulo duplo! Aperte Pular de novo no ar.</string>
     <string name="platforms_got_stomp">Patas de pisar! Por um tempo, os caracóis ficam amassados em vez de assustar o gatinho.</string>
     <string name="platforms_rescued">Você achou um gatinho perdido: %1$s. Dá para escolher ele antes de jogar.</string>
