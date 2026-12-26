@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.border
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.text.TextStyle
@@ -305,12 +306,17 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
             }
             val hearts = stringResource(R.string.platforms_hearts, s.hearts.coerceAtLeast(0), s.maxHearts)
             val bright = s.over || note == Note.HOME || note == Note.CHIMNEY || note == Note.RESCUE
-            StatusPill(Modifier.fillMaxWidth().tutorialSpot("status").testTag("platforms-status"), emphasized = bright) {
+            StatusPill(Modifier.fillMaxWidth().tutorialSpot("status").testTag("platforms-status"), emphasized = bright, shape = RoundedCornerShape(PANEL_CORNER)) {
                 // Every row has a fixed height and its words shrink instead of wrapping, so the scene
                 // below never changes size while playing (the same answer as the pinball panel).
                 val fg = if (bright) p.onPrimary else p.text
                 val scoreStyle = MaterialTheme.typography.titleMedium.copy(color = fg, textAlign = TextAlign.Center)
-                val newsStyle = MaterialTheme.typography.bodyLarge.copy(color = fg, textAlign = TextAlign.Center)
+                val newsBox = MaterialTheme.typography.bodyLarge
+                // The news keeps the room of two lines; its line height goes with the size the words
+                // shrink to, so with large text a long line can take three smaller lines instead of
+                // being cut off. The lines sit a little closer than the theme's, since large text
+                // sizes grow less than in proportion and three lines must still fit.
+                val newsStyle = newsBox.copy(color = fg, textAlign = TextAlign.Center, lineHeight = NEWS_LINE_HEIGHT.em)
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Box(Modifier.fillMaxWidth().height(lineHeight(scoreStyle)), contentAlignment = Alignment.Center) {
                         BasicText(
@@ -332,11 +338,11 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
                         PowerSlot(powerNow, fg)
                     }
                     // Room for two lines of news is always kept, empty or not.
-                    Box(Modifier.fillMaxWidth().height(lineHeight(newsStyle) * 2), contentAlignment = Alignment.Center) {
+                    Box(Modifier.fillMaxWidth().height(lineHeight(newsBox) * 2), contentAlignment = Alignment.Center) {
                         if (line != null) {
                             BasicText(
-                                line, style = newsStyle, maxLines = 2,
-                                autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = newsStyle.fontSize, stepSize = 1.sp),
+                                line, style = newsStyle, maxLines = 3,
+                                autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = newsStyle.fontSize, stepSize = 1.sp),
                             )
                         }
                     }
@@ -543,16 +549,24 @@ private fun PowerSlot(power: Int, color: androidx.compose.ui.graphics.Color) {
     ) {
         Canvas(Modifier.size(22.dp)) { if (power in POWER_NAMES.indices) drawPlatformsPower(power, p) }
         if (name != null) {
+            // On one line, never broken between words: with large text a long name shrinks instead
+            // of showing only its first word.
             BasicText(
-                name, Modifier.clearAndSetSemantics {}, style = style, maxLines = 1,
-                autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
+                name, Modifier.clearAndSetSemantics {}, style = style, maxLines = 1, softWrap = false,
+                autoSize = TextAutoSize.StepBased(minFontSize = 7.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
             )
         }
     }
 }
 
+/** The news' line height, as a share of the size its words end up at. */
+private const val NEWS_LINE_HEIGHT = 1.25f
+
+/** The corners of the panel at the top: rounded, but less than a pill, so its lines keep their width to the ends. */
+private val PANEL_CORNER = 24.dp
+
 /** The room kept beside the hearts for the power-up's picture and name. */
-private val POWER_SLOT = 150.dp
+private val POWER_SLOT = 180.dp
 
 /** The cats found so far, to pick the one to play with: tiles of four, the chosen one marked. */
 @Composable
