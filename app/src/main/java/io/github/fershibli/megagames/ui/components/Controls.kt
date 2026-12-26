@@ -39,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
@@ -381,13 +382,21 @@ fun StatusPill(text: String, modifier: Modifier = Modifier, emphasized: Boolean 
     }
 }
 
-/** The same pill around any [content] (icons next to numbers, say); the content brings its own padding. */
+/**
+ * The same pill around any [content] (icons next to numbers, say); the content brings its own padding.
+ * A tall panel can pass a gentler [shape], since a full pill's round ends eat into its lines.
+ */
 @Composable
-fun StatusPill(modifier: Modifier = Modifier, emphasized: Boolean = false, content: @Composable () -> Unit) {
+fun StatusPill(
+    modifier: Modifier = Modifier,
+    emphasized: Boolean = false,
+    shape: Shape = RoundedCornerShape(50),
+    content: @Composable () -> Unit,
+) {
     val p = LocalPalette.current
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(50),
+        shape = shape,
         color = if (emphasized) p.primary else p.surfaceAlt,
         border = if (p.strongOutlines) BorderStroke(2.dp, p.outline) else null,
         content = content,
