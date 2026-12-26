@@ -453,6 +453,9 @@ class CatPose(
     var climbing: Boolean = false,
     /** The plank the cat stands on ([PlatformsRun.riding]), or -1. */
     var riding: Int = -1,
+    /** The power-up the cat has ([PlatformsRun.power]), or -1, and the part of its time left (1 to 0). */
+    var power: Int = -1,
+    var powerLeft: Float = 0f,
     /** Holding on to a toy wand. */
     var holding: Boolean = false,
     /** Came in through the chimney: it waves from the window while cheering. */
@@ -810,6 +813,7 @@ private fun DrawScope.drawCat(v: PlatformsView, stage: Stage, tick: Float, pose:
                 drawRect(Color.Black.copy(alpha = 0.3f), Offset(snap(cx - (dots - 2) * d / 2, d), sy - d), Size((dots - 2) * d, d))
             }
             art.draw(this, left, top, d, flipX = pose.facing < 0)
+            drawPowerBadge(v, cx, top, pose, p)
             if (pose.cheering) {
                 for (k in 0 until 3) {
                     val t = ((pose.progress + k / 3f) % 1f)
@@ -860,6 +864,34 @@ private fun DrawScope.drawPickup(v: PlatformsView, pk: Pickup, breed: Int, tick:
     drawRect(ring, Offset(snap(cx - (art.width / 2 + 1) * d, d), top - d), Size((art.width + 2) * d, (art.height + 2) * d))
     art.draw(this, snap(cx - art.width * d / 2, d), top, d)
 }
+
+/**
+ * The power-up the cat has, right over its head where the eyes already are: its picture and a bar
+ * for the time it has left, on a soft plate like the bubble the power-up floated in. The bar gets
+ * shorter a dot at a time; its length, not its color, tells the time.
+ */
+private fun DrawScope.drawPowerBadge(v: PlatformsView, cx: Float, catTop: Float, pose: CatPose, p: Palette) {
+    if (pose.power !in powerArt.indices) return
+    val d = v.dot
+    val c = PixelColors.of(p)
+    val art = powerArt[pose.power].adaptedTo(p)
+    val wide = art.width + BADGE_GAP + BADGE_BAR
+    val left = (cx - wide / 2 * d).coerceIn(v.left + 2 * d, v.left + v.width - (wide + 2) * d)
+    val top = max(catTop - (art.height + 3) * d, v.top + 2 * d)
+    drawRect(PixelColors.adapt(Color(0xFFFFF3D6), p).copy(alpha = 0.7f), Offset(left - d, top - d), Size((wide + 2) * d, (art.height + 2) * d))
+    art.draw(this, left, top, d)
+    // The bar: an outline, a dim track and the time left, in whole dots.
+    val bx = left + (art.width + BADGE_GAP) * d
+    val by = top + (art.height - 4) / 2 * d
+    drawRect(c.outline, Offset(bx, by), Size(BADGE_BAR * d, 4 * d))
+    drawRect(Color.Black.copy(alpha = 0.35f), Offset(bx + d, by + d), Size((BADGE_BAR - 2) * d, 2 * d))
+    val dots = ceil(pose.powerLeft.coerceIn(0f, 1f) * (BADGE_BAR - 2)).toInt()
+    if (dots > 0) drawRect(p.primary, Offset(bx + d, by + d), Size(dots * d, 2 * d))
+}
+
+/** The gap between the power-up's picture and its bar, and the bar's length with its outline, in dots. */
+private const val BADGE_GAP = 2
+private const val BADGE_BAR = 16
 
 /** A power-up's picture on its own, filling the drawing area, for the panel at the top. */
 fun DrawScope.drawPlatformsPower(kind: Int, p: Palette) = drawFitted(powerArt[kind].adaptedTo(p))
