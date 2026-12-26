@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.border
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.text.TextStyle
@@ -310,7 +311,12 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
                 // below never changes size while playing (the same answer as the pinball panel).
                 val fg = if (bright) p.onPrimary else p.text
                 val scoreStyle = MaterialTheme.typography.titleMedium.copy(color = fg, textAlign = TextAlign.Center)
-                val newsStyle = MaterialTheme.typography.bodyLarge.copy(color = fg, textAlign = TextAlign.Center)
+                val newsBox = MaterialTheme.typography.bodyLarge
+                // The news keeps the room of two lines; its line height goes with the size the words
+                // shrink to, so with large text a long line can take three smaller lines instead of
+                // being cut off. The lines sit a little closer than the theme's, since large text
+                // sizes grow less than in proportion and three lines must still fit.
+                val newsStyle = newsBox.copy(color = fg, textAlign = TextAlign.Center, lineHeight = NEWS_LINE_HEIGHT.em)
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Box(Modifier.fillMaxWidth().height(lineHeight(scoreStyle)), contentAlignment = Alignment.Center) {
                         BasicText(
@@ -332,11 +338,11 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
                         PowerSlot(powerNow, fg)
                     }
                     // Room for two lines of news is always kept, empty or not.
-                    Box(Modifier.fillMaxWidth().height(lineHeight(newsStyle) * 2), contentAlignment = Alignment.Center) {
+                    Box(Modifier.fillMaxWidth().height(lineHeight(newsBox) * 2), contentAlignment = Alignment.Center) {
                         if (line != null) {
                             BasicText(
-                                line, style = newsStyle, maxLines = 2,
-                                autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = newsStyle.fontSize, stepSize = 1.sp),
+                                line, style = newsStyle, maxLines = 3,
+                                autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = newsStyle.fontSize, stepSize = 1.sp),
                             )
                         }
                     }
@@ -550,6 +556,9 @@ private fun PowerSlot(power: Int, color: androidx.compose.ui.graphics.Color) {
         }
     }
 }
+
+/** The news' line height, as a share of the size its words end up at. */
+private const val NEWS_LINE_HEIGHT = 1.25f
 
 /** The room kept beside the hearts for the power-up's picture and name. */
 private val POWER_SLOT = 150.dp
