@@ -306,7 +306,7 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
             }
             val hearts = stringResource(R.string.platforms_hearts, s.hearts.coerceAtLeast(0), s.maxHearts)
             val bright = s.over || note == Note.HOME || note == Note.CHIMNEY || note == Note.RESCUE
-            StatusPill(Modifier.fillMaxWidth().tutorialSpot("status").testTag("platforms-status"), emphasized = bright) {
+            StatusPill(Modifier.fillMaxWidth().tutorialSpot("status").testTag("platforms-status"), emphasized = bright, shape = RoundedCornerShape(PANEL_CORNER)) {
                 // Every row has a fixed height and its words shrink instead of wrapping, so the scene
                 // below never changes size while playing (the same answer as the pinball panel).
                 val fg = if (bright) p.onPrimary else p.text
@@ -561,6 +561,9 @@ private fun PowerSlot(power: Int, color: androidx.compose.ui.graphics.Color) {
 
 /** The news' line height, as a share of the size its words end up at. */
 private const val NEWS_LINE_HEIGHT = 1.25f
+
+/** The corners of the panel at the top: rounded, but less than a pill, so its lines keep their width to the ends. */
+private val PANEL_CORNER = 24.dp
 
 /** The room kept beside the hearts for the power-up's picture and name. */
 private val POWER_SLOT = 180.dp
