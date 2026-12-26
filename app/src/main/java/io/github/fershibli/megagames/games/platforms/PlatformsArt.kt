@@ -502,13 +502,15 @@ private fun DrawScope.drawBackdrop(v: PlatformsView, sc: Scenery, tick: Float) {
             drawRect(cloud, Offset(cx + 2 * d, cy + 4 * d), Size(16 * d, 2 * d))
         }
     }
-    // The far layer, at a third of the speed of the ground.
-    val far = v.cameraX * 0.33f * TILE_DOTS
+    // The far layer, at a third of the speed of the ground. It is drawn in columns two dots wide
+    // that stay on the same stretches of the far land ([wx] always even), so the whole layer slides
+    // a dot at a time instead of being sampled anew under fixed columns, which made it shimmer.
+    val far = floor(v.cameraX * 0.33f * TILE_DOTS).toInt()
     val base = v.y(2.6f)
-    var x = 0
     val columns = (v.width / d).toInt() + 2
-    while (x < columns) {
-        val wx = x + far.toInt()
+    var wx = far - Math.floorMod(far, 2)
+    while (wx < far + columns) {
+        val x = wx - far
         when (sc.far) {
             Far.HILLS -> {
                 val h = (14f + 7f * sin(wx / 23f) + 4f * sin(wx / 9f + 1.3f)).roundToInt()
@@ -537,10 +539,10 @@ private fun DrawScope.drawBackdrop(v: PlatformsView, sc: Scenery, tick: Float) {
                 drawRect(sc.farColor, Offset(v.left + x * d, v.top), Size(2 * d, (5 + len) * d))
                 val wall = (10 + 4 * sin(wx / 7f) + 3 * sin(wx / 3f)).roundToInt()
                 drawRect(sc.farColor, Offset(v.left + x * d, base - wall * d), Size(2 * d, v.top + v.height - base + wall * d))
-                if (Math.floorMod(wx * 31, 97) == 0) drawRect(sc.flowers[0], Offset(v.left + x * d, base - (wall + 6) * d), Size(d, d))
+                if (Math.floorMod(wx / 2, 49) == 0) drawRect(sc.flowers[0], Offset(v.left + x * d, base - (wall + 6) * d), Size(d, d))
             }
         }
-        x += 2
+        wx += 2
     }
     // Trees (or cactuses, or stalagmites) between the far layer and the ground, at half its speed.
     val tree = sc.trees ?: return
