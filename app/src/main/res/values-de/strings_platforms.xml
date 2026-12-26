@@ -44,7 +44,7 @@
     <string name="platforms_power_climb">Kletterpfoten</string>
     <string name="platforms_power_double">Doppelsprung</string>
     <string name="platforms_power_stomp">Stampfpfoten</string>
-    <string name="platforms_got_climb">Kletterpfoten! Halte einen Pfeil gegen eine hohe Wand, um hinaufzuklettern.</string>
+    <string name="platforms_got_climb">Kletterpfoten! Spring an eine hohe Wand und drück immer wieder Springen, um hinaufzuklettern.</string>
     <string name="platforms_got_double">Doppelsprung! Drücke in der Luft noch einmal Springen.</string>
     <string name="platforms_got_stomp">Stampfpfoten! Eine Weile werden Schnecken plattgedrückt, statt das Kätzchen zu erschrecken.</string>
     <string name="platforms_rescued">Du hast ein verirrtes Kätzchen gefunden: %1$s. Du kannst es vor dem Spielen auswählen.</string>

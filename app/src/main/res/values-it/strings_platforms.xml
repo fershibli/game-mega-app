@@ -44,7 +44,7 @@
     <string name="platforms_power_climb">Zampe da arrampicata</string>
     <string name="platforms_power_double">Doppio salto</string>
     <string name="platforms_power_stomp">Zampe schiaccianti</string>
-    <string name="platforms_got_climb">Zampe da arrampicata! Tieni una freccia contro un muro alto per salirci.</string>
+    <string name="platforms_got_climb">Zampe da arrampicata! Salta verso un muro alto e continua a premere Salta per salirci.</string>
     <string name="platforms_got_double">Doppio salto! Premi Salta di nuovo in aria.</string>
     <string name="platforms_got_stomp">Zampe schiaccianti! Per un po’ le lumache vengono schiacciate invece di spaventare il gattino.</string>
     <string name="platforms_rescued">Hai trovato un gattino smarrito: %1$s. Puoi sceglierlo prima di giocare.</string>

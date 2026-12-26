@@ -44,7 +44,7 @@
     <string name="platforms_power_climb">Pattes grimpeuses</string>
     <string name="platforms_power_double">Double saut</string>
     <string name="platforms_power_stomp">Pattes écrasantes</string>
-    <string name="platforms_got_climb">Pattes grimpeuses ! Maintenez une flèche contre un haut mur pour l’escalader.</string>
+    <string name="platforms_got_climb">Pattes grimpeuses ! Sautez vers un haut mur, puis continuez d’appuyer sur Sauter pour l’escalader.</string>
     <string name="platforms_got_double">Double saut ! Appuyez encore sur Sauter en l’air.</string>
     <string name="platforms_got_stomp">Pattes écrasantes ! Pendant un moment, les escargots sont aplatis au lieu d’effrayer le chat.</string>
     <string name="platforms_rescued">Vous avez trouvé un chat perdu : %1$s. Vous pouvez le choisir avant de jouer.</string>

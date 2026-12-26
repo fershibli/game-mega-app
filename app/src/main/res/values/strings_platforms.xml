@@ -44,7 +44,7 @@
     <string name="platforms_power_climb">Climbing paws</string>
     <string name="platforms_power_double">Double jump</string>
     <string name="platforms_power_stomp">Stomping paws</string>
-    <string name="platforms_got_climb">Climbing paws! Hold an arrow against a tall wall to climb it.</string>
+    <string name="platforms_got_climb">Climbing paws! Jump at a tall wall, then keep pressing Jump to climb it.</string>
     <string name="platforms_got_double">Double jump! Press Jump again in the air.</string>
     <string name="platforms_got_stomp">Stomping paws! For a while, snails get squashed instead of scaring the cat.</string>
     <string name="platforms_rescued">You found a lost cat: %1$s. You can choose it before playing.</string>

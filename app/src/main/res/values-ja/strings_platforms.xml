@@ -44,7 +44,7 @@
     <string name="platforms_power_climb">よじのぼりの手</string>
     <string name="platforms_power_double">二段ジャンプ</string>
     <string name="platforms_power_stomp">ふみつけの手</string>
-    <string name="platforms_got_climb">よじのぼりの手！高いかべに向かって矢印を押し続けると登れます。</string>
+    <string name="platforms_got_climb">よじのぼりの手！高いかべに向かってジャンプし、「ジャンプ」を何度も押すと登れます。</string>
     <string name="platforms_got_double">二段ジャンプ！空中でもう一度「ジャンプ」を押します。</string>
     <string name="platforms_got_stomp">ふみつけの手！しばらくの間、カタツムリにさわってもこわくなく、ぺちゃんこになります。</string>
     <string name="platforms_rescued">迷子のねこを見つけました：%1$s。遊ぶ前に選べます。</string>
