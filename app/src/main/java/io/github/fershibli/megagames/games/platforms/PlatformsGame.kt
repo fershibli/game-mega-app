@@ -37,6 +37,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
@@ -59,7 +60,6 @@ import io.github.fershibli.megagames.core.GameOutcome
 import io.github.fershibli.megagames.core.WorldStore
 import io.github.fershibli.megagames.core.rememberWorldStore
 import io.github.fershibli.megagames.games.arcade.Arrow
-import io.github.fershibli.megagames.games.arcade.GameTicker
 import io.github.fershibli.megagames.games.arcade.KeepBest
 import io.github.fershibli.megagames.games.arcade.PadIcon
 import io.github.fershibli.megagames.games.arcade.Records
@@ -167,7 +167,7 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
         }
     }
 
-    GameTicker((running || guide != null) && !s.over, Platforms.TICK_MS) {
+    FrameTicker((running || guide != null) && !s.over, Platforms.TICK_MS, onFrame = { frame++ }) {
         if (lessonJump[0] && run.onGround && run.x >= Platforms.LESSON_EDGE - 0.01f) {
             lessonJump[0] = false
             Platforms.jump(state.value.difficulty, run)
@@ -184,7 +184,6 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
         if (run.power != powerNow) powerNow = run.power
         val nowWalking = !run.walkTo.isNaN()
         if (walking != nowWalking) walking = nowWalking
-        frame++
     }
 
     /** Any button also starts (or continues) the game: one touch is enough to play. */
@@ -439,6 +438,44 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
         }
     }
 }
+
+/**
+ * Calls [onTick] every [intervalMs] while [running], like [io.github.fershibli.megagames.games.arcade.GameTicker],
+ * but counted on the screen's own frames, and calls [onFrame] once per frame after the ticks due.
+ *
+ * A plain delay between ticks drifts against the screen: some ticks were shown for one frame, others
+ * for two or three, and the scene moved in uneven steps. Here the ticks owed are counted from the
+ * frame times, so the game keeps its speed and every tick lands on a frame. [onFrame] gets how far
+ * the clock is into the next tick (0 to 1), for drawing between ticks; after a long stall (the app
+ * in the background) the world doesn't race to catch up.
+ */
+@Composable
+private fun FrameTicker(running: Boolean, intervalMs: Long, onFrame: (Float) -> Unit, onTick: () -> Unit) {
+    val tick by rememberUpdatedState(onTick)
+    val frame by rememberUpdatedState(onFrame)
+    LaunchedEffect(running, intervalMs) {
+        if (!running) {
+            frame(1f)
+            return@LaunchedEffect
+        }
+        val step = intervalMs * 1_000_000L
+        var last = withFrameNanos { it }
+        var owed = 0L
+        while (true) {
+            val now = withFrameNanos { it }
+            owed += (now - last).coerceIn(0L, step * MAX_CATCH_UP)
+            last = now
+            while (owed >= step) {
+                tick()
+                owed -= step
+            }
+            frame(owed / step.toFloat())
+        }
+    }
+}
+
+/** At most this many ticks are made up in one frame after a stall. */
+private const val MAX_CATCH_UP = 4L
 
 /** The height of one line in [style]: it depends on the text size setting only, never on the words. */
 @Composable
