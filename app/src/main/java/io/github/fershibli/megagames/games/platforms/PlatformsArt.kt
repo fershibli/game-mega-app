@@ -548,10 +548,14 @@ private fun DrawScope.drawBackdrop(v: PlatformsView, sc: Scenery, tick: Float) {
     val tree = sc.trees ?: return
     val gap = 3.4f
     val mid = v.cameraX * 0.55f
+    // The whole row moves by whole dots together: each tree has a fixed dot of its own, so two
+    // trees never shift a dot against each other while the view scrolls.
+    val midDots = floor(mid * TILE_DOTS).toInt()
     val firstTree = floor(mid / gap).toInt() - 1
     for (k in firstTree..firstTree + (v.span / gap).toInt() + 3) {
         if (Math.floorMod(k * 37, 5) == 0) continue
-        val tx = snap(v.x(k * gap + Math.floorMod(k * 13, 7) * 0.2f - mid + v.cameraX), d)
+        val treeDots = floor((k * gap + Math.floorMod(k * 13, 7) * 0.2f) * TILE_DOTS).toInt()
+        val tx = snap(v.left + (treeDots - midDots) * d, d)
         tree.draw(this, tx, v.y(2.6f) - tree.height * d, d)
     }
 }
