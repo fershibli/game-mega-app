@@ -133,6 +133,7 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
     var board by remember { mutableStateOf<LayoutCoordinates?>(null) }
     // The last view drawn (where the camera is), for the lesson to point at; not part of the screen's state.
     val drawn = remember { arrayOfNulls<PlatformsView>(1) }
+    val drawnSize = remember { FloatArray(2) }
     // A jump asked for in the lesson before the cat reached the pond waits until it gets there.
     val lessonJump = remember { booleanArrayOf(false) }
     // A walk to the flag asked for while the lesson's jump is still on its way waits until the cat lands.
@@ -403,7 +404,12 @@ private fun PlatformsScreen(state: MutableState<PlatformsState>, host: GameHost,
                 ) {
                     // Read on every tick, so the scene redraws as the world moves.
                     if (frame < 0) return@Canvas
-                    val v = PlatformsView.of(size.width, size.height)
+                    // The same view from frame to frame while the size stays: nothing new on every frame.
+                    val v = drawn[0]?.takeIf { drawnSize[0] == size.width && drawnSize[1] == size.height }
+                        ?: PlatformsView.of(size.width, size.height).also {
+                            drawnSize[0] = size.width
+                            drawnSize[1] = size.height
+                        }
                     val a = between[0]
                     pose.x = between[1] + (run.x - between[1]) * a
                     pose.y = between[2] + (run.y - between[2]) * a
