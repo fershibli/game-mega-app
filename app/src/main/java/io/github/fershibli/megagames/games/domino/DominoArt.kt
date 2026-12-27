@@ -252,20 +252,22 @@ fun DrawScope.drawDominoLine(line: List<Placed>, layout: LineLayout, cell: Float
     }
 }
 
-/** Home screen picture: a short line of tiles on the green table, turning at the edge. */
+/** Home screen picture: a short line of tiles on the green table, a double across it, turning at the edge. */
 fun dominoThumbnail(scope: DrawScope, p: Palette) = with(scope) {
     drawRect(Brush.radialGradient(listOf(p.felt.lighter(0.12f), p.feltDark.darker(0.2f)), center, size.maxDimension * 0.8f))
     val line = listOf(Placed(1, 3), Placed(3, 6), Placed(6, 6), Placed(6, 4), Placed(4, 5), Placed(5, 2))
-    // A small layout of its own: 3 tiles to a row, so the turn shows in the picture.
-    val tiles = listOf(
-        TileBox(0f, 0f, false), TileBox(2f, 0f, false), TileBox(4f, 0f, false),
-        TileBox(6f, 0f, true), TileBox(5f, 2f, false, leftFirst = false), TileBox(3f, 2f, false, leftFirst = false),
-    )
-    val cell = minOf(size.width / 7.6f, size.height / 4.8f)
-    val origin = Offset((size.width - 7f * cell) / 2, (size.height - 4.4f * cell) / 2)
-    val layout = LineLayout(tiles, tiles.first(), tiles.last())
+    // Laid out as in the game, with a short row so the turn shows in the picture.
+    val layout = DominoLayout.layout(line, 0, bound = 6.5f)
+    val minX = layout.tiles.minOf { it.x }
+    val wide = layout.tiles.maxOf { it.x + it.w } - minX
+    val minY = layout.tiles.minOf { it.y }
+    // The line, then a tile in hand under it, 1.4 cells lower.
+    val tall = layout.tiles.maxOf { it.y + it.h } - minY + 1.4f
+    val cell = minOf(size.width / (wide + 0.6f), size.height / (tall + 0.4f))
+    val origin = Offset((size.width - wide * cell) / 2 - minX * cell, (size.height - tall * cell) / 2 - minY * cell)
     drawDominoLine(line, layout, cell, origin, p)
     // A tile in hand, raised, about to be played on the 2.
     val gap = cell * 0.04f
-    drawTile(2, 2, origin + Offset(1f * cell + gap, 3.4f * cell), Size(cell * 2 - gap * 2, cell - gap * 2), p, ring = p.highlight)
+    val handY = origin.y + (layout.tiles.maxOf { it.y + it.h } + 0.4f) * cell
+    drawTile(2, 2, Offset(origin.x + (minX + 0.4f) * cell + gap, handY + gap), Size(cell * 2 - gap * 2, cell - gap * 2), p, ring = p.highlight)
 }
