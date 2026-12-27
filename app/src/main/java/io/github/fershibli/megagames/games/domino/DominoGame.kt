@@ -374,7 +374,7 @@ private fun LineBoard(s: DominoState, chosenEnds: List<End>, hintEnd: End?, acti
     val scale = LocalSettings.current.pieceScale
     val density = LocalDensity.current
     val guide = LocalTutorial.current
-    val layout = remember(s.line.size, s.leftCount) { DominoLayout.layout(s.line.size, s.leftCount) }
+    val layout = remember(s.line, s.leftCount) { DominoLayout.layout(s.line, s.leftCount) }
     var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
     val measurer = rememberTextMeasurer()
     BoxWithConstraints(Modifier.fillMaxWidth().tutorialSpot("line")) {
