@@ -250,7 +250,7 @@ private fun DominoScreen(state: MutableState<DominoState>, host: GameHost) {
                 val result = s.result
                 if (result != null) HandResult(s, result, names, teams) else OtherSeats(s, view.viewer, names, colors, actor)
                 LineBoard(
-                    s, chosenEnds = ends, hintEnd = if (tile != null) hintEnd else null, active = mine,
+                    s, chosenEnds = ends, hintEnd = if (tile != null) hintEnd else null, active = mine, chosenDouble = tile?.double == true,
                     onEnd = { end -> if (guide == null || guide.allows(endPlace(end))) place(end) },
                 )
                 LastMove(s, names)
@@ -369,7 +369,7 @@ private fun OtherSeats(s: DominoState, viewer: Int, names: List<String>, colors:
  * tile goes; with a tile chosen, the ends it fits glow bright and a touch on one plays it there.
  */
 @Composable
-private fun LineBoard(s: DominoState, chosenEnds: List<End>, hintEnd: End?, active: Boolean, onEnd: (End) -> Unit) {
+private fun LineBoard(s: DominoState, chosenEnds: List<End>, hintEnd: End?, active: Boolean, chosenDouble: Boolean, onEnd: (End) -> Unit) {
     val p = LocalPalette.current
     val scale = LocalSettings.current.pieceScale
     val density = LocalDensity.current
@@ -389,7 +389,7 @@ private fun LineBoard(s: DominoState, chosenEnds: List<End>, hintEnd: End?, acti
         val widthPx = with(density) { maxWidth.toPx() }
         val origin = Offset(widthPx / 2 - (left + right) / 2 * cellPx, top * cellPx)
         val minTouch = with(density) { 48.dp.toPx() }
-        fun slot(end: End) = layout.slot(end)
+        fun slot(end: End) = layout.slot(end, double = chosenDouble && end in chosenEnds)
         fun touchRect(end: End): Rect {
             val r = boxRect(slot(end), cellPx, origin)
             val dx = ((minTouch - r.width) / 2).coerceAtLeast(0f)
@@ -419,7 +419,7 @@ private fun LineBoard(s: DominoState, chosenEnds: List<End>, hintEnd: End?, acti
                 .testTag("domino-line")
                 .onGloballyPositioned { coordinates = it }
                 .semantics { contentDescription = description }
-                .pointerInput(chosenEnds, active, layout, cellPx, widthPx) {
+                .pointerInput(chosenEnds, chosenDouble, active, layout, cellPx, widthPx) {
                     detectTapGestures { at ->
                         val end = chosenEnds.firstOrNull { touchRect(it).contains(at) }
                         if (end != null) onEnd(end)
