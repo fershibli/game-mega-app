@@ -378,14 +378,18 @@ private fun LineBoard(s: DominoState, chosenEnds: List<End>, hintEnd: End?, acti
     var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
     val measurer = rememberTextMeasurer()
     BoxWithConstraints(Modifier.fillMaxWidth().tutorialSpot("line")) {
-        val cell: Dp = minOf(maxWidth / (DominoLayout.WIDTH + 0.4f), (36 * scale).dp)
+        // The table is as wide as a row with its turns; a double at the very end of a row, or just
+        // after a turn, can reach a little farther, and then the tiles get a little smaller to fit.
+        val left = minOf(layout.minX, -DominoLayout.WIDTH / 2)
+        val right = maxOf(layout.maxX, DominoLayout.WIDTH / 2)
+        val cell: Dp = minOf(maxWidth / (right - left + 0.4f), (36 * scale).dp)
         val top = -layout.minY + 0.4f
         val height = cell * (layout.maxY - layout.minY + 0.8f)
         val cellPx = with(density) { cell.toPx() }
         val widthPx = with(density) { maxWidth.toPx() }
-        val origin = Offset(widthPx / 2, top * cellPx)
+        val origin = Offset(widthPx / 2 - (left + right) / 2 * cellPx, top * cellPx)
         val minTouch = with(density) { 48.dp.toPx() }
-        fun slot(end: End) = if (end == End.LEFT) layout.leftSlot else layout.rightSlot
+        fun slot(end: End) = layout.slot(end)
         fun touchRect(end: End): Rect {
             val r = boxRect(slot(end), cellPx, origin)
             val dx = ((minTouch - r.width) / 2).coerceAtLeast(0f)
