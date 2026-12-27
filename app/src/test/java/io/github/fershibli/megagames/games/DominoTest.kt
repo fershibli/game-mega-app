@@ -333,6 +333,65 @@ class DominoTest {
     }
 
     @Test
+    fun doublesInARowLieAcrossIt() {
+        // 3-3 and 3-2 on the left of the first tile 2-4, then 4-4 and 4-6 on its right.
+        val line = chain(3, 3, 2, 4, 4, 6)
+        val layout = assertLaidOut(line, 2)
+        assertTrue(layout.tiles[0].double && layout.tiles[0].vertical && near(layout.tiles[0].y, -1f))
+        assertTrue(layout.tiles[3].double && layout.tiles[3].vertical && near(layout.tiles[3].y, -1f))
+        // The tiles beside them lie along the row, on its middle.
+        for (i in listOf(1, 2, 4)) assertTrue(!layout.tiles[i].vertical && near(layout.tiles[i].y, -0.5f))
+    }
+
+    @Test
+    fun aDoubleAtTheEndOfARowTurnsFromTheMiddleOfItsSide() {
+        // Two tiles fill the row, the double ends it, and the next tile turns down from its middle.
+        val line = chain(0, 1, 2, 3, 3, 4, 5)
+        val layout = assertLaidOut(line, 0)
+        val double = layout.tiles[3]
+        val turn = layout.tiles[4]
+        assertTrue(double.double && double.vertical && near(double.x, 5f))
+        assertTrue(turn.vertical && near(turn.x, 6f) && near(turn.y, -0.5f))
+    }
+
+    @Test
+    fun aDoubleJustAfterATurnLiesAcrossTheStretchDown() {
+        // The row is full, 3-4 turns down, then 4-4 lies across under it and 4-5 goes on straight down.
+        val line = chain(0, 1, 2, 3, 4, 4, 5, 6)
+        val layout = assertLaidOut(line, 0)
+        val turn = layout.tiles[3]
+        val double = layout.tiles[4]
+        val down = layout.tiles[5]
+        assertTrue(turn.vertical && !turn.double)
+        assertTrue(double.double && !double.vertical && near(double.x + 1, turn.x + 0.5f) && near(double.y, turn.y + 2))
+        assertTrue(down.vertical && near(down.x, turn.x) && near(down.y, double.y + 1))
+        // Then the line turns back along the next row.
+        assertTrue(!layout.tiles[6].vertical && near(layout.tiles[6].y, down.y + 2))
+    }
+
+    @Test
+    fun manyDoublesInARunStayAcrossWithTheirNeighboursInTheMiddle() {
+        // 1-1, 1-2, 2-2, 2-3, 3-3, 3-4, 4-4, 4-5, 5-5 on the right, through a turn.
+        assertLaidOut(chain(0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6), 0)
+        // The same run on the left arm, which turns up.
+        val left = chain(6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 0)
+        assertLaidOut(left, left.size - 1)
+    }
+
+    @Test
+    fun bothEndsAndAFirstDoubleAreLaidOutTheSameWay() {
+        // The first tile of the hand is a double: it lies across, and both arms leave from its middle.
+        val line = chain(2, 3, 3, 6, 6, 6, 1, 1, 0, 0, 5)
+        val first = line.indexOf(Placed(6, 6))
+        val layout = assertLaidOut(line, first)
+        assertTrue(layout.tiles[first].vertical && near(layout.tiles[first].x, -0.5f))
+        // Every way of splitting the same line between the two arms works too.
+        for (leftCount in line.indices) assertLaidOut(line, leftCount)
+        // The slots for the next double lie across the line as well.
+        assertTrue(layout.rightDoubleSlot.double && layout.leftDoubleSlot.double)
+    }
+
+    @Test
     fun theLessonGoesAsItsCaptionsSay() {
         var s = dominoLesson
         s = Domino.play(s, t(4, 6), End.RIGHT)!!
