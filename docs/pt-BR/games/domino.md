@@ -13,6 +13,7 @@ O dominó jogado em todo o Brasil, com as 28 peças do jogo até o seis: encaixe
 - Sem nada para jogar, aperte **Comprar** para pegar uma peça do monte, quantas vezes for preciso; quando o monte acaba, aperte **Passar**. Com 4 jogadores não há monte: quem não pode jogar passa.
 - **Dica** mostra uma boa jogada. Depois de jogada, a peça não volta.
 - A fila faz a curva na beira da mesa, para caber sempre na tela.
+- As carroças (buchas) ficam atravessadas na fila, e as peças dos dois lados encostam no meio da carroça, também nas curvas.
 
 ## Pontos
 - Quem jogar a última peça ganha a mão (bateu).

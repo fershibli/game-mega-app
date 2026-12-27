@@ -13,6 +13,7 @@ El dominó de toda la vida, con las 28 fichas del doble seis: une una ficha a un
 - Si no puedes jugar, pulsa **Robar** para tomar una ficha del pozo, tantas veces como haga falta; cuando el pozo se acaba, pulsa **Pasar**. Con 4 jugadores no hay pozo: quien no puede jugar pasa.
 - **Pista** muestra una buena jugada. Una ficha jugada no se puede recuperar.
 - La fila gira en el borde de la mesa, para caber siempre en la pantalla.
+- Los dobles van atravesados en la fila, y las fichas a los dos lados de un doble tocan el centro de su lado largo, también en las curvas.
 
 ## Puntos
 - Quien juega su última ficha gana la mano.

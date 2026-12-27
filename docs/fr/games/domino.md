@@ -13,6 +13,7 @@ Les dominos joués partout au Brésil, avec les 28 dominos du double-six : posez
 - Si vous ne pouvez pas jouer, appuyez sur **Piocher** pour prendre un domino, autant de fois qu'il faut ; quand la pioche est vide, appuyez sur **Passer**. À 4 joueurs il n'y a pas de pioche : qui ne peut pas jouer passe.
 - **Indice** montre un bon coup. Un domino posé ne se reprend pas.
 - La ligne tourne au bord de la table, pour toujours tenir à l'écran.
+- Les doubles se posent en travers de la ligne, et les dominos de chaque côté d'un double touchent le milieu de son grand côté, aussi dans les virages.
 
 ## Points
 - Celui qui pose son dernier domino gagne la donne.

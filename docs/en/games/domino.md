@@ -13,6 +13,7 @@ The dominoes played all over Brazil, with the 28 tiles of a double-six set: join
 - With nothing to play, press **Buy** to take a tile from the stock, as many times as needed; when the stock is out, press **Pass**. With 4 players there is no stock: whoever cannot play passes.
 - **Hint** shows a good move. Once played, a tile cannot be taken back.
 - The line turns at the edge of the table, so it always fits on the screen.
+- Doubles lie across the line, and the tiles on both sides of a double touch the middle of its long side, at the turns too.
 
 ## Points
 - Whoever plays their last tile wins the hand.
