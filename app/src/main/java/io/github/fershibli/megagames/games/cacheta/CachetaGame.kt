@@ -59,6 +59,7 @@ import io.github.fershibli.megagames.games.cards.Card
 import io.github.fershibli.megagames.games.cards.SeatChip
 import io.github.fershibli.megagames.games.cards.tableSeat
 import io.github.fershibli.megagames.games.cards.Suit
+import io.github.fershibli.megagames.ui.art.CARD_INDEX_STRIP
 import io.github.fershibli.megagames.ui.art.darker
 import io.github.fershibli.megagames.ui.art.drawCard
 import io.github.fershibli.megagames.ui.art.drawCardBack
@@ -339,6 +340,10 @@ private fun MiniFan(cards: List<Card>, cardWidth: Dp, french: Boolean, isWild: (
 /**
  * Your hand as a fan of big overlapping cards. Each card's visible left strip is its touch area;
  * the selected card rises. A green bar under the cards that already form groups.
+ *
+ * The cards never overlap so much that a card's rank and suit hide (see [CARD_INDEX_STRIP]): with
+ * many cards or bigger cards they get a little smaller, and when that would shrink them too much
+ * the hand goes on in a second row.
  */
 @Composable
 private fun CardFan(
@@ -355,39 +360,70 @@ private fun CardFan(
     val scale = LocalSettings.current.pieceScale
     BoxWithConstraints(Modifier.fillMaxWidth().testTag("cacheta-hand")) {
         val n = cards.size.coerceAtLeast(1)
-        val cardW = minOf((92 * scale).dp, maxWidth / 2.4f)
+        val wanted = minOf((92 * scale).dp, maxWidth / 2.4f)
+        // The widest card that still leaves every rank and suit uncovered with [count] cards in a row.
+        fun fitting(count: Int) = if (count <= 1) wanted else maxWidth / (1f + CARD_INDEX_STRIP * (count - 1))
+        val rows = if (fitting(n) >= wanted * 0.85f) 1 else 2
+        val perRow = (n + rows - 1) / rows
+        val cardW = minOf(wanted, fitting(perRow))
         val cardH = cardW * 1.42f
-        val step = if (n == 1) 0.dp else minOf(cardW + 6.dp, (maxWidth - cardW) / (n - 1))
-        val start = ((maxWidth - (step * (n - 1) + cardW)) / 2).coerceAtLeast(0.dp)
         val lift = 18.dp
-        Box(Modifier.fillMaxWidth().height(cardH + lift + 12.dp)) {
-            cards.forEachIndexed { i, card ->
-                val isSel = card == selected
-                val x = start + step * i
-                val label = cardLabel(card, french)
+        val width = maxWidth
+        Column {
+            cards.chunked(perRow).forEach { row ->
+                FanRow(row, width, cardW, cardH, lift, selected, inGroups, isWild, french, enabled, hidden, onTap, p)
+            }
+        }
+    }
+}
+
+/** One row of [CardFan], centered in the width available. */
+@Composable
+private fun FanRow(
+    cards: List<Card>,
+    width: Dp,
+    cardW: Dp,
+    cardH: Dp,
+    lift: Dp,
+    selected: Card?,
+    inGroups: Set<Card>,
+    isWild: (Card) -> Boolean,
+    french: Boolean,
+    enabled: Boolean,
+    hidden: Boolean,
+    onTap: (Card) -> Unit,
+    p: Palette,
+) {
+    val n = cards.size
+    val step = if (n <= 1) 0.dp else minOf(cardW + 6.dp, (width - cardW) / (n - 1))
+    val start = ((width - (step * (n - 1) + cardW)) / 2).coerceAtLeast(0.dp)
+    Box(Modifier.fillMaxWidth().height(cardH + lift + 12.dp)) {
+        cards.forEachIndexed { i, card ->
+            val isSel = card == selected
+            val x = start + step * i
+            val label = cardLabel(card, french)
+            Box(
+                Modifier
+                    .offset(x = x, y = if (isSel) 0.dp else lift)
+                    .size(cardW, cardH)
+                    .clickable(enabled = enabled, role = Role.Button) { onTap(card) }
+                    .then(if (hidden) Modifier else Modifier.semantics { contentDescription = label; this.selected = isSel }),
+            ) {
+                val measurer = rememberTextMeasurer()
+                // While the phone is passed to the next person, only the backs of the cards show.
+                Canvas(Modifier.fillMaxSize()) {
+                    if (hidden) drawCardBack(Offset.Zero, size, p)
+                    else drawCard(card, Offset.Zero, size, p, measurer, selected = isSel, french = french, wildMark = isWild(card))
+                }
+            }
+            if (card in inGroups && !hidden) {
+                val barWidth = (if (i == cards.lastIndex) cardW else minOf(step, cardW)) - 4.dp
                 Box(
                     Modifier
-                        .offset(x = x, y = if (isSel) 0.dp else lift)
-                        .size(cardW, cardH)
-                        .clickable(enabled = enabled, role = Role.Button) { onTap(card) }
-                        .then(if (hidden) Modifier else Modifier.semantics { contentDescription = label; this.selected = isSel }),
-                ) {
-                    val measurer = rememberTextMeasurer()
-                    // While the phone is passed to the next person, only the backs of the cards show.
-                    Canvas(Modifier.fillMaxSize()) {
-                        if (hidden) drawCardBack(Offset.Zero, size, p)
-                        else drawCard(card, Offset.Zero, size, p, measurer, selected = isSel, french = french, wildMark = isWild(card))
-                    }
-                }
-                if (card in inGroups && !hidden) {
-                    val barWidth = (if (i == cards.lastIndex) cardW else minOf(step, cardW)) - 4.dp
-                    Box(
-                        Modifier
-                            .offset(x = x + 2.dp, y = cardH + lift + 3.dp)
-                            .size(barWidth.coerceAtLeast(4.dp), 7.dp)
-                            .background(p.success, RoundedCornerShape(4.dp)),
-                    )
-                }
+                        .offset(x = x + 2.dp, y = cardH + lift + 3.dp)
+                        .size(barWidth.coerceAtLeast(4.dp), 7.dp)
+                        .background(p.success, RoundedCornerShape(4.dp)),
+                )
             }
         }
     }
