@@ -40,6 +40,7 @@ import io.github.fershibli.megagames.core.DealMaker
 import io.github.fershibli.megagames.core.GameHost
 import io.github.fershibli.megagames.core.GameOutcome
 import io.github.fershibli.megagames.games.cards.Card
+import io.github.fershibli.megagames.ui.art.CARD_INDEX_STRIP
 import io.github.fershibli.megagames.ui.art.drawCard
 import io.github.fershibli.megagames.ui.art.drawCardBack
 import io.github.fershibli.megagames.ui.art.drawCardSlot
@@ -100,7 +101,8 @@ private class TableLayout(val width: Float, val height: Float, val leftHanded: B
     init {
         val shown = wasteShown.size
         wasteShown.forEachIndexed { i, _ ->
-            val fan = (shown - 1 - i) * cardW * 0.32f * (if (leftHanded) 1 else -1)
+            // Far enough apart for each card's rank and suit to show (see CARD_INDEX_STRIP).
+            val fan = (shown - 1 - i) * cardW * CARD_INDEX_STRIP * (if (leftHanded) 1 else -1)
             cards += Rect(Offset(colX(wasteCol) + fan, top), Size(cardW, cardH)) to Hit.Card(Pile.Waste, s.waste.size - shown + i)
         }
         for (f in 0 until 4) {
