@@ -161,13 +161,16 @@ fun DrawScope.text(
 }
 
 /** Part of a card's width an overlapping card must leave uncovered for the rank and its suit to show. */
-const val CARD_INDEX_STRIP = 0.37f
+const val CARD_INDEX_STRIP = 0.3f
+
+/** Center of the corner index (rank over its small suit), as a part of the card's width from the edge. */
+private const val CARD_INDEX_X = 0.15f
 
 /** Widest a card's corner rank may be (the "10" is narrowed to fit), as a part of the card's width. */
-private const val CARD_INDEX_RANK = 0.27f
+private const val CARD_INDEX_RANK = 0.22f
 
 /** Size of the small suit under the rank, as a part of the card's width. */
-private const val CARD_INDEX_SUIT = 0.21f
+private const val CARD_INDEX_SUIT = 0.145f
 
 /** Draws a card's rank centered on [center], narrowed (never shortened) when wider than [maxWidth]. */
 private fun DrawScope.cornerRank(measurer: TextMeasurer, value: String, center: Offset, color: Color, size: TextUnit, maxWidth: Float) {
@@ -181,14 +184,20 @@ private fun DrawScope.cornerRank(measurer: TextMeasurer, value: String, center: 
     }
 }
 
+/** One corner index of a card: the rank with its small suit under it, centered on [x] near the top [top]. */
+private fun DrawScope.cardIndex(card: Card, x: Float, top: Float, w: Float, color: Color, measurer: TextMeasurer, french: Boolean) {
+    cornerRank(measurer, Card.rankLabel(card.rank, french), Offset(x, top + w * 0.12f), color, pxToSp(w * 0.27f), w * CARD_INDEX_RANK)
+    // A joker has no suit: only its star.
+    if (!card.isJoker) drawSuit(card.suit, Offset(x, top + w * 0.3f), w * CARD_INDEX_SUIT, color)
+}
+
 /** Converts a pixel height into a font size that renders at roughly that height. */
 fun DrawScope.pxToSp(px: Float): TextUnit = (px / density / fontScale).sp
 
 /**
- * Card designed for legibility: big rank in the top-left corner with a small suit under it, big suit
- * in the top-right corner, and a large symbol in the middle. The rank and its suit sit together in a
- * narrow column ([CARD_INDEX_STRIP] of the width), so a card overlapped from the right still shows
- * both.
+ * Card designed for legibility, with the corners of a real deck: the rank with its suit under it at
+ * the top left, and the same turned round at the bottom right, in a column narrow enough to show
+ * when [CARD_INDEX_STRIP] of the width is uncovered; a large picture fills the middle.
  */
 fun DrawScope.drawCard(
     card: Card,
@@ -216,36 +225,32 @@ fun DrawScope.drawCard(
         style = Stroke(if (selected) size.width * 0.06f else if (p.strongOutlines) size.width * 0.03f else size.width * 0.015f),
     )
     val color = suitColor(card.suit, p)
-    val pad = size.width * 0.08f
-    val header = size.width * 0.34f
-    // The index column (rank over its small suit) and the big suit, each a fixed distance from its edge.
-    val near = pad + header * 0.42f
-    val indexX = topLeft.x + near
-    val bigSuitX = topLeft.x + size.width - near
-    cornerRank(measurer, Card.rankLabel(card.rank, french), Offset(indexX, topLeft.y + pad + header * 0.5f), color, pxToSp(header * 0.82f), size.width * CARD_INDEX_RANK)
-    // A joker has no suit: only its star and its cap.
-    if (!card.isJoker) {
-        drawSuit(card.suit, Offset(bigSuitX, topLeft.y + pad + header * 0.5f), header * 0.78f, color)
-        drawSuit(card.suit, Offset(indexX, topLeft.y + pad + header + size.width * 0.06f), size.width * CARD_INDEX_SUIT, color)
-    }
-    val bodyCenter = Offset(topLeft.x + size.width / 2, topLeft.y + size.height * 0.62f)
+    val w = size.width
+    // The index in opposite corners, like a real deck: upright at the top left and turned round at
+    // the bottom right, so the rank and its suit show whichever side of the card is left uncovered.
+    val left = topLeft.x + w * CARD_INDEX_X
+    val top = topLeft.y + w * 0.06f
+    val middle = topLeft + Offset(w / 2f, size.height / 2f)
+    cardIndex(card, left, top, w, color, measurer, french)
+    rotate(180f, middle) { cardIndex(card, left, top, w, color, measurer, french) }
+    // The picture in the middle, between the index columns.
     if (card.isJoker) {
-        drawJesterCap(Offset(bodyCenter.x, bodyCenter.y - size.width * 0.04f), size.width * 0.74f, color, p)
+        drawJesterCap(middle - Offset(0f, w * 0.03f), w * 0.5f, color, p)
     } else if (card.rank in 11..13) {
-        text(measurer, Card.rankLabel(card.rank, french), bodyCenter - Offset(0f, size.width * 0.06f), color, pxToSp(size.width * 0.5f))
-        drawSuit(card.suit, bodyCenter + Offset(0f, size.width * 0.33f), size.width * 0.22f, color)
+        text(measurer, Card.rankLabel(card.rank, french), middle + Offset(0f, w * 0.02f), color, pxToSp(w * 0.4f))
+        drawSuit(card.suit, middle + Offset(0f, w * 0.26f), w * 0.16f, color)
         // Small crown for face cards.
-        val cw = size.width * 0.3f
-        val cy = bodyCenter.y - size.width * 0.42f
+        val cw = w * 0.24f
+        val cy = middle.y - w * 0.25f
         val crown = Path().apply {
-            moveTo(bodyCenter.x - cw / 2, cy + cw * 0.3f); lineTo(bodyCenter.x - cw / 2, cy)
-            lineTo(bodyCenter.x - cw / 4, cy + cw * 0.18f); lineTo(bodyCenter.x, cy - cw * 0.05f)
-            lineTo(bodyCenter.x + cw / 4, cy + cw * 0.18f); lineTo(bodyCenter.x + cw / 2, cy)
-            lineTo(bodyCenter.x + cw / 2, cy + cw * 0.3f); close()
+            moveTo(middle.x - cw / 2, cy + cw * 0.3f); lineTo(middle.x - cw / 2, cy)
+            lineTo(middle.x - cw / 4, cy + cw * 0.18f); lineTo(middle.x, cy - cw * 0.05f)
+            lineTo(middle.x + cw / 4, cy + cw * 0.18f); lineTo(middle.x + cw / 2, cy)
+            lineTo(middle.x + cw / 2, cy + cw * 0.3f); close()
         }
         drawPath(crown, Color(0xFFD4A21F))
     } else {
-        drawSuit(card.suit, bodyCenter, size.width * 0.55f, color)
+        drawSuit(card.suit, middle, w * 0.42f, color)
     }
     if (wildMark) {
         drawCircle(Color(0xFFD4A21F), size.width * 0.1f, Offset(topLeft.x + size.width * 0.16f, topLeft.y + size.height - size.width * 0.16f))
