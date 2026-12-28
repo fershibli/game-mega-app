@@ -357,7 +357,9 @@ private fun SolitaireScreen(state: MutableState<SolitaireState>, host: GameHost)
                         is Pile.Foundation -> s.foundations[pile.index][hit.index] to true
                         is Pile.Column -> s.tableau[pile.index][hit.index].let { it.card to it.faceUp }
                     }
-                    drawCard(card, rect.topLeft, rect.size, p, measurer, faceUp = faceUp, selected = card == flash || card == hintCard, french = french)
+                    // Left-handed, the waste fans to the right and its cards show their right side.
+                    val mirrored = leftHanded && hit.pile == Pile.Waste
+                    drawCard(card, rect.topLeft, rect.size, p, measurer, faceUp = faceUp, selected = card == flash || card == hintCard, french = french, indexOnRight = mirrored)
                     if (card == refused) drawRoundRect(p.danger, rect.topLeft, rect.size, CornerRadius(rect.width * 0.1f), style = Stroke(rect.width * 0.07f))
                 }
                 hintMove?.let { m ->
