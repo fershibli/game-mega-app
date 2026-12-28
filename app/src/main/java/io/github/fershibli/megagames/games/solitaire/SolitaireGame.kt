@@ -111,7 +111,7 @@ private class TableLayout(val width: Float, val height: Float, val leftHanded: B
         for (c in 0 until 7) {
             val col = s.tableau[c]
             var down = cardH * 0.13f
-            var up = cardH * 0.3f
+            var up = cardH * 0.32f
             val needed = col.dropLast(1).sumOf { (if (it.faceUp) up else down).toDouble() }.toFloat() + cardH
             if (needed > available && col.size > 1) {
                 val k = (available - cardH) / (needed - cardH)
