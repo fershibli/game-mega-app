@@ -13,6 +13,7 @@ Il domino giocato in tutto il Brasile, con le 28 tessere del doppio sei: attacca
 - Se non puoi giocare, premi **Pesca** per prendere una tessera dal mucchio, tutte le volte che serve; quando il mucchio è finito, premi **Passa**. In 4 non c'è mucchio: chi non può giocare passa.
 - **Suggerimento** mostra una buona mossa. Una tessera giocata non torna indietro.
 - La fila gira sul bordo del tavolo, così sta sempre nello schermo.
+- I doppi vanno di traverso nella fila, e le tessere ai due lati di un doppio toccano il centro del suo lato lungo, anche nelle curve.
 
 ## Punti
 - Chi gioca la sua ultima tessera vince la mano.

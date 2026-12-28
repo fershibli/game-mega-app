@@ -13,6 +13,7 @@ Das Domino, das in ganz Brasilien gespielt wird, mit den 28 Steinen eines Doppel
 - Kannst du nicht legen, drücke **Kaufen**, um einen Stein vom Stapel zu nehmen, so oft wie nötig; ist der Stapel leer, drücke **Passen**. Zu viert gibt es keinen Stapel: wer nicht legen kann, passt.
 - **Tipp** zeigt einen guten Zug. Ein gelegter Stein kann nicht zurückgenommen werden.
 - Die Reihe biegt am Tischrand um, damit sie immer auf den Bildschirm passt.
+- Ein Pasch liegt quer zur Reihe, und die Steine auf beiden Seiten berühren die Mitte seiner langen Seite, auch an den Kurven.
 
 ## Punkte
 - Wer seinen letzten Stein legt, gewinnt das Spiel.

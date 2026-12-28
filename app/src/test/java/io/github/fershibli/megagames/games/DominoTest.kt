@@ -7,8 +7,10 @@ import io.github.fershibli.megagames.games.domino.DominoAi
 import io.github.fershibli.megagames.games.domino.DominoLayout
 import io.github.fershibli.megagames.games.domino.DominoState
 import io.github.fershibli.megagames.games.domino.End
+import io.github.fershibli.megagames.games.domino.LineLayout
 import io.github.fershibli.megagames.games.domino.Placed
 import io.github.fershibli.megagames.games.domino.Tile
+import io.github.fershibli.megagames.games.domino.TileBox
 import io.github.fershibli.megagames.games.domino.dominoLesson
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -235,26 +237,158 @@ class DominoTest {
         assertTrue("$each ms a move", each < 50)
     }
 
-    @Test
-    fun theLineIsLaidOutWithoutOverlapsAndEachTileTouchesTheNext() {
-        for (size in 1..28) for (leftCount in 0 until size) {
-            val layout = DominoLayout.layout(size, leftCount)
-            val boxes = layout.tiles
-            for (i in boxes.indices) for (j in i + 1 until boxes.size) {
+    /** The square of [box] that shows the number on [line]'s [left] side (the whole box for a double). */
+    private fun half(box: TileBox, tile: Placed, left: Boolean): FloatArray {
+        if (box.double) return floatArrayOf(box.x, box.y, box.x + box.w, box.y + box.h)
+        val first = box.leftFirst == left
+        return when {
+            box.vertical && first -> floatArrayOf(box.x, box.y, box.x + 1, box.y + 1)
+            box.vertical -> floatArrayOf(box.x, box.y + 1, box.x + 1, box.y + 2)
+            first -> floatArrayOf(box.x, box.y, box.x + 1, box.y + 1)
+            else -> floatArrayOf(box.x + 1, box.y, box.x + 2, box.y + 1)
+        }
+    }
+
+    private fun near(a: Float, b: Float) = kotlin.math.abs(a - b) < 0.01f
+
+    /**
+     * Checks a laid-out line: no two tiles overlap, each tile touches the next with the halves that
+     * match, doubles lie across the line and the tiles next to a double touch the middle of its long
+     * side, and the table stays a little wider than a row at most.
+     */
+    private fun assertLaidOut(line: List<Placed>, leftCount: Int, name: String = "$line/$leftCount"): LineLayout {
+        val layout = DominoLayout.layout(line, leftCount)
+        val boxes = layout.tiles
+        assertEquals(line.size, boxes.size)
+        for (i in boxes.indices) {
+            assertEquals("$name: tile $i is a double", line[i].left == line[i].right, boxes[i].double)
+            for (j in i + 1 until boxes.size) {
                 val a = boxes[i]
                 val b = boxes[j]
                 val overlap = a.x < b.x + b.w - 0.01f && b.x < a.x + a.w - 0.01f && a.y < b.y + b.h - 0.01f && b.y < a.y + a.h - 0.01f
-                assertFalse("$size/$leftCount: tiles $i and $j overlap", overlap)
+                assertFalse("$name: tiles $i and $j overlap", overlap)
             }
-            for (i in 0 until boxes.size - 1) {
-                val a = boxes[i]
-                val b = boxes[i + 1]
-                val touchX = (kotlin.math.abs(a.x + a.w - b.x) < 0.01f || kotlin.math.abs(b.x + b.w - a.x) < 0.01f) && a.y < b.y + b.h && b.y < a.y + a.h
-                val touchY = (kotlin.math.abs(a.y + a.h - b.y) < 0.01f || kotlin.math.abs(b.y + b.h - a.y) < 0.01f) && a.x < b.x + b.w && b.x < a.x + a.w
-                assertTrue("$size/$leftCount: tiles $i and ${i + 1} touch", touchX || touchY)
-            }
-            assertTrue(layout.minX >= -DominoLayout.WIDTH / 2 && layout.maxX <= DominoLayout.WIDTH / 2)
         }
+        for (i in 0 until boxes.size - 1) {
+            val a = half(boxes[i], line[i], left = false)
+            val b = half(boxes[i + 1], line[i + 1], left = true)
+            // Side by side (sharing a vertical edge) or one above the other (sharing a horizontal one).
+            val sideBySide = (near(a[2], b[0]) || near(b[2], a[0])) && a[1] < b[3] - 0.01f && b[1] < a[3] - 0.01f
+            val stacked = (near(a[3], b[1]) || near(b[3], a[1])) && a[0] < b[2] - 0.01f && b[0] < a[2] - 0.01f
+            assertTrue("$name: tiles $i and ${i + 1} touch with the matching halves", sideBySide || stacked)
+            for ((d, other) in listOf(boxes[i] to b, boxes[i + 1] to a)) {
+                if (!d.double) continue
+                // The other tile meets the long side of the double, in its middle.
+                if (d.vertical) {
+                    assertTrue("$name: tiles $i and ${i + 1} meet the long side of the double", sideBySide)
+                    assertTrue("$name: tiles $i and ${i + 1} meet the middle of the double", near((other[1] + other[3]) / 2, d.y + 1))
+                } else {
+                    assertTrue("$name: tiles $i and ${i + 1} meet the long side of the double", stacked)
+                    assertTrue("$name: tiles $i and ${i + 1} meet the middle of the double", near((other[0] + other[2]) / 2, d.x + 1))
+                }
+            }
+        }
+        // A row reaches 6 cells from the middle; a double at the very end of a row and another just
+        // after the turn can take it 1.5 cells farther, never more.
+        val reach = DominoLayout.WIDTH / 2 + 1.5f
+        assertTrue("$name: the line stays on the table", layout.minX >= -reach && layout.maxX <= reach)
+        for (slot in listOf(layout.leftSlot, layout.rightSlot, layout.leftDoubleSlot, layout.rightDoubleSlot)) {
+            for (b in boxes) {
+                val overlap = slot.x < b.x + b.w - 0.01f && b.x < slot.x + slot.w - 0.01f && slot.y < b.y + b.h - 0.01f && b.y < slot.y + slot.h - 0.01f
+                assertFalse("$name: a slot covers a tile", overlap)
+            }
+        }
+        return layout
+    }
+
+    /** The line made of [tiles] in order, each turned to match the one before. */
+    private fun chain(vararg tiles: Int): List<Placed> = tiles.toList().zipWithNext { a, b -> Placed(a, b) }
+
+    @Test
+    fun theLineIsLaidOutWithoutOverlapsAndEachTileTouchesTheNext() {
+        // Thousands of real lines, played from the whole set at random on both ends.
+        val random = Random(7)
+        repeat(4000) {
+            val pool = Tile.SET.shuffled(random).toMutableList()
+            val first = pool.removeAt(0)
+            val line = ArrayDeque(listOf(Placed(first.a, first.b)))
+            var leftCount = 0
+            while (true) {
+                val l = line.first().left
+                val r = line.last().right
+                val fits = pool.filter { it.a == l || it.b == l || it.a == r || it.b == r }
+                if (fits.isEmpty()) break
+                val t = fits.random(random)
+                pool.remove(t)
+                val onLeft = (t.a == l || t.b == l) && (!(t.a == r || t.b == r) || random.nextBoolean())
+                if (onLeft) {
+                    line.addFirst(if (t.b == l) Placed(t.a, t.b) else Placed(t.b, t.a))
+                    leftCount++
+                } else {
+                    line.addLast(if (t.a == r) Placed(t.a, t.b) else Placed(t.b, t.a))
+                }
+                assertLaidOut(line.toList(), leftCount)
+            }
+        }
+    }
+
+    @Test
+    fun doublesInARowLieAcrossIt() {
+        // 3-3 and 3-2 on the left of the first tile 2-4, then 4-4 and 4-6 on its right.
+        val line = chain(3, 3, 2, 4, 4, 6)
+        val layout = assertLaidOut(line, 2)
+        assertTrue(layout.tiles[0].double && layout.tiles[0].vertical && near(layout.tiles[0].y, -1f))
+        assertTrue(layout.tiles[3].double && layout.tiles[3].vertical && near(layout.tiles[3].y, -1f))
+        // The tiles beside them lie along the row, on its middle.
+        for (i in listOf(1, 2, 4)) assertTrue(!layout.tiles[i].vertical && near(layout.tiles[i].y, -0.5f))
+    }
+
+    @Test
+    fun aDoubleAtTheEndOfARowTurnsFromTheMiddleOfItsSide() {
+        // Two tiles fill the row, the double ends it, and the next tile turns down from its middle.
+        val line = chain(0, 1, 2, 3, 3, 4, 5)
+        val layout = assertLaidOut(line, 0)
+        val double = layout.tiles[3]
+        val turn = layout.tiles[4]
+        assertTrue(double.double && double.vertical && near(double.x, 5f))
+        assertTrue(turn.vertical && near(turn.x, 6f) && near(turn.y, -0.5f))
+    }
+
+    @Test
+    fun aDoubleJustAfterATurnLiesAcrossTheStretchDown() {
+        // The row is full, 3-4 turns down, then 4-4 lies across under it and 4-5 goes on straight down.
+        val line = chain(0, 1, 2, 3, 4, 4, 5, 6)
+        val layout = assertLaidOut(line, 0)
+        val turn = layout.tiles[3]
+        val double = layout.tiles[4]
+        val down = layout.tiles[5]
+        assertTrue(turn.vertical && !turn.double)
+        assertTrue(double.double && !double.vertical && near(double.x + 1, turn.x + 0.5f) && near(double.y, turn.y + 2))
+        assertTrue(down.vertical && near(down.x, turn.x) && near(down.y, double.y + 1))
+        // Then the line turns back along the next row.
+        assertTrue(!layout.tiles[6].vertical && near(layout.tiles[6].y, down.y + 2))
+    }
+
+    @Test
+    fun manyDoublesInARunStayAcrossWithTheirNeighboursInTheMiddle() {
+        // 1-1, 1-2, 2-2, 2-3, 3-3, 3-4, 4-4, 4-5, 5-5 on the right, through a turn.
+        assertLaidOut(chain(0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6), 0)
+        // The same run on the left arm, which turns up.
+        val left = chain(6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 0)
+        assertLaidOut(left, left.size - 1)
+    }
+
+    @Test
+    fun bothEndsAndAFirstDoubleAreLaidOutTheSameWay() {
+        // The first tile of the hand is a double: it lies across, and both arms leave from its middle.
+        val line = chain(2, 3, 3, 6, 6, 6, 1, 1, 0, 0, 5)
+        val first = line.indexOf(Placed(6, 6))
+        val layout = assertLaidOut(line, first)
+        assertTrue(layout.tiles[first].vertical && near(layout.tiles[first].x, -0.5f))
+        // Every way of splitting the same line between the two arms works too.
+        for (leftCount in line.indices) assertLaidOut(line, leftCount)
+        // The slots for the next double lie across the line as well.
+        assertTrue(layout.rightDoubleSlot.double && layout.leftDoubleSlot.double)
     }
 
     @Test

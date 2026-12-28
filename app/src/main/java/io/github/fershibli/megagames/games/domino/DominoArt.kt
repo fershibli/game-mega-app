@@ -15,78 +15,145 @@ import io.github.fershibli.megagames.ui.theme.Palette
 
 /**
  * Where a tile of the line lies, in cells (a tile is 2 × 1 cells): [x], [y] is its top-left corner,
- * [vertical] tiles stand on end at the turns of the line. [leftFirst] says that the number on the
- * tile's left in the line ([Placed.left]) is drawn on its left (or top) half.
+ * [vertical] tiles stand on end. [leftFirst] says that the number on the tile's left in the line
+ * ([Placed.left]) is drawn on its left (or top) half. [double] marks a double, laid across the line.
  */
-data class TileBox(val x: Float, val y: Float, val vertical: Boolean, val leftFirst: Boolean = true) {
+data class TileBox(val x: Float, val y: Float, val vertical: Boolean, val leftFirst: Boolean = true, val double: Boolean = false) {
     val w get() = if (vertical) 1f else 2f
     val h get() = if (vertical) 2f else 1f
 }
 
-/** The line laid out on the table, and where the next tile of each end would go. */
-data class LineLayout(val tiles: List<TileBox>, val leftSlot: TileBox, val rightSlot: TileBox) {
+/**
+ * The line laid out on the table, and where the next tile of each end would go: [leftSlot] and
+ * [rightSlot] for a tile with two numbers, [leftDoubleSlot] and [rightDoubleSlot] for a double.
+ */
+data class LineLayout(
+    val tiles: List<TileBox>,
+    val leftSlot: TileBox,
+    val rightSlot: TileBox,
+    val leftDoubleSlot: TileBox = leftSlot,
+    val rightDoubleSlot: TileBox = rightSlot,
+) {
     private val all get() = tiles + leftSlot + rightSlot
     val minX get() = all.minOf { it.x }
     val maxX get() = all.maxOf { it.x + it.w }
     val minY get() = all.minOf { it.y }
     val maxY get() = all.maxOf { it.y + it.h }
+
+    /** Where the next tile of [end] goes: the double's place when [double], else the other one. */
+    fun slot(end: End, double: Boolean = false) = when (end) {
+        End.LEFT -> if (double) leftDoubleSlot else leftSlot
+        End.RIGHT -> if (double) rightDoubleSlot else rightSlot
+    }
 }
 
 /**
  * Lays the line out as on a real table: the first tile of the hand in the middle, the right arm
  * growing to the right and turning down at the edge, the left arm growing to the left and turning
  * up, so the line snakes across the table and every tile touches the one it matches.
+ *
+ * Doubles lie across the line, and the tiles on both sides of a double touch the middle of its long
+ * sides, also at the turns: the line only turns on a tile with two numbers, a double just after a
+ * turn lies across the short stretch that goes down, and the stretch then goes on straight under
+ * the middle of the double before turning back along the next row.
  */
 object DominoLayout {
     /** Cells on each side of the middle before the line turns (5 tiles to a row). */
     const val BOUND = 5f
     const val WIDTH = BOUND * 2 + 2
 
-    private class Arm(var edge: Float, var dir: Int, val down: Int) {
-        var row = 0
-        var corner = Float.NaN
-        val rowY get() = row * 2f
+    /**
+     * One arm of the line, worked out as the right arm (growing right, turning down); the left arm
+     * is the same walk turned half a turn around the middle of the table.
+     */
+    private class Arm(private val bound: Float, startsOnDouble: Boolean) {
+        /** The open end: the middle of the side the next tile touches. */
+        private var x = if (startsOnDouble) 0.5f else 1f
+        private var y = 0f
+        /** Along a row: 1 growing right, -1 growing left. */
+        private var dir = 1
+        /** On the short stretch that goes down from one row to the next. */
+        private var down = false
+        /** The last tile is a double: the next one leaves from the middle of its long side. */
+        private var afterDouble = startsOnDouble
 
-        /** The box of the next tile of this arm, moving on. [awayLeft]: the arm grows toward the line's left. */
-        fun next(awayLeft: Boolean): TileBox {
-            if (!corner.isNaN()) {
-                // Under (or above) the turn, the tile half matching it touches it.
-                val cx = corner
-                corner = Float.NaN
-                val box = if (dir < 0) TileBox(cx - 1, rowY - 0.5f, false, leftFirst(awayLeft)) else TileBox(cx, rowY - 0.5f, false, leftFirst(awayLeft))
-                edge = if (dir < 0) cx - 1 else cx + 2
-                return box
+        /** The box of the next tile of this arm, moving on; [peek] leaves the arm where it is. */
+        fun next(double: Boolean, peek: Boolean = false): TileBox {
+            val saved = arrayOf(x, y, dir.toFloat(), if (down) 1f else 0f, if (afterDouble) 1f else 0f)
+            val box = step(double)
+            if (peek) {
+                x = saved[0]; y = saved[1]; dir = saved[2].toInt(); down = saved[3] == 1f; afterDouble = saved[4] == 1f
             }
-            val fits = if (dir > 0) edge + 2 <= BOUND else edge - 2 >= -BOUND
-            if (fits) {
-                val x = if (dir > 0) edge else edge - 2
-                edge += 2 * dir
-                return TileBox(x, rowY - 0.5f, false, leftFirst(awayLeft))
-            }
-            // The turn: a tile on end at the edge, then the next row runs the other way.
-            val cx = if (dir > 0) edge else edge - 1
-            val top = if (down > 0) rowY - 0.5f else rowY - 1.5f
-            corner = cx
-            row += down
-            dir = -dir
-            // Going down, the half that touches the line so far is the top one; going up, the bottom one.
-            return TileBox(cx, top, true, leftFirst = true)
+            return box
         }
 
-        /** Which half shows [Placed.left]: the half nearer the middle on the right arm, the farther one on the left. */
-        private fun leftFirst(awayLeft: Boolean) = if (awayLeft) dir < 0 else dir > 0
+        private fun step(double: Boolean): TileBox {
+            if (down) {
+                // x is the middle of the stretch going down, y the bottom of its last tile.
+                if (double) {
+                    // Across the stretch, its middle under the tile above.
+                    afterDouble = true
+                    return TileBox(x - 1, y, false, double = true).also { y += 1 }
+                }
+                if (afterDouble) {
+                    // Straight on down from the middle of the double, then the next tile turns.
+                    afterDouble = false
+                    return TileBox(x - 0.5f, y, true).also { y += 2 }
+                }
+                // Back along the next row, the other way: the half that matches lies under the stretch.
+                dir = -dir
+                val back = x - 0.5f * dir
+                val box = TileBox(minOf(back, back + 2 * dir), y, false, leftFirst = dir > 0)
+                x = back + 2 * dir
+                y += 0.5f
+                down = false
+                return box
+            }
+            val room = bound - x * dir
+            if (double) {
+                // Across the row, its middle on the row. It always fits: it takes one cell.
+                afterDouble = true
+                return TileBox(minOf(x, x + dir), y - 1, true, double = true).also { x += dir }
+            }
+            afterDouble = false
+            if (room >= 2) {
+                return TileBox(minOf(x, x + 2 * dir), y - 0.5f, false, leftFirst = dir > 0).also { x += 2 * dir }
+            }
+            // The turn: a tile on end at the edge, its top half touching the row (the middle of a
+            // double's side when the row ends on one); the line then goes down from its bottom.
+            val box = TileBox(minOf(x, x + dir), y - 0.5f, true)
+            x += 0.5f * dir
+            y += 1.5f
+            down = true
+            return box
+        }
     }
 
-    fun layout(size: Int, leftCount: Int): LineLayout {
+    /** [box] turned half a turn around the middle of the table, as the left arm lies. */
+    private fun turned(box: TileBox) = box.copy(x = -box.x - box.w, y = -box.y - box.h)
+
+    /**
+     * Lays out [line], whose first [leftCount] tiles were played on the left of the first tile.
+     * [bound] is how many cells each row reaches from the middle before turning.
+     */
+    fun layout(line: List<Placed>, leftCount: Int, bound: Float = BOUND): LineLayout {
         val origin = TileBox(-1f, -0.5f, false)
-        if (size == 0) return LineLayout(emptyList(), origin, origin)
-        val boxes = arrayOfNulls<TileBox>(size)
-        boxes[leftCount] = origin
-        val right = Arm(1f, 1, 1)
-        for (i in leftCount + 1 until size) boxes[i] = right.next(awayLeft = false)
-        val left = Arm(-1f, -1, -1)
-        for (i in leftCount - 1 downTo 0) boxes[i] = left.next(awayLeft = true)
-        return LineLayout(boxes.map { it!! }, left.next(awayLeft = true), right.next(awayLeft = false))
+        if (line.isEmpty()) return LineLayout(emptyList(), origin, origin, origin.copy(x = -0.5f, y = -1f, vertical = true, double = true), origin.copy(x = -0.5f, y = -1f, vertical = true, double = true))
+        val first = line[leftCount]
+        val startsOnDouble = first.left == first.right
+        val boxes = arrayOfNulls<TileBox>(line.size)
+        boxes[leftCount] = if (startsOnDouble) TileBox(-0.5f, -1f, true, double = true) else origin
+        val right = Arm(bound, startsOnDouble)
+        for (i in leftCount + 1 until line.size) boxes[i] = right.next(line[i].left == line[i].right)
+        val left = Arm(bound, startsOnDouble)
+        for (i in leftCount - 1 downTo 0) boxes[i] = turned(left.next(line[i].left == line[i].right))
+        return LineLayout(
+            boxes.map { it!! },
+            leftSlot = turned(left.next(double = false, peek = true)),
+            rightSlot = right.next(double = false, peek = true),
+            leftDoubleSlot = turned(left.next(double = true, peek = true)),
+            rightDoubleSlot = right.next(double = true, peek = true),
+        )
     }
 }
 
@@ -185,20 +252,22 @@ fun DrawScope.drawDominoLine(line: List<Placed>, layout: LineLayout, cell: Float
     }
 }
 
-/** Home screen picture: a short line of tiles on the green table, turning at the edge. */
+/** Home screen picture: a short line of tiles on the green table, a double across it, turning at the edge. */
 fun dominoThumbnail(scope: DrawScope, p: Palette) = with(scope) {
     drawRect(Brush.radialGradient(listOf(p.felt.lighter(0.12f), p.feltDark.darker(0.2f)), center, size.maxDimension * 0.8f))
     val line = listOf(Placed(1, 3), Placed(3, 6), Placed(6, 6), Placed(6, 4), Placed(4, 5), Placed(5, 2))
-    // A small layout of its own: 3 tiles to a row, so the turn shows in the picture.
-    val tiles = listOf(
-        TileBox(0f, 0f, false), TileBox(2f, 0f, false), TileBox(4f, 0f, false),
-        TileBox(6f, 0f, true), TileBox(5f, 2f, false, leftFirst = false), TileBox(3f, 2f, false, leftFirst = false),
-    )
-    val cell = minOf(size.width / 7.6f, size.height / 4.8f)
-    val origin = Offset((size.width - 7f * cell) / 2, (size.height - 4.4f * cell) / 2)
-    val layout = LineLayout(tiles, tiles.first(), tiles.last())
+    // Laid out as in the game, with a short row so the turn shows in the picture.
+    val layout = DominoLayout.layout(line, 0, bound = 6.5f)
+    val minX = layout.tiles.minOf { it.x }
+    val wide = layout.tiles.maxOf { it.x + it.w } - minX
+    val minY = layout.tiles.minOf { it.y }
+    // The line, then a tile in hand under it, 1.4 cells lower.
+    val tall = layout.tiles.maxOf { it.y + it.h } - minY + 1.4f
+    val cell = minOf(size.width / (wide + 0.6f), size.height / (tall + 0.4f))
+    val origin = Offset((size.width - wide * cell) / 2 - minX * cell, (size.height - tall * cell) / 2 - minY * cell)
     drawDominoLine(line, layout, cell, origin, p)
     // A tile in hand, raised, about to be played on the 2.
     val gap = cell * 0.04f
-    drawTile(2, 2, origin + Offset(1f * cell + gap, 3.4f * cell), Size(cell * 2 - gap * 2, cell - gap * 2), p, ring = p.highlight)
+    val handY = origin.y + (layout.tiles.maxOf { it.y + it.h } + 0.4f) * cell
+    drawTile(2, 2, Offset(origin.x + (minX + 0.4f) * cell + gap, handY + gap), Size(cell * 2 - gap * 2, cell - gap * 2), p, ring = p.highlight)
 }
