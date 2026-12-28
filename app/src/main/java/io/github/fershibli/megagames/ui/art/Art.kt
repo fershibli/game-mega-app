@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -159,12 +160,35 @@ fun DrawScope.text(
     drawText(layout, topLeft = Offset(center.x - layout.size.width / 2f, center.y - layout.size.height / 2f))
 }
 
+/** Part of a card's width an overlapping card must leave uncovered for the rank and its suit to show. */
+const val CARD_INDEX_STRIP = 0.37f
+
+/** Widest a card's corner rank may be (the "10" is narrowed to fit), as a part of the card's width. */
+private const val CARD_INDEX_RANK = 0.27f
+
+/** Size of the small suit under the rank, as a part of the card's width. */
+private const val CARD_INDEX_SUIT = 0.21f
+
+/** Draws a card's rank centered on [center], narrowed (never shortened) when wider than [maxWidth]. */
+private fun DrawScope.cornerRank(measurer: TextMeasurer, value: String, center: Offset, color: Color, size: TextUnit, maxWidth: Float) {
+    val layout = measurer.measure(value, TextStyle(color = color, fontSize = size, fontWeight = FontWeight.Bold))
+    val w = layout.size.width.toFloat()
+    val topLeft = Offset(center.x - w / 2f, center.y - layout.size.height / 2f)
+    if (w <= maxWidth) {
+        drawText(layout, topLeft = topLeft)
+    } else {
+        withTransform({ scale(scaleX = maxWidth / w, scaleY = 1f, pivot = center) }) { drawText(layout, topLeft = topLeft) }
+    }
+}
+
 /** Converts a pixel height into a font size that renders at roughly that height. */
 fun DrawScope.pxToSp(px: Float): TextUnit = (px / density / fontScale).sp
 
 /**
- * Card designed for legibility: big rank in the top-left corner, big suit in the top-right corner
- * (both visible when cards overlap), and a large symbol in the middle.
+ * Card designed for legibility: big rank in the top-left corner with a small suit under it, big suit
+ * in the top-right corner, and a large symbol in the middle. The rank and its suit sit together in a
+ * narrow column ([CARD_INDEX_STRIP] of the width), so a card overlapped from the right still shows
+ * both.
  */
 fun DrawScope.drawCard(
     card: Card,
@@ -194,9 +218,16 @@ fun DrawScope.drawCard(
     val color = suitColor(card.suit, p)
     val pad = size.width * 0.08f
     val header = size.width * 0.34f
-    text(measurer, Card.rankLabel(card.rank, french), Offset(topLeft.x + pad + header * 0.42f, topLeft.y + pad + header * 0.5f), color, pxToSp(header * 0.82f))
+    // The index column (rank over its small suit) and the big suit, each a fixed distance from its edge.
+    val near = pad + header * 0.42f
+    val indexX = topLeft.x + near
+    val bigSuitX = topLeft.x + size.width - near
+    cornerRank(measurer, Card.rankLabel(card.rank, french), Offset(indexX, topLeft.y + pad + header * 0.5f), color, pxToSp(header * 0.82f), size.width * CARD_INDEX_RANK)
     // A joker has no suit: only its star and its cap.
-    if (!card.isJoker) drawSuit(card.suit, Offset(topLeft.x + size.width - pad - header * 0.42f, topLeft.y + pad + header * 0.5f), header * 0.78f, color)
+    if (!card.isJoker) {
+        drawSuit(card.suit, Offset(bigSuitX, topLeft.y + pad + header * 0.5f), header * 0.78f, color)
+        drawSuit(card.suit, Offset(indexX, topLeft.y + pad + header + size.width * 0.06f), size.width * CARD_INDEX_SUIT, color)
+    }
     val bodyCenter = Offset(topLeft.x + size.width / 2, topLeft.y + size.height * 0.62f)
     if (card.isJoker) {
         drawJesterCap(Offset(bodyCenter.x, bodyCenter.y - size.width * 0.04f), size.width * 0.74f, color, p)
