@@ -27,7 +27,7 @@ const val CARD_AUTO_STEP_MS = 140L
  */
 fun columnOffsets(faceUp: List<Boolean>, cardH: Float, top: Float, bottom: Float, scale: Float): FloatArray {
     var down = cardH * 0.13f
-    var up = cardH * 0.3f * scale.coerceIn(1f, 1.5f)
+    var up = cardH * 0.32f * scale.coerceIn(1f, 1.5f)
     val needed = faceUp.dropLast(1).sumOf { (if (it) up else down).toDouble() }.toFloat() + cardH
     val available = bottom - top
     if (needed > available && faceUp.size > 1) {
