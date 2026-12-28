@@ -188,7 +188,7 @@ fun DrawScope.pxToSp(px: Float): TextUnit = (px / density / fontScale).sp
  * Card designed for legibility: big rank in the top-left corner with a small suit under it, big suit
  * in the top-right corner, and a large symbol in the middle. The rank and its suit sit together in a
  * narrow column ([CARD_INDEX_STRIP] of the width), so a card overlapped from the right still shows
- * both. [indexOnRight] mirrors the corners for fans whose cards show their right side instead.
+ * both.
  */
 fun DrawScope.drawCard(
     card: Card,
@@ -202,7 +202,6 @@ fun DrawScope.drawCard(
     french: Boolean = false,
     shadow: Boolean = true,
     wildMark: Boolean = false,
-    indexOnRight: Boolean = false,
 ) {
     val r = size.width * 0.1f
     if (shadow) softShadow(topLeft, size, r, size.width * 0.05f, alpha = 0.22f)
@@ -221,8 +220,8 @@ fun DrawScope.drawCard(
     val header = size.width * 0.34f
     // The index column (rank over its small suit) and the big suit, each a fixed distance from its edge.
     val near = pad + header * 0.42f
-    val indexX = topLeft.x + if (indexOnRight) size.width - near else near
-    val bigSuitX = topLeft.x + if (indexOnRight) near else size.width - near
+    val indexX = topLeft.x + near
+    val bigSuitX = topLeft.x + size.width - near
     cornerRank(measurer, Card.rankLabel(card.rank, french), Offset(indexX, topLeft.y + pad + header * 0.5f), color, pxToSp(header * 0.82f), size.width * CARD_INDEX_RANK)
     // A joker has no suit: only its star and its cap.
     if (!card.isJoker) {
@@ -249,10 +248,8 @@ fun DrawScope.drawCard(
         drawSuit(card.suit, bodyCenter, size.width * 0.55f, color)
     }
     if (wildMark) {
-        // On the same side as the index, so it shows when the cards overlap.
-        val star = Offset(topLeft.x + size.width * if (indexOnRight) 0.84f else 0.16f, topLeft.y + size.height - size.width * 0.16f)
-        drawCircle(Color(0xFFD4A21F), size.width * 0.1f, star)
-        text(measurer, "★", star, Color.White, pxToSp(size.width * 0.13f))
+        drawCircle(Color(0xFFD4A21F), size.width * 0.1f, Offset(topLeft.x + size.width * 0.16f, topLeft.y + size.height - size.width * 0.16f))
+        text(measurer, "★", Offset(topLeft.x + size.width * 0.16f, topLeft.y + size.height - size.width * 0.16f), Color.White, pxToSp(size.width * 0.13f))
     }
     if (dimmed) drawRoundRect(Color.Black.copy(alpha = 0.3f), topLeft, size, CornerRadius(r))
 }
