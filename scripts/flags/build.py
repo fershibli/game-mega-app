@@ -11,7 +11,10 @@ Sources (see README.md in this folder):
     unzip flags.zip
     curl -L -O https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson
     curl -L -O https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries_ukr.geojson
-    python3 scripts/flags/build.py country-flags-main/svg ne_10m_admin_0_countries.geojson ne_10m_admin_0_countries_ukr.geojson
+    curl -L -O https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson
+    mkdir gb  # the smallest countries come from geoBoundaries (see outline.py); check_outlines.py downloads
+              # every country into gb/ as <CODE>.geojson
+    python3 scripts/flags/build.py country-flags-main/svg ne_10m_admin_0_countries.geojson ne_10m_admin_0_countries_ukr.geojson ne_10m_lakes.geojson gb
 
 Needs Python 3 with svgelements and shapely, and a JDK (for the country names).
 """
@@ -63,9 +66,9 @@ def names():
     return "\n".join(out) + "\n"
 
 
-def main(flags, ne, ne_ukr):
+def main(flags, ne, ne_ukr, lakes, gb_dir):
     os.makedirs(OUT, exist_ok=True)
-    shapes = load(ne, ne_ukr)
+    shapes = load(ne, ne_ukr, lakes, gb_dir)
     for code in INCLUDED:
         c = code.lower()
         patch = os.path.join(HERE, "patches", c + ".svg")
@@ -80,4 +83,4 @@ def main(flags, ne, ne_ukr):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:6])

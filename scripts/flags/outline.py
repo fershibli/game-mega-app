@@ -1,6 +1,7 @@
 """Country outlines for the flag quiz hint, from Natural Earth (public domain)."""
 import json
 import math
+import os
 
 from shapely.geometry import MultiPolygon, Polygon, box, shape
 from shapely.ops import unary_union
@@ -18,8 +19,21 @@ MERGE = {
 # (UN General Assembly resolution 68/262).
 FROM_UKR_VIEW = {"UA", "RU"}
 
+# Natural Earth's 1:10m map draws the smallest countries (under about 1,000 km²) with few points:
+# their outlines come from geoBoundaries (gbOpen ADM0, CC BY 4.0) instead, which is more detailed.
+FROM_GEOBOUNDARIES = {
+    "AD", "AG", "BB", "BH", "DM", "FM", "GD", "KI", "KN", "LC", "LI", "MC", "MH", "MT", "MV", "NR", "PW", "SC",
+    "SG", "SM", "ST", "TO", "TV", "VC",
+}
 
-def load(default_path, ukr_path):
+# Parts left out of a country's outline: Svalbard and Jan Mayen are not drawn with Norway.
+DROP = {"NO": lambda part: part.centroid.y > 74 or part.centroid.x < 0}
+
+# Lakes larger than this (km²) are cut out of the countries, as on a map of the land.
+LAKE_KM2 = 400
+
+
+def load(default_path, ukr_path, lakes_path=None, gb_dir=None):
     def by_code(path):
         g = json.load(open(path))
         out, by_name = {}, {}
@@ -41,6 +55,20 @@ def load(default_path, ukr_path):
         base[code] = ukr[code]
     for code, extra in MERGE.items():
         base[code] = unary_union([base[code]] + [names[n] for n in extra])
+    if gb_dir:
+        for code in sorted(FROM_GEOBOUNDARIES):
+            with open(os.path.join(gb_dir, code + ".geojson"), encoding="utf-8") as f:
+                base[code] = shape(json.load(f)["features"][0]["geometry"])
+    for code, drop in DROP.items():
+        base[code] = unary_union([p for p in parts(base[code]) if not drop(p)])
+    if lakes_path:
+        with open(lakes_path, encoding="utf-8") as f:
+            lakes = [shape(l["geometry"]).buffer(0) for l in json.load(f)["features"]]
+        lakes = [l for l in lakes if l.area * 111.32 ** 2 * math.cos(math.radians(l.centroid.y)) > LAKE_KM2]
+        for code, geom in base.items():
+            cut = [l for l in lakes if l.intersects(geom)]
+            if cut:
+                base[code] = geom.buffer(0).difference(unary_union(cut))
     return base
 
 
@@ -82,8 +110,9 @@ def centre_of(polys):
     return math.degrees(math.atan2(sy, sx)), math.degrees(math.atan2(sz, math.hypot(sx, sy)))
 
 
-def outline(geom, tolerance=1.2):
-    """The country's shape, projected, scaled so its longest side is 1000 units, as path data."""
+def frame(geom):
+    """How a country is drawn: the parts kept, the projection around them, and the scale that makes
+    the longest side 1000 units. Returns (projection, kept lon/lat parts, bounds in km, scale)."""
     raw = parts(geom)
     lon0, lat0 = centre_of([max(raw, key=lambda p: p.area)])
     f = laea(lon0, lat0)
@@ -99,8 +128,15 @@ def outline(geom, tolerance=1.2):
     f = laea(lon0, lat0)
     keep = [project(p, f) for p in keep_ll]
     allb = unary_union(keep).bounds
+    s = 1000.0 / max(allb[2] - allb[0], allb[3] - allb[1])
+    return f, keep_ll, allb, s
+
+
+def outline(geom, tolerance=1.2):
+    """The country's shape, projected, scaled so its longest side is 1000 units, as path data."""
+    f, keep_ll, allb, s = frame(geom)
+    keep = [project(p, f) for p in keep_ll]
     w, h = allb[2] - allb[0], allb[3] - allb[1]
-    s = 1000.0 / max(w, h)
     W, H = round(w * s), round(h * s)
     out = []
     for p in keep:
