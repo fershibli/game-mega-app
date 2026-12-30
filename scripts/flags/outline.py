@@ -81,7 +81,7 @@ def centre_of(polys):
     return math.degrees(math.atan2(sy, sx)), math.degrees(math.atan2(sz, math.hypot(sx, sy)))
 
 
-def outline(geom):
+def outline(geom, tolerance=1.2):
     """The country's shape, projected, scaled so its longest side is 1000 units, as path data."""
     raw = parts(geom)
     lon0, lat0 = centre_of([max(raw, key=lambda p: p.area)])
@@ -105,7 +105,7 @@ def outline(geom):
     for p in keep:
         rings = [list(p.exterior.coords)] + [list(r.coords) for r in p.interiors]
         rings = [[((x - allb[0]) * s, (y - allb[1]) * s) for x, y in ring] for ring in rings]
-        poly = Polygon(rings[0], rings[1:]).simplify(1.2, preserve_topology=True)
+        poly = Polygon(rings[0], rings[1:]).simplify(tolerance, preserve_topology=True)
         if poly.is_empty:
             continue
         for q in parts(poly) if not isinstance(poly, Polygon) else [poly]:
