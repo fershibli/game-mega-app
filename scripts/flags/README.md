@@ -16,14 +16,25 @@ countries whose flag is disputed or about to change, and countries that became i
 |---|---|---|
 | Flags | [hampusborgos/country-flags](https://github.com/hampusborgos/country-flags), SVGs from Wikimedia Commons following each country's law | Public domain (flags are not under copyright) |
 | Flag of Kyrgyzstan (2023 design) | The emblem of [lipis/flag-icons](https://github.com/lipis/flag-icons), placed on the 3:5 field in `patches/kg.svg` | MIT, see below |
-| Country outlines | [Natural Earth](https://www.naturalearthdata.com/) 1:10m admin 0 countries; Ukraine and Russia from its Ukrainian point of view | Public domain |
+| Country outlines | [Natural Earth](https://www.naturalearthdata.com/) 1:10m admin 0 countries and lakes; Ukraine and Russia from its Ukrainian point of view | Public domain |
+| Outlines of the smallest countries (under about 1,000 km², listed in `outline.py`) | [geoBoundaries](https://www.geoboundaries.org/) gbOpen ADM0, by the William & Mary geoLab (Runfola et al., 2020, *geoBoundaries: A global database of political administrative boundaries*, PLoS ONE 15(4): e0231866) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Country names | The CLDR data of the JDK (`CountryNames.java`), with the fixes in `build.py` | Unicode License |
 
 The outlines follow the United Nations: the whole island of Cyprus, Somalia with Somaliland,
 Serbia with Kosovo and Crimea in Ukraine. Each outline is projected around the country itself
 (Lambert azimuthal equal-area), so it keeps its shape without showing where it is on the map.
-Islands far from the main land (Hawaii, the Canary Islands) are left out, and tiny islands are
-drawn a little bigger so they can be seen.
+Large lakes are cut out, as on a map of the land. Islands far from the main land (Hawaii, the
+Canary Islands, Svalbard) are left out, and tiny islands are drawn a little bigger so they can be
+seen.
+
+## Checking
+
+- `check_outlines.py` draws each outline over the same country from geoBoundaries (and the
+  countries taken from geoBoundaries over Natural Earth) and measures how much they overlap.
+  Differences come from tiny islands drawn bigger, from the coarse Natural Earth shapes of the
+  smallest countries, and from the borders chosen above (Kosovo, Western Sahara, Kashmir).
+- `check_flags.py` compares each flag with another set of flags (Wikimedia Commons, flag-icons):
+  its main colours and, when both have the same proportions, its design point by point.
 
 ### flag-icons license
 
