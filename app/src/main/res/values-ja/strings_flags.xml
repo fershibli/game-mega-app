@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_flags">世界の国旗</string>
+    <string name="howto_flags">国旗を見て、4つ・6つ・8つの名前からその国をタップします。ヒントで国の形が見られます。</string>
+    <string name="flags_progress">国旗\u00A0%1$d\u00A0/\u00A0%2$d ·\u00A0正解：%3$d</string>
+    <string name="flags_question">この国旗はどの国のものでしょう？</string>
+    <string name="flags_hint_shown">これがその国の形です。</string>
+    <string name="flags_right">正解！</string>
+    <string name="flags_wrong">ちがいます。正解は%1$sです。</string>
+    <string name="flags_next">次の国旗</string>
+    <string name="flags_finish">結果を見る</string>
+    <string name="flags_result">正解：%2$d問中%1$d問。</string>
+    <string name="flags_hints_used">使ったヒント：%1$d。</string>
+    <string name="flags_flag">当てる国旗</string>
+    <string name="flags_outline">国の形</string>
+    <string name="tutorial_flags_goal">これは国旗です。どの国のものでしょう？</string>
+    <string name="tutorial_flags_options">答えはこの中のどれかです。</string>
+    <string name="tutorial_flags_hint">迷ったら、ヒントで国の形が見られます。どこにあるかは出ません。</string>
+    <string name="tutorial_flags_outline">海に浮かぶブーツの形：イタリアです。</string>
+    <string name="tutorial_flags_try">「イタリア」をタップしてください。</string>
+    <string name="tutorial_flags_status">正解の数はここに出ます。1回のゲームは国旗10問です。</string>
+    <string name="tutorial_flags_next">答えたあと、このボタンで次の国旗に進みます。</string>
+    <string name="tutorial_flags_end">かんたんは4つ、ふつうは6つ、むずかしいは8つの名前から選びます。楽しんでください！</string>
+</resources>

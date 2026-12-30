@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_flags">Banderas del mundo</string>
+    <string name="howto_flags">Mira la bandera y toca su país entre 4, 6 u 8 nombres. La pista muestra la forma del país.</string>
+    <string name="flags_progress">Bandera\u00A0%1$d\u00A0de\u00A0%2$d ·\u00A0Aciertos:\u00A0%3$d</string>
+    <string name="flags_question">¿De qué país es esta bandera?</string>
+    <string name="flags_hint_shown">Esta es la forma del país.</string>
+    <string name="flags_right">¡Correcto!</string>
+    <string name="flags_wrong">No es esa. La respuesta es %1$s.</string>
+    <string name="flags_next">Siguiente bandera</string>
+    <string name="flags_finish">Ver el resultado</string>
+    <string name="flags_result">Aciertos: %1$d de %2$d.</string>
+    <string name="flags_hints_used">Pistas usadas: %1$d.</string>
+    <string name="flags_flag">Bandera por adivinar</string>
+    <string name="flags_outline">Forma del país</string>
+    <string name="tutorial_flags_goal">Esta es una bandera. ¿De qué país es?</string>
+    <string name="tutorial_flags_options">Su país es uno de estos nombres.</string>
+    <string name="tutorial_flags_hint">¿Tienes dudas? La pista muestra la forma del país, sin mostrar dónde está.</string>
+    <string name="tutorial_flags_outline">Una bota en el mar: es Italia.</string>
+    <string name="tutorial_flags_try">Toca Italia.</string>
+    <string name="tutorial_flags_status">Aquí se cuenta cada acierto. Una partida tiene 10 banderas.</string>
+    <string name="tutorial_flags_next">Después de cada respuesta, este botón trae la siguiente bandera.</string>
+    <string name="tutorial_flags_end">Fácil ofrece 4 nombres, Medio 6 y Difícil 8. ¡Que te diviertas!</string>
+</resources>

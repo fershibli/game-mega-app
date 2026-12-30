@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_flags">世界国旗</string>
+    <string name="howto_flags">看国旗，从 4、6 或 8 个名字中点出它的国家。提示会显示这个国家的轮廓。</string>
+    <string name="flags_progress">第\u00A0%1$d\u00A0面，共\u00A0%2$d\u00A0面 · 答对：%3$d</string>
+    <string name="flags_question">这面国旗属于哪个国家？</string>
+    <string name="flags_hint_shown">这是这个国家的轮廓。</string>
+    <string name="flags_right">答对了！</string>
+    <string name="flags_wrong">不是这个。正确答案是%1$s。</string>
+    <string name="flags_next">下一面国旗</string>
+    <string name="flags_finish">查看结果</string>
+    <string name="flags_result">答对：%1$d / %2$d。</string>
+    <string name="flags_hints_used">使用的提示：%1$d。</string>
+    <string name="flags_flag">要猜的国旗</string>
+    <string name="flags_outline">国家的轮廓</string>
+    <string name="tutorial_flags_goal">这是一面国旗。它属于哪个国家？</string>
+    <string name="tutorial_flags_options">答案就在这些名字中。</string>
+    <string name="tutorial_flags_hint">拿不准？提示会显示这个国家的轮廓，但不显示它在哪里。</string>
+    <string name="tutorial_flags_outline">海里的一只靴子：这就是意大利。</string>
+    <string name="tutorial_flags_try">点“意大利”。</string>
+    <string name="tutorial_flags_status">每答对一次都记在这里。一局有 10 面国旗。</string>
+    <string name="tutorial_flags_next">每次回答后，这个按钮会带来下一面国旗。</string>
+    <string name="tutorial_flags_end">简单有 4 个名字，中等 6 个，困难 8 个。玩得开心！</string>
+</resources>

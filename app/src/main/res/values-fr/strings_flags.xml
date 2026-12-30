@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_flags">Drapeaux du monde</string>
+    <string name="howto_flags">Regardez le drapeau et touchez son pays parmi 4, 6 ou 8 noms. L’indice montre la forme du pays.</string>
+    <string name="flags_progress">Drapeau\u00A0%1$d\u00A0sur\u00A0%2$d ·\u00A0Bonnes réponses :\u00A0%3$d</string>
+    <string name="flags_question">À quel pays est ce drapeau ?</string>
+    <string name="flags_hint_shown">Voici la forme du pays.</string>
+    <string name="flags_right">Bravo !</string>
+    <string name="flags_wrong">Ce n’est pas celui-là. La réponse est %1$s.</string>
+    <string name="flags_next">Drapeau suivant</string>
+    <string name="flags_finish">Voir le résultat</string>
+    <string name="flags_result">Bonnes réponses : %1$d sur %2$d.</string>
+    <string name="flags_hints_used">Indices utilisés : %1$d.</string>
+    <string name="flags_flag">Drapeau à trouver</string>
+    <string name="flags_outline">Forme du pays</string>
+    <string name="tutorial_flags_goal">Voici un drapeau. À quel pays est-il ?</string>
+    <string name="tutorial_flags_options">Son pays est l’un de ces noms.</string>
+    <string name="tutorial_flags_hint">Un doute ? L’indice montre la forme du pays, sans montrer où il se trouve.</string>
+    <string name="tutorial_flags_outline">Une botte dans la mer : c’est l’Italie.</string>
+    <string name="tutorial_flags_try">Touchez Italie.</string>
+    <string name="tutorial_flags_status">Chaque bonne réponse est comptée ici. Une partie compte 10 drapeaux.</string>
+    <string name="tutorial_flags_next">Après chaque réponse, ce bouton montre le drapeau suivant.</string>
+    <string name="tutorial_flags_end">Facile propose 4 noms, Moyen 6 et Difficile 8. Amusez-vous bien !</string>
+</resources>

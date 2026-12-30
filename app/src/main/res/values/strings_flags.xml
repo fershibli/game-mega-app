@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_flags">Flags of the world</string>
+    <string name="howto_flags">Look at the flag and tap its country among 4, 6 or 8 names. Hint shows the shape of the country.</string>
+    <string name="flags_progress">Flag\u00A0%1$d\u00A0of\u00A0%2$d ·\u00A0Right:\u00A0%3$d</string>
+    <string name="flags_question">Which country does this flag belong to?</string>
+    <string name="flags_hint_shown">This is the shape of the country.</string>
+    <string name="flags_right">Right!</string>
+    <string name="flags_wrong">Not this one. The answer is %1$s.</string>
+    <string name="flags_next">Next flag</string>
+    <string name="flags_finish">See the result</string>
+    <string name="flags_result">Right answers: %1$d of %2$d.</string>
+    <string name="flags_hints_used">Hints used: %1$d.</string>
+    <string name="flags_flag">Flag to name</string>
+    <string name="flags_outline">Shape of the country</string>
+    <string name="tutorial_flags_goal">Here is a flag. Which country does it belong to?</string>
+    <string name="tutorial_flags_options">Its country is one of these names.</string>
+    <string name="tutorial_flags_hint">Not sure? Hint shows the shape of the country, without showing where it is.</string>
+    <string name="tutorial_flags_outline">A boot in the sea: that is Italy.</string>
+    <string name="tutorial_flags_try">Tap Italy.</string>
+    <string name="tutorial_flags_status">Each right answer is counted here. A game has 10 flags.</string>
+    <string name="tutorial_flags_next">After each answer, this button brings the next flag.</string>
+    <string name="tutorial_flags_end">Easy offers 4 names, Medium 6 and Hard 8. Have fun!</string>
+</resources>

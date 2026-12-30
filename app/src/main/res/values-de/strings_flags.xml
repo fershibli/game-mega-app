@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_flags">Flaggen der Welt</string>
+    <string name="howto_flags">Sieh dir die Flagge an und tippe ihr Land unter 4, 6 oder 8 Namen an. Der Tipp zeigt die Form des Landes.</string>
+    <string name="flags_progress">Flagge\u00A0%1$d\u00A0von\u00A0%2$d ·\u00A0Richtig:\u00A0%3$d</string>
+    <string name="flags_question">Zu welchem Land gehört diese Flagge?</string>
+    <string name="flags_hint_shown">Das ist die Form des Landes.</string>
+    <string name="flags_right">Richtig!</string>
+    <string name="flags_wrong">Diese nicht. Die Antwort ist %1$s.</string>
+    <string name="flags_next">Nächste Flagge</string>
+    <string name="flags_finish">Ergebnis ansehen</string>
+    <string name="flags_result">Richtige Antworten: %1$d von %2$d.</string>
+    <string name="flags_hints_used">Benutzte Tipps: %1$d.</string>
+    <string name="flags_flag">Gesuchte Flagge</string>
+    <string name="flags_outline">Form des Landes</string>
+    <string name="tutorial_flags_goal">Hier ist eine Flagge. Zu welchem Land gehört sie?</string>
+    <string name="tutorial_flags_options">Ihr Land ist einer dieser Namen.</string>
+    <string name="tutorial_flags_hint">Unsicher? Der Tipp zeigt die Form des Landes, ohne zu zeigen, wo es liegt.</string>
+    <string name="tutorial_flags_outline">Ein Stiefel im Meer: das ist Italien.</string>
+    <string name="tutorial_flags_try">Tippe auf Italien.</string>
+    <string name="tutorial_flags_status">Hier wird jede richtige Antwort gezählt. Eine Partie hat 10 Flaggen.</string>
+    <string name="tutorial_flags_next">Nach jeder Antwort bringt dieser Knopf die nächste Flagge.</string>
+    <string name="tutorial_flags_end">Leicht bietet 4 Namen, Mittel 6 und Schwer 8. Viel Spaß!</string>
+</resources>
