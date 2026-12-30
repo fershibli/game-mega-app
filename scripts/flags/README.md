@@ -5,7 +5,7 @@ and `names.tsv` with the country names. The app draws them on a `Canvas`; there 
 
 ## Which countries
 
-`countries.py` lists them: the 193 members of the United Nations and the Vatican, minus the ones
+`countries.py` lists them: the 193 members of the United Nations and its two observer states (the Vatican and Palestine), minus the ones
 left out (each with its reason in Portuguese, as agreed with the people who decide the product):
 countries whose flag is disputed or about to change, and countries that became independent after
 2000.

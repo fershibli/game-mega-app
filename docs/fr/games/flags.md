@@ -17,7 +17,7 @@ Un drapeau apparaît et vous choisissez son pays parmi quelques noms. Une partie
 - **Difficile :** 8 noms.
 
 ## Les pays
-- 187 pays : les membres des Nations unies et le Vatican, chacun avec son drapeau tel qu’il est aujourd’hui.
+- 188 pays : les membres des Nations unies, le Vatican et la Palestine, chacun avec son drapeau tel qu’il est aujourd’hui.
 - Sont laissés de côté les pays dont le drapeau est contesté ou sur le point de changer (Afghanistan, Biélorussie, Iran et Corée du Nord) et ceux devenus indépendants après 2000 (Soudan du Sud, Monténégro et Timor oriental).
 - L’Indonésie et Monaco, ainsi que le Tchad et la Roumanie, ont des drapeaux presque identiques : ils n’apparaissent jamais ensemble parmi les noms.
 

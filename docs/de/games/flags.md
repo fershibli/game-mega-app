@@ -17,7 +17,7 @@ Eine Flagge erscheint, und du wählst ihr Land unter einigen Namen. Eine Partie 
 - **Schwer:** 8 Namen.
 
 ## Die Länder
-- 187 Länder: die Mitglieder der Vereinten Nationen und der Vatikan, jedes mit seiner heutigen Flagge.
+- 188 Länder: die Mitglieder der Vereinten Nationen, der Vatikan und Palästina, jedes mit seiner heutigen Flagge.
 - Nicht dabei sind Länder, deren Flagge umstritten ist oder bald wechselt (Afghanistan, Belarus, Iran und Nordkorea), und die nach 2000 unabhängig gewordenen Länder (Südsudan, Montenegro und Osttimor).
 - Indonesien und Monaco sowie Tschad und Rumänien haben fast gleiche Flaggen: Sie erscheinen nie zusammen unter den Namen.
 

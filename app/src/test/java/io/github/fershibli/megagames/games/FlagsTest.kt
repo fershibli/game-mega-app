@@ -102,7 +102,7 @@ class FlagsTest {
             cells[0] to cells.drop(1)
         }
         assertEquals(Flags.COUNTRIES.toSet(), names.keys)
-        assertEquals(187, Flags.COUNTRIES.size)
+        assertEquals(188, Flags.COUNTRIES.size)
         assertEquals(Flags.COUNTRIES.size, Flags.COUNTRIES.toSet().size)
         for (code in Flags.COUNTRIES) {
             val picture = parseFlagPicture(File(assets, "${code.lowercase()}.txt").readText())

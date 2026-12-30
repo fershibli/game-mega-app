@@ -1,4 +1,5 @@
-"""The countries in the flag quiz: UN members plus the Vatican, minus the excluded ones."""
+"""The countries in the flag quiz: UN members plus the two observer states (the Vatican and
+Palestine), minus the excluded ones."""
 
 UN_MEMBERS = """
 AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD
@@ -9,7 +10,7 @@ PL PT QA KR MD RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES
 TH TL TG TO TT TN TR TM TV UG UA AE GB TZ US UY UZ VU VE VN YE ZM ZW
 """.split()
 
-OBSERVERS = ["VA"]
+OBSERVERS = ["VA", "PS"]
 
 # code: reason (pt-BR, one line)
 EXCLUDED = {

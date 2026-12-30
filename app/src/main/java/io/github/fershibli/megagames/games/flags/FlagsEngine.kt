@@ -32,7 +32,8 @@ data class FlagsState(
  * Flags of the world: a flag is shown and the player picks its country among 4, 6 or 8 names.
  * Hint shows the outline of the country, on its own, without saying where it is.
  *
- * The countries are the members of the United Nations and the Vatican, minus those whose flag is
+ * The countries are the members of the United Nations and its two observer states (the Vatican and
+ * Palestine), minus those whose flag is
  * disputed or about to change and those independent after 2000 (see scripts/flags/countries.py,
  * which builds the drawings in assets/flags/ for exactly these codes).
  */
@@ -43,7 +44,7 @@ object Flags {
         GR GD GT GN GW GY HT HN HU IS IN ID IQ IE IL IT JM JP JO KZ KE KI KW KG LA LV LB LS LR LY LI LT
         LU MG MW MY MV ML MT MH MR MU MX FM MC MN MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PA PG
         PY PE PH PL PT QA KR MD RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA ES LK SD SR
-        SE CH SY TJ TH TG TO TT TN TR TM TV UG UA AE GB TZ US UY UZ VU VE VN YE ZM ZW VA
+        SE CH SY TJ TH TG TO TT TN TR TM TV UG UA AE GB TZ US UY UZ VU VE VN YE ZM ZW VA PS
     """.trim().split(Regex("\\s+"))
 
     /** Flags that only differ in their proportions: never offered side by side. */

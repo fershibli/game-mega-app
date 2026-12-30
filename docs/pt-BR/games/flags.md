@@ -17,7 +17,7 @@ Aparece uma bandeira e você escolhe o país dela entre alguns nomes. Uma partid
 - **Difícil:** 8 nomes.
 
 ## Os países
-- 187 países: os membros das Nações Unidas e o Vaticano, cada um com a bandeira como ela é hoje.
+- 188 países: os membros das Nações Unidas, o Vaticano e a Palestina, cada um com a bandeira como ela é hoje.
 - Ficaram de fora os países com bandeira em disputa ou para mudar (Afeganistão, Belarus, Irã e Coreia do Norte) e os países que ficaram independentes depois de 2000 (Sudão do Sul, Montenegro e Timor-Leste).
 - Indonésia e Mônaco, e também Chade e Romênia, têm bandeiras quase iguais: elas nunca aparecem juntas entre os nomes.
 

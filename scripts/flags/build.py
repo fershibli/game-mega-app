@@ -34,6 +34,7 @@ NAME_FIXES = {
     "CD": ["DR Congo", "República Democrática do Congo", "República Democrática del Congo", "République démocratique du Congo",
            "Repubblica Democratica del Congo", "Demokratische Republik Kongo", "ДР Конго", "コンゴ民主共和国", "刚果（金）",
            "جمهورية الكونغو الديمقراطية"],
+    "PS": ["Palestine", "Palestina", "Palestina", "Palestine", "Palestina", "Palästina", "Палестина", "パレスチナ", "巴勒斯坦", "فلسطين"],
     "CG": ["Republic of the Congo", "República do Congo", "República del Congo", "République du Congo", "Repubblica del Congo",
            "Republik Kongo", "Республика Конго", "コンゴ共和国", "刚果（布）", "جمهورية الكونغو"],
 }

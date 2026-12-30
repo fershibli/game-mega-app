@@ -17,7 +17,7 @@ A flag appears and you pick its country among a few names. A game has **10 flags
 - **Hard:** 8 names.
 
 ## The countries
-- 187 countries: the members of the United Nations and the Vatican, each with its flag as it is today.
+- 188 countries: the members of the United Nations, the Vatican and Palestine, each with its flag as it is today.
 - Left out: countries whose flag is disputed or about to change (Afghanistan, Belarus, Iran, North Korea) and the countries that became independent after 2000 (South Sudan, Montenegro, Timor-Leste).
 - Indonesia and Monaco, and Chad and Romania, have almost the same flag: they never appear together among the names.
 

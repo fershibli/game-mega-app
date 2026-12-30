@@ -27,7 +27,8 @@ def load(default_path, ukr_path):
             p = f["properties"]
             by_name[p["ADMIN"]] = shape(f["geometry"])
             code = p["ISO_A2_EH"]
-            if code == "-99" or p["TYPE"] in ("Dependency", "Lease", "Indeterminate"):
+            # Palestine is "indeterminate" in Natural Earth; it is in the quiz as a UN observer state.
+            if code == "-99" or (p["TYPE"] in ("Dependency", "Lease", "Indeterminate") and code != "PS"):
                 continue
             geom = shape(f["geometry"])
             if code not in out or geom.area > out[code].area:

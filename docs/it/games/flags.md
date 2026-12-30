@@ -17,7 +17,7 @@ Appare una bandiera e scegli il suo paese tra alcuni nomi. Una partita ha **10 b
 - **Difficile:** 8 nomi.
 
 ## I paesi
-- 187 paesi: i membri delle Nazioni Unite e il Vaticano, ognuno con la bandiera com’è oggi.
+- 188 paesi: i membri delle Nazioni Unite, il Vaticano e la Palestina, ognuno con la bandiera com’è oggi.
 - Restano fuori i paesi con la bandiera contesa o sul punto di cambiare (Afghanistan, Bielorussia, Iran e Corea del Nord) e quelli diventati indipendenti dopo il 2000 (Sud Sudan, Montenegro e Timor Est).
 - Indonesia e Monaco, e anche Ciad e Romania, hanno bandiere quasi uguali: non compaiono mai insieme tra i nomi.
 
