@@ -185,7 +185,8 @@ private fun FlagsScreen(state: MutableState<FlagsState>, host: GameHost) {
         if (picture == null) {
             LoadingBox(Modifier.fillMaxSize())
         } else {
-            val flagDescription = stringResource(R.string.flags_flag)
+            // Screen readers hear that the outline is showing too.
+            val flagDescription = stringResource(R.string.flags_flag) + if (s.hinted) ". " + stringResource(R.string.flags_outline) else ""
             val edgeWidth = with(LocalDensity.current) { (if (p.strongOutlines) 3.dp else 1.dp).toPx() }
             Canvas(
                 Modifier
