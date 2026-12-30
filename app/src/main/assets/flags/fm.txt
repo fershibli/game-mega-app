@@ -1,0 +1,44 @@
+flag 1000 526
+F #75b2dd n M0 0h1000v526h-1000z
+F #ffffff n M500 53l-16 50 25 8
+F #ffffff n M500 53l16 50-25 8
+F #ffffff n M550 89h-53v26
+F #ffffff n M550 89l-43 31-15-21
+F #ffffff n M531 148l-16-50-25 8
+F #ffffff n M531 148l-43-31 16-21
+F #ffffff n M469 148l43-31-16-21
+F #ffffff n M469 148l16-50 25 8
+F #ffffff n M450 89l43 31 15-21
+F #ffffff n M450 89h53v26
+F #ffffff n M711 263l-51-16-8 25
+F #ffffff n M711 263l-51 16-8-25
+F #ffffff n M674 313v-52h-26
+F #ffffff n M674 313l-31-42 22-16
+F #ffffff n M615 294l50-16-8-25
+F #ffffff n M615 294l31-42 22 15
+F #ffffff n M615 232l31 43 22-16
+F #ffffff n M615 232l50 16-8 26
+F #ffffff n M674 213l-31 43 22 15
+F #ffffff n M674 213v53h-26
+F #ffffff n M500 474l16-50-25-9
+F #ffffff n M500 474l-16-50 25-9
+F #ffffff n M450 437h53v-26
+F #ffffff n M450 437l43-31 15 22
+F #ffffff n M469 378l16 51 25-9
+F #ffffff n M469 378l43 31-16 22
+F #ffffff n M531 378l-43 31 16 22
+F #ffffff n M531 378l-16 51-25-9
+F #ffffff n M550 437l-43-31-15 22
+F #ffffff n M550 437h-53v-26
+F #ffffff n M289 263l51 16 8-25
+F #ffffff n M289 263l51-16 8 25
+F #ffffff n M326 213v53h26
+F #ffffff n M326 213l31 43-22 15
+F #ffffff n M385 232l-50 16 8 26
+F #ffffff n M385 232l-31 43-22-16
+F #ffffff n M385 294l-31-42-22 15
+F #ffffff n M385 294l-50-16 8-25
+F #ffffff n M326 313l31-42-22-16
+F #ffffff n M326 313v-52h26
+outline 1000 591
+M1001 263l3 7-4 7-14-2 10-12zm-346-112l5 3 1 5-3 1 1 5-6 1-6-1-1-7-3-2 0-3 4-3zm-487-37l12 0 1 12-18-2 13-5zm18 7l8-11 10 1zm209 467l18 2-15 4zm1 7l-8-14 18 4zm4-16l10 16-18-8zm16-188l-18-5 15-12zm-21-14l18 5-16 9zm-82-98l8-10 10-2-1 4zm273-41l-17 3-1-5zm-573-66l-11-4 10-14zm620 6l-12-9 18-8zm-441-47l-1-12 0-6 4 7zm-190-4l-9-18 13 3zm88-86l-4-18 8 2zm-56-3l0-13 8-5 1 4zm39-31l-13-10 18-1z
