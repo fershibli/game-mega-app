@@ -195,9 +195,9 @@ fun flagsThumbnail(scope: DrawScope, p: Palette) = with(scope) {
     val s = minOf(size.width, size.height)
     val origin = Offset((size.width - s) / 2, (size.height - s) / 2)
     fun at(x: Float, y: Float) = origin + Offset(x * s, y * s)
-    val flagW = s * 0.5f
+    val flagW = s * 0.42f
     val edge = if (p.strongOutlines) p.text else Color.Black.copy(alpha = 0.35f)
-    val cards = listOf(Triple(THUMB_JAPAN, -14f, at(0.32f, 0.36f)), Triple(THUMB_CANADA, -4f, at(0.38f, 0.46f)), Triple(THUMB_ITALY, 8f, at(0.44f, 0.58f)))
+    val cards = listOf(Triple(THUMB_JAPAN, -14f, at(0.24f, 0.22f)), Triple(THUMB_CANADA, -3f, at(0.32f, 0.36f)), Triple(THUMB_ITALY, 8f, at(0.42f, 0.5f)))
     for ((picture, angle, centre) in cards) {
         val h = flagW / picture.ratio
         val rect = Rect(centre - Offset(flagW / 2, h / 2), Size(flagW, h))
@@ -206,7 +206,7 @@ fun flagsThumbnail(scope: DrawScope, p: Palette) = with(scope) {
             drawFlag(picture, rect, edge, if (p.strongOutlines) s * 0.008f else s * 0.004f)
         }
     }
-    val panel = Rect(at(0.66f, 0.2f), Size(s * 0.3f, s * 0.36f))
+    val panel = Rect(at(0.67f, 0.1f), Size(s * 0.3f, s * 0.38f))
     drawRoundRect(p.surfaceAlt, panel.topLeft, panel.size, CornerRadius(s * 0.04f))
     drawRoundRect(p.outline, panel.topLeft, panel.size, CornerRadius(s * 0.04f), style = Stroke(if (p.strongOutlines) s * 0.012f else s * 0.005f))
     drawOutlinePath(THUMB_ITALY_OUTLINE, Size(842f, 1000f), panel.deflate(s * 0.035f), p.text, null)
