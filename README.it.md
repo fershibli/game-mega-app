@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**65 giochi classici in una piccola app Android che rispetta la tua privacy, pensata per le persone anziane.**
+**66 giochi classici in una piccola app Android che rispetta la tua privacy, pensata per le persone anziane.**
 
-Carte (13) · Giochi da tavolo (15) · Rompicapo (27) · Giochi di abilità (5) · Passatempi (5)
+Carte (13) · Giochi da tavolo (15) · Rompicapo (28) · Giochi di abilità (5) · Passatempi (5)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · **Italiano** · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -41,7 +41,7 @@ Carte (13) · Giochi da tavolo (15) · Rompicapo (27) · Giochi di abilità (5) 
 <td width="300" valign="top"><img src="docs/screenshots/readme/tour.webp" width="280" alt="Un breve giro tra le categorie, fino ad aprire Cucciolo"></td>
 <td valign="top">
 
-- **65 giochi** in cinque categorie, quasi tutti con i livelli **Facile / Medio / Difficile**.
+- **66 giochi** in cinque categorie, quasi tutti con i livelli **Facile / Medio / Difficile**.
 - **I rompicapi vengono creati sul momento** (Sudoku, Mahjong, Tubi, Unisci i colori, Cruciverba…), quindi non si ripetono mai, e ognuno di essi **si può sempre risolvere**.
 - **Avversari al computer** in tutti i giochi di carte e da tavolo con avversari, oppure **passatevi il telefono** per giocare con altre persone.
 - **Zoom con due dita in ogni gioco**, più lo zoom con un dito solo nella modalità una mano.
@@ -107,7 +107,7 @@ Carte (13) · Giochi da tavolo (15) · Rompicapo (27) · Giochi di abilità (5) 
 </tr>
 </table>
 
-### 🧩 Rompicapo · 27
+### 🧩 Rompicapo · 28
 
 <table>
 <tr>
@@ -148,7 +148,7 @@ Carte (13) · Giochi da tavolo (15) · Rompicapo (27) · Giochi di abilità (5) 
 <tr>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/parking.png" width="140" alt="Parcheggio"><br><sub><b>Parcheggio</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/bottles.png" width="140" alt="Bottiglie colorate"><br><sub><b>Bottiglie colorate</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/flags.png" width="140" alt="Bandiere del mondo"><br><sub><b>Bandiere del mondo</b></sub></td>
 <td width="20%"></td>
 <td width="20%"></td>
 </tr>

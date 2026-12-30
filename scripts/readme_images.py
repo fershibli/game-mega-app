@@ -46,7 +46,7 @@ GAMES = {
         ("nonogram", "game_nonogram"), ("kakuro", "game_kakuro"), ("killer", "game_killer"), ("wordsearch", "game_wordsearch"),
         ("anagram", "game_anagram"), ("dayword", "game_dayword"), ("guessword", "game_guessword"), ("cryptogram", "game_cryptogram"),
         ("maze", "game_maze"), ("lights", "game_lights"), ("boxes", "game_boxes"), ("merge", "game_merge"),
-        ("tangram", "game_tangram"), ("parking", "game_parking"), ("bottles", "game_bottles"),
+        ("tangram", "game_tangram"), ("parking", "game_parking"), ("bottles", "game_bottles"), ("flags", "game_flags"),
     ],
     "dexterity": [
         ("snake", "game_snake"), ("pinball", "game_pinball"), ("crossing", "game_crossing"), ("waterrings", "game_waterrings"),

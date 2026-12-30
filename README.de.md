@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**65 klassische Spiele in einer kleinen, privaten Android-App — gemacht für ältere Menschen.**
+**66 klassische Spiele in einer kleinen, privaten Android-App — gemacht für ältere Menschen.**
 
-Karten (13) · Brettspiele (15) · Rätsel (27) · Geschicklichkeitsspiele (5) · Zeitvertreib (5)
+Karten (13) · Brettspiele (15) · Rätsel (28) · Geschicklichkeitsspiele (5) · Zeitvertreib (5)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Deutsch** · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -41,7 +41,7 @@ Karten (13) · Brettspiele (15) · Rätsel (27) · Geschicklichkeitsspiele (5) �
 <td width="300" valign="top"><img src="docs/screenshots/readme/tour.webp" width="280" alt="Ein kurzer Rundgang durch die Kategorien bis zum Öffnen von Tierfreund"></td>
 <td valign="top">
 
-- **65 Spiele** in fünf Kategorien, die meisten in **Leicht / Mittel / Schwer**.
+- **66 Spiele** in fünf Kategorien, die meisten in **Leicht / Mittel / Schwer**.
 - **Rätsel werden jedes Mal neu erzeugt** (Sudoku, Mahjong, Rohre, Farben verbinden, Kreuzworträtsel…), sie wiederholen sich also nie — und jedes erzeugte Rätsel ist **garantiert lösbar**.
 - **Computergegner** in allen Karten- und Brettspielen mit Gegnern, oder ihr **gebt das Telefon weiter** und spielt mit anderen Menschen.
 - **Zoomen mit zwei Fingern in jedem Spiel**, dazu Zoom mit einem Finger im Einhand-Modus.
@@ -107,7 +107,7 @@ Karten (13) · Brettspiele (15) · Rätsel (27) · Geschicklichkeitsspiele (5) �
 </tr>
 </table>
 
-### 🧩 Rätsel · 27
+### 🧩 Rätsel · 28
 
 <table>
 <tr>
@@ -148,7 +148,7 @@ Karten (13) · Brettspiele (15) · Rätsel (27) · Geschicklichkeitsspiele (5) �
 <tr>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/parking.png" width="140" alt="Parkplatz"><br><sub><b>Parkplatz</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/bottles.png" width="140" alt="Farbflaschen"><br><sub><b>Farbflaschen</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/flags.png" width="140" alt="Flaggen der Welt"><br><sub><b>Flaggen der Welt</b></sub></td>
 <td width="20%"></td>
 <td width="20%"></td>
 </tr>

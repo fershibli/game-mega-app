@@ -2,9 +2,9 @@
 
 # Mili Games
 
-**65 juegos clásicos en una aplicación Android pequeña y privada, pensada para personas mayores.**
+**66 juegos clásicos en una aplicación Android pequeña y privada, pensada para personas mayores.**
 
-Cartas (13) · Juegos de mesa (15) · Rompecabezas (27) · Juegos de destreza (5) · Pasatiempos (5)
+Cartas (13) · Juegos de mesa (15) · Rompecabezas (28) · Juegos de destreza (5) · Pasatiempos (5)
 
 🌐 [English](README.md) · [Português](README.pt-BR.md) · **Español** · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -41,7 +41,7 @@ Cartas (13) · Juegos de mesa (15) · Rompecabezas (27) · Juegos de destreza (5
 <td width="300" valign="top"><img src="docs/screenshots/readme/tour.webp" width="280" alt="Un recorrido rápido por las categorías, hasta abrir Mascotita"></td>
 <td valign="top">
 
-- **65 juegos** en cinco categorías, la mayoría con **Fácil / Medio / Difícil**.
+- **66 juegos** en cinco categorías, la mayoría con **Fácil / Medio / Difícil**.
 - **Los retos se generan al momento** (Sudoku, Mahjong, Tuberías, Une los colores, Crucigrama…), así que nunca se repiten, y todos **tienen solución garantizada**.
 - **Rivales en el ordenador** en todos los juegos de cartas y de tablero con rival, o **pasa el teléfono** para jugar con otras personas.
 - **Zoom con dos dedos en todos los juegos**, y zoom con un dedo en el modo una mano.
@@ -107,7 +107,7 @@ Cartas (13) · Juegos de mesa (15) · Rompecabezas (27) · Juegos de destreza (5
 </tr>
 </table>
 
-### 🧩 Rompecabezas · 27
+### 🧩 Rompecabezas · 28
 
 <table>
 <tr>
@@ -148,7 +148,7 @@ Cartas (13) · Juegos de mesa (15) · Rompecabezas (27) · Juegos de destreza (5
 <tr>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/parking.png" width="140" alt="Aparcamiento"><br><sub><b>Aparcamiento</b></sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/readme/games/bottles.png" width="140" alt="Botellas de colores"><br><sub><b>Botellas de colores</b></sub></td>
-<td width="20%"></td>
+<td align="center" width="20%"><img src="docs/screenshots/readme/games/flags.png" width="140" alt="Banderas del mundo"><br><sub><b>Banderas del mundo</b></sub></td>
 <td width="20%"></td>
 <td width="20%"></td>
 </tr>
