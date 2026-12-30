@@ -2256,6 +2256,36 @@ class ScreenshotTest {
     @Test fun canastraClassicAr() = CanastraUiTest.classicHost().let { host -> shot("game_canastra_classic_ar", Settings(language = io.github.fershibli.megagames.core.AppLanguage.ARABIC)) { GameContent(GameId.CANASTRA, host) } }
     @Test fun canastraStartPt() = startShot("start_canastra_pt", GameId.CANASTRA, GameChoices(variant = GameId.CANASTRA.variant(null), table = GameId.CANASTRA.tables[0]), Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE), scrollTo = "start-rules")
     @Test fun tutorialCanastraPt() = lessonShot("tutorial_canastra_pt", GameId.CANASTRA, io.github.fershibli.megagames.games.canastra.canastraTutorial, tryStep = 2)
+
+    /** The flag quiz restored at a chosen moment ([state]), with the title bar as in the app. */
+    private fun flagsShot(name: String, state: io.github.fershibli.megagames.games.flags.FlagsState, difficulty: Difficulty, settings: Settings = Settings()) {
+        val host = FlagsUiTest.host(state, null, difficulty)
+        rule.setContent {
+            MegaGamesTheme(settings) {
+                Column(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
+                    TopBar(stringResource(GameId.FLAGS.title), {})
+                    Box(Modifier.weight(1f)) { GameContent(GameId.FLAGS, host) }
+                }
+            }
+        }
+        rule.waitUntil(60_000) { rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)).fetchSemanticsNodes().isEmpty() }
+        rule.waitForIdle()
+        rule.mainClock.advanceTimeBy(1_000)
+        rule.waitForIdle()
+        save(name)
+    }
+    private val flagsPt = Settings(language = io.github.fershibli.megagames.core.AppLanguage.PORTUGUESE)
+    @Test fun flags() = flagsShot("game_flags", FlagsUiTest.chile(), Difficulty.MEDIUM)
+    @Test fun flagsPt() = flagsShot("game_flags_pt", FlagsUiTest.kenya(), Difficulty.EASY, flagsPt)
+    @Test fun flagsHintPt() = flagsShot("game_flags_hint_pt", FlagsUiTest.chile(), Difficulty.MEDIUM, flagsPt)
+    @Test fun flagsWrongPt() = flagsShot("game_flags_wrong_pt", FlagsUiTest.mexico(), Difficulty.HARD, flagsPt)
+    @Test fun flagsNepalDarkPt() = flagsShot("game_flags_nepal_dark_pt", FlagsUiTest.nepal(), Difficulty.MEDIUM, flagsPt.copy(darkMode = true))
+    @Test fun flagsBigTextPt() = flagsShot("game_flags_big_text_pt", FlagsUiTest.longNames(), Difficulty.HARD, flagsPt.copy(fontScale = Settings.SCALE_MAX))
+    @Test fun flagsHighContrastPt() = flagsShot("game_flags_high_contrast_pt", FlagsUiTest.chile(), Difficulty.MEDIUM, flagsPt.copy(colorMode = io.github.fershibli.megagames.core.ColorMode.HIGH_CONTRAST))
+    @Test fun flagsColorblind() = flagsShot("game_flags_colorblind", FlagsUiTest.mexico(), Difficulty.HARD, Settings(colorMode = io.github.fershibli.megagames.core.ColorMode.COLORBLIND))
+    @Test fun flagsAr() = flagsShot("game_flags_ar", FlagsUiTest.kenya(), Difficulty.EASY, Settings(language = io.github.fershibli.megagames.core.AppLanguage.ARABIC))
+    @Test fun flagsStartPt() = startShot("start_flags_pt", GameId.FLAGS, GameChoices(), flagsPt)
+    @Test fun tutorialFlagsPt() = lessonShot("tutorial_flags_pt", GameId.FLAGS, io.github.fershibli.megagames.games.flags.flagsTutorial, tryStep = 4)
 }
 
 /** When the pictures of a delivered order are taken: the stamp has landed, and half way out. */
