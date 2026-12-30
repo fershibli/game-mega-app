@@ -173,6 +173,7 @@ enum class GameId(
     DOMINO("domino", R.string.game_domino, R.string.howto_domino, GameCategory.BOARD, takeTurns = true, tables = listOf(TableSize(2), TableSize(4, R.string.domino_table_pairs))),
     TRANCA("tranca", R.string.game_tranca, R.string.howto_tranca, GameCategory.CARDS, takeTurns = true, tables = listOf(TableSize(2), TableSize(4, R.string.buraco_table_pairs, 2))),
     CANASTRA("canastra", R.string.game_canastra, R.string.howto_canastra, GameCategory.CARDS, io.github.fershibli.megagames.games.canastra.Canastra.VARIANTS, takeTurns = true, tables = listOf(TableSize(2), TableSize(4, R.string.buraco_table_pairs, 2))),
+    FLAGS("flags", R.string.game_flags, R.string.howto_flags, GameCategory.PUZZLES),
     ;
 
     fun variant(key: String?): GameVariant? = variants.firstOrNull { it.key == key } ?: variants.firstOrNull()
