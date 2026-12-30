@@ -90,6 +90,9 @@ class TutorialTest {
     @Test
     fun theCanastraLessonIsFollowedToTheEndTakingThePile() = followToTheEnd(GameId.CANASTRA)
 
+    @Test
+    fun theFlagsLessonIsFollowedToTheEndWithTheHintShowingItaly() = followToTheEnd(GameId.FLAGS)
+
     private fun followToTheEnd(game: GameId) {
         rule.mainClock.autoAdvance = false
         val guide = TutorialGuide()
@@ -169,6 +172,7 @@ class TutorialTest {
         assertNotNull(tutorialOf(GameId.DOMINO))
         assertNotNull(tutorialOf(GameId.TRANCA))
         assertNotNull(tutorialOf(GameId.CANASTRA))
+        assertNotNull(tutorialOf(GameId.FLAGS))
         assertEquals(null, tutorialOf(GameId.CHESS))
     }
 }
