@@ -10,7 +10,7 @@ A patience game with two decks (104 cards) on ten columns. Build runs from **Kin
 - You can put a card on any card **one rank higher**, whatever its suit (a 6 on any 7). Any card or run can go on an empty column.
 - Cards move together only when they are in order **of the same suit**. Tap a card: it moves with the cards on top of it to the best place. Tap it again to try the next place.
 - When a face-down card is uncovered, it turns over by itself.
-- Tap the **deck** (in the corner on the side of your thumb) to deal a new row: one card on every column. You have five rows. By the classic rule, you can only deal when **no column is empty**: if you try, the game tells you to fill the empty column first.
+- Tap the **deck** (in the corner on the side of your thumb) to deal a new row: one card on every column. You have five rows. By the classic rule, you can only deal when **no column is empty**: if you try, the game tells you to fill the empty column first. When fewer cards are left on the table than there are columns, you can deal anyway.
 - **Undo** takes back moves, **Hint** shows a useful move (or tells you to deal). If no useful move is left and the deck is empty, the game says so: you can undo some moves, give up or keep looking.
 
 ## The rules you can choose

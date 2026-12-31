@@ -10,7 +10,7 @@ Un solitario con due mazzi (104 carte) su dieci colonne. Forma scale **dal Re al
 - Puoi mettere una carta su qualsiasi carta **di un valore più alto**, di qualunque seme (un 6 su qualsiasi 7). Qualsiasi carta o scala può andare in una colonna vuota.
 - Le carte si spostano insieme solo se sono in ordine **dello stesso seme**. Tocca una carta: va, con le carte sopra, nel posto migliore. Toccala di nuovo per provare il posto successivo.
 - Quando una carta coperta resta libera, si gira da sola.
-- Tocca il **mazzo** (nell’angolo dal lato del tuo pollice) per distribuire una nuova fila: una carta su ogni colonna. Le file sono cinque. Secondo la regola classica, si può distribuire solo quando **nessuna colonna è vuota**: se ci provi, il gioco ti chiede prima di riempire la colonna vuota.
+- Tocca il **mazzo** (nell’angolo dal lato del tuo pollice) per distribuire una nuova fila: una carta su ogni colonna. Le file sono cinque. Secondo la regola classica, si può distribuire solo quando **nessuna colonna è vuota**: se ci provi, il gioco ti chiede prima di riempire la colonna vuota. Quando sul tavolo restano meno carte delle colonne, puoi distribuire lo stesso.
 - **Annulla mossa** torna indietro, **Suggerimento** mostra una mossa utile (o ti dice di distribuire). Se non restano mosse utili e il mazzo è finito, il gioco te lo dice: puoi annullare alcune mosse, arrenderti o continuare a cercare.
 
 ## Le regole che puoi scegliere

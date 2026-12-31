@@ -13,6 +13,7 @@ import io.github.fershibli.megagames.games.spider.SpiderState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Ignore
 import org.junit.Test
@@ -24,6 +25,7 @@ import kotlin.random.Random
  */
 class LessPlayedEdgeCasesTest {
     private fun up(suit: Suit, rank: Int, deck: Int = 0) = TCard(Card(suit, rank, deck), true)
+    private fun down(suit: Suit, rank: Int, deck: Int = 0) = TCard(Card(suit, rank, deck), false)
 
     /** Six runs done and three rows dealt: 104 - 78 - 20 = 6 cards left on the table, 20 in the stock. */
     private fun spiderWithFewCards(): SpiderState {
@@ -34,12 +36,12 @@ class LessPlayedEdgeCasesTest {
 
     @Test
     fun spiderStillBlocksDealingOverAnEmptyColumnWhenThereAreEnoughCards() {
-        val tableau = (0 until Spider.COLUMNS).map { c -> if (c == 0) emptyList() else listOf(up(Suit.SPADES, 13, c % 2)) }
+        val tableau = (0 until Spider.COLUMNS).map { c -> if (c == 0) emptyList() else listOf(down(Suit.HEARTS, c), up(Suit.SPADES, 13, c % 2)) }
         val s = SpiderState(1, List(10) { Card(Suit.SPADES, 1, 0) }, tableau)
         assertFalse(s.canDeal)
+        assertNull(Spider.dealRow(s))
     }
 
-    @Ignore("Bug: with fewer than ten cards left on the table a column is always empty, so the stock can never be dealt and the game cannot be finished")
     @Test
     fun spiderCanDealWhenThereAreFewerCardsThanColumns() {
         val s = spiderWithFewCards()
