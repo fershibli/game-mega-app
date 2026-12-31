@@ -36,6 +36,9 @@ object Parking {
     const val SIZE = 6
     const val EXIT_ROW = 2
 
+    /** Arrangements explored when making a new puzzle, at most. */
+    private const val SEARCH_LIMIT = 60_000
+
     /** Fewest moves wanted for each level. */
     fun range(d: Difficulty): IntRange = when (d) {
         Difficulty.EASY -> 3..7
@@ -157,7 +160,7 @@ object Parking {
             val start = key(positions)
             seen += start
             queue.add(start)
-            while (queue.isNotEmpty() && seen.size < 60_000) {
+            while (queue.isNotEmpty() && seen.size < SEARCH_LIMIT) {
                 search.forEachNeighbour(queue.remove()) { k -> if (seen.add(k)) queue.add(k) }
             }
             // Fewest moves out from each arrangement, working back from every way out at once.
@@ -181,7 +184,12 @@ object Parking {
             val fits = dist.entries.filter { it.value in want }
             if (fits.isEmpty()) continue
             val chosen = if (d == Difficulty.HARD) fits.maxBy { it.value } else fits[random.nextInt(fits.size)]
-            return ParkingState(vehicles, search.decode(chosen.key), par = chosen.value)
+            val from = search.decode(chosen.key)
+            // When the search above stopped at its limit, a shorter way out can pass through
+            // arrangements it never reached: count the fewest moves again with the full search.
+            val par = if (seen.size < SEARCH_LIMIT) chosen.value else solve(vehicles, from)?.size ?: continue
+            if (par !in want) continue
+            return ParkingState(vehicles, from, par = par)
         }
     }
 

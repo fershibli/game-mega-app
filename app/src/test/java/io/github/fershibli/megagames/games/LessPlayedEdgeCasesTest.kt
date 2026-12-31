@@ -66,7 +66,6 @@ class LessPlayedEdgeCasesTest {
         }
     }
 
-    @Ignore("Bug: the search for a new puzzle stops at 60,000 arrangements, so the fewest moves shown can be higher than the real shortest way out")
     @Test
     fun parkingFewestMovesMatchesTheShortestWayOut() {
         for (d in listOf(Difficulty.MEDIUM, Difficulty.HARD)) for (seed in 1..12) {
