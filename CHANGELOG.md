@@ -153,6 +153,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - **The same start page for every game, with shorter texts**: each game's page opens with one card holding its picture (centered and smaller), a short sentence on what to do and **Learn to play**, so the first question shows right under it and it is clear there is more to choose. The sentences now give the goal and the main move in three lines or fewer, in all 10 languages; the full rules stay on **Learn to play**.
 
 ### Fixed
+- **Merge and Pairs, no 1000 on the screen**: like Dots and the Farm, the score now steps over any number with 1000 in it.
 - **Parking, the right fewest moves**: on bigger lots the "fewest" shown at the end could be a few moves more than the real shortest way out, and a Medium lot could be offered as Hard. The fewest moves are now counted with the full search whenever the quick one stopped early.
 - **A draw is a draw**: in Reversi, Mancala, Morris, Gomoku, Four in a row, Checkers, Chess, Xiangqi, Shogi and Janggi against the computer, a draw used to end with "Game over", the losing buzz and a loss in a best-of match. It now says **It's a draw**, buzzes gently and does not count in the match score.
 - **Spider, never stuck with cards left in the deck**: with fewer cards on the table than columns, some column is always empty, so the deck could never be dealt again and the game could not be finished. Now the deck can be dealt in that case.
