@@ -149,7 +149,7 @@ private fun CheckersScreen(state: MutableState<CheckersState>, host: GameHost, r
                     else -> context.getString(if (s.winner == Checkers.PLAYER) R.string.checkers_ai_no_moves else R.string.checkers_you_no_moves)
                 }
                 pace.wait(700)
-                host.finish(GameOutcome(s.winner == Checkers.PLAYER, detail))
+                host.finish(GameOutcome(s.winner == Checkers.PLAYER, detail, draw = s.reason == 3))
             }
             // In a lesson the computer answers with its first legal move, which the lesson's
             // position is built around, and only then is the player's move counted as done.

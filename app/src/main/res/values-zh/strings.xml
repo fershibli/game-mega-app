@@ -65,6 +65,8 @@
     <string name="win_message">你赢了！🎉</string>
     <string name="lose_title">游戏结束</string>
     <string name="lose_message">这次没成功，再试一次吧？</string>
+    <string name="draw_title">平局</string>
+    <string name="draw_message">这次没有人赢。再来一局吧？</string>
     <string name="play_again">再玩一次</string>
     <string name="undo">撤销</string>
     <string name="hint">提示</string>

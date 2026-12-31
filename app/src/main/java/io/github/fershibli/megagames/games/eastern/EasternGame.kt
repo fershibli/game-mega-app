@@ -214,7 +214,7 @@ private fun EasternScreen(state: MutableState<EasternState>, host: GameHost, rul
                 val winner = if (ending.winner >= 0) "\n" + context.getString(rules.sides[ending.winner].wins) else ""
                 host.finish(GameOutcome(true, context.getString(detail) + winner, shared = true))
             } else {
-                host.finish(GameOutcome(ending.winner == 0, context.getString(detail)))
+                host.finish(GameOutcome(ending.winner == 0, context.getString(detail), draw = ending.winner < 0))
             }
         } else if (!humanTurn) {
             pace.wait(500)

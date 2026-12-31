@@ -111,7 +111,7 @@ private fun ReversiScreen(state: MutableState<ReversiState>, host: GameHost) {
             host.finish(GameOutcome(true, winner + "\n" + context.getString(R.string.reversi_score_together, mine, theirs), shared = true))
         } else if (s.turn == 0) {
             val detail = context.getString(R.string.score_line, mine, theirs)
-            host.finish(GameOutcome(mine > theirs, if (mine == theirs) context.getString(R.string.reversi_tie) + "\n" + detail else detail))
+            host.finish(GameOutcome(mine > theirs, if (mine == theirs) context.getString(R.string.reversi_tie) + "\n" + detail else detail, draw = mine == theirs))
         } else if (s.turn == Reversi.AI && !together) {
             pace.wait(650)
             val move = withContext(Dispatchers.Default) { Reversi.bestMove(board, Reversi.AI, host.difficulty, Random.Default) }

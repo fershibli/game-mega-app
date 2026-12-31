@@ -65,6 +65,8 @@
     <string name="win_message">¡Has ganado! 🎉</string>
     <string name="lose_title">Fin del juego</string>
     <string name="lose_message">Esta vez no. ¿Lo intentamos otra vez?</string>
+    <string name="draw_title">Empate</string>
+    <string name="draw_message">Esta vez nadie ganó. ¿Jugamos otra partida?</string>
     <string name="play_again">Jugar otra vez</string>
     <string name="undo">Deshacer</string>
     <string name="hint">Pista</string>

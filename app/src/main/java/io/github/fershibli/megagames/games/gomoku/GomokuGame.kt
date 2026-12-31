@@ -112,7 +112,7 @@ private fun GomokuScreen(state: MutableState<GomokuState>, host: GameHost) {
                     Gomoku.EMPTY -> R.string.gomoku_draw
                     else -> R.string.gomoku_lose
                 }
-                host.finish(GameOutcome(pos.winner == human, res.getString(detail)))
+                host.finish(GameOutcome(pos.winner == human, res.getString(detail), draw = pos.winner == Gomoku.EMPTY))
             }
             pos.toMove == s.computer && !together -> {
                 pace.wait(AI_DELAY_MS)

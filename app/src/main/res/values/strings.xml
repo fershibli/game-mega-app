@@ -70,6 +70,8 @@
     <string name="win_message">You won! 🎉</string>
     <string name="lose_title">Game over</string>
     <string name="lose_message">Not this time. How about another try?</string>
+    <string name="draw_title">It\'s a draw</string>
+    <string name="draw_message">Nobody won this time. How about another game?</string>
     <string name="play_again">Play again</string>
     <string name="undo">Undo</string>
     <string name="hint">Hint</string>

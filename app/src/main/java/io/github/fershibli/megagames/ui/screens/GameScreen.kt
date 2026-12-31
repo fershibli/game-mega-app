@@ -101,7 +101,7 @@ fun GameScreen(
     }
     val host = remember(session) {
         GameHost(game, difficulty, if (session == 0) saved?.state else null, saveStore.takeUnless { lasting }, variant, setup.copy(wins = wins, losses = losses), secondsLeft.takeIf { setup.minutes > 0 }) { result ->
-            if (match && !result.shared) if (result.won) wins++ else losses++
+            if (match && !result.shared && !result.draw) if (result.won) wins++ else losses++
             outcome = result
         }.also { it.language = language }
     }
@@ -228,7 +228,7 @@ fun GameScreen(
     val haptics = currentHaptics
     LaunchedEffect(outcome) {
         val result = outcome ?: return@LaunchedEffect
-        if (result.shared || result.won) haptics.won() else haptics.lost()
+        if (result.shared || result.won || result.draw) haptics.won() else haptics.lost()
     }
 
     outcome?.let { result ->
@@ -236,13 +236,24 @@ fun GameScreen(
         val title = when {
             result.shared -> stringResource(R.string.game_end)
             match && score.matchOver -> stringResource(if (wins > losses) R.string.match_won else R.string.match_lost)
+            result.draw -> stringResource(R.string.draw_title)
             else -> stringResource(if (result.won) R.string.win_title else R.string.lose_title)
         }
         val scoreLine = if (match) stringResource(R.string.match_score, wins, losses, setup.bestOf) else null
         BigDialog(
             title = title,
             message = if (result.shared) result.detail.orEmpty()
-            else listOfNotNull(stringResource(if (result.won) R.string.win_message else R.string.lose_message), result.detail, scoreLine).joinToString("\n\n"),
+            else listOfNotNull(
+                stringResource(
+                    when {
+                        result.draw -> R.string.draw_message
+                        result.won -> R.string.win_message
+                        else -> R.string.lose_message
+                    },
+                ),
+                result.detail,
+                scoreLine,
+            ).joinToString("\n\n"),
             onDismiss = {},
             dismissible = false,
             buttons = if (matchGoesOn) listOf(

@@ -68,6 +68,8 @@
     <string name="win_message">لقد فزت! 🎉</string>
     <string name="lose_title">انتهت اللعبة</string>
     <string name="lose_message">لم يحالفك الحظ هذه المرة. ما رأيك في محاولة أخرى؟</string>
+    <string name="draw_title">تعادل</string>
+    <string name="draw_message">لم يفز أحد هذه المرة. ما رأيك في جولة أخرى؟</string>
     <string name="play_again">العب مرة أخرى</string>
     <string name="undo">تراجع</string>
     <string name="hint">تلميح</string>

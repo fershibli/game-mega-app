@@ -68,6 +68,8 @@
     <string name="win_message">あなたの勝ちです！ 🎉</string>
     <string name="lose_title">ゲーム終了</string>
     <string name="lose_message">今回は残念でした。もう一度やってみませんか？</string>
+    <string name="draw_title">引き分け</string>
+    <string name="draw_message">今回はどちらも勝ちませんでした。もう一局どうですか？</string>
     <string name="play_again">もう一度遊ぶ</string>
     <string name="undo">一手戻す</string>
     <string name="hint">ヒント</string>
