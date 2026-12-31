@@ -65,6 +65,8 @@
     <string name="win_message">Vous avez gagné ! 🎉</string>
     <string name="lose_title">Partie terminée</string>
     <string name="lose_message">Pas cette fois. On réessaie ?</string>
+    <string name="draw_title">Match nul</string>
+    <string name="draw_message">Personne n’a gagné cette fois. Une autre partie ?</string>
     <string name="play_again">Rejouer</string>
     <string name="undo">Annuler</string>
     <string name="hint">Indice</string>

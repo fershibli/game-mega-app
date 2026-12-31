@@ -156,7 +156,7 @@ private fun FourInRowScreen(state: MutableState<FourInRowState>, host: GameHost)
                     FourInRow.EMPTY -> R.string.fourinrow_draw
                     else -> R.string.fourinrow_lose
                 }
-                host.finish(GameOutcome(pos.winner == human, res.getString(detail)))
+                host.finish(GameOutcome(pos.winner == human, res.getString(detail), draw = pos.winner == FourInRow.EMPTY))
             }
             pos.toMove == s.computer && !together -> {
                 pace.wait(AI_DELAY_MS)

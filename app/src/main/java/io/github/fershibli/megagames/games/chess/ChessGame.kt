@@ -219,7 +219,7 @@ private fun PlayScreen(state: MutableState<ChessState>, host: GameHost) {
                 else -> context.getString(R.string.chess_repetition)
             }
             pace.wait(900)
-            host.finish(GameOutcome(status == Chess.Status.CHECKMATE && pos.side == Chess.BLACK, detail))
+            host.finish(GameOutcome(status == Chess.Status.CHECKMATE && pos.side == Chess.BLACK, detail, draw = status != Chess.Status.CHECKMATE))
         } else if (pos.side == Chess.BLACK && !together) {
             pace.wait(450)
             val history = line.keys.dropLast(1).toSet()

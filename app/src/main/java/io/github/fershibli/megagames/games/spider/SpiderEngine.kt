@@ -43,8 +43,13 @@ data class SpiderState(
 
     val dealsLeft: Int get() = stock.size / Spider.COLUMNS
 
-    /** A new row can be dealt only when no column is empty (the classic rule). */
-    val canDeal: Boolean get() = stock.isNotEmpty() && tableau.none { it.isEmpty() }
+    /**
+     * A new row can be dealt only when no column is empty (the classic rule). With fewer cards on
+     * the table than columns some column is always empty, so then dealing is allowed anyway:
+     * otherwise the rest of the stock could never come out and the game could not be finished.
+     */
+    val canDeal: Boolean
+        get() = stock.isNotEmpty() && (tableau.none { it.isEmpty() } || tableau.sumOf { it.size } < Spider.COLUMNS)
 }
 
 /** Moves the cards of column [from], starting at [index], onto column [to]. */

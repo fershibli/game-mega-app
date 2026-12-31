@@ -68,6 +68,8 @@
     <string name="win_message">Вы победили! 🎉</string>
     <string name="lose_title">Игра окончена</string>
     <string name="lose_message">В этот раз не получилось. Попробуем ещё раз?</string>
+    <string name="draw_title">Ничья</string>
+    <string name="draw_message">В этот раз никто не выиграл. Сыграем ещё?</string>
     <string name="play_again">Играть ещё</string>
     <string name="undo">Отменить ход</string>
     <string name="hint">Подсказка</string>

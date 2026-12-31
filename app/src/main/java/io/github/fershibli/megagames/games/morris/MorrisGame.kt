@@ -118,7 +118,7 @@ private fun MorrisScreen(state: MutableState<MorrisState>, host: GameHost, rules
                     },
                 )
                 pace.wait(END_PAUSE)
-                host.finish(GameOutcome(s.winner == HUMAN, detail))
+                host.finish(GameOutcome(s.winner == HUMAN, detail, draw = s.reason == 3 || s.reason == 4))
             }
             together -> Unit
             s.turn == COMPUTER && s.removing -> {

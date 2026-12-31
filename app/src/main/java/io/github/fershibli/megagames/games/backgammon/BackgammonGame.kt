@@ -77,6 +77,8 @@ data class BackgammonState(
     val played: List<BgMove> = emptyList(),
     /** The computer's planned moves for [roll] (shown one by one, then applied). */
     val aiMoves: List<BgMove> = emptyList(),
+    /** The moves the computer just made, outlined on the board until the person moves. */
+    val lastAi: List<BgMove> = emptyList(),
 )
 
 @Composable
@@ -91,7 +93,11 @@ fun BackgammonGame(host: GameHost) {
             a > b -> BackgammonState(BgPosition.initial(), HUMAN, listOf(a, b), BgPosition.initial())
             // Taking turns, the dark side is a person too and plays the opening roll itself.
             host.setup.together -> BackgammonState(BgPosition.initial(), AI, listOf(b, a), BgPosition.initial())
-            else -> BackgammonState(BgPosition.initial(), AI)
+            // The computer won the opening roll: it plays those two dice, as in the real game.
+            else -> {
+                val moves = Backgammon.choose(Backgammon.view(BgPosition.initial(), AI), Backgammon.diceList(b, a), host.difficulty, r)
+                BackgammonState(BgPosition.initial(), AI, listOf(b, a), aiMoves = moves)
+            }
         }
     }) { state -> BackgammonScreen(state, host) }
 }
@@ -221,7 +227,7 @@ private fun BackgammonScreen(state: MutableState<BackgammonState>, host: GameHos
         if (s.aiMoves.isEmpty()) pace.wait(900)
         val end = Backgammon.play(Backgammon.view(s.position, AI), s.aiMoves)
         aiShown = 0
-        state.value = BackgammonState(Backgammon.toPosition(end, AI), HUMAN)
+        state.value = BackgammonState(Backgammon.toPosition(end, AI), HUMAN, lastAi = s.aiMoves)
     }
     val shownPosition = if (s.turn == AI && aiShown > 0) {
         Backgammon.toPosition(Backgammon.play(Backgammon.view(s.position, AI), s.aiMoves.take(aiShown)), AI)
@@ -327,8 +333,11 @@ private fun BackgammonScreen(state: MutableState<BackgammonState>, host: GameHos
                             drawRoundRect(p.hint.copy(alpha = 0.45f), r.topLeft, r.size, CornerRadius(g.ph * 0.2f))
                         }
                         if (mine && selected < 0) for (src in sources) {
-                            if (src == 25) continue
-                            val r = g.pointRect(src)
+                            // Checkers on the bar glow too: their half of the bar, where they stack.
+                            val r = if (src == 25) {
+                                val b = g.barRect
+                                if (s.turn == HUMAN) Rect(b.left, b.top, b.center.x, b.bottom) else Rect(b.center.x, b.top, b.right, b.bottom)
+                            } else g.pointRect(src)
                             drawRoundRect(p.highlight.copy(alpha = 0.35f), r.topLeft, r.size, CornerRadius(g.ph * 0.2f))
                         }
                         drawCheckers(g, shownPosition, p, measurer, if (selected >= 0) relative(selected) else -1, s.turn)
@@ -337,6 +346,14 @@ private fun BackgammonScreen(state: MutableState<BackgammonState>, host: GameHos
                             val abs = 25 - lastAi.to
                             val r = g.pointRect(abs)
                             drawRoundRect(p.danger, r.topLeft, r.size, CornerRadius(g.ph * 0.2f), style = Stroke(g.ph * 0.08f))
+                        }
+                        // After the computer's turn its moves stay outlined, so they can be seen
+                        // once the animation is over, until the person makes a move.
+                        if (s.turn == HUMAN && aiShown == 0 && s.played.isEmpty()) {
+                            for (m in s.lastAi) if (m.to != 0) {
+                                val r = g.pointRect(25 - m.to)
+                                drawRoundRect(p.danger, r.topLeft, r.size, CornerRadius(g.ph * 0.2f), style = Stroke(g.ph * 0.05f))
+                            }
                         }
                         if (s.roll.isNotEmpty()) {
                             val dice = Backgammon.diceList(s.roll[0], s.roll[1])

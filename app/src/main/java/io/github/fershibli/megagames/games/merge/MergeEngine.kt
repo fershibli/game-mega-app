@@ -1,6 +1,7 @@
 package io.github.fershibli.megagames.games.merge
 
 import io.github.fershibli.megagames.core.Difficulty
+import io.github.fershibli.megagames.core.skipThousand
 import kotlinx.serialization.Serializable
 import kotlin.random.Random
 
@@ -130,7 +131,7 @@ object MergeRules {
     fun move(s: MergeState, dir: Int): Pair<MergeState, Slide>? {
         val slide = slide(s.tiles, s.size, dir) ?: return null
         val undo = (s.undo + MergeSnapshot(s.tiles, s.score, s.turn, s.moves)).takeLast(s.undoSteps)
-        val next = spawn(s.copy(tiles = slide.tiles, score = s.score + slide.gained, moves = s.moves + 1, undo = undo))
+        val next = spawn(s.copy(tiles = slide.tiles, score = skipThousand(s.score + slide.gained), moves = s.moves + 1, undo = undo))
         return next to slide
     }
 

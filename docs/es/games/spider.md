@@ -10,7 +10,7 @@ Un solitario con dos barajas (104 cartas) en diez columnas. Forma escaleras del 
 - Puedes poner una carta sobre cualquier carta **de un valor más**, sea del palo que sea (un 6 sobre cualquier 7). Cualquier carta o escalera puede ir a una columna vacía.
 - Las cartas solo se mueven juntas cuando están en orden **del mismo palo**. Toca una carta: se mueve con las que tiene encima al mejor sitio. Tócala otra vez para probar el siguiente sitio.
 - Cuando una carta boca abajo queda libre, se da la vuelta sola.
-- Toca el **mazo** (en la esquina del lado de tu pulgar) para repartir una nueva fila: una carta en cada columna. Hay cinco filas. Según la regla clásica, solo se puede repartir cuando **ninguna columna está vacía**: si lo intentas, el juego te pide llenar primero la columna vacía.
+- Toca el **mazo** (en la esquina del lado de tu pulgar) para repartir una nueva fila: una carta en cada columna. Hay cinco filas. Según la regla clásica, solo se puede repartir cuando **ninguna columna está vacía**: si lo intentas, el juego te pide llenar primero la columna vacía. Cuando quedan en la mesa menos cartas que columnas, puedes repartir igual.
 - **Deshacer** vuelve atrás, **Pista** muestra una jugada útil (o te dice que repartas). Si no quedan jugadas útiles y el mazo se acabó, el juego te lo dice: puedes deshacer algunas jugadas, rendirte o seguir buscando.
 
 ## Las reglas que puedes elegir

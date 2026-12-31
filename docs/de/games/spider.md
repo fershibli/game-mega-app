@@ -10,7 +10,7 @@ Eine Patience mit zwei Kartenspielen (104 Karten) auf zehn Spalten. Bilde Folgen
 - Du kannst eine Karte auf jede Karte legen, die **um eins höher** ist, egal welche Farbe (eine 6 auf jede 7). Jede Karte oder Folge darf in eine leere Spalte.
 - Karten bewegen sich nur zusammen, wenn sie **in einer Farbe** geordnet sind. Tippe auf eine Karte: Sie wandert mit den Karten darauf an den besten Platz. Tippe noch einmal, um den nächsten Platz zu versuchen.
 - Wird eine verdeckte Karte frei, dreht sie sich von selbst um.
-- Tippe auf den **Stapel** (in der Ecke auf der Seite deines Daumens), um eine neue Reihe zu geben: eine Karte auf jede Spalte. Es gibt fünf Reihen. Nach der klassischen Regel darfst du nur geben, wenn **keine Spalte leer** ist: Versuchst du es trotzdem, sagt dir das Spiel, dass du zuerst die leere Spalte füllen musst.
+- Tippe auf den **Stapel** (in der Ecke auf der Seite deines Daumens), um eine neue Reihe zu geben: eine Karte auf jede Spalte. Es gibt fünf Reihen. Nach der klassischen Regel darfst du nur geben, wenn **keine Spalte leer** ist: Versuchst du es trotzdem, sagt dir das Spiel, dass du zuerst die leere Spalte füllen musst. Wenn weniger Karten auf dem Tisch liegen, als es Spalten gibt, darfst du trotzdem geben.
 - **Rückgängig** nimmt Züge zurück, **Tipp** zeigt einen sinnvollen Zug (oder sagt dir, neu zu geben). Gibt es keinen sinnvollen Zug mehr und ist der Stapel leer, sagt es dir das Spiel: Du kannst Züge zurücknehmen, aufgeben oder weiter suchen.
 
 ## Die Regeln zur Auswahl

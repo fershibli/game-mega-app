@@ -1,6 +1,7 @@
 package io.github.fershibli.megagames.games.pairs
 
 import io.github.fershibli.megagames.core.Difficulty
+import io.github.fershibli.megagames.core.skipThousand
 import kotlinx.serialization.Serializable
 import kotlin.random.Random
 
@@ -144,7 +145,7 @@ object Pairs {
     private fun pop(s: PairsState): PairsState {
         val grid = s.grid.toMutableList()
         for (cell in s.popping) grid[cell] = 0
-        val score = s.score + points(s.popping.size, s.chain)
+        val score = skipThousand(s.score + points(s.popping.size, s.chain))
         settle(grid)
         val groups = groups(grid)
         val done = s.copy(grid = grid, score = score, popped = s.popped + s.popping.size, bestChain = maxOf(s.bestChain, s.chain))

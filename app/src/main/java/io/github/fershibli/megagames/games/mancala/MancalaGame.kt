@@ -138,7 +138,7 @@ private fun MancalaScreen(state: MutableState<MancalaState>, host: GameHost, rul
                 val ai = s.pits[Mancala.store(COMPUTER)]
                 val detail = if (you == ai) context.getString(R.string.mancala_draw, you) else context.getString(R.string.mancala_final, you, ai)
                 pace.wait(END_PAUSE)
-                host.finish(GameOutcome(you > ai, detail))
+                host.finish(GameOutcome(you > ai, detail, draw = you == ai))
             }
             s.turn == COMPUTER && !together -> {
                 pace.wait(THINK_PAUSE)

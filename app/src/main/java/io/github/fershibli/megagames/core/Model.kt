@@ -188,6 +188,7 @@ enum class GameId(
 /**
  * Result reported by a game when it ends. [detail] is an already localized, optional line.
  * [shared] is a game played by people taking turns: nobody "won against the phone", so the end
- * shows "End of the game" and [detail] says who won.
+ * shows "End of the game" and [detail] says who won. [draw] is a game against the computer that
+ * nobody won: it is not counted as a loss in a match and does not end with "Game over".
  */
-data class GameOutcome(val won: Boolean, val detail: String? = null, val shared: Boolean = false)
+data class GameOutcome(val won: Boolean, val detail: String? = null, val shared: Boolean = false, val draw: Boolean = false)

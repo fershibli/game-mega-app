@@ -10,7 +10,7 @@ Une réussite à deux jeux (104 cartes) sur dix colonnes. Formez des suites **du
 - Vous pouvez poser une carte sur n’importe quelle carte **d’un rang plus haut**, quelle que soit sa couleur (un 6 sur n’importe quel 7). N’importe quelle carte ou suite peut aller sur une colonne vide.
 - Les cartes ne bougent ensemble que si elles se suivent **dans une même couleur**. Touchez une carte : elle part, avec les cartes posées dessus, vers la meilleure place. Touchez-la encore pour essayer la place suivante.
 - Quand une carte face cachée est dégagée, elle se retourne toute seule.
-- Touchez le **talon** (dans le coin, du côté de votre pouce) pour distribuer une nouvelle rangée : une carte sur chaque colonne. Il y a cinq rangées. Selon la règle classique, on ne peut distribuer que si **aucune colonne n’est vide** : si vous essayez, le jeu vous demande d’abord de remplir la colonne vide.
+- Touchez le **talon** (dans le coin, du côté de votre pouce) pour distribuer une nouvelle rangée : une carte sur chaque colonne. Il y a cinq rangées. Selon la règle classique, on ne peut distribuer que si **aucune colonne n’est vide** : si vous essayez, le jeu vous demande d’abord de remplir la colonne vide. Quand il reste moins de cartes sur la table que de colonnes, vous pouvez distribuer quand même.
 - **Annuler** revient en arrière, **Indice** montre un coup utile (ou vous dit de distribuer). S’il ne reste aucun coup utile et que le talon est vide, le jeu vous le dit : vous pouvez annuler quelques coups, abandonner ou continuer à chercher.
 
 ## Les règles au choix

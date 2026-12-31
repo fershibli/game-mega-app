@@ -88,7 +88,13 @@ class SpiderTest {
         val dealt = Spider.dealRow(full)!!
         assertTrue(dealt.stock.isEmpty())
         assertTrue(dealt.tableau.all { it.size == 2 && it.last().faceUp })
-        val withHole = full.copy(tableau = full.tableau.toMutableList().also { it[3] = emptyList() })
+        // Two face-down cards under the second column keep ten cards or more on the table.
+        val withHole = full.copy(
+            tableau = full.tableau.toMutableList().also {
+                it[3] = emptyList()
+                it[1] = listOf(down(Suit.CLUBS, 5), down(Suit.CLUBS, 6)) + it[1]
+            },
+        )
         assertFalse(withHole.canDeal)
         assertNull(Spider.dealRow(withHole))
         // The hint then suggests filling the empty column.

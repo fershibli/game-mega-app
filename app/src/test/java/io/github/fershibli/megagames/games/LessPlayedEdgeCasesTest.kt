@@ -1,11 +1,13 @@
 package io.github.fershibli.megagames.games
 
 import io.github.fershibli.megagames.core.Difficulty
+import io.github.fershibli.megagames.core.skipThousand
 import io.github.fershibli.megagames.games.cards.Card
 import io.github.fershibli.megagames.games.cards.Suit
 import io.github.fershibli.megagames.games.freecell.FreeCell
 import io.github.fershibli.megagames.games.freecell.FreeCellState
 import io.github.fershibli.megagames.games.merge.MergeRules
+import io.github.fershibli.megagames.games.pairs.Pairs
 import io.github.fershibli.megagames.games.parking.Parking
 import io.github.fershibli.megagames.games.solitaire.TCard
 import io.github.fershibli.megagames.games.spider.Spider
@@ -13,8 +15,8 @@ import io.github.fershibli.megagames.games.spider.SpiderState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Ignore
 import org.junit.Test
 import kotlin.random.Random
 
@@ -24,6 +26,7 @@ import kotlin.random.Random
  */
 class LessPlayedEdgeCasesTest {
     private fun up(suit: Suit, rank: Int, deck: Int = 0) = TCard(Card(suit, rank, deck), true)
+    private fun down(suit: Suit, rank: Int, deck: Int = 0) = TCard(Card(suit, rank, deck), false)
 
     /** Six runs done and three rows dealt: 104 - 78 - 20 = 6 cards left on the table, 20 in the stock. */
     private fun spiderWithFewCards(): SpiderState {
@@ -34,12 +37,12 @@ class LessPlayedEdgeCasesTest {
 
     @Test
     fun spiderStillBlocksDealingOverAnEmptyColumnWhenThereAreEnoughCards() {
-        val tableau = (0 until Spider.COLUMNS).map { c -> if (c == 0) emptyList() else listOf(up(Suit.SPADES, 13, c % 2)) }
+        val tableau = (0 until Spider.COLUMNS).map { c -> if (c == 0) emptyList() else listOf(down(Suit.HEARTS, c), up(Suit.SPADES, 13, c % 2)) }
         val s = SpiderState(1, List(10) { Card(Suit.SPADES, 1, 0) }, tableau)
         assertFalse(s.canDeal)
+        assertNull(Spider.dealRow(s))
     }
 
-    @Ignore("Bug: with fewer than ten cards left on the table a column is always empty, so the stock can never be dealt and the game cannot be finished")
     @Test
     fun spiderCanDealWhenThereAreFewerCardsThanColumns() {
         val s = spiderWithFewCards()
@@ -64,7 +67,6 @@ class LessPlayedEdgeCasesTest {
         }
     }
 
-    @Ignore("Bug: the search for a new puzzle stops at 60,000 arrangements, so the fewest moves shown can be higher than the real shortest way out")
     @Test
     fun parkingFewestMovesMatchesTheShortestWayOut() {
         for (d in listOf(Difficulty.MEDIUM, Difficulty.HARD)) for (seed in 1..12) {
@@ -74,7 +76,6 @@ class LessPlayedEdgeCasesTest {
         }
     }
 
-    @Ignore("Bug: the Merge score goes straight to the screen, so it can show a number with 1000 in it (rules/02 says never)")
     @Test
     fun mergeScoreNeverShowsAThousand() {
         val seen = mutableListOf<Int>()
@@ -87,5 +88,24 @@ class LessPlayedEdgeCasesTest {
             }
         }
         assertTrue(seen.filter { "1000" in it.toString() }.toString(), seen.none { "1000" in it.toString() })
+    }
+
+    @Test
+    fun skipThousandStepsOverEveryNumberWithAThousandInIt() {
+        assertEquals(999, skipThousand(999))
+        assertEquals(1001, skipThousand(1000))
+        assertEquals(10010, skipThousand(10000))
+        assertEquals(21001, skipThousand(21000))
+        assertEquals(2000, skipThousand(2000))
+    }
+
+    @Test
+    fun pairsScoreStepsOverAThousand() {
+        val start = Pairs.newGame(Difficulty.MEDIUM, 3L)
+        // Four drops of one color on the bottom row, about to pop for 40 points.
+        val bottom = (0 until 4).map { (Pairs.HEIGHT - 1) * Pairs.WIDTH + it }
+        val grid = List(Pairs.HEIGHT * Pairs.WIDTH) { if (it in bottom) 1 else 0 }
+        val popping = start.copy(grid = grid, falling = false, popping = bottom, chain = 1, score = 960)
+        assertEquals(1001, Pairs.tick(popping).score)
     }
 }

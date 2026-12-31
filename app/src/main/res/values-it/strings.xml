@@ -68,6 +68,8 @@
     <string name="win_message">Hai vinto! 🎉</string>
     <string name="lose_title">Partita finita</string>
     <string name="lose_message">Stavolta no. Riproviamo?</string>
+    <string name="draw_title">Pareggio</string>
+    <string name="draw_message">Stavolta non ha vinto nessuno. Un’altra partita?</string>
     <string name="play_again">Gioca ancora</string>
     <string name="undo">Annulla mossa</string>
     <string name="hint">Suggerimento</string>
